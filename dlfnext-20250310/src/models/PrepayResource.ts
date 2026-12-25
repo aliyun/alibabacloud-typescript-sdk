@@ -5,37 +5,61 @@ import * as $dara from '@darabonba/typescript';
 export class PrepayResource extends $dara.Model {
   /**
    * @remarks
-   * The catalog ID.
+   * The ID of the data catalog.
+   * 
+   * @example
+   * clg-xxxx
    */
   catalogId?: string;
   /**
    * @remarks
-   * The catalog name.
+   * The name of the data catalog.
+   * 
+   * @example
+   * test_catalog
    */
   catalogName?: string;
   /**
    * @remarks
-   * The number of CUs.
+   * The current number of subscription CUs.
+   * 
+   * @example
+   * 10
    */
   cu?: number;
   /**
    * @remarks
-   * The time when the subscription expires.
+   * The expiration time of the subscription.
+   * 
+   * @example
+   * 1769356800000
    */
   expireTime?: number;
   /**
    * @remarks
-   * The time when the resources are purchased.
+   * The purchase time of the subscription.
+   * 
+   * @example
+   * 1764070447351
    */
   gmtCreate?: number;
   /**
    * @remarks
-   * The instance ID of computing resource.
+   * The instance ID of the subscription compute resource.
+   * 
+   * @example
+   * dlf-cu-quota-xxxx
    */
   instanceId?: string;
   /**
    * @remarks
-   * The status of the computing resource.
+   * The status of the subscription compute resource.
+   * 
+   * @example
+   * RUNNING
+   * UPGRADING
+   * CEASED
+   * RELEASED
    */
   instanceStatus?: string;
   static names(): { [key: string]: string } {

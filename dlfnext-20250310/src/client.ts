@@ -3492,6 +3492,106 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 刷新单个分区的存储状态
+   * 
+   * @remarks
+   * 主动触发对指定登记分区底层数据文件实际存储状态的核验。
+   * 常用于在分区刚转为归档（ARCHIVE）或冷归档（COLD_ARCHIVE）未满 2 天时提前确认归档完成以解除解冻等待限制，或在解冻等待（TO_RESTORE_WAITING）期间主动同步最新状态。
+   * 核验为异步执行，请求受理成功后返回 HTTP 200（响应体为空 JSON 对象），可通过 ListPartitionsByNames 或 ListPartitions 查询分区的 storageRefreshStatus（PENDING 表示核验中、CONFIRMED 表示已确认一致、UNCONFIRMED 表示底层仍在沉降或解冻中、FAILED 表示核验失败）及最新存储状态。
+   * 
+   * @param request - RefreshPartitionStorageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RefreshPartitionStorageResponse
+   */
+  async refreshPartitionStorageWithOptions(catalogId: string, database: string, table: string, request: $_model.RefreshPartitionStorageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RefreshPartitionStorageResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.partitionName)) {
+      body["partitionName"] = request.partitionName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RefreshPartitionStorage",
+      version: "2025-03-10",
+      protocol: "HTTPS",
+      pathname: `/dlf/v1/${$dara.URL.percentEncode(catalogId)}/databases/${$dara.URL.percentEncode(database)}/tables/${$dara.URL.percentEncode(table)}/partitions/refresh-storage`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "none",
+    });
+    return $dara.cast<$_model.RefreshPartitionStorageResponse>(await this.callApi(params, req, runtime), new $_model.RefreshPartitionStorageResponse({}));
+  }
+
+  /**
+   * 刷新单个分区的存储状态
+   * 
+   * @remarks
+   * 主动触发对指定登记分区底层数据文件实际存储状态的核验。
+   * 常用于在分区刚转为归档（ARCHIVE）或冷归档（COLD_ARCHIVE）未满 2 天时提前确认归档完成以解除解冻等待限制，或在解冻等待（TO_RESTORE_WAITING）期间主动同步最新状态。
+   * 核验为异步执行，请求受理成功后返回 HTTP 200（响应体为空 JSON 对象），可通过 ListPartitionsByNames 或 ListPartitions 查询分区的 storageRefreshStatus（PENDING 表示核验中、CONFIRMED 表示已确认一致、UNCONFIRMED 表示底层仍在沉降或解冻中、FAILED 表示核验失败）及最新存储状态。
+   * 
+   * @param request - RefreshPartitionStorageRequest
+   * @returns RefreshPartitionStorageResponse
+   */
+  async refreshPartitionStorage(catalogId: string, database: string, table: string, request: $_model.RefreshPartitionStorageRequest): Promise<$_model.RefreshPartitionStorageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.refreshPartitionStorageWithOptions(catalogId, database, table, request, headers, runtime);
+  }
+
+  /**
+   * Refreshes the storage status of a specified non-partitioned table.
+   * 
+   * @remarks
+   * Proactively triggers the verification of the actual storage status of the underlying data files for non-partitioned internal tables whose storage types are managed at the table level. This operation is commonly used to confirm the completion of archiving in advance to initiate a restore operation when a table has been converted to ARCHIVE or COLD_ARCHIVE for less than two days, or to proactively synchronize the latest status during the TO_RESTORE_WAITING period. The verification is executed asynchronously. After the request is successfully accepted, an HTTP 200 status code is returned with an empty JSON object in the response body. You can call the GetTable operation to query the storageRefreshStatus of the table (PENDING indicates that the verification is in progress, CONFIRMED indicates that consistency is confirmed, UNCONFIRMED indicates that the underlying data is still transitioning or being restored, and FAILED indicates that the verification failed) and the latest storage status.
+   * 
+   * @param request - RefreshTableStorageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RefreshTableStorageResponse
+   */
+  async refreshTableStorageWithOptions(catalogId: string, database: string, table: string, request: $_model.RefreshTableStorageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RefreshTableStorageResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RefreshTableStorage",
+      version: "2025-03-10",
+      protocol: "HTTPS",
+      pathname: `/dlf/v1/${$dara.URL.percentEncode(catalogId)}/databases/${$dara.URL.percentEncode(database)}/tables/${$dara.URL.percentEncode(table)}/refresh-storage`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "none",
+    });
+    return $dara.cast<$_model.RefreshTableStorageResponse>(await this.callApi(params, req, runtime), new $_model.RefreshTableStorageResponse({}));
+  }
+
+  /**
+   * Refreshes the storage status of a specified non-partitioned table.
+   * 
+   * @remarks
+   * Proactively triggers the verification of the actual storage status of the underlying data files for non-partitioned internal tables whose storage types are managed at the table level. This operation is commonly used to confirm the completion of archiving in advance to initiate a restore operation when a table has been converted to ARCHIVE or COLD_ARCHIVE for less than two days, or to proactively synchronize the latest status during the TO_RESTORE_WAITING period. The verification is executed asynchronously. After the request is successfully accepted, an HTTP 200 status code is returned with an empty JSON object in the response body. You can call the GetTable operation to query the storageRefreshStatus of the table (PENDING indicates that the verification is in progress, CONFIRMED indicates that consistency is confirmed, UNCONFIRMED indicates that the underlying data is still transitioning or being restored, and FAILED indicates that the verification failed) and the latest storage status.
+   * 
+   * @param request - RefreshTableStorageRequest
+   * @returns RefreshTableStorageResponse
+   */
+  async refreshTableStorage(catalogId: string, database: string, table: string, request: $_model.RefreshTableStorageRequest): Promise<$_model.RefreshTableStorageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.refreshTableStorageWithOptions(catalogId, database, table, request, headers, runtime);
+  }
+
+  /**
    * Syncs users.
    * 
    * @param headers - map

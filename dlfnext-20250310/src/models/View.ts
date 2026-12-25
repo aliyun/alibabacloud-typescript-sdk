@@ -7,41 +7,62 @@ export class View extends $dara.Model {
   /**
    * @remarks
    * The creation time.
+   * 
+   * @example
+   * 1744970111419
    */
   createdAt?: number;
   /**
    * @remarks
    * The creator.
+   * 
+   * @example
+   * acs:ram::[accountId]:root
    */
   createdBy?: string;
   /**
    * @remarks
-   * The UUID of the view.
+   * The view UUID.
+   * 
+   * @example
+   * 1
    */
   id?: string;
   /**
    * @remarks
-   * The name of the view.
+   * The view name.
+   * 
+   * @example
+   * view_test
    */
   name?: string;
   /**
    * @remarks
-   * The owner of the view.
+   * The view owner.
+   * 
+   * @example
+   * acs:ram::[accountId]:root
    */
   owner?: string;
   /**
    * @remarks
-   * The view schema.
+   * The view structure information.
    */
   schema?: ViewSchema;
   /**
    * @remarks
-   * The time of the last update.
+   * The update time.
+   * 
+   * @example
+   * 1744970111419
    */
   updatedAt?: number;
   /**
    * @remarks
-   * The user who last updated the view.
+   * The updater.
+   * 
+   * @example
+   * acs:ram::[accountId]:root
    */
   updatedBy?: string;
   static names(): { [key: string]: string } {
