@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class IntelligenceProcessRecordsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the lead group.
+   * The intelligence group ID.
    * 
    * @example
    * 12331

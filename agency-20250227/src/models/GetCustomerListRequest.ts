@@ -43,7 +43,7 @@ export class GetCustomerListRequest extends $dara.Model {
    * The customer classification. This is mainly used to determine partner performance and commission calculations. Valid values:
    * - 1: Domestic channel.
    * - 2: Partner customer.
-   * - 3: Customer associated after public pool open report.
+   * - 3: Customer associated after public pool open reporting.
    * - 4: International customer.
    * - 5: Domestic direct sales.
    * - 6: Telesales.
@@ -56,7 +56,7 @@ export class GetCustomerListRequest extends $dara.Model {
   customerClassification?: string;
   /**
    * @remarks
-   * The account ID of the customer.
+   * The account ID, which is the customer UID.
    * 
    * @example
    * 123456
@@ -74,7 +74,7 @@ export class GetCustomerListRequest extends $dara.Model {
   customerRebateType?: number;
   /**
    * @remarks
-   * The global consumption tags. Multiple values are supported. Pass the Chinese tags. Valid values: 头部客户, 重点客户, 腰部客户, and 其他客户.
+   * The global consumption tags. Multiple values are supported. Pass the Chinese tags: 头部客户, 重点客户, 腰部客户, or 其他客户.
    */
   globalConsumptionTag?: string[];
   /**
@@ -89,14 +89,14 @@ export class GetCustomerListRequest extends $dara.Model {
   isNewCustomer?: number;
   /**
    * @remarks
-   * The MaaS consumption tags. Multiple values are supported. Pass the Chinese tags. Valid values: MaaS重点 and MaaS其他.
+   * The MaaS consumption tags. Multiple values are supported. Pass the Chinese tags: MaaS重点 or MaaS其他.
    */
   maasConsumptionTag?: string[];
   /**
    * @remarks
-   * The library to which you associate the MaaS customer. Valid values:
+   * The library to which the MaaS association belongs. Valid values:
    * - 1: Dynamic library. Occupies a capacity slot for job personnel. If the consumption reaches the standard within 30 days after you associate the customer, the customer is transferred to the locked library and the capacity slot is released.
-   * - 2: Locked library. Has no capacity limit. If the consumption fails to reach the standard for 60 consecutive days, the customer is automatically dissociated.
+   * - 2: Locked library. Has no capacity limit. If the consumption fails to reach the standard for 60 consecutive days, the association is automatically dissociated.
    * 
    * @example
    * 1
@@ -166,7 +166,7 @@ export class GetCustomerListRequest extends $dara.Model {
   planReleaseDateStart?: number;
   /**
    * @remarks
-   * The planned release reason. Valid values:
+   * The reason for the planned release. Valid values:
    * - 2: No consumption for 60 days.
    * - 3: No consumption in the last 12 months.
    * - 4: No consumption for 90 days.
@@ -182,7 +182,7 @@ export class GetCustomerListRequest extends $dara.Model {
   planReleaseReason?: number;
   /**
    * @remarks
-   * The real-name authentication name.
+   * The real name used for identity verification.
    * 
    * @example
    * John Doe
@@ -195,7 +195,7 @@ export class GetCustomerListRequest extends $dara.Model {
    * - 2: Public pool without consumption.
    * - 3: Opportunity report.
    * - 4: Public pool with consumption.
-   * For MaaS associations, the valid values are:
+   * For MaaS associations, valid values are:
    * - 1: Purely new.
    * - 2: Existing account customer.
    * 

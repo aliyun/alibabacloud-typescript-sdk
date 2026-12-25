@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSubPartnerListRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number, starting from 1.
+   * The page number. Pages start from 1.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class GetSubPartnerListRequest extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: 100.
+   * The number of entries to return on each page. Maximum value: 100.
    * 
    * This parameter is required.
    * 
@@ -25,15 +25,15 @@ export class GetSubPartnerListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The company name of the secondary partner.
+   * The company name of the sub-partner.
    * 
    * @example
-   * xxx Co., Ltd.
+   * xxx Co., Ltd
    */
   subPartnerCompanyName?: string;
   /**
    * @remarks
-   * The PID of the secondary partner.
+   * The PID of the sub-partner.
    * 
    * @example
    * 2323431211

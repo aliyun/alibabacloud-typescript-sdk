@@ -37,7 +37,7 @@ export class CustomerNoteCreateResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned for the request.
+   * The message returned in the response.
    * 
    * @example
    * Success
@@ -45,7 +45,7 @@ export class CustomerNoteCreateResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The message. Same as Message.
+   * The message.
    * 
    * @example
    * Success

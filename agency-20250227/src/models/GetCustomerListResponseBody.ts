@@ -13,7 +13,10 @@ export class GetCustomerListResponseBodyDataList extends $dara.Model {
   associationTime?: number;
   /**
    * @remarks
-   * The account association type. Valid values: 1 (cloud association) and 2 (MaaS association). For customers with both associations, two rows with the same UID may be returned.
+   * The account association type. Valid values:
+   * - 1: Cloud association.
+   * - 2: MaaS association.
+   * For customers with both associations, two rows with the same UID may be returned.
    * 
    * @example
    * 1
@@ -48,7 +51,7 @@ export class GetCustomerListResponseBodyDataList extends $dara.Model {
    * The customer classification. This is mainly used to determine partner performance and commission calculations. Valid values:
    * - 1: Domestic channel.
    * - 2: Partner customer.
-   * - 3: Customer associated after public pool open report.
+   * - 3: Customer associated after public pool open reporting.
    * - 4: International customer.
    * - 5: Domestic direct sales.
    * - 6: Telesales.
@@ -79,7 +82,7 @@ export class GetCustomerListResponseBodyDataList extends $dara.Model {
   customerRebateType?: number;
   /**
    * @remarks
-   * The accounts of the follow-up staff. Multiple accounts are separated by commas.
+   * The accounts of the staff members who follow up with the customer. Multiple accounts are separated by commas.
    * 
    * @example
    * 12345678,87654321
@@ -87,7 +90,7 @@ export class GetCustomerListResponseBodyDataList extends $dara.Model {
   followUpAccountNames?: string;
   /**
    * @remarks
-   * The global consumption tag, such as top customer, key customer, mid-tier customer, or other customer. This parameter is empty for non-cloud associations.
+   * The global consumption tag. Valid values: top customer, key customer, mid-tier customer, and other customer. This parameter is empty for non-cloud associations.
    * 
    * @example
    * 头部客户
@@ -105,7 +108,7 @@ export class GetCustomerListResponseBodyDataList extends $dara.Model {
   isNewCustomer?: number;
   /**
    * @remarks
-   * The MaaS consumption tag, such as MaaS key customer or MaaS other customer. This parameter has a value only for MaaS associations.
+   * The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter has a value only for MaaS associations.
    * 
    * @example
    * MaaS重点客户
@@ -113,7 +116,9 @@ export class GetCustomerListResponseBodyDataList extends $dara.Model {
   maasConsumptionTag?: string;
   /**
    * @remarks
-   * The pool type. Valid values: 1 (dynamic pool: occupies a job personnel pool quota. If the consumption reaches the target within 30 days after you associate the customer, the customer is transferred to the locked pool and the quota is released) and 2 (locked pool: has no quota limit. If the consumption fails to reach the target for 60 consecutive days, Automatic deactivation is triggered to dissociate the customer).
+   * The pool type. Valid values:
+   * - 1: Dynamic pool. Occupies a quota slot for the job. If the consumption target is met within 30 days after the partner and the customer associate, the customer is transferred to the locked pool and the quota slot is released.
+   * - 2: Locked pool. Has no quota limit. If the consumption target is not met for 60 consecutive days, the system will dissociate the customer through Automatic deactivation.
    * 
    * @example
    * 1
@@ -121,7 +126,12 @@ export class GetCustomerListResponseBodyDataList extends $dara.Model {
   maasLibraryType?: number;
   /**
    * @remarks
-   * The payment notification status. Valid values: 0 (not pushed), 1 (pending), 2 (in effect), and 3 (voided). This parameter is empty for MaaS associations.
+   * The payment-on-behalf notification status. Valid values:
+   * - 0: Not pushed.
+   * - 1: Pending to take effect.
+   * - 2: In effect.
+   * - 3: Voided.
+   * This parameter is empty for MaaS associations.
    * 
    * @example
    * 2
@@ -145,7 +155,7 @@ export class GetCustomerListResponseBodyDataList extends $dara.Model {
   planReleaseDate?: number;
   /**
    * @remarks
-   * The planned release reason. Valid values:
+   * The reason for the planned release. Valid values:
    * - 2: No consumption for 60 days.
    * - 3: No consumption in the last 12 months.
    * - 4: No consumption for 90 days.
@@ -169,7 +179,7 @@ export class GetCustomerListResponseBodyDataList extends $dara.Model {
   previousMonthConsumptionAmount?: string;
   /**
    * @remarks
-   * The real-name authentication name.
+   * The real name used for identity verification.
    * 
    * @example
    * John Doe
@@ -182,7 +192,7 @@ export class GetCustomerListResponseBodyDataList extends $dara.Model {
    * - 2: Public pool without consumption.
    * - 3: Opportunity report.
    * - 4: Public pool with consumption.
-   * For MaaS associations, the valid values are:
+   * For MaaS associations, valid values are:
    * - 1: Purely new.
    * - 2: Existing account customer.
    * 
@@ -322,7 +332,7 @@ export class GetCustomerListResponseBodyData extends $dara.Model {
 export class GetCustomerListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the RAM access denial.
+   * The details of the RAM permission denial.
    * 
    * @example
    * None

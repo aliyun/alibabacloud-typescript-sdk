@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GetSubPartnerListResponseBodySubPartnerList extends $dara.Model {
   /**
    * @remarks
-   * The detailed registered address.
+   * The detailed address where the sub-partner is registered.
    * 
    * @example
-   * xxx Street, No. xxx
+   * No. xxx, xxx Street
    */
   address?: string;
   /**
    * @remarks
-   * The agreement status code.
+   * The code of the agreement status.
    * 
    * @example
    * ACTIVE_PERIOD
@@ -24,12 +24,12 @@ export class GetSubPartnerListResponseBodySubPartnerList extends $dara.Model {
    * The description of the agreement status.
    * 
    * @example
-   * Effective period
+   * Active period
    */
   agreementStatusDesc?: string;
   /**
    * @remarks
-   * The city of the registered address.
+   * The city where the sub-partner is registered.
    * 
    * @example
    * Hangzhou
@@ -37,10 +37,10 @@ export class GetSubPartnerListResponseBodySubPartnerList extends $dara.Model {
   city?: string;
   /**
    * @remarks
-   * The name of the secondary distributor.
+   * The name of the sub-partner.
    * 
    * @example
-   * xxx Co., Ltd.
+   * xxx Co., Ltd
    */
   companyName?: string;
   /**
@@ -53,7 +53,7 @@ export class GetSubPartnerListResponseBodySubPartnerList extends $dara.Model {
   contact?: string;
   /**
    * @remarks
-   * The district or county of the registered address.
+   * The district where the sub-partner is registered.
    * 
    * @example
    * Xihu District
@@ -61,7 +61,7 @@ export class GetSubPartnerListResponseBodySubPartnerList extends $dara.Model {
   district?: string;
   /**
    * @remarks
-   * The time when the secondary distributor first joined.
+   * The time when the sub-partner was initially onboarded.
    * 
    * @example
    * 2000-01-01
@@ -69,15 +69,15 @@ export class GetSubPartnerListResponseBodySubPartnerList extends $dara.Model {
   joinTime?: string;
   /**
    * @remarks
-   * The name of the primary account of the secondary distributor.
+   * The name of the main account of the sub-partner.
    * 
    * @example
-   * Primary account of xxxxxx Co., Ltd.
+   * xxxxxx Co., Ltd. main account
    */
   masterAccount?: string;
   /**
    * @remarks
-   * The UID of the primary account of the secondary distributor.
+   * The UID of the main account of the sub-partner.
    * 
    * @example
    * 123456
@@ -85,7 +85,7 @@ export class GetSubPartnerListResponseBodySubPartnerList extends $dara.Model {
   masterUid?: string;
   /**
    * @remarks
-   * The PID of the secondary distributor.
+   * The PID of the sub-partner.
    * 
    * @example
    * P123456
@@ -93,7 +93,7 @@ export class GetSubPartnerListResponseBodySubPartnerList extends $dara.Model {
   pid?: string;
   /**
    * @remarks
-   * The province of the registered address.
+   * The province where the sub-partner is registered.
    * 
    * @example
    * Zhejiang Province
@@ -145,7 +145,7 @@ export class GetSubPartnerListResponseBodySubPartnerList extends $dara.Model {
 export class GetSubPartnerListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The message returned.
+   * The returned message.
    * 
    * @example
    * Success
@@ -161,7 +161,7 @@ export class GetSubPartnerListResponseBody extends $dara.Model {
   pageNo?: string;
   /**
    * @remarks
-   * The number of secondary distributors returned per page. Maximum value: 100.
+   * The number of sub-partners returned on each page. Maximum value: 100.
    * 
    * This parameter is required.
    * 
@@ -171,7 +171,7 @@ export class GetSubPartnerListResponseBody extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 9C14ADFE-DF0A-54D4-8BD5-45D0839246B4
@@ -179,7 +179,7 @@ export class GetSubPartnerListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of secondary distributors.
+   * The list of sub-partners.
    */
   subPartnerList?: GetSubPartnerListResponseBodySubPartnerList[];
   /**
@@ -192,7 +192,7 @@ export class GetSubPartnerListResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries that match the query conditions.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 10

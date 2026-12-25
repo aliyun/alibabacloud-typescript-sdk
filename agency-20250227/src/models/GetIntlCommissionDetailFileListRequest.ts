@@ -45,7 +45,7 @@ export class GetIntlCommissionDetailFileListRequest extends $dara.Model {
   ossBucketName?: string;
   /**
    * @remarks
-   * The endpoint of the OSS bucket used for file sharing.
+   * The endpoint of the Object Storage Service (OSS) bucket for file sharing.
    * 
    * This parameter is required.
    * 
@@ -55,7 +55,7 @@ export class GetIntlCommissionDetailFileListRequest extends $dara.Model {
   ossEndpoint?: string;
   /**
    * @remarks
-   * The region where the current OSS bucket is located.
+   * The region of the current OSS bucket.
    * 
    * This parameter is required.
    * 
@@ -65,7 +65,7 @@ export class GetIntlCommissionDetailFileListRequest extends $dara.Model {
   ossRegion?: string;
   /**
    * @remarks
-   * The STS token used to upload files to OSS.
+   * The Security Token Service (STS) token used to upload files to OSS.
    * 
    * This parameter is required.
    * 

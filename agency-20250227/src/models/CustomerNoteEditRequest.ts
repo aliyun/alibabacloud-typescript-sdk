@@ -16,7 +16,7 @@ export class CustomerNoteEditRequest extends $dara.Model {
    * The name of the contact.
    * 
    * @example
-   * John Smith
+   * John Doe
    */
   contactName?: string;
   /**
@@ -29,7 +29,7 @@ export class CustomerNoteEditRequest extends $dara.Model {
   noteContent?: string;
   /**
    * @remarks
-   * The ID of the note. This parameter is required.
+   * The ID of the note.
    * 
    * @example
    * 1629862

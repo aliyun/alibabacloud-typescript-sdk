@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCustomerBasicDetailResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The association date. The value is a millisecond timestamp. This parameter has a value only for strong associations.
+   * The association date. The value is a millisecond timestamp and is returned only for strong associations.
    * 
    * @example
    * 1727789348000
@@ -29,7 +29,7 @@ export class GetCustomerBasicDetailResponseBodyData extends $dara.Model {
   customerAccount?: string;
   /**
    * @remarks
-   * The customer classification. Valid values: 1: Domestic channel. 2: Partner customer. 3: Associated customer after public pool open reporting. 4: International customer. 5: Domestic direct sales. 6: Telesales. 7: Other. 8: Public pool.
+   * The customer classification. Valid values: 1: Domestic channel. 2: Partner customer. 3: Customer associated after public pool open reporting. 4: International customer. 5: Domestic direct sales. 6: Telesales. 7: Other. 8: Public pool.
    * 
    * @example
    * 2
@@ -45,7 +45,7 @@ export class GetCustomerBasicDetailResponseBodyData extends $dara.Model {
   customerPk?: number;
   /**
    * @remarks
-   * The transaction mode. Valid values: 1: Domestic agency. 2: Domestic payment delegation. This parameter has a value only for strong associations.
+   * The transaction mode. Valid values: 1: Domestic agency. 2: Domestic payment delegation. This parameter is returned only for strong associations.
    * 
    * @example
    * 1
@@ -61,7 +61,7 @@ export class GetCustomerBasicDetailResponseBodyData extends $dara.Model {
   email?: string;
   /**
    * @remarks
-   * The global consumption tag. Valid values: Top customer, Key customer, Mid-tier customer, and Other customer. This parameter has a value only for cloud associations.
+   * The global consumption tag. Valid values: Top customer, Key customer, Mid-tier customer, and Other customer. This parameter is returned only for cloud associations.
    * 
    * @example
    * Top customer
@@ -69,7 +69,7 @@ export class GetCustomerBasicDetailResponseBodyData extends $dara.Model {
   globalConsumptionTag?: string;
   /**
    * @remarks
-   * The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter has a value only for MaaS associations.
+   * The MaaS consumption tag. Valid values: MaaS key customer and MaaS other customer. This parameter is returned only for MaaS associations.
    * 
    * @example
    * MaaS key customer
@@ -77,7 +77,7 @@ export class GetCustomerBasicDetailResponseBodyData extends $dara.Model {
   maasConsumptionTag?: string;
   /**
    * @remarks
-   * The payment delegation notification status. Valid values: 0: Not pushed. 1: Pending to take effect. 2: In effect. 3: Voided. This parameter has a value only for cloud associations.
+   * The payment delegation notification status. Valid values: 0: Not pushed. 1: Pending effectiveness. 2: Effective. 3: Voided. This parameter is returned only for cloud associations.
    * 
    * @example
    * 2
@@ -101,7 +101,7 @@ export class GetCustomerBasicDetailResponseBodyData extends $dara.Model {
   realName?: string;
   /**
    * @remarks
-   * The remark.
+   * The remark. This field is not exposed externally.
    * 
    * @example
    * Key follow-up customer
@@ -109,7 +109,7 @@ export class GetCustomerBasicDetailResponseBodyData extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The report type. For cloud associations, valid values: 1: Purely new. 2: Public pool without consumption. 3: Opportunity report. 4: Public pool with consumption. For MaaS associations, valid values: 1: Purely new. 2: Existing account customer.
+   * The report type. Valid values for cloud association: 1: Purely new. 2: Public pool without consumption. 3: Opportunity report. 4: Public pool with consumption. Valid values for MaaS association: 1: Purely new. 2: Existing account customer.
    * 
    * @example
    * 1

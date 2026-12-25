@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetIntlCommissionDetailFileListResponseBodyDataFileList extends $dara.Model {
   /**
    * @remarks
-   * The push status of the file to OSS. Valid values: Initialized, Processing, Succeeded, Failed.
+   * The push status of the OSS file. Valid values: Initialized, Processing, Succeeded, and Failed.
    * 
    * @example
    * PROCESSING

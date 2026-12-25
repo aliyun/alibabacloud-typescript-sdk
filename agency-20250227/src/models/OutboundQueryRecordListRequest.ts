@@ -68,7 +68,7 @@ export class OutboundQueryRecordListRequest extends $dara.Model {
   leadName?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1.
+   * The page number, starting from 1.
    * 
    * This parameter is required.
    * 
@@ -78,7 +78,7 @@ export class OutboundQueryRecordListRequest extends $dara.Model {
   pageNum?: number;
   /**
    * @remarks
-   * The number of entries per page. Minimum value: 1. Maximum value: 100. Default value: 50.
+   * The number of entries per page. Valid values: 1 to 100. Default value: 50.
    * 
    * This parameter is required.
    * 
@@ -96,7 +96,7 @@ export class OutboundQueryRecordListRequest extends $dara.Model {
   phoneLast4?: string;
   /**
    * @remarks
-   * The field used for sorting. Valid value: callStartTime.
+   * The field by which to sort. Valid value: callStartTime.
    * 
    * @example
    * callStartTime
@@ -104,7 +104,9 @@ export class OutboundQueryRecordListRequest extends $dara.Model {
   sortField?: string;
   /**
    * @remarks
-   * The sort order. Valid values: asc, desc.
+   * The sort order. Valid values:
+   * - asc: Ascending order.
+   * - desc: Descending order.
    * 
    * @example
    * desc
@@ -112,7 +114,7 @@ export class OutboundQueryRecordListRequest extends $dara.Model {
   sortOrder?: string;
   /**
    * @remarks
-   * The UID of the partner whose records you want to view. This parameter takes effect only when called by a primary account and must be consistent with the partner to which the caller belongs. Otherwise, the query is performed based on the caller identity.
+   * The UID of the partner to view. This parameter takes effect only when called by a primary account and must match the partner to which the caller belongs. Otherwise, the query is performed based on the caller\"s own identity.
    * 
    * @example
    * 1234567890123456
@@ -120,7 +122,7 @@ export class OutboundQueryRecordListRequest extends $dara.Model {
   viewPartnerUid?: number;
   /**
    * @remarks
-   * The UID of the RAM user whose records you want to view. This parameter takes effect only when called by a RAM user and must be consistent with the caller. Otherwise, the query is performed based on the caller identity.
+   * The UID of the RAM user to view. This parameter takes effect only when called by a RAM user and must match the caller\"s own UID. Otherwise, the query is performed based on the caller\"s own identity.
    * 
    * @example
    * 1234567890123456

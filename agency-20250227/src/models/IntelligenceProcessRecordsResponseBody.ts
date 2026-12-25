@@ -5,14 +5,6 @@ import * as $dara from '@darabonba/typescript';
 export class IntelligenceProcessRecordsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The outbound call summary.
-   * 
-   * @example
-   * {"Conversation script":"Opening greeting, stating partner identity, and ending with an apology","Customer interest":{"Interest":"None","Explicitly rejected":"No"},"Cloud resource status":"Not mentioned","Contact information":{"Provided":"No","Contact information":"None"},"Next action":{"Mentioned":"No","Follow-up measures":"None"}}
-   */
-  callSummary?: string;
-  /**
-   * @remarks
    * The feedback information.
    * 
    * @example
@@ -29,13 +21,13 @@ export class IntelligenceProcessRecordsResponseBodyData extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The reason for no interest.
+   * The reason for no intention.
    */
   noIntentionReason?: string;
   /**
    * @remarks
    * The operator.
-   * - If the operation is performed by the Alibaba Cloud account, the value is the UID of the Alibaba Cloud account.
+   * - If the operation is performed by the primary account, the value is the UID of the primary account.
    * - If the operation is performed by an employee account, the value is the UID of the employee account.
    * 
    * @example
@@ -45,7 +37,7 @@ export class IntelligenceProcessRecordsResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The name of the operator.
-   * - If the operation is performed by the Alibaba Cloud account, the value is the logon name of the Alibaba Cloud account.
+   * - If the operation is performed by the primary account, the value is the logon name of the primary account.
    * - If the operation is performed by an employee account, the value is the logon name of the employee account.
    * 
    * @example
@@ -55,8 +47,8 @@ export class IntelligenceProcessRecordsResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The record type. Valid values:
-   * - create: Creation.
-   * - update: Update.
+   * - create: creation
+   * - update: update
    * 
    * @example
    * create
@@ -80,7 +72,6 @@ export class IntelligenceProcessRecordsResponseBodyData extends $dara.Model {
   statusBefore?: number;
   static names(): { [key: string]: string } {
     return {
-      callSummary: 'CallSummary',
       feedbackInfo: 'FeedbackInfo',
       gmtCreate: 'GmtCreate',
       noIntentionReason: 'NoIntentionReason',
@@ -94,7 +85,6 @@ export class IntelligenceProcessRecordsResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
-      callSummary: 'string',
       feedbackInfo: 'string',
       gmtCreate: 'string',
       noIntentionReason: 'string',
@@ -118,7 +108,7 @@ export class IntelligenceProcessRecordsResponseBodyData extends $dara.Model {
 export class IntelligenceProcessRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed access denial information returned when the RAM user lacks permissions.
+   * The details of the access denial when RAM permissions are insufficient.
    * 
    * @example
    * None

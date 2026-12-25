@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CustomerNoteEditResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial. This parameter is returned by the POP API operation when the RAM user does not have the required permissions.
+   * The details of the access denial. This parameter is returned when the RAM user does not have the required permissions.
    * 
    * @example
    * {}
@@ -21,7 +21,7 @@ export class CustomerNoteEditResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code returned by the POP API operation.
+   * The HTTP status code returned by the POP API.
    * 
    * @example
    * 200
@@ -29,7 +29,7 @@ export class CustomerNoteEditResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned by the API operation.
+   * The message returned by the API.
    * 
    * @example
    * Success
@@ -37,7 +37,7 @@ export class CustomerNoteEditResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The message. This parameter is the same as Message.
+   * The message.
    * 
    * @example
    * Success

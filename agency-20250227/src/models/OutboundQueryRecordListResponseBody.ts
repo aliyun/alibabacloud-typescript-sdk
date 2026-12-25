@@ -5,22 +5,6 @@ import * as $dara from '@darabonba/typescript';
 export class OutboundQueryRecordListResponseBodyDataData extends $dara.Model {
   /**
    * @remarks
-   * The content of the ASR transcript.
-   * 
-   * @example
-   * The customer expressed a purchase intention recently..
-   */
-  asrText?: string;
-  /**
-   * @remarks
-   * The display content of the ASR transcript. It is a JSON array string concatenated sentence by sentence according to the speaker, such as ["Partner: xxx", "Customer: yyy"].
-   * 
-   * @example
-   * ["Partner: Hello, is this Example Technology Co., Ltd.?", "Customer: Yes, please go ahead."]
-   */
-  asrTextShow?: string;
-  /**
-   * @remarks
    * The duration of the call, in seconds.
    * 
    * @example
@@ -76,7 +60,7 @@ export class OutboundQueryRecordListResponseBodyDataData extends $dara.Model {
   callerName?: string;
   /**
    * @remarks
-   * The name of the contact. The name is masked by retaining the first character and replacing the remaining characters with asterisks (*).
+   * The name of the contact. The name is desensitized by retaining the first character and replacing the remaining characters with asterisks (*).
    * 
    * @example
    * Z*
@@ -84,7 +68,7 @@ export class OutboundQueryRecordListResponseBodyDataData extends $dara.Model {
   contactName?: string;
   /**
    * @remarks
-   * The contact phone number. The phone number is masked by retaining only the last four digits.
+   * The contact phone number. The number is desensitized by retaining only the last four digits.
    * 
    * @example
    * ****8000
@@ -100,7 +84,7 @@ export class OutboundQueryRecordListResponseBodyDataData extends $dara.Model {
   ctiId?: string;
   /**
    * @remarks
-   * The name of the customer account. The name is masked by retaining only the last four characters.
+   * The name of the customer account. The name is desensitized by retaining only the last four characters.
    * 
    * @example
    * **** Co., Ltd
@@ -116,7 +100,7 @@ export class OutboundQueryRecordListResponseBodyDataData extends $dara.Model {
   customerName?: string;
   /**
    * @remarks
-   * The UID of the customer. The UID is masked by retaining only the last four digits.
+   * The UID of the customer. The UID is desensitized by retaining only the last four digits.
    * 
    * @example
    * ****7890
@@ -132,42 +116,14 @@ export class OutboundQueryRecordListResponseBodyDataData extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * Indicates whether an ASR transcript is available.
-   */
-  hasAsrText?: boolean;
-  /**
-   * @remarks
-   * Indicates whether a recording is available.
-   */
-  hasRecording?: boolean;
-  /**
-   * @remarks
    * The name of the lead.
    * 
    * @example
    * Cloud server purchase intention, database upgrade requirement
    */
   leadName?: string;
-  /**
-   * @remarks
-   * The signed URL for recording playback. The URL is valid for 2 hours.
-   * 
-   * @example
-   * https://oss.example.com/record/cti-20261118-0001.wav?sign=xxx
-   */
-  recordingUrl?: string;
-  /**
-   * @remarks
-   * The summary of the call.
-   * 
-   * @example
-   * The customer has an intention to purchase cloud servers and agreed to further communicate next week
-   */
-  summary?: string;
   static names(): { [key: string]: string } {
     return {
-      asrText: 'AsrText',
-      asrTextShow: 'AsrTextShow',
       callDuration: 'CallDuration',
       callEndTime: 'CallEndTime',
       callStartTime: 'CallStartTime',
@@ -181,18 +137,12 @@ export class OutboundQueryRecordListResponseBodyDataData extends $dara.Model {
       customerName: 'CustomerName',
       customerUid: 'CustomerUid',
       gmtCreate: 'GmtCreate',
-      hasAsrText: 'HasAsrText',
-      hasRecording: 'HasRecording',
       leadName: 'LeadName',
-      recordingUrl: 'RecordingUrl',
-      summary: 'Summary',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
-      asrText: 'string',
-      asrTextShow: 'string',
       callDuration: 'number',
       callEndTime: 'string',
       callStartTime: 'string',
@@ -206,11 +156,7 @@ export class OutboundQueryRecordListResponseBodyDataData extends $dara.Model {
       customerName: 'string',
       customerUid: 'string',
       gmtCreate: 'string',
-      hasAsrText: 'boolean',
-      hasRecording: 'boolean',
       leadName: 'string',
-      recordingUrl: 'string',
-      summary: 'string',
     };
   }
 
@@ -276,7 +222,7 @@ export class OutboundQueryRecordListResponseBodyDataPageInfo extends $dara.Model
 export class OutboundQueryRecordListResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
+   * The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.
    * 
    * @example
    * {}
@@ -297,7 +243,7 @@ export class OutboundQueryRecordListResponseBodyData extends $dara.Model {
   data?: OutboundQueryRecordListResponseBodyDataData[];
   /**
    * @remarks
-   * The HTTP status code used in the response of the POP API.
+   * The HTTP status code used in the POP API response.
    * 
    * @example
    * 200
@@ -406,7 +352,7 @@ export class OutboundQueryRecordListResponseBodyData extends $dara.Model {
 export class OutboundQueryRecordListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The detailed information about access denial returned when the RAM user does not have the required permissions in the POP API response.
+   * The detailed information about access denial returned in the POP API response when the RAM user lacks permissions.
    * 
    * @example
    * {}
@@ -422,12 +368,12 @@ export class OutboundQueryRecordListResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The paginated result of outbound call records.
+   * The paginated results of outbound call records.
    */
   data?: OutboundQueryRecordListResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code used in the response of the POP API.
+   * The HTTP status code used in the POP API response.
    * 
    * @example
    * 200
