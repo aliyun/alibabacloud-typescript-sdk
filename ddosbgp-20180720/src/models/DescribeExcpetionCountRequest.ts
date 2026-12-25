@@ -9,6 +9,8 @@ export class DescribeExcpetionCountRequest extends $dara.Model {
    * 
    * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query all region IDs supported by Anti-DDoS Origin.
    * 
+   * Note: This parameter is actually required. If it is not provided, the service returns the `DDosBgp.CheckError.InvalidRegion` (HTTP 400) error.
+   * 
    * @example
    * cn-hangzhou
    */

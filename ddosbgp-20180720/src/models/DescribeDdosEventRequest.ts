@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDdosEventRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the DDoS attack events to query. The time is a UNIX timestamp in seconds.
+   * The end time of the DDoS attack events to query. The value is a UNIX timestamp. Unit: seconds.
    * 
    * This parameter is required.
    * 
@@ -15,9 +15,7 @@ export class DescribeDdosEventRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The ID of the Anti-DDoS Origin instance to query.
-   * 
-   * > You can call the [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) operation to query the IDs of all Anti-DDoS Origin instances.
+   * The ID of the Anti-DDoS Origin instance to query. Anti-DDoS Origin Enterprise instances (in the ddosbgp-cn-* format) and Anti-DDoS Origin 2.0 instances are supported. The ID of a pay-as-you-go Anti-DDoS Origin 2.0 instance is in the ddosorigin_cn-* format for the Chinese site or the ddosorigin_ntl-* format for the international site. The ID of a subscription Anti-DDoS Origin 2.0 instance is in the ddos_originpre_public_cn-* or ddos_originpre_public_intl-* format. The instance must belong to the current account. You can call the DescribeInstanceList operation to query the instance ID. This parameter is required.
    * 
    * This parameter is required.
    * 
@@ -35,7 +33,7 @@ export class DescribeDdosEventRequest extends $dara.Model {
   ip?: string;
   /**
    * @remarks
-   * The Settings for the page number of the current page during paging in a paged query.
+   * The page number of the current page.
    * 
    * This parameter is required.
    * 
@@ -45,7 +43,7 @@ export class DescribeDdosEventRequest extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The Settings for the number of DDoS attack events to return on each page during paging in a paged query.
+   * The number of DDoS attack events to return on each page.
    * 
    * This parameter is required.
    * 
@@ -75,7 +73,7 @@ export class DescribeDdosEventRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The start time of the DDoS attack events to query. The time is a UNIX timestamp in seconds.
+   * The start time of the DDoS attack events to query. The value is a UNIX timestamp. Unit: seconds.
    * 
    * This parameter is required.
    * 

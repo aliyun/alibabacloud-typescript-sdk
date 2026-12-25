@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDdosEventResponseBodyEvents extends $dara.Model {
   /**
    * @remarks
-   * The end time of the attack. The time is a UNIX timestamp in seconds.
+   * The end time of the attack. The value is a UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1637554335
@@ -21,7 +21,7 @@ export class DescribeDdosEventResponseBodyEvents extends $dara.Model {
   ip?: string;
   /**
    * @remarks
-   * The traffic volume at the start of the attack. Unit: Mbit/s.
+   * The size of the request traffic at the start of the attack. Unit: Mbit/s.
    * 
    * @example
    * 0
@@ -29,7 +29,7 @@ export class DescribeDdosEventResponseBodyEvents extends $dara.Model {
   mbps?: number;
   /**
    * @remarks
-   * The packet rate at the start of the attack. Unit: pps.
+   * The number of packets at the start of the attack. Unit: pps.
    * 
    * @example
    * 456
@@ -37,7 +37,7 @@ export class DescribeDdosEventResponseBodyEvents extends $dara.Model {
   pps?: number;
   /**
    * @remarks
-   * The end time of the attack. The time is a UNIX timestamp in seconds.
+   * The start time of the attack. The value is a UNIX timestamp. Unit: seconds.
    * 
    * @example
    * 1637554034
@@ -48,9 +48,9 @@ export class DescribeDdosEventResponseBodyEvents extends $dara.Model {
    * The current status of the attack event. Valid values:
    * 
    * - **hole_begin**: Indicates that the attacked IP address is in the blackhole filtering status.
-   * - **hole_end**: Indicates that the attacked IP address is removed from the blackhole filtering status.
-   * - **defense_begin**: Indicates that the system scrubs traffic.
-   * - **defense_end**: Indicates that the attack ends and the system scrubs traffic no more.
+   * - **hole_end**: Indicates that the attacked IP address is released from the blackhole filtering status.
+   * - **defense_begin**: Indicates that the system scrubs attack traffic.
+   * - **defense_end**: Indicates that the system has finished scrubbing attack traffic.
    * 
    * @example
    * defense_end
@@ -90,7 +90,7 @@ export class DescribeDdosEventResponseBodyEvents extends $dara.Model {
 export class DescribeDdosEventResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the DDoS attack events.
+   * The list of DDoS attack event details.
    */
   events?: DescribeDdosEventResponseBodyEvents[];
   /**

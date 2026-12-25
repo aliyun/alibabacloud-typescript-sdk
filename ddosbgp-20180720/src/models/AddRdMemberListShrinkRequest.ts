@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddRdMemberListShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of the members.
+   * The list of member accounts.
    * 
    * This parameter is required.
    */

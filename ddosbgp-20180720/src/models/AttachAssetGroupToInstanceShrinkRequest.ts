@@ -5,16 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class AttachAssetGroupToInstanceShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The information about the asset to be associated.
+   * The information about the asset groups to associate.
    * 
    * This parameter is required.
    */
   assetGroupListShrink?: string;
   /**
    * @remarks
-   * The ID of the instance to query.
+   * The ID of the purchased Anti-DDoS Origin instance with which you want to associate the asset group. The ID is prefixed with ddosbgp-cn-.
    * 
-   * > You can call the [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) operation to query the IDs of all Anti-DDoS Origin instances of paid editions.
+   * > You can call the [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) operation to query the IDs of existing instances. If no available instance is found, purchase an instance on the Anti-DDoS Origin 2.0 buy page first.
    * 
    * This parameter is required.
    * 
@@ -24,9 +24,9 @@ export class AttachAssetGroupToInstanceShrinkRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The ID of the region in which the instance resides.
+   * The region ID of the Anti-DDoS Origin instance.
    * 
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query the most recent region list.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query all region IDs supported by Anti-DDoS Origin.
    * 
    * @example
    * cn-hangzhou

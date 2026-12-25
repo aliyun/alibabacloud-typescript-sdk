@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAssetGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the asset. If the asset is a Web Application Firewall (WAF) instance, specify the ID of the WAF instance.
+   * The name of the asset group. For WAF, this parameter specifies the WAF instance ID.
    * 
    * @example
    * waf_v2_public_cn-lbj382l****
@@ -13,7 +13,23 @@ export class DescribeAssetGroupRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The region ID of the asset.
+   * The page number.
+   * 
+   * @example
+   * 1
+   */
+  pageNo?: number;
+  /**
+   * @remarks
+   * The number of entries to return on each page.
+   * 
+   * @example
+   * 10
+   */
+  pageSize?: number;
+  /**
+   * @remarks
+   * The region ID of the asset instance.
    * 
    * This parameter is required.
    * 
@@ -23,9 +39,9 @@ export class DescribeAssetGroupRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The ID of the region in which the instance resides.
+   * The region ID of the Anti-DDoS Origin instance.
    * 
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query the most recent region list.
+   * > You can call [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) to query all region IDs supported by Anti-DDoS Origin.
    * 
    * @example
    * cn-hangzhou
@@ -33,11 +49,9 @@ export class DescribeAssetGroupRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The type of the asset. Valid values:
-   * 
-   * - **waf**: WAF instance
-   * 
-   * - **ga**: Global Accelerator (GA) instance
+   * The type of the asset group. Valid values:
+   * - **waf**: WAF assets.
+   * - **ga**: Global Accelerator (GA) assets.
    * 
    * This parameter is required.
    * 
@@ -48,6 +62,8 @@ export class DescribeAssetGroupRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       name: 'Name',
+      pageNo: 'PageNo',
+      pageSize: 'PageSize',
       region: 'Region',
       regionId: 'RegionId',
       type: 'Type',
@@ -57,6 +73,8 @@ export class DescribeAssetGroupRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       name: 'string',
+      pageNo: 'number',
+      pageSize: 'number',
       region: 'string',
       regionId: 'string',
       type: 'string',

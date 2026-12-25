@@ -29,7 +29,7 @@ export class DescribeNetworkLayerInterceptsResponseBodyInterceptionRecords exten
   interceptAction?: string;
   /**
    * @remarks
-   * The number of interceptions within the specified time range.
+   * The number of interceptions between the start time and the end time.
    * 
    * @example
    * 1
@@ -37,8 +37,8 @@ export class DescribeNetworkLayerInterceptsResponseBodyInterceptionRecords exten
   interceptCount?: number;
   /**
    * @remarks
-   * The interception end time.
-   *  > The value is a Unix/POSIX timestamp. Unit: seconds.
+   * The end time of the interception.
+   * > The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1778830500
@@ -54,8 +54,8 @@ export class DescribeNetworkLayerInterceptsResponseBodyInterceptionRecords exten
   interceptModule?: string;
   /**
    * @remarks
-   * The interception start time.
-   * > The value is a Unix/POSIX timestamp. Unit: seconds.
+   * The start time of the interception.
+   * > The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1778830500
@@ -71,7 +71,7 @@ export class DescribeNetworkLayerInterceptsResponseBodyInterceptionRecords exten
   networkProtocol?: string;
   /**
    * @remarks
-   * The network protocol number. This is a standard network protocol number.
+   * The standard network protocol number.
    * 
    * @example
    * 6
@@ -145,7 +145,7 @@ export class DescribeNetworkLayerInterceptsResponseBody extends $dara.Model {
   interceptionRecordCount?: number;
   /**
    * @remarks
-   * The interception record details.
+   * The details of the interception records.
    */
   interceptionRecords?: DescribeNetworkLayerInterceptsResponseBodyInterceptionRecords[];
   /**
@@ -158,7 +158,7 @@ export class DescribeNetworkLayerInterceptsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of interception log entries that match the current filter conditions.
+   * The total number of interception logs that meet the current filter conditions.
    * 
    * @example
    * 17

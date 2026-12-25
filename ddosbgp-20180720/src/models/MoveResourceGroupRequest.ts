@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MoveResourceGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the resource group to which you want to move the cloud resource instance.
+   * The ID of the resource group to which you want to move the cloud resource instance. You can call the ListResourceGroups operation of Resource Management to query the resource groups under the current account and obtain the resource group ID. Anti-DDoS Origin does not provide an operation to query resource groups.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class MoveResourceGroupRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The ID of the cloud resource instance whose resource group you want to modify.
+   * The ID of the cloud resource instance whose resource group you want to change.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class MoveResourceGroupRequest extends $dara.Model {
   resourceId?: string;
   /**
    * @remarks
-   * The region to which the resource belongs.
+   * The region where the resource resides.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class MoveResourceGroupRequest extends $dara.Model {
   resourceRegionId?: string;
   /**
    * @remarks
-   * The type of the cloud resource whose resource group you want to modify. Valid values: **instance**.
+   * The type of the cloud resource whose resource group you want to change. Valid values: **instance**.
    * 
    * This parameter is required.
    * 

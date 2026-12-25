@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstanceListResponseBodyInstanceListAutoProtectCondition extends $dara.Model {
   /**
    * @remarks
-   * The events on which automatic binding is based.
+   * The events based on which automatic association is triggered.
    */
   events?: string[];
   static names(): { [key: string]: string } {
@@ -35,15 +35,23 @@ export class DescribeInstanceListResponseBodyInstanceListAutoProtectCondition ex
 export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
   /**
    * @remarks
-   * The automatic binding condition.
+   * Specifies whether the instance is an Agentic instance.
+   * 
+   * @example
+   * 2
+   */
+  agenticSpec?: number;
+  /**
+   * @remarks
+   * The conditions for automatic association.
    */
   autoProtectCondition?: DescribeInstanceListResponseBodyInstanceListAutoProtectCondition;
   /**
    * @remarks
-   * Indicates whether auto-renewal is enabled for the instance. Valid values:
+   * Specifies whether auto-renewal is enabled for the instance. Valid values:
    * 
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: enabled.
+   * - **false**: disabled.
    * 
    * @example
    * false
@@ -51,9 +59,9 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
   autoRenewal?: boolean;
   /**
    * @remarks
-   * The number of IP addresses that are in blackhole filtering status among the assets that are assigned public IP addresses protected by the instance.
+   * The number of assets that are assigned public IP addresses and protected by the instance that are in the blackhole filtering status.
    * 
-   * > You can invoke [DeleteBlackhole](https://help.aliyun.com/document_detail/118692.html) to deactivate blackhole filtering for a single protected IP address.
+   * > You can invoke the [DeleteBlackhole](https://help.aliyun.com/document_detail/118692.html) operation to deactivate the blackhole filtering status for a single protected IP address.
    * 
    * @example
    * 0
@@ -61,10 +69,10 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
   blackholdingCount?: string;
   /**
    * @remarks
-   * The commodity type of the instance.
+   * The commodity type of the instance. Valid values:
    * 
-   * - **ddos_ddosorigin_public_cn**: Anti-DDoS Origin 2.0 (Pay-as-you-go) China site.
-   * - **ddos_ddosorigin_public_intl**: Anti-DDoS Origin 2.0 (Pay-as-you-go) International site.
+   * - **ddos_ddosorigin_public_cn**: Anti-DDoS Origin 2.0 (Pay-as-you-go) on the Alibaba Cloud China site.
+   * - **ddos_ddosorigin_public_intl**: Anti-DDoS Origin 2.0 (Pay-as-you-go) on the Alibaba Cloud International site.
    * 
    * @example
    * ddos_ddosorigin_public_cn
@@ -72,12 +80,12 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
   commodityType?: string;
   /**
    * @remarks
-   * The asset overwrite type of the instance.
+   * The Asset overwrite type of the instance. Valid values:
    * 
-   * - **1**: Supports assets that are assigned public IP addresses in multiple regions globally.
-   * - **2**: Supports assets that are assigned public IP addresses in multiple regions in the Chinese mainland.
-   * - **3**: Supports assets that are assigned public IP addresses in multiple regions outside the Chinese mainland.
-   * - **4**: Supports assets that are assigned public IP addresses in a single region globally.
+   * - **1**: assets that are assigned public IP addresses across multiple regions worldwide.
+   * - **2**: assets that are assigned public IP addresses across multiple regions in the Chinese mainland.
+   * - **3**: assets that are assigned public IP addresses across multiple regions outside the Chinese mainland.
+   * - **4**: assets that are assigned public IP addresses in a single region worldwide.
    * 
    * @example
    * 1
@@ -87,8 +95,8 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
    * @remarks
    * The overdue payment status. Valid values:
    * 
-   * - **0**: No overdue payment.
-   * - **1**: Overdue payment.
+   * - **0**: no overdue payments.
+   * - **1**: overdue payment.
    * 
    * @example
    * 0
@@ -96,7 +104,7 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
   debtStatus?: number;
   /**
    * @remarks
-   * The expiration time of the instance. The value is a UNIX timestamp. Unit: milliseconds.
+   * The expiration time of the instance. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1640275200000
@@ -104,7 +112,7 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
   expireTime?: number;
   /**
    * @remarks
-   * The purchase time of the instance. The value is a UNIX timestamp. Unit: milliseconds.
+   * The purchase time of the instance. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1592886047000
@@ -120,10 +128,10 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The mitigation plan type of the instance. Valid values:
+   * The protection plan type of the instance. Valid values:
    * 
-   * - **0**: Professional.
-   * - **1**: Enterprise.
+   * - **0**: Professional Edition.
+   * - **1**: Enterprise Edition.
    * 
    * @example
    * 1
@@ -133,8 +141,8 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
    * @remarks
    * The protocol type of the IP assets protected by the instance. Valid values:
    * 
-   * - **IPv4**: IPv4 protocol.
-   * - **IPv6**: IPv6 protocol.
+   * - **IPv4**: IPv4.
+   * - **IPv6**: IPv6.
    * 
    * @example
    * IPv4
@@ -142,20 +150,20 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
   ipType?: string;
   /**
    * @remarks
-   * The full logs property.
+   * The properties of full logs.
    * 
    * @example
-   * {\\"mitigationAnalysis\\":\\"on\\",\\"mitigationAnalysisCapacity\\":1,\\"ttl\\":180}
+   * {\"mitigationAnalysis\":\"on\",\"mitigationAnalysisCapacity\":1,\"ttl\":180}
    */
   logExt?: string;
   /**
    * @remarks
-   * The type of the cloud service associated with the instance. This parameter is not returned by default. It is returned only when the Anti-DDoS Origin instance is created by another cloud service, with the corresponding cloud service code.
+   * The type of the cloud service associated with the instance. By default, this parameter is not returned. This parameter is returned only when the Anti-DDoS Origin instance is created by using another cloud service. In this case, the code of the cloud service is returned.
    * 
    * Valid values:
    * 
-   * - **gamebox**: The Anti-DDoS Origin instance is created by Game Security Box.
-   * - **eip**: The Anti-DDoS Origin instance is created by an EIP with Anti-DDoS (Enhanced) enabled.
+   * - **gamebox**: The Anti-DDoS Origin instance is created by using the Game Security Box service.
+   * - **eip**: The Anti-DDoS Origin instance is created by using an Elastic IP Address (EIP) with Anti-DDoS (Enhanced) enabled.
    * 
    * @example
    * gamebox
@@ -171,7 +179,7 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-aek3ccjxxxxx
@@ -181,9 +189,9 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
    * @remarks
    * The status of the instance. Valid values:
    * 
-   * - **1**: Normal.
-   * - **2**: Expired.
-   * - **3**: Released.
+   * - **1**: normal.
+   * - **2**: expired.
+   * - **3**: released.
    * 
    * @example
    * 1
@@ -191,6 +199,7 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
   status?: string;
   static names(): { [key: string]: string } {
     return {
+      agenticSpec: 'AgenticSpec',
       autoProtectCondition: 'AutoProtectCondition',
       autoRenewal: 'AutoRenewal',
       blackholdingCount: 'BlackholdingCount',
@@ -212,6 +221,7 @@ export class DescribeInstanceListResponseBodyInstanceList extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      agenticSpec: 'number',
       autoProtectCondition: DescribeInstanceListResponseBodyInstanceListAutoProtectCondition,
       autoRenewal: 'boolean',
       blackholdingCount: 'string',

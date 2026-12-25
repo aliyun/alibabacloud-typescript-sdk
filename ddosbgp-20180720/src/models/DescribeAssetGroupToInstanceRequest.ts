@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAssetGroupToInstanceRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the instance to query.
+   * The ID of the Anti-DDoS Origin instance to query.
    * 
-   * > You can call the [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) operation to query the IDs of all Anti-DDoS Origin instances of paid editions.
+   * > You can call [DescribeInstanceList](https://help.aliyun.com/document_detail/118698.html) to query the IDs of all Anti-DDoS Origin instances.
    * 
    * @example
    * ddosbgp-cn-7212zaa5v***
@@ -15,7 +15,7 @@ export class DescribeAssetGroupToInstanceRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The UID of the member to which the asset belongs.
+   * The UID of the member accounts to which the asset group belongs.
    * 
    * @example
    * 170858869679****
@@ -23,7 +23,7 @@ export class DescribeAssetGroupToInstanceRequest extends $dara.Model {
   memberUid?: string;
   /**
    * @remarks
-   * The ID of the asset. If the asset is a Web Application Firewall (WAF) instance, specify the ID of the WAF instance.
+   * The name of the asset group. For WAF, this refers to the WAF instance ID.
    * 
    * @example
    * waf_v2_public_cn-lbj382l****
@@ -31,7 +31,23 @@ export class DescribeAssetGroupToInstanceRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The region ID of the asset.
+   * The page number.
+   * 
+   * @example
+   * 1
+   */
+  pageNo?: number;
+  /**
+   * @remarks
+   * The number of records per page.
+   * 
+   * @example
+   * 10
+   */
+  pageSize?: number;
+  /**
+   * @remarks
+   * The region ID of the asset instance.
    * 
    * @example
    * cn-hangzhou
@@ -39,9 +55,9 @@ export class DescribeAssetGroupToInstanceRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The ID of the region in which the instance resides.
+   * The region ID of the Anti-DDoS Origin instance.
    * 
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) operation to query the most recent region list.
+   * > You can call [DescribeRegions](https://help.aliyun.com/document_detail/118703.html) to query all region IDs supported by Anti-DDoS Origin.
    * 
    * @example
    * cn-hangzhou
@@ -49,11 +65,9 @@ export class DescribeAssetGroupToInstanceRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The type of the asset. Valid values:
-   * 
-   * - **waf**: WAF instance
-   * 
-   * - **ga**: Global Accelerator (GA) instance
+   * The type of the asset group. Valid values:
+   * - **waf**: WAF assets
+   * - **ga**: GA assets
    * 
    * @example
    * waf
@@ -64,6 +78,8 @@ export class DescribeAssetGroupToInstanceRequest extends $dara.Model {
       instanceId: 'InstanceId',
       memberUid: 'MemberUid',
       name: 'Name',
+      pageNo: 'PageNo',
+      pageSize: 'PageSize',
       region: 'Region',
       regionId: 'RegionId',
       type: 'Type',
@@ -75,6 +91,8 @@ export class DescribeAssetGroupToInstanceRequest extends $dara.Model {
       instanceId: 'string',
       memberUid: 'string',
       name: 'string',
+      pageNo: 'number',
+      pageSize: 'number',
       region: 'string',
       regionId: 'string',
       type: 'string',

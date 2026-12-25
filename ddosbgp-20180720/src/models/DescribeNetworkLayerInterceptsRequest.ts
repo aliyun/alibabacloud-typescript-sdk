@@ -21,7 +21,7 @@ export class DescribeNetworkLayerInterceptsRequest extends $dara.Model {
   destinationPort?: number;
   /**
    * @remarks
-   * The end time of the DDoS attack event to query. The value is a UNIX timestamp. Unit: seconds.
+   * The end time of the DDoS attack event to query. The value is a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 
@@ -57,7 +57,7 @@ export class DescribeNetworkLayerInterceptsRequest extends $dara.Model {
   networkProtocol?: string;
   /**
    * @remarks
-   * The page number.
+   * The pagination information.
    * 
    * @example
    * 1
@@ -65,7 +65,7 @@ export class DescribeNetworkLayerInterceptsRequest extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The number of interception log entries per page in a paged query.
+   * Settings for the number of interception logs to return on each page during a paged query. This parameter is used for paging.
    * 
    * @example
    * 10
@@ -73,7 +73,7 @@ export class DescribeNetworkLayerInterceptsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The network protocol number. This is a standard network protocol number.
+   * The standard network protocol number.
    * 
    * @example
    * 6
@@ -97,7 +97,7 @@ export class DescribeNetworkLayerInterceptsRequest extends $dara.Model {
   srcIp?: string;
   /**
    * @remarks
-   * The start time of the DDoS attack event to query. The value is a UNIX timestamp. Unit: seconds.
+   * The start time of the DDoS attack event to query. The value is a UNIX timestamp in seconds.
    * 
    * This parameter is required.
    * 

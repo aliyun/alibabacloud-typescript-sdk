@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeExcpetionCountResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of abnormal IP addresses (such as those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as a cloud server ECS instance, a Server Load Balancer (SLB) instance, and an elastic IP address (EIP)).
+   * The number of abnormal IP addresses (for example, those in the Black Hole Activated state) among protected assets that are assigned public IP addresses (such as cloud server ECS instances, Server Load Balancer (SLB) instances, and Elastic IP Address (EIP) instances).
    * 
    * @example
    * 0
