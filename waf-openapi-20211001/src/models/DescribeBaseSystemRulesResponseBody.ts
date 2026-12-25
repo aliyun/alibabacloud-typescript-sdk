@@ -5,6 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBaseSystemRulesResponseBodyRules extends $dara.Model {
   /**
    * @remarks
+   * The system rule category. Valid values:
+   * - **request** (default): Inbound rules.
+   * - **full_transaction**: Bidirectional rules.
+   * 
+   * @example
+   * request
+   */
+  category?: string;
+  /**
+   * @remarks
    * The CVE ID of the vulnerability associated with the system rule.
    * 
    * @example
@@ -114,6 +124,7 @@ export class DescribeBaseSystemRulesResponseBodyRules extends $dara.Model {
   updateTime?: number;
   static names(): { [key: string]: string } {
     return {
+      category: 'Category',
       cveId: 'CveId',
       description: 'Description',
       detectType: 'DetectType',
@@ -128,6 +139,7 @@ export class DescribeBaseSystemRulesResponseBodyRules extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      category: 'string',
       cveId: 'string',
       description: 'string',
       detectType: 'string',

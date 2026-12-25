@@ -5,6 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBaseSystemRulesRequest extends $dara.Model {
   /**
    * @remarks
+   * The system rule category. Valid values:
+   * - **request** (default): Inbound rules.
+   * - **full_transaction**: Bidirectional rules.
+   * 
+   * @example
+   * request
+   */
+  category?: string;
+  /**
+   * @remarks
    * The detection module. Valid values:
    * - **sqli**: SQL injection.
    * - **xss**: cross-site scripting (XSS).
@@ -166,6 +176,7 @@ export class DescribeBaseSystemRulesRequest extends $dara.Model {
   templateId?: number;
   static names(): { [key: string]: string } {
     return {
+      category: 'Category',
       detectType: 'DetectType',
       instanceId: 'InstanceId',
       lang: 'Lang',
@@ -185,6 +196,7 @@ export class DescribeBaseSystemRulesRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      category: 'string',
       detectType: 'string',
       instanceId: 'string',
       lang: 'string',

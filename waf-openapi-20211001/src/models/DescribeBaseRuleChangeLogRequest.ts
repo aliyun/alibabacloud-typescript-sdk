@@ -5,6 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBaseRuleChangeLogRequest extends $dara.Model {
   /**
    * @remarks
+   * The system rule category. Valid values:
+   * - **request** (default): inbound rules
+   * - **full_transaction**: bidirectional rules
+   * 
+   * @example
+   * request
+   */
+  category?: string;
+  /**
+   * @remarks
    * The ID of the WAF instance.
    * 
    * > You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the ID of the WAF instance.
@@ -64,6 +74,7 @@ export class DescribeBaseRuleChangeLogRequest extends $dara.Model {
   resourceManagerResourceGroupId?: string;
   static names(): { [key: string]: string } {
     return {
+      category: 'Category',
       instanceId: 'InstanceId',
       lang: 'Lang',
       pageNumber: 'PageNumber',
@@ -75,6 +86,7 @@ export class DescribeBaseRuleChangeLogRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      category: 'string',
       instanceId: 'string',
       lang: 'string',
       pageNumber: 'number',

@@ -5139,6 +5139,10 @@ export default class Client extends OpenApi {
   async describeBaseRuleChangeLogWithOptions(request: $_model.DescribeBaseRuleChangeLogRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeBaseRuleChangeLogResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.category)) {
+      query["Category"] = request.category;
+    }
+
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
@@ -5201,6 +5205,10 @@ export default class Client extends OpenApi {
   async describeBaseSystemRulesWithOptions(request: $_model.DescribeBaseSystemRulesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeBaseSystemRulesResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.category)) {
+      query["Category"] = request.category;
+    }
+
     if (!$dara.isNull(request.detectType)) {
       query["DetectType"] = request.detectType;
     }
@@ -9161,6 +9169,62 @@ export default class Client extends OpenApi {
   async describeIpAbroadCountryInfos(request: $_model.DescribeIpAbroadCountryInfosRequest): Promise<$_model.DescribeIpAbroadCountryInfosResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeIpAbroadCountryInfosWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+   * 
+   * @remarks
+   * Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+   * 
+   * @param request - DescribeLogAutoScalePolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeLogAutoScalePolicyResponse
+   */
+  async describeLogAutoScalePolicyWithOptions(request: $_model.DescribeLogAutoScalePolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeLogAutoScalePolicyResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceManagerResourceGroupId)) {
+      query["ResourceManagerResourceGroupId"] = request.resourceManagerResourceGroupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeLogAutoScalePolicy",
+      version: "2021-10-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeLogAutoScalePolicyResponse>(await this.callApi(params, req, runtime), new $_model.DescribeLogAutoScalePolicyResponse({}));
+  }
+
+  /**
+   * Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+   * 
+   * @remarks
+   * Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+   * 
+   * @param request - DescribeLogAutoScalePolicyRequest
+   * @returns DescribeLogAutoScalePolicyResponse
+   */
+  async describeLogAutoScalePolicy(request: $_model.DescribeLogAutoScalePolicyRequest): Promise<$_model.DescribeLogAutoScalePolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeLogAutoScalePolicyWithOptions(request, runtime);
   }
 
   /**
@@ -15653,6 +15717,78 @@ export default class Client extends OpenApi {
   async modifyHybridCloudServer(request: $_model.ModifyHybridCloudServerRequest): Promise<$_model.ModifyHybridCloudServerResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyHybridCloudServerWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+   * 
+   * @remarks
+   * Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+   * 
+   * @param request - ModifyLogAutoScalePolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyLogAutoScalePolicyResponse
+   */
+  async modifyLogAutoScalePolicyWithOptions(request: $_model.ModifyLogAutoScalePolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyLogAutoScalePolicyResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.expandEnabled)) {
+      query["ExpandEnabled"] = request.expandEnabled;
+    }
+
+    if (!$dara.isNull(request.expandMaxCapacityTB)) {
+      query["ExpandMaxCapacityTB"] = request.expandMaxCapacityTB;
+    }
+
+    if (!$dara.isNull(request.expandStepTB)) {
+      query["ExpandStepTB"] = request.expandStepTB;
+    }
+
+    if (!$dara.isNull(request.expandThresholdPercent)) {
+      query["ExpandThresholdPercent"] = request.expandThresholdPercent;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceManagerResourceGroupId)) {
+      query["ResourceManagerResourceGroupId"] = request.resourceManagerResourceGroupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyLogAutoScalePolicy",
+      version: "2021-10-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyLogAutoScalePolicyResponse>(await this.callApi(params, req, runtime), new $_model.ModifyLogAutoScalePolicyResponse({}));
+  }
+
+  /**
+   * Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+   * 
+   * @remarks
+   * Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+   * 
+   * @param request - ModifyLogAutoScalePolicyRequest
+   * @returns ModifyLogAutoScalePolicyResponse
+   */
+  async modifyLogAutoScalePolicy(request: $_model.ModifyLogAutoScalePolicyRequest): Promise<$_model.ModifyLogAutoScalePolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyLogAutoScalePolicyWithOptions(request, runtime);
   }
 
   /**
