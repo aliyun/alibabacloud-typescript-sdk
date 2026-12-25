@@ -3628,7 +3628,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries images.
+   * Queries the list of images.
    * 
    * @param request - DescribeImageListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3697,7 +3697,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries images.
+   * Queries the list of images.
    * 
    * @param request - DescribeImageListRequest
    * @returns DescribeImageListResponse

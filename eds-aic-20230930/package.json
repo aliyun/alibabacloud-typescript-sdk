@@ -1,6 +1,6 @@
 {
   "name": "@alicloud/eds-aic20230930",
-  "version": "4.34.7",
+  "version": "4.34.8",
   "description": "",
   "main": "dist/client.js",
   "scripts": {

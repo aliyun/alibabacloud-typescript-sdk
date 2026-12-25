@@ -92,7 +92,7 @@ export class DescribeImageListRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page during paging in a paged query. Valid values: 1 to 100. Default value: 20.
+   * The maximum number of entries to return on each page in a paged query. Valid values: 1 to 100. Default value: 20.
    * 
    * @example
    * 20
@@ -103,7 +103,7 @@ export class DescribeImageListRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that specifies the starting position for the query. If this parameter is empty, the query starts from the beginning.
+   * The token that specifies the starting position for the query. Leave this parameter empty to start from the beginning.
    * 
    * @example
    * AAAAAV3MpHK1AP0pfERHZN5pu6kw9dGL5jves2FS9RLq****

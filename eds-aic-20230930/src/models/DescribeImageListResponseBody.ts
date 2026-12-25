@@ -99,7 +99,10 @@ export class DescribeImageListResponseBodyData extends $dara.Model {
   imageName?: string;
   /**
    * @remarks
-   * The image distribution information by region. The key is the region, and the value is the distribution information.
+   * The image distribution region information. The key is the region and the value is the distribution information.
+   * 
+   * @example
+   * {"cn-hangzhou":{"DistributeStatus":"AVAILABLE","Progress":"100%"}}
    */
   imageRegionDistributeMap?: { [key: string]: DataImageRegionDistributeMapValue };
   /**
@@ -107,6 +110,14 @@ export class DescribeImageListResponseBodyData extends $dara.Model {
    * The list of available regions.
    */
   imageRegionList?: string[];
+  /**
+   * @remarks
+   * The image source: user creation, import, or push.
+   * 
+   * @example
+   * User creation
+   */
+  imageSource?: string;
   /**
    * @remarks
    * The image type.
@@ -149,6 +160,30 @@ export class DescribeImageListResponseBodyData extends $dara.Model {
   renderingType?: string;
   /**
    * @remarks
+   * Indicates whether an available data cloud disk snapshot is associated.
+   * 
+   * @example
+   * false
+   */
+  snapshotAssociated?: boolean;
+  /**
+   * @remarks
+   * The centralized ID of the associated data cloud disk snapshot. This parameter is empty if no snapshot is associated.
+   * 
+   * @example
+   * s-bp1iw2kvmy0u63yaqq10
+   */
+  snapshotId?: string;
+  /**
+   * @remarks
+   * The snapshot size (GB).
+   * 
+   * @example
+   * 10
+   */
+  snapshotSizeGb?: number;
+  /**
+   * @remarks
    * The image status.
    * 
    * @example
@@ -174,11 +209,15 @@ export class DescribeImageListResponseBodyData extends $dara.Model {
       imageName: 'ImageName',
       imageRegionDistributeMap: 'ImageRegionDistributeMap',
       imageRegionList: 'ImageRegionList',
+      imageSource: 'ImageSource',
       imageType: 'ImageType',
       imageVersion: 'ImageVersion',
       language: 'Language',
       releaseTime: 'ReleaseTime',
       renderingType: 'RenderingType',
+      snapshotAssociated: 'SnapshotAssociated',
+      snapshotId: 'SnapshotId',
+      snapshotSizeGb: 'SnapshotSizeGb',
       status: 'Status',
       systemType: 'SystemType',
     };
@@ -195,11 +234,15 @@ export class DescribeImageListResponseBodyData extends $dara.Model {
       imageName: 'string',
       imageRegionDistributeMap: { 'type': 'map', 'keyType': 'string', 'valueType': DataImageRegionDistributeMapValue },
       imageRegionList: { 'type': 'array', 'itemType': 'string' },
+      imageSource: 'string',
       imageType: 'string',
       imageVersion: 'string',
       language: 'string',
       releaseTime: 'string',
       renderingType: 'string',
+      snapshotAssociated: 'boolean',
+      snapshotId: 'string',
+      snapshotSizeGb: 'number',
       status: 'string',
       systemType: 'string',
     };
