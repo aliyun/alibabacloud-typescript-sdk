@@ -4740,6 +4740,10 @@ export default class Client extends OpenApi {
       query["Sources"] = request.sources;
     }
 
+    if (!$dara.isNull(request.usageTypes)) {
+      query["UsageTypes"] = request.usageTypes;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });

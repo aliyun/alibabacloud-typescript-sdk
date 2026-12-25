@@ -4303,6 +4303,9 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.sources)) {
             query["Sources"] = request.sources;
         }
+        if (!$dara.isNull(request.usageTypes)) {
+            query["UsageTypes"] = request.usageTypes;
+        }
         let req = new openapi_core_2.$OpenApiUtil.OpenApiRequest({
             query: openapi_core_2.OpenApiUtil.query(query),
         });

@@ -59,6 +59,14 @@ export class ListAgentUsageConversationsRequest extends $dara.Model {
    * chat,im
    */
   sources?: string;
+  /**
+   * @remarks
+   * Filters the usage types aggregated by session or task. Valid values: free, postpay, included, and mixed. Separate multiple values with commas. Only the specified types are matched. The total count is calculated and the results are paginated after filtering.
+   * 
+   * @example
+   * postpay
+   */
+  usageTypes?: string;
   static names(): { [key: string]: string } {
     return {
       channelIds: 'ChannelIds',
@@ -68,6 +76,7 @@ export class ListAgentUsageConversationsRequest extends $dara.Model {
       month: 'Month',
       pageNumber: 'PageNumber',
       sources: 'Sources',
+      usageTypes: 'UsageTypes',
     };
   }
 
@@ -80,6 +89,7 @@ export class ListAgentUsageConversationsRequest extends $dara.Model {
       month: 'string',
       pageNumber: 'number',
       sources: 'string',
+      usageTypes: 'string',
     };
   }
 
