@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetInstanceGroupInspectReportDetailResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The content of the operations report, which mainly includes the report date and diagnostic details of managed instances.
+   * The content of the O&M report, which mainly includes the report date and the diagnostic details of the managed instances.
    * 
    * @example
    * "### Summary\n\nReport date: 2025-12-10  \nComparison period: [previous day] → 2025-12-10 The rest is omitted"

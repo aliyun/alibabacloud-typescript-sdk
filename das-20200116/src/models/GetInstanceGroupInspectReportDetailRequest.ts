@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetInstanceGroupInspectReportDetailRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the agent that the user purchased.
+   * The ID of the purchased agent.
    * 
    * @example
    * ag-472T0DxtmjIxxxxx
@@ -13,7 +13,7 @@ export class GetInstanceGroupInspectReportDetailRequest extends $dara.Model {
   agentId?: string;
   /**
    * @remarks
-   * The ID of the operations report.
+   * The O&M report ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class GetInstanceGroupInspectReportDetailRequest extends $dara.Model {
   reportId?: string;
   /**
    * @remarks
-   * The type of the report.
+   * The report type.
    * 
    * @example
    * daily

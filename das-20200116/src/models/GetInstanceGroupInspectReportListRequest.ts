@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetInstanceGroupInspectReportListRequest extends $dara.Model {
   /**
    * @remarks
-   * Optional. By default, the default agent is used. You can also specify an agent that is generated after DAS Agent is activated or manually created.
+   * Optional. The default agent is used if this parameter is not specified. You can also specify an agent generated after the DAS agent service is enabled or a manually created agent.
    * 
    * @example
    * ag-472T0DxtmjIxxxxx

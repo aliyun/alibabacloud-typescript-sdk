@@ -21,6 +21,14 @@ export class GetInstanceGroupInspectReportListResponseBodyData extends $dara.Mod
   endDate?: string;
   /**
    * @remarks
+   * The aggregated region to which the report belongs. For security daily reports, this value is fixed to cn-shanghai. This parameter is returned only for security daily reports.
+   * 
+   * @example
+   * cn-shanghai
+   */
+  region?: string;
+  /**
+   * @remarks
    * The diagnosis date. The format is YYYY-MM-DD.
    * 
    * @example
@@ -37,12 +45,25 @@ export class GetInstanceGroupInspectReportListResponseBodyData extends $dara.Mod
   reportId?: string;
   /**
    * @remarks
-   * The report type. Valid values: daily, weekly, and monthly. Historical data may return null, which is treated as a daily report.
+   * The language of the report, such as zh-CN or en-US. This parameter is returned only for security daily reports.
+   * 
+   * @example
+   * zh-CN
+   */
+  reportLanguage?: string;
+  /**
+   * @remarks
+   * The type of the report. Valid values: daily (daily report), weekly (weekly report), and monthly (monthly report). If null is returned for historical data, it is processed as a daily report.
    * 
    * @example
    * monthly
    */
   reportType?: string;
+  /**
+   * @remarks
+   * The sections enabled for the security daily report. This parameter is returned only for security daily reports.
+   */
+  sections?: string[];
   /**
    * @remarks
    * The start date of the report period. The format is yyyy-MM-dd. This parameter may return null for daily reports.
@@ -63,9 +84,12 @@ export class GetInstanceGroupInspectReportListResponseBodyData extends $dara.Mod
     return {
       createTime: 'CreateTime',
       endDate: 'EndDate',
+      region: 'Region',
       reportDate: 'ReportDate',
       reportId: 'ReportId',
+      reportLanguage: 'ReportLanguage',
       reportType: 'ReportType',
+      sections: 'Sections',
       startDate: 'StartDate',
       status: 'Status',
     };
@@ -75,15 +99,21 @@ export class GetInstanceGroupInspectReportListResponseBodyData extends $dara.Mod
     return {
       createTime: 'string',
       endDate: 'string',
+      region: 'string',
       reportDate: 'string',
       reportId: 'string',
+      reportLanguage: 'string',
       reportType: 'string',
+      sections: { 'type': 'array', 'itemType': 'string' },
       startDate: 'string',
       status: 'string',
     };
   }
 
   validate() {
+    if(Array.isArray(this.sections)) {
+      $dara.Model.validateArray(this.sections);
+    }
     super.validate();
   }
 
