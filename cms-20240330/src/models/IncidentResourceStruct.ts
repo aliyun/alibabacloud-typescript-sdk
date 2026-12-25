@@ -4,58 +4,12 @@ import { IncidentResourceDetail } from "./IncidentResourceDetail";
 
 
 export class IncidentResourceStruct extends $dara.Model {
-  /**
-   * @remarks
-   * The description.
-   * 
-   * @example
-   * Production web server
-   */
   description?: string;
-  /**
-   * @remarks
-   * The incident ID.
-   * 
-   * @example
-   * incident-001
-   */
   incidentId?: string;
-  /**
-   * @remarks
-   * The unique ID of the resource in the incident.
-   * 
-   * @example
-   * res-001
-   */
   incidentResourceId?: string;
-  /**
-   * @remarks
-   * The incident resource details object.
-   */
   resource?: IncidentResourceDetail;
-  /**
-   * @remarks
-   * The source.
-   * 
-   * @example
-   * cloudmonitor
-   */
   source?: string;
-  /**
-   * @remarks
-   * The timestamp.
-   * 
-   * @example
-   * 1741234567890
-   */
   time?: number;
-  /**
-   * @remarks
-   * The user ID.
-   * 
-   * @example
-   * 123456
-   */
   userId?: number;
   static names(): { [key: string]: string } {
     return {

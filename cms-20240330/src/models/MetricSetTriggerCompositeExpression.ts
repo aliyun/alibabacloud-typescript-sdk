@@ -4,29 +4,8 @@ import { MetricSetTriggerSimpleExpression } from "./MetricSetTriggerSimpleExpres
 
 
 export class MetricSetTriggerCompositeExpression extends $dara.Model {
-  /**
-   * @remarks
-   * The list of sub-conditions, where each item is a simple comparison expression.
-   * 
-   * @example
-   * [{"expressionType":"SIMPLE","queryName":"cpuQuery","operator":"GT","threshold":80}]
-   */
   conditions?: MetricSetTriggerSimpleExpression[];
-  /**
-   * @remarks
-   * The expression type, which is fixed to COMPOSITE.
-   * 
-   * @example
-   * COMPOSITE
-   */
   expressionType?: string;
-  /**
-   * @remarks
-   * The logical operator. Valid values: AND (all conditions are met), OR (any condition is met), and UNLESS (the first condition is met and none of the others are met).
-   * 
-   * @example
-   * AND
-   */
   logicOperator?: string;
   static names(): { [key: string]: string } {
     return {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EventResourceForIncidentView extends $dara.Model {
   /**
    * @remarks
-   * The domain of the resource type.
+   * The resource type domain.
    * 
    * @example
    * rum
@@ -29,7 +29,7 @@ export class EventResourceForIncidentView extends $dara.Model {
   entityType?: string;
   /**
    * @remarks
-   * The string that describes the properties of the resource.
+   * The property description string of the resource.
    * 
    * @example
    * "{"name":"web-server-01","ip":"10.0.0.1"}"
@@ -40,7 +40,7 @@ export class EventResourceForIncidentView extends $dara.Model {
    * The tags.
    * 
    * @example
-   * [{\"value\":\"测试\",\"key\":\"环境\"}]
+   * [{"value":"Test","key":"Environment"}]
    */
   tags?: string;
   static names(): { [key: string]: string } {

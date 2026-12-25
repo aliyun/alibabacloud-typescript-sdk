@@ -10,7 +10,7 @@ export class PushingSetting extends $dara.Model {
   alertActionIds?: string[];
   /**
    * @remarks
-   * The list of restore action IDs.
+   * The list of recovery action IDs.
    */
   restoreActionIds?: string[];
   /**

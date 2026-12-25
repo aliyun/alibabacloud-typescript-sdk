@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CmsV1MigrationCheck extends $dara.Model {
   /**
    * @remarks
-   * The check result code, where NAME_ indicates a naming issue and UNSUPPORTED_ indicates an unsupported resource.
+   * 检查结果码，NAME_ 表示名称问题，UNSUPPORTED_ 表示资源不支持。
    * 
    * @example
    * NAME_INVALID
@@ -13,7 +13,7 @@ export class CmsV1MigrationCheck extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The check result description.
+   * 检查结果说明。
    * 
    * @example
    * Target name must contain 1 to 256 characters

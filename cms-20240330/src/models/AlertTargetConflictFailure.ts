@@ -5,18 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class AlertTargetConflictFailure extends $dara.Model {
   /**
    * @remarks
-   * The security failure code during the detection phase, which is not an API call error code.
-   * 
-   * @example
-   * DETECTION_READ_TIMEOUT
+   * 检测阶段的安全失败码，不是接口调用错误码。
    */
   code?: string;
   /**
    * @remarks
-   * The general security failure description, which does not contain customer configurations, SQL statements, URLs, or credentials.
-   * 
-   * @example
-   * The detection timed out while reading source data. Try again later
+   * 安全通用失败说明，不包含客户配置、SQL、URL 或凭证。
    */
   message?: string;
   static names(): { [key: string]: string } {

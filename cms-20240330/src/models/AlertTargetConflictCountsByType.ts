@@ -5,34 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class AlertTargetConflictCountsByType extends $dara.Model {
   /**
    * @remarks
-   * The number of conflicting objects of the ALERT_ROBOT type.
-   * 
-   * @example
-   * 1
+   * ALERT_ROBOT 类型的冲突对象数。
    */
   alertRobot?: number;
   /**
    * @remarks
-   * The number of conflicting objects of the CONTACT type.
-   * 
-   * @example
-   * 3
+   * CONTACT 类型的冲突对象数。
    */
   contact?: number;
   /**
    * @remarks
-   * The number of conflicting objects of the CONTACT_GROUP type.
-   * 
-   * @example
-   * 2
+   * CONTACT_GROUP 类型的冲突对象数。
    */
   contactGroup?: number;
   /**
    * @remarks
-   * The number of conflicting objects of the WEBHOOK type.
-   * 
-   * @example
-   * 4
+   * WEBHOOK 类型的冲突对象数。
    */
   webhook?: number;
   static names(): { [key: string]: string } {

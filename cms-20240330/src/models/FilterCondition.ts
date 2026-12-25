@@ -3,29 +3,8 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class FilterCondition extends $dara.Model {
-  /**
-   * @remarks
-   * The field name.
-   * 
-   * @example
-   * region
-   */
   field?: string;
-  /**
-   * @remarks
-   * The operator.
-   * 
-   * @example
-   * EQ
-   */
   op?: string;
-  /**
-   * @remarks
-   * The comparison value.
-   * 
-   * @example
-   * cn-hangzhou
-   */
   value?: string;
   static names(): { [key: string]: string } {
     return {

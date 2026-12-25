@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RepeatNotifySetting extends $dara.Model {
   /**
    * @remarks
-   * The state that ends the management event.
+   * The end incident state.
    * 
    * @example
    * "Resolved"
@@ -13,7 +13,7 @@ export class RepeatNotifySetting extends $dara.Model {
   endIncidentState?: string;
   /**
    * @remarks
-   * The interval between repeated notifications.
+   * The interval for recurring notifications.
    * 
    * @example
    * 5

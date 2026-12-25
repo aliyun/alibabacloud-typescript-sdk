@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CustomExtractionStrategy extends $dara.Model {
   /**
    * @remarks
-   * Description
+   * The description.
    * 
    * @example
    * test
@@ -13,7 +13,7 @@ export class CustomExtractionStrategy extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Extraction prompt
+   * The extraction prompt.
    * 
    * @example
    * test
@@ -21,7 +21,7 @@ export class CustomExtractionStrategy extends $dara.Model {
   extractionPrompt?: string;
   /**
    * @remarks
-   * Policy Name
+   * The policy name.
    * 
    * @example
    * test1
@@ -29,7 +29,7 @@ export class CustomExtractionStrategy extends $dara.Model {
   strategyName?: string;
   /**
    * @remarks
-   * Policy type. Supports "Episodic", "Summary", and "Fact".
+   * The policy type. Valid values: Episodic, Summary, and Fact.
    * 
    * @example
    * Fact
@@ -37,7 +37,7 @@ export class CustomExtractionStrategy extends $dara.Model {
   strategyType?: string;
   /**
    * @remarks
-   * Update prompt
+   * The update prompt.
    * 
    * @example
    * test

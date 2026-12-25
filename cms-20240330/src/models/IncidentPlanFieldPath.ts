@@ -3,18 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class IncidentPlanFieldPath extends $dara.Model {
-  /**
-   * @remarks
-   * The field alias.
-   * 
-   * @example
-   * Service name.
-   */
   fieldAlias?: string;
-  /**
-   * @remarks
-   * A list of field paths.
-   */
   fieldPath?: string[];
   static names(): { [key: string]: string } {
     return {

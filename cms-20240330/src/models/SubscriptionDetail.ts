@@ -13,9 +13,6 @@ export class SubscriptionDetail extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to subscribe to legacy product events (events with an empty workspace from CMS 1.0, ARMS, or SLS).
-   * 
-   * @example
-   * false
    */
   subscribeLegacyEvent?: boolean;
   /**

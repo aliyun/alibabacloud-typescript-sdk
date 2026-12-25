@@ -8,7 +8,7 @@ export class Tag extends $dara.Model {
    * The tag key.
    * 
    * @example
-   * env
+   * test-key
    */
   key?: string;
   /**
@@ -16,7 +16,7 @@ export class Tag extends $dara.Model {
    * The tag value.
    * 
    * @example
-   * test
+   * test-value
    */
   value?: string;
   static names(): { [key: string]: string } {

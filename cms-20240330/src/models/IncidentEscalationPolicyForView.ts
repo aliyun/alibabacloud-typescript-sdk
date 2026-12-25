@@ -22,7 +22,7 @@ export class IncidentEscalationPolicyForView extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Indicates whether the policy is enabled.
+   * Specifies whether it is enabled.
    * 
    * @example
    * true
@@ -30,7 +30,7 @@ export class IncidentEscalationPolicyForView extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * The list of escalation stages.
+   * The list of upgrade stages.
    */
   escalationStageList?: IncidentEscalationStageForView[];
   /**
@@ -45,11 +45,11 @@ export class IncidentEscalationPolicyForView extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The owner type.
+   * The owner type. Valid values:
    * 
-   * - **USER**: User. This is the default value.
+   * - **USER**: user type. This is the default value.
    * 
-   * - **APP**: Application.
+   * - **APP**: app type.
    * 
    * @example
    * "USER"
@@ -73,7 +73,7 @@ export class IncidentEscalationPolicyForView extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The source type of the synchronization policy.
+   * The synchronization policy, which indicates the source type.
    * 
    * @example
    * "ARMS"
@@ -105,7 +105,7 @@ export class IncidentEscalationPolicyForView extends $dara.Model {
   uuid?: string;
   /**
    * @remarks
-   * The workspace.
+   * The workspace to which it belongs.
    * 
    * @example
    * "ws-xyz789"

@@ -5,22 +5,12 @@ import { WorkspaceFilterSetting } from "./WorkspaceFilterSetting";
 
 
 export class SubscriptionForSNSModify extends $dara.Model {
-  /**
-   * @remarks
-   * The event content filter that matches conditions based on event fields such as labels, source, and severity. If this parameter is not specified, no events are received.
-   */
   filterSetting?: FilterSetting;
   /**
    * @remarks
-   * Specifies whether to subscribe to legacy product events (CMS 1.0, ARMS, or SLS events where workspace is null). Valid values:
-   * - true: Subscribe to legacy product events.
-   * - false or null: Do not subscribe to legacy product events.
+   * 是否订阅老产品事件（workspace=null 的 cms 1.0 / ARMS / SLS 事件）：true=订阅，false 或 null=不订阅
    */
   subscribeLegacyEvent?: boolean;
-  /**
-   * @remarks
-   * The global subscription configuration. If the subscription needs to receive events from other workspaces, specify the target workspace list by using workspaceUuids. If this parameter is not configured, only events from the current workspace are received.
-   */
   workspaceFilterSetting?: WorkspaceFilterSetting;
   static names(): { [key: string]: string } {
     return {

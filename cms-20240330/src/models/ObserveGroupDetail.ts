@@ -140,6 +140,11 @@ export class ObserveGroupDetail extends $dara.Model {
   groupId?: string;
   /**
    * @remarks
+   * og 为旧版观测分组（默认）；wog 为仅在所属 workspace Entity Store 内生效的观测分组。创建后不可变。
+   */
+  groupKind?: string;
+  /**
+   * @remarks
    * 观测分组名称（同 workspace 下唯一）。
    */
   groupName?: string;
@@ -213,6 +218,7 @@ export class ObserveGroupDetail extends $dara.Model {
       extraInfo: 'extraInfo',
       favorited: 'favorited',
       groupId: 'groupId',
+      groupKind: 'groupKind',
       groupName: 'groupName',
       groupType: 'groupType',
       modifyTime: 'modifyTime',
@@ -239,6 +245,7 @@ export class ObserveGroupDetail extends $dara.Model {
       extraInfo: 'string',
       favorited: 'boolean',
       groupId: 'string',
+      groupKind: 'string',
       groupName: 'string',
       groupType: 'string',
       modifyTime: 'string',

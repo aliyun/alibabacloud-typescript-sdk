@@ -5,91 +5,20 @@ import { RepeatNotifySetting } from "./RepeatNotifySetting";
 
 
 export class IncidentResponsePlanForModify extends $dara.Model {
-  /**
-   * @remarks
-   * The auto-recovery time when no events occur, in seconds.
-   * 
-   * @example
-   * 100
-   */
   autoRecoverSeconds?: number;
-  /**
-   * @remarks
-   * The description.
-   * 
-   * @example
-   * Sample description
-   */
   description?: string;
-  /**
-   * @remarks
-   * Indicates whether the response plan is enabled.
-   * 
-   * @example
-   * true
-   */
   enabled?: boolean;
-  /**
-   * @remarks
-   * The list of escalation plan IDs.
-   */
   escalationId?: string[];
-  /**
-   * @remarks
-   * The lifecycle mode.
-   * 
-   * @example
-   * Sample value
-   */
   mode?: string;
-  /**
-   * @remarks
-   * The name.
-   * 
-   * @example
-   * Sample name
-   */
   name?: string;
-  /**
-   * @remarks
-   * The push settings.
-   */
   pushingSetting?: PushingSetting;
-  /**
-   * @remarks
-   * The repeat notification configuration.
-   */
   repeatNotifySetting?: RepeatNotifySetting;
-  /**
-   * @remarks
-   * The source.
-   * 
-   * @example
-   * Sample value
-   */
   source?: string;
-  /**
-   * @remarks
-   * The synchronization source type.
-   * 
-   * @example
-   * default
-   */
   syncFromType?: string;
-  /**
-   * @remarks
-   * The type.
-   * 
-   * @example
-   * default
-   */
   type?: string;
   /**
    * @remarks
-   * Required for Update. Can be omitted for Create, in which case the backend generates it. Shared with NotifyStrategy.
-   * 
-   * @example
-   * example-id-001
+   * Update 必填；Create 可省略由后端生成；与 NotifyStrategy 共享 uuid
    */
   uuid?: string;
   static names(): { [key: string]: string } {

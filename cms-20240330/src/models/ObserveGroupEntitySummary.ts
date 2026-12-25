@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ObserveGroupEntitySummary extends $dara.Model {
   /**
    * @remarks
-   * The entity category.
+   * 实体分类。
    * 
    * @example
    * acs
@@ -13,7 +13,7 @@ export class ObserveGroupEntitySummary extends $dara.Model {
   entityCategory?: string;
   /**
    * @remarks
-   * The total count of entities of this type.
+   * 该类型实体总数。
    * 
    * @example
    * 9
@@ -21,7 +21,7 @@ export class ObserveGroupEntitySummary extends $dara.Model {
   entityCount?: number;
   /**
    * @remarks
-   * The entity domain.
+   * 实体域。
    * 
    * @example
    * acs
@@ -29,7 +29,7 @@ export class ObserveGroupEntitySummary extends $dara.Model {
   entityDomain?: string;
   /**
    * @remarks
-   * The entity type.
+   * 实体类型。
    * 
    * @example
    * acs.rocketmq.topic
@@ -37,7 +37,7 @@ export class ObserveGroupEntitySummary extends $dara.Model {
   entityType?: string;
   /**
    * @remarks
-   * The count of primary entities of this type.
+   * 该类型主实体数量。
    * 
    * @example
    * 0
@@ -45,7 +45,7 @@ export class ObserveGroupEntitySummary extends $dara.Model {
   mainCount?: number;
   /**
    * @remarks
-   * The count of associated child entities of this type.
+   * 该类型关联子实体数量。
    * 
    * @example
    * 9

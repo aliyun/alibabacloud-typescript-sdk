@@ -8,7 +8,7 @@ import { ObserveGroupRuleCount } from "./ObserveGroupRuleCount";
 export class ObserveGroupDiscoverRulesPreview extends $dara.Model {
   /**
    * @remarks
-   * The global association catalog version used for this preview.
+   * 本次预览使用的全局关联目录版本。
    * 
    * @example
    * 03ac8b5b92cb9c2675119d64c31d2520c069647aa9b88979df1bb115472c02b4
@@ -16,7 +16,7 @@ export class ObserveGroupDiscoverRulesPreview extends $dara.Model {
   catalogRevision?: string;
   /**
    * @remarks
-   * The number of entities returned on this page.
+   * 本页返回实体数量。
    * 
    * @example
    * 10
@@ -24,12 +24,12 @@ export class ObserveGroupDiscoverRulesPreview extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The primary entities, associated sub-entities, and total count by entity type.
+   * 按实体类型统计的主实体、关联子实体及总数。
    */
   entitySummaries?: ObserveGroupEntitySummary[];
   /**
    * @remarks
-   * The total count after filtering by entity role, type, and keyword.
+   * 经实体角色、类型与关键词过滤后的总数。
    * 
    * @example
    * 12
@@ -37,12 +37,12 @@ export class ObserveGroupDiscoverRulesPreview extends $dara.Model {
   filteredCount?: number;
   /**
    * @remarks
-   * The list of matched entities on this page.
+   * 本页匹配实体列表。
    */
   instances?: ObserveGroupInstance[];
   /**
    * @remarks
-   * The deduplicated count of primary entities.
+   * 去重后的主实体数量。
    * 
    * @example
    * 3
@@ -50,7 +50,7 @@ export class ObserveGroupDiscoverRulesPreview extends $dara.Model {
   mainCount?: number;
   /**
    * @remarks
-   * The maximum number of entities returned on this page.
+   * 本页最多返回实体数量。
    * 
    * @example
    * 10
@@ -58,7 +58,7 @@ export class ObserveGroupDiscoverRulesPreview extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The next page token, which is empty if there is no next page.
+   * 下一页令牌，空表示无下一页。
    * 
    * @example
    * eyJvZmZzZXQiOjEwLCJyZXF1ZXN0SGFzaCI6IjAzYWM4YjViOTJjYjljMjY3NTExOWQ2NGMzMWQyNTIwYzA2OTY0N2FhOWI4ODk3OWRmMWJiMTE1NDcyYzAyYjQifQ==
@@ -66,7 +66,7 @@ export class ObserveGroupDiscoverRulesPreview extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The deduplicated count of associated sub-entities.
+   * 去重后的关联子实体数量。
    * 
    * @example
    * 9
@@ -74,12 +74,12 @@ export class ObserveGroupDiscoverRulesPreview extends $dara.Model {
   relatedCount?: number;
   /**
    * @remarks
-   * The primary entities, associated sub-entities, and total count by rule.
+   * 按规则分别统计的主实体、关联子实体及总数。
    */
   ruleCounts?: ObserveGroupRuleCount[];
   /**
    * @remarks
-   * The deduplicated total count of entities.
+   * 去重后的实体总数。
    * 
    * @example
    * 12

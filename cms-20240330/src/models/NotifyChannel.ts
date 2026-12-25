@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class NotifyChannel extends $dara.Model {
   /**
    * @remarks
-   * The type of the notification channel.
+   * The notification channel type.
    * 
    * @example
    * "DingTalk"

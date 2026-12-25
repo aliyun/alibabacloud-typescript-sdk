@@ -3,21 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class NotifyStrategyForSNSModifyCustomTemplateEntries extends $dara.Model {
-  /**
-   * @remarks
-   * **[Deprecated]** This parameter is deprecated and does not take effect. The actual purpose of the template is determined by the type of the template object referenced by templateUuid.
-   * 
-   * @example
-   * DING
-   */
   targetType?: string;
-  /**
-   * @remarks
-   * The UUID of the template.
-   * 
-   * @example
-   * adef12efca3f-8728-1928-eeaac12ef9ad92
-   */
   templateUuid?: string;
   static names(): { [key: string]: string } {
     return {
@@ -43,34 +29,9 @@ export class NotifyStrategyForSNSModifyCustomTemplateEntries extends $dara.Model
 }
 
 export class NotifyStrategyForSNSModifyGroupingSetting extends $dara.Model {
-  /**
-   * @remarks
-   * The grouping keys.
-   */
   groupingKeys?: string[];
-  /**
-   * @remarks
-   * The check period in minutes.
-   * 
-   * @example
-   * 1
-   */
   periodMin?: number;
-  /**
-   * @remarks
-   * The silence duration in seconds.
-   * 
-   * @example
-   * 300
-   */
   silenceSec?: number;
-  /**
-   * @remarks
-   * The number of times the condition is triggered.
-   * 
-   * @example
-   * 10
-   */
   times?: number;
   static names(): { [key: string]: string } {
     return {
@@ -105,17 +66,17 @@ export class NotifyStrategyForSNSModifyGroupingSetting extends $dara.Model {
 export class NotifyStrategyForSNSModifyRoutesChannels extends $dara.Model {
   /**
    * @remarks
-   * The channel type.
+   * 通知渠道类型，必须为以下大写枚举值之一：DING（钉钉机器人）、WEIXIN（企业微信机器人）、FEISHU（飞书机器人）、SLACK、TEAMS、WEBHOOK（自定义 Webhook）、CONTACT（联系人，需配合 enabledSubChannels 指定子渠道）、GROUP（联系人组）、DUTY（值班表）、DING_COOL_APP（钉钉酷应用）。注意：不支持 EMAIL/SMS 等小写值，邮件/短信/电话通知请使用 channelType=CONTACT 并在 enabledSubChannels 中指定 EMAIL/SMS/VOICE。
    * 
    * This parameter is required.
    * 
    * @example
-   * DING
+   * WEBHOOK
    */
   channelType?: string;
   /**
    * @remarks
-   * The enabled notification types.
+   * 仅当 channelType 为 CONTACT/GROUP/DUTY 时必填。可选值：EMAIL（邮件）、SMS（短信）、VOICE（电话）、DING（钉钉工作通知）、WEIXIN（企微消息）、FEISHU（飞书消息）、WEBHOOK。例如要邮件+短信通知联系人，设 channelType=CONTACT, enabledSubChannels=["EMAIL","SMS"]。其他 channelType（如 WEBHOOK/DING）无需设置此字段。
    * 
    * @example
    * ["EMAIL","SMS"]
@@ -123,7 +84,7 @@ export class NotifyStrategyForSNSModifyRoutesChannels extends $dara.Model {
   enabledSubChannels?: string[];
   /**
    * @remarks
-   * The channel receivers.
+   * 接收方标识列表。WEBHOOK 类型填 webhook uuid；DING/WEIXIN/FEISHU 填机器人 uuid；CONTACT 填联系人 ID；GROUP 填联系人组 ID；DUTY 填排班 uuid。至少一个元素。
    * 
    * This parameter is required.
    * 
@@ -165,7 +126,7 @@ export class NotifyStrategyForSNSModifyRoutesChannels extends $dara.Model {
 export class NotifyStrategyForSNSModifyRoutesEffectTimeRange extends $dara.Model {
   /**
    * @remarks
-   * The effective days of the week (Monday through Sunday).
+   * 一周中哪几天生效，数组元素取值范围 0-6（0=周日，1=周一，2=周二...6=周六）。注意：不支持 7，最大值为 6。全周生效示例：[0,1,2,3,4,5,6]；仅工作日：[1,2,3,4,5]
    * 
    * @example
    * [0,1,2,3,4,5,6]
@@ -173,23 +134,23 @@ export class NotifyStrategyForSNSModifyRoutesEffectTimeRange extends $dara.Model
   dayInWeek?: number[];
   /**
    * @remarks
-   * The end time in minutes.
+   * 当天结束时间，从00:00起的分钟数，范围 0-1439（23*60+59=1439 表示 23:59）
    * 
    * @example
-   * 1
+   * 1439
    */
   endTimeInMinute?: number;
   /**
    * @remarks
-   * The start time in minutes.
+   * 当天开始时间，从00:00起的分钟数，范围 0-1439（0 表示 00:00）
    * 
    * @example
-   * 59
+   * 0
    */
   startTimeInMinute?: number;
   /**
    * @remarks
-   * The time zone.
+   * IANA 时区标识，如 Asia/Shanghai、America/Los_Angeles
    * 
    * @example
    * Asia/Shanghai
@@ -226,29 +187,8 @@ export class NotifyStrategyForSNSModifyRoutesEffectTimeRange extends $dara.Model
 }
 
 export class NotifyStrategyForSNSModifyRoutesFilterSettingConditions extends $dara.Model {
-  /**
-   * @remarks
-   * The JSON path of the field, such as labels._cms_rule_name.
-   * 
-   * @example
-   * subject
-   */
   field?: string;
-  /**
-   * @remarks
-   * The comparison operator.
-   * 
-   * @example
-   * EQ
-   */
   op?: string;
-  /**
-   * @remarks
-   * The value.
-   * 
-   * @example
-   * Pod OOM
-   */
   value?: string;
   static names(): { [key: string]: string } {
     return {
@@ -276,26 +216,8 @@ export class NotifyStrategyForSNSModifyRoutesFilterSettingConditions extends $da
 }
 
 export class NotifyStrategyForSNSModifyRoutesFilterSetting extends $dara.Model {
-  /**
-   * @remarks
-   * The subscription conditions.
-   */
   conditions?: NotifyStrategyForSNSModifyRoutesFilterSettingConditions[];
-  /**
-   * @remarks
-   * If expression is not empty, it takes precedence and relation is ignored. If expression is empty or not specified, the relation (AND or OR) is used to perform a simple AND/OR operation on all conditions. Condition numbers correspond to the indexes of the conditions array (starting from 1). Each condition evaluates whether a single event field matches by using field (the event field path, which supports dot-separated nesting such as resource.tags.pod), op (the operator, such as CONTAIN, EQ, or IN), and value (the match value).
-   * 
-   * @example
-   * (1 AND 2 )OR 3
-   */
   expression?: string;
-  /**
-   * @remarks
-   * The relationship between conditions. If an expression is configured, the expression takes higher precedence.
-   * 
-   * @example
-   * AND
-   */
   relation?: string;
   static names(): { [key: string]: string } {
     return {
@@ -326,38 +248,15 @@ export class NotifyStrategyForSNSModifyRoutesFilterSetting extends $dara.Model {
 }
 
 export class NotifyStrategyForSNSModifyRoutes extends $dara.Model {
-  /**
-   * @remarks
-   * The notification channels.
-   */
   channels?: NotifyStrategyForSNSModifyRoutesChannels[];
-  /**
-   * @remarks
-   * The digital employee name.
-   * 
-   * @example
-   * apsara-ops
-   */
   digitalEmployeeName?: string;
   /**
    * @remarks
-   * The effective time range.
+   * 通知生效时间段设置，定义在哪些天的哪个时间范围内发送通知
    */
   effectTimeRange?: NotifyStrategyForSNSModifyRoutesEffectTimeRange;
-  /**
-   * @remarks
-   * Specifies whether to enable Root Cause Analysis (RCA).
-   */
   enableRca?: boolean;
-  /**
-   * @remarks
-   * The route-level filter. This is at a different level from the top-level subscription.filterSetting.
-   */
   filterSetting?: NotifyStrategyForSNSModifyRoutesFilterSetting;
-  /**
-   * @remarks
-   * **[Deprecated]** This parameter is deprecated and does not take effect. Route matching only checks filterSetting and effectTimeRange.
-   */
   severities?: string[];
   static names(): { [key: string]: string } {
     return {
@@ -403,46 +302,17 @@ export class NotifyStrategyForSNSModifyRoutes extends $dara.Model {
 }
 
 export class NotifyStrategyForSNSModify extends $dara.Model {
-  /**
-   * @remarks
-   * The notification channel templates.
-   */
   customTemplateEntries?: NotifyStrategyForSNSModifyCustomTemplateEntries[];
-  /**
-   * @remarks
-   * The description.
-   * 
-   * @example
-   * test
-   */
   description?: string;
-  /**
-   * @remarks
-   * Specifies whether to enable incident management.
-   * 
-   * @example
-   * true
-   */
   enableIncidentManagement?: boolean;
   /**
    * @remarks
-   * The grouping settings.
-   * 
    * This parameter is required.
    */
   groupingSetting?: NotifyStrategyForSNSModifyGroupingSetting;
-  /**
-   * @remarks
-   * Specifies whether to send a notification when the alert is restored.
-   * 
-   * @example
-   * true
-   */
   ignoreRestoredNotification?: boolean;
   /**
    * @remarks
-   * The notification channel routing settings.
-   * 
    * This parameter is required.
    */
   routes?: NotifyStrategyForSNSModifyRoutes[];

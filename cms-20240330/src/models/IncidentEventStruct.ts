@@ -3,117 +3,19 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class IncidentEventStruct extends $dara.Model {
-  /**
-   * @remarks
-   * The automatic recovery time.
-   * 
-   * @example
-   * 1741234567890
-   */
   autoRecoverTime?: number;
-  /**
-   * @remarks
-   * The content.
-   * 
-   * @example
-   * The CPU usage of the user-service instance i-abc123 reached 95%, triggering an alert
-   */
   content?: string;
-  /**
-   * @remarks
-   * The count.
-   * 
-   * @example
-   * 6
-   */
   count?: number;
-  /**
-   * @remarks
-   * The dimension.
-   * 
-   * @example
-   * {"regionId":"cn-hangzhou"}
-   */
   dimension?: { [key: string]: string };
-  /**
-   * @remarks
-   * The dimension used for grouping.
-   * 
-   * @example
-   * {"severity":"Critical"}
-   */
   groupBy?: { [key: string]: string };
-  /**
-   * @remarks
-   * The incident event ID.
-   * 
-   * @example
-   * event-001
-   */
   incidentEventId?: string;
-  /**
-   * @remarks
-   * The incident ID.
-   * 
-   * @example
-   * incident-001
-   */
   incidentId?: string;
-  /**
-   * @remarks
-   * The last time.
-   * 
-   * @example
-   * 1741234567890
-   */
   lastTime?: number;
-  /**
-   * @remarks
-   * The manual recovery time.
-   * 
-   * @example
-   * 1741234567890
-   */
   recoverTime?: number;
-  /**
-   * @remarks
-   * The resource information associated with the event.
-   * 
-   * @example
-   * {"resourceId":"i-example001"}
-   */
   resource?: { [key: string]: string };
-  /**
-   * @remarks
-   * The status.
-   * 
-   * @example
-   * 1
-   */
   status?: number;
-  /**
-   * @remarks
-   * The time.
-   * 
-   * @example
-   * 2025-03-11T08:21:58Z
-   */
   time?: string;
-  /**
-   * @remarks
-   * The title.
-   * 
-   * @example
-   * High CPU usage in the user service
-   */
   title?: string;
-  /**
-   * @remarks
-   * The user ID.
-   * 
-   * @example
-   * user-12345
-   */
   userId?: string;
   static names(): { [key: string]: string } {
     return {

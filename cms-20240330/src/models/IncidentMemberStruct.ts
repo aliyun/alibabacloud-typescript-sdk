@@ -3,21 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class IncidentMemberStructAcknowledge extends $dara.Model {
-  /**
-   * @remarks
-   * The acknowledgment level.
-   * 
-   * @example
-   * 2
-   */
   breakLevel?: string;
-  /**
-   * @remarks
-   * The verification time.
-   * 
-   * @example
-   * 1741234567890
-   */
   verifyTime?: number;
   static names(): { [key: string]: string } {
     return {
@@ -43,21 +29,7 @@ export class IncidentMemberStructAcknowledge extends $dara.Model {
 }
 
 export class IncidentMemberStructContacts extends $dara.Model {
-  /**
-   * @remarks
-   * The channel.
-   * 
-   * @example
-   * dingtalk
-   */
   channel?: string;
-  /**
-   * @remarks
-   * The contact ID (masked).
-   * 
-   * @example
-   * user-12345
-   */
   contactMask?: string;
   static names(): { [key: string]: string } {
     return {
@@ -83,45 +55,10 @@ export class IncidentMemberStructContacts extends $dara.Model {
 }
 
 export class IncidentMemberStructEscalation extends $dara.Model {
-  /**
-   * @remarks
-   * The description.
-   * 
-   * @example
-   * Notify the O&M team
-   */
   description?: string;
-  /**
-   * @remarks
-   * The incident escalation ID.
-   * 
-   * @example
-   * escalation-001
-   */
   incidentEscalationId?: string;
-  /**
-   * @remarks
-   * The name.
-   * 
-   * @example
-   * Stage 1
-   */
   name?: string;
-  /**
-   * @remarks
-   * The escalation stage index.
-   * 
-   * @example
-   * 1
-   */
   stageIndex?: string;
-  /**
-   * @remarks
-   * The title.
-   * 
-   * @example
-   * Alert escalated to the O&M team
-   */
   title?: string;
   static names(): { [key: string]: string } {
     return {
@@ -153,21 +90,7 @@ export class IncidentMemberStructEscalation extends $dara.Model {
 }
 
 export class IncidentMemberStructScheduleGroup extends $dara.Model {
-  /**
-   * @remarks
-   * The contact ID.
-   * 
-   * @example
-   * group-001
-   */
   contactId?: string;
-  /**
-   * @remarks
-   * The name.
-   * 
-   * @example
-   * Night on-call group
-   */
   name?: string;
   static names(): { [key: string]: string } {
     return {
@@ -193,65 +116,14 @@ export class IncidentMemberStructScheduleGroup extends $dara.Model {
 }
 
 export class IncidentMemberStruct extends $dara.Model {
-  /**
-   * @remarks
-   * The acknowledgment information struct.
-   */
   acknowledge?: IncidentMemberStructAcknowledge;
-  /**
-   * @remarks
-   * The contact ID.
-   * 
-   * @example
-   * user-12345
-   */
   contactId?: string;
-  /**
-   * @remarks
-   * The contact list.
-   */
   contacts?: IncidentMemberStructContacts[];
-  /**
-   * @remarks
-   * The escalation stage information.
-   */
   escalation?: IncidentMemberStructEscalation;
-  /**
-   * @remarks
-   * The incident ID.
-   * 
-   * @example
-   * incident-001
-   */
   incidentId?: string;
-  /**
-   * @remarks
-   * The incident member ID.
-   * 
-   * @example
-   * member-001
-   */
   incidentMemberId?: string;
-  /**
-   * @remarks
-   * The scheduling group.
-   */
   scheduleGroup?: IncidentMemberStructScheduleGroup;
-  /**
-   * @remarks
-   * The time.
-   * 
-   * @example
-   * 1794984221885
-   */
   time?: number;
-  /**
-   * @remarks
-   * The user ID.
-   * 
-   * @example
-   * 4123456
-   */
   userId?: number;
   static names(): { [key: string]: string } {
     return {

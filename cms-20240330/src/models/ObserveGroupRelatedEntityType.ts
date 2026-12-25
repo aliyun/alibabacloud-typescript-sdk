@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ObserveGroupRelatedEntityType extends $dara.Model {
   /**
    * @remarks
-   * The Chinese name of the entity.
+   * 实体中文名称。
    * 
    * @example
    * RocketMQ Topic
@@ -13,7 +13,7 @@ export class ObserveGroupRelatedEntityType extends $dara.Model {
   cnName?: string;
   /**
    * @remarks
-   * The association direction, which is currently fixed as outgoing, indicating that associated entities are searched along the direct outgoing edges of the primary entity.
+   * 关联方向，当前固定为 outgoing，表示沿主实体的直接出边查找关联实体。
    * 
    * @example
    * outgoing
@@ -21,7 +21,7 @@ export class ObserveGroupRelatedEntityType extends $dara.Model {
   direction?: string;
   /**
    * @remarks
-   * The entity domain.
+   * 实体域。
    * 
    * @example
    * acs
@@ -29,7 +29,7 @@ export class ObserveGroupRelatedEntityType extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * The English name of the entity.
+   * 实体英文名称。
    * 
    * @example
    * RocketMQ Topic
@@ -37,7 +37,7 @@ export class ObserveGroupRelatedEntityType extends $dara.Model {
   enName?: string;
   /**
    * @remarks
-   * The CommonSchema group to which the entity belongs.
+   * 实体所属 CommonSchema group。
    * 
    * @example
    * acs-rocketmq
@@ -45,7 +45,7 @@ export class ObserveGroupRelatedEntityType extends $dara.Model {
   entityGroup?: string;
   /**
    * @remarks
-   * The direct outgoing edge relationship, such as use, run_on, calls, or contains.
+   * 直接出边关系，use / run_on / calls / contains。
    * 
    * @example
    * contains
@@ -53,7 +53,7 @@ export class ObserveGroupRelatedEntityType extends $dara.Model {
   relation?: string;
   /**
    * @remarks
-   * The associated entity type.
+   * 关联实体类型。
    * 
    * @example
    * acs.rocketmq.topic
@@ -61,7 +61,7 @@ export class ObserveGroupRelatedEntityType extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The effective CommonSchema version.
+   * 生效 CommonSchema 版本。
    * 
    * @example
    * 0.1.14

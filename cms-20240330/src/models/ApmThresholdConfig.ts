@@ -3,39 +3,13 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ApmThresholdConfig extends $dara.Model {
-  /**
-   * @remarks
-   * The upper bound of the range.
-   * 
-   * @example
-   * 100
-   */
   max?: number;
-  /**
-   * @remarks
-   * The lower bound of the range.
-   * 
-   * @example
-   * 0
-   */
   min?: number;
   /**
    * @remarks
-   * The warning level.
-   * 
    * This parameter is required.
-   * 
-   * @example
-   * INFO
    */
   severity?: string;
-  /**
-   * @remarks
-   * The threshold.
-   * 
-   * @example
-   * 30
-   */
   threshold?: number;
   static names(): { [key: string]: string } {
     return {

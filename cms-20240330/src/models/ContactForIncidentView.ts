@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ContactForIncidentView extends $dara.Model {
   /**
    * @remarks
-   * The contact ID.
+   * The ID of the contact.
    * 
    * @example
    * "contact-123456"
@@ -13,10 +13,10 @@ export class ContactForIncidentView extends $dara.Model {
   contactId?: string;
   /**
    * @remarks
-   * The contact name.
+   * The name of the contact.
    * 
    * @example
-   * "张三"
+   * "Zhang San"
    */
   name?: string;
   static names(): { [key: string]: string } {

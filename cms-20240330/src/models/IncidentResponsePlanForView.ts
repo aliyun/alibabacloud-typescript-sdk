@@ -26,12 +26,12 @@ export class IncidentResponsePlanForView extends $dara.Model {
    * The description of the response plan.
    * 
    * @example
-   * "针对支付服务不可用的紧急响应流程"
+   * "Emergency response process for payment service unavailability."
    */
   description?: string;
   /**
    * @remarks
-   * Indicates whether the response plan is enabled.
+   * Specifies whether the response plan is enabled.
    * 
    * @example
    * true
@@ -39,12 +39,12 @@ export class IncidentResponsePlanForView extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * A list of the IDs of associated escalation policies.
+   * The list of associated escalation policy IDs.
    */
   escalationId?: string[];
   /**
    * @remarks
-   * The response pattern.
+   * The response mode.
    * 
    * @example
    * "Manual"
@@ -60,12 +60,12 @@ export class IncidentResponsePlanForView extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The push notification settings.
+   * The push settings.
    */
   pushingSetting?: PushingSetting;
   /**
    * @remarks
-   * The settings for repeated notifications.
+   * The recurring notification settings.
    */
   repeatNotifySetting?: RepeatNotifySetting;
   /**
@@ -86,7 +86,7 @@ export class IncidentResponsePlanForView extends $dara.Model {
   syncFromType?: string;
   /**
    * @remarks
-   * The type of the response plan.
+   * The response plan type.
    * 
    * @example
    * "Standard"

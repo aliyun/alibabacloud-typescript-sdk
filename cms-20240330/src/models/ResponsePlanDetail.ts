@@ -52,17 +52,11 @@ export class ResponsePlanDetailRepeatNotifySetting extends $dara.Model {
   /**
    * @remarks
    * The target event status at which repeated notifications stop.
-   * 
-   * @example
-   * RECOVERED
    */
   endIncidentState?: string;
   /**
    * @remarks
    * The interval for repeated notifications, in seconds.
-   * 
-   * @example
-   * 300
    */
   repeatInterval?: number;
   static names(): { [key: string]: string } {
@@ -92,9 +86,6 @@ export class ResponsePlanDetail extends $dara.Model {
   /**
    * @remarks
    * The number of seconds for automatic recovery. If no new trigger occurs within this duration, the event is automatically recovered.
-   * 
-   * @example
-   * 300
    */
   autoRecoverSeconds?: number;
   /**

@@ -4,25 +4,15 @@ import { SubscriptionForModify } from "./SubscriptionForModify";
 
 
 export class SubscriptionOp extends $dara.Model {
-  /**
-   * @remarks
-   * The operation type.
-   * 
-   * @example
-   * create
-   */
   op?: string;
   /**
    * @remarks
-   * Required for create and update operations.
+   * create/update 必填
    */
   payload?: SubscriptionForModify;
   /**
    * @remarks
-   * Required for update and remove operations.
-   * 
-   * @example
-   * 7076c75c-c804-461e-975f-c6f9ed5af745
+   * update/remove 必填
    */
   uuid?: string;
   static names(): { [key: string]: string } {

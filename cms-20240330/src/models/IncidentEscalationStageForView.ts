@@ -8,17 +8,11 @@ export class IncidentEscalationStageForView extends $dara.Model {
   /**
    * @remarks
    * The number of loop notifications.
-   * 
-   * @example
-   * 3
    */
   cycleNotifyCount?: number;
   /**
    * @remarks
    * The loop notification interval.
-   * 
-   * @example
-   * 5
    */
   cycleNotifyInterval?: number;
   /**
@@ -31,9 +25,6 @@ export class IncidentEscalationStageForView extends $dara.Model {
    * The stage index.
    * 
    * This parameter is required.
-   * 
-   * @example
-   * 1
    */
   index?: number;
   /**
@@ -44,17 +35,11 @@ export class IncidentEscalationStageForView extends $dara.Model {
   /**
    * @remarks
    * The target event state.
-   * 
-   * @example
-   * "Open"
    */
   targetIncidentState?: string;
   /**
    * @remarks
    * The trigger delay time.
-   * 
-   * @example
-   * 30
    */
   triggerDelay?: number;
   static names(): { [key: string]: string } {

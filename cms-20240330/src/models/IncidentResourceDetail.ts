@@ -3,29 +3,8 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class IncidentResourceDetail extends $dara.Model {
-  /**
-   * @remarks
-   * An additional resource identifier.
-   * 
-   * @example
-   * app-prod-web-01
-   */
   extraId?: string;
-  /**
-   * @remarks
-   * The resource ID object.
-   * 
-   * @example
-   * { "type": "ecs", "id": "i-bp1234567890abcdef" }
-   */
   resourceId?: { [key: string]: any };
-  /**
-   * @remarks
-   * The resource type. This indicates the cloud product to which the resource belongs.
-   * 
-   * @example
-   * ecs
-   */
   type?: string;
   static names(): { [key: string]: string } {
     return {

@@ -3,26 +3,8 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class IncidentContactStruct extends $dara.Model {
-  /**
-   * @remarks
-   * The channel list.
-   */
   channel?: string[];
-  /**
-   * @remarks
-   * The contact ID.
-   * 
-   * @example
-   * 627415
-   */
   contactId?: string;
-  /**
-   * @remarks
-   * The contact type.
-   * 
-   * @example
-   * GROUP
-   */
   contactType?: string;
   static names(): { [key: string]: string } {
     return {
