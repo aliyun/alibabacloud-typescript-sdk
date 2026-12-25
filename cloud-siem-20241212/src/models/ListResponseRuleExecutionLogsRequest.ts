@@ -114,7 +114,7 @@ export class ListResponseRuleExecutionLogsRequest extends $dara.Model {
    * The view type. Valid values:
    * 
    * - **0**: The current Alibaba Cloud account.
-   * - **1**: All accounts in the enterprise.
+   * - **1**: All accounts under the enterprise.
    * 
    * @example
    * 1
@@ -122,7 +122,7 @@ export class ListResponseRuleExecutionLogsRequest extends $dara.Model {
   roleType?: number;
   /**
    * @remarks
-   * The alert ID or event ID. The maximum length is 256 characters.
+   * The alert ID or event ID. Maximum length: 256 characters.
    * 
    * @example
    * siem_0123456789abcdef0123456789abcdef

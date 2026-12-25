@@ -71,13 +71,14 @@ export class ListResponseRulesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The action type of the automatic response rule. Valid values:
-   * - doPlaybook: Execute a playbook.
-   * - changeEventStatus: Update the event status.
-   * - changeThreatLevel: Update the event threat level.
-   * - addEventTag: Add an event tag.
-   * - deleteEventTag: Delete an event tag.
-   * - alertWhitelist: Add an alert to the whitelist.
+   * The action type of the automated response rule. Valid values:
+   * - doPlaybook: Executes a playbook.
+   * - changeEventStatus: Updates the event status.
+   * - changeThreatLevel: Updates the threat level of the event.
+   * - addEventTag: Adds an event tag.
+   * - deleteEventTag: Deletes an event tag.
+   * - alertWhitelist: Adds an alert to the whitelist.
+   * - changeOwner: Changes the event owner.
    * 
    * @example
    * doPlaybook

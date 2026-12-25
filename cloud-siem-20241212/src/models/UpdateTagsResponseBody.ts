@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateTagsResponseBodyTag extends $dara.Model {
   /**
    * @remarks
-   * The reserved field for the tag name. This field may be empty if the update is successful.
+   * The reserved field for the tag name. This field may be empty if the current update is successful.
    * 
    * @example
    * Reviewed
@@ -35,7 +35,7 @@ export class UpdateTagsResponseBodyTag extends $dara.Model {
 export class UpdateTagsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The reserved field for the number of entries per page. Pagination is not required for tag updates, so this field may be empty.
+   * The reserved field for the number of entries per page. Pagination is not required for updating tags, so this field may be empty.
    * 
    * @example
    * 10
@@ -43,7 +43,7 @@ export class UpdateTagsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The reserved token for the next page. Pagination is not required for tag updates, so this field may be empty.
+   * The reserved token for the next page. Pagination is not required for updating tags, so this field may be empty.
    * 
    * @example
    * AAAAASLVeIxed4466E0LVmGkzwS6hJKd9DGVGMDRM6Lu****
@@ -59,7 +59,7 @@ export class UpdateTagsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The response object for the tag update. This operation does not return the updated tag list. Call ListTags to query the tags.
+   * The response object for the tag update. The current API operation does not return the updated tag list. Use ListTags to query the tags.
    */
   tag?: UpdateTagsResponseBodyTag;
   static names(): { [key: string]: string } {

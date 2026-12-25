@@ -1623,7 +1623,7 @@ export default class Client extends OpenApi {
    * Creates an automated response rule.
    * 
    * @remarks
-   * The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter is a complex JSON configuration. To help you configure it, a utility class with specific configuration examples is provided. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - CreateResponseRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1709,7 +1709,7 @@ export default class Client extends OpenApi {
    * Creates an automated response rule.
    * 
    * @remarks
-   * The JsonConfig request parameter involves complex JSON configurations. A supporting utility class is provided to assist with specific configuration examples. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter is a complex JSON configuration. To help you configure it, a utility class with specific configuration examples is provided. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - CreateResponseRuleRequest
    * @returns CreateResponseRuleResponse
@@ -3571,10 +3571,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the global configuration values of the current account by configuration item name.
+   * Queries the global configuration value of the current account by configuration item name.
    * 
    * @remarks
-   * To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+   * To modify a configuration, first read the current configuration value, confirm the fields to modify, and then call UpdateGlobalConfig.
    * 
    * @param request - GetGlobalConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3617,10 +3617,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the global configuration values of the current account by configuration item name.
+   * Queries the global configuration value of the current account by configuration item name.
    * 
    * @remarks
-   * To modify the configuration, read the current configuration values, confirm the fields to modify, and then call UpdateGlobalConfig.
+   * To modify a configuration, first read the current configuration value, confirm the fields to modify, and then call UpdateGlobalConfig.
    * 
    * @param request - GetGlobalConfigRequest
    * @returns GetGlobalConfigResponse
@@ -4023,10 +4023,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+   * Retrieves the list of resources required to configure data ingestion based on the resource type and query conditions.
    * 
    * @remarks
-   * For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+   * For example, set RemoteConfigType to oss_regions to retrieve the list of OSS regions, and then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
    * 
    * @param request - GetRemoteConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4073,10 +4073,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of resources required for configuring data ingestion based on the resource type and query conditions.
+   * Retrieves the list of resources required to configure data ingestion based on the resource type and query conditions.
    * 
    * @remarks
-   * For example, set RemoteConfigType to oss_regions to obtain the list of OSS regions, then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
+   * For example, set RemoteConfigType to oss_regions to retrieve the list of OSS regions, and then set it to oss_buckets and specify the target region in RemoteConfigParameter to query the buckets in that region.
    * 
    * @param request - GetRemoteConfigRequest
    * @returns GetRemoteConfigResponse
@@ -5389,7 +5389,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+   * Queries the successfully completed AI investigation records for a specified incident, including the investigation time, evaluation category, summary, and conclusion.
    * 
    * @remarks
    * The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.
@@ -5451,7 +5451,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the successfully completed AI investigation records of a specified incident, including the investigation time, evaluation category, summary, and conclusion.
+   * Queries the successfully completed AI investigation records for a specified incident, including the investigation time, evaluation category, summary, and conclusion.
    * 
    * @remarks
    * The investigation records are sorted in descending order of execution end time, and a maximum of the latest 100 records are returned. The current query does not use page numbers or pagination tokens for pagination.
@@ -6537,7 +6537,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the match status and condition details of automatic response rules within a specified time range.
+   * Queries the hit records and condition details of automatic response rules within a specified time period.
    * 
    * @remarks
    * You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
@@ -6626,7 +6626,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the match status and condition details of automatic response rules within a specified time range.
+   * Queries the hit records and condition details of automatic response rules within a specified time period.
    * 
    * @remarks
    * You can filter by alert or event ID, execution mode, and match result. If no logs are found, you cannot determine whether the rule was matched.
@@ -6641,11 +6641,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the field list of automated response rules.
+   * Retrieves the list of fields for automated response rules.
    * 
    * @remarks
-   * Notifications are subject to frequency and time restrictions.
-   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+   * Notifications are subject to frequency and time limits.
+   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
    * 
    * @param request - ListResponseRuleFieldsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6668,6 +6668,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.regionId)) {
       body["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.responseTriggerType)) {
+      body["ResponseTriggerType"] = request.responseTriggerType;
     }
 
     if (!$dara.isNull(request.roleFor)) {
@@ -6696,11 +6700,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the field list of automated response rules.
+   * Retrieves the list of fields for automated response rules.
    * 
    * @remarks
-   * Notifications are subject to frequency and time restrictions.
-   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time range.
+   * Notifications are subject to frequency and time limits.
+   * Each user can receive a maximum of two notifications per day between 08:00 and 20:00. No notifications are sent outside this time frame.
    * 
    * @param request - ListResponseRuleFieldsRequest
    * @returns ListResponseRuleFieldsResponse
@@ -8740,7 +8744,7 @@ export default class Client extends OpenApi {
    * Updates the global configuration of the current account by configuration item name.
    * 
    * @remarks
-   * When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+   * When updating the observability configuration, first call GetGlobalConfig to retrieve the original values and retain the fields that do not require modification. You cannot change a configured storage region by using this operation. After the update, query the configuration again to verify the changes.
    * 
    * @param request - UpdateGlobalConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8790,7 +8794,7 @@ export default class Client extends OpenApi {
    * Updates the global configuration of the current account by configuration item name.
    * 
    * @remarks
-   * When updating the observability configuration, call GetGlobalConfig first to retrieve the original values and retain the fields that do not require modification. You cannot change the configured storage region by using this operation. After the update, query the configuration again to verify the changes.
+   * When updating the observability configuration, first call GetGlobalConfig to retrieve the original values and retain the fields that do not require modification. You cannot change a configured storage region by using this operation. After the update, query the configuration again to verify the changes.
    * 
    * @param request - UpdateGlobalConfigRequest
    * @returns UpdateGlobalConfigResponse
@@ -9074,7 +9078,7 @@ export default class Client extends OpenApi {
    * Updates an automated response rule.
    * 
    * @remarks
-   * The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help you with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter is a complex JSON configuration. A supporting utility class with specific configuration examples is provided to help you configure it. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - UpdateResponseRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9160,7 +9164,7 @@ export default class Client extends OpenApi {
    * Updates an automated response rule.
    * 
    * @remarks
-   * The JsonConfig request parameter is a complex JSON configuration. We provide a utility class to help you with specific configuration examples. For more information, refer to [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
+   * The JsonConfig request parameter is a complex JSON configuration. A supporting utility class with specific configuration examples is provided to help you configure it. For more information, see [Demo](https://github.com/aliyun/cloud-siem-client/blob/master/src/main/java/com/aliyun/security/cloudsiem/client/sample/JobBuilderSample.java).
    * 
    * @param request - UpdateResponseRuleRequest
    * @returns UpdateResponseRuleResponse
@@ -9485,11 +9489,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Simulates an automatic response rule using samples to check whether each sample matches.
+   * Simulates an automatic response rule by using samples to check whether each sample matches.
    * 
    * @remarks
    * You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
-   * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+   * When you simulate by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
    * 
    * @param request - ValidateResponseRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9576,11 +9580,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Simulates an automatic response rule using samples to check whether each sample matches.
+   * Simulates an automatic response rule by using samples to check whether each sample matches.
    * 
    * @remarks
    * You can simulate a new rule or temporarily adjust a saved rule. Simulation does not save the rule or execute actions.
-   * When simulating by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
+   * When you simulate by source ID, only the current snapshot is read. Therefore, the result for event update rules is UNKNOWN. To query historical match records, call ListResponseRuleExecutionLogs.
    * 
    * @param request - ValidateResponseRuleRequest
    * @returns ValidateResponseRuleResponse

@@ -185,7 +185,7 @@ export class ListResponseRuleExecutionLogsResponseBodyResponseRuleExecutionLogs 
   executionMode?: string;
   /**
    * @remarks
-   * The summary of action configurations planned to be executed when matched, with a maximum of 10 items. This list is empty when not matched.
+   * The summary of action configurations planned to be executed when matched. A maximum of 10 items are included. This list is empty when not matched.
    */
   intendedActionDetails?: any[];
   /**
@@ -320,7 +320,7 @@ export class ListResponseRuleExecutionLogsResponseBodySummary extends $dara.Mode
   matched?: number;
   /**
    * @remarks
-   * The number of mismatches, excluding records with evaluation errors and unknown results.
+   * The number of mismatches, excluding records with evaluation errors or unknown results.
    * 
    * @example
    * 5
@@ -336,7 +336,7 @@ export class ListResponseRuleExecutionLogsResponseBodySummary extends $dara.Mode
   total?: number;
   /**
    * @remarks
-   * The number of evaluations in the observation pattern.
+   * The number of evaluations in the monitor pattern.
    * 
    * @example
    * 0
@@ -419,12 +419,12 @@ export class ListResponseRuleExecutionLogsResponseBody extends $dara.Model {
   responseRuleExecutionLogs?: ListResponseRuleExecutionLogsResponseBodyResponseRuleExecutionLogs[];
   /**
    * @remarks
-   * The statistics of all records that meet the query conditions, including all pages.
+   * The statistics of all entries that meet the query conditions, including all pages.
    */
   summary?: ListResponseRuleExecutionLogsResponseBodySummary;
   /**
    * @remarks
-   * The total number of records that meet the query conditions.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 5

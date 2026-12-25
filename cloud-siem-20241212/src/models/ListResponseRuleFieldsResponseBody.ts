@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListResponseRuleFieldsResponseBodyListResponseRuleFieldsRightValue extends $dara.Model {
   /**
    * @remarks
-   * The right-side value.
+   * The right value.
    * 
    * @example
    * dev_selectdb_cluster
@@ -45,7 +45,7 @@ export class ListResponseRuleFieldsResponseBodyListResponseRuleFieldsRightValue 
 export class ListResponseRuleFieldsResponseBodyListResponseRuleFieldsSupportOperators extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether a right-side value is required. Valid values:
+   * Specifies whether a right value is required. Valid values:
    * - true: Required.
    * - false: Not required.
    * 
@@ -63,14 +63,14 @@ export class ListResponseRuleFieldsResponseBodyListResponseRuleFieldsSupportOper
   index?: number;
   /**
    * @remarks
-   * The aggregation method for the dispatch rule condition. Valid values:
+   * The aggregation method for the dispatch rule condition.
    * 
-   * - `=`: Equal to.
-   * - `<>`: Not equal to.
-   * - `in`: Contains.
-   * - `not in`: Does not contain.
-   * - `REGEXP`: Matches the regular expression.
-   * - `NOT REGEXP`: Does not match the regular expression.
+   * - `=`: Equal to
+   * - `<>`: Not equal to
+   * - `in`: Contains
+   * - `not in`: Does not contain
+   * - `REGEXP`: Matches the regular expression
+   * - `NOT REGEXP`: Does not match the regular expression
    * 
    * @example
    * BETWEEN
@@ -124,7 +124,7 @@ export class ListResponseRuleFieldsResponseBodyListResponseRuleFieldsSupportOper
 export class ListResponseRuleFieldsResponseBodyListResponseRuleFields extends $dara.Model {
   /**
    * @remarks
-   * The data type of the automated response rule condition field.
+   * The data type of the condition field for the automated response rule.
    * 
    * @example
    * ip
@@ -132,7 +132,7 @@ export class ListResponseRuleFieldsResponseBodyListResponseRuleFields extends $d
   dataType?: string;
   /**
    * @remarks
-   * The whitelisted field.
+   * The allowlisted field.
    * 
    * @example
    * appname
@@ -161,7 +161,7 @@ export class ListResponseRuleFieldsResponseBodyListResponseRuleFields extends $d
   rightValue?: ListResponseRuleFieldsResponseBodyListResponseRuleFieldsRightValue[];
   /**
    * @remarks
-   * The English descriptions of the operators.
+   * The English description of the operators.
    */
   supportOperators?: ListResponseRuleFieldsResponseBodyListResponseRuleFieldsSupportOperators[];
   static names(): { [key: string]: string } {
@@ -209,7 +209,7 @@ export class ListResponseRuleFieldsResponseBody extends $dara.Model {
   listResponseRuleFields?: ListResponseRuleFieldsResponseBodyListResponseRuleFields[];
   /**
    * @remarks
-   * The maximum number of entries to return in this request.
+   * The maximum number of entries to return for this request.
    * 
    * @example
    * 50
@@ -217,7 +217,7 @@ export class ListResponseRuleFieldsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next query. You do not need to specify this parameter for the first query or if no more results exist. If a next query exists, set this parameter to the NextToken value returned by the previous API call.
+   * The token for the next query. If this is the first query or no subsequent query is required, you do not need to specify this parameter. If a subsequent query is required, set this parameter to the NextToken value returned by the previous API call.
    * 
    * @example
    * AAAAAUqcj6VO4E3ECWIrFczs****

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateTagsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the returned message. Set the value to zh for Chinese or en for English. Explicitly specify this parameter.
+   * The language of the returned message. Valid values: zh: Chinese. en: English. Specify this parameter explicitly.
    * 
    * @example
    * zh
@@ -13,7 +13,7 @@ export class UpdateTagsShrinkRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside China.
+   * The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. Use cn-hangzhou for the Chinese mainland and ap-southeast-1 for regions outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -29,7 +29,7 @@ export class UpdateTagsShrinkRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
-   * The UID of the member accounts specified when the administrator switches to the member accounts perspective.
+   * The UID of the member accounts specified when an administrator switches to the member accounts perspective.
    * 
    * @example
    * 113091674488****
@@ -37,7 +37,7 @@ export class UpdateTagsShrinkRequest extends $dara.Model {
   roleFor?: number;
   /**
    * @remarks
-   * The operation perspective. A value of 0 indicates the current account, and a value of 1 indicates all accounts in the enterprise.
+   * The operation perspective. Valid values: 0: the current account. 1: all accounts in the enterprise.
    * 
    * @example
    * 0
@@ -58,7 +58,7 @@ export class UpdateTagsShrinkRequest extends $dara.Model {
   targetRelation?: string;
   /**
    * @remarks
-   * The object type associated with the label. alert indicates alerting, incident indicates an event, and entity indicates an entity.
+   * The object type associated with the label. Valid values: alert: alerting. incident: event. entity: entity.
    * 
    * @example
    * entity
@@ -66,7 +66,7 @@ export class UpdateTagsShrinkRequest extends $dara.Model {
   targetType?: string;
   /**
    * @remarks
-   * The UUID of the object whose tags are to be updated. Specify the UUID of the alert, incident, or entity based on TargetType.
+   * The unique identifier of the object whose tags are to be updated. Specify the UUID of the alert, incident, or entity based on TargetType.
    * 
    * @example
    * a2d7c854df624c2aa5ec7f34a1b3****

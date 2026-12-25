@@ -21,7 +21,7 @@ export class ListResponseRulesResponseBodyResponseRules extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The action configuration of the automatic response rule.
+   * The configuration of the action executed by the automated response rule. For changeOwner, the owner is the numeric user ID of the RAM user. For addEventTag and deleteEventTag, the eventTag is a JSON array string.
    * 
    * @example
    * [{"actionType":"doPlaybook","playbookName":"block waf IP","playbookUuid":"system_aliyun_waf_whole_process_book","disposeParam":{"period":"7d"}}]
@@ -29,13 +29,14 @@ export class ListResponseRulesResponseBodyResponseRules extends $dara.Model {
   responseActionConfig?: string;
   /**
    * @remarks
-   * The action type of the automatic response rule. Valid values:
-   * - doPlaybook: Execute a playbook.
-   * - changeEventStatus: Update the event status.
-   * - changeThreatLevel: Update the event threat level.
-   * - addEventTag: Add an event tag.
-   * - deleteEventTag: Delete an event tag.
-   * - alertWhitelist: Add an alert to the whitelist.
+   * The action type of the automated response rule. Valid values:
+   * - doPlaybook: Executes a playbook.
+   * - changeEventStatus: Updates the event status.
+   * - changeThreatLevel: Updates the threat level of the event.
+   * - addEventTag: Adds an event tag.
+   * - deleteEventTag: Deletes an event tag.
+   * - alertWhitelist: Adds an alert to the whitelist.
+   * - changeOwner: Changes the event owner.
    * 
    * @example
    * doPlaybook
@@ -212,7 +213,7 @@ export class ListResponseRulesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * 9AAA9ED9-78F4-5021-86DC-D51C7511****

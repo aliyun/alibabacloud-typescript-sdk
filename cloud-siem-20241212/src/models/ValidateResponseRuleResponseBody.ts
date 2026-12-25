@@ -73,8 +73,8 @@ export class ValidateResponseRuleResponseBodyDataResults extends $dara.Model {
    * 
    * - **DRAFT_NOT_SAVED**: The rule is not saved.
    * - **RULE_DISABLED**: The rule is disabled.
-   * - **WATCH_ONLY**: The rule is in monitor mode.
-   * - **EXECUTION_NOT_VERIFIED**: The rule is matched, but the action execution is not verified.
+   * - **WATCH_ONLY**: The rule is in the monitor pattern.
+   * - **EXECUTION_NOT_VERIFIED**: Matched, but the action execution is not authenticated.
    * - **CONDITION_NOT_MATCHED**: The condition is not matched.
    * - **CONDITION_UNKNOWN**: It cannot be determined whether the condition is met.
    * 
@@ -84,7 +84,7 @@ export class ValidateResponseRuleResponseBodyDataResults extends $dara.Model {
   eligibility?: string;
   /**
    * @remarks
-   * The list of action types configured for the rule. This field may also be returned when the condition is not matched.
+   * The list of action types configured in the rule. This parameter may also be returned when the rule is not matched.
    */
   intendedActions?: string[];
   /**
@@ -126,7 +126,7 @@ export class ValidateResponseRuleResponseBodyDataResults extends $dara.Model {
   sampleIndex?: number;
   /**
    * @remarks
-   * The source index in Sources, starting from 0. This field is returned only when simulating by source ID.
+   * The source index in Sources, starting from 0. This parameter is returned only when you simulate by source ID.
    * 
    * @example
    * 0
@@ -176,7 +176,7 @@ export class ValidateResponseRuleResponseBodyDataSources extends $dara.Model {
    * @remarks
    * The reason code for sample retrieval.
    * 
-   * - **PRODUCTION_INPUT_PREPARATION**: The sample is prepared in the same way as during rule execution.
+   * - **PRODUCTION_INPUT_PREPARATION**: Prepares samples in the same way as during rule execution.
    * - **BOUNDED_SAMPLE_LIMIT**: The maximum number of samples is reached.
    * - **SOURCE_UNAVAILABLE**: The source is unavailable.
    * 
@@ -186,7 +186,7 @@ export class ValidateResponseRuleResponseBodyDataSources extends $dara.Model {
   reasonCode?: string;
   /**
    * @remarks
-   * The number of samples provided by this source.
+   * The number of samples provided by the source.
    * 
    * @example
    * 1
@@ -242,7 +242,7 @@ export class ValidateResponseRuleResponseBodyDataSources extends $dara.Model {
 export class ValidateResponseRuleResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The hash of the rule configuration before temporary adjustments. This field can be empty when simulating a new rule.
+   * The hash of the rule configuration before temporary adjustments. This parameter can be empty when you simulate a new rule.
    * 
    * @example
    * 67cccd8f5393d70e534061284e053768da9fd87b8d4cd8797a518695e449096f
@@ -250,7 +250,7 @@ export class ValidateResponseRuleResponseBodyData extends $dara.Model {
   baseContentHash?: string;
   /**
    * @remarks
-   * The time when the source snapshot was read. The value is a UNIX timestamp in milliseconds.
+   * The time when the source snapshot is read. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1767225600000
@@ -258,7 +258,7 @@ export class ValidateResponseRuleResponseBodyData extends $dara.Model {
   capturedAt?: number;
   /**
    * @remarks
-   * The hash of the rule configuration used for this simulation.
+   * The hash of the rule configuration used in this simulation.
    * 
    * @example
    * 79d1105872aee994c65b5a14498ce0d3888f8d5bd038ceac253788aa7413ec65
@@ -285,7 +285,7 @@ export class ValidateResponseRuleResponseBodyData extends $dara.Model {
   engine?: string;
   /**
    * @remarks
-   * Specifies whether any samples were excluded from the simulation due to quantity limits.
+   * Specifies whether any samples are excluded from the simulation due to quantity limits.
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -298,8 +298,8 @@ export class ValidateResponseRuleResponseBodyData extends $dara.Model {
    * @remarks
    * The sample field parsing mode.
    * 
-   * - **PRESERVE_EXPLICIT_KEYS**: Retain the original field names.
-   * - **LEGACY_JSONPATH**: Parse fields by using JSONPath.
+   * - **PRESERVE_EXPLICIT_KEYS**: Retains the original field names.
+   * - **LEGACY_JSONPATH**: Parses fields by using JSONPath.
    * 
    * @example
    * PRESERVE_EXPLICIT_KEYS
@@ -331,12 +331,12 @@ export class ValidateResponseRuleResponseBodyData extends $dara.Model {
   notMatchedCount?: number;
   /**
    * @remarks
-   * The itemized simulation results. An UNKNOWN record is also returned for sources with no available samples.
+   * The individual simulation results. An UNKNOWN record is also returned for sources without available samples.
    */
   results?: ValidateResponseRuleResponseBodyDataResults[];
   /**
    * @remarks
-   * The ID of the saved rule. This field can be empty when simulating a new rule.
+   * The ID of the saved rule. This parameter can be empty when you simulate a new rule.
    * 
    * @example
    * 100001
@@ -352,7 +352,7 @@ export class ValidateResponseRuleResponseBodyData extends $dara.Model {
   sampleCount?: number;
   /**
    * @remarks
-   * The list of normalized samples. This field is returned only when ReturnSamples is set to true.
+   * The list of normalized samples. This parameter is returned only when ReturnSamples is set to true.
    */
   samples?: any[];
   /**
@@ -373,7 +373,7 @@ export class ValidateResponseRuleResponseBodyData extends $dara.Model {
   sources?: ValidateResponseRuleResponseBodyDataSources[];
   /**
    * @remarks
-   * The number of unknown results, including sources that failed to provide samples.
+   * The number of results that cannot be determined, including sources that failed to provide samples.
    * 
    * @example
    * 0
@@ -444,7 +444,7 @@ export class ValidateResponseRuleResponseBodyData extends $dara.Model {
 export class ValidateResponseRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The simulation statistics and itemized results.
+   * The simulation statistics and individual results.
    */
   data?: ValidateResponseRuleResponseBodyData;
   /**

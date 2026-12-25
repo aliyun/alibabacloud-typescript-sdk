@@ -13,7 +13,7 @@ export class GetRemoteConfigResponseBodyRemoteConfig extends $dara.Model {
   remoteConfigParameter?: string;
   /**
    * @remarks
-   * The JSON string of the query results. The content depends on the resource type. For example, when querying oss_buckets, an array of bucket names is returned.
+   * The JSON string of the query result. The content depends on the resource type. For example, when you query oss_buckets, an array of bucket names is returned.
    * 
    * @example
    * ["example-bucket-a","example-bucket-b"]
@@ -21,7 +21,7 @@ export class GetRemoteConfigResponseBodyRemoteConfig extends $dara.Model {
   remoteConfigResult?: string;
   /**
    * @remarks
-   * The resource type queried in this request.
+   * The type of resource queried in this request.
    * 
    * @example
    * oss_buckets
