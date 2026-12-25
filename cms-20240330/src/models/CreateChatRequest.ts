@@ -126,7 +126,7 @@ export class CreateChatRequest extends $dara.Model {
   messages?: CreateChatRequestMessages[];
   /**
    * @remarks
-   * The ID of the session thread.
+   * The ID of the conversation thread.
    * 
    * @example
    * thread_id01

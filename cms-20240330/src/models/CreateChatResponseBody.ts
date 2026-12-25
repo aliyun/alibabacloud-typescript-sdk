@@ -57,7 +57,7 @@ export class CreateChatResponseBodyMessages extends $dara.Model {
   role?: string;
   /**
    * @remarks
-   * The event sequence number. The value increments to ensure the order of events.
+   * The event sequence number. It increments to ensure the order of events.
    * 
    * @example
    * 1

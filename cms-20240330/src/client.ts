@@ -2114,6 +2114,97 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a digital employee.
+   * 
+   * @remarks
+   * Creates a digital employee.
+   * 
+   * @param request - CreateDigitalEmployeeRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateDigitalEmployeeResponse
+   */
+  async createDigitalEmployeeWithOptions(request: $_model.CreateDigitalEmployeeRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDigitalEmployeeResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.attributes)) {
+      body["attributes"] = request.attributes;
+    }
+
+    if (!$dara.isNull(request.defaultRule)) {
+      body["defaultRule"] = request.defaultRule;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.knowledges)) {
+      body["knowledges"] = request.knowledges;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      body["name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.resourceGroupId)) {
+      body["resourceGroupId"] = request.resourceGroupId;
+    }
+
+    if (!$dara.isNull(request.roleArn)) {
+      body["roleArn"] = request.roleArn;
+    }
+
+    if (!$dara.isNull(request.sandboxNetworkPolicy)) {
+      body["sandboxNetworkPolicy"] = request.sandboxNetworkPolicy;
+    }
+
+    if (!$dara.isNull(request.tags)) {
+      body["tags"] = request.tags;
+    }
+
+    if (!$dara.isNull(request.toolPolicy)) {
+      body["toolPolicy"] = request.toolPolicy;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateDigitalEmployee",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/digital-employee`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateDigitalEmployeeResponse>(await this.callApi(params, req, runtime), new $_model.CreateDigitalEmployeeResponse({}));
+  }
+
+  /**
+   * Creates a digital employee.
+   * 
+   * @remarks
+   * Creates a digital employee.
+   * 
+   * @param request - CreateDigitalEmployeeRequest
+   * @returns CreateDigitalEmployeeResponse
+   */
+  async createDigitalEmployee(request: $_model.CreateDigitalEmployeeRequest): Promise<$_model.CreateDigitalEmployeeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createDigitalEmployeeWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Creates a skill.
    * 
    * @remarks
@@ -2227,6 +2318,52 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.createEntityStoreWithOptions(workspaceName, request, headers, runtime);
+  }
+
+  /**
+   * 创建升级策略
+   * 
+   * @param request - CreateEscalationPolicyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateEscalationPolicyResponse
+   */
+  async createEscalationPolicyWithOptions(request: $_model.CreateEscalationPolicyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateEscalationPolicyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(request.body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateEscalationPolicy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/escalationPolicies`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateEscalationPolicyResponse>(await this.callApi(params, req, runtime), new $_model.CreateEscalationPolicyResponse({}));
+  }
+
+  /**
+   * 创建升级策略
+   * 
+   * @param request - CreateEscalationPolicyRequest
+   * @returns CreateEscalationPolicyResponse
+   */
+  async createEscalationPolicy(request: $_model.CreateEscalationPolicyRequest): Promise<$_model.CreateEscalationPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createEscalationPolicyWithOptions(request, headers, runtime);
   }
 
   /**
@@ -3291,6 +3428,99 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Creates a site monitoring task. You can configure the monitored object, task type, and polling interval.
+   * 
+   * @param request - CreateSiteMonitorRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateSiteMonitorResponse
+   */
+  async createSiteMonitorWithOptions(request: $_model.CreateSiteMonitorRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateSiteMonitorResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.address)) {
+      body["address"] = request.address;
+    }
+
+    if (!$dara.isNull(request.agentGroup)) {
+      body["agentGroup"] = request.agentGroup;
+    }
+
+    if (!$dara.isNull(request.customSchedule)) {
+      body["customSchedule"] = request.customSchedule;
+    }
+
+    if (!$dara.isNull(request.interval)) {
+      body["interval"] = request.interval;
+    }
+
+    if (!$dara.isNull(request.intervalUnit)) {
+      body["intervalUnit"] = request.intervalUnit;
+    }
+
+    if (!$dara.isNull(request.ispCities)) {
+      body["ispCities"] = request.ispCities;
+    }
+
+    if (!$dara.isNull(request.option)) {
+      body["option"] = request.option;
+    }
+
+    if (!$dara.isNull(request.resourceGroupId)) {
+      body["resourceGroupId"] = request.resourceGroupId;
+    }
+
+    if (!$dara.isNull(request.tags)) {
+      body["tags"] = request.tags;
+    }
+
+    if (!$dara.isNull(request.taskLabels)) {
+      body["taskLabels"] = request.taskLabels;
+    }
+
+    if (!$dara.isNull(request.taskName)) {
+      body["taskName"] = request.taskName;
+    }
+
+    if (!$dara.isNull(request.taskType)) {
+      body["taskType"] = request.taskType;
+    }
+
+    if (!$dara.isNull(request.vpcConfig)) {
+      body["vpcConfig"] = request.vpcConfig;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateSiteMonitor",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/sitemonitor`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateSiteMonitorResponse>(await this.callApi(params, req, runtime), new $_model.CreateSiteMonitorResponse({}));
+  }
+
+  /**
+   * Creates a site monitoring task. You can configure the monitored object, task type, and polling interval.
+   * 
+   * @param request - CreateSiteMonitorRequest
+   * @returns CreateSiteMonitorResponse
+   */
+  async createSiteMonitor(request: $_model.CreateSiteMonitorRequest): Promise<$_model.CreateSiteMonitorResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createSiteMonitorWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Creates a subscription.
    * 
    * @param request - CreateSubscriptionRequest
@@ -3334,6 +3564,52 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.createSubscriptionWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates a subscription and notification policy in a specified workspace and returns the created policy.
+   * 
+   * @param request - CreateSubscriptionAndNotifyStrategyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateSubscriptionAndNotifyStrategyResponse
+   */
+  async createSubscriptionAndNotifyStrategyWithOptions(request: $_model.CreateSubscriptionAndNotifyStrategyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateSubscriptionAndNotifyStrategyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(request.body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateSubscriptionAndNotifyStrategy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/api/eventbase/strategy/subscription-and-notify/create`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateSubscriptionAndNotifyStrategyResponse>(await this.callApi(params, req, runtime), new $_model.CreateSubscriptionAndNotifyStrategyResponse({}));
+  }
+
+  /**
+   * Creates a subscription and notification policy in a specified workspace and returns the created policy.
+   * 
+   * @param request - CreateSubscriptionAndNotifyStrategyRequest
+   * @returns CreateSubscriptionAndNotifyStrategyResponse
+   */
+  async createSubscriptionAndNotifyStrategy(request: $_model.CreateSubscriptionAndNotifyStrategyRequest): Promise<$_model.CreateSubscriptionAndNotifyStrategyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createSubscriptionAndNotifyStrategyWithOptions(request, headers, runtime);
   }
 
   /**
@@ -5531,6 +5807,45 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a specified site monitoring task by task ID.
+   * 
+   * @param request - DeleteSiteMonitorRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteSiteMonitorResponse
+   */
+  async deleteSiteMonitorWithOptions(taskId: string, request: $_model.DeleteSiteMonitorRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteSiteMonitorResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteSiteMonitor",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/sitemonitor/${$dara.URL.percentEncode(taskId)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteSiteMonitorResponse>(await this.callApi(params, req, runtime), new $_model.DeleteSiteMonitorResponse({}));
+  }
+
+  /**
+   * Deletes a specified site monitoring task by task ID.
+   * 
+   * @param request - DeleteSiteMonitorRequest
+   * @returns DeleteSiteMonitorResponse
+   */
+  async deleteSiteMonitor(taskId: string, request: $_model.DeleteSiteMonitorRequest): Promise<$_model.DeleteSiteMonitorResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteSiteMonitorWithOptions(taskId, request, headers, runtime);
+  }
+
+  /**
    * Deletes a subscription.
    * 
    * @param request - DeleteSubscriptionRequest
@@ -6581,6 +6896,45 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 停止站点监控任务
+   * 
+   * @param request - DisableSiteMonitorRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DisableSiteMonitorResponse
+   */
+  async disableSiteMonitorWithOptions(taskId: string, request: $_model.DisableSiteMonitorRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DisableSiteMonitorResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DisableSiteMonitor",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/disableSiteMonitor/${$dara.URL.percentEncode(taskId)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DisableSiteMonitorResponse>(await this.callApi(params, req, runtime), new $_model.DisableSiteMonitorResponse({}));
+  }
+
+  /**
+   * 停止站点监控任务
+   * 
+   * @param request - DisableSiteMonitorRequest
+   * @returns DisableSiteMonitorResponse
+   */
+  async disableSiteMonitor(taskId: string, request: $_model.DisableSiteMonitorRequest): Promise<$_model.DisableSiteMonitorResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.disableSiteMonitorWithOptions(taskId, request, headers, runtime);
+  }
+
+  /**
    * Disables a subscription.
    * 
    * @param request - DisableSubscriptionRequest
@@ -7011,6 +7365,45 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.enableNotifyStrategyWithOptions(notifyStrategyId, request, headers, runtime);
+  }
+
+  /**
+   * Starts the site monitoring task specified by taskId.
+   * 
+   * @param request - EnableSiteMonitorRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns EnableSiteMonitorResponse
+   */
+  async enableSiteMonitorWithOptions(taskId: string, request: $_model.EnableSiteMonitorRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.EnableSiteMonitorResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "EnableSiteMonitor",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/enableSiteMonitor/${$dara.URL.percentEncode(taskId)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.EnableSiteMonitorResponse>(await this.callApi(params, req, runtime), new $_model.EnableSiteMonitorResponse({}));
+  }
+
+  /**
+   * Starts the site monitoring task specified by taskId.
+   * 
+   * @param request - EnableSiteMonitorRequest
+   * @returns EnableSiteMonitorResponse
+   */
+  async enableSiteMonitor(taskId: string, request: $_model.EnableSiteMonitorRequest): Promise<$_model.EnableSiteMonitorResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.enableSiteMonitorWithOptions(taskId, request, headers, runtime);
   }
 
   /**
@@ -8301,6 +8694,51 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.getDeliveryTaskWithOptions(taskId, request, headers, runtime);
+  }
+
+  /**
+   * Retrieves a digital employee.
+   * 
+   * @remarks
+   * Retrieves a digital employee.
+   * 
+   * @param request - GetDigitalEmployeeRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetDigitalEmployeeResponse
+   */
+  async getDigitalEmployeeWithOptions(name: string, request: $_model.GetDigitalEmployeeRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.GetDigitalEmployeeResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetDigitalEmployee",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/digital-employee/${$dara.URL.percentEncode(name)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetDigitalEmployeeResponse>(await this.callApi(params, req, runtime), new $_model.GetDigitalEmployeeResponse({}));
+  }
+
+  /**
+   * Retrieves a digital employee.
+   * 
+   * @remarks
+   * Retrieves a digital employee.
+   * 
+   * @param request - GetDigitalEmployeeRequest
+   * @returns GetDigitalEmployeeResponse
+   */
+  async getDigitalEmployee(name: string, request: $_model.GetDigitalEmployeeRequest): Promise<$_model.GetDigitalEmployeeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.getDigitalEmployeeWithOptions(name, request, headers, runtime);
   }
 
   /**
@@ -11299,7 +11737,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询云监控2.0告警规则
+   * Queries alert rules in CloudMonitor 2.0.
    * 
    * @param tmpReq - ListAlertRulesRequest
    * @param headers - map
@@ -11414,7 +11852,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询云监控2.0告警规则
+   * Queries alert rules in CloudMonitor 2.0.
    * 
    * @param request - ListAlertRulesRequest
    * @returns ListAlertRulesResponse
@@ -12446,6 +12884,73 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listEventMetaCacheAllKeysWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries the key names in the event metadata cache by field type, with support for workspace filtering, keyword fuzzy matching, and pagination.
+   * 
+   * @remarks
+   * Queries the key list of user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
+   * 
+   * @param request - ListEventMetaCacheKeysRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListEventMetaCacheKeysResponse
+   */
+  async listEventMetaCacheKeysWithOptions(request: $_model.ListEventMetaCacheKeysRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListEventMetaCacheKeysResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.fieldType)) {
+      query["fieldType"] = request.fieldType;
+    }
+
+    if (!$dara.isNull(request.keyword)) {
+      query["keyword"] = request.keyword;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListEventMetaCacheKeys",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/eventMetaCacheKey`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListEventMetaCacheKeysResponse>(await this.callApi(params, req, runtime), new $_model.ListEventMetaCacheKeysResponse({}));
+  }
+
+  /**
+   * Queries the key names in the event metadata cache by field type, with support for workspace filtering, keyword fuzzy matching, and pagination.
+   * 
+   * @remarks
+   * Queries the key list of user event metadata by field type (label, annotation, or resource.tag), with support for pagination and fuzzy search.
+   * 
+   * @param request - ListEventMetaCacheKeysRequest
+   * @returns ListEventMetaCacheKeysResponse
+   */
+  async listEventMetaCacheKeys(request: $_model.ListEventMetaCacheKeysRequest): Promise<$_model.ListEventMetaCacheKeysResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listEventMetaCacheKeysWithOptions(request, headers, runtime);
   }
 
   /**
@@ -16658,6 +17163,51 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0.
+   * 
+   * @param request - SyncNotifyTargetFromV1Request
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SyncNotifyTargetFromV1Response
+   */
+  async syncNotifyTargetFromV1WithOptions(request: $_model.SyncNotifyTargetFromV1Request, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.SyncNotifyTargetFromV1Response> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.mergeStrategy)) {
+      query["mergeStrategy"] = request.mergeStrategy;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SyncNotifyTargetFromV1",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/notifyTarget`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SyncNotifyTargetFromV1Response>(await this.callApi(params, req, runtime), new $_model.SyncNotifyTargetFromV1Response({}));
+  }
+
+  /**
+   * Synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0.
+   * 
+   * @param request - SyncNotifyTargetFromV1Request
+   * @returns SyncNotifyTargetFromV1Response
+   */
+  async syncNotifyTargetFromV1(request: $_model.SyncNotifyTargetFromV1Request): Promise<$_model.SyncNotifyTargetFromV1Response> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.syncNotifyTargetFromV1WithOptions(request, headers, runtime);
+  }
+
+  /**
    * Manually synchronizes notification recipients from CMS, ARMS, and SLS to CloudMonitor 2.0 and returns the merged recipients and detected conflicts.
    * 
    * @param request - SyncNotifyTargetFromV1ManuallyRequest
@@ -17964,6 +18514,85 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates a digital employee.
+   * 
+   * @remarks
+   * Updates a digital employee.
+   * 
+   * @param request - UpdateDigitalEmployeeRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateDigitalEmployeeResponse
+   */
+  async updateDigitalEmployeeWithOptions(name: string, request: $_model.UpdateDigitalEmployeeRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateDigitalEmployeeResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.attributes)) {
+      body["attributes"] = request.attributes;
+    }
+
+    if (!$dara.isNull(request.defaultRule)) {
+      body["defaultRule"] = request.defaultRule;
+    }
+
+    if (!$dara.isNull(request.description)) {
+      body["description"] = request.description;
+    }
+
+    if (!$dara.isNull(request.displayName)) {
+      body["displayName"] = request.displayName;
+    }
+
+    if (!$dara.isNull(request.knowledges)) {
+      body["knowledges"] = request.knowledges;
+    }
+
+    if (!$dara.isNull(request.roleArn)) {
+      body["roleArn"] = request.roleArn;
+    }
+
+    if (!$dara.isNull(request.sandboxNetworkPolicy)) {
+      body["sandboxNetworkPolicy"] = request.sandboxNetworkPolicy;
+    }
+
+    if (!$dara.isNull(request.toolPolicy)) {
+      body["toolPolicy"] = request.toolPolicy;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateDigitalEmployee",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/digital-employee/${$dara.URL.percentEncode(name)}`,
+      method: "PATCH",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateDigitalEmployeeResponse>(await this.callApi(params, req, runtime), new $_model.UpdateDigitalEmployeeResponse({}));
+  }
+
+  /**
+   * Updates a digital employee.
+   * 
+   * @remarks
+   * Updates a digital employee.
+   * 
+   * @param request - UpdateDigitalEmployeeRequest
+   * @returns UpdateDigitalEmployeeResponse
+   */
+  async updateDigitalEmployee(name: string, request: $_model.UpdateDigitalEmployeeRequest): Promise<$_model.UpdateDigitalEmployeeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateDigitalEmployeeWithOptions(name, request, headers, runtime);
+  }
+
+  /**
    * Updates a skill.
    * 
    * @remarks
@@ -18028,6 +18657,52 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateDigitalEmployeeSkillWithOptions(name, skillName, request, headers, runtime);
+  }
+
+  /**
+   * 更新升级策略
+   * 
+   * @param request - UpdateEscalationPolicyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateEscalationPolicyResponse
+   */
+  async updateEscalationPolicyWithOptions(uuid: string, request: $_model.UpdateEscalationPolicyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateEscalationPolicyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(request.body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateEscalationPolicy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/escalationPolicies/${$dara.URL.percentEncode(uuid)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateEscalationPolicyResponse>(await this.callApi(params, req, runtime), new $_model.UpdateEscalationPolicyResponse({}));
+  }
+
+  /**
+   * 更新升级策略
+   * 
+   * @param request - UpdateEscalationPolicyRequest
+   * @returns UpdateEscalationPolicyResponse
+   */
+  async updateEscalationPolicy(uuid: string, request: $_model.UpdateEscalationPolicyRequest): Promise<$_model.UpdateEscalationPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateEscalationPolicyWithOptions(uuid, request, headers, runtime);
   }
 
   /**
@@ -18967,6 +19642,75 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Updates the configuration of an existing site monitoring task based on the task ID.
+   * 
+   * @param request - UpdateSiteMonitorRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateSiteMonitorResponse
+   */
+  async updateSiteMonitorWithOptions(taskId: string, request: $_model.UpdateSiteMonitorRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateSiteMonitorResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.address)) {
+      body["address"] = request.address;
+    }
+
+    if (!$dara.isNull(request.customSchedule)) {
+      body["customSchedule"] = request.customSchedule;
+    }
+
+    if (!$dara.isNull(request.interval)) {
+      body["interval"] = request.interval;
+    }
+
+    if (!$dara.isNull(request.intervalUnit)) {
+      body["intervalUnit"] = request.intervalUnit;
+    }
+
+    if (!$dara.isNull(request.ispCities)) {
+      body["ispCities"] = request.ispCities;
+    }
+
+    if (!$dara.isNull(request.option)) {
+      body["option"] = request.option;
+    }
+
+    if (!$dara.isNull(request.taskName)) {
+      body["taskName"] = request.taskName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateSiteMonitor",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/sitemonitor/${$dara.URL.percentEncode(taskId)}`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateSiteMonitorResponse>(await this.callApi(params, req, runtime), new $_model.UpdateSiteMonitorResponse({}));
+  }
+
+  /**
+   * Updates the configuration of an existing site monitoring task based on the task ID.
+   * 
+   * @param request - UpdateSiteMonitorRequest
+   * @returns UpdateSiteMonitorResponse
+   */
+  async updateSiteMonitor(taskId: string, request: $_model.UpdateSiteMonitorRequest): Promise<$_model.UpdateSiteMonitorResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateSiteMonitorWithOptions(taskId, request, headers, runtime);
+  }
+
+  /**
    * Updates a subscription.
    * 
    * @param request - UpdateSubscriptionRequest
@@ -19010,6 +19754,52 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateSubscriptionWithOptions(subscriptionId, request, headers, runtime);
+  }
+
+  /**
+   * Updates the subscription and notification policy in a specified workspace and returns the updated policy.
+   * 
+   * @param request - UpdateSubscriptionAndNotifyStrategyRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateSubscriptionAndNotifyStrategyResponse
+   */
+  async updateSubscriptionAndNotifyStrategyWithOptions(request: $_model.UpdateSubscriptionAndNotifyStrategyRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateSubscriptionAndNotifyStrategyResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(request.body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateSubscriptionAndNotifyStrategy",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/api/eventbase/strategy/subscription-and-notify/update`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateSubscriptionAndNotifyStrategyResponse>(await this.callApi(params, req, runtime), new $_model.UpdateSubscriptionAndNotifyStrategyResponse({}));
+  }
+
+  /**
+   * Updates the subscription and notification policy in a specified workspace and returns the updated policy.
+   * 
+   * @param request - UpdateSubscriptionAndNotifyStrategyRequest
+   * @returns UpdateSubscriptionAndNotifyStrategyResponse
+   */
+  async updateSubscriptionAndNotifyStrategy(request: $_model.UpdateSubscriptionAndNotifyStrategyRequest): Promise<$_model.UpdateSubscriptionAndNotifyStrategyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateSubscriptionAndNotifyStrategyWithOptions(request, headers, runtime);
   }
 
   /**
@@ -19323,6 +20113,67 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.upsertUmodelDataWithOptions(workspace, request, headers, runtime);
+  }
+
+  /**
+   * 验证手机号码验证码
+   * 
+   * @param request - VerifyItsmOperatorRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns VerifyItsmOperatorResponse
+   */
+  async verifyItsmOperatorWithOptions(request: $_model.VerifyItsmOperatorRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.VerifyItsmOperatorResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.contactId)) {
+      query["contactId"] = request.contactId;
+    }
+
+    if (!$dara.isNull(request.phone)) {
+      query["phone"] = request.phone;
+    }
+
+    if (!$dara.isNull(request.phoneCode)) {
+      query["phoneCode"] = request.phoneCode;
+    }
+
+    if (!$dara.isNull(request.session)) {
+      query["session"] = request.session;
+    }
+
+    if (!$dara.isNull(request.workspace)) {
+      query["workspace"] = request.workspace;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "VerifyItsmOperator",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/auth/verify`,
+      method: "PUT",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.VerifyItsmOperatorResponse>(await this.callApi(params, req, runtime), new $_model.VerifyItsmOperatorResponse({}));
+  }
+
+  /**
+   * 验证手机号码验证码
+   * 
+   * @param request - VerifyItsmOperatorRequest
+   * @returns VerifyItsmOperatorResponse
+   */
+  async verifyItsmOperator(request: $_model.VerifyItsmOperatorRequest): Promise<$_model.VerifyItsmOperatorResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.verifyItsmOperatorWithOptions(request, headers, runtime);
   }
 
   /**
