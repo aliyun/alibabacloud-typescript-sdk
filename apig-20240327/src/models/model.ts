@@ -347,6 +347,7 @@ export { GetDomainResponseBodyData } from './GetDomainResponseBody';
 export { GetEnvironmentResponseBodyDataStatisticsInfo } from './GetEnvironmentResponseBody';
 export { GetEnvironmentResponseBodyData } from './GetEnvironmentResponseBody';
 export { GetGatewayResponseBodyDataEnvironments } from './GetGatewayResponseBody';
+export { GetGatewayResponseBodyDataGatewayOperation } from './GetGatewayResponseBody';
 export { GetGatewayResponseBodyDataLoadBalancersPorts } from './GetGatewayResponseBody';
 export { GetGatewayResponseBodyDataLoadBalancers } from './GetGatewayResponseBody';
 export { GetGatewayResponseBodyDataMaintenancePeriod } from './GetGatewayResponseBody';

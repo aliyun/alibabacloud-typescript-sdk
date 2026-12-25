@@ -5,14 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAndAttachPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the attachment points.
+   * The list of mount point IDs.
    * 
    * This parameter is required.
    */
   attachResourceIds?: string[];
   /**
    * @remarks
-   * The types of attachment points supported by the policy. Valid values:
+   * The types of mount points supported by the policy. Valid values:
    * - HttpApi: HTTP API.
    * - Operation: Operation of an HTTP API.
    * - GatewayRoute: Gateway route.
@@ -29,7 +29,7 @@ export class UpdateAndAttachPolicyRequest extends $dara.Model {
   attachResourceType?: string;
   /**
    * @remarks
-   * The configuration information. The value is a JSON string.
+   * The configuration information in JSON string format.
    * 
    * This parameter is required.
    * 
@@ -47,7 +47,7 @@ export class UpdateAndAttachPolicyRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ID of the environment to which the attachment point belongs.
+   * The ID of the environment to which the mount point belongs.
    * 
    * @example
    * env-cq2avtllhtgja4dk5djg
@@ -57,7 +57,7 @@ export class UpdateAndAttachPolicyRequest extends $dara.Model {
   environmentId?: string;
   /**
    * @remarks
-   * The ID of the gateway to which the attachment point belongs.
+   * The ID of the gateway to which the mount point belongs.
    * 
    * @example
    * gw-cq2avtllhtgja4dk5djg

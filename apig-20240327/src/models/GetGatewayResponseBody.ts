@@ -54,6 +54,36 @@ export class GetGatewayResponseBodyDataEnvironments extends $dara.Model {
   }
 }
 
+export class GetGatewayResponseBodyDataGatewayOperation extends $dara.Model {
+  /**
+   * @remarks
+   * Indicates whether the Standard Edition AI gateway is being upgraded to the Enterprise Edition.
+   * 
+   * @example
+   * true
+   */
+  enterpriseUpgrading?: boolean;
+  static names(): { [key: string]: string } {
+    return {
+      enterpriseUpgrading: 'enterpriseUpgrading',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      enterpriseUpgrading: 'boolean',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetGatewayResponseBodyDataLoadBalancersPorts extends $dara.Model {
   /**
    * @remarks
@@ -118,7 +148,7 @@ export class GetGatewayResponseBodyDataLoadBalancers extends $dara.Model {
   /**
    * @remarks
    * The load balancing address type. Valid values:
-   * - Internet: Public network.
+   * - Internet: Internet.
    * - Intranet: Private network.
    * 
    * @example
@@ -153,8 +183,8 @@ export class GetGatewayResponseBodyDataLoadBalancers extends $dara.Model {
   loadBalancerId?: string;
   /**
    * @remarks
-   * The load balancing provisioning pattern for the gateway. Valid values:
-   * - Managed: Managed by the cloud-native API gateway.
+   * The load balancing provision mode of the gateway. Valid values:
+   * - Managed: Managed by Cloud-native API Gateway.
    * 
    * @example
    * Managed
@@ -167,7 +197,7 @@ export class GetGatewayResponseBodyDataLoadBalancers extends $dara.Model {
   ports?: GetGatewayResponseBodyDataLoadBalancersPorts[];
   /**
    * @remarks
-   * The load balancing status. Valid values:
+   * The status of the load balancing. Valid values:
    * - Ready: Active.
    * - NotCreate: Not associated with an instance.
    * 
@@ -287,8 +317,8 @@ export class GetGatewayResponseBodyDataNetworkAccessConfig extends $dara.Model {
   /**
    * @remarks
    * The access endpoint type of the gateway. Valid values:
-   * - Intranet: private endpoint only.
-   * - InternetAndIntranet: public and private endpoints.
+   * - Intranet: private endpoint only
+   * - InternetAndIntranet: public and private endpoints
    * 
    * @example
    * InternetAndIntranet
@@ -368,7 +398,7 @@ export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
   connectionStatus?: string;
   /**
    * @remarks
-   * The access domain name of the private endpoint, which can be used to access the gateway from within the user VPC.
+   * The access domain name of the private endpoint, which can be used to access the gateway from the user VPC.
    * 
    * @example
    * ep-bp1example123456789.epsrv-bp1example123456789.cn-hangzhou.privatelink.aliyuncs.com
@@ -408,7 +438,7 @@ export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
   lastErrorCode?: string;
   /**
    * @remarks
-   * The description of the most recent fault that occurred during the creation or delete procedure of the private network access. You can use this description along with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
+   * The description of the most recent fault that occurred during the creation or delete procedure of the private network access. You can use this description together with the error code to troubleshoot the issue. This parameter is not returned if no error message is available.
    * 
    * @example
    * private ingress CheckProductOpen failed (Forbidden.RAM)
@@ -424,7 +454,7 @@ export class GetGatewayResponseBodyDataPrivateLink extends $dara.Model {
   observedAt?: string;
   /**
    * @remarks
-   * Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no charge prompt. Actual charges are subject to the bill.
+   * Indicates whether the private endpoint may continue to incur charges. A value of true indicates that the endpoint has been created and its release has not been confirmed. A value of false indicates that there is no charge prompt. The actual charges are subject to the bill.
    * 
    * @example
    * true
@@ -610,7 +640,7 @@ export class GetGatewayResponseBodyDataVSwitch extends $dara.Model {
 export class GetGatewayResponseBodyDataVpc extends $dara.Model {
   /**
    * @remarks
-   * The VPC name.
+   * The VPC gateway name.
    * 
    * @example
    * Hangzhou VPC
@@ -741,8 +771,8 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The billing method. Valid values:
-   * - POSTPAY: pay-as-you-go.
-   * - PREPAY: subscription.
+   * - POSTPAY: pay-as-you-go
+   * - PREPAY: subscription
    * 
    * @example
    * POSTPAY
@@ -751,7 +781,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The source from which the gateway was created. Valid values:
-   * - Console: Alibaba Cloud Management Console.
+   * - Console: Alibaba Cloud Management Console
    * 
    * @example
    * Console
@@ -788,9 +818,11 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   expireTimestamp?: number;
   /**
    * @remarks
-   * The gateway instance edition. Valid values:
-   * - Professional: Professional instance.
-   * - Serverless: Serverless instance.
+   * The gateway instance edition:
+   * 
+   * - Regular instance: Professional
+   * 
+   * - Serverless: Serverless
    * 
    * @example
    * Serverless
@@ -806,7 +838,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is supported only for AI + MultiTenantServerless.
+   * The AI multi-tenant V2 running mode. Default value: ENTERPRISE. This parameter is only allowed for AI + MultiTenantServerless.
    * 
    * @example
    * STANDARD
@@ -814,9 +846,14 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   gatewayMode?: string;
   /**
    * @remarks
+   * The gateway operation status.
+   */
+  gatewayOperation?: GetGatewayResponseBodyDataGatewayOperation;
+  /**
+   * @remarks
    * The gateway type. Valid values:
-   * - API: API gateway.
-   * - AI: AI gateway.
+   * - API: API gateway
+   * - AI: AI gateway
    * 
    * @example
    * API
@@ -824,7 +861,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   gatewayType?: string;
   /**
    * @remarks
-   * The network ISP type.
+   * The ISP type.
    * 
    * @example
    * BGP
@@ -832,7 +869,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   isp?: string;
   /**
    * @remarks
-   * The list of ingress addresses for the gateway.
+   * The list of ingress addresses of the gateway.
    */
   loadBalancers?: GetGatewayResponseBodyDataLoadBalancers[];
   /**
@@ -868,7 +905,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   networkAccessConfig?: GetGatewayResponseBodyDataNetworkAccessConfig;
   /**
    * @remarks
-   * Indicates whether new network access changes can be submitted for the current region and instance. If this parameter is left empty or set to false, new operations are not allowed. Accepted operations can still be queried and restored to their original state.
+   * Indicates whether new network access changes can be submitted for the current region and instance. If this parameter is not specified or is set to false, new operations are not allowed. Accepted operations can still be queried and restored based on the original identity.
    */
   networkAccessMutationEnabled?: boolean;
   /**
@@ -905,7 +942,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The gateway specifications. Valid values:
-   * - apigw.small.x1: Small specifications.
+   * - apigw.small.x1: small specifications
    * 
    * @example
    * apigw.small.x1
@@ -930,7 +967,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The list of default access domain name information for the gateway. This parameter is not returned if no default domain name information is available.
+   * The list of default access domain name information of the gateway. This parameter is not returned if no default domain name information is available.
    */
   subDomainInfos?: SubDomainInfo[];
   /**
@@ -996,6 +1033,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
       gatewayEdition: 'gatewayEdition',
       gatewayId: 'gatewayId',
       gatewayMode: 'gatewayMode',
+      gatewayOperation: 'gatewayOperation',
       gatewayType: 'gatewayType',
       isp: 'isp',
       loadBalancers: 'loadBalancers',
@@ -1035,6 +1073,7 @@ export class GetGatewayResponseBodyData extends $dara.Model {
       gatewayEdition: 'string',
       gatewayId: 'string',
       gatewayMode: 'string',
+      gatewayOperation: GetGatewayResponseBodyDataGatewayOperation,
       gatewayType: 'string',
       isp: 'string',
       loadBalancers: { 'type': 'array', 'itemType': GetGatewayResponseBodyDataLoadBalancers },
@@ -1066,6 +1105,9 @@ export class GetGatewayResponseBodyData extends $dara.Model {
   validate() {
     if(Array.isArray(this.environments)) {
       $dara.Model.validateArray(this.environments);
+    }
+    if(this.gatewayOperation && typeof (this.gatewayOperation as any).validate === 'function') {
+      (this.gatewayOperation as any).validate();
     }
     if(Array.isArray(this.loadBalancers)) {
       $dara.Model.validateArray(this.loadBalancers);

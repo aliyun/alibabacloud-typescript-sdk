@@ -115,7 +115,7 @@ export class GetMcpServerResponseBodyDataGrayMcpServerConfigsBackendConfigServic
   port?: number;
   /**
    * @remarks
-   * The service protocol.
+   * The protocol.
    * 
    * @example
    * HTTP
@@ -338,12 +338,12 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
   backend?: Backend;
   /**
    * @remarks
-   * The creation source type. Valid values:
-   * - ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.
-   * - ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.
-   * - ApiGatewayAssembly: Gateway MCP assembly.
-   * - NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.
-   * - NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.
+   * The creation source type.
+   * ApiGatewayHttpToMCP Gateway-hosted HTTP-to-MCP
+   * ApiGatewayMcpHosting Gateway-hosted direct MCP proxy
+   * ApiGatewayAssembly Gateway MCP assembly
+   * NacosHttpToMCP Gateway-hosted Nacos-synchronized HTTP-to-MCP
+   * NacosMcpHosting Gateway-hosted Nacos-synchronized direct MCP proxy.
    * 
    * @example
    * ApiGatewayHttpToMCP
@@ -362,7 +362,7 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
    * The description.
    * 
    * @example
-   * MCP server dedicated for testing
+   * Test MCP server
    */
   description?: string;
   /**
@@ -393,7 +393,7 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
   exposedUriPath?: string;
   /**
    * @remarks
-   * The instance ID of the gateway.
+   * The gateway instance ID.
    * 
    * @example
    * gw-cq2vundlhtg***
@@ -409,12 +409,12 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
    * The MCP service instructions.
    * 
    * @example
-   * Used to query order status. An order number is required for the query
+   * Used to query order status. The order number is required for queries
    */
   instructions?: string;
   /**
    * @remarks
-   * The match rules for the route.
+   * The match rules of the route.
    * 
    * @example
    * {\"product_code\":\"apigw\"}
@@ -425,12 +425,12 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
    * The HTTP-to-MCP configuration.
    * 
    * @example
-   * Base64-encoded MCP server configuration
+   * MCP server configuration in Base64
    */
   mcpServerConfig?: string;
   /**
    * @remarks
-   * The attachment ID of the MCP server plug-in configuration.
+   * The mount ID of the MCP server plugin configuration.
    * 
    * @example
    * pa-adfaefwaef
@@ -462,7 +462,7 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
   mcpStatisticsEnable?: boolean;
   /**
    * @remarks
-   * The information about the Nacos-synchronized managed MCP.
+   * The Nacos-synchronized managed MCP information.
    */
   nacosMcpSyncInfo?: GetMcpServerResponseBodyDataNacosMcpSyncInfo;
   /**
@@ -475,7 +475,7 @@ export class GetMcpServerResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The service protocol.
+   * The protocol.
    * 
    * @example
    * HTTP

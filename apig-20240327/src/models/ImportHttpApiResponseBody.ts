@@ -328,7 +328,7 @@ export class ImportHttpApiResponseBodyDataDryRunInfo extends $dara.Model {
   successRoutes?: ImportHttpApiResponseBodyDataDryRunInfoSuccessRoutes[];
   /**
    * @remarks
-   * The warning messages. If the warning messages are not empty, some operations or data structures may fail to be imported.
+   * The warning messages. If the warning messages are not empty, some operations or data structures may fail to import.
    */
   warningMessages?: string[];
   static names(): { [key: string]: string } {

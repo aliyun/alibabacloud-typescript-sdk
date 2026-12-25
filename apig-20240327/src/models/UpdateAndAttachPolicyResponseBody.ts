@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAndAttachPolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. Ok is returned if the request succeeds.
+   * The response code. A value of Ok indicates that the request is successful.
    * 
    * @example
    * Ok
@@ -13,7 +13,7 @@ export class UpdateAndAttachPolicyResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message, which describes the request processing result.
+   * The response message. It describes the request processing result.
    * 
    * @example
    * success
@@ -21,7 +21,7 @@ export class UpdateAndAttachPolicyResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID used to trace the API call chain.
+   * The request ID. It is used to trace the API call chain.
    * 
    * @example
    * 585657D2-1C20-5B8A-AF17-D727C6490BE4

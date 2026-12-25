@@ -16,7 +16,7 @@ export class ListMcpServersResponseBodyDataItemsAssembledSources extends $dara.M
   mcpServerId?: string;
   /**
    * @remarks
-   * The MCP server name.
+   * The name of the MCP server.
    * 
    * @example
    * test-mcp
@@ -126,13 +126,12 @@ export class ListMcpServersResponseBodyDataItems extends $dara.Model {
   backend?: Backend;
   /**
    * @remarks
-   * The creation source type.
-   * 
-   * ApiGatewayHttpToMCP: HTTP-to-MCP hosted by the gateway
-   * ApiGatewayMcpHosting: Direct MCP proxy hosted by the gateway
-   * ApiGatewayAssembly: MCP assembly by the gateway
-   * NacosHttpToMCP: HTTP-to-MCP synchronized from Nacos and hosted by the gateway
-   * NacosMcpHosting: Direct MCP proxy synchronized from Nacos and hosted by the gateway
+   * The creation source type. Valid values:
+   * - ApiGatewayHttpToMCP: Gateway-hosted HTTP-to-MCP.
+   * - ApiGatewayMcpHosting: Gateway-hosted direct MCP proxy.
+   * - ApiGatewayAssembly: Gateway MCP assembly.
+   * - NacosHttpToMCP: Gateway-hosted Nacos-synchronized HTTP-to-MCP.
+   * - NacosMcpHosting: Gateway-hosted Nacos-synchronized direct MCP proxy.
    * 
    * @example
    * ApiGatewayHttpToMCP
@@ -140,7 +139,7 @@ export class ListMcpServersResponseBodyDataItems extends $dara.Model {
   createFromType?: string;
   /**
    * @remarks
-   * The deployment status of the API in the current environment.
+   * The publish status of the API in the current environment.
    * 
    * @example
    * Deployed
@@ -193,7 +192,7 @@ export class ListMcpServersResponseBodyDataItems extends $dara.Model {
    * The MCP service instructions.
    * 
    * @example
-   * Used to query the order status. An order number is required for the query
+   * Used to query the order status. The order number is required for the query
    */
   instructions?: string;
   /**
@@ -206,7 +205,7 @@ export class ListMcpServersResponseBodyDataItems extends $dara.Model {
    * The HTTP-to-MCP configuration.
    * 
    * @example
-   * The Base64-encoded value of the HTTP-to-MCP configuration
+   * Base64-encoded value of the HTTP-to-MCP configuration
    */
   mcpServerConfig?: string;
   /**
@@ -219,7 +218,7 @@ export class ListMcpServersResponseBodyDataItems extends $dara.Model {
   mcpServerId?: string;
   /**
    * @remarks
-   * The MCP server access path provided by the gateway.
+   * The access path of the MCP server provided by the gateway.
    * 
    * @example
    * /mcp-servers/test-mcp
@@ -227,7 +226,7 @@ export class ListMcpServersResponseBodyDataItems extends $dara.Model {
   mcpServerPath?: string;
   /**
    * @remarks
-   * Specifies whether MCP observability is enabled. Default value: false.
+   * Specifies whether to enable MCP observability. Default value: false.
    * 
    * @example
    * false
@@ -235,12 +234,12 @@ export class ListMcpServersResponseBodyDataItems extends $dara.Model {
   mcpStatisticsEnable?: boolean;
   /**
    * @remarks
-   * The Nacos-synchronized and hosted MCP information.
+   * The Nacos-synchronized hosted MCP information.
    */
   nacosMcpSyncInfo?: ListMcpServersResponseBodyDataItemsNacosMcpSyncInfo;
   /**
    * @remarks
-   * The MCP server name.
+   * The name of the MCP server.
    * 
    * @example
    * itemcenter-dev-cluster
@@ -248,7 +247,7 @@ export class ListMcpServersResponseBodyDataItems extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The protocol.
+   * The service protocol.
    * 
    * @example
    * HTTP
@@ -267,7 +266,7 @@ export class ListMcpServersResponseBodyDataItems extends $dara.Model {
    * The MCP server type.
    * 
    * @example
-   * Valid values: RealMCP, AssemblyMCP
+   * Valid values: RealMCP and AssemblyMCP
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -354,7 +353,7 @@ export class ListMcpServersResponseBodyDataItems extends $dara.Model {
 export class ListMcpServersResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of MCP servers.
+   * The MCP server list information.
    */
   items?: ListMcpServersResponseBodyDataItems[];
   /**

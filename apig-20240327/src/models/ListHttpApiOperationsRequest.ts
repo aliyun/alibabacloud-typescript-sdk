@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHttpApiOperationsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the consumer authorization rule used to filter the API operation list. The response only includes authorized API operations.
+   * Filters the API operations by a specific consumer authorization rule ID. The API operations in the response include only authorized API operations.
    * 
    * @example
    * cas-xxx
@@ -29,7 +29,7 @@ export class ListHttpApiOperationsRequest extends $dara.Model {
   forDeploy?: boolean;
   /**
    * @remarks
-   * The ID of the gateway used as a filter.
+   * The gateway ID used for filtering.
    * 
    * @example
    * gw-001
@@ -37,7 +37,7 @@ export class ListHttpApiOperationsRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The HTTP method used to filter API operations.
+   * The request method used to filter API operations.
    * 
    * @example
    * GET
@@ -45,7 +45,7 @@ export class ListHttpApiOperationsRequest extends $dara.Model {
   method?: string;
   /**
    * @remarks
-   * The exact name used to search for API operations.
+   * The exact name of the API operation.
    * 
    * @example
    * getUserInfo
@@ -53,7 +53,7 @@ export class ListHttpApiOperationsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The API operation name prefix used to search for API operations.
+   * The name prefix used to search for API operations.
    * 
    * @example
    * GetUser
@@ -85,7 +85,7 @@ export class ListHttpApiOperationsRequest extends $dara.Model {
   pathLike?: string;
   /**
    * @remarks
-   * The authorization rule list of the specified consumer in the specified environment is included in the response for each API operation. You must also specify the withConsumerInfoById field.
+   * Includes the authorization rules of a specified consumer in a specified environment in the response for each API operation. You must also specify the withConsumerInfoById field.
    * 
    * @example
    * env-xxx
@@ -95,7 +95,7 @@ export class ListHttpApiOperationsRequest extends $dara.Model {
   withConsumerInEnvironmentId?: string;
   /**
    * @remarks
-   * The authorization rule list of the specified consumer in the specified environment is included in the response for each API operation. You must also specify the withConsumerInEnvironmentId field.
+   * Includes the authorization rules of a specified consumer in a specified environment in the response for each API operation. You must also specify the withConsumerInEnvironmentId field.
    * 
    * @example
    * cs-xxx
@@ -103,7 +103,7 @@ export class ListHttpApiOperationsRequest extends $dara.Model {
   withConsumerInfoById?: string;
   /**
    * @remarks
-   * The ID of the plugin used to retrieve the plugin release information.
+   * The plug-in ID used to retrieve the plug-in release information.
    * 
    * @example
    * pl-xxx

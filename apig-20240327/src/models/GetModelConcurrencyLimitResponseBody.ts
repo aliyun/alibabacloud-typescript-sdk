@@ -85,7 +85,7 @@ export class GetModelConcurrencyLimitResponseBodyDataConsumers extends $dara.Mod
 export class GetModelConcurrencyLimitResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The most recent configuration version successfully delivered to the control plane.
+   * The configuration version that was most recently delivered to the control plane successfully.
    * 
    * @example
    * 1
@@ -141,7 +141,7 @@ export class GetModelConcurrencyLimitResponseBodyData extends $dara.Model {
   globalConcurrency?: number;
   /**
    * @remarks
-   * The rule ID for the global model quota, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when the global quota is configured.
+   * The rule ID for the global quota of the model, which can be matched with the rule hits in the gateway throttling logs. This field is returned only when the global quota is configured.
    * 
    * @example
    * model-concurrency/gw-example01/msc-example01/global
@@ -149,7 +149,7 @@ export class GetModelConcurrencyLimitResponseBodyData extends $dara.Model {
   globalRuleId?: string;
   /**
    * @remarks
-   * The physical model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
+   * The actual model card ID (starting with mc- or msc-) or the logical model ID (starting with vm-).
    * 
    * @example
    * msc-example01
@@ -157,7 +157,7 @@ export class GetModelConcurrencyLimitResponseBodyData extends $dara.Model {
   modelId?: string;
   /**
    * @remarks
-   * The saved version shared by the model TPM, RPM, and concurrency configurations. Pass this value as expectedRevision in subsequent modifications.
+   * The saved version shared by the TPM, RPM, and concurrency configurations of the model. Pass this value as expectedRevision for subsequent modifications.
    * 
    * @example
    * 1
@@ -233,7 +233,7 @@ export class GetModelConcurrencyLimitResponseBody extends $dara.Model {
   data?: GetModelConcurrencyLimitResponseBodyData;
   /**
    * @remarks
-   * The cause of the error. This field may be omitted if the request is successful.
+   * The cause of the error. This field can be omitted if the request is successful.
    * 
    * @example
    * The specified gateway does not exist.

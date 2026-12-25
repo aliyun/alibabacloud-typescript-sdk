@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListGlobalPoliciesRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters by mounted resource type. This parameter takes effect only for the BlackOrWhite policy type. By default, the Gateway, Domain, and Route types are queried.
+   * Filters by attached resource type. This parameter takes effect only for BlackOrWhite policies. By default, Gateway, Domain, and Route resources are queried.
    * 
    * @example
    * Gateway
@@ -13,7 +13,7 @@ export class ListGlobalPoliciesRequest extends $dara.Model {
   attachResourceType?: string;
   /**
    * @remarks
-   * The policy class name. You can specify multiple values separated by commas.
+   * The policy class name. Multiple values separated by commas are supported.
    * 
    * @example
    * JWTAuth,OIDCAuth,ExternalZAuth
@@ -21,7 +21,7 @@ export class ListGlobalPoliciesRequest extends $dara.Model {
   className?: string;
   /**
    * @remarks
-   * Filters by enabling status.
+   * Filters by enabled status.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class ListGlobalPoliciesRequest extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * Filters by environment ID.
+   * Filters by environment.
    * 
    * @example
    * env-xxxx
@@ -39,7 +39,7 @@ export class ListGlobalPoliciesRequest extends $dara.Model {
   environmentId?: string;
   /**
    * @remarks
-   * Filters by gateway ID at the attachment level.
+   * Filters by gateway at the attachment level.
    * 
    * @example
    * gw-xxxx
@@ -55,7 +55,7 @@ export class ListGlobalPoliciesRequest extends $dara.Model {
   globalPolicyType?: string;
   /**
    * @remarks
-   * Filters by IP content by performing a LIKE query on the configuration.
+   * Filters by IP content. A LIKE query is performed on the configuration.
    * 
    * @example
    * 1.2.3.4
@@ -63,7 +63,7 @@ export class ListGlobalPoliciesRequest extends $dara.Model {
   ipAccessControlContent?: string;
   /**
    * @remarks
-   * Filters by protocol layer. If you specify L4, configurations containing L4 are queried. If you specify L7, configurations that do not contain L4 are queried.
+   * Filters by protocol layer. If L4 is specified, configurations containing L4 are queried. If L7 is specified, configurations not containing L4 are queried.
    * 
    * @example
    * L7
@@ -71,7 +71,7 @@ export class ListGlobalPoliciesRequest extends $dara.Model {
   ipAccessControlProtocolLayer?: string;
   /**
    * @remarks
-   * Filters by resource name by performing a LIKE query on the configuration.
+   * Filters by resource name. A LIKE query is performed on the configuration.
    * 
    * @example
    * my-route
@@ -79,7 +79,7 @@ export class ListGlobalPoliciesRequest extends $dara.Model {
   ipAccessControlResourceName?: string;
   /**
    * @remarks
-   * Filters by IP access control type by performing a LIKE query on the configuration.
+   * Filters by IP access control type. A LIKE query is performed on the configuration.
    * 
    * @example
    * White / Black

@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListConsumersRequest extends $dara.Model {
   /**
    * @remarks
-   * The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If this parameter is not specified, all statuses are included, and the result is intersected with the name and display status filters.
+   * Searches for continuous text in the consumer description. Leading and trailing spaces and letter cases are ignored. If this parameter is not specified or is empty, the description is not filtered. This condition is intersected with the name, display status, and expiration status filters.
+   * 
+   * @example
+   * Order service
+   */
+  descriptionLike?: string;
+  /**
+   * @remarks
+   * The expiration status filter. Valid values: Permanent, InEffect, AboutToExpire, and Expired. You can specify multiple values separated by commas to form a union. If you do not specify this parameter, all consumers are queried. This condition is intersected with the name, description, and display status filters.
    * 
    * @example
    * Expired,AboutToExpire
@@ -13,7 +21,7 @@ export class ListConsumersRequest extends $dara.Model {
   expireStatus?: string;
   /**
    * @remarks
-   * The gateway type filter. Currently, **AI** and **API** gateway types are supported.
+   * The gateway type filter. Valid values: **AI** and **API**.
    * 
    * @example
    * AI
@@ -21,7 +29,7 @@ export class ListConsumersRequest extends $dara.Model {
   gatewayType?: string;
   /**
    * @remarks
-   * Specifies whether to return the total count of expiration reminders. Default value: false. The statistical scope is limited only by the current account and gatewayType.
+   * Specifies whether to return the total count of expiration reminders. Default value: false. The statistics scope is limited only by the current account and the gatewayType parameter.
    * 
    * @example
    * true
@@ -29,7 +37,7 @@ export class ListConsumersRequest extends $dara.Model {
   includeExpirationSummary?: boolean;
   /**
    * @remarks
-   * The keyword used to perform a fuzzy search by API name.
+   * Performs a fuzzy search by name.
    * 
    * @example
    * UI-test
@@ -55,9 +63,9 @@ export class ListConsumersRequest extends $dara.Model {
    * @remarks
    * The display status filter. Valid values:
    * - Enabled: Enabled and not expired.
-   * - Disabled: Disabled, regardless of whether it has expired.
+   * - Disabled: Disabled regardless of expiration.
    * - Expired: Enabled and expired.
-   * If this parameter is not specified, all statuses are included, and the result is intersected with other filter conditions.
+   * If you do not specify this parameter, all consumers are queried. This condition is intersected with other filter conditions.
    * 
    * @example
    * Enabled
@@ -65,6 +73,7 @@ export class ListConsumersRequest extends $dara.Model {
   status?: string;
   static names(): { [key: string]: string } {
     return {
+      descriptionLike: 'descriptionLike',
       expireStatus: 'expireStatus',
       gatewayType: 'gatewayType',
       includeExpirationSummary: 'includeExpirationSummary',
@@ -77,6 +86,7 @@ export class ListConsumersRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      descriptionLike: 'string',
       expireStatus: 'string',
       gatewayType: 'string',
       includeExpirationSummary: 'boolean',

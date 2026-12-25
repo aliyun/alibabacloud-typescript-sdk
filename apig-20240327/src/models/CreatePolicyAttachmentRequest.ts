@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreatePolicyAttachmentRequest extends $dara.Model {
   /**
    * @remarks
-   * The attached resource ID.
+   * The ID of the attached resource.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListConsumerGroupQuotaRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * The gateway ID. This parameter is optional. If specified, the results are filtered by the exact gateway ID.
+   * The ID of the gateway. This parameter is optional. If specified, the results are filtered by the exact gateway ID.
    * 
    * @example
    * gw-123456
@@ -13,7 +13,7 @@ export class ListConsumerGroupQuotaRulesRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The keyword for the rule name. This parameter is optional. If specified, the results are filtered by a fuzzy match on the rule name.
+   * The keyword for the rule name. This parameter is optional. If specified, the results are filtered by fuzzy match on the rule name.
    * 
    * @example
    * daily
@@ -37,7 +37,7 @@ export class ListConsumerGroupQuotaRulesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The rule status. This parameter is optional. Valid values: enabled and disabled. If not specified, all rules are queried.
+   * The status of the rule. This parameter is optional. Valid values: enabled and disabled. If not specified, all statuses are queried.
    * 
    * @example
    * enabled

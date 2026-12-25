@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHttpApiRoutesRequest extends $dara.Model {
   /**
    * @remarks
-   * The backend service name. You can filter routing based on this name.
+   * The backend service name. You can use this name to filter routing.
    * 
    * @example
    * test-svc
@@ -13,7 +13,7 @@ export class ListHttpApiRoutesRequest extends $dara.Model {
   backendServiceName?: string;
   /**
    * @remarks
-   * The ID of the consumer authorization rule used to filter the API list. The API list in the response contains only authorized APIs.
+   * Filters the API list by a specific consumer authorization rule ID. The API list in the response contains only authorized APIs.
    * 
    * @example
    * cas-xxx
@@ -29,7 +29,7 @@ export class ListHttpApiRoutesRequest extends $dara.Model {
   deployStatuses?: string;
   /**
    * @remarks
-   * The domain name ID used to filter route information.
+   * Filters route information by domain name ID.
    * 
    * @example
    * d-xxx
@@ -71,7 +71,7 @@ export class ListHttpApiRoutesRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The keyword used to perform a fuzzy match on the route name.
+   * The route name for fuzzy match.
    * 
    * @example
    * item
@@ -95,7 +95,7 @@ export class ListHttpApiRoutesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The keyword used to perform a fuzzy match on the route path.
+   * The route path for fuzzy match.
    * 
    * @example
    * /v1
@@ -111,7 +111,7 @@ export class ListHttpApiRoutesRequest extends $dara.Model {
   withAuthPolicyInfo?: boolean;
   /**
    * @remarks
-   * Specifies whether to include the authorization rules for a specified consumer ID in the information of each route in the response.
+   * Specifies whether to include the list of authorization rules for the specified consumer ID in each route information in the response.
    * 
    * @example
    * cs-xxx
@@ -119,7 +119,7 @@ export class ListHttpApiRoutesRequest extends $dara.Model {
   withConsumerInfoById?: string;
   /**
    * @remarks
-   * Specifies whether to include the attachment information for a specified plugin ID in the information of each route in the response.
+   * Specifies whether to include the mount information of the specified plugin ID in each route information in the response.
    * 
    * @example
    * pl-xxx

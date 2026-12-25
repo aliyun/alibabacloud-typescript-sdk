@@ -50,7 +50,7 @@ export class GetConsumerAuthorizationRuleResponseBody extends $dara.Model {
   environmentInfo?: EnvironmentInfo;
   /**
    * @remarks
-   * The expiration mode. Valid values: LongTerm, ShortTerm.
+   * The expiration mode. Valid values: LongTerm and ShortTerm.
    * 
    * @example
    * LongTerm

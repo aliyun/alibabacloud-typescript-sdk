@@ -11,7 +11,7 @@ export class ListPoliciesResponseBodyData extends $dara.Model {
   items?: PolicyInfo[];
   /**
    * @remarks
-   * The current page number. Pages start from 1.
+   * The current page number, starting from 1.
    * 
    * @example
    * 1
@@ -27,7 +27,7 @@ export class ListPoliciesResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of policies that meet the specified conditions.
+   * The total number of policies that meet the filter conditions.
    * 
    * @example
    * 18
@@ -66,7 +66,7 @@ export class ListPoliciesResponseBodyData extends $dara.Model {
 export class ListPoliciesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code. A value of Ok indicates that the request is successful.
+   * The response code. Ok is returned if the request is successful.
    * 
    * @example
    * Ok
@@ -74,12 +74,12 @@ export class ListPoliciesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data that includes pagination information and the list of policies.
+   * The response data, which includes pagination information and the policy list.
    */
   data?: ListPoliciesResponseBodyData;
   /**
    * @remarks
-   * The response message that describes the result of the request.
+   * The response message, which describes the request processing result.
    * 
    * @example
    * success
@@ -87,7 +87,7 @@ export class ListPoliciesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID used to trace the API call chain.
+   * The request ID, which is used to trace the API call chain.
    * 
    * @example
    * 393E2630-DBE7-5221-AB35-9E740675491A

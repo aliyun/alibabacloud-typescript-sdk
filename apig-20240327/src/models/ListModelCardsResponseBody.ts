@@ -81,7 +81,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   availablePaths?: ListModelCardsResponseBodyDataAvailablePaths[];
   /**
    * @remarks
-   * The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
+   * The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.
    * 
    * @example
    * {"functionCall":true}
@@ -102,7 +102,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
+   * The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.
    * 
    * @example
    * {"input":0.004,"output":0.012}
@@ -112,7 +112,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   pricing?: { [key: string]: any };
   /**
    * @remarks
-   * The default credits pricing per million tokens, grouped by CNY and USD. The pricing for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is specified. Unquoted items are omitted, and 0 indicates free of charge.
+   * The default credits unit price per million tokens, grouped by CNY and USD. The unit price for a new model card is previewed in this currency only when modelCardDualCurrencyPricingEnabled returned by GetGateway is true and modelCardDefaultCurrency is present. Unquoted items are omitted, and 0 indicates free of charge.
    */
   pricingPerMillionTokens?: { [key: string]: DataPricingPerMillionTokensValue };
   /**
@@ -125,7 +125,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   provider?: string;
   /**
    * @remarks
-   * The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
+   * The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
    */
   snapshots?: { [key: string]: any }[];
   /**

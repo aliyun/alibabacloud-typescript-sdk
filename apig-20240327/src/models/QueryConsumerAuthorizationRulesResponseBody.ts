@@ -52,7 +52,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItemsResourceInfo ex
 export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The API information details.
+   * The API details.
    */
   apiInfo?: HttpApiApiInfo;
   /**
@@ -86,7 +86,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
   consumerId?: string;
   /**
    * @remarks
-   * The consumer information details.
+   * The consumer details.
    */
   consumerInfo?: ConsumerInfo;
   /**
@@ -99,7 +99,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
   createTimestamp?: number;
   /**
    * @remarks
-   * The publish status of the API in the current environment.
+   * The publication status of the API in the current environment.
    * 
    * @example
    * {}
@@ -112,7 +112,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
   environmentInfo?: EnvironmentInfo;
   /**
    * @remarks
-   * The expiration mode. Valid values: LongTerm, ShortTerm.
+   * The expiration mode. Valid values: LongTerm and ShortTerm.
    * 
    * @example
    * ShortTerm
@@ -141,7 +141,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
   gatewayInfo?: GatewayInfo;
   /**
    * @remarks
-   * The type of the authorized principal. Valid values: Consumer, ConsumerGroup.
+   * The principal type. Valid values: Consumer and ConsumerGroup.
    * 
    * @example
    * ConsumerGroup
@@ -157,7 +157,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
   resourceId?: string;
   /**
    * @remarks
-   * The resource information details.
+   * The resource details.
    */
   resourceInfo?: QueryConsumerAuthorizationRulesResponseBodyDataItemsResourceInfo;
   /**
