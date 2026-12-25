@@ -28,7 +28,7 @@ export class ListPrivateAccessApplicationsRequest extends $dara.Model {
   applicationIds?: string[];
   /**
    * @remarks
-   * The ID of the connector. You can obtain the value from the [ListConnectors](~~ListConnectors~~) operation, which queries connectors.
+   * The ID of the connector. You can obtain the value from the [ListConnectors](~~ListConnectors~~) operation.
    * 
    * @example
    * connector-94db94e06b98****
@@ -36,7 +36,7 @@ export class ListPrivateAccessApplicationsRequest extends $dara.Model {
   connectorId?: string;
   /**
    * @remarks
-   * The page number for a paging query. Valid values: 1 to 10000.
+   * The page number of the current page for paging in a paged query. Valid values: 1 to 10000.
    * 
    * This parameter is required.
    * 
@@ -46,10 +46,10 @@ export class ListPrivateAccessApplicationsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Filters applications by health check status. Valid values:
-   * * normal: The success rate of the most recent check is greater than or equal to 95%.
-   * * partialError: The success rate of the most recent check is greater than 0 and less than 95%.
-   * * error: The success rate of the most recent check is 0.
+   * Filters the applications by health check status. Valid values:
+   * * normal: The success rate of the last check is greater than or equal to 95%.
+   * * partialError: The success rate of the last check is greater than 0 and less than 95%.
+   * * error: The success rate of the last check is 0.
    * * uncompleted: No check results are available.
    * 
    * @example
@@ -66,7 +66,7 @@ export class ListPrivateAccessApplicationsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The Settings for the number of entries per page in a paging query. Valid values: 1 to 1000.
+   * The settings for the number of entries to return on each page for paging in a paged query. Valid values: 1 to 1000.
    * 
    * This parameter is required.
    * 
@@ -87,8 +87,8 @@ export class ListPrivateAccessApplicationsRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the private access application. Valid values:
-   * - **Enabled**: enabled
-   * - **Disabled**: disabled
+   * - **Enabled**: Enabled.
+   * - **Disabled**: Disabled.
    * 
    * @example
    * Enabled

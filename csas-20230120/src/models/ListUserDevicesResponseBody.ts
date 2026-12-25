@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUserDevicesResponseBodyDevicesNetInterfaceInfo extends $dara.Model {
   /**
    * @remarks
-   * The MAC address of the network interface.
+   * The MAC address of the NIC.
    * 
    * @example
    * 00:16:XX:XX:7c:46
@@ -13,7 +13,7 @@ export class ListUserDevicesResponseBodyDevicesNetInterfaceInfo extends $dara.Mo
   mac?: string;
   /**
    * @remarks
-   * The name of the network interface.
+   * The name of the NIC. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.
    * 
    * @example
    * eth0
@@ -167,7 +167,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   department?: string;
   /**
    * @remarks
-   * The ownership of the terminal device. Valid values:
+   * The ownership of the endpoint device. Valid values:
    * - **Personal**: Personal device.
    * - **Company**: Corporate device.
    * 
@@ -207,13 +207,13 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   deviceTag?: string;
   /**
    * @remarks
-   * The terminal device operating system type. Valid values:
+   * The operating system type of the endpoint device. Valid values:
    * - **Windows**: Windows.
    * - **macOS**: macOS.
    * - **Linux**: Linux.
    * - **Android**: Android.
    * - **iOS**: iOS.
-   * - **Windows_Wuying**: Wuying cloud desktop.
+   * - **Windows_Wuying**: WUYING Workspace.
    * 
    * @example
    * Windows
@@ -237,7 +237,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   disk?: string;
   /**
    * @remarks
-   * The disk encryption status of the user endpoint device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.
+   * The disk encryption status of the user endpoint device. Valid values: Unsupported (not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
    * 
    * @example
    * Unsupported
@@ -248,7 +248,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
    * The reason why disk encryption failed or is not supported on the user endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
    * 
    * @example
-   * The current operating system version does not support BitLocker.
+   * The current operating system version does not support BitLocker
    */
   diskEncryptStatusReason?: string;
   /**
@@ -299,7 +299,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   iaStatus?: string;
   /**
    * @remarks
-   * The internal IP address of the terminal device.
+   * The internal IP address of the endpoint device.
    * 
    * @example
    * 192.168.XX.XX
@@ -307,7 +307,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   innerIP?: string;
   /**
    * @remarks
-   * Indicates whether the device is joined to an AD domain.
+   * Indicates whether the device is added to an Active Directory (AD) domain.
    * 
    * @example
    * true
@@ -315,7 +315,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   joinAdDomain?: boolean;
   /**
    * @remarks
-   * The MAC address of the terminal device.
+   * The MAC address of the endpoint device.
    * 
    * @example
    * 00:16:XX:XX:7c:46
@@ -347,7 +347,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   nacStatus?: string;
   /**
    * @remarks
-   * The list of network interfaces.
+   * The list of network interface cards (NICs) on the endpoint.
    */
   netInterfaceInfo?: ListUserDevicesResponseBodyDevicesNetInterfaceInfo[];
   /**
@@ -396,8 +396,8 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   /**
    * @remarks
    * Specifies whether sharing is enabled for the device. Valid values:
-   * - **true**: Sharing is enabled.
-   * - **false**: Sharing is disabled.
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -445,7 +445,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   snSystem?: string;
   /**
    * @remarks
-   * The logon IP address of the terminal device.
+   * The logon IP address of the endpoint.
    * 
    * @example
    * 11.49.XX.XX
@@ -453,7 +453,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   srcIP?: string;
   /**
    * @remarks
-   * The last online time of the terminal device, in the YYYY-MM-DD HH:mm:ss format.
+   * The last time the endpoint was online, in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2023-08-24 19:04:42
@@ -469,10 +469,10 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   username?: string;
   /**
    * @remarks
-   * The name of the office area.
+   * The name of the office zone.
    * 
    * @example
-   * Test office area
+   * Test Office Zone
    */
   workshop?: string;
   static names(): { [key: string]: string } {
@@ -621,7 +621,7 @@ export class ListUserDevicesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of terminal devices.
+   * The total number of endpoints.
    * 
    * @example
    * 1

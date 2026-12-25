@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListPrivateAccessTagsResponseBodyTags extends $dara.Model {
   /**
    * @remarks
-   * The IDs of the internal access applications.
+   * The IDs of the private access applications.
    */
   applicationIds?: string[];
   /**
    * @remarks
-   * The time when the internal access tag was created.
+   * The time when the private access tag was created.
    * 
    * @example
    * 2022-10-10 11:39:34
@@ -18,15 +18,20 @@ export class ListPrivateAccessTagsResponseBodyTags extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The description of the internal access tag.
+   * The description of the private access tag.
    * 
    * @example
-   * 这是一条内网访问标签
+   * This is a private access tag
    */
   description?: string;
   /**
    * @remarks
-   * The name of the internal access tag.
+   * The list of download control policy IDs associated with the label.
+   */
+  downloadControlPolicyIds?: string[];
+  /**
+   * @remarks
+   * The name of the private access tag.
    * 
    * @example
    * tag_name
@@ -34,12 +39,12 @@ export class ListPrivateAccessTagsResponseBodyTags extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The IDs of the internal access policies.
+   * The IDs of the private access policies.
    */
   policyIds?: string[];
   /**
    * @remarks
-   * The ID of the internal access tag.
+   * The ID of the private access tag.
    * 
    * @example
    * tag-d3f64e8bdd4a****
@@ -47,10 +52,9 @@ export class ListPrivateAccessTagsResponseBodyTags extends $dara.Model {
   tagId?: string;
   /**
    * @remarks
-   * The type of the internal access tag. Valid values:
-   * 
-   * *   **Default**
-   * *   **Custom**
+   * The type of the private access tag. Valid values:
+   * - **Default**: Default.
+   * - **Custom**: Custom.
    * 
    * @example
    * Default
@@ -61,6 +65,7 @@ export class ListPrivateAccessTagsResponseBodyTags extends $dara.Model {
       applicationIds: 'ApplicationIds',
       createTime: 'CreateTime',
       description: 'Description',
+      downloadControlPolicyIds: 'DownloadControlPolicyIds',
       name: 'Name',
       policyIds: 'PolicyIds',
       tagId: 'TagId',
@@ -73,6 +78,7 @@ export class ListPrivateAccessTagsResponseBodyTags extends $dara.Model {
       applicationIds: { 'type': 'array', 'itemType': 'string' },
       createTime: 'string',
       description: 'string',
+      downloadControlPolicyIds: { 'type': 'array', 'itemType': 'string' },
       name: 'string',
       policyIds: { 'type': 'array', 'itemType': 'string' },
       tagId: 'string',
@@ -83,6 +89,9 @@ export class ListPrivateAccessTagsResponseBodyTags extends $dara.Model {
   validate() {
     if(Array.isArray(this.applicationIds)) {
       $dara.Model.validateArray(this.applicationIds);
+    }
+    if(Array.isArray(this.downloadControlPolicyIds)) {
+      $dara.Model.validateArray(this.downloadControlPolicyIds);
     }
     if(Array.isArray(this.policyIds)) {
       $dara.Model.validateArray(this.policyIds);
@@ -98,7 +107,7 @@ export class ListPrivateAccessTagsResponseBodyTags extends $dara.Model {
 export class ListPrivateAccessTagsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 54C1D236-CDB9-586C-B44D-AFDCEA195545
@@ -106,12 +115,12 @@ export class ListPrivateAccessTagsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The internal access tags.
+   * The list of private access tags.
    */
   tags?: ListPrivateAccessTagsResponseBodyTags[];
   /**
    * @remarks
-   * The total number of internal access tags.
+   * The total number of private access tags.
    * 
    * @example
    * 1

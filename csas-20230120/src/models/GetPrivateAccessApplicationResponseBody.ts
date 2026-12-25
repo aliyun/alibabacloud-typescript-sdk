@@ -59,7 +59,7 @@ export class GetPrivateAccessApplicationResponseBodyApplicationPortalDisplay ext
   mobile?: boolean;
   /**
    * @remarks
-   * Specifies whether to display the application on the web portal.
+   * Specifies whether to display the application on the portal website.
    */
   web?: boolean;
   static names(): { [key: string]: string } {
@@ -108,9 +108,9 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
   applicationId?: string;
   /**
    * @remarks
-   * Specifies whether the application is automatically created. Valid values:
-   * * 0: Manually created.
-   * * 1: Automatically created.
+   * Specifies whether the application is an automatic creation. Valid values:
+   * * 0: Manual creation.
+   * * 1: Automatic creation.
    * 
    * @example
    * 0
@@ -129,8 +129,8 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
   /**
    * @remarks
    * The configuration mode. Valid values:
-   * * Empty string: default mode.
-   * * Precise: precise mode.
+   * * Empty string: Default mode.
+   * * Precise: Precise mode.
    * 
    * @example
    * Precise
@@ -159,14 +159,19 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
   description?: string;
   /**
    * @remarks
-   * The health check configuration. This parameter contains a valid configuration only when the health check mode is set to Continuous.
+   * The list of download control policy IDs associated with the application.
+   */
+  downloadControlPolicyIds?: string[];
+  /**
+   * @remarks
+   * The health check configuration. This parameter contains a valid configuration only when the health check mode is Continuous.
    */
   healthCheckConfig?: HealthCheckConfig;
   /**
    * @remarks
    * The health check mode. Valid values:
-   * * OnAccess: Check on access.
-   * * Continuous: Continuous check.
+   * * OnAccess: Checks upon access.
+   * * Continuous: Checks continuously.
    * 
    * @example
    * OnAccess
@@ -174,12 +179,12 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
   healthCheckMode?: string;
   /**
    * @remarks
-   * The application configuration for the browser access mode.
+   * The application configuration in browser access mode.
    */
   l7Config?: PAL7Config;
   /**
    * @remarks
-   * The mapped proxy domain name for the browser access mode.
+   * The mapped proxy domain name in browser access mode.
    * 
    * @example
    * app.example.com
@@ -187,7 +192,7 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
   l7ProxyDomainAutomatic?: string;
   /**
    * @remarks
-   * The custom proxy domain name for the browser access mode.
+   * The custom proxy domain name in browser access mode.
    * 
    * @example
    * app.example.com
@@ -208,7 +213,7 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
   policyIds?: string[];
   /**
    * @remarks
-   * The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicated.
+   * The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.
    */
   portRanges?: GetPrivateAccessApplicationResponseBodyApplicationPortRanges[];
   /**
@@ -220,8 +225,8 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
    * @remarks
    * The protocol of the private access application. Valid values:
    * - **All**: All protocols.
-   * - **TCP**.
-   * - **UDP**.
+   * - **TCP**: TCP.
+   * - **UDP**: UDP.
    * 
    * @example
    * All
@@ -244,7 +249,7 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
   tagIds?: string[];
   /**
    * @remarks
-   * The unauthorized application access request configuration.
+   * The configuration for unauthorized application access requests.
    */
   unauthorizedAccessConfig?: PAApplicationUnauthorizedAccessConfig;
   static names(): { [key: string]: string } {
@@ -258,6 +263,7 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
       connectorIds: 'ConnectorIds',
       createTime: 'CreateTime',
       description: 'Description',
+      downloadControlPolicyIds: 'DownloadControlPolicyIds',
       healthCheckConfig: 'HealthCheckConfig',
       healthCheckMode: 'HealthCheckMode',
       l7Config: 'L7Config',
@@ -285,6 +291,7 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
       connectorIds: { 'type': 'array', 'itemType': 'string' },
       createTime: 'string',
       description: 'string',
+      downloadControlPolicyIds: { 'type': 'array', 'itemType': 'string' },
       healthCheckConfig: HealthCheckConfig,
       healthCheckMode: 'string',
       l7Config: PAL7Config,
@@ -310,6 +317,9 @@ export class GetPrivateAccessApplicationResponseBodyApplication extends $dara.Mo
     }
     if(Array.isArray(this.connectorIds)) {
       $dara.Model.validateArray(this.connectorIds);
+    }
+    if(Array.isArray(this.downloadControlPolicyIds)) {
+      $dara.Model.validateArray(this.downloadControlPolicyIds);
     }
     if(this.healthCheckConfig && typeof (this.healthCheckConfig as any).validate === 'function') {
       (this.healthCheckConfig as any).validate();

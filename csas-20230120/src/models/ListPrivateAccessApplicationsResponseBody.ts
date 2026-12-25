@@ -106,9 +106,9 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   applicationId?: string;
   /**
    * @remarks
-   * Specifies whether the application is automatically created. Valid values:
-   * * 0: Manual creation.
-   * * 1: Automatic creation.
+   * Specifies whether the application is created by automatic creation. Valid values:
+   * * 0: The application is manually created.
+   * * 1: The application is automatically created.
    * 
    * @example
    * 0
@@ -117,8 +117,8 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   /**
    * @remarks
    * The browser access mode. Valid values:
-   * - **Enabled**: enabled.
-   * - **Disabled**: disabled.
+   * - **Enabled**: Enabled.
+   * - **Disabled**: Disabled.
    * 
    * @example
    * Enabled
@@ -127,8 +127,8 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   /**
    * @remarks
    * The configuration mode. Valid values:
-   * * Empty string: default mode.
-   * * Precise: precise mode.
+   * * Empty string: The default mode.
+   * * Precise: The precise mode.
    * 
    * @example
    * Precise
@@ -157,14 +157,19 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   description?: string;
   /**
    * @remarks
-   * The health check configuration. This parameter contains valid configurations only when the health check mode is set to Continuous.
+   * The list of download control policy IDs associated with the application.
+   */
+  downloadControlPolicyIds?: string[];
+  /**
+   * @remarks
+   * The health check configuration. This parameter contains valid configurations only when the health check mode is Continuous.
    */
   healthCheckConfig?: HealthCheckConfig;
   /**
    * @remarks
    * The health check mode. Valid values:
-   * * OnAccess: check upon access.
-   * * Continuous: continuous check.
+   * * OnAccess: checks upon access.
+   * * Continuous: continuous checks.
    * 
    * @example
    * OnAccess
@@ -201,7 +206,7 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   policyIds?: string[];
   /**
    * @remarks
-   * The port ranges of the private access application. Multiple port ranges cannot be duplicate or overlap.
+   * The port ranges of the private access application. Multiple port ranges cannot overlap or be duplicates.
    */
   portRanges?: ListPrivateAccessApplicationsResponseBodyApplicationsPortRanges[];
   /**
@@ -223,8 +228,8 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
   /**
    * @remarks
    * The status of the private access application. Valid values:
-   * - **Enabled**: enabled
-   * - **Disabled**: disabled
+   * - **Enabled**: Enabled.
+   * - **Disabled**: Disabled.
    * 
    * @example
    * Enabled
@@ -246,6 +251,7 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
       connectorIds: 'ConnectorIds',
       createTime: 'CreateTime',
       description: 'Description',
+      downloadControlPolicyIds: 'DownloadControlPolicyIds',
       healthCheckConfig: 'HealthCheckConfig',
       healthCheckMode: 'HealthCheckMode',
       l7ProxyDomainAutomatic: 'L7ProxyDomainAutomatic',
@@ -271,6 +277,7 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
       connectorIds: { 'type': 'array', 'itemType': 'string' },
       createTime: 'string',
       description: 'string',
+      downloadControlPolicyIds: { 'type': 'array', 'itemType': 'string' },
       healthCheckConfig: HealthCheckConfig,
       healthCheckMode: 'string',
       l7ProxyDomainAutomatic: 'string',
@@ -294,6 +301,9 @@ export class ListPrivateAccessApplicationsResponseBodyApplications extends $dara
     }
     if(Array.isArray(this.connectorIds)) {
       $dara.Model.validateArray(this.connectorIds);
+    }
+    if(Array.isArray(this.downloadControlPolicyIds)) {
+      $dara.Model.validateArray(this.downloadControlPolicyIds);
     }
     if(this.healthCheckConfig && typeof (this.healthCheckConfig as any).validate === 'function') {
       (this.healthCheckConfig as any).validate();

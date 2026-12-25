@@ -15,12 +15,12 @@ export class ListUserDevicesRequest extends $dara.Model {
   appVersions?: string[];
   /**
    * @remarks
-   * Filters the results by the automatic logon status of the user terminal devices.
+   * The passwordless logon statuses of user endpoint devices.
    */
   autoLoginStatuses?: string[];
   /**
    * @remarks
-   * The page number of the current page for paging in a paged query. Valid values: 1 to 10000.
+   * The page number of the current page for paging. Valid values: 1 to 10000.
    * 
    * This parameter is required.
    * 
@@ -38,7 +38,7 @@ export class ListUserDevicesRequest extends $dara.Model {
   department?: string;
   /**
    * @remarks
-   * The ownership of the terminal device. Valid values:
+   * The ownership of the endpoint device. Valid values:
    * - **Personal**: Personal device.
    * - **Company**: Corporate device.
    * 
@@ -56,22 +56,22 @@ export class ListUserDevicesRequest extends $dara.Model {
   deviceGroupId?: string;
   /**
    * @remarks
-   * The terminal device statuses.
+   * The endpoint device statuses.
    */
   deviceStatuses?: string[];
   /**
    * @remarks
-   * The terminal device IDs.
+   * The endpoint device IDs.
    */
   deviceTags?: string[];
   /**
    * @remarks
-   * The terminal device operating system types.
+   * The operating system types of the endpoint devices.
    */
   deviceTypes?: string[];
   /**
    * @remarks
-   * Filters the results by the disk encryption status of the user terminal devices. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user terminal devices that have not reported their disk encryption status.
+   * Filters user endpoint devices by disk encryption status. You can select multiple statuses, which are evaluated with an OR logical operator. If you select Unencrypted, the result includes user endpoint devices that have not reported their disk encryption status.
    */
   diskEncryptStatuses?: string[];
   /**
@@ -81,7 +81,7 @@ export class ListUserDevicesRequest extends $dara.Model {
   dlpStatuses?: string[];
   /**
    * @remarks
-   * The name of the terminal device. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (_), the system also queries all terminal devices whose names contain 4-byte UTF-8 characters.
+   * The name of the endpoint device. The value must be 1 to 128 characters in length, and can contain Chinese characters, uppercase and lowercase letters, digits, periods (.), commas (,), semicolons (;), hyphens (-), underscores (_), forward slashes (/), at signs (@), and spaces. If you enter only an underscore (_), the system also queries all endpoint devices whose names contain 4-byte UTF-8 characters.
    * 
    * @example
    * win10-64bit
@@ -94,7 +94,7 @@ export class ListUserDevicesRequest extends $dara.Model {
   iaStatuses?: string[];
   /**
    * @remarks
-   * The internal IP address of the terminal device.
+   * The internal IP address of the endpoint device.
    * 
    * @example
    * 192.168.XX.XX
@@ -102,7 +102,7 @@ export class ListUserDevicesRequest extends $dara.Model {
   innerIp?: string;
   /**
    * @remarks
-   * The MAC address of the terminal device.
+   * The MAC address of the endpoint device.
    * 
    * @example
    * 00:16:XX:XX:7c:46
@@ -120,7 +120,7 @@ export class ListUserDevicesRequest extends $dara.Model {
   paStatuses?: string[];
   /**
    * @remarks
-   * The number of entries per page in a paged query. Valid values: 1 to 500.
+   * The number of entries per page for paging. Valid values: 1 to 500.
    * 
    * This parameter is required.
    * 
@@ -131,8 +131,8 @@ export class ListUserDevicesRequest extends $dara.Model {
   /**
    * @remarks
    * The user ID. You can obtain the value from the following operations:
-   * - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user terminal device.
-   * - [ListUserDevices](~~ListUserDevices~~): Lists user terminal devices.
+   * - [GetUserDevice](~~GetUserDevice~~): Queries the details of a user endpoint device.
+   * - [ListUserDevices](~~ListUserDevices~~): Queries user endpoint devices in batches.
    * 
    * @example
    * su_e8f218fb171edd167c2ad917d21f53148bdefc510ca1f3c3cc0249d3643d****
@@ -141,8 +141,8 @@ export class ListUserDevicesRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether sharing is enabled for the device. Valid values:
-   * - **true**: Sharing is enabled.
-   * - **false**: Sharing is disabled.
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -166,7 +166,7 @@ export class ListUserDevicesRequest extends $dara.Model {
   snSystem?: string;
   /**
    * @remarks
-   * The sorting parameter. Valid values:
+   * The sort parameter. Valid values:
    * - **Username**: Sorts by Username in ascending order.
    * - **AppVersion**: Sorts by AppVersion in descending order.
    * - **UpdateTime**: Sorts by UpdateTime in descending order.
@@ -186,10 +186,10 @@ export class ListUserDevicesRequest extends $dara.Model {
   username?: string;
   /**
    * @remarks
-   * The name of the office area.
+   * The name of the office zone.
    * 
    * @example
-   * Test office area
+   * Test Office Zone
    */
   workshop?: string;
   static names(): { [key: string]: string } {

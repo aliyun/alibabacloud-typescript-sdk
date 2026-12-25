@@ -5378,7 +5378,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a private access application under the current Alibaba Cloud account.
+   * Queries the details of a private access application within the current Alibaba Cloud account.
    * 
    * @param request - GetPrivateAccessApplicationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5405,7 +5405,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a private access application under the current Alibaba Cloud account.
+   * Queries the details of a private access application within the current Alibaba Cloud account.
    * 
    * @param request - GetPrivateAccessApplicationRequest
    * @returns GetPrivateAccessApplicationResponse
@@ -5616,7 +5616,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of user terminal devices in the current Alibaba Cloud account.
+   * Queries the details of user terminal devices under the current Alibaba Cloud account.
    * 
    * @param request - GetUserDeviceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5643,7 +5643,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of user terminal devices in the current Alibaba Cloud account.
+   * Queries the details of user terminal devices under the current Alibaba Cloud account.
    * 
    * @param request - GetUserDeviceRequest
    * @returns GetUserDeviceResponse
@@ -7670,7 +7670,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of all private access applications within the current Alibaba Cloud account.
+   * Queries the details of all private access applications in the current Alibaba Cloud account.
    * 
    * @param request - ListPrivateAccessApplicationsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7741,7 +7741,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of all private access applications within the current Alibaba Cloud account.
+   * Queries the details of all private access applications in the current Alibaba Cloud account.
    * 
    * @param request - ListPrivateAccessApplicationsRequest
    * @returns ListPrivateAccessApplicationsResponse
@@ -7828,7 +7828,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about all internal access tags within the current Alibaba Cloud account.
+   * Queries the information about all private access tags under the current Alibaba Cloud account.
    * 
    * @param request - ListPrivateAccessTagsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7855,7 +7855,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about all internal access tags within the current Alibaba Cloud account.
+   * Queries the information about all private access tags under the current Alibaba Cloud account.
    * 
    * @param request - ListPrivateAccessTagsRequest
    * @returns ListPrivateAccessTagsResponse
@@ -8562,7 +8562,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of user terminal devices under the current Alibaba Cloud account.
+   * Queries the list of user endpoint devices under the current Alibaba Cloud account.
    * 
    * @param request - ListUserDevicesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8693,7 +8693,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of user terminal devices under the current Alibaba Cloud account.
+   * Queries the list of user endpoint devices under the current Alibaba Cloud account.
    * 
    * @param request - ListUserDevicesRequest
    * @returns ListUserDevicesResponse

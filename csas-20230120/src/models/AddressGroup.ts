@@ -8,17 +8,11 @@ export class AddressGroupPorts extends $dara.Model {
   /**
    * @remarks
    * Start port. Must be less than or equal to the end port.
-   * 
-   * @example
-   * 123
    */
   begin?: number;
   /**
    * @remarks
    * End port. Must be greater than or equal to the start port.
-   * 
-   * @example
-   * 1234
    */
   end?: number;
   static names(): { [key: string]: string } {

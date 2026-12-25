@@ -45,7 +45,7 @@ export class GetUserDeviceResponseBodyDeviceHistoryUsers extends $dara.Model {
 export class GetUserDeviceResponseBodyDeviceNetInterfaceInfo extends $dara.Model {
   /**
    * @remarks
-   * The MAC address of the NIC.
+   * The MAC address of the network interface.
    * 
    * @example
    * 00:16:XX:XX:7c:46
@@ -53,7 +53,7 @@ export class GetUserDeviceResponseBodyDeviceNetInterfaceInfo extends $dara.Model
   mac?: string;
   /**
    * @remarks
-   * The name of the NIC.
+   * The name of the network interface. Windows returns the device description of the network interface, while macOS and Linux return the network interface name.
    * 
    * @example
    * eth0
@@ -85,7 +85,7 @@ export class GetUserDeviceResponseBodyDeviceNetInterfaceInfo extends $dara.Model
 export class GetUserDeviceResponseBodyDeviceProcesses extends $dara.Model {
   /**
    * @remarks
-   * The percentage of CPU usage by the process.
+   * The CPU usage percentage of the process.
    * 
    * @example
    * 0.05
@@ -146,8 +146,8 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   /**
    * @remarks
    * The client status. Valid values:
-   * - **Online**: online
-   * - **Offline**: offline
+   * - **Online**: Online.
+   * - **Offline**: Offline.
    * 
    * @example
    * Online
@@ -163,10 +163,10 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   appVersion?: string;
   /**
    * @remarks
-   * The passwordless login status of the device. Valid values:
-   * - **Enabled**: enabled
-   * - **Disabled**: disabled
-   * - **Unprovisioned**: unprovisioned
+   * The passwordless logon status of the device. Valid values:
+   * - Enabled: Active.
+   * - Disabled: Inactive.
+   * - Unprovisioned: Not enabled.
    * 
    * @example
    * Enabled
@@ -174,7 +174,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   autoLoginStatus?: string;
   /**
    * @remarks
-   * The battery health.
+   * The battery health percentage.
    * 
    * @example
    * 100
@@ -270,7 +270,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   countryZh?: string;
   /**
    * @remarks
-   * The registration time of the endpoint device. The format is YYYY-MM-DD HH:mm:ss.
+   * The registration time of the endpoint device. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-05-16 17:18:46
@@ -287,8 +287,8 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   /**
    * @remarks
    * The ownership of the endpoint device. Valid values:
-   * - **Personal**: personal device
-   * - **Company**: company device
+   * - **Personal**: Personal device.
+   * - **Company**: Corporate device.
    * 
    * @example
    * Company
@@ -305,12 +305,12 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   /**
    * @remarks
    * The status of the endpoint device. Valid values:
-   * - **Online**: online
-   * - **Offline**: offline
-   * - **LongTermOffline**: long-term offline
-   * - **Locked**: locked
-   * - **Lost**: lost
-   * - **Unbound**: unbound
+   * - **Online**: Online.
+   * - **Offline**: Offline.
+   * - **LongTermOffline**: Long-term offline.
+   * - **Locked**: Locked.
+   * - **Lost**: Reported as lost.
+   * - **Unbound**: Unbound.
    * 
    * @example
    * Online
@@ -327,12 +327,12 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   /**
    * @remarks
    * The operating system type of the endpoint device. Valid values:
-   * - **Windows**: Windows
-   * - **macOS**: macOS
-   * - **Linux**: Linux
-   * - **Android**: Android
-   * - **iOS**: iOS
-   * - **Windows_Wuying**: WUYING Workspace
+   * - **Windows**: Windows.
+   * - **macOS**: macOS.
+   * - **Linux**: Linux.
+   * - **Android**: Android.
+   * - **iOS**: iOS.
+   * - **Windows_Wuying**: WUYING Workspace.
    * 
    * @example
    * Windows
@@ -364,7 +364,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   diskAvailable?: number;
   /**
    * @remarks
-   * The disk encryption status of the user endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
+   * The disk encryption status of the endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.
    * 
    * @example
    * Unsupported
@@ -372,7 +372,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   diskEncryptStatus?: string;
   /**
    * @remarks
-   * The reason why disk encryption failed or is not supported on the user endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
+   * The reason why disk encryption failed or is not supported on the endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
    * 
    * @example
    * The current operating system version does not support BitLocker
@@ -389,10 +389,10 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   /**
    * @remarks
    * The office data protection status. Valid values:
-   * - **Enabled**: enabled
-   * - **Disabled**: disabled
-   * - **Unprovisioned**: unprovisioned
-   * - **Unauthorized**: unauthorized
+   * - **Enabled**: Enabled.
+   * - **Disabled**: Shutdown.
+   * - **Unprovisioned**: Unprovisioned.
+   * - **Unauthorized**: No authorization.
    * 
    * @example
    * Unauthorized
@@ -401,8 +401,8 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   /**
    * @remarks
    * The anti-intrusion status. Valid values:
-   * - **Enabled**: enabled
-   * - **Disabled**: disabled
+   * - **Enabled**: Enabled.
+   * - **Disabled**: Disabled.
    * 
    * @example
    * Disabled
@@ -415,7 +415,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   historyUsers?: GetUserDeviceResponseBodyDeviceHistoryUsers[];
   /**
    * @remarks
-   * The name of the endpoint device.
+   * The hostname of the endpoint device.
    * 
    * @example
    * win10-64bit
@@ -424,9 +424,9 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   /**
    * @remarks
    * The Internet access status. Valid values:
-   * - **Enabled**: enabled
-   * - **Disabled**: disabled
-   * - **Unprovisioned**: unprovisioned
+   * - **Enabled**: Enabled.
+   * - **Disabled**: Disabled.
+   * - **Unprovisioned**: Unprovisioned.
    * 
    * @example
    * Disabled
@@ -442,7 +442,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   innerIP?: string;
   /**
    * @remarks
-   * Indicates whether the endpoint has joined an Active Directory (AD) domain.
+   * Specifies whether the endpoint is joined to an Active Directory (AD) domain.
    * 
    * @example
    * true
@@ -463,7 +463,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   matchDeviceGroupIds?: string[];
   /**
    * @remarks
-   * The memory capacity of the terminal device. Unit: GB.
+   * The memory capacity of the endpoint. Unit: GB.
    * 
    * @example
    * 16
@@ -482,7 +482,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   nacStatus?: string;
   /**
    * @remarks
-   * The list of network interface controllers (NICs) of the terminal device.
+   * The list of network interfaces on the endpoint.
    */
   netInterfaceInfo?: GetUserDeviceResponseBodyDeviceNetInterfaceInfo[];
   /**
@@ -498,7 +498,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   paStatus?: string;
   /**
    * @remarks
-   * The list of running processes on the terminal device.
+   * The list of running processes on the endpoint.
    */
   processes?: GetUserDeviceResponseBodyDeviceProcesses[];
   /**
@@ -535,7 +535,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   saseUserId?: string;
   /**
    * @remarks
-   * Indicates whether sharing is enabled for the device. Valid values:
+   * Specifies whether sharing is enabled for the device. Valid values:
    * - **true**: Sharing is enabled.
    * - **false**: Sharing is disabled.
    * 
@@ -585,7 +585,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   snSystem?: string;
   /**
    * @remarks
-   * The logon IP address of the terminal device.
+   * The logon IP address of the endpoint.
    * 
    * @example
    * 106.14.XX.XX
@@ -593,7 +593,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   srcIP?: string;
   /**
    * @remarks
-   * The timestamp when the terminal process information was collected.
+   * The timestamp when the endpoint process information was collected.
    * 
    * @example
    * 1775096714
@@ -601,7 +601,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   terminalInfoCollectTime?: number;
   /**
    * @remarks
-   * The last online time of the terminal device. Format: YYYY-MM-DD HH:mm:ss.
+   * The last online time of the endpoint. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-08-24 19:04:42
