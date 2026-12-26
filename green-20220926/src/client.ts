@@ -4087,7 +4087,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the call results.
+   * Queries the invocation results.
    * 
    * @param tmpReq - GetScanResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4158,7 +4158,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the call results.
+   * Queries the invocation results.
    * 
    * @param request - GetScanResultRequest
    * @returns GetScanResultResponse
