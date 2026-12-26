@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ListLogicalModelsResponseBodyDataItemsAvailablePaths extends $dara.Model {
   /**
    * @remarks
+   * The conversion target path. This parameter is set to /v1/chat/completions only when the new version of Messages conversion is used.
+   * 
+   * @example
+   * /v1/chat/completions
+   */
+  convertTo?: string;
+  /**
+   * @remarks
    * The call path.
    * 
    * @example
@@ -21,6 +29,7 @@ export class ListLogicalModelsResponseBodyDataItemsAvailablePaths extends $dara.
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      convertTo: 'convertTo',
       path: 'path',
       type: 'type',
     };
@@ -28,6 +37,7 @@ export class ListLogicalModelsResponseBodyDataItemsAvailablePaths extends $dara.
 
   static types(): { [key: string]: any } {
     return {
+      convertTo: 'string',
       path: 'string',
       type: 'string',
     };
@@ -197,7 +207,7 @@ export class ListLogicalModelsResponseBodyDataItemsMeta extends $dara.Model {
 export class ListLogicalModelsResponseBodyDataItemsSlotsComplex extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source card within the same instance. The ID starts with "msc-". VMs or service overrides are not supported.
+   * The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -229,7 +239,7 @@ export class ListLogicalModelsResponseBodyDataItemsSlotsComplex extends $dara.Mo
 export class ListLogicalModelsResponseBodyDataItemsSlotsSimple extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source card within the same instance. The ID starts with "msc-". VMs or service overrides are not supported.
+   * The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -261,7 +271,7 @@ export class ListLogicalModelsResponseBodyDataItemsSlotsSimple extends $dara.Mod
 export class ListLogicalModelsResponseBodyDataItemsSlotsStandard extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source card within the same instance. The ID starts with "msc-". VMs or service overrides are not supported.
+   * The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -349,7 +359,7 @@ export class ListLogicalModelsResponseBodyDataItemsSlots extends $dara.Model {
 export class ListLogicalModelsResponseBodyDataItemsTargets extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source model card within the same instance. The ID starts with "msc-". Virtual machines (VMs) or service overrides are not supported.
+   * The ID of the actual source model card within the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -359,7 +369,7 @@ export class ListLogicalModelsResponseBodyDataItemsTargets extends $dara.Model {
   modelCardId?: string;
   /**
    * @remarks
-   * The weight. The value is an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.
+   * The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.
    * 
    * This parameter is required.
    * 
@@ -406,7 +416,7 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   callStrategy?: string;
   /**
    * @remarks
-   * The configuration delivery record. A successful API response only indicates that the request is accepted, not that the configuration has taken effect.
+   * The configuration delivery record. A successful API response only indicates that the request is accepted and does not mean that the configuration has taken effect.
    */
   deployment?: ListLogicalModelsResponseBodyDataItemsDeployment;
   /**
@@ -432,7 +442,7 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The logical model ID. The ID starts with "vm-".
+   * The logical model ID. The ID starts with vm-.
    * 
    * @example
    * vm-xxxxxxxx
@@ -445,7 +455,7 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   meta?: ListLogicalModelsResponseBodyDataItemsMeta;
   /**
    * @remarks
-   * The client logical call name. It supports a maximum of 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with "auto".
+   * The client logical call name. The name must be encoded in UTF-8, up to 256 bytes in length, and cannot contain spaces or slashes, or start with auto.
    * 
    * @example
    * chat-entry
@@ -466,7 +476,7 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   responseModel?: string;
   /**
    * @remarks
-   * The object version number. The initial value is 1 upon creation and increments after each successful update.
+   * The object version number. The initial value is 1 upon creation and increments with each successful update.
    * 
    * @example
    * 1
@@ -487,12 +497,12 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   slots?: ListLogicalModelsResponseBodyDataItemsSlots;
   /**
    * @remarks
-   * The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of original relative weights must be greater than 0. For the Auto policy, this must be an empty array.
+   * The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this must be an empty array.
    */
   targets?: ListLogicalModelsResponseBodyDataItemsTargets[];
   /**
    * @remarks
-   * The last modification time. The time is in the ISO 8601 (RFC 3339) format and UTC time zone, such as 2026-05-15T10:00:00Z.
+   * The last modification time. The time is in the ISO 8601 (RFC 3339) format and in the UTC time zone, such as 2026-05-15T10:00:00Z.
    * 
    * @example
    * 2026-05-15T10:00:00Z

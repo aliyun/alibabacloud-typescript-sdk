@@ -76,7 +76,7 @@ export class ModelApiApiInfoIngressInfo extends $dara.Model {
   environmentInfo?: ModelApiApiInfoIngressInfoEnvironmentInfo;
   /**
    * @remarks
-   * The listened ingress class.
+   * The ingress class to listen on.
    * 
    * @example
    * apig
@@ -89,7 +89,7 @@ export class ModelApiApiInfoIngressInfo extends $dara.Model {
   k8sClusterInfo?: ModelApiApiInfoIngressInfoK8sClusterInfo;
   /**
    * @remarks
-   * Specifies whether to update the address in the ingress status.
+   * Specifies whether to update the IP address in the ingress status.
    * 
    * @example
    * false
@@ -105,7 +105,7 @@ export class ModelApiApiInfoIngressInfo extends $dara.Model {
   sourceId?: string;
   /**
    * @remarks
-   * The watched namespace.
+   * The namespace to watch.
    * 
    * @example
    * default
@@ -151,7 +151,7 @@ export class ModelApiApiInfoIngressInfo extends $dara.Model {
 export class ModelApiApiInfoModelApiInfoResolvedModelSelection extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the expanded collection of the currently configured group is completely read. A complete empty group is true with an empty array. Missing, illegal groups, or read failures result in false. This does not represent the online publication or consumer permission status.
+   * Specifies whether the group expansion collection of the current configuration is completely read. The value is true and the array is empty for a completely empty group. The value is false for missing, illegal groups, or read failures. This does not represent the online publication or consumer permission status.
    * 
    * @example
    * true
@@ -159,7 +159,7 @@ export class ModelApiApiInfoModelApiInfoResolvedModelSelection extends $dara.Mod
   complete?: boolean;
   /**
    * @remarks
-   * The publicly selected model identities for the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. It is an empty array when complete=false, which cannot be interpreted as zero models.
+   * The model identities publicly selected in the current configuration, stably sorted and deduplicated. Logical models retain their own IDs and do not include fallback-only targets or underlying execution cards of logical models. This is an empty array when complete is false, which cannot be interpreted as zero models.
    */
   modelCardIds?: string[];
   static names(): { [key: string]: string } {
@@ -191,7 +191,7 @@ export class ModelApiApiInfoModelApiInfoResolvedModelSelection extends $dara.Mod
 export class ModelApiApiInfoModelApiInfo extends $dara.Model {
   /**
    * @remarks
-   * The saved state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.
+   * The save state of the direct supply fallback. A value of false indicates that it is disabled. This only reflects the saved configuration and does not indicate successful publication or activation.
    * 
    * @example
    * false
@@ -212,7 +212,7 @@ export class ModelApiApiInfoModelApiInfo extends $dara.Model {
   modelSelection?: ModelSelection;
   /**
    * @remarks
-   * The read-only collection of public models for the current configuration. It retains the modelSelection edit source, and the online successful collection is still subject to publishedEndpoints.
+   * The read-only collection of public models in the current configuration. The edit source of modelSelection is retained, and the successful online collection is still subject to publishedEndpoints.
    */
   resolvedModelSelection?: ModelApiApiInfoModelApiInfoResolvedModelSelection;
   /**
@@ -329,7 +329,7 @@ export class ModelApiApiInfoPublishedEndpoints extends $dara.Model {
   endpoint?: string;
   /**
    * @remarks
-   * The collection of successfully published executable ModelCard IDs for the path.
+   * The collection of executable ModelCard IDs successfully published for the path.
    */
   modelCardIds?: string[];
   static names(): { [key: string]: string } {
@@ -361,6 +361,14 @@ export class ModelApiApiInfoPublishedEndpoints extends $dara.Model {
 export class ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks extends $dara.Model {
   /**
    * @remarks
+   * The target path, which is set to /v1/chat/completions only when converting new Messages.
+   * 
+   * @example
+   * /v1/chat/completions
+   */
+  convertTo?: string;
+  /**
+   * @remarks
    * The display name of the target.
    * 
    * @example
@@ -369,7 +377,15 @@ export class ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks extends 
   name?: string;
   /**
    * @remarks
-   * The source. Valid values: Explicit, Logical, and Platform.
+   * The invocation mode of the last successful publication. Valid values: native, convert. Omitted for legacy targets.
+   * 
+   * @example
+   * convert
+   */
+  protocolMode?: string;
+  /**
+   * @remarks
+   * The source of the fallback target. Valid values: Explicit, Logical, or Platform.
    * 
    * @example
    * Explicit
@@ -377,14 +393,18 @@ export class ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks extends 
   source?: string;
   static names(): { [key: string]: string } {
     return {
+      convertTo: 'convertTo',
       name: 'name',
+      protocolMode: 'protocolMode',
       source: 'source',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      convertTo: 'string',
       name: 'string',
+      protocolMode: 'string',
       source: 'string',
     };
   }
@@ -401,12 +421,28 @@ export class ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks extends 
 export class ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets extends $dara.Model {
   /**
    * @remarks
+   * The target path, which is set to /v1/chat/completions only when converting new Messages.
+   * 
+   * @example
+   * /v1/chat/completions
+   */
+  convertTo?: string;
+  /**
+   * @remarks
    * The display name of the target.
    * 
    * @example
    * qwen-plus
    */
   name?: string;
+  /**
+   * @remarks
+   * The invocation mode of the last successful publication. Valid values: native, convert. Omitted for legacy targets.
+   * 
+   * @example
+   * convert
+   */
+  protocolMode?: string;
   /**
    * @remarks
    * The Auto slot.
@@ -417,7 +453,7 @@ export class ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets ext
   slot?: string;
   /**
    * @remarks
-   * The weight of the positive-weight target.
+   * The weight of the positive weight target.
    * 
    * @example
    * 80
@@ -425,7 +461,9 @@ export class ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets ext
   weight?: number;
   static names(): { [key: string]: string } {
     return {
+      convertTo: 'convertTo',
       name: 'name',
+      protocolMode: 'protocolMode',
       slot: 'slot',
       weight: 'weight',
     };
@@ -433,7 +471,9 @@ export class ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets ext
 
   static types(): { [key: string]: any } {
     return {
+      convertTo: 'string',
       name: 'string',
+      protocolMode: 'string',
       slot: 'string',
       weight: 'number',
     };
@@ -451,7 +491,7 @@ export class ModelApiApiInfoPublishedExecutionEndpointsEntriesPrimaryTargets ext
 export class ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons extends $dara.Model {
   /**
    * @remarks
-   * The reason. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, and PolicyUnsupported.
+   * The reason code. Valid values: NotConfigured, BackupFiltered, PrimaryUnavailable, or PolicyUnsupported.
    * 
    * @example
    * BackupFiltered
@@ -491,7 +531,7 @@ export class ModelApiApiInfoPublishedExecutionEndpointsEntriesReasons extends $d
 export class ModelApiApiInfoPublishedExecutionEndpointsEntries extends $dara.Model {
   /**
    * @remarks
-   * The platform tail status. Valid values: Disabled, Unsupported, Appended, and Deduplicated.
+   * The platform tail status. Valid values: Disabled, Unsupported, Appended, or Deduplicated.
    * 
    * @example
    * Appended
@@ -499,7 +539,7 @@ export class ModelApiApiInfoPublishedExecutionEndpointsEntries extends $dara.Mod
   directSupply?: string;
   /**
    * @remarks
-   * The public platform tier selected during the last successful publication.
+   * The public platform tier selected in the last successful publication.
    * 
    * @example
    * aigw/pro
@@ -507,12 +547,12 @@ export class ModelApiApiInfoPublishedExecutionEndpointsEntries extends $dara.Mod
   directSupplyModel?: string;
   /**
    * @remarks
-   * The fallback targets arranged in the order of attempts, where the platform tail is deduplicated based on existing execution rules.
+   * The fallback targets ordered by attempt sequence. The platform tail is deduplicated based on existing execution rules.
    */
   fallbacks?: ModelApiApiInfoPublishedExecutionEndpointsEntriesFallbacks[];
   /**
    * @remarks
-   * The selected entry model ID. You cannot infer consumer permissions based on this ID.
+   * The ID of the selected entry model. Do not use this to infer consumer permissions.
    * 
    * @example
    * msc-d00000000000000000000
@@ -528,7 +568,7 @@ export class ModelApiApiInfoPublishedExecutionEndpointsEntries extends $dara.Mod
   name?: string;
   /**
    * @remarks
-   * The entry policy. Valid values: Direct, Mapping, Weighted, and Auto.
+   * The entry policy. Valid values: Direct, Mapping, Weighted, or Auto.
    * 
    * @example
    * Direct
@@ -599,7 +639,7 @@ export class ModelApiApiInfoPublishedExecutionEndpoints extends $dara.Model {
   deliveryMode?: string;
   /**
    * @remarks
-   * The built-in endpoint name.
+   * The name of the built-in endpoint.
    * 
    * @example
    * create-chat-completion
@@ -646,7 +686,7 @@ export class ModelApiApiInfoPublishedExecution extends $dara.Model {
   endpoints?: ModelApiApiInfoPublishedExecutionEndpoints[];
   /**
    * @remarks
-   * The availability status of the most recent successful publish result. Valid values: Available, NeverPublished, Offline, and Unknown.
+   * The availability status of the most recent successful publishing result. Valid values: Available, NeverPublished, Offline, and Unknown.
    * 
    * @example
    * Available
@@ -694,7 +734,7 @@ export class ModelApiApiInfo extends $dara.Model {
   basePath?: string;
   /**
    * @remarks
-   * The read-only association identifier for creation requests. It is returned only within approximately 24 hours after the first persistence upon successful authentication and when the association with the same instance is unique. It is omitted for historical, expired, or ambiguous cases. This identifier cannot be used to determine the success of publishing or authorization, nor does it replace the creation of idempotent records.
+   * The read-only association identifier for creation requests. Returned only within approximately 24 hours after the first persistence upon successful authentication and when uniquely associated with the same instance. Omitted for historical, expired, or ambiguous cases. Do not use this to determine whether publishing or authorization succeeded, and it does not replace idempotent creation records.
    * 
    * @example
    * b1907ca4-952c-4c5f-8d1f-0aa6ae339c96
@@ -702,7 +742,7 @@ export class ModelApiApiInfo extends $dara.Model {
   creationClientToken?: string;
   /**
    * @remarks
-   * The deletion status of the new model API. This field is read-only and optional. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can use the original clientToken to retry the DeleteModelApi operation. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.
+   * The read-only and optional deletion status of the new model API. Deleting indicates that the deletion request is accepted but not yet completed. DeleteFailed indicates that the background deletion failed, and you can retry the DeleteModelApi operation with the original clientToken. This field is not returned for normal publishing and historical offlining. The absence of this field does not indicate that the deletion is complete.
    * 
    * @example
    * Deleting
@@ -718,7 +758,7 @@ export class ModelApiApiInfo extends $dara.Model {
   deployCntMap?: { [key: string]: ModelApiApiInfoDeployCntMapValue };
   /**
    * @remarks
-   * The reason for the publishing or deletion failure. This field is read-only.
+   * The read-only reason for publishing or deletion failure.
    * 
    * @example
    * The model configuration is unavailable
@@ -739,7 +779,7 @@ export class ModelApiApiInfo extends $dara.Model {
   domainIds?: string[];
   /**
    * @remarks
-   * The read-only details and default domain flag of the domain.
+   * The read-only domain name details and default domain name flag.
    */
   domainInfos?: ModelApiDomainInfo[];
   /**
@@ -752,7 +792,7 @@ export class ModelApiApiInfo extends $dara.Model {
   enableAuth?: boolean;
   /**
    * @remarks
-   * The default environment ID of the bound instance. This field is read-only.
+   * The read-only default environment ID of the bound instance.
    * 
    * @example
    * env-d00000000000000000000
@@ -791,7 +831,7 @@ export class ModelApiApiInfo extends $dara.Model {
   modelApiInfo?: ModelApiApiInfoModelApiInfo;
   /**
    * @remarks
-   * The read-only runtime diagnostics of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.
+   * The read-only runtime diagnostics information of the model card, derived from the original markers of the deployment configuration. This is used only for the readability and diagnosability of abnormal drafts.
    */
   modelCardRuntimeDiagnostics?: ModelApiApiInfoModelCardRuntimeDiagnostics[];
   /**
@@ -812,7 +852,7 @@ export class ModelApiApiInfo extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The inline configuration for AI request logs and AI security protection.
+   * The inline configurations for AI request logs and AI security protection.
    */
   policyConfigs?: ModelApiPolicyConfig[];
   /**
@@ -822,12 +862,12 @@ export class ModelApiApiInfo extends $dara.Model {
   protocols?: string[];
   /**
    * @remarks
-   * The read-only collection of successfully published per-path executable models. This collection is empty when a snapshot is missing and does not represent consumer permissions.
+   * The read-only collection of successfully published path-specific executable models. This collection is empty when the snapshot is missing and does not represent consumer permissions.
    */
   publishedEndpoints?: ModelApiApiInfoPublishedEndpoints[];
   /**
    * @remarks
-   * The execution rules of the most recent successful publish. This field is read-only. No fallback order is inferred when historical evidence is missing.
+   * The read-only execution rules of the most recent successful publishing. Fallback order is not inferred when historical evidence is missing.
    */
   publishedExecution?: ModelApiApiInfoPublishedExecution;
   /**
@@ -840,7 +880,7 @@ export class ModelApiApiInfo extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The publish status on the bound instance. In the new version, the status is Undeploying when a deletion is in progress, and UndeployFailed when the deletion fails. To determine whether an operation is a deletion, refer to the deleteStatus field.
+   * The publishing status on the bound instance. In the new version, Undeploying indicates that deletion is in progress, and UndeployFailed indicates that deletion failed. Refer to deleteStatus to determine whether the operation is a deletion.
    * 
    * @example
    * Deployed

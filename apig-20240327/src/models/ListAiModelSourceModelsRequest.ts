@@ -15,7 +15,7 @@ export class ListAiModelSourceModelsRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The search keyword used to match resources by name or identifier.
+   * The query keyword used to match resources by name or identifier.
    * 
    * @example
    * beta
@@ -23,7 +23,7 @@ export class ListAiModelSourceModelsRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The maximum number of results to return per page. Valid values: 1 to 100. This parameter is required. Token-based pagination does not use pageNumber or pageSize.
+   * The maximum number of results per page. Valid values: 1 to 100. This parameter is required. Token-based pagination does not use pageNumber or pageSize.
    * 
    * This parameter is required.
    * 
@@ -41,7 +41,7 @@ export class ListAiModelSourceModelsRequest extends $dara.Model {
   modelSourceId?: string;
   /**
    * @remarks
-   * The pagination token returned from the previous page. Omit this parameter for the first page. The token is empty or omitted for the last page.
+   * The pagination token returned from the previous page. Omit this parameter for the first page. The value is empty or omitted for the last page.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ==

@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAiModelSourceModelResponseBodyDataAvailablePaths extends $dara.Model {
   /**
    * @remarks
-   * The invocation path of the model.
+   * Set this parameter to /v1/chat/completions only when you use the new Messages conversion.
+   * 
+   * @example
+   * /v1/chat/completions
+   */
+  convertTo?: string;
+  /**
+   * @remarks
+   * The invocation path for the model.
    * 
    * @example
    * /v1/chat/completions
@@ -13,7 +21,7 @@ export class UpdateAiModelSourceModelResponseBodyDataAvailablePaths extends $dar
   path?: string;
   /**
    * @remarks
-   * The protocol type used by the invocation path.
+   * The protocol type used for the invocation path.
    * 
    * @example
    * OpenAI/v1
@@ -21,6 +29,7 @@ export class UpdateAiModelSourceModelResponseBodyDataAvailablePaths extends $dar
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      convertTo: 'convertTo',
       path: 'path',
       type: 'type',
     };
@@ -28,6 +37,7 @@ export class UpdateAiModelSourceModelResponseBodyDataAvailablePaths extends $dar
 
   static types(): { [key: string]: any } {
     return {
+      convertTo: 'string',
       path: 'string',
       type: 'string',
     };
@@ -45,7 +55,7 @@ export class UpdateAiModelSourceModelResponseBodyDataAvailablePaths extends $dar
 export class UpdateAiModelSourceModelResponseBodyDataCredit extends $dara.Model {
   /**
    * @remarks
-   * The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.
+   * The number of credits per million cached input tokens. This must be a non-negative number. A value of 0 indicates that cached input is free.
    * 
    * @example
    * 0.1
@@ -53,7 +63,7 @@ export class UpdateAiModelSourceModelResponseBodyDataCredit extends $dara.Model 
   cacheCost?: number;
   /**
    * @remarks
-   * The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
+   * The number of credits per million input tokens. This must be a non-negative number. A value of 0 indicates that the input is free.
    * 
    * @example
    * 1
@@ -61,7 +71,7 @@ export class UpdateAiModelSourceModelResponseBodyDataCredit extends $dara.Model 
   inputCost?: number;
   /**
    * @remarks
-   * The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
+   * The number of credits per million output tokens. This must be a non-negative number. A value of 0 indicates that the output is free.
    * 
    * @example
    * 2
@@ -69,7 +79,7 @@ export class UpdateAiModelSourceModelResponseBodyDataCredit extends $dara.Model 
   outputCost?: number;
   /**
    * @remarks
-   * The pricing method. Valid value: fixed (fixed credit pricing).
+   * The pricing method. Currently, only fixed (fixed credit pricing) is supported.
    * 
    * @example
    * fixed
@@ -180,7 +190,7 @@ export class UpdateAiModelSourceModelResponseBodyData extends $dara.Model {
   availablePaths?: UpdateAiModelSourceModelResponseBodyDataAvailablePaths[];
   /**
    * @remarks
-   * The full name used to call this model, in the format of valid call name prefix of the model source/model name. When the model source uses the default prefix, the prefix is the provider identifier.
+   * The full name used to call this model. The format is valid call name prefix of the model source/model name. If the model source uses the default prefix, the prefix is the provider identifier.
    * 
    * @example
    * qwen-prod/qwen-plus
@@ -188,9 +198,17 @@ export class UpdateAiModelSourceModelResponseBodyData extends $dara.Model {
   callName?: string;
   /**
    * @remarks
-   * The credit pricing configuration of the model.
+   * The credit pricing configuration for the model.
    */
   credit?: UpdateAiModelSourceModelResponseBodyDataCredit;
+  /**
+   * @remarks
+   * The endpoint declaration version. If this parameter is left empty or set to 1, the original rules are used. If this parameter is set to 2, the confirmed invocation method is used.
+   * 
+   * @example
+   * 2
+   */
+  endpointSchemaVersion?: number;
   /**
    * @remarks
    * The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
@@ -209,12 +227,12 @@ export class UpdateAiModelSourceModelResponseBodyData extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The token limits and input and output modality information of the model.
+   * The token limits and input and output modality information for the model.
    */
   meta?: UpdateAiModelSourceModelResponseBodyDataMeta;
   /**
    * @remarks
-   * The model identifier. Use the source model card ID for standard models and the vm- identifier for logical model entries.
+   * The model identifier. For standard models, use the source model card ID. For logical model entries, use the vm- identifier.
    * 
    * @example
    * msc-d00000000000000000000
@@ -230,7 +248,7 @@ export class UpdateAiModelSourceModelResponseBodyData extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The stable identifier of the provider to which the model belongs.
+   * The stable identifier of the provider that owns the model.
    * 
    * @example
    * qwen
@@ -262,7 +280,7 @@ export class UpdateAiModelSourceModelResponseBodyData extends $dara.Model {
   modelSourceVersion?: number;
   /**
    * @remarks
-   * The synchronization status of the model pricing configuration. A value of Pending indicates that the current version has not been synchronized, and a value of Ready indicates that the current version has been synchronized.
+   * The synchronization status of the pricing configuration for the model. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.
    * 
    * @example
    * Ready
@@ -270,7 +288,7 @@ export class UpdateAiModelSourceModelResponseBodyData extends $dara.Model {
   pricingStatus?: string;
   /**
    * @remarks
-   * The ID of the actual AI service bound to the model source.
+   * The ID of the actual AI service to which the model source is bound.
    * 
    * @example
    * svc-d00000000000000000000
@@ -278,7 +296,7 @@ export class UpdateAiModelSourceModelResponseBodyData extends $dara.Model {
   serviceId?: string;
   /**
    * @remarks
-   * The source of the model asset. A value of user indicates a user model, and a value of builtin indicates a system built-in model.
+   * The source of the model asset. A value of user indicates a user-defined model. A value of builtin indicates a system built-in model.
    * 
    * @example
    * user
@@ -286,7 +304,7 @@ export class UpdateAiModelSourceModelResponseBodyData extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The time of the most recent business update, in RFC 3339 format and the UTC time zone.
+   * The time of the most recent business update. The time is in RFC 3339 format and in the UTC time zone.
    * 
    * @example
    * 2026-11-12T00:00:00Z
@@ -294,7 +312,7 @@ export class UpdateAiModelSourceModelResponseBodyData extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The current version of the object, which is used for conditional validation during updates or deletions.
+   * The current version of the object. This version is used for conditional validation when you update or delete the object.
    * 
    * @example
    * 1
@@ -305,6 +323,7 @@ export class UpdateAiModelSourceModelResponseBodyData extends $dara.Model {
       availablePaths: 'availablePaths',
       callName: 'callName',
       credit: 'credit',
+      endpointSchemaVersion: 'endpointSchemaVersion',
       features: 'features',
       gatewayId: 'gatewayId',
       meta: 'meta',
@@ -327,6 +346,7 @@ export class UpdateAiModelSourceModelResponseBodyData extends $dara.Model {
       availablePaths: { 'type': 'array', 'itemType': UpdateAiModelSourceModelResponseBodyDataAvailablePaths },
       callName: 'string',
       credit: UpdateAiModelSourceModelResponseBodyDataCredit,
+      endpointSchemaVersion: 'number',
       features: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       gatewayId: 'string',
       meta: UpdateAiModelSourceModelResponseBodyDataMeta,
@@ -368,7 +388,7 @@ export class UpdateAiModelSourceModelResponseBodyData extends $dara.Model {
 export class UpdateAiModelSourceModelResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.
+   * The response status code. Ok is returned if the request is successful. A specific business error code is returned if the request fails.
    * 
    * @example
    * Ok
@@ -376,12 +396,12 @@ export class UpdateAiModelSourceModelResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business result returned by the operation on the model in the source.
+   * The business result returned for the operation on the model in the source.
    */
   data?: UpdateAiModelSourceModelResponseBodyData;
   /**
    * @remarks
-   * The response message, which describes the request processing result.
+   * The response message that describes the result of the request.
    * 
    * @example
    * success
@@ -389,7 +409,7 @@ export class UpdateAiModelSourceModelResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. It is generated by the system to trace the call.
+   * The request ID. This ID is generated by the system and used to trace the call.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E

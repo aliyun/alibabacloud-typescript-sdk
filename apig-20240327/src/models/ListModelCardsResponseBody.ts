@@ -6,6 +6,14 @@ import { DataPricingPerMillionTokensValue } from "./DataPricingPerMillionTokensV
 export class ListModelCardsResponseBodyDataAvailablePaths extends $dara.Model {
   /**
    * @remarks
+   * Specifies /v1/chat/completions only when converting new Messages.
+   * 
+   * @example
+   * /v1/chat/completions
+   */
+  convertTo?: string;
+  /**
+   * @remarks
    * The request path of the API.
    * 
    * @example
@@ -14,7 +22,7 @@ export class ListModelCardsResponseBodyDataAvailablePaths extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The type identifier of the available path record. The set of valid values is not declared in the API definition.
+   * The type identifier of the available paths record. The set of valid values is not declared in the API definition.
    * 
    * @example
    * type-xxxxxxxx
@@ -22,6 +30,7 @@ export class ListModelCardsResponseBodyDataAvailablePaths extends $dara.Model {
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      convertTo: 'convertTo',
       path: 'path',
       type: 'type',
     };
@@ -29,6 +38,7 @@ export class ListModelCardsResponseBodyDataAvailablePaths extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      convertTo: 'string',
       path: 'string',
       type: 'string',
     };
@@ -49,7 +59,7 @@ export class ListModelCardsResponseBodyDataMeta extends $dara.Model {
    * The description text of the model card.
    * 
    * @example
-   * Sample description text for the model card
+   * The sample description text of the model card
    */
   description?: string;
   static names(): { [key: string]: string } {
@@ -81,7 +91,15 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   availablePaths?: ListModelCardsResponseBodyDataAvailablePaths[];
   /**
    * @remarks
-   * The feature configuration of the model card. This is a key-value pair map structure. The set of keys is not declared in the API definition.
+   * The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
+   * 
+   * @example
+   * 2
+   */
+  endpointSchemaVersion?: number;
+  /**
+   * @remarks
+   * The feature configuration of the model card. This is a key-value pair mapping structure. The set of keys is not declared in the API definition.
    * 
    * @example
    * {"functionCall":true}
@@ -102,7 +120,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The pricing information of the model card. This is a key-value pair map structure. The set of keys and billing criteria are not declared in the API definition.
+   * The pricing information of the model card. This is a key-value pair mapping structure. The set of keys and the billing criteria are not declared in the API definition.
    * 
    * @example
    * {"input":0.004,"output":0.012}
@@ -125,7 +143,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   provider?: string;
   /**
    * @remarks
-   * The list of snapshots for the model card. Array items are map structures with undeclared members. The API definition does not specify the snapshot content or generation rules.
+   * The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
    */
   snapshots?: { [key: string]: any }[];
   /**
@@ -139,6 +157,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       availablePaths: 'availablePaths',
+      endpointSchemaVersion: 'endpointSchemaVersion',
       features: 'features',
       meta: 'meta',
       modelName: 'modelName',
@@ -153,6 +172,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       availablePaths: { 'type': 'array', 'itemType': ListModelCardsResponseBodyDataAvailablePaths },
+      endpointSchemaVersion: 'number',
       features: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       meta: ListModelCardsResponseBodyDataMeta,
       modelName: 'string',

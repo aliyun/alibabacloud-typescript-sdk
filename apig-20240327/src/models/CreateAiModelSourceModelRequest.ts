@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
   /**
    * @remarks
+   * Specify /v1/chat/completions only when you convert messages in the new version.
+   * 
+   * @example
+   * /v1/chat/completions
+   */
+  convertTo?: string;
+  /**
+   * @remarks
    * The invocation path of the model.
    * 
    * @example
@@ -13,7 +21,7 @@ export class CreateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The protocol type used by the invocation path.
+   * The protocol type used for the invocation path.
    * 
    * @example
    * OpenAI/v1
@@ -21,6 +29,7 @@ export class CreateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      convertTo: 'convertTo',
       path: 'path',
       type: 'type',
     };
@@ -28,6 +37,7 @@ export class CreateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      convertTo: 'string',
       path: 'string',
       type: 'string',
     };
@@ -45,7 +55,7 @@ export class CreateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
 export class CreateAiModelSourceModelRequestCredit extends $dara.Model {
   /**
    * @remarks
-   * The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.
+   * The number of credits per million cached input tokens. Must be a non-negative number. A value of 0 indicates that cached input is free of charge.
    * 
    * @example
    * 0.1
@@ -53,7 +63,7 @@ export class CreateAiModelSourceModelRequestCredit extends $dara.Model {
   cacheCost?: number;
   /**
    * @remarks
-   * The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
+   * The number of credits per million input tokens. Must be a non-negative number. A value of 0 indicates that the input is free of charge.
    * 
    * @example
    * 1
@@ -61,7 +71,7 @@ export class CreateAiModelSourceModelRequestCredit extends $dara.Model {
   inputCost?: number;
   /**
    * @remarks
-   * The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
+   * The number of credits per million output tokens. Must be a non-negative number. A value of 0 indicates that the output is free of charge.
    * 
    * @example
    * 2
@@ -69,7 +79,7 @@ export class CreateAiModelSourceModelRequestCredit extends $dara.Model {
   outputCost?: number;
   /**
    * @remarks
-   * The pricing method. Valid values: fixed (fixed credit pricing).
+   * The pricing method. Valid value: fixed (fixed credit pricing).
    * 
    * @example
    * fixed
@@ -185,7 +195,23 @@ export class CreateAiModelSourceModelRequest extends $dara.Model {
   credit?: CreateAiModelSourceModelRequestCredit;
   /**
    * @remarks
-   * The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
+   * The endpoint declaration version. A value of 1 or the default value follows the legacy rules. A value of 2 uses the confirmed invocation method.
+   * 
+   * @example
+   * 2
+   */
+  endpointSchemaVersion?: number;
+  /**
+   * @remarks
+   * The confirmation basis returned in the preview after you bind the model source. Submit this value along with the complete endpoint list when you use the new declaration version.
+   * 
+   * @example
+   * c3a9ef417bd28e6081f502db7a3649eaf2b804cd93a16f7e48d5b03cb7926ef1
+   */
+  expectedEndpointBasis?: string;
+  /**
+   * @remarks
+   * The set of capabilities declared for the model. The key is the capability name, and the value indicates whether the capability is supported.
    * 
    * @example
    * {"nativeStreaming":true}
@@ -193,7 +219,7 @@ export class CreateAiModelSourceModelRequest extends $dara.Model {
   features?: { [key: string]: any };
   /**
    * @remarks
-   * The token limits and input and output modality information of the model.
+   * The token limits and input and output modality information for the model.
    */
   meta?: CreateAiModelSourceModelRequestMeta;
   /**
@@ -208,7 +234,7 @@ export class CreateAiModelSourceModelRequest extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The ID of the model source. Use the modelSourceId returned by CreateAiModelSource.
+   * The ID of the model source. Use the modelSourceId returned by the CreateAiModelSource operation.
    * 
    * This parameter is required.
    * 
@@ -228,6 +254,8 @@ export class CreateAiModelSourceModelRequest extends $dara.Model {
     return {
       availablePaths: 'availablePaths',
       credit: 'credit',
+      endpointSchemaVersion: 'endpointSchemaVersion',
+      expectedEndpointBasis: 'expectedEndpointBasis',
       features: 'features',
       meta: 'meta',
       modelName: 'modelName',
@@ -240,6 +268,8 @@ export class CreateAiModelSourceModelRequest extends $dara.Model {
     return {
       availablePaths: { 'type': 'array', 'itemType': CreateAiModelSourceModelRequestAvailablePaths },
       credit: CreateAiModelSourceModelRequestCredit,
+      endpointSchemaVersion: 'number',
+      expectedEndpointBasis: 'string',
       features: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       meta: CreateAiModelSourceModelRequestMeta,
       modelName: 'string',

@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
   /**
    * @remarks
-   * The invocation path of the model.
+   * Set this parameter to /v1/chat/completions only when you use the new Messages conversion.
+   * 
+   * @example
+   * /v1/chat/completions
+   */
+  convertTo?: string;
+  /**
+   * @remarks
+   * The invocation path for the model.
    * 
    * @example
    * /v1/chat/completions
@@ -13,7 +21,7 @@ export class UpdateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The protocol type used by the invocation path.
+   * The protocol type used for the invocation path.
    * 
    * @example
    * OpenAI/v1
@@ -21,6 +29,7 @@ export class UpdateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      convertTo: 'convertTo',
       path: 'path',
       type: 'type',
     };
@@ -28,6 +37,7 @@ export class UpdateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      convertTo: 'string',
       path: 'string',
       type: 'string',
     };
@@ -45,7 +55,7 @@ export class UpdateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
 export class UpdateAiModelSourceModelRequestCredit extends $dara.Model {
   /**
    * @remarks
-   * The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.
+   * The number of credits per million cached input tokens. This must be a non-negative number. A value of 0 indicates that cached input is free.
    * 
    * @example
    * 0.1
@@ -53,7 +63,7 @@ export class UpdateAiModelSourceModelRequestCredit extends $dara.Model {
   cacheCost?: number;
   /**
    * @remarks
-   * The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
+   * The number of credits per million input tokens. This must be a non-negative number. A value of 0 indicates that the input is free.
    * 
    * @example
    * 1
@@ -61,7 +71,7 @@ export class UpdateAiModelSourceModelRequestCredit extends $dara.Model {
   inputCost?: number;
   /**
    * @remarks
-   * The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
+   * The number of credits per million output tokens. This must be a non-negative number. A value of 0 indicates that the output is free.
    * 
    * @example
    * 2
@@ -69,7 +79,7 @@ export class UpdateAiModelSourceModelRequestCredit extends $dara.Model {
   outputCost?: number;
   /**
    * @remarks
-   * The pricing method. Valid value: fixed (fixed credit pricing).
+   * The pricing method. Currently, only fixed (fixed credit pricing) is supported.
    * 
    * @example
    * fixed
@@ -180,9 +190,25 @@ export class UpdateAiModelSourceModelRequest extends $dara.Model {
   availablePaths?: UpdateAiModelSourceModelRequestAvailablePaths[];
   /**
    * @remarks
-   * The credit pricing configuration of the model.
+   * The credit pricing configuration for the model.
    */
   credit?: UpdateAiModelSourceModelRequestCredit;
+  /**
+   * @remarks
+   * The endpoint declaration version. If this parameter is left empty or set to 1, the original rules are used. If this parameter is set to 2, the confirmed invocation method is used.
+   * 
+   * @example
+   * 2
+   */
+  endpointSchemaVersion?: number;
+  /**
+   * @remarks
+   * The confirmation basis returned in the preview after you bind the model source. If you use the new version declaration, submit this parameter together with the complete endpoint list.
+   * 
+   * @example
+   * c3a9ef417bd28e6081f502db7a3649eaf2b804cd93a16f7e48d5b03cb7926ef1
+   */
+  expectedEndpointBasis?: string;
   /**
    * @remarks
    * The expected object version. Use the version returned by the most recent query.
@@ -203,7 +229,7 @@ export class UpdateAiModelSourceModelRequest extends $dara.Model {
   features?: { [key: string]: any };
   /**
    * @remarks
-   * The token limits and input and output modality information of the model.
+   * The token limits and input and output modality information for the model.
    */
   meta?: UpdateAiModelSourceModelRequestMeta;
   /**
@@ -218,6 +244,8 @@ export class UpdateAiModelSourceModelRequest extends $dara.Model {
     return {
       availablePaths: 'availablePaths',
       credit: 'credit',
+      endpointSchemaVersion: 'endpointSchemaVersion',
+      expectedEndpointBasis: 'expectedEndpointBasis',
       expectedVersion: 'expectedVersion',
       features: 'features',
       meta: 'meta',
@@ -229,6 +257,8 @@ export class UpdateAiModelSourceModelRequest extends $dara.Model {
     return {
       availablePaths: { 'type': 'array', 'itemType': UpdateAiModelSourceModelRequestAvailablePaths },
       credit: UpdateAiModelSourceModelRequestCredit,
+      endpointSchemaVersion: 'number',
+      expectedEndpointBasis: 'string',
       expectedVersion: 'number',
       features: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       meta: UpdateAiModelSourceModelRequestMeta,

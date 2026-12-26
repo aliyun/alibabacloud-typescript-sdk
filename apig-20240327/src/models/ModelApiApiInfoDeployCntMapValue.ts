@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModelApiApiInfoDeployCntMapValue extends $dara.Model {
   /**
    * @remarks
-   * The number of published operations.
+   * The number of published API operations.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ModelApiApiInfoDeployCntMapValue extends $dara.Model {
   deployedCnt?: number;
   /**
    * @remarks
-   * The total number of operations.
+   * The total number of API operations.
    * 
    * @example
    * 1

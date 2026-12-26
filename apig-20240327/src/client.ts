@@ -1165,7 +1165,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an AI model in a source.
+   * Creates an AI model in a model source.
    * 
    * @param request - CreateAiModelSourceModelRequest
    * @param headers - map
@@ -1186,6 +1186,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.credit)) {
       body["credit"] = request.credit;
+    }
+
+    if (!$dara.isNull(request.endpointSchemaVersion)) {
+      body["endpointSchemaVersion"] = request.endpointSchemaVersion;
+    }
+
+    if (!$dara.isNull(request.expectedEndpointBasis)) {
+      body["expectedEndpointBasis"] = request.expectedEndpointBasis;
     }
 
     if (!$dara.isNull(request.features)) {
@@ -1224,7 +1232,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an AI model in a source.
+   * Creates an AI model in a model source.
    * 
    * @param request - CreateAiModelSourceModelRequest
    * @returns CreateAiModelSourceModelResponse
@@ -5429,7 +5437,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries an AI model in a model source.
+   * Queries AI models in a model source.
    * 
    * @param request - GetAiModelSourceModelRequest
    * @param headers - map
@@ -5456,7 +5464,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries an AI model in a model source.
+   * Queries AI models in a model source.
    * 
    * @param request - GetAiModelSourceModelRequest
    * @returns GetAiModelSourceModelResponse
@@ -10508,7 +10516,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
+   * Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
    * 
    * @param request - ListLogicalModelsRequest
    * @param headers - map
@@ -10553,7 +10561,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
+   * Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
    * 
    * @param request - ListLogicalModelsRequest
    * @returns ListLogicalModelsResponse
@@ -10797,7 +10805,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
+   * Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
    * 
    * @param request - ListModelCardsRequest
    * @param headers - map
@@ -10834,7 +10842,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
+   * Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
    * 
    * @param request - ListModelCardsRequest
    * @returns ListModelCardsResponse
@@ -12516,6 +12524,75 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Previews the available endpoints and invocation methods for models in a model source.
+   * 
+   * @param request - PreviewAiModelSourceModelEndpointsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns PreviewAiModelSourceModelEndpointsResponse
+   */
+  async previewAiModelSourceModelEndpointsWithOptions(request: $_model.PreviewAiModelSourceModelEndpointsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.PreviewAiModelSourceModelEndpointsResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.address)) {
+      body["address"] = request.address;
+    }
+
+    if (!$dara.isNull(request.gatewayId)) {
+      body["gatewayId"] = request.gatewayId;
+    }
+
+    if (!$dara.isNull(request.modelCardIds)) {
+      body["modelCardIds"] = request.modelCardIds;
+    }
+
+    if (!$dara.isNull(request.modelNames)) {
+      body["modelNames"] = request.modelNames;
+    }
+
+    if (!$dara.isNull(request.modelSourceId)) {
+      body["modelSourceId"] = request.modelSourceId;
+    }
+
+    if (!$dara.isNull(request.provider)) {
+      body["provider"] = request.provider;
+    }
+
+    if (!$dara.isNull(request.serviceId)) {
+      body["serviceId"] = request.serviceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "PreviewAiModelSourceModelEndpoints",
+      version: "2024-03-27",
+      protocol: "HTTPS",
+      pathname: `/v1/ai-model-source-models/preview-endpoints`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.PreviewAiModelSourceModelEndpointsResponse>(await this.callApi(params, req, runtime), new $_model.PreviewAiModelSourceModelEndpointsResponse({}));
+  }
+
+  /**
+   * Previews the available endpoints and invocation methods for models in a model source.
+   * 
+   * @param request - PreviewAiModelSourceModelEndpointsRequest
+   * @returns PreviewAiModelSourceModelEndpointsResponse
+   */
+  async previewAiModelSourceModelEndpoints(request: $_model.PreviewAiModelSourceModelEndpointsRequest): Promise<$_model.PreviewAiModelSourceModelEndpointsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.previewAiModelSourceModelEndpointsWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Previews the impact of modifying a logical model.
    * 
    * @param request - PreviewLogicalModelUpdateRequest
@@ -13726,6 +13803,14 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.credit)) {
       body["credit"] = request.credit;
+    }
+
+    if (!$dara.isNull(request.endpointSchemaVersion)) {
+      body["endpointSchemaVersion"] = request.endpointSchemaVersion;
+    }
+
+    if (!$dara.isNull(request.expectedEndpointBasis)) {
+      body["expectedEndpointBasis"] = request.expectedEndpointBasis;
     }
 
     if (!$dara.isNull(request.expectedVersion)) {

@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAiModelSourceModelResponseBodyDataAvailablePaths extends $dara.Model {
   /**
    * @remarks
+   * Specify /v1/chat/completions only when you convert messages in the new version.
+   * 
+   * @example
+   * /v1/chat/completions
+   */
+  convertTo?: string;
+  /**
+   * @remarks
    * The invocation path of the model.
    * 
    * @example
@@ -13,7 +21,7 @@ export class CreateAiModelSourceModelResponseBodyDataAvailablePaths extends $dar
   path?: string;
   /**
    * @remarks
-   * The protocol type used by the invocation path.
+   * The protocol type used for the invocation path.
    * 
    * @example
    * OpenAI/v1
@@ -21,6 +29,7 @@ export class CreateAiModelSourceModelResponseBodyDataAvailablePaths extends $dar
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      convertTo: 'convertTo',
       path: 'path',
       type: 'type',
     };
@@ -28,6 +37,7 @@ export class CreateAiModelSourceModelResponseBodyDataAvailablePaths extends $dar
 
   static types(): { [key: string]: any } {
     return {
+      convertTo: 'string',
       path: 'string',
       type: 'string',
     };
@@ -45,7 +55,7 @@ export class CreateAiModelSourceModelResponseBodyDataAvailablePaths extends $dar
 export class CreateAiModelSourceModelResponseBodyDataCredit extends $dara.Model {
   /**
    * @remarks
-   * The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that cached input is free of charge.
+   * The number of credits per million cached input tokens. Must be a non-negative number. A value of 0 indicates that cached input is free of charge.
    * 
    * @example
    * 0.1
@@ -53,7 +63,7 @@ export class CreateAiModelSourceModelResponseBodyDataCredit extends $dara.Model 
   cacheCost?: number;
   /**
    * @remarks
-   * The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
+   * The number of credits per million input tokens. Must be a non-negative number. A value of 0 indicates that the input is free of charge.
    * 
    * @example
    * 1
@@ -61,7 +71,7 @@ export class CreateAiModelSourceModelResponseBodyDataCredit extends $dara.Model 
   inputCost?: number;
   /**
    * @remarks
-   * The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
+   * The number of credits per million output tokens. Must be a non-negative number. A value of 0 indicates that the output is free of charge.
    * 
    * @example
    * 2
@@ -69,7 +79,7 @@ export class CreateAiModelSourceModelResponseBodyDataCredit extends $dara.Model 
   outputCost?: number;
   /**
    * @remarks
-   * The pricing method. Valid values: fixed (fixed credit pricing).
+   * The pricing method. Valid value: fixed (fixed credit pricing).
    * 
    * @example
    * fixed
@@ -180,7 +190,7 @@ export class CreateAiModelSourceModelResponseBodyData extends $dara.Model {
   availablePaths?: CreateAiModelSourceModelResponseBodyDataAvailablePaths[];
   /**
    * @remarks
-   * The full name used to invoke the model, in the format of valid invocation name prefix of the model source/model name. If the model source uses the default prefix, the prefix is the provider identifier.
+   * The full name used to call the model. The format is valid call name prefix of the model source/model name. If the model source uses the default prefix, the prefix is the provider identifier.
    * 
    * @example
    * qwen-prod/qwen-plus
@@ -193,7 +203,15 @@ export class CreateAiModelSourceModelResponseBodyData extends $dara.Model {
   credit?: CreateAiModelSourceModelResponseBodyDataCredit;
   /**
    * @remarks
-   * The set of capabilities declared by the model. The key is the capability name, and the value indicates whether the capability is supported.
+   * The endpoint declaration version. A value of 1 or the default value follows the legacy rules. A value of 2 uses the confirmed invocation method.
+   * 
+   * @example
+   * 2
+   */
+  endpointSchemaVersion?: number;
+  /**
+   * @remarks
+   * The set of capabilities declared for the model. The key is the capability name, and the value indicates whether the capability is supported.
    * 
    * @example
    * {"nativeStreaming":true}
@@ -209,12 +227,12 @@ export class CreateAiModelSourceModelResponseBodyData extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The token limits and input and output modality information of the model.
+   * The token limits and input and output modality information for the model.
    */
   meta?: CreateAiModelSourceModelResponseBodyDataMeta;
   /**
    * @remarks
-   * The model identifier. A standard model uses the source model card ID, and a logical model entry uses the vm- prefix.
+   * The model identifier. Regular models use the source model card ID. Logical model entries use the vm- prefix.
    * 
    * @example
    * msc-d00000000000000000000
@@ -238,7 +256,7 @@ export class CreateAiModelSourceModelResponseBodyData extends $dara.Model {
   modelProvider?: string;
   /**
    * @remarks
-   * The ID of the model source. Use the modelSourceId returned by CreateAiModelSource.
+   * The ID of the model source. Use the modelSourceId returned by the CreateAiModelSource operation.
    * 
    * @example
    * ms-d00000000000000000000
@@ -262,7 +280,7 @@ export class CreateAiModelSourceModelResponseBodyData extends $dara.Model {
   modelSourceVersion?: number;
   /**
    * @remarks
-   * The synchronization status of the model pricing configuration. Valid values: Pending (the current version is not synchronized) and Ready (synchronized).
+   * The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.
    * 
    * @example
    * Ready
@@ -278,7 +296,7 @@ export class CreateAiModelSourceModelResponseBodyData extends $dara.Model {
   serviceId?: string;
   /**
    * @remarks
-   * The source of the model asset. Valid values: user (user model) and builtin (system built-in model).
+   * The source of the model asset. A value of user indicates a user model. A value of builtin indicates a system built-in model.
    * 
    * @example
    * user
@@ -286,7 +304,7 @@ export class CreateAiModelSourceModelResponseBodyData extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The time of the last business update, in RFC 3339 format and the UTC time zone.
+   * The time of the last business update. The time is in RFC 3339 format and the UTC time zone.
    * 
    * @example
    * 2026-11-12T00:00:00Z
@@ -294,7 +312,7 @@ export class CreateAiModelSourceModelResponseBodyData extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The current version of the object, which is used for conditional validation during updates or deletions.
+   * The current version of the object. It is used for conditional checks during updates or deletions.
    * 
    * @example
    * 1
@@ -305,6 +323,7 @@ export class CreateAiModelSourceModelResponseBodyData extends $dara.Model {
       availablePaths: 'availablePaths',
       callName: 'callName',
       credit: 'credit',
+      endpointSchemaVersion: 'endpointSchemaVersion',
       features: 'features',
       gatewayId: 'gatewayId',
       meta: 'meta',
@@ -327,6 +346,7 @@ export class CreateAiModelSourceModelResponseBodyData extends $dara.Model {
       availablePaths: { 'type': 'array', 'itemType': CreateAiModelSourceModelResponseBodyDataAvailablePaths },
       callName: 'string',
       credit: CreateAiModelSourceModelResponseBodyDataCredit,
+      endpointSchemaVersion: 'number',
       features: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       gatewayId: 'string',
       meta: CreateAiModelSourceModelResponseBodyDataMeta,
@@ -368,7 +388,7 @@ export class CreateAiModelSourceModelResponseBodyData extends $dara.Model {
 export class CreateAiModelSourceModelResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code. A value of Ok indicates success. A specific business error code is returned upon failure.
+   * The response status code. A value of Ok indicates success. A specific business error code indicates failure.
    * 
    * @example
    * Ok
@@ -376,12 +396,12 @@ export class CreateAiModelSourceModelResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business result returned by the operation on the AI model in the source.
+   * The business result returned by the in-source model operation.
    */
   data?: CreateAiModelSourceModelResponseBodyData;
   /**
    * @remarks
-   * The response message, which describes the request processing result.
+   * The response message. It describes the result of the request.
    * 
    * @example
    * success
@@ -389,7 +409,7 @@ export class CreateAiModelSourceModelResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID, which is generated by the system to trace the call.
+   * The request ID. It is generated by the system and used to trace the call.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E

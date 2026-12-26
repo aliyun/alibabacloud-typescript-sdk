@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class GetLogicalModelResponseBodyDataAvailablePaths extends $dara.Model {
   /**
    * @remarks
+   * The target path for conversion. This parameter is set to /v1/chat/completions only when the new version of Messages conversion is used.
+   * 
+   * @example
+   * /v1/chat/completions
+   */
+  convertTo?: string;
+  /**
+   * @remarks
    * The call path of the model.
    * 
    * @example
@@ -21,6 +29,7 @@ export class GetLogicalModelResponseBodyDataAvailablePaths extends $dara.Model {
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      convertTo: 'convertTo',
       path: 'path',
       type: 'type',
     };
@@ -28,6 +37,7 @@ export class GetLogicalModelResponseBodyDataAvailablePaths extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      convertTo: 'string',
       path: 'string',
       type: 'string',
     };
@@ -53,7 +63,7 @@ export class GetLogicalModelResponseBodyDataDeployment extends $dara.Model {
   operationId?: string;
   /**
    * @remarks
-   * The configuration revision of the object.
+   * The revision of the object configuration.
    * 
    * @example
    * 1
@@ -127,7 +137,7 @@ export class GetLogicalModelResponseBodyDataFallbackTargets extends $dara.Model 
 export class GetLogicalModelResponseBodyDataMeta extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of input tokens. The minimum value among all primary targets is used when all are known. Otherwise, this is omitted.
+   * The maximum number of input tokens. The value is the minimum of all primary targets when known. Otherwise, this parameter is omitted.
    * 
    * @example
    * 32768
@@ -135,7 +145,7 @@ export class GetLogicalModelResponseBodyDataMeta extends $dara.Model {
   maxInputTokens?: number;
   /**
    * @remarks
-   * The maximum number of input tokens. The minimum value among all primary targets is used when all are known. Otherwise, this is omitted.
+   * The maximum number of input tokens. The value is the minimum of all primary targets when known. Otherwise, this parameter is omitted.
    * 
    * @example
    * 8192
@@ -143,7 +153,7 @@ export class GetLogicalModelResponseBodyDataMeta extends $dara.Model {
   maxOutputTokens?: number;
   /**
    * @remarks
-   * The maximum number of input tokens. The minimum value among all primary targets is used when all are known. Otherwise, this is omitted.
+   * The maximum number of input tokens. The value is the minimum of all primary targets when known. Otherwise, this parameter is omitted.
    * 
    * @example
    * 40960
@@ -197,7 +207,7 @@ export class GetLogicalModelResponseBodyDataMeta extends $dara.Model {
 export class GetLogicalModelResponseBodyDataSlotsComplex extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
+   * The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -229,7 +239,7 @@ export class GetLogicalModelResponseBodyDataSlotsComplex extends $dara.Model {
 export class GetLogicalModelResponseBodyDataSlotsSimple extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
+   * The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -261,7 +271,7 @@ export class GetLogicalModelResponseBodyDataSlotsSimple extends $dara.Model {
 export class GetLogicalModelResponseBodyDataSlotsStandard extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
+   * The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -349,7 +359,7 @@ export class GetLogicalModelResponseBodyDataSlots extends $dara.Model {
 export class GetLogicalModelResponseBodyDataTargets extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source model card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
+   * The ID of the actual source model card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -359,7 +369,7 @@ export class GetLogicalModelResponseBodyDataTargets extends $dara.Model {
   modelCardId?: string;
   /**
    * @remarks
-   * The weight. The value is an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.
+   * The weight. The value is an integer from 0 to 10000 and is saved as is. A value of 0 is allowed for Mapping.
    * 
    * This parameter is required.
    * 
@@ -398,7 +408,7 @@ export class GetLogicalModelResponseBodyData extends $dara.Model {
   availablePaths?: GetLogicalModelResponseBodyDataAvailablePaths[];
   /**
    * @remarks
-   * The call strategy. For the new version of Auto, valid values are balanced, cheap, fast, and quality. For legacy configurations, this can be omitted and the base name remains balanced. This is omitted for Mapping and Weighted.
+   * The call strategy. For the new version of Auto, valid values are balanced, cheap, fast, and quality. For legacy configurations, this parameter can be omitted and the base name remains balanced. This parameter is omitted for Mapping and Weighted.
    * 
    * @example
    * balanced
@@ -406,12 +416,12 @@ export class GetLogicalModelResponseBodyData extends $dara.Model {
   callStrategy?: string;
   /**
    * @remarks
-   * The deployment. Saving the intent triggers an independent configuration delivery. Acceptance does not mean the configuration has taken effect.
+   * The deployment information. Saving the intent triggers an independent configuration delivery. Acceptance does not mean the configuration has taken effect.
    */
   deployment?: GetLogicalModelResponseBodyDataDeployment;
   /**
    * @remarks
-   * The ordered fallback targets. A maximum of 5 fallback targets are supported. They are deduplicated by the actual card ID and can be an empty array.
+   * The ordered fallback targets. A maximum of 5 fallback targets are supported. The targets are deduplicated by actual card ID and can be an empty array.
    */
   fallbackTargets?: GetLogicalModelResponseBodyDataFallbackTargets[];
   /**
@@ -432,7 +442,7 @@ export class GetLogicalModelResponseBodyData extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The ID of the independent logical model, which starts with vm-.
+   * The independent vm- logical model ID.
    * 
    * @example
    * vm-d00000000000000000000
@@ -453,12 +463,12 @@ export class GetLogicalModelResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether activation is required. This is returned only for Auto. A value of true indicates that the AI Credits Router commodity is not activated, and false indicates that it is activated. This is omitted if the read fails or the status is unknown, or for Mapping and Weighted.
+   * Specifies whether activation is required. This parameter is returned only for Auto. The value is true if the AI Credits Router is not activated, and false if it is activated. This parameter is omitted if the read fails, the status is unknown, or the routing policy is Mapping or Weighted.
    */
   requiresActivation?: boolean;
   /**
    * @remarks
-   * The response model. Actual returns the public name of the actual model, and Logical returns the entry name, including SSE.
+   * The response model. Actual returns the public name of the actual model, and Logical returns the entry name, including Server-Sent Events (SSE).
    * 
    * @example
    * Actual
@@ -466,7 +476,7 @@ export class GetLogicalModelResponseBodyData extends $dara.Model {
   responseModel?: string;
   /**
    * @remarks
-   * The revision number. The initial value upon creation is 1, and it increments upon each successful update.
+   * The revision number. The initial value is 1 upon creation and increments upon each successful update.
    * 
    * @example
    * 1
@@ -474,7 +484,7 @@ export class GetLogicalModelResponseBodyData extends $dara.Model {
   revision?: number;
   /**
    * @remarks
-   * The routing policy. Valid values: Mapping, Weighted, and Auto. If Auto is specified, targets must be an empty array and slots is required.
+   * The routing policy. Valid values: Mapping, Weighted, and Auto. If the value is Auto, targets must be an empty array and slots is required.
    * 
    * @example
    * Weighted
@@ -482,12 +492,12 @@ export class GetLogicalModelResponseBodyData extends $dara.Model {
   routingPolicy?: string;
   /**
    * @remarks
-   * The slots. This is returned only for Auto. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This is omitted for Mapping and Weighted.
+   * The slots. This parameter is returned only when the routing policy is Auto. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This parameter is omitted for Mapping and Weighted.
    */
   slots?: GetLogicalModelResponseBodyDataSlots;
   /**
    * @remarks
-   * The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.
+   * The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, the value must be an empty array.
    */
   targets?: GetLogicalModelResponseBodyDataTargets[];
   /**
@@ -573,7 +583,7 @@ export class GetLogicalModelResponseBodyData extends $dara.Model {
 export class GetLogicalModelResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code. A value of Ok indicates success, and a specific business error code indicates failure.
+   * The response status code. The value is Ok for successful requests and a specific business error code for failed requests.
    * 
    * @example
    * Ok
@@ -586,7 +596,7 @@ export class GetLogicalModelResponseBody extends $dara.Model {
   data?: GetLogicalModelResponseBodyData;
   /**
    * @remarks
-   * The response message that describes the request processing result.
+   * The response message, which describes the request processing result.
    * 
    * @example
    * success
@@ -594,7 +604,7 @@ export class GetLogicalModelResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID, which is generated by the system to trace the current call.
+   * The request ID, which is generated by the system to trace the call.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
