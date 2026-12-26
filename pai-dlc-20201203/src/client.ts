@@ -2552,7 +2552,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+   * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
    * 
    * @param tmpReq - ListJobsRequest
    * @param headers - map
@@ -2735,7 +2735,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of jobs with support for pagination, sorting, and conditional filtering.
+   * Retrieves a list of jobs with support for pagination, sorting, and conditional filtering.
    * 
    * @param request - ListJobsRequest
    * @returns ListJobsResponse

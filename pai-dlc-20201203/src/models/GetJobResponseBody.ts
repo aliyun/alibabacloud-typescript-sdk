@@ -21,7 +21,7 @@ export class GetJobResponseBodyCodeSource extends $dara.Model {
   branch?: string;
   /**
    * @remarks
-   * The ID of the code source.
+   * The code source ID.
    * 
    * @example
    * code******
@@ -29,7 +29,7 @@ export class GetJobResponseBodyCodeSource extends $dara.Model {
   codeSourceId?: string;
   /**
    * @remarks
-   * The commit ID of the code.
+   * The code commit ID.
    * 
    * @example
    * 44da109b59f8596152987eaa8f3b2487xxxxxx
@@ -123,7 +123,7 @@ export class GetJobResponseBodyCustomEnvs extends $dara.Model {
 export class GetJobResponseBodyDataSources extends $dara.Model {
   /**
    * @remarks
-   * The ID of the data source.
+   * The data source ID.
    * 
    * @example
    * d*******
@@ -131,7 +131,7 @@ export class GetJobResponseBodyDataSources extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The local mount path. This parameter is optional. Default value: empty (which indicates that the mount path in the data source is used).
+   * The local mount path. This parameter is optional. Default value: empty (indicating that the mount path in the data source is used).
    * 
    * @example
    * /mnt/data/
@@ -139,7 +139,7 @@ export class GetJobResponseBodyDataSources extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The path of the data source.
+   * The data source URI.
    * 
    * @example
    * oss://bucket.oss-cn-hangzhou-internal.aliyuncs.com/path/
@@ -189,7 +189,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The time when the pod finished running (UTC).
+   * The time when the pod completed (UTC).
    * 
    * @example
    * 2021-01-12T14:36:01Z
@@ -205,7 +205,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   gmtStartTime?: string;
   /**
    * @remarks
-   * The Pod IP.
+   * The Pod IP address.
    * 
    * @example
    * 10.0.1.3
@@ -258,7 +258,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The substatus of the pod, such as the preemption status. Valid values:
+   * The sub-status of the pod, such as the preemption status. Valid values:
    * - Normal
    * - Evicted
    * 
@@ -353,7 +353,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   gmtCreateTime?: string;
   /**
    * @remarks
-   * The time when the pod finished running (UTC).
+   * The time when the node completed (UTC).
    * 
    * @example
    * 2021-01-12T15:36:05Z
@@ -361,7 +361,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   gmtFinishTime?: string;
   /**
    * @remarks
-   * The time when the pod was started (UTC).
+   * The time when the node was started (UTC).
    * 
    * @example
    * 2021-01-12T14:36:01Z
@@ -374,7 +374,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   historyPods?: GetJobResponseBodyPodsHistoryPods[];
   /**
    * @remarks
-   * The IP address of the pod.
+   * The network IP address of the node.
    * 
    * @example
    * 10.0.1.2
@@ -390,7 +390,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The pod ID. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain detailed logs and events of the pod.
+   * The node ID. You can use this ID to call the GetPodLogs and GetPodEvents operations to obtain detailed logs and events of the node.
    * 
    * @example
    * Worker
@@ -419,7 +419,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The pod status. Valid values:
+   * The node status. Valid values:
    * 
    * - Pending
    * - Running
@@ -433,7 +433,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The substatus of the pod, such as the preemption status. Valid values:
+   * The sub-status of the pod, such as the preemption status. Valid values:
    * - Normal
    * - Evicted
    * 
@@ -443,7 +443,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   subStatus?: string;
   /**
    * @remarks
-   * The pod type, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
+   * The node type, which corresponds to a JobSpec in the JobSpecs parameter of the CreateJob operation.
    * 
    * @example
    * Worker
@@ -525,7 +525,7 @@ export class GetJobResponseBodyProfileSpecModulesParams extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the module parameter, which corresponds to the Key parameter. The value constraints for the collection configuration are validated by DLC Service.
+   * The value corresponding to the Key parameter. The value constraints for the collection configuration are verified by DLC Service.
    * 
    * @example
    * NonCupti
@@ -557,7 +557,7 @@ export class GetJobResponseBodyProfileSpecModulesParams extends $dara.Model {
 export class GetJobResponseBodyProfileSpecModules extends $dara.Model {
   /**
    * @remarks
-   * The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
+   * Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
    * 
    * @example
    * gpu-kernel
@@ -597,12 +597,12 @@ export class GetJobResponseBodyProfileSpecModules extends $dara.Model {
 export class GetJobResponseBodyProfileSpec extends $dara.Model {
   /**
    * @remarks
-   * If omitted, cpu-stack and gpu-kernel are used. When specifying a module, you must provide the Name parameter. When specifying a parameter item, you must provide both the Key and Value parameters.
+   * If this parameter is not specified, cpu-stack and gpu-kernel are used. When you specify a module, you must provide the Name parameter. When you specify a parameter item, you must provide both the Key and Value parameters.
    */
   modules?: GetJobResponseBodyProfileSpecModules[];
   /**
    * @remarks
-   * The capture window for continuous profiling, in seconds. Valid values: 5 to 300. Default value: 30.
+   * The capture window for continuous profiling, in seconds. Valid values: 5 to 300. If this parameter is not specified, the default value 30 is used.
    * 
    * @example
    * 30
@@ -687,7 +687,7 @@ export class GetJobResponseBodyRestartRecordDetailErrorInfoList extends $dara.Mo
   node?: string;
   /**
    * @remarks
-   * The pod.
+   * The instance.
    * 
    * @example
    * dlc-example-master-0
@@ -738,7 +738,7 @@ export class GetJobResponseBodyRestartRecordDetailErrorInfoList extends $dara.Mo
 export class GetJobResponseBodyRestartRecord extends $dara.Model {
   /**
    * @remarks
-   * The list of fault messages.
+   * The fault message list.
    */
   detailErrorInfoList?: GetJobResponseBodyRestartRecordDetailErrorInfoList[];
   /**
@@ -775,7 +775,7 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
   reason?: string;
   /**
    * @remarks
-   * The restart duration in seconds.
+   * The restart duration.
    * 
    * @example
    * 0
@@ -799,7 +799,7 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
   restartLevelType?: string;
   /**
    * @remarks
-   * The list of pod names that are individually rebuilt in the same recovery batch.
+   * The list of instance names that are individually rebuilt by pod in the same recovery batch.
    * 
    * @example
    * ["dlc1234567890abc-rollout-0"]
@@ -884,10 +884,10 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
 export class GetJobResponseBodyUserVpc extends $dara.Model {
   /**
    * @remarks
-   * Default route. This parameter is valid only for general compute resources. Valid values:
+   * The default route. This parameter is valid only for general compute resources. Valid values:
    * 
-   * eth0: uses the default network interface controller (NIC) to access the external network through the public gateway.
-   * eth1: uses the user elastic network interfaces (ENIs) to access the external network through the private gateway.
+   * eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
+   * eth1: Uses the user elastic network interface (ENI) to access external networks through the private gateway.
    * 
    * @example
    * eth0
@@ -957,9 +957,9 @@ export class GetJobResponseBodyUserVpc extends $dara.Model {
 export class GetJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The visibility of the job. Valid values:
-   * - PUBLIC: Visible to all users in the workspace.
-   * - PRIVATE: Visible only to you and administrators in the workspace. This is the default value.
+   * The visibility of the task. Valid values:
+   * - PUBLIC: The task is visible to all users in the workspace.
+   * - PRIVATE: The task is visible only to you and administrators in the workspace. This is the default value.
    * 
    * @example
    * PRIVATE
@@ -1011,7 +1011,7 @@ export class GetJobResponseBody extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The runtime of the job, in seconds.
+   * The job duration, in seconds.
    * 
    * @example
    * 3602
@@ -1019,12 +1019,12 @@ export class GetJobResponseBody extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The elastic job parameters.
+   * The elastic task parameters.
    */
   elasticSpec?: JobElasticSpec;
   /**
    * @remarks
-   * Indicates whether the debugger job is enabled.
+   * Indicates whether the debugger task is enabled.
    * 
    * @example
    * false
@@ -1040,7 +1040,7 @@ export class GetJobResponseBody extends $dara.Model {
   envs?: { [key: string]: string };
   /**
    * @remarks
-   * Specifies whether the GPU profiling collector was successfully injected into at least one training pod in the job. Returns true if the collector was successfully injected. Returns false if there is no record of successful injection. This field is not returned if the injection history cannot be queried. This field does not reflect the current collection status.
+   * Indicates whether the GPU profiling collector was successfully injected into at least one training pod in the job. A value of true indicates that a successful injection record exists. A value of false indicates that no successful injection record exists. This field is not returned if the injection history cannot be queried. This field does not reflect the current collection status.
    * 
    * @example
    * true
@@ -1064,7 +1064,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtFailedTime?: string;
   /**
    * @remarks
-   * The end time of the job in UTC.
+   * The end time of the task in UTC.
    * 
    * @example
    * 2021-01-12T15:36:08Z
@@ -1112,7 +1112,7 @@ export class GetJobResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The statuses of the job replicas.
+   * The job replica statuses.
    */
   jobReplicaStatuses?: JobReplicaStatus[];
   /**
@@ -1130,12 +1130,12 @@ export class GetJobResponseBody extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * All pods running in the job.
+   * All nodes in the running job.
    */
   pods?: GetJobResponseBodyPods[];
   /**
    * @remarks
-   * The priority of the job. Valid values: 1 to 9.
+   * The priority of the task. Valid values: 1 to 9.
    * 
    * @example
    * 1
@@ -1148,7 +1148,7 @@ export class GetJobResponseBody extends $dara.Model {
   profileSpec?: GetJobResponseBodyProfileSpec;
   /**
    * @remarks
-   * The reason code, which classifies the sub-status under the current status.
+   * The status detail code, which classifies the sub-status under the current status.
    * 
    * @example
    * JobStoppedByUser
@@ -1156,7 +1156,7 @@ export class GetJobResponseBody extends $dara.Model {
   reasonCode?: string;
   /**
    * @remarks
-   * The detailed description of the reason message.
+   * The detailed description of the status.
    * 
    * @example
    * Job is stopped by user.
@@ -1180,7 +1180,7 @@ export class GetJobResponseBody extends $dara.Model {
   requestGPU?: number;
   /**
    * @remarks
-   * The request ID, which is used for troubleshooting and diagnostics.
+   * The request ID, which is used for diagnostics and troubleshooting.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-xxxxxxxx
@@ -1239,6 +1239,14 @@ export class GetJobResponseBody extends $dara.Model {
    * {"Worker":{"OMP_NUM_THREADS":"4"}}
    */
   roleSystemEnvs?: { [key: string]: {[key: string]: any} };
+  /**
+   * @remarks
+   * The cumulative running and scaling duration of the job based on its status history, in seconds. Decimals are supported. Queuing and environment preparation time are not included. A value of 0 indicates that the cumulative duration is zero. A value of -1 indicates that the duration cannot be calculated or the calculation is disabled.
+   * 
+   * @example
+   * 473.5
+   */
+  runningDuration?: number;
   /**
    * @remarks
    * The scheduling strategy configuration.
@@ -1408,6 +1416,7 @@ export class GetJobResponseBody extends $dara.Model {
       restartRecord: 'RestartRecord',
       restartTimes: 'RestartTimes',
       roleSystemEnvs: 'RoleSystemEnvs',
+      runningDuration: 'RunningDuration',
       schedulingStrategy: 'SchedulingStrategy',
       settings: 'Settings',
       status: 'Status',
@@ -1468,6 +1477,7 @@ export class GetJobResponseBody extends $dara.Model {
       restartRecord: { 'type': 'array', 'itemType': GetJobResponseBodyRestartRecord },
       restartTimes: 'string',
       roleSystemEnvs: { 'type': 'map', 'keyType': 'string', 'valueType': '{[key: string]: any}' },
+      runningDuration: 'number',
       schedulingStrategy: 'string',
       settings: JobSettings,
       status: 'string',

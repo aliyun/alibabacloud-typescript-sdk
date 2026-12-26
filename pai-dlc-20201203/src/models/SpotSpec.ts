@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SpotSpec extends $dara.Model {
   /**
    * @remarks
-   * The maximum discount. Specify only one of SpotDiscountLimit and SpotPriceLimit.
+   * The maximum price discount limit for spot instances. Specify either SpotDiscountLimit or SpotPriceLimit.
    * 
    * @example
    * 0.8
@@ -13,7 +13,7 @@ export class SpotSpec extends $dara.Model {
   spotDiscountLimit?: number;
   /**
    * @remarks
-   * The maximum price. Unit: CNY/minute. Specify only one of SpotDiscountLimit and SpotPriceLimit.
+   * The maximum price limit for spot instances. Unit: <props="china">CNY<props="intl">USD/minute. Specify either SpotDiscountLimit or SpotPriceLimit.
    * 
    * @example
    * 0.4744
@@ -21,9 +21,8 @@ export class SpotSpec extends $dara.Model {
   spotPriceLimit?: number;
   /**
    * @remarks
-   * The spot policy. Valid values:
-   * 
-   * *   SpotWithPriceLimit
+   * The spot instance strategy. Valid values:
+   * - SpotWithPriceLimit
    * 
    * @example
    * SpotWithPriceLimit
