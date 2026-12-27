@@ -95,12 +95,10 @@ export class DescribeOpenSearchInfoResponseBodyAccessDeniedDetail extends $dara.
 export class DescribeOpenSearchInfoResponseBodyDataInstance extends $dara.Model {
   /**
    * @remarks
-   * The billing method. Valid values:
-   * - **POSTPAY**: pay-as-you-go
-   * - **PREPAY**: subscription
+   * The billing method of the instance.
    * 
    * @example
-   * PrePaid
+   * PostPaid
    */
   chargeType?: string;
   /**
@@ -121,65 +119,68 @@ export class DescribeOpenSearchInfoResponseBodyDataInstance extends $dara.Model 
   createTime?: string;
   /**
    * @remarks
-   * The deployment mode. Valid values:
-   * - multiple: multi-zone deployment
-   * - single: single-zone deployment
+   * The zone deployment mode of the instance.
    * 
    * @example
-   * NORMAL
+   * single-az
    */
   deployMode?: string;
   /**
    * @remarks
-   * The DPI engine version. Default value: 2.0.
+   * The engine version of the Search instance.
    * 
    * @example
-   * anchashi
+   * 3.7
    */
   engineVersion?: string;
   /**
    * @remarks
-   * The expiration time.
+   * The expiration time of the instance.
    * 
    * @example
-   * 2026-01-27T16:00:00Z
+   * 2027-02-17T02:00:20Z
    */
   expireTime?: string;
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the Search instance.
    * 
    * @example
-   * pxc-spsil01pww4hfz-mem
+   * pxs-bjr1a2b3c4d5e6
    */
   instanceId?: string;
   /**
    * @remarks
-   * The instance name.
+   * The name of the Search instance.
    * 
    * @example
-   * pxc-bjr76v5uw7z4f5fs-cdc
+   * search-demo
    */
   instanceName?: string;
   /**
    * @remarks
-   * The network type of the connection string. Valid values:
-   * * **Public**: public endpoint
-   * * **Private**: private endpoint
-   * * **Inner**: private endpoint (classic network)
+   * The network type of the instance.
    * 
    * @example
-   * Private
+   * VPC
    */
   netType?: string;
   /**
    * @remarks
-   * The region ID.
+   * The region ID of the instance.
    * 
    * @example
-   * ap-southeast-1
+   * cn-beijing
    */
   regionId?: string;
+  /**
+   * @remarks
+   * The ID of the resource group to which the Search instance belongs.
+   * 
+   * @example
+   * rg-acfmw3k9q2hn7va
+   */
+  resourceGroupId?: string;
   /**
    * @remarks
    * The instance status.
@@ -190,7 +191,7 @@ export class DescribeOpenSearchInfoResponseBodyDataInstance extends $dara.Model 
   status?: string;
   /**
    * @remarks
-   * The last task update time in timestamp format.
+   * The time when the instance was last updated.
    * 
    * @example
    * 2025-09-02T16:01:51Z
@@ -224,6 +225,7 @@ export class DescribeOpenSearchInfoResponseBodyDataInstance extends $dara.Model 
       instanceName: 'InstanceName',
       netType: 'NetType',
       regionId: 'RegionId',
+      resourceGroupId: 'ResourceGroupId',
       status: 'Status',
       updateTime: 'UpdateTime',
       vpcId: 'VpcId',
@@ -243,6 +245,7 @@ export class DescribeOpenSearchInfoResponseBodyDataInstance extends $dara.Model 
       instanceName: 'string',
       netType: 'string',
       regionId: 'string',
+      resourceGroupId: 'string',
       status: 'string',
       updateTime: 'string',
       vpcId: 'string',
@@ -278,7 +281,7 @@ export class DescribeOpenSearchInfoResponseBodyDataSpec extends $dara.Model {
   coordinatorNodeCpu?: number;
   /**
    * @remarks
-   * Specifies whether the coordinator node is enabled.
+   * Specifies whether coordinator nodes are enabled.
    */
   coordinatorNodeEnabled?: boolean;
   /**
@@ -315,12 +318,10 @@ export class DescribeOpenSearchInfoResponseBodyDataSpec extends $dara.Model {
   dataNodeMemoryGB?: number;
   /**
    * @remarks
-   * The master node type. Valid values:
-   * - **0**: The master node is a single node.
-   * - **2**: The master node is of the Cluster Edition.
+   * The number of dedicated master nodes.
    * 
    * @example
-   * 2
+   * 1
    */
   masterNodeCount?: number;
   /**
@@ -333,7 +334,7 @@ export class DescribeOpenSearchInfoResponseBodyDataSpec extends $dara.Model {
   masterNodeCpu?: number;
   /**
    * @remarks
-   * Specifies whether the dedicated master node is enabled.
+   * Specifies whether dedicated master nodes are enabled.
    */
   masterNodeEnabled?: boolean;
   /**
@@ -346,8 +347,7 @@ export class DescribeOpenSearchInfoResponseBodyDataSpec extends $dara.Model {
   masterNodeMemoryGB?: number;
   /**
    * @remarks
-   * The number of secondary nodes in the primary zone.
-   * > The **ReplicaCount** and **SlaveReplicaCount** parameters apply only to cloud-native instances. If the instance uses a cluster architecture, these parameters indicate the number of secondary nodes per shard in the primary and secondary zones.
+   * The number of replicas.
    * 
    * @example
    * 0
@@ -469,7 +469,7 @@ export class DescribeOpenSearchInfoResponseBody extends $dara.Model {
   data?: DescribeOpenSearchInfoResponseBodyData;
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * 173CA69A-3513-591D-8A09-C1EA37CBE2D9

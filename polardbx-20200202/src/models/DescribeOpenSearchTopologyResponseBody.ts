@@ -13,7 +13,7 @@ export class DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail extends $d
   authAction?: string;
   /**
    * @remarks
-   * The name of the authentication principal.
+   * The display name of the authentication principal.
    * 
    * @example
    * Sample RAM user
@@ -21,7 +21,7 @@ export class DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail extends $d
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The OwnerId of the authentication principal.
+   * The owner ID of the authentication principal.
    * 
    * @example
    * 111
@@ -29,7 +29,7 @@ export class DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail extends $d
   authPrincipalOwnerId?: string;
   /**
    * @remarks
-   * The description as above.
+   * The type of the authentication principal.
    * 
    * @example
    * 222
@@ -37,7 +37,7 @@ export class DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail extends $d
   authPrincipalType?: string;
   /**
    * @remarks
-   * The diagnostic information.
+   * The diagnostic message.
    * 
    * @example
    * AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
@@ -45,7 +45,7 @@ export class DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail extends $d
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * NoPermissionType
+   * The type of the cause for insufficient permissions.
    * 
    * @example
    * ImplicitDeny
@@ -92,18 +92,68 @@ export class DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail extends $d
   }
 }
 
-export class DescribeOpenSearchTopologyResponseBodyDataNodes extends $dara.Model {
+export class DescribeOpenSearchTopologyResponseBodyDataHistoryNodes extends $dara.Model {
   /**
    * @remarks
-   * The zone.
+   * The zone ID of the historical node.
    * 
    * @example
-   * t1222576965886205
+   * cn-beijing-f
    */
   availabilityZone?: string;
   /**
    * @remarks
-   * The total number of CPU cores in the cluster.
+   * The logical ID of the historical node. The same node uses the same ID in both the current node list and the historical node list.
+   * 
+   * @example
+   * pxs-os-s-0a1b2c3d4e
+   */
+  nodeId?: string;
+  /**
+   * @remarks
+   * The role of the historical node. A value of data indicates a data node, master indicates a master node, and dashboard indicates a dashboard node.
+   * 
+   * @example
+   * data
+   */
+  role?: string;
+  static names(): { [key: string]: string } {
+    return {
+      availabilityZone: 'AvailabilityZone',
+      nodeId: 'NodeId',
+      role: 'Role',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      availabilityZone: 'string',
+      nodeId: 'string',
+      role: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeOpenSearchTopologyResponseBodyDataNodes extends $dara.Model {
+  /**
+   * @remarks
+   * The zone ID of the node.
+   * 
+   * @example
+   * cn-beijing-f
+   */
+  availabilityZone?: string;
+  /**
+   * @remarks
+   * The number of CPU cores of the node.
    * 
    * @example
    * 4
@@ -111,59 +161,55 @@ export class DescribeOpenSearchTopologyResponseBodyDataNodes extends $dara.Model
   cpu?: number;
   /**
    * @remarks
-   * The origin domain name that you configured in the DCDN console, including IPv4 addresses, IPv6 addresses, regular domain names, and OSS domain names.
+   * The host address of the node.
    * 
    * @example
-   * https://secnet-defense-vastip.oss-cn-hangzhou.aliyuncs.com
+   * 192.0.2.10
    */
   host?: string;
   /**
    * @remarks
-   * Indicates whether the current node is the primary node.
+   * Indicates whether the current node is the leader node.
    */
   isLeader?: boolean;
   /**
    * @remarks
-   * The configured memory size.
+   * The memory capacity of the node, in GB.
    * 
    * @example
-   * 32
+   * 16
    */
   memoryGB?: number;
   /**
    * @remarks
-   * The node ID.
+   * The logical ID of the node.
    * 
    * @example
-   * pxc-c-jf0pivh2dt
+   * pxs-os-s-0a1b2c3d4e
    */
   nodeId?: string;
   /**
    * @remarks
-   * The role of a node in the three-node RDS architecture. Valid values:
-   * 
-   * - **leader**: primary node
-   * - **follower**: secondary node
-   * - **logger**: logger node
+   * The name of the physical sub-instance to which the data node belongs. This parameter is returned only when the mapping between the data node and the sub-instance can be determined.
    * 
    * @example
-   * polarx_cn
+   * pxs-bjr1a2b3c4d5e6-s
+   */
+  phyInstanceName?: string;
+  /**
+   * @remarks
+   * The role of the current node.
+   * 
+   * @example
+   * data
    */
   role?: string;
   /**
    * @remarks
-   * The node status. Valid values:
-   * 
-   * - **0**: running
-   * - **1**: creating
-   * - **2**: abnormal
-   * - **3**: expired
-   * - **4**: releasing
-   * - **5**: released
-   * - **6**: locked
+   * The current running status of the node.
    * 
    * @example
-   * enabled
+   * active
    */
   status?: string;
   static names(): { [key: string]: string } {
@@ -174,6 +220,7 @@ export class DescribeOpenSearchTopologyResponseBodyDataNodes extends $dara.Model
       isLeader: 'IsLeader',
       memoryGB: 'MemoryGB',
       nodeId: 'NodeId',
+      phyInstanceName: 'PhyInstanceName',
       role: 'Role',
       status: 'Status',
     };
@@ -187,6 +234,7 @@ export class DescribeOpenSearchTopologyResponseBodyDataNodes extends $dara.Model
       isLeader: 'boolean',
       memoryGB: 'number',
       nodeId: 'string',
+      phyInstanceName: 'string',
       role: 'string',
       status: 'string',
     };
@@ -204,11 +252,10 @@ export class DescribeOpenSearchTopologyResponseBodyDataNodes extends $dara.Model
 export class DescribeOpenSearchTopologyResponseBodyDataStorage extends $dara.Model {
   /**
    * @remarks
-   * The number of secondary nodes in the primary zone.
-   * > The **ReplicaCount** and **SlaveReplicaCount** parameters apply only to cloud-native instances. If the instance uses a cluster architecture, these parameters indicate the number of secondary nodes in the primary and secondary zones for a **single shard**.
+   * The number of replicas.
    * 
    * @example
-   * 1
+   * 2
    */
   replicaCount?: number;
   /**
@@ -255,16 +302,22 @@ export class DescribeOpenSearchTopologyResponseBodyDataStorage extends $dara.Mod
 export class DescribeOpenSearchTopologyResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The node IDs.
+   * The list of nodes that existed within the queried time range. This list includes only the node ID, role, and zone.
+   */
+  historyNodes?: DescribeOpenSearchTopologyResponseBodyDataHistoryNodes[];
+  /**
+   * @remarks
+   * The list of current nodes.
    */
   nodes?: DescribeOpenSearchTopologyResponseBodyDataNodes[];
   /**
    * @remarks
-   * The configuration information of the Automatic storage scaling feature for instance storage.
+   * The storage information of the instance.
    */
   storage?: DescribeOpenSearchTopologyResponseBodyDataStorage;
   static names(): { [key: string]: string } {
     return {
+      historyNodes: 'HistoryNodes',
       nodes: 'Nodes',
       storage: 'Storage',
     };
@@ -272,12 +325,16 @@ export class DescribeOpenSearchTopologyResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      historyNodes: { 'type': 'array', 'itemType': DescribeOpenSearchTopologyResponseBodyDataHistoryNodes },
       nodes: { 'type': 'array', 'itemType': DescribeOpenSearchTopologyResponseBodyDataNodes },
       storage: DescribeOpenSearchTopologyResponseBodyDataStorage,
     };
   }
 
   validate() {
+    if(Array.isArray(this.historyNodes)) {
+      $dara.Model.validateArray(this.historyNodes);
+    }
     if(Array.isArray(this.nodes)) {
       $dara.Model.validateArray(this.nodes);
     }
@@ -295,7 +352,7 @@ export class DescribeOpenSearchTopologyResponseBodyData extends $dara.Model {
 export class DescribeOpenSearchTopologyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denial details.
+   * The details of the access denial.
    */
   accessDeniedDetail?: DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail;
   /**
@@ -305,7 +362,7 @@ export class DescribeOpenSearchTopologyResponseBody extends $dara.Model {
   data?: DescribeOpenSearchTopologyResponseBodyData;
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * 9B2F3840-5C98-475C-B269-2D5C3A31797C

@@ -13,7 +13,7 @@ export class ModifyPxfsTenantQuotaResponseBodyAccessDeniedDetail extends $dara.M
   authAction?: string;
   /**
    * @remarks
-   * The display name of the authenticated principal.
+   * The display name of the authentication principal.
    * 
    * @example
    * Sample RAM user
@@ -21,7 +21,7 @@ export class ModifyPxfsTenantQuotaResponseBodyAccessDeniedDetail extends $dara.M
   authPrincipalDisplayName?: string;
   /**
    * @remarks
-   * The owner ID of the authenticated principal.
+   * The owner ID of the authentication principal.
    * 
    * @example
    * 111
@@ -40,7 +40,7 @@ export class ModifyPxfsTenantQuotaResponseBodyAccessDeniedDetail extends $dara.M
   authPrincipalType?: string;
   /**
    * @remarks
-   * The diagnostic message.
+   * The encoded diagnostic message.
    * 
    * @example
    * AQEAAAAAaKPfwjY0MzMyODRGLUZCQkQtNTA1RS04MUUxLTc5NTkzODk2MUIzMg==
@@ -48,7 +48,7 @@ export class ModifyPxfsTenantQuotaResponseBodyAccessDeniedDetail extends $dara.M
   encodedDiagnosticMessage?: string;
   /**
    * @remarks
-   * The type of the permission denial.
+   * The type of the no-permission error.
    * 
    * @example
    * ImplicitDeny
@@ -114,7 +114,7 @@ export class ModifyPxfsTenantQuotaResponseBodyData extends $dara.Model {
   logicalBytes?: number;
   /**
    * @remarks
-   * The current number of logical files of the tenant.
+   * The current number of logical files for the tenant.
    * 
    * @example
    * 1000
@@ -228,7 +228,7 @@ export class ModifyPxfsTenantQuotaResponseBodyData extends $dara.Model {
 export class ModifyPxfsTenantQuotaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denied error.
+   * The details of the access denial.
    */
   accessDeniedDetail?: ModifyPxfsTenantQuotaResponseBodyAccessDeniedDetail;
   /**

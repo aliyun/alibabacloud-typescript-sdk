@@ -201,6 +201,7 @@ export { DescribeOpenSearchNodesResponseBodyData } from './DescribeOpenSearchNod
 export { DescribeOpenSearchResourceUsageResponseBodyAccessDeniedDetail } from './DescribeOpenSearchResourceUsageResponseBody';
 export { DescribeOpenSearchResourceUsageResponseBodyData } from './DescribeOpenSearchResourceUsageResponseBody';
 export { DescribeOpenSearchTopologyResponseBodyAccessDeniedDetail } from './DescribeOpenSearchTopologyResponseBody';
+export { DescribeOpenSearchTopologyResponseBodyDataHistoryNodes } from './DescribeOpenSearchTopologyResponseBody';
 export { DescribeOpenSearchTopologyResponseBodyDataNodes } from './DescribeOpenSearchTopologyResponseBody';
 export { DescribeOpenSearchTopologyResponseBodyDataStorage } from './DescribeOpenSearchTopologyResponseBody';
 export { DescribeOpenSearchTopologyResponseBodyData } from './DescribeOpenSearchTopologyResponseBody';
