@@ -4,17 +4,29 @@ import * as $dara from '@darabonba/typescript';
 
 export class DescribeSnapshotWarmupsRequest extends $dara.Model {
   /**
+   * @remarks
+   * The maximum number of entries per page in a paging query. Maximum value: 100.
+   * 
+   * Default value:
+   * - If you do not specify a value in the Settings or the specified value is less than 10, the default value is 10.
+   * - If the specified value is greater than 100, the default value is 100.
+   * 
    * @example
    * 10
    */
   maxResults?: number;
   /**
+   * @remarks
+   * The pagination token. Set the value to the NextToken value returned from the previous API call.
+   * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a****
    */
   nextToken?: string;
   /**
    * @remarks
+   * The region ID. You can call the [DescribeRegions](https://www.alibabacloud.com/help/en/ecs/developer-reference/api-ecs-2014-05-26-describeregions) operation to query the most recent region list.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -23,15 +35,33 @@ export class DescribeSnapshotWarmupsRequest extends $dara.Model {
   regionId?: string;
   resourceOwnerId?: number;
   /**
+   * @remarks
+   * The snapshot IDs. Array length: 1 to 10.
+   * 
    * @example
-   * s-bp67acfmxazb4p****
+   * ["s-bp67acfmxazb4p****"]
    */
   snapshotId?: string[];
   /**
+   * @remarks
+   * The warm-up status. Valid values:
+   * - Enabling: The warm-up is being enabled.
+   * - Progressing: The warm-up is in progress.
+   * - Enabled: The warm-up is completed.
+   * - Disabling: The warm-up is being disabled.
+   * - Disabled: The warm-up is disabled.
+   * 
    * @example
    * Enabled
    */
   status?: string;
+  /**
+   * @remarks
+   * The zone IDs. Array length: 1 to 10.
+   * 
+   * @example
+   * ["cn-hangzhou-h"]
+   */
   zoneId?: string[];
   static names(): { [key: string]: string } {
     return {
