@@ -14,7 +14,7 @@ export class DescribeAIAgentInstanceResponseBodyInstance extends $dara.Model {
   agentConfig?: AIAgentConfig;
   /**
    * @remarks
-   * The PSTN call details. This parameter may be empty if the call has not ended.
+   * The PSTN call details. This may be empty if the call has not ended.
    */
   callInfo?: AIAgentCallInfo;
   /**
@@ -35,7 +35,7 @@ export class DescribeAIAgentInstanceResponseBodyInstance extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The modification time (UTC).
+   * The update time (UTC).
    * 
    * @example
    * 2025-07-18T06:40:12.000+00:00
@@ -59,7 +59,7 @@ export class DescribeAIAgentInstanceResponseBodyInstance extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * The status of the agent instance, such as Finished and Executing.
+   * The status of the agent instance, such as Finished or Executing.
    * 
    * @example
    * Finished

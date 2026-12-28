@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the demo audio media asset.
+   * The media asset ID of the demo audio.
    * 
    * @example
    * ****4d5e829d498aaf966b119348****
@@ -43,8 +43,9 @@ export class ListCustomizedVoicesResponseBodyDataCustomizedVoiceList extends $da
   /**
    * @remarks
    * The voice type. Valid values:
-   *   - Basic: Basic edition.
-   *   - Standard: Standard edition.
+   *   - Basic: Basic Edition.
+   *   - Standard: Standard Edition.
+   *   - CosyVoice: CosyVoice Edition.
    * 
    * @example
    * Standard
@@ -117,7 +118,7 @@ export class ListCustomizedVoicesResponseBodyData extends $dara.Model {
   customizedVoiceList?: ListCustomizedVoicesResponseBodyDataCustomizedVoiceList[];
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of records.
    * 
    * @example
    * 41
@@ -152,7 +153,7 @@ export class ListCustomizedVoicesResponseBodyData extends $dara.Model {
 export class ListCustomizedVoicesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned result.
+   * The returned data.
    */
   data?: ListCustomizedVoicesResponseBodyData;
   /**

@@ -6,7 +6,7 @@ export class ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList exten
   /**
    * @remarks
    * The time when the task was created.
-   * - The time is in UTC.
+   * - The time is displayed in UTC.
    * 
    * @example
    * 2023-04-01T06:23:59Z
@@ -59,11 +59,11 @@ export class ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList exten
   scenario?: string;
   /**
    * @remarks
-   * The task status. Valid values:
+   * The status of the task. Valid values:
    * - Initialization: Initialized.
-   * - AudioDetecting: Audio detection in progress.
-   * - PreTraining: Submitted and pending training.
-   * - Training: Training in progress.
+   * - AudioDetecting: Detecting audio.
+   * - PreTraining: Submitted for training and pending.
+   * - Training: Training.
    * - Success: Training succeeded.
    * - Fail: Training failed.
    * 
@@ -73,9 +73,10 @@ export class ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList exten
   status?: string;
   /**
    * @remarks
-   * The voice type. Valid values:
-   *   - Basic: Basic Edition.
-   *   - Standard: Standard Edition.
+   * The type of the voice. Valid values:
+   * - Basic: Basic Edition.
+   * - Standard: Standard Edition.
+   * - CosyVoice: CosyVoice Edition.
    * 
    * @example
    * Standard
@@ -156,7 +157,7 @@ export class ListCustomizedVoiceJobsResponseBodyData extends $dara.Model {
   customizedVoiceJobList?: ListCustomizedVoiceJobsResponseBodyDataCustomizedVoiceJobList[];
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 271
@@ -204,7 +205,9 @@ export class ListCustomizedVoiceJobsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. Valid values: true: Successful. false: Failed.
+   * Indicates whether the operation is successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

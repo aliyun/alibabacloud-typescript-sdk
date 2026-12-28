@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitCosyVoiceCustomizedVoiceJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The media asset ID of the audio material for training. Currently, only one audio material is supported for training.
+   * The media asset ID of the voice training material. Currently, only one audio material is supported for training.
    * 
    * @example
    * ****571c704445f9a0ee011406c2****
@@ -13,9 +13,7 @@ export class SubmitCosyVoiceCustomizedVoiceJobRequest extends $dara.Model {
   audios?: string;
   /**
    * @remarks
-   * The sample audio output URL.  
-   * - If you specify this parameter, a sample audio file is generated at the specified OSS URL after the training job succeeds.  
-   * >Notice: The URL must be a valid public OSS URL under your account.</notice>
+   * **[Deprecated]** This field is no longer valid and does not need to be specified. To preview the voice, initiate a text-to-speech (TTS) synthesis task.
    * 
    * @example
    * https://your-bucket.oss-cn-shanghai.aliyuncs.com/demo.MP3
@@ -24,8 +22,8 @@ export class SubmitCosyVoiceCustomizedVoiceJobRequest extends $dara.Model {
   /**
    * @remarks
    * The gender. Valid values:
-   * - female: Female.
-   * - male: Male.
+   * - female: female
+   * - male: male
    * 
    * @example
    * female

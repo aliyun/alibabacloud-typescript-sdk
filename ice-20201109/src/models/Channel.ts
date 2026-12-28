@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChannelOutPutConfigList extends $dara.Model {
   /**
    * @remarks
-   * The name of the channel.
+   * The channel name.
    * 
    * @example
    * MyChannel
@@ -45,7 +45,7 @@ export class ChannelOutPutConfigList extends $dara.Model {
   playbackUrl?: string;
   /**
    * @remarks
-   * The name of the source group.
+   * The source group name.
    * 
    * @example
    * group1
@@ -85,7 +85,7 @@ export class ChannelOutPutConfigList extends $dara.Model {
 export class Channel extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable access control.
+   * Specifies whether access control is enabled.
    * 
    * @example
    * true
@@ -93,15 +93,17 @@ export class Channel extends $dara.Model {
   accessPolicy?: boolean;
   /**
    * @remarks
-   * The token for accessing the channel.
+   * The authentication token for channel playback.
+   * This field takes effect when access control is enabled (AccessPolicy is set to **true**). The token carried in the playback request must exactly match this field. Otherwise, authentication fails. If AccessPolicy is set to **false**, no validation is performed.
+   * Limits: The value cannot be empty. It supports only uppercase and lowercase letters, digits, and the following characters: - . : + @ = % _. The length cannot exceed 64 characters.
    * 
    * @example
-   * xxxxx
+   * token-xxxxx
    */
   accessToken?: string;
   /**
    * @remarks
-   * The ARN of the channel.
+   * The ARN of the resource.
    * 
    * @example
    * acs:ims:mediaweaver:<regionId>:<userId>:channel/myChannel
@@ -109,7 +111,7 @@ export class Channel extends $dara.Model {
   arn?: string;
   /**
    * @remarks
-   * The name of the channel.
+   * The channel name.
    * 
    * @example
    * MyChannel
@@ -117,7 +119,7 @@ export class Channel extends $dara.Model {
   channelName?: string;
   /**
    * @remarks
-   * The tier of the channel.
+   * The channel tier.
    * 
    * @example
    * basic
@@ -125,7 +127,7 @@ export class Channel extends $dara.Model {
   channelTier?: string;
   /**
    * @remarks
-   * The source location of the filler slate.
+   * The filler source location name.
    * 
    * @example
    * MySourceLocation
@@ -133,7 +135,7 @@ export class Channel extends $dara.Model {
   fillerSourceLocationName?: string;
   /**
    * @remarks
-   * The source name of the filler slate.
+   * The filler source name.
    * 
    * @example
    * MySource
@@ -149,7 +151,7 @@ export class Channel extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The modification time.
+   * The modification date.
    * 
    * @example
    * 2024-09-01T10:09Z
@@ -157,7 +159,7 @@ export class Channel extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The output configurations.
+   * The output configuration list.
    */
   outPutConfigList?: ChannelOutPutConfigList[];
   /**
@@ -170,7 +172,7 @@ export class Channel extends $dara.Model {
   playbackMode?: string;
   /**
    * @remarks
-   * The state of the channel.
+   * The channel state.
    * 
    * @example
    * 0

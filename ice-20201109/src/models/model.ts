@@ -171,6 +171,7 @@ export { CreateVodPackagingConfigurationRequestPackageConfig } from './CreateVod
 export { CreateYikeUserResponseBodyUserInfo } from './CreateYikeUserResponseBody';
 export { DecryptKMSDataKeyResponseBodyDataKey } from './DecryptKmsdataKeyResponseBody';
 export { DeleteAvatarTrainingJobResponseBodyData } from './DeleteAvatarTrainingJobResponseBody';
+export { DeleteCustomizedVoiceResponseBodyData } from './DeleteCustomizedVoiceResponseBody';
 export { DeleteLiveRecordFilesResponseBodyDeleteFileInfoList } from './DeleteLiveRecordFilesResponseBody';
 export { DeleteLiveSnapshotFilesResponseBodyDeleteFileResultList } from './DeleteLiveSnapshotFilesResponseBody';
 export { DescribeAIAgentInstanceResponseBodyInstance } from './DescribeAiagentInstanceResponseBody';
@@ -1100,6 +1101,9 @@ export { DeleteChannelResponse } from './DeleteChannelResponse';
 export { DeleteCustomTemplateRequest } from './DeleteCustomTemplateRequest';
 export { DeleteCustomTemplateResponseBody } from './DeleteCustomTemplateResponseBody';
 export { DeleteCustomTemplateResponse } from './DeleteCustomTemplateResponse';
+export { DeleteCustomizedVoiceRequest } from './DeleteCustomizedVoiceRequest';
+export { DeleteCustomizedVoiceResponseBody } from './DeleteCustomizedVoiceResponseBody';
+export { DeleteCustomizedVoiceResponse } from './DeleteCustomizedVoiceResponse';
 export { DeleteCustomizedVoiceJobRequest } from './DeleteCustomizedVoiceJobRequest';
 export { DeleteCustomizedVoiceJobResponseBody } from './DeleteCustomizedVoiceJobResponseBody';
 export { DeleteCustomizedVoiceJobResponse } from './DeleteCustomizedVoiceJobResponse';

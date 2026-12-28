@@ -13,7 +13,7 @@ export class ListAIAgentInstanceResponseBodyInstances extends $dara.Model {
   agentConfig?: AIAgentConfig;
   /**
    * @remarks
-   * The URL of the conversation call log file for the agent. The file contains the CallLog struct in JSON format.
+   * The URL of the agent conversation call log file. The file contains the CallLog struct in JSON format.
    * 
    * @example
    * https://example.com/call_logs/12345.json
@@ -21,7 +21,7 @@ export class ListAIAgentInstanceResponseBodyInstances extends $dara.Model {
   callLogUrl?: string;
   /**
    * @remarks
-   * The runtime configuration required for the agent.
+   * The configuration required for the agent runtime.
    * 
    * @example
    * {"VoiceChat":{"AgentUserId":"voice_agent_001","ChannelId":"voice_channel_001","AuthToken":"your_voice_chat_auth_token"}}
@@ -31,11 +31,11 @@ export class ListAIAgentInstanceResponseBodyInstances extends $dara.Model {
    * @remarks
    * The instance status. Valid values:
    * 
-   * - Created: The call is initiated, but the connection between the two parties is not established.
+   * - Created: The call is initiated but the connection between both ends is not established.
    * 
-   * - Executing: The call is being executed, and the connection between the two parties is established.
+   * - Executing: The call is in progress and the connection between both ends is established.
    * 
-   * - Finished: The call is finished.
+   * - Finished: The call is ended.
    * 
    * @example
    * Finished
@@ -102,7 +102,7 @@ export class ListAIAgentInstanceResponseBodyInstances extends $dara.Model {
 export class ListAIAgentInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of agent instance structs.
+   * The list of agent instances.
    */
   instances?: ListAIAgentInstanceResponseBodyInstances[];
   /**

@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class AIAgentConfigAmbientSoundConfig extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ambient sound resource. You can obtain the ID from the advanced settings of the agent configuration in the console.
+   * The ID of the ambient sound resource. You can obtain this ID from the advanced settings of the agent configuration in the console.
    * 
    * @example
    * f67901c595834************
@@ -55,21 +55,28 @@ export class AIAgentConfigAsrConfig extends $dara.Model {
   asrContext?: string;
   /**
    * @remarks
+   * The content source for automatically updating the ASR contextual content when the instance starts. Supported models include Qwen-Audio-ASR-Streaming 3.0 and 3.1. The actual model support is determined by the DPI engine. The value is determined when the instance starts, and updating the agent does not change the running instances. The value is case-sensitive and uses the English period as the separator. Valid values:
+   * * "": Performs a shutdown of automatic dynamic updates and retains only the original fixed contextual logic.      
+   * * "user": Uses the final recognized content of the user from the previous turn as the dynamic contextual source.      
+   * * "LLM": Uses the model reply content from the previous turn as the dynamic contextual source.        
+   * * "user.LLM": Uses both the recognized content of the user and the model reply content from the previous turn as the dynamic contextual source.
+   * 
+   * @example
+   * user
+   */
+  asrDynamicContext?: string;
+  /**
+   * @remarks
    * The ASR hot word list. The list supports a maximum of 128 hot words.
    */
   asrHotWords?: string[];
   /**
    * @remarks
    * The ASR language ID. Valid values:
-   * 
    * - zh_mandarin: Chinese.
-   * 
    * - en: English.
-   * 
    * - zh_en: Mixed Chinese and English.
-   * 
    * - es: Spanish.
-   * 
    * - jp: Japanese.
    * 
    * @example
@@ -78,7 +85,7 @@ export class AIAgentConfigAsrConfig extends $dara.Model {
   asrLanguageId?: string;
   /**
    * @remarks
-   * The silence duration threshold for speech segmentation. Silence exceeding this threshold is considered a pause. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
+   * The silence duration threshold for speech segmentation. Silence exceeding this threshold is considered a sentence break. Valid values: 200 to 1200. Unit: milliseconds. Default value: 400.
    * 
    * @example
    * 400
@@ -102,7 +109,7 @@ export class AIAgentConfigAsrConfig extends $dara.Model {
   customParams?: string;
   /**
    * @remarks
-   * The minimum duration threshold for voice activity detection, used to control the sensitivity of interruptions. A value of 0 disables this feature. Valid values: 200 to 2000. Unit: milliseconds. Common values: 200 to 500, which correspond to 1 to 4 words. Default value: empty (does not take effect).
+   * The minimum duration threshold for voice activity detection, which is used to control the interruption sensitivity. A value of 0 disables this feature. Valid values: 200 to 2000. Unit: milliseconds. Common values: 200 to 500, which correspond to 1 to 4 words. Default value: empty. This feature does not take effect when the value is empty.
    * 
    * @example
    * 300
@@ -111,10 +118,9 @@ export class AIAgentConfigAsrConfig extends $dara.Model {
   /**
    * @remarks
    * The interruption threshold parameter. Valid values: 0 to 11. Default value: 11.
-   * 
    * - 0: Disables the voice activity detection (VAD) feature.
    * - 1 to 10: A higher value indicates that it is more difficult to interrupt the agent.
-   * - 11: Significantly different from previous values, providing lower voice damage during pre-processing and stronger anti-interference capability.
+   * - 11: Significantly different from previous values, providing lower voice damage in pre-processing and stronger anti-interference capabilities.
    * 
    * @example
    * 11
@@ -122,7 +128,7 @@ export class AIAgentConfigAsrConfig extends $dara.Model {
   vadLevel?: number;
   /**
    * @remarks
-   * The near-field or far-field VAD model for speech recognition. If not specified, the default value `far_field_meeting_16k` is used. The value is case-sensitive and cannot contain leading or trailing spaces.
+   * The near-field or far-field VAD model for speech recognition. If not specified, the default value far_field_meeting_16k is used. The value is case-sensitive and must not contain leading or trailing spaces. Valid values:
    * * near_meeting_16k
    * * far_field_meeting_16k
    * 
@@ -133,6 +139,7 @@ export class AIAgentConfigAsrConfig extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       asrContext: 'AsrContext',
+      asrDynamicContext: 'AsrDynamicContext',
       asrHotWords: 'AsrHotWords',
       asrLanguageId: 'AsrLanguageId',
       asrMaxSilence: 'AsrMaxSilence',
@@ -147,6 +154,7 @@ export class AIAgentConfigAsrConfig extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       asrContext: 'string',
+      asrDynamicContext: 'string',
       asrHotWords: { 'type': 'array', 'itemType': 'string' },
       asrLanguageId: 'string',
       asrMaxSilence: 'number',
@@ -218,9 +226,9 @@ export class AIAgentConfigAutoSpeechConfigLlmPending extends $dara.Model {
   messages?: AIAgentConfigAutoSpeechConfigLlmPendingMessages[];
   /**
    * @remarks
-   * The mode for selecting a soothing message from LlmPending.Messages to broadcast while waiting for the agent to reply. Valid values:
-   * - ai_select: The AI selects the most appropriate message from Messages based on the current conversation. This mode does not check whether the sum of Probability values is 1, but WaitTime must not be less than 800 milliseconds. This is the default value.
-   * - probability: A message is randomly selected based on the Probability weight of each message. The sum of all Probability values must be exactly 1.0.
+   * The mode for selecting the soothing message (LlmPending.Messages) to broadcast while waiting for the agent to reply. Valid values:
+   * ai_select (default): The AI selects the most appropriate message from Messages based on the current conversation. This mode does not check whether the sum of Probability values equals 1, but WaitTime must not be less than 800 milliseconds.
+   * probability: A message is randomly selected based on the Probability weight of each message. The sum of all Probability values must equal 1.0.
    * 
    * @example
    * ai_select
@@ -228,7 +236,7 @@ export class AIAgentConfigAutoSpeechConfigLlmPending extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The wait time threshold for LLM responses. A broadcast prompt is triggered when the wait time exceeds this threshold. This parameter is required. Unit: milliseconds. Valid values: 500 to 10000. Set this parameter based on the actual usage of the LLM.
+   * The wait time threshold for LLM responses. A broadcast prompt is triggered when the wait time exceeds this threshold. This parameter is required. Unit: milliseconds. Valid values: 500 to 10000. Set this value based on the actual usage of the LLM.
    * 
    * @example
    * 3000
@@ -305,7 +313,7 @@ export class AIAgentConfigAutoSpeechConfigUserIdleMessages extends $dara.Model {
 export class AIAgentConfigAutoSpeechConfigUserIdle extends $dara.Model {
   /**
    * @remarks
-   * The closing remark played before hanging up due to prolonged user unresponsiveness. Maximum length: 200 characters.
+   * The hang-up closing remark. This remark is broadcast before the call is disconnected due to prolonged user unresponsiveness. Maximum length: 200 characters.
    * 
    * @example
    * I\"m hanging up, bye
@@ -313,7 +321,7 @@ export class AIAgentConfigAutoSpeechConfigUserIdle extends $dara.Model {
   hangupEndWord?: string;
   /**
    * @remarks
-   * The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If the number of inquiries exceeds this value, no more inquiries are triggered and the call is disconnected.
+   * The maximum number of inquiries. Valid values: 0 to 10. This parameter is required. If the limit is exceeded, no more inquiries are triggered and the call is terminated.
    * 
    * @example
    * 5
@@ -326,7 +334,7 @@ export class AIAgentConfigAutoSpeechConfigUserIdle extends $dara.Model {
   messages?: AIAgentConfigAutoSpeechConfigUserIdleMessages[];
   /**
    * @remarks
-   * The silence duration threshold. Unit: milliseconds. This parameter is required. An inquiry is triggered when the silence duration exceeds this threshold. Valid values: 5000 to 600000.
+   * The silence duration threshold. Unit: milliseconds. This parameter is required. An inquiry is triggered when the silence exceeds this duration. Valid values: 5000 to 600000.
    * 
    * @example
    * 5000
@@ -413,7 +421,7 @@ export class AIAgentConfigAvatarConfig extends $dara.Model {
   avatarId?: string;
   /**
    * @remarks
-   * The resolution of the digital human video stream. The value must be strictly lowercase and must be passed together with `AvatarId`. Valid values:
+   * The resolution of the digital human video stream. The value must be strictly in lowercase and must be passed together with AvatarId. Valid values:
    * * 360p
    * * 480p
    * * 720p
@@ -425,7 +433,7 @@ export class AIAgentConfigAvatarConfig extends $dara.Model {
   resolution?: string;
   /**
    * @remarks
-   * The digital human template ID, used to specify the template used when the digital human starts. The template is provided by the digital human service provider, and the validity of the value is also verified by the provider.
+   * The digital human template ID, which is used to specify the template used when the digital human starts. The template is provided by the digital human service provider, and the validity of the value is also checked by the service provider.
    * 
    * @example
    * tpl-9527
@@ -674,9 +682,8 @@ export class AIAgentConfigInterruptConfig extends $dara.Model {
   interruptWords?: string[];
   /**
    * @remarks
-   * Specifies whether to retain the interruption words and send them to the LLM. Default value: discard.
-   * 
-   * > Example: If the interruption word is "wait", the sentence "wait how is the weather today" becomes "how is the weather today" after the interruption word is discarded and sent to the LLM.
+   * Specifies whether to retain the interruption words and send them to the LLM. Default value: false.
+   * > Example: The interruption word is "wait". "Wait, how is the weather today" becomes "how is the weather today" after the interruption word is discarded and sent to the LLM.
    * 
    * @example
    * true
@@ -684,12 +691,9 @@ export class AIAgentConfigInterruptConfig extends $dara.Model {
   keepInterruptWordsForLLM?: boolean;
   /**
    * @remarks
-   * The ASR processing policy in <No Interrupting> mode.
-   * 
+   * The ASR processing policy in <No Interrupting> mode. Valid values:
    * - cache: Caches the ASR text. After the current turn ends, the cached ASR text is processed together in the next turn.
-   * 
    * - discard: Directly discards the ASR text.
-   * 
    * Default value: cache.
    * 
    * @example
@@ -729,7 +733,7 @@ export class AIAgentConfigInterruptConfig extends $dara.Model {
 export class AIAgentConfigLlmConfigFunctionMap extends $dara.Model {
   /**
    * @remarks
-   * The name of the built-in feature provided by the Alibaba Cloud agent system. Currently, only hangup (hang up the call) is supported.
+   * The name of the built-in feature provided by the Alibaba Cloud agent system. Currently, only hangup is supported.
    * 
    * @example
    * hangup
@@ -737,7 +741,7 @@ export class AIAgentConfigLlmConfigFunctionMap extends $dara.Model {
   function?: string;
   /**
    * @remarks
-   * The name of the LLM function that corresponds to this feature. This name is user-defined and used to call the corresponding feature in the LLM. For user-defined LLM protocols, refer to [LLM standard API](https://help.aliyun.com/document_detail/2839094.html).
+   * The name of the LLM function that corresponds to this feature. This name is customized by the user and is used to call the corresponding feature in the LLM. For the user-defined LLM protocol, refer to [LLM standard API](https://help.aliyun.com/document_detail/2839094.html).
    * 
    * @example
    * hangup
@@ -778,17 +782,11 @@ export class AIAgentConfigLlmConfigLlmHistory extends $dara.Model {
   /**
    * @remarks
    * The role of the conversation participant. Valid values:
-   * 
    * - user: User
-   * 
    * - assistant: Assistant
-   * 
    * - system: System
-   * 
    * - function: Function
-   * 
    * - plugin: Plugin
-   * 
    * - tool: Tool
    * 
    * @example
@@ -821,8 +819,8 @@ export class AIAgentConfigLlmConfigLlmHistory extends $dara.Model {
 export class AIAgentConfigLlmConfig extends $dara.Model {
   /**
    * @remarks
-   * The parameters for Alibaba Cloud Model Studio Application Center. The type is a JSON string. For the parameter format, refer to:
-   * [Alibaba Cloud Model Studio Application Center parameters](https://help.aliyun.com/document_detail/2858132.html)
+   * The parameters for Alibaba Cloud Model Studio. The type is a JSON string. For the parameter format, refer to:
+   * [Alibaba Cloud Model Studio parameters](https://help.aliyun.com/document_detail/2858132.html)
    * 
    * @example
    * "{\"biz_params\":{\"user_defined_params\":{\"your_plugin_id\":{\"article_index\":2}}},\"memory_id\":\"your_memory_id\",\"image_list\":[\"https://your_image_url\"],\"rag_options\":{\"pipeline_ids\":[\"your_id\"],\"file_ids\":[\"DocumentID1\",\"DocumentID2\"],\"metadata_filter\":{\"name\":\"ZhangSan\"},\"structured_filter\":{\"key1\":\"value1\",\"key2\":\"value2\"},\"tags\":[\"Tag1\",\"Tag2\"]}}"
@@ -830,19 +828,17 @@ export class AIAgentConfigLlmConfig extends $dara.Model {
   bailianAppParams?: string;
   /**
    * @remarks
-   * The function mapping list, used to map agent capabilities to LLM functions. Currently, only function calling with user-defined OpenAI-compatible LLMs is supported.
+   * The function mapping list, which is used to map agent capabilities to LLM functions. Currently, only function calling with user-defined OpenAI-compatible LLMs is supported.
    */
   functionMap?: AIAgentConfigLlmConfigFunctionMap[];
   /**
    * @remarks
-   * Specifies whether to keep the LLM message history consistent with the TTS playback content. Default value: false. When enabled, the saved LLM messages match the TTS playback content.
-   * 
-   * > In the LLM message history, when the user interrupts the agent, the next message sent to the LLM will include the `<ims_agent_interrupted>` tag inserted at the interruption point. Example:
-   * 
+   * Specifies whether the message history of the large model is consistent with the TTS playback content. Default value: false. When enabled, the saved large model messages are consistent with the TTS playback content.
+   * > In the message history of the large model, when the user interrupts the agent, the next message sent to the large model will insert the <ims_agent_interrupted> tag at the interruption position. Example:
    * ```
    * [
    *   {"role": "user", "content": "Tell me a story."},
-   *   {"role": "assistant", "content": "Sure, let me tell you a story about the Romance of the Three Kingdoms. Do<ims_agent_interrupted> you want to listen?"},
+   *   {"role": "assistant", "content": "Okay, let me tell you a story about Romance of the Three Kingdoms. Do<ims_agent_interrupted> you want to listen?"},
    *   {"role": "user", "content": "Tell me another one."}
    * ]
    * ```
@@ -853,7 +849,7 @@ export class AIAgentConfigLlmConfig extends $dara.Model {
   historySyncWithTTS?: boolean;
   /**
    * @remarks
-   * Specifies whether to send the complete LLM response to the client after the LLM finishes generating the response. Enabling this feature does not affect the streaming generation of subtitles.
+   * Specifies whether to send the complete LLM result to the client after the LLM finishes generating the complete reply. This switch does not affect the streaming generation of subtitles.
    * 
    * @example
    * true
@@ -861,12 +857,12 @@ export class AIAgentConfigLlmConfig extends $dara.Model {
   llmCompleteReply?: boolean;
   /**
    * @remarks
-   * The LLM or MLLM historical conversation context.
+   * The historical conversation context of the LLM or multimodal LLM.
    */
   llmHistory?: AIAgentConfigLlmConfigLlmHistory[];
   /**
    * @remarks
-   * The maximum number of retained turns for the LLM or MLLM historical conversation context. Default value: 10.
+   * The maximum number of retained turns for the historical conversation context of the LLM or multimodal LLM. Default value: 10.
    * 
    * @example
    * 10
@@ -882,7 +878,7 @@ export class AIAgentConfigLlmConfig extends $dara.Model {
   llmSystemPrompt?: string;
   /**
    * @remarks
-   * The additional query parameters for the OpenAI-compatible LLM. Parameters must be in the key=value format. Multiple parameters are connected with an ampersand (&). All values must be of the string type.
+   * The additional query parameters for the OpenAI-compatible LLM. The parameters must use the key=value format. Multiple parameters are connected by an ampersand (&). All values must be of the string type.
    * 
    * @example
    * api-version=2024-02-01&api-key=sk-xxx
@@ -952,7 +948,7 @@ export class AIAgentConfigLlmConfig extends $dara.Model {
 export class AIAgentConfigTransferCallConfig extends $dara.Model {
   /**
    * @remarks
-   * The default callee number. This is a backup number. You must still explicitly specify the callee number when you call the transfer operation.
+   * The default transfer number. This is a backup number. You must still explicitly specify the called number when initiating a call transfer.
    * 
    * @example
    * 0571xxxxxxx
@@ -960,7 +956,7 @@ export class AIAgentConfigTransferCallConfig extends $dara.Model {
   calledNumber?: string;
   /**
    * @remarks
-   * The caller number used for call transfers. Configuring this parameter enables the RTC call transfer capability. If this parameter is not configured, the behavior remains the same as before the modification.
+   * The caller number used for call transfers. Configuring this field enables the RTC call transfer capability. If this field is not configured, the behavior remains unchanged.
    * 
    * @example
    * 0571xxxxxxx
@@ -968,9 +964,9 @@ export class AIAgentConfigTransferCallConfig extends $dara.Model {
   callerNumber?: string;
   /**
    * @remarks
-   * Specifies whether to perform real-time speech recognition for both parties (the RTC user and the transferred phone user) after the transfer is connected. When enabled, the recognition results are pushed to the client as subtitles through the RTC message channel and written to the call record. Valid values:
-   * - true: Enabled. This is the default value.
-   * - false: Disabled. Subtitles and call records are not generated during the transfer.
+   * Specifies whether to perform real-time speech recognition for both parties (the RTC user and the transferred phone user) after the transfer is connected. If enabled, the recognition results are pushed to the client as subtitles through the RTC message channel and written to the call record. Valid values:
+   * * true (default): Enabled.
+   * * false: Disabled. Subtitles and call records are not generated during the transfer.
    * 
    * @example
    * false
@@ -986,9 +982,9 @@ export class AIAgentConfigTransferCallConfig extends $dara.Model {
   sipDomain?: string;
   /**
    * @remarks
-   * The line type. Valid values:
-   * - 0: Alibaba Cloud communication line. This is the default value.
-   * - 1: Custom SIP line.
+   * Valid values:
+   * * 0 (default): Alibaba Cloud communication route.
+   * * 1: Custom SIP route.
    * 
    * @example
    * 1
@@ -1026,7 +1022,7 @@ export class AIAgentConfigTransferCallConfig extends $dara.Model {
 export class AIAgentConfigTtsConfigPronunciationRules extends $dara.Model {
   /**
    * @remarks
-   * The target pronunciation. The length must be less than 10 characters. It must consist of Chinese characters and cannot contain spaces.
+   * The target pronunciation. The length must be less than 10 characters. The pronunciation must consist of Chinese characters and cannot contain spaces.
    * 
    * @example
    * 110
@@ -1034,10 +1030,8 @@ export class AIAgentConfigTtsConfigPronunciationRules extends $dara.Model {
   pronunciation?: string;
   /**
    * @remarks
-   * The specific pronunciation rule type.
-   * Valid values:
-   * 
-   * - replacement: Directly replaces the Word with the Pronunciation.
+   * The specific pronunciation rule type. Valid values:
+   * - replacement: Directly replaces the word with the pronunciation.
    * 
    * @example
    * replacement
@@ -1045,7 +1039,7 @@ export class AIAgentConfigTtsConfigPronunciationRules extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The word to be replaced. The length must be less than 10 characters. It must consist of Chinese characters and cannot contain spaces.
+   * The word to be replaced. The length must be less than 10 characters. The word must consist of Chinese characters and cannot contain spaces.
    * 
    * @example
    * 110
@@ -1080,7 +1074,6 @@ export class AIAgentConfigTtsConfig extends $dara.Model {
   /**
    * @remarks
    * The emotion. Currently, only minimax is supported. minimax supports the following 7 emotions:
-   * 
    * - happy: Happy
    * - sad: Sad
    * - angry: Angry
@@ -1098,7 +1091,7 @@ export class AIAgentConfigTtsConfig extends $dara.Model {
    * The TTS pronunciation correction and text replacement.
    * 
    * @example
-   * {"pronunciation":[{"weather":"wea-ther"}],"replace":[{"today":"toda"}]}
+   * {"pronunciation":[{"天气":"tian1 qi4"}],"replace":[{"今天":"金天"}]}
    */
   hotFix?: string;
   /**
@@ -1111,10 +1104,9 @@ export class AIAgentConfigTtsConfig extends $dara.Model {
   instruction?: string;
   /**
    * @remarks
-   * The language ID. Currently, only minimax is supported. Default value: empty. This parameter enhances the recognition capability for specified minority languages and dialects, improving voice performance in those scenarios. If the specific minority language is unknown, you can set this parameter to "auto", and the model will automatically determine the language. Valid values:
+   * The language ID. Currently, only minimax is supported. Default value: empty. This parameter enhances the recognition capability for specified minor languages and dialects. Setting this parameter can improve the voice performance in specified minor language or dialect scenarios. If the minor language type is not clear, you can set this parameter to "auto", and the model will automatically determine the minor language type. Valid values:
    * <details>
    * <summary>Supported languages</summary>
-   * 
    * - Chinese: Chinese
    * - Chinese,Yue: Cantonese
    * - English: English
@@ -1148,7 +1140,7 @@ export class AIAgentConfigTtsConfig extends $dara.Model {
   languageId?: string;
   /**
    * @remarks
-   * The TTS model ID. Currently, only minimax is supported. Valid values:
+   * The model ID. Currently, only minimax is supported. Valid values:
    * speech-01-turbo and speech-02-turbo.
    * 
    * @example
@@ -1162,7 +1154,7 @@ export class AIAgentConfigTtsConfig extends $dara.Model {
   pronunciationRules?: AIAgentConfigTtsConfigPronunciationRules[];
   /**
    * @remarks
-   * The speech rate. Supported on all platforms.
+   * The speech rate. This parameter is supported on all platforms.
    * For cosyvoice, the default value is 1.0, and the valid range is 0.5 to 2.0.
    * For minimax, the default value is 1.0, and the valid range is 0.5 to 2.0.
    * 
@@ -1172,7 +1164,7 @@ export class AIAgentConfigTtsConfig extends $dara.Model {
   speechRate?: number;
   /**
    * @remarks
-   * The voice ID. Changes take effect in the next sentence. If not specified, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. Maximum length: 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
+   * The voice ID. Changes take effect in the next sentence. If not specified, the voice ID configured in the agent template is used. This parameter applies only to preset TTS. The input length cannot exceed 64 characters. For valid values, refer to [Intelligent speech effect examples](https://help.aliyun.com/document_detail/449563.html).
    * 
    * @example
    * longcheng_v2
@@ -1229,11 +1221,10 @@ export class AIAgentConfigTtsConfig extends $dara.Model {
 export class AIAgentConfigTurnDetectionConfig extends $dara.Model {
   /**
    * @remarks
-   * The eagerness level. This parameter takes effect only in Semantic mode. It controls how quickly the AI starts responding after detecting a pause:
-   * - "Low": Patient waiting, with a maximum waiting time of 6 seconds, reducing the risk of being interrupted.
-   * - "Medium": Balanced waiting, with a maximum waiting time of 4 seconds, suitable for most scenarios.
-   * - "High": Fast response, with a maximum waiting time of 2 seconds, improving speed but potentially increasing the risk of false cuts.
-   * 
+   * The eagerness level. This parameter takes effect only in Semantic mode. It controls the speed at which the AI starts responding after detecting a pause. Valid values:
+   * - "Low": Patient waiting. The maximum waiting time is 6 seconds, which reduces the risk of being interrupted.
+   * - "Medium": Balanced waiting. The maximum waiting time is 4 seconds, which is suitable for most scenarios.
+   * - "High": Fast response. The maximum waiting time is 2 seconds, which improves speed but may increase the risk of false cuts.
    * Default value: empty.
    * 
    * @example
@@ -1242,11 +1233,9 @@ export class AIAgentConfigTurnDetectionConfig extends $dara.Model {
   eagerness?: string;
   /**
    * @remarks
-   * The turn detection mode.
-   * 
-   * - Normal (default): Normal mode, which does not use AI to determine semantics.
-   * 
-   * - Semantic: Semantic mode, which uses AI to determine whether the user has finished speaking based on the context semantics.
+   * The turn detection mode. Valid values:
+   * - Normal (default): Normal mode. AI is not used to determine semantics.
+   * - Semantic: Semantic mode. AI is used to determine whether the user has finished speaking based on the context semantics.
    * 
    * @example
    * Semantic
@@ -1254,13 +1243,10 @@ export class AIAgentConfigTurnDetectionConfig extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The pause determination time in AI mode. Unit: milliseconds. Default value: -1.
-   * 
+   * The pause determination time in AI mode. Unit: milliseconds. Default value: -1. Valid values:
    * - -1: AI automatically determines the appropriate waiting time.
-   * 
-   * - 0 to 10000: Custom waiting time. We recommend setting it to 0 to 1500 milliseconds.
-   * 
-   * > This parameter is invalid in Normal mode.
+   * - 0 to 10000: A custom waiting time. Set this value to 0 to 1500 milliseconds.
+   * > This parameter is invalid in normal mode.
    * 
    * @example
    * -1
@@ -1364,7 +1350,7 @@ export class AIAgentConfigVcrConfigHeadMotion extends $dara.Model {
 export class AIAgentConfigVcrConfigInvalidFrameMotion extends $dara.Model {
   /**
    * @remarks
-   * The delay for sending an invalid frame detection notification. After this parameter is set, the notification is triggered only after an invalid frame lasts for the specified duration. Unit: milliseconds. Default value: null. If this parameter is left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.
+   * The delay for invalid frame detection notifications. If set, the notification is triggered after an invalid frame persists for the specified duration. Unit: milliseconds. Default value: null. If left empty, the console configuration is used during the call. Valid values: 200 to 5000.
    * 
    * @example
    * 3000
@@ -1434,7 +1420,7 @@ export class AIAgentConfigVcrConfigLookAway extends $dara.Model {
 export class AIAgentConfigVcrConfigPeopleCount extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable people counting. Default value: false.
+   * Specifies whether to enable the feature. Default value: false.
    * 
    * @example
    * false
@@ -1464,7 +1450,7 @@ export class AIAgentConfigVcrConfigPeopleCount extends $dara.Model {
 export class AIAgentConfigVcrConfigStillFrameMotion extends $dara.Model {
   /**
    * @remarks
-   * The delay for sending a still frame detection notification. After this parameter is set, the notification is triggered only after a still frame lasts for the specified duration. Unit: milliseconds. Default value: null. If this parameter is left empty, the configuration in the console is used during the call. Valid values: 200 to 5000.
+   * The delay for still frame detection notifications. If set, the notification is triggered after a still frame persists for the specified duration. Unit: milliseconds. Default value: null. If left empty, the console configuration is used during the call. Valid values: 200 to 5000.
    * 
    * @example
    * 3000
@@ -1514,7 +1500,7 @@ export class AIAgentConfigVcrConfig extends $dara.Model {
   headMotion?: AIAgentConfigVcrConfigHeadMotion;
   /**
    * @remarks
-   * The invalid frame detection parameter settings.
+   * The parameter settings for invalid frame detection.
    */
   invalidFrameMotion?: AIAgentConfigVcrConfigInvalidFrameMotion;
   /**
@@ -1524,7 +1510,7 @@ export class AIAgentConfigVcrConfig extends $dara.Model {
   lookAway?: AIAgentConfigVcrConfigLookAway;
   /**
    * @remarks
-   * The people counting configuration.
+   * The people counting feature configuration.
    */
   peopleCount?: AIAgentConfigVcrConfigPeopleCount;
   /**
@@ -1584,12 +1570,11 @@ export class AIAgentConfigVcrConfig extends $dara.Model {
 export class AIAgentConfigVoiceprintConfig extends $dara.Model {
   /**
    * @remarks
-   * The voiceprint registration mode. Default value: Explicit.
-   * 
+   * The voiceprint registration mode. Default value: Explicit. Valid values:
    *   | Value | Description |
    *   |-------|-------------|
-   *   | Explicit | Explicit registration mode. Users must upload audio through the voiceprint registration API in advance to complete the registration. |
-   *   | Implicit | Implicit registration mode. User voice is automatically collected and voiceprint features are generated during the conversation. |
+   *   | Explicit | Explicit registration mode. The user must upload audio through the voiceprint registration API in advance to complete the registration. |
+   *   | Implicit | Implicit registration mode. The user\"s voice is automatically collected during the conversation to generate voiceprint features. |
    * 
    * @example
    * Explicit
@@ -1597,7 +1582,7 @@ export class AIAgentConfigVoiceprintConfig extends $dara.Model {
   registrationMode?: string;
   /**
    * @remarks
-   * Specifies whether to enable voiceprint recognition. Default value: false. When voiceprint recognition is enabled, a valid voiceprint ID must be provided.
+   * Specifies whether to use voiceprint recognition. Default value: false. When voiceprint recognition is enabled, a valid voiceprint ID must be passed.
    * 
    * @example
    * false
@@ -1605,7 +1590,7 @@ export class AIAgentConfigVoiceprintConfig extends $dara.Model {
   useVoiceprint?: boolean;
   /**
    * @remarks
-   * The unique identity ID for voiceprint recognition. Default value: empty. The provided voiceprint ID must be registered through the voiceprint registration API. For API documentation, refer to [Register voiceprint](https://help.aliyun.com/document_detail/2964738.html).
+   * The unique identity ID for voiceprint recognition. Default value: empty. The passed voiceprint ID must have been registered through the voiceprint registration API. For the API documentation, refer to [Register voiceprint](https://help.aliyun.com/document_detail/2964738.html).
    * 
    * @example
    * zhixiaoxia
@@ -1654,7 +1639,7 @@ export class AIAgentConfig extends $dara.Model {
   autoSpeechConfig?: AIAgentConfigAutoSpeechConfig;
   /**
    * @remarks
-   * The digital human configuration. This configuration takes effect only when the workflow includes a digital human node.
+   * The digital human configuration. This configuration takes effect only when the workflow contains a digital human node.
    */
   avatarConfig?: AIAgentConfigAvatarConfig;
   /**
@@ -1675,19 +1660,19 @@ export class AIAgentConfig extends $dara.Model {
   avatarUrlType?: string;
   /**
    * @remarks
-   * >Notice: **[Deprecated]** Use BackChannelingConfigs instead.</notice>
+   * **[Deprecated]** Use BackChannelingConfigs instead.
    * 
    * @deprecated
    */
   backChannelingConfig?: AIAgentConfigBackChannelingConfig[];
   /**
    * @remarks
-   * The backchanneling configuration module. When enabled, the system randomly broadcasts short backchanneling phrases at specific trigger points.
+   * The backchanneling feature configuration module. When enabled, the system randomly broadcasts short backchanneling phrases at specific trigger points.
    */
   backChannelingConfigs?: AIAgentConfigBackChannelingConfigs[];
   /**
    * @remarks
-   * Specifies whether to enable intelligent segmentation. When enabled, fragmented sentences spoken by the user are intelligently merged into a single sentence. Default value: true.
+   * Specifies whether to enable intelligent segmentation. When enabled, the segmented sentences spoken by the user are intelligently merged into a single sentence. Default value: true.
    * 
    * @example
    * true
@@ -1703,7 +1688,7 @@ export class AIAgentConfig extends $dara.Model {
   enablePushToTalk?: boolean;
   /**
    * @remarks
-   * The experimental feature parameters. Contact technical support if you have any requirements.
+   * The experimental feature parameters. Contact technical support for assistance.
    * 
    * @example
    * ""
@@ -1712,8 +1697,7 @@ export class AIAgentConfig extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to enable graceful shutdown. Default value: false.
-   * 
-   * Graceful shutdown: When the agent is stopped, it finishes speaking the current sentence before shutting down, with a maximum speaking time of 10 seconds.
+   * Graceful shutdown: When the agent is stopped, it finishes speaking the current sentence before stopping. The maximum speaking time is 10 seconds.
    * 
    * @example
    * false
@@ -1747,7 +1731,7 @@ export class AIAgentConfig extends $dara.Model {
   maxIdleTime?: number;
   /**
    * @remarks
-   * The RTC call transfer configuration. When you call the ForwardAIAgentCall operation to transfer an RTC call (CallMode=0) to a regular phone call, this configuration specifies the line and the caller number. The transfer is allowed only if CallerNumber is configured. If CallerNumber is not configured, calling the transfer operation returns a 400 error. This configuration is read only once when the instance starts. Modifications during a call do not take effect. This configuration does not apply to inbound or outbound call transfers. For inbound and outbound call transfers, use InboundCallConfig and OutboundCallConfig respectively.
+   * The RTC call transfer configuration. When you call ForwardAIAgentCall to transfer an RTC call (CallMode=0) to a regular phone number, this configuration specifies the route and caller number. Transfer is available only if CallerNumber is configured. If CallerNumber is not configured, calling the transfer API returns a 400 error. This configuration is read only once when the instance starts. Modifications during a call do not take effect. This configuration does not apply to inbound or outbound call transfers. Use InboundCallConfig and OutboundCallConfig for inbound and outbound calls.
    */
   transferCallConfig?: AIAgentConfigTransferCallConfig;
   /**
@@ -1778,7 +1762,7 @@ export class AIAgentConfig extends $dara.Model {
   userOnlineTimeout?: number;
   /**
    * @remarks
-   * The video content recognition configuration, which supports sending callbacks to the client with the content recognized by the algorithm in the video.
+   * The video content recognition configuration. It supports callbacks to the client for content recognized by algorithms in the video.
    */
   vcrConfig?: AIAgentConfigVcrConfig;
   /**
@@ -1789,15 +1773,11 @@ export class AIAgentConfig extends $dara.Model {
   /**
    * @remarks
    * The volume of the agent\"s voice.
-   * 
    * - If left empty: The adaptive volume mode recommended by Alibaba Cloud is used by default.
-   * 
-   * - If specified: The valid range is 0 to 400. Output volume = Voice output volume in the workflow × volume/100. Examples:
-   * 1. If volume=0, the output volume is 0.
-   * 
-   * 2. If volume=100, the output volume is the original volume.
-   * 
-   * 3. If volume=200, the output volume is twice the original volume.
+   * - If specified: The valid range is 0 to 400. The output volume equals the voice output volume in the workflow multiplied by volume/100. Examples:
+   * 1. If volume is set to 0, the output volume is 0.
+   * 2. If volume is set to 100, the output volume is the original volume.
+   * 3. If volume is set to 200, the output volume is twice the original volume.
    * 
    * @example
    * 100
@@ -1805,7 +1785,7 @@ export class AIAgentConfig extends $dara.Model {
   volume?: number;
   /**
    * @remarks
-   * The user instruction before the call starts. The agent responds to this instruction immediately after the call starts.
+   * The instruction from the user before the call starts. The agent responds to this instruction immediately after the call starts.
    * 
    * @example
    * How’s the weather today?

@@ -21,11 +21,12 @@ export class ListCustomizedVoiceJobsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The type (edition) of the voice cloning task. Valid values:
+   * The type of the voice cloning task. Valid values:
    * - Basic: Basic Edition.
    * - Standard: Standard Edition.
+   * - CosyVoice: CosyVoice Edition.
    * 
-   * >Notice: If you leave this parameter empty, Basic Edition tasks are queried by default.
+   * >Notice: If you do not specify this parameter, Basic Edition tasks are queried by default.</notice>
    * 
    * @example
    * Standard

@@ -79,7 +79,7 @@ export class AddAdInsertionResponseBodyConfigManifestEndpointConfig extends $dar
 export class AddAdInsertionResponseBodyConfig extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether ad markers are passed through.
+   * Indicates whether ad marker passthrough is enabled.
    * 
    * @example
    * ON
@@ -87,7 +87,7 @@ export class AddAdInsertionResponseBodyConfig extends $dara.Model {
   adMarkerPassthrough?: string;
   /**
    * @remarks
-   * The URL of the ad decision server.
+   * The ad decision server URL.
    * 
    * @example
    * http://ads.com/ad1?param1=[palyer_params.p1]
@@ -108,7 +108,7 @@ export class AddAdInsertionResponseBodyConfig extends $dara.Model {
   configAliases?: string;
   /**
    * @remarks
-   * The prefix of the content URL.
+   * The content URL prefix.
    * 
    * @example
    * https://source.com/
@@ -116,7 +116,7 @@ export class AddAdInsertionResponseBodyConfig extends $dara.Model {
   contentUrlPrefix?: string;
   /**
    * @remarks
-   * The time when the configuration was created. The time follows the ISO 8601 standard and is in UTC (ending with Z).
+   * The creation time. The time follows the ISO 8601 standard and is displayed in UTC (ending with Z).
    * 
    * @example
    * 2024-06-13T08:26:09Z
@@ -124,7 +124,7 @@ export class AddAdInsertionResponseBodyConfig extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The time when the configuration was last modified.
+   * The last modified time.
    * 
    * @example
    * 2024-06-13T08:26:09Z
@@ -145,7 +145,7 @@ export class AddAdInsertionResponseBodyConfig extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The personalization threshold.
+   * The personalization configuration threshold.
    * 
    * @example
    * 5
@@ -153,7 +153,7 @@ export class AddAdInsertionResponseBodyConfig extends $dara.Model {
   personalizationThreshold?: number;
   /**
    * @remarks
-   * The URL of the slate ad.
+   * The slate ad URL.
    * 
    * @example
    * http://storage.com/slate1.mp4
