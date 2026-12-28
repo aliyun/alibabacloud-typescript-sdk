@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSiteMonitorExecutionPackageResponseBodyDataUrls extends $dara.Model {
   /**
    * @remarks
-   * The download link for the packet capture file.
+   * The download link for a packet capture file.
    * 
    * @example
    * https://packet-download.docs.example.com/site-monitor/execution.pcap
@@ -70,7 +70,7 @@ export class DescribeSiteMonitorExecutionPackageResponseBody extends $dara.Model
   data?: DescribeSiteMonitorExecutionPackageResponseBodyData;
   /**
    * @remarks
-   * The ID of the request, which is used to troubleshoot issues.
+   * The ID of the request. You can use the ID to troubleshoot issues.
    * 
    * @example
    * A701C2B3-945D-472A-93CB-5EF617D890AB
@@ -78,7 +78,7 @@ export class DescribeSiteMonitorExecutionPackageResponseBody extends $dara.Model
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API request was processed successfully. A value of true indicates success, and a value of false indicates failure. The download links for the packet capture files are returned in Data.Urls.
+   * Indicates whether the request was processed successfully. A value of true indicates success, and a value of false indicates failure. The download links for the packet capture files are returned in Data.Urls.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

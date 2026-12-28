@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSiteMonitorExecutionPackageRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time of the query interval, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data from the last 10 minutes is queried.
+   * The end time of the query time range, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data of the last 10 minutes is queried.
    * 
    * @example
    * 1798011060000
@@ -21,7 +21,7 @@ export class DescribeSiteMonitorExecutionPackageRequest extends $dara.Model {
   probeIp?: string;
   /**
    * @remarks
-   * The start time of the query interval, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data from the last 10 minutes is queried.
+   * The start time of the query time range, specified as a UNIX timestamp in milliseconds. If either StartTime or EndTime is not specified, the data of the last 10 minutes is queried.
    * 
    * @example
    * 1798011000000

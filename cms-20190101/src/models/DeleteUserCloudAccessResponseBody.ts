@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteUserCloudAccessResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business return code. `200` is returned if the deletion is successful.
+   * The business return code. `200` is returned if the deletion succeeds.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DeleteUserCloudAccessResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The operation result message. `success` is returned if the deletion is successful, and an error message is returned if the deletion fails.
+   * The operation result message. `success` is returned if the deletion succeeds, and an error message is returned if the deletion fails.
    * 
    * @example
    * success

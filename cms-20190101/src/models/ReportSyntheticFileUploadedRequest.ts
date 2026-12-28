@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ReportSyntheticFileUploadedRequest extends $dara.Model {
   /**
    * @remarks
-   * The `fileName` returned when you obtain the upload URL for the site monitoring file. Pass this value exactly as returned after the upload is complete. You must call this operation within 15 minutes after the file name is generated.
+   * The `fileName` returned when you obtain the upload URL for the site monitoring file. Pass this value as is after the upload is complete, and call this operation within 15 minutes after the file name is generated.
    * 
    * This parameter is required.
    * 

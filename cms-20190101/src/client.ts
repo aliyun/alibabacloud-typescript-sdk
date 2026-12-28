@@ -81,6 +81,52 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Activates the corresponding alert notification method by using the site identifier and verification code.
+   * 
+   * @param request - ActiveContactChannelRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ActiveContactChannelResponse
+   */
+  async activeContactChannelWithOptions(request: $_model.ActiveContactChannelRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ActiveContactChannelResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.activeCode)) {
+      query["ActiveCode"] = request.activeCode;
+    }
+
+    if (!$dara.isNull(request.channel)) {
+      query["Channel"] = request.channel;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ActiveContactChannel",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ActiveContactChannelResponse>(await this.callApi(params, req, runtime), new $_model.ActiveContactChannelResponse({}));
+  }
+
+  /**
+   * Activates the corresponding alert notification method by using the site identifier and verification code.
+   * 
+   * @param request - ActiveContactChannelRequest
+   * @returns ActiveContactChannelResponse
+   */
+  async activeContactChannel(request: $_model.ActiveContactChannelRequest): Promise<$_model.ActiveContactChannelResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.activeContactChannelWithOptions(request, runtime);
+  }
+
+  /**
    * Attaches tags to a specified application group.
    * 
    * @remarks
@@ -1557,7 +1603,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 用户在云监控注册其他云的AK信息
+   * Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.
    * 
    * @param request - CreateUserCloudAccessRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1612,7 +1658,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 用户在云监控注册其他云的AK信息
+   * Registers third-party cloud access keys in CloudMonitor, creates an access record, and returns the record ID and desensitized key information.
    * 
    * @param request - CreateUserCloudAccessRequest
    * @returns CreateUserCloudAccessResponse
@@ -1704,6 +1750,48 @@ export default class Client extends OpenApi {
   async cursor(request: $_model.CursorRequest): Promise<$_model.CursorResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.cursorWithOptions(request, runtime);
+  }
+
+  /**
+   * Dissociates an alert from a notification policy.
+   * 
+   * @param request - DeleteAlertStrategyRelationRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteAlertStrategyRelationResponse
+   */
+  async deleteAlertStrategyRelationWithOptions(request: $_model.DeleteAlertStrategyRelationRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteAlertStrategyRelationResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.alertName)) {
+      query["AlertName"] = request.alertName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteAlertStrategyRelation",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteAlertStrategyRelationResponse>(await this.callApi(params, req, runtime), new $_model.DeleteAlertStrategyRelationResponse({}));
+  }
+
+  /**
+   * Dissociates an alert from a notification policy.
+   * 
+   * @param request - DeleteAlertStrategyRelationRequest
+   * @returns DeleteAlertStrategyRelationResponse
+   */
+  async deleteAlertStrategyRelation(request: $_model.DeleteAlertStrategyRelationRequest): Promise<$_model.DeleteAlertStrategyRelationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.deleteAlertStrategyRelationWithOptions(request, runtime);
   }
 
   /**
@@ -2839,7 +2927,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+   * Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.
    * 
    * @param request - DeleteResourceReportTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2870,7 +2958,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specified resource report task by task UUID. The API rejects the deletion if the task is running or has succeeded.
+   * Deletes a specified resource report task based on the task UUID. The API rejects the deletion if the task is running or has succeeded.
    * 
    * @param request - DeleteResourceReportTaskRequest
    * @returns DeleteResourceReportTaskResponse
@@ -3463,6 +3551,48 @@ export default class Client extends OpenApi {
   async describeAlertLogList(request: $_model.DescribeAlertLogListRequest): Promise<$_model.DescribeAlertLogListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeAlertLogListWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries association records by alert rule name to retrieve the corresponding notification policy UUID.
+   * 
+   * @param request - DescribeAlertStrategyRelationAttributeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeAlertStrategyRelationAttributeResponse
+   */
+  async describeAlertStrategyRelationAttributeWithOptions(request: $_model.DescribeAlertStrategyRelationAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeAlertStrategyRelationAttributeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.alertName)) {
+      query["AlertName"] = request.alertName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeAlertStrategyRelationAttribute",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeAlertStrategyRelationAttributeResponse>(await this.callApi(params, req, runtime), new $_model.DescribeAlertStrategyRelationAttributeResponse({}));
+  }
+
+  /**
+   * Queries association records by alert rule name to retrieve the corresponding notification policy UUID.
+   * 
+   * @param request - DescribeAlertStrategyRelationAttributeRequest
+   * @returns DescribeAlertStrategyRelationAttributeResponse
+   */
+  async describeAlertStrategyRelationAttribute(request: $_model.DescribeAlertStrategyRelationAttributeRequest): Promise<$_model.DescribeAlertStrategyRelationAttributeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeAlertStrategyRelationAttributeWithOptions(request, runtime);
   }
 
   /**
@@ -4667,6 +4797,64 @@ export default class Client extends OpenApi {
   async describeHybridMonitorTaskList(request: $_model.DescribeHybridMonitorTaskListRequest): Promise<$_model.DescribeHybridMonitorTaskListResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.describeHybridMonitorTaskListWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.
+   * 
+   * @param request - DescribeIntelligentGuardTaskInstanceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeIntelligentGuardTaskInstanceResponse
+   */
+  async describeIntelligentGuardTaskInstanceWithOptions(request: $_model.DescribeIntelligentGuardTaskInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeIntelligentGuardTaskInstanceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.guardType)) {
+      query["GuardType"] = request.guardType;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["PageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.taskId)) {
+      query["TaskId"] = request.taskId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeIntelligentGuardTaskInstance",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeIntelligentGuardTaskInstanceResponse>(await this.callApi(params, req, runtime), new $_model.DescribeIntelligentGuardTaskInstanceResponse({}));
+  }
+
+  /**
+   * Performs a paging query on instances protected by an intelligent protection task. You can filter the instances by task ID, instance ID, and protection type, and retrieve the protection status of each instance.
+   * 
+   * @param request - DescribeIntelligentGuardTaskInstanceRequest
+   * @returns DescribeIntelligentGuardTaskInstanceResponse
+   */
+  async describeIntelligentGuardTaskInstance(request: $_model.DescribeIntelligentGuardTaskInstanceRequest): Promise<$_model.DescribeIntelligentGuardTaskInstanceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeIntelligentGuardTaskInstanceWithOptions(request, runtime);
   }
 
   /**
@@ -6326,6 +6514,60 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Lists alert policies.
+   * 
+   * @param request - DescribeNotificationStrategyListRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeNotificationStrategyListResponse
+   */
+  async describeNotificationStrategyListWithOptions(request: $_model.DescribeNotificationStrategyListRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeNotificationStrategyListResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.page)) {
+      query["Page"] = request.page;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.uuid)) {
+      query["Uuid"] = request.uuid;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeNotificationStrategyList",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeNotificationStrategyListResponse>(await this.callApi(params, req, runtime), new $_model.DescribeNotificationStrategyListResponse({}));
+  }
+
+  /**
+   * Lists alert policies.
+   * 
+   * @param request - DescribeNotificationStrategyListRequest
+   * @returns DescribeNotificationStrategyListResponse
+   */
+  async describeNotificationStrategyList(request: $_model.DescribeNotificationStrategyListRequest): Promise<$_model.DescribeNotificationStrategyListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.describeNotificationStrategyListWithOptions(request, runtime);
+  }
+
+  /**
    * Call the DescribeProductResourceTagKeyList operation to query all tag keys of cloud resources in a specified region.
    * 
    * @param request - DescribeProductResourceTagKeyListRequest
@@ -7957,7 +8199,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取拨测使用的文件的上传URL
+   * Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.
    * 
    * @param request - GetSyntheticFileUploadURLRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7992,7 +8234,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取拨测使用的文件的上传URL
+   * Retrieves the OSS pre-signed upload URL for a synthetic monitoring file and returns the file name generated by the server.
    * 
    * @param request - GetSyntheticFileUploadURLRequest
    * @returns GetSyntheticFileUploadURLResponse
@@ -8808,6 +9050,52 @@ export default class Client extends OpenApi {
   async openCmsService(request: $_model.OpenCmsServiceRequest): Promise<$_model.OpenCmsServiceResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.openCmsServiceWithOptions(request, runtime);
+  }
+
+  /**
+   * upsert 报警通知策略关联
+   * 
+   * @param request - PutAlertStrategyRelationRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns PutAlertStrategyRelationResponse
+   */
+  async putAlertStrategyRelationWithOptions(request: $_model.PutAlertStrategyRelationRequest, runtime: $dara.RuntimeOptions): Promise<$_model.PutAlertStrategyRelationResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.alertName)) {
+      query["AlertName"] = request.alertName;
+    }
+
+    if (!$dara.isNull(request.strategyUuid)) {
+      query["StrategyUuid"] = request.strategyUuid;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "PutAlertStrategyRelation",
+      version: "2019-01-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.PutAlertStrategyRelationResponse>(await this.callApi(params, req, runtime), new $_model.PutAlertStrategyRelationResponse({}));
+  }
+
+  /**
+   * upsert 报警通知策略关联
+   * 
+   * @param request - PutAlertStrategyRelationRequest
+   * @returns PutAlertStrategyRelationResponse
+   */
+  async putAlertStrategyRelation(request: $_model.PutAlertStrategyRelationRequest): Promise<$_model.PutAlertStrategyRelationResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.putAlertStrategyRelationWithOptions(request, runtime);
   }
 
   /**
@@ -10191,7 +10479,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+   * Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.
    * 
    * @param request - ReportSyntheticFileUploadedRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10226,7 +10514,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Checks and registers the uploaded CA certificate file for site monitoring after the upload is complete.
+   * Checks and registers the uploaded CA certificate file for site monitoring after the file is uploaded.
    * 
    * @param request - ReportSyntheticFileUploadedRequest
    * @returns ReportSyntheticFileUploadedResponse

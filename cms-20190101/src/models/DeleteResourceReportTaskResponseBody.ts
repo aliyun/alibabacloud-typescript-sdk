@@ -29,7 +29,7 @@ export class DeleteResourceReportTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the deletion was successful. A value of `true` indicates that the deletion was successful, and a value of `false` indicates that the deletion failed.
+   * Indicates whether the deletion is successful. A value of `true` indicates that the deletion is successful, and a value of `false` indicates that the deletion fails.
    */
   success?: boolean;
   static names(): { [key: string]: string } {
