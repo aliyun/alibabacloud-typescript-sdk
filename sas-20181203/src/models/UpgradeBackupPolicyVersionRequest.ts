@@ -6,9 +6,9 @@ export class UpgradeBackupPolicyVersionRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the anti-ransomware mitigation policies.
-   * >You can invoke [DescribeBackupPolicies](~~DescribeBackupPolicies~~) to obtain this parameter.
+   * > You can invoke the [DescribeBackupPolicies](~~DescribeBackupPolicies~~) operation to obtain this parameter.
    * 
-   * Only policy IDs with PolicyVersion set to 1.0.0 and UpgradeStatus set to NotUpgraded are supported. Otherwise, the API returns an InvalidParam fault.
+   * Only a policy ID whose PolicyVersion is 1.0.0 and UpgradeStatus is NotUpgraded is supported. Otherwise, the API returns an InvalidParam fault.
    * 
    * This parameter is required.
    * 
@@ -16,15 +16,26 @@ export class UpgradeBackupPolicyVersionRequest extends $dara.Model {
    * 123
    */
   id?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       id: 'Id',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       id: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

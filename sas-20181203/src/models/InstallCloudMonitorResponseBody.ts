@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class InstallCloudMonitorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned if the API call fails.
+   * The error code returned if the call fails.
    * 
    * @example
    * IllegalParam
@@ -37,10 +37,10 @@ export class InstallCloudMonitorResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call was successful. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * 
-   * - **true**: The API call was successful.
-   * - **false**: The API call failed.
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * false

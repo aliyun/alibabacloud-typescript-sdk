@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSyncAssetTaskListRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the page number of the page to return. Default value: 1.
+   * Specifies the page number of the returned page. Default value: 1.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeSyncAssetTaskListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end timestamp of the IDC scan task to query, in milliseconds.
+   * The end timestamp of the IDC scan task to query. Unit: milliseconds.
    * 
    * @example
    * 1662430077000
@@ -21,20 +21,25 @@ export class DescribeSyncAssetTaskListRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * Specifies the maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 20. If the PageSize parameter is left empty, 20 entries are returned by default. Specify a value for this parameter.
+   * Specifies the maximum number of entries to return on each page during paging for a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+   * > Specify a value for PageSize.
    * 
    * @example
    * 20
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The start timestamp of the IDC scan task to query, in milliseconds.
+   * The start timestamp of the IDC scan task to query. Unit: milliseconds.
    * 
    * @example
    * 1652063828796
@@ -42,7 +47,7 @@ export class DescribeSyncAssetTaskListRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The name of the task.
+   * The task name.
    * 
    * @example
    * IDC_PROBE_SCAN***

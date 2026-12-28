@@ -5,8 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class UnbindAegisRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud accounts).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The UUIDs of the non-Alibaba Cloud servers that you want to unbind. Separate multiple UUIDs with commas (,).
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs.
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUIDs.
    * 
    * This parameter is required.
    * 
@@ -16,12 +25,14 @@ export class UnbindAegisRequest extends $dara.Model {
   uuids?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuids: 'Uuids',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       uuids: 'string',
     };
   }

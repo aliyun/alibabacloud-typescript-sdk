@@ -46,14 +46,18 @@ export class ModifyIdcProbeRequest extends $dara.Model {
   /**
    * @remarks
    * The unit of the scan interval. Valid values:
-   * - **day**: days.
-   * - **hour**: hours.
+   * - **day**: Day.
+   * - **hour**: Hour.
    * 
    * @example
    * day
    */
   periodUnit?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -62,8 +66,8 @@ export class ModifyIdcProbeRequest extends $dara.Model {
    * @remarks
    * The usage status. Valid values:
    * 
-   * - **0**: enabled.
-   * - **1**: disabled.
+   * - **0**: Enabled.
+   * - **1**: Disabled.
    * 
    * @example
    * 1
@@ -71,7 +75,7 @@ export class ModifyIdcProbeRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The UUIDs of the servers. Separate multiple UUIDs with commas.
+   * The UUIDs of the servers. Separate multiple UUIDs with commas (,).
    * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * This parameter is required.

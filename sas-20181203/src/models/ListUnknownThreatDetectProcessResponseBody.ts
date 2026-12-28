@@ -169,7 +169,7 @@ export class ListUnknownThreatDetectProcessResponseBodyData extends $dara.Model 
 export class ListUnknownThreatDetectProcessResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries on the current page.
+   * The number of entries returned on the current page.
    * 
    * @example
    * 2
@@ -185,7 +185,7 @@ export class ListUnknownThreatDetectProcessResponseBodyPageInfo extends $dara.Mo
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query.
+   * The maximum number of entries returned per page in a paging query.
    * 
    * @example
    * 20

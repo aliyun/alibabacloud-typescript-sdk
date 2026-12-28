@@ -13,7 +13,7 @@ export class DescribeContainerScanConfigResponseBodyData extends $dara.Model {
   allCount?: number;
   /**
    * @remarks
-   * The container application name.
+   * The names of the container applications.
    * 
    * @example
    * [\"alicloud-monitor-controller\"]

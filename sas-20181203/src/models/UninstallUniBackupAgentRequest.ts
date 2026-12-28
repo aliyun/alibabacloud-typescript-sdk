@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class UninstallUniBackupAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the anti-ransomware policy.
-   * 
-   * > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to query the IDs of anti-ransomware policies.
+   * The ID of the database anti-ransomware backup policy.
+   * >You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to query this parameter.
    * 
    * This parameter is required.
    * 
@@ -15,15 +14,26 @@ export class UninstallUniBackupAgentRequest extends $dara.Model {
    * 123
    */
   policyId?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       policyId: 'PolicyId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       policyId: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

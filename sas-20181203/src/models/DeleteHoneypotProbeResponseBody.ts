@@ -13,7 +13,7 @@ export class DeleteHoneypotProbeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The HTTP status code of the response.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class DeleteHoneypotProbeResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned for the request.
+   * The response message.
    * 
    * @example
    * successful
@@ -37,9 +37,9 @@ export class DeleteHoneypotProbeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

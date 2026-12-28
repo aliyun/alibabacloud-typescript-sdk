@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OperateImageVulResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 486F2228-438A-544A-A533-433F943C15CD

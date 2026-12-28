@@ -15,7 +15,9 @@ export class ModifyBinarySecurityPolicyRequest extends $dara.Model {
   clusters?: string;
   /**
    * @remarks
-   * The policy name. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
+   * The policy name.
+   * 
+   * This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).
    * 
    * @example
    * test-policy-04-11
@@ -35,13 +37,19 @@ export class ModifyBinarySecurityPolicyRequest extends $dara.Model {
   policy?: string;
   /**
    * @remarks
-   * The remark. This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
+   * The remark.
+   * 
+   * This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).
    * 
    * @example
    * Remark
    */
   remark?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -62,7 +70,7 @@ export class ModifyBinarySecurityPolicyRequest extends $dara.Model {
    * - **enabled**: enables the mitigation policies.
    * - **disabled**: disables the mitigation policies.
    * 
-   * This parameter is required. If it is not specified, the service returns an InvalidParam error (HTTP 400).
+   * This parameter is required. If this parameter is not specified, the service returns InvalidParam (HTTP 400).
    * 
    * @example
    * enabled

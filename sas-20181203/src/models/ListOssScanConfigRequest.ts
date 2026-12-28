@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListOssScanConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number for the paging query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -21,12 +21,20 @@ export class ListOssScanConfigRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The number of entries per page for the paging query.
+   * The number of entries to return per page in a paging query.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

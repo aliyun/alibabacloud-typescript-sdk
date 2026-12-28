@@ -5,15 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVolDingdingMessageRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the language type for requests and message reception. Default value: **zh**. Valid values:
+   * Specifies the language type for requests and received messages. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

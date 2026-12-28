@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OperateImageBaselineWhitelistRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of baseline sub-item keys.
+   * The list of keys for baseline sub-items.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class OperateImageBaselineWhitelistRequest extends $dara.Model {
   baselineItemKeyList?: string;
   /**
    * @remarks
-   * The image UUID.
+   * The UUID of the image.
    * 
    * @example
    * a5250ebca765dc9eb1a84b790b0e****
@@ -23,7 +23,7 @@ export class OperateImageBaselineWhitelistRequest extends $dara.Model {
   imageUuid?: string;
   /**
    * @remarks
-   * The language type for the request and response. Default value: **zh**. Valid values:
+   * Specifies the language type for requests and responses. Default value: **zh**. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -33,10 +33,10 @@ export class OperateImageBaselineWhitelistRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The operation type. Valid values:
+   * The type of operation. Valid values:
    * 
-   * - **add**: increase.
-   * - **del**: delete.
+   * - **add**: Add.
+   * - **del**: Delete.
    * 
    * This parameter is required.
    * 
@@ -44,6 +44,15 @@ export class OperateImageBaselineWhitelistRequest extends $dara.Model {
    * add
    */
   operation?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The collection of scan ranges.
@@ -55,6 +64,7 @@ export class OperateImageBaselineWhitelistRequest extends $dara.Model {
       imageUuid: 'ImageUuid',
       lang: 'Lang',
       operation: 'Operation',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanRange: 'ScanRange',
     };
   }
@@ -65,6 +75,7 @@ export class OperateImageBaselineWhitelistRequest extends $dara.Model {
       imageUuid: 'string',
       lang: 'string',
       operation: 'string',
+      resourceDirectoryAccountId: 'number',
       scanRange: { 'type': 'array', 'itemType': 'string' },
     };
   }

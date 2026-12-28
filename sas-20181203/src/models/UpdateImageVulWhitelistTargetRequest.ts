@@ -13,9 +13,9 @@ export class UpdateImageVulWhitelistTargetRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -31,9 +31,18 @@ export class UpdateImageVulWhitelistTargetRequest extends $dara.Model {
   reason?: string;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The source of the whitelist. Valid values:
    * - **image**: image
-   * - **agentless**: agentless.
+   * - **agentless**: agentless
    * 
    * @example
    * image
@@ -43,8 +52,8 @@ export class UpdateImageVulWhitelistTargetRequest extends $dara.Model {
    * @remarks
    * The operation target. This parameter is in JSON format and contains the following fields:
    * 
-   * - **type**: The target type. Set to repo.
-   * - **target**: The target content. Format: namespace/image repository.
+   * - **type**: the target type. Set the value to repo.
+   * - **target**: the target content. Format: namespace/image repository.
    * 
    * @example
    * {\"type\":\"repo\",\"target\":[\"sas_test/script_0209\",\"sas_test/script\"]}
@@ -55,6 +64,7 @@ export class UpdateImageVulWhitelistTargetRequest extends $dara.Model {
       id: 'Id',
       lang: 'Lang',
       reason: 'Reason',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       target: 'Target',
     };
@@ -65,6 +75,7 @@ export class UpdateImageVulWhitelistTargetRequest extends $dara.Model {
       id: 'number',
       lang: 'string',
       reason: 'string',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       target: 'string',
     };

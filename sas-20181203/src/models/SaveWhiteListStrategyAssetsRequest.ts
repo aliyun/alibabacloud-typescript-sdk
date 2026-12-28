@@ -43,6 +43,11 @@ export class SaveWhiteListStrategyAssetsRequest extends $dara.Model {
    */
   relationType?: number;
   /**
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
    * @remarks
    * The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
    * 
@@ -66,6 +71,7 @@ export class SaveWhiteListStrategyAssetsRequest extends $dara.Model {
       lang: 'Lang',
       operations: 'Operations',
       relationType: 'RelationType',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       strategyId: 'StrategyId',
     };
@@ -76,6 +82,7 @@ export class SaveWhiteListStrategyAssetsRequest extends $dara.Model {
       lang: 'string',
       operations: 'string',
       relationType: 'number',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       strategyId: 'number',
     };

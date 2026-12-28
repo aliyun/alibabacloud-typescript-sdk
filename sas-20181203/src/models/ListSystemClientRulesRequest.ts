@@ -10,7 +10,7 @@ export class ListSystemClientRulesRequest extends $dara.Model {
   aggregationIds?: number[];
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page for paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -21,8 +21,8 @@ export class ListSystemClientRulesRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to query only container images. Valid values:
-   * - **0**: No.
-   * - **1**: Yes.
+   * - **0**: No
+   * - **1**: Yes
    * 
    * @example
    * 1
@@ -30,10 +30,10 @@ export class ListSystemClientRulesRequest extends $dara.Model {
   isContainer?: number;
   /**
    * @remarks
-   * Specifies the language type for requests and responses. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -41,7 +41,7 @@ export class ListSystemClientRulesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query.
+   * The maximum number of entries to return on each page for paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -49,6 +49,14 @@ export class ListSystemClientRulesRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
@@ -67,9 +75,9 @@ export class ListSystemClientRulesRequest extends $dara.Model {
    * @remarks
    * The type of the operating system. Valid values:
    * 
-   * - **2**: Windows.
-   * - **1**: Linux.
-   * - **0**: All.
+   * - **2**: Windows
+   * - **1**: Linux
+   * - **0**: All
    * 
    * @example
    * 0

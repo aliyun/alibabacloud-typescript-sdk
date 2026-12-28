@@ -6,10 +6,10 @@ export class ListClusterInterceptionConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the container firewall for the cluster. Valid values:
-   * - **-1**: unknown
-   * - **0**: abnormal
-   * - **1**: normal
-   * - **2**: normal and pending confirmation
+   * - **-1**: Unknown.
+   * - **0**: Abnormal.
+   * - **1**: Normal.
+   * - **2**: Normal and pending confirmation.
    * 
    * @example
    * 1
@@ -17,8 +17,7 @@ export class ListClusterInterceptionConfigRequest extends $dara.Model {
   clusterCNNFStatus?: number;
   /**
    * @remarks
-   * The ID of the container cluster.
-   * > You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to query the value of this parameter.
+   * The ID of the container cluster. You can call the [DescribeContainerInstances](~~DescribeContainerInstances~~) operation to obtain the value of this parameter.
    * 
    * @example
    * c22143730ab6e40b09ec7c1c51d4d****
@@ -34,7 +33,7 @@ export class ListClusterInterceptionConfigRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The number of the page to return. Default value: 1.
+   * The page number of the page to return. Default value: 1.
    * 
    * @example
    * 1
@@ -42,17 +41,24 @@ export class ListClusterInterceptionConfigRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The cluster types to exclude.
+   * The list of excluded cluster types.
    */
   excludeClusterTypes?: string[];
   /**
    * @remarks
-   * The maximum number of entries to return per page during paging in a paged query. Default value: 20.
+   * The maximum number of entries to return on each page during paging for a paged query. Default value: 20.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

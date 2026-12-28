@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDataSourceRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the data source. Set the value to DingTalk.
+   * The type of the data source to retrieve. Set the value to DingTalk.
    * 
    * @example
    * DingTalk
@@ -13,7 +13,7 @@ export class DescribeDataSourceRequest extends $dara.Model {
   configType?: string;
   /**
    * @remarks
-   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -22,10 +22,18 @@ export class DescribeDataSourceRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The source IP address.
+   * The IP address of the access source.
    * 
    * @example
    * 39.155.*.*

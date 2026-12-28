@@ -21,7 +21,7 @@ export class GetSensitiveDefineRuleConfigResponseBodyDataRuleTreeRuleList extend
   ruleName?: string;
   /**
    * @remarks
-   * Specifies whether the rule is selected. Valid values:
+   * Specifies whether the item is selected. Valid values:
    * - **true**: Selected.
    * - **false**: Not selected.
    * 
@@ -107,7 +107,7 @@ export class GetSensitiveDefineRuleConfigResponseBodyDataRuleTree extends $dara.
 export class GetSensitiveDefineRuleConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether automatic checking is enabled for new rules. This takes effect only for agentless checks. Valid values:
+   * Specifies whether automatic checks are enabled for new rules. This takes effect only for agentless checks. Valid values:
    * 
    * - **0**: Disabled.
    * 
@@ -181,7 +181,7 @@ export class GetSensitiveDefineRuleConfigResponseBodyData extends $dara.Model {
 export class GetSensitiveDefineRuleConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned for the request.
+   * The status code returned by the request.
    * 
    * @example
    * 200

@@ -5,13 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateSelectionKeyByTypeRequest extends $dara.Model {
   /**
    * @remarks
-   * The business type of the asset selection. Valid values:
+   * The business type for asset selection. Valid values:
    * 
-   * - **VIRUS_SCAN_CYCLE_CONFIG**: virus scan cycle configuration
-   * - **VIRUS_SCAN_ONCE_TASK**: one-time virus scan task
-   * - **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: agentless detection alert whitelist rule
-   * - **AGENTLESS_VUL_WHITE_LIST_[ID]**: agentless detection vulnerability whitelist rule
-   * - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: core file protection
+   * - **VIRUS_SCAN_CYCLE_CONFIG**: Virus scan configuration.
+   * - **VIRUS_SCAN_ONCE_TASK**: One-time virus scan task.
+   * - **AGENTLESS_MALICIOUS_WHITE_LIST_[ID]**: Agentless detection alert whitelist rule.
+   * - **AGENTLESS_VUL_WHITE_LIST_[ID]**: Agentless detection vulnerability whitelist rule.
+   * - **FILE_PROTECT_RULE_SWITCH_TYPE_[ID]**: Core file protection.
    * 
    * @example
    * VIRUS_SCAN_CYCLE_CONFIG
@@ -19,7 +19,7 @@ export class UpdateSelectionKeyByTypeRequest extends $dara.Model {
   businessType?: string;
   /**
    * @remarks
-   * The client token used to ensure the idempotence of the request. Use a different token for different requests. Only ASCII characters are supported. The token can be up to 64 characters in length.
+   * The client token used to ensure request idempotence. Different requests must use different tokens. The token supports only ASCII characters and can be up to 64 characters in length.
    * 
    * @example
    * 02fb3da4-130e-11e9-8e44-0016e04115b
@@ -27,16 +27,23 @@ export class UpdateSelectionKeyByTypeRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run for this request. Valid values:
-   * - true: performs only a dry run without executing the actual operation.
-   * - false: executes the request normally.
-   * 
-   * Default value: false.
+   * Specifies whether to perform a dry run. Valid values:
+   * - true: Performs a dry run without executing the actual operation.
+   * - false: Executes the actual operation.
    */
   dryRun?: boolean;
   /**
    * @remarks
-   * The unique identifier of the asset selection.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The unique identifier for the current asset selection.
    * 
    * @example
    * 614d179e-4776-4939-a04a-d842ce64****
@@ -47,6 +54,7 @@ export class UpdateSelectionKeyByTypeRequest extends $dara.Model {
       businessType: 'BusinessType',
       clientToken: 'ClientToken',
       dryRun: 'DryRun',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       selectionKey: 'SelectionKey',
     };
   }
@@ -56,6 +64,7 @@ export class UpdateSelectionKeyByTypeRequest extends $dara.Model {
       businessType: 'string',
       clientToken: 'string',
       dryRun: 'boolean',
+      resourceDirectoryAccountId: 'number',
       selectionKey: 'string',
     };
   }

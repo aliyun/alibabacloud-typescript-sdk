@@ -12,6 +12,14 @@ export class GetMaliciousFileWhitelistConfigRequest extends $dara.Model {
    * 1
    */
   configId?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

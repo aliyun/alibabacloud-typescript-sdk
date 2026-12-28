@@ -5,8 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class RebootMachineRequest extends $dara.Model {
   /**
    * @remarks
-   * The UUID of the server to restart.
-   * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The UUID of the server to be restarted. You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -16,12 +23,14 @@ export class RebootMachineRequest extends $dara.Model {
   uuid?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuid: 'Uuid',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       uuid: 'string',
     };
   }

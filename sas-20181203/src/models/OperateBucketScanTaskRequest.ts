@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OperateBucketScanTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the bucket. Note: This parameter is required. If it is not provided, the API returns InvalidBucketName (400).
+   * The name of the bucket. Note: This parameter is actually required. If it is not provided, the API returns InvalidBucketName (400).
    * 
    * @example
    * iboxpublic****
@@ -23,9 +23,18 @@ export class OperateBucketScanTaskRequest extends $dara.Model {
   operateCode?: number;
   /**
    * @remarks
+   * The ID of the member account in the resource directory. This is an Alibaba Cloud account.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The business source. Valid values:
-   * - **OSS**: OSS
-   * - **NAS**: NAS
+   * - **OSS**: OSS.
+   * - **NAS**: NAS.
    * 
    * @example
    * OSS
@@ -35,6 +44,7 @@ export class OperateBucketScanTaskRequest extends $dara.Model {
     return {
       bucketName: 'BucketName',
       operateCode: 'OperateCode',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
     };
   }
@@ -43,6 +53,7 @@ export class OperateBucketScanTaskRequest extends $dara.Model {
     return {
       bucketName: 'string',
       operateCode: 'number',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
     };
   }

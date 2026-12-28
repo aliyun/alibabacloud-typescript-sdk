@@ -5,11 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class StartPreCheckDatabaseRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the database. Valid values:
+   * The database type. Valid values:
    * 
-   * *   **MYSQL**
-   * *   **MSSQL**
-   * *   **Oracle**
+   * - **MYSQL**
+   * - **MSSQL**
+   * - **Oracle**
    * 
    * This parameter is required.
    * 
@@ -19,9 +19,8 @@ export class StartPreCheckDatabaseRequest extends $dara.Model {
   databaseType?: string;
   /**
    * @remarks
-   * The UUID of the agent that is used to back up the data of the database.
-   * 
-   * > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to query the UUID.
+   * The unique identifier of the database backup client on the server.
+   * >You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to retrieve this parameter.
    * 
    * This parameter is required.
    * 
@@ -31,7 +30,16 @@ export class StartPreCheckDatabaseRequest extends $dara.Model {
   instanceUuid?: string;
   /**
    * @remarks
-   * The region ID of the server that hosts the database.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The region ID of the database server.
    * 
    * This parameter is required.
    * 
@@ -43,6 +51,7 @@ export class StartPreCheckDatabaseRequest extends $dara.Model {
     return {
       databaseType: 'DatabaseType',
       instanceUuid: 'InstanceUuid',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uniRegionId: 'UniRegionId',
     };
   }
@@ -51,6 +60,7 @@ export class StartPreCheckDatabaseRequest extends $dara.Model {
     return {
       databaseType: 'string',
       instanceUuid: 'string',
+      resourceDirectoryAccountId: 'number',
       uniRegionId: 'string',
     };
   }

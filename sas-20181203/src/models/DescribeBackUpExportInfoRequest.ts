@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBackUpExportInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query. Default value: 1.
+   * The page number of the current page for paging queries. Default value: 1.
    * 
    * @example
    * 1
@@ -13,9 +13,8 @@ export class DescribeBackUpExportInfoRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The type of archive data to export. Valid values:
-   * 
-   * - **suspiciousExport**: security alerts.
+   * The type of archived data to export. Valid values:
+   * - **suspiciousExport**: Security alerts.
    * 
    * This parameter is required.
    * 
@@ -25,8 +24,7 @@ export class DescribeBackUpExportInfoRequest extends $dara.Model {
   exportType?: string;
   /**
    * @remarks
-   * The language type for requests and responses. Valid values:
-   * 
+   * The language of the request and response. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -36,12 +34,20 @@ export class DescribeBackUpExportInfoRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query. Default value: 1.
+   * The maximum number of entries to return on each page for paging queries. Default value: 1.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member account (Alibaba Cloud account) in the resource directory.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

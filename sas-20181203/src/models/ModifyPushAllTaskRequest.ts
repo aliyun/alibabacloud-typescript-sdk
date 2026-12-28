@@ -5,7 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyPushAllTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The IP address of the access source.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The source IP address.
    * 
    * @example
    * 1.2.XX.XX
@@ -13,10 +22,10 @@ export class ModifyPushAllTaskRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The check items to include in the security check. Separate multiple check items with commas (,). Valid values:
+   * The check items for the security check. Separate multiple check items with commas (,). Valid values:
    * - **OVAL_ENTITY**: CVE vulnerabilities
-   * - **CMS**: Web-CMS vulnerabilities
-   * - **SYSVUL**: system vulnerabilities
+   * - **CMS**: CMS vulnerabilities
+   * - **SYSVUL**: system vulnerability
    * - **SCA**: application vulnerabilities
    * - **HEALTH_CHECK**: baselines
    * - **WEBSHELL**: web shells
@@ -25,10 +34,10 @@ export class ModifyPushAllTaskRequest extends $dara.Model {
    * - **ACCOUNT_SNAPSHOT**: accounts
    * - **SOFTWARE_SNAPSHOT**: software
    * - **SCA_SNAPSHOT**: middleware, databases, and web services
-   * - **CROND_SNAPSHOT**: scheduled tasks
+   * - **CROND_SNAPSHOT**: scheduled nodes
    * - **AUTORUN_SNAPSHOT**: startup items
    * - **LKM_SNAPSHOT**: kernel modules
-   * - **SCA_PROXY_SNAPSHOT**: websites.
+   * - **SCA_PROXY_SNAPSHOT**: websites
    * 
    * This parameter is required.
    * 
@@ -38,7 +47,7 @@ export class ModifyPushAllTaskRequest extends $dara.Model {
   tasks?: string;
   /**
    * @remarks
-   * The UUIDs of the servers on which you want to perform security checks. Separate multiple UUIDs with commas (,).
+   * The UUIDs of the servers for which you want to perform security checks. Separate multiple UUIDs with commas (,).
    * 
    * This parameter is required.
    * 
@@ -48,6 +57,7 @@ export class ModifyPushAllTaskRequest extends $dara.Model {
   uuids?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       tasks: 'Tasks',
       uuids: 'Uuids',
@@ -56,6 +66,7 @@ export class ModifyPushAllTaskRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       tasks: 'string',
       uuids: 'string',

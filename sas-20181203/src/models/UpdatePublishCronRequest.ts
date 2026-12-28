@@ -56,6 +56,15 @@ export class UpdatePublishCronRequest extends $dara.Model {
    * 24
    */
   duration?: number;
+  /**
+   * @remarks
+   * The ID of the member account in the resource folder. This is an Alibaba Cloud account.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       cron: 'Cron',
@@ -63,6 +72,7 @@ export class UpdatePublishCronRequest extends $dara.Model {
       cronTime: 'CronTime',
       cronType: 'CronType',
       duration: 'Duration',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -73,6 +83,7 @@ export class UpdatePublishCronRequest extends $dara.Model {
       cronTime: 'number',
       cronType: 'string',
       duration: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

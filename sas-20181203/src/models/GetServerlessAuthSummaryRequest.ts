@@ -15,19 +15,27 @@ export class GetServerlessAuthSummaryRequest extends $dara.Model {
    * @remarks
    * The server type. Valid values:
    * - **RunD**
-   * - **ECI**.
+   * - **ECI**
    * 
    * @example
    * RunD
    */
   machineType?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The cloud service to which the resource belongs. Valid values:
    * - **ASK**
    * - **SAE**
-   * - **ACS**.
+   * - **ACS**
    * 
    * @example
    * SAE

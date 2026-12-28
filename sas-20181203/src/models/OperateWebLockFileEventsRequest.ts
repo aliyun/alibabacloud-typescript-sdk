@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class OperateWebLockFileEventsRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to handle all alert events. Valid values:
-   * - **1**: yes
-   * - **0**: no.
+   * Specifies whether to process all events. Valid values:
+   * - **1**: Yes.
+   * - **0**: No.
    * 
    * This parameter is required.
    * 
@@ -24,13 +24,13 @@ export class OperateWebLockFileEventsRequest extends $dara.Model {
   eventIds?: number[];
   /**
    * @remarks
-   * The method to handle the alert event. Valid values:
+   * Specifies the processing method for the alert event. Valid values:
    * 
-   * - **mark_mis_info**: marks the alert as a false positive
-   * - **rm_mark_mis_info**: unmarks the false positive
-   * - **offline_handled**: handled offline
-   * - **whitelist**: adds to the whitelist
-   * - **rm_whitelist**: removes from the whitelist.
+   * - **mark_mis_info**: Marks the event as a false positive.
+   * - **rm_mark_mis_info**: Unmarks the false positive.
+   * - **offline_handled**: Indicates that the event is processed offline.
+   * - **whitelist**: Adds the event to the whitelist.
+   * - **rm_whitelist**: Removes the event from the whitelist.
    * 
    * This parameter is required.
    * 
@@ -38,11 +38,21 @@ export class OperateWebLockFileEventsRequest extends $dara.Model {
    * whitelist
    */
   operationCode?: string;
+  /**
+   * @remarks
+   * The ID of the Resource Directory member account (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       dealAll: 'DealAll',
       eventIds: 'EventIds',
       operationCode: 'OperationCode',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -51,6 +61,7 @@ export class OperateWebLockFileEventsRequest extends $dara.Model {
       dealAll: 'number',
       eventIds: { 'type': 'array', 'itemType': 'number' },
       operationCode: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

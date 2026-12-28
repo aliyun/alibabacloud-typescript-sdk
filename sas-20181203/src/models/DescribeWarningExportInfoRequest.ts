@@ -14,6 +14,14 @@ export class DescribeWarningExportInfoRequest extends $dara.Model {
    * 14356
    */
   exportId?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class SetClusterInterceptionConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster. Separate multiple cluster IDs with commas (,).
-   * 
-   * > You can call the [ListClusterInterceptionConfig](~~ListClusterInterceptionConfig~~) operation to query the IDs of clusters.
+   * The cluster IDs. Separate multiple cluster IDs with commas (,).
+   * >You can call the [ListClusterInterceptionConfig](~~ListClusterInterceptionConfig~~) operation to retrieve this parameter.
    * 
    * This parameter is required.
    * 
@@ -17,10 +16,18 @@ export class SetClusterInterceptionConfigRequest extends $dara.Model {
   clusterIds?: string;
   /**
    * @remarks
-   * Specifies whether to turn on the switch. Valid values:
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
    * 
-   * *   **1**: yes
-   * *   **0**: no
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The operation to perform on the switch. Valid values:
+   * - **1**: Enable.
+   * - **0**: Disable.
    * 
    * This parameter is required.
    * 
@@ -30,11 +37,10 @@ export class SetClusterInterceptionConfigRequest extends $dara.Model {
   switchOn?: number;
   /**
    * @remarks
-   * The type of the switch that you want to configure. Valid values:
-   * 
-   * *   **0**: the interception switch
-   * *   **1**: the interception type switch
-   * *   **2**: the interception history switch
+   * The type of the switch to configure. Valid values:
+   * - **0**: Interception feature switch.
+   * - **1**: Interception type switch.
+   * - **2**: Interception history switch.
    * 
    * This parameter is required.
    * 
@@ -45,6 +51,7 @@ export class SetClusterInterceptionConfigRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       clusterIds: 'ClusterIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       switchOn: 'SwitchOn',
       switchType: 'SwitchType',
     };
@@ -53,6 +60,7 @@ export class SetClusterInterceptionConfigRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clusterIds: 'string',
+      resourceDirectoryAccountId: 'number',
       switchOn: 'number',
       switchType: 'number',
     };

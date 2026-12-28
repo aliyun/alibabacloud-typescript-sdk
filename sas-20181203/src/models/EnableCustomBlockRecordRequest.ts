@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class EnableCustomBlockRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The IP address blocked to prevent brute-force attacks.
+   * The IP address for preventing brute-force attacks.
    * 
    * This parameter is required.
    * 
@@ -15,9 +15,9 @@ export class EnableCustomBlockRecordRequest extends $dara.Model {
   blockIp?: string;
   /**
    * @remarks
-   * The direction of the blocked IP address in the server brute-force attacks blocking policy. Valid values:
-   * - **in**: Inbound.
-   * - **out**: Outbound.
+   * The direction in which IP addresses are blocked by the server brute-force attacks blocking policy. Valid values:
+   * - **in**: inbound
+   * - **out**: outbound
    * 
    * This parameter is required.
    * 
@@ -25,6 +25,14 @@ export class EnableCustomBlockRecordRequest extends $dara.Model {
    * in
    */
   bound?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   static names(): { [key: string]: string } {

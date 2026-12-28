@@ -13,15 +13,15 @@ export class DescribeVulConfigRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The type of vulnerability management configuration. By default, all types of configurations are queried. Valid values:
-   * -  **cve**: Linux software vulnerability
-   * -  **sys**: Windows system vulnerability
-   * -  **cms**: Web-CMS vulnerability
-   * -  **app**: application vulnerability (web scanner)
-   * -  **emg**: emergency vulnerability
-   * - **scanMode**: display real-risk vulnerabilities
-   * - **imageVulClean**: vulnerability retention period
-   * - **yum**: prioritize Alibaba Cloud sources for vulnerability fixing.
+   * The type of the vulnerability management configuration. By default, configurations of all types are queried. Valid values:
+   * - **cve**: Linux software vulnerability
+   * - **sys**: Windows system vulnerability
+   * - **cms**: Web-CMS vulnerability
+   * - **app**: Application vulnerability (web scanner)
+   * - **emg**: Emergency vulnerability
+   * - **scanMode**: Show actual risk vulnerabilities
+   * - **imageVulClean**: Vulnerability retention period
+   * - **yum**: Prioritize Alibaba Cloud repositories for vulnerability fixing
    * 
    * @example
    * cve

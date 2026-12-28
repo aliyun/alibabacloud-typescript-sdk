@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyAssetGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the new group to which you want to assign the servers.
-   * > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the group IDs of servers.
+   * The ID of the new server group.
+   * > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to query the ID of the server group.
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class ModifyAssetGroupRequest extends $dara.Model {
   groupId?: number;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 10.12.XX.XX
@@ -24,8 +24,8 @@ export class ModifyAssetGroupRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The UUIDs of the servers whose group you want to modify. Separate multiple UUIDs with commas (,).
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+   * The UUIDs of the servers whose groups you want to change. Separate multiple UUIDs with commas (,).
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of the servers.
    * 
    * This parameter is required.
    * 

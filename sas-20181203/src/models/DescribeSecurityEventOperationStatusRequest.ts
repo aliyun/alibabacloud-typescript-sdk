@@ -3,11 +3,19 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeSecurityEventOperationStatusRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The list of security alert event IDs.
+   * The IDs of the security alert events.
    * > Both TaskId and SecurityEventIds.N are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).
    * 
    * This parameter is required.
@@ -18,7 +26,7 @@ export class DescribeSecurityEventOperationStatusRequest extends $dara.Model {
   securityEventIds?: string[];
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 192.168.XX.XX
@@ -27,7 +35,6 @@ export class DescribeSecurityEventOperationStatusRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the task that handles the security alert event. You can obtain the value by calling the [HandleSecurityEvents](~~HandleSecurityEvents~~) operation. The TaskId returned in the response is the value of this parameter.
-   * 
    * > Both TaskId and SecurityEventIds are required. If you specify only one of them, the service returns an HTTP 400 error (MissingTaskId or MissingSecurityEventIds).
    * 
    * This parameter is required.

@@ -6,7 +6,7 @@ export class StartHoneypotRequest extends $dara.Model {
   /**
    * @remarks
    * The honeypot ID.
-   * > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
+   * > You can call the [ListHoneypot](~~ListHoneypot~~) operation to retrieve the value.
    * 
    * This parameter is required.
    * 
@@ -17,17 +17,27 @@ export class StartHoneypotRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies the language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       honeypotId: 'HoneypotId',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -35,6 +45,7 @@ export class StartHoneypotRequest extends $dara.Model {
     return {
       honeypotId: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

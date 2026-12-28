@@ -29,17 +29,17 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   clusterName?: string;
   /**
    * @remarks
-   * The time consumption statistics in JSON format, which displays the end time of each item. The keys are:
-   * - **vul**: System vulnerability.
-   * - **scaVul**: Application vulnerability.
-   * - **baseline**: Baseline.
-   * - **binary**: Binary.
-   * - **forbiddenPackageInfo**: Forbidden installation.
-   * - **identificationInfo**: Identity authentication.
-   * - **script**: Malicious script.
-   * - **sensitiveFile**: Sensitive file.
+   * The time consumption statistics in JSON format, which displays the end time of each item. Valid values:
+   * - **vul**: system vulnerability.
+   * - **scaVul**: application vulnerability.
+   * - **baseline**: baseline.
+   * - **binary**: binary.
+   * - **forbiddenPackageInfo**: forbidden package.
+   * - **identificationInfo**: identity authentication.
+   * - **script**: malicious script.
+   * - **sensitiveFile**: sensitive file.
    * - **sensitiveInfo**: AccessKey detection.
-   * - **webshell**: Web shell.
+   * - **webshell**: web shell.
    * 
    * @example
    * {"scaVul":"2023-09-04 09:37:21","identificationInfo":"2023-09-04 09:37:30","forbiddenPackageInfo":"2023-09-04 09:37:16","binary":"2023-09-04 09:37:25","baseline":"2023-09-04 09:37:19","sensitiveFile":"2023-09-04 09:38:34","vul":"2023-09-04 09:37:31","webshell":"2023-09-04 09:38:27","sensitiveInfo":"2023-09-04 09:37:16","script":"2023-09-04 09:39:44"}
@@ -63,7 +63,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   image?: string;
   /**
    * @remarks
-   * The instance ID of the node.
+   * The node instance ID.
    * 
    * @example
    * i-0xi5mxvtmfw9****
@@ -104,9 +104,9 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasksTaskImageInfo ex
   /**
    * @remarks
    * The type of the image repository. Valid values:
-   * - **acr**: ACR.
-   * - **harbor**: Harbor.
-   * - **quay**: Quay.
+   * - **acr**: acr.
+   * - **harbor**: harbor.
+   * - **quay**: quay.
    * - **CI/CD**: CI/CD repository.
    * 
    * @example
@@ -218,8 +218,8 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   /**
    * @remarks
    * Indicates whether the task is completed. Valid values:
-   * - **0**: Not completed.
-   * - **1**: Completed.
+   * - **0**: not completed.
+   * - **1**: completed.
    * 
    * @example
    * 1
@@ -227,7 +227,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   finish?: number;
   /**
    * @remarks
-   * The number of completed records.
+   * The number of completed entries.
    * 
    * @example
    * 67
@@ -235,7 +235,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   finishCount?: string;
   /**
    * @remarks
-   * The export progress in percentage.
+   * The export progress percentage (%).
    * 
    * @example
    * 75
@@ -276,10 +276,10 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   /**
    * @remarks
    * The running status of the task. Valid values:
-   * - **INIT**: Pending.
-   * - **START**: Started.
-   * - **SUCCESS**: Completed.
-   * - **TIMEOUT**: Timed out.
+   * - **INIT**: pending.
+   * - **START**: started.
+   * - **SUCCESS**: completed.
+   * - **TIMEOUT**: timed out.
    * 
    * @example
    * SUCCESS
@@ -287,7 +287,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   statusText?: string;
   /**
    * @remarks
-   * The target of the task.
+   * The task target.
    * 
    * @example
    * 238cf050a7270dd6940602e70f1e5a11eeaf4e02035f445b7f613ff5e064****
@@ -295,9 +295,9 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   target?: string;
   /**
    * @remarks
-   * The scanned object type. Valid values:
-   * - **IMAGE_REPO**: Image repository.
-   * - **IMAGE**: Image.
+   * The object type of the scanned target. Valid values:
+   * - **IMAGE_REPO**: image repository.
+   * - **IMAGE**: image.
    * 
    * @example
    * IMAGE
@@ -305,7 +305,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   targetType?: string;
   /**
    * @remarks
-   * The ID of the task.
+   * The task ID.
    * 
    * @example
    * 9fb50f2af8bb67c9fdb684194c83****
@@ -326,7 +326,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   taskName?: string;
   /**
    * @remarks
-   * The type of the task.
+   * The task type.
    * 
    * @example
    * IMAGE_SCAN
@@ -334,7 +334,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
   taskType?: string;
   /**
    * @remarks
-   * The total number of entries. This parameter takes effect when paging in a paged query.
+   * The total number of entries. This parameter takes effect only in a paging query.
    * 
    * @example
    * 30
@@ -397,7 +397,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyOnceTasks extends $dara.M
 export class DescribeOnceTaskLeafRecordPageResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of records returned on the current page when paging in a paged query.
+   * The number of records returned on the current page in a paging query.
    * 
    * @example
    * 6
@@ -405,7 +405,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyPageInfo extends $dara.Mo
   count?: number;
   /**
    * @remarks
-   * The page number of the current page when paging in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -413,7 +413,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBodyPageInfo extends $dara.Mo
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned per page when paging in a paged query.
+   * The maximum number of entries returned per page in a paging query.
    * 
    * @example
    * 20
@@ -467,7 +467,7 @@ export class DescribeOnceTaskLeafRecordPageResponseBody extends $dara.Model {
   pageInfo?: DescribeOnceTaskLeafRecordPageResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * A4EB8B1C-1DEC-5E18-BCD0-D1BBB393****

@@ -14,10 +14,10 @@ export class ListAegisContainerPluginRuleRequest extends $dara.Model {
    *   }
    * ]
    * ```
-   * **- name**: The condition name. Supported conditions:
-   * - **ruleName**: The rule name.
+   * **- name**: The name of the condition. Valid values:
+   * - **ruleName**: The name of the rule.
    * 
-   * **- value**: The condition value.
+   * **- value**: The value of the condition.
    * 
    * @example
    * [{\"name\": \"name\", \"value\": \"test-1818\"}]
@@ -35,9 +35,9 @@ export class ListAegisContainerPluginRuleRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies the language type for requests and responses. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -54,15 +54,19 @@ export class ListAegisContainerPluginRuleRequest extends $dara.Model {
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The rule type. Valid values:
-   * - **0**: custom
-   * - **1**: built-in
+   * The type of the rule. Valid values:
+   * - **0**: Custom.
+   * - **1**: Built-in.
    * 
    * @example
    * 0

@@ -34,7 +34,7 @@ export class UpdateTargetListByBatchRequestOperationList extends $dara.Model {
   uuid?: string;
   /**
    * @remarks
-   * The VPC-connected instance ID.
+   * The ID of the VPC-connected instance.
    * 
    * @example
    * vpc-bp1ow0rm9t92iza******
@@ -70,7 +70,8 @@ export class UpdateTargetListByBatchRequestOperationList extends $dara.Model {
 export class UpdateTargetListByBatchRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the release batch.
+   * The ID of the publish batch.
+   * > You must first call [AddPublishBatch](~~AddPublishBatch~~) to create a publish batch and obtain the returned BatchId. The account must also have the BigCustomer qualification, which can be verified by checking the Data.BigCustomer field returned by [GetCurrentVersionPublish](~~GetCurrentVersionPublish~~).
    * 
    * This parameter is required.
    * 
@@ -85,10 +86,20 @@ export class UpdateTargetListByBatchRequest extends $dara.Model {
    * This parameter is required.
    */
   operationList?: UpdateTargetListByBatchRequestOperationList[];
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory. The ID is an Alibaba Cloud account ID.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       batchId: 'BatchId',
       operationList: 'OperationList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -96,6 +107,7 @@ export class UpdateTargetListByBatchRequest extends $dara.Model {
     return {
       batchId: 'number',
       operationList: { 'type': 'array', 'itemType': UpdateTargetListByBatchRequestOperationList },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

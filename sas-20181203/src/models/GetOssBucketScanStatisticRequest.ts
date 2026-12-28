@@ -8,12 +8,20 @@ export class GetOssBucketScanStatisticRequest extends $dara.Model {
    * The list of bucket names.
    */
   bucketNameList?: string[];
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The data source. Valid values:
-   * - **API**: API detection.
-   * - **OSS**: OSS detection.
+   * - **API**: API detection
+   * - **OSS**: OSS detection
    * 
    * @example
    * API

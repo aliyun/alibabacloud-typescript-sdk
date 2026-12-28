@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWarningExportInfoResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of exported baseline records.
+   * The number of baseline records that have been exported.
    * 
    * @example
    * 1
@@ -13,7 +13,9 @@ export class DescribeWarningExportInfoResponseBody extends $dara.Model {
   currentCount?: number;
   /**
    * @remarks
-   * The status of the export task. Valid values:
+   * The status of the export task.
+   * 
+   * Valid values:
    * 
    * - **init**: The export is being initialized.
    * - **exporting**: The export is in progress.
@@ -49,7 +51,7 @@ export class DescribeWarningExportInfoResponseBody extends $dara.Model {
   link?: string;
   /**
    * @remarks
-   * The prompt message for the export result. Fixed value: **successful**, which indicates that the export succeeded.
+   * The message about the export result. Fixed value: **successful**, which indicates that the export succeeded.
    * 
    * @example
    * successful
@@ -57,7 +59,7 @@ export class DescribeWarningExportInfoResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The export progress percentage (%).
+   * The export progress in percentage (%).
    * 
    * @example
    * 100

@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWhiteListAssetRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -16,7 +16,7 @@ export class DescribeWhiteListAssetRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum asset ID of the most recent query.
+   * The maximum asset ID returned in the last query.
    * 
    * @example
    * 1001
@@ -24,7 +24,7 @@ export class DescribeWhiteListAssetRequest extends $dara.Model {
   lastMaxId?: number;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: **500**. Default value: **500**. This value indicates that 500 entries are displayed on each page.
+   * The number of Asset entries to return on each page during a paged query. Maximum value: **500**. Default value: **500**, which indicates that 500 logon configuration entries are displayed on each page during paging.
    * 
    * This parameter is required.
    * 
@@ -32,10 +32,18 @@ export class DescribeWhiteListAssetRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+   * The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
    * 
    * @example
    * 180.119.XX.XX
@@ -44,8 +52,7 @@ export class DescribeWhiteListAssetRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the policy.
-   * 
-   * >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the ID.
+   * > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain this parameter.
    * 
    * @example
    * 2730
@@ -53,10 +60,9 @@ export class DescribeWhiteListAssetRequest extends $dara.Model {
   strategyId?: number;
   /**
    * @remarks
-   * The policy type of the asset that you want to query. Valid values:
-   * 
-   * *   **1**: learning policy
-   * *   **2**: application policy
+   * The type of the policy to which the queried assets belong. Valid values:
+   * - **1**: learning policy
+   * - **2**: application policy
    * 
    * This parameter is required.
    * 

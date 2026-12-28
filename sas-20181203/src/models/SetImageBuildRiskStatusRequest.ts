@@ -5,13 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class SetImageBuildRiskStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The image UUIDs. Separate multiple UUIDs with commas (,).
+   * The list of image UUIDs. Separate multiple UUIDs with commas.
    * >Call the [DescribeImageInstances](~~DescribeImageInstances~~) operation to obtain this parameter.
    * 
    * @example
    * f382fccd88b94c5c8c864def681*****,ac32fccd88b94c5c8c864def681*****
    */
   imageUuids?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts of the resource folder (Alibaba Cloud account).
+   * >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The risk keyword.
@@ -34,6 +43,7 @@ export class SetImageBuildRiskStatusRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       imageUuids: 'ImageUuids',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskKey: 'RiskKey',
       status: 'Status',
     };
@@ -42,6 +52,7 @@ export class SetImageBuildRiskStatusRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       imageUuids: 'string',
+      resourceDirectoryAccountId: 'number',
       riskKey: 'string',
       status: 'number',
     };

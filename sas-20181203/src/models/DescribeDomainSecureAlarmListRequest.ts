@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDomainSecureAlarmListRequest extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the request source. Set this parameter to sas.
+   * The identifier of the request source. Set the value to sas.
    * 
    * @example
    * sas
@@ -13,14 +13,22 @@ export class DescribeDomainSecureAlarmListRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * The language type of the request and response messages. Valid values:
+   * The language of the request and response.
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

@@ -6,7 +6,8 @@ export class ModifyNoticeConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The notification configuration type. Default value: SMS, email, and internal message. Valid values:
-   * - **cms**: CloudMonitor push.
+   * 
+   * - **cms**: CloudMonitor push notification.
    * 
    * @example
    * cms
@@ -23,23 +24,24 @@ export class ModifyNoticeConfigRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to only precheck the request. Valid values:
-   * - true: The request is prechecked, but the actual operation is not performed.
-   * - false: The request is prechecked and the actual operation is performed.
-   * Default value: false.
+   * - true: Only prechecks the request without performing the actual operation.
+   * - false: Performs the actual operation.
    */
   dryRun?: boolean;
   /**
    * @remarks
    * The focus level. Separate multiple levels with commas.
    * 
-   * Valid values when **Project** is **yundun_soar_incident_generate** or **yundun_soar_incident_update**:
+   * When Project is **yundun_soar_incident_generate** or **yundun_soar_incident_update**, valid values:
+   * 
    * - **CRITICAL**: Critical.
    * - **HIGH**: High.
    * - **MEDIUM**: Medium.
    * - **LOW**: Low.
    * - **INFO**: Info.
    * 
-   * Valid values when **Project** is **yundun_sas_antiransomware_task**:
+   * When Project is **yundun_sas_antiransomware_task**, valid values:
+   * 
    * - **Success**: Execution succeeded.
    * - **Failed**: Execution failed.
    * 
@@ -51,18 +53,18 @@ export class ModifyNoticeConfigRequest extends $dara.Model {
    * @remarks
    * ### Project identity
    * 
-   * #### When the BizType field is empty: valid values
+   * #### When the BizType field is empty: Valid values
    * - **yundun_security_Weekreport**: Security weekly report (email only).
    * - **sas_healthcheck**: Baseline check.
    * - **yundun_defennce_antiRansomware_overflow**: Anti-ransomware storage quota exceeded.
    * - **yundun_sas_cloudsiem_log**: Threat analysis log quota exceeded reminder.
-   * - **sas_suspicious**: Security alerting.
-   * - **yundun_aegis_AV_true**: Precise defense.
+   * - **sas_suspicious**: Security alert.
+   * - **yundun_aegis_AV_true**: Precision defense.
    * - **yundun_sas_ak_leakage AccessKey**: AccessKey leak intelligence.
    * - **yundun_sas_config_alert**: Cloud platform configuration check.
    * - **yundun_sas_vul_Emergency**: Emergency vulnerability intelligence.
    * - **yundun_webguard_event**: Web tamper-proofing.
-   * - **yundun_sas_cloud_native_firewall**: Container firewall anomaly alerting notification (email only).
+   * - **yundun_sas_cloud_native_firewall**: Container firewall anomaly alert notification (email only).
    * - **yundun_sas_cloud_native_firewall_Defense**: Container firewall proactive defense notification (email only).
    * - **yundun_IP_Blocking**: Malicious IP blocking alerting notification.
    * - **yundun_sas_anti_virus_config**: Virus scan notification.
@@ -75,7 +77,7 @@ export class ModifyNoticeConfigRequest extends $dara.Model {
    * 
    * ---
    * 
-   * #### When the BizType field is `cms`: valid values
+   * #### When the BizType field is cms: Valid values
    * - **Vul_event**: Vulnerability result details.
    * - **Hc_summary**: Baseline check result summary.
    * - **Cspm_summary**: Cloud Security Posture Management (CSPM) result summary.
@@ -90,21 +92,30 @@ export class ModifyNoticeConfigRequest extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * ### Notification method
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * ### Notification methods
    * 
    * #### When BizType is empty
-   * - 0: disabled
-   * - 1: SMS enabled
-   * - 2: email enabled
-   * - 4: internal message enabled
-   * - 3: SMS and email enabled
-   * - 5: SMS and internal message enabled
-   * - 6: email and internal message enabled
-   * - 7: SMS, email, and internal message enabled
+   * - 0: Disabled.
+   * - 1: SMS notifications enabled.
+   * - 2: Email notifications enabled.
+   * - 4: Internal message notifications enabled.
+   * - 3: SMS and email notifications enabled.
+   * - 5: SMS and internal message notifications enabled.
+   * - 6: Email and internal message notifications enabled.
+   * - 7: SMS, email, and internal message notifications enabled.
    * 
-   * #### When BizType is `cms`
-   * - 0: CloudMonitor push disabled
-   * - 1: CloudMonitor push enabled
+   * #### When BizType is cms
+   * - 0: cms push notifications disabled.
+   * - 1: cms push notifications enabled.
    * 
    * @example
    * 4
@@ -122,12 +133,12 @@ export class ModifyNoticeConfigRequest extends $dara.Model {
    * @remarks
    * ### Notification time limit
    * 
-   * #### When the BizType field is empty: valid values
+   * #### When the BizType field is empty: Valid values
    * - **0**: No limit.
    * - **1**: Send notifications between 08:00 and 22:00.
    * 
-   * #### When the BizType field is `cms`: description
-   * Specifies the limit on the push frequency, in seconds. The minimum value is **60**.
+   * #### When the BizType field is cms: Description
+   * Specifies the push frequency limit in seconds. The minimum value is **60**.
    * 
    * @example
    * 1
@@ -140,6 +151,7 @@ export class ModifyNoticeConfigRequest extends $dara.Model {
       dryRun: 'DryRun',
       focusLevel: 'FocusLevel',
       project: 'Project',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       route: 'Route',
       sourceIp: 'SourceIp',
       timeLimit: 'TimeLimit',
@@ -153,6 +165,7 @@ export class ModifyNoticeConfigRequest extends $dara.Model {
       dryRun: 'boolean',
       focusLevel: 'string',
       project: 'string',
+      resourceDirectoryAccountId: 'number',
       route: 'number',
       sourceIp: 'string',
       timeLimit: 'number',

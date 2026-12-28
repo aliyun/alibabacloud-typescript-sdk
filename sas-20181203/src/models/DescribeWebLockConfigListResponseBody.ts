@@ -8,7 +8,7 @@ export class DescribeWebLockConfigListResponseBodyConfigList extends $dara.Model
    * The protection pattern. Valid values:
    * 
    * - **block**: Block
-   * - **audit**: Alert
+   * - **audit**: Alerting
    * 
    * @example
    * audit
@@ -24,8 +24,8 @@ export class DescribeWebLockConfigListResponseBodyConfigList extends $dara.Model
   dir?: string;
   /**
    * @remarks
-   * The directories excluded from tamper-proofing protection.
-   * > This parameter is returned when the protection pattern **Mode** is set to **blacklist**.
+   * The directories excluded from web tamper-proofing.
+   * > This parameter is returned only when the protection pattern **Mode** is set to **blacklist**.
    * 
    * @example
    * /home/admin/tomcat
@@ -33,8 +33,8 @@ export class DescribeWebLockConfigListResponseBodyConfigList extends $dara.Model
   exclusiveDir?: string;
   /**
    * @remarks
-   * The files excluded from tamper-proofing protection.
-   * > This parameter is returned when the protection pattern **Mode** is set to **blacklist**.
+   * The files excluded from web tamper-proofing.
+   * > This parameter is returned only when the protection pattern **Mode** is set to **blacklist**.
    * 
    * @example
    * /home/admin/tomcat/localhost.log
@@ -42,8 +42,8 @@ export class DescribeWebLockConfigListResponseBodyConfigList extends $dara.Model
   exclusiveFile?: string;
   /**
    * @remarks
-   * The file types excluded from tamper-proofing protection.
-   * > This parameter is returned when the protection pattern **Mode** is set to **blacklist**.
+   * The file types excluded from web tamper-proofing.
+   * > This parameter is returned only when the protection pattern **Mode** is set to **blacklist**.
    * 
    * @example
    * *.jpg
@@ -59,8 +59,8 @@ export class DescribeWebLockConfigListResponseBodyConfigList extends $dara.Model
   id?: string;
   /**
    * @remarks
-   * The files protected by tamper-proofing.
-   * > This parameter is returned when the protection pattern **Mode** is set to **whitelist**.
+   * The files protected by web tamper-proofing.
+   * > This parameter is returned only when the protection pattern **Mode** is set to **whitelist**.
    * 
    * @example
    * /home/admin/tomcat/aaa.log
@@ -68,8 +68,8 @@ export class DescribeWebLockConfigListResponseBodyConfigList extends $dara.Model
   inclusiveFile?: string;
   /**
    * @remarks
-   * The file types protected by tamper-proofing.
-   * > This parameter is returned when the protection pattern **Mode** is set to **whitelist**.
+   * The file types protected by web tamper-proofing.
+   * > This parameter is returned only when the protection pattern **Mode** is set to **whitelist**.
    * 
    * @example
    * jpg
@@ -86,8 +86,8 @@ export class DescribeWebLockConfigListResponseBodyConfigList extends $dara.Model
   /**
    * @remarks
    * The web tamper-proofing protection pattern. Valid values:
-   * - **whitelist**: Whitelist mode. Protects the added protected directories and file types.
-   * - **blacklist**: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.
+   * - **whitelist**: whitelist mode. Protects the added protected directories and file types.
+   * - **blacklist**: blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directories.
    * 
    * @example
    * blacklist

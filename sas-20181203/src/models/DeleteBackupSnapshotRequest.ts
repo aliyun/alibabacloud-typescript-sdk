@@ -7,7 +7,7 @@ export class DeleteBackupSnapshotRequestBackupSnapshotList extends $dara.Model {
    * @remarks
    * The ID of the backup client.
    * 
-   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
+   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query this parameter.
    * 
    * This parameter is required.
    * 
@@ -29,9 +29,9 @@ export class DeleteBackupSnapshotRequestBackupSnapshotList extends $dara.Model {
    * @remarks
    * The region of the Security Center instance. Valid values:
    * 
-   * - **cn-hangzhou**: China (Hangzhou)
+   * - **cn-hangzhou**: Hangzhou
    * - **ap-southeast-1**: Singapore
-   * - **cn-beijing**: China (Beijing)
+   * - **cn-beijing**: Beijing
    * 
    * This parameter is required.
    * 
@@ -41,8 +41,8 @@ export class DeleteBackupSnapshotRequestBackupSnapshotList extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the snapshot to delete.
-   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
+   * The ID of the snapshot to be deleted.
+   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query this parameter.
    * 
    * This parameter is required.
    * 
@@ -54,10 +54,10 @@ export class DeleteBackupSnapshotRequestBackupSnapshotList extends $dara.Model {
    * @remarks
    * The type of the data source. Valid values:
    * 
-   * - **ECS_FILE**: backup snapshots of ECS files.
-   * - **OSS**: backup snapshots of Alibaba Cloud OSS.
-   * - **NAS**: backup snapshots of Alibaba Cloud NAS.
-   * - **OTS_TABLE**: backup snapshots of Alibaba Cloud Tablestore.
+   * - **ECS_FILE**: backup snapshots of ECS files
+   * - **OSS**: backup snapshots of Alibaba Cloud OSS
+   * - **NAS**: backup snapshots of Alibaba Cloud NAS
+   * - **OTS_TABLE**: backup snapshots of Alibaba Cloud Tablestore
    * 
    * This parameter is required.
    * 
@@ -68,7 +68,7 @@ export class DeleteBackupSnapshotRequestBackupSnapshotList extends $dara.Model {
   /**
    * @remarks
    * The ID of the backup vault for the restoration task.
-   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query the value of this parameter.
+   * > You can call the [DescribeSnapshots](~~DescribeSnapshots~~) operation to query this parameter.
    * 
    * This parameter is required.
    * 
@@ -110,18 +110,26 @@ export class DeleteBackupSnapshotRequestBackupSnapshotList extends $dara.Model {
 export class DeleteBackupSnapshotRequest extends $dara.Model {
   /**
    * @remarks
-   * The backup regions.
+   * The list of backup regions.
    */
   backupRegionIdList?: string[];
   /**
    * @remarks
-   * The backup snapshots.
+   * The list of backup snapshots.
    */
   backupSnapshotList?: DeleteBackupSnapshotRequestBackupSnapshotList[];
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * Specifies whether to retain the latest snapshot. Valid values:
+   * Specifies whether to retain the latest snapshot.
    * - **true**: Yes.
    * - **false**: No.
    * 

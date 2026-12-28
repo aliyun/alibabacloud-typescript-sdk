@@ -3,12 +3,20 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetDockerhubImageRiskRankInfoRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The types of image dimensions for which to collect statistics.
+   * The types of image dimensions to calculate statistics for.
    * 
-   * > This parameter is required. You must specify at least one valid value. If no value is specified or all specified values are invalid, the API returns HTTP 400 and the error code -101.
+   * > This parameter is required. You must specify at least one valid value. If this parameter is not specified or all specified values are invalid, the API returns HTTP 400 and the error code -101.
    */
   types?: string[];
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBinarySecurityPoliciesRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number.
+   * The page number of the current page returned in a paging query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeBinarySecurityPoliciesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The name of the policy.
+   * The policy name.
    * 
    * @example
    * policy-auto-5patxz
@@ -21,12 +21,20 @@ export class DescribeBinarySecurityPoliciesRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of entries per page returned in a paging query.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member account in the resource folder, which is an Alibaba Cloud account.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
@@ -39,10 +47,9 @@ export class DescribeBinarySecurityPoliciesRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The status of the policy. Valid values:
-   * 
-   * *   **enabled**
-   * *   **disabled**
+   * The policy status. Valid values:
+   * - **enabled**: Enabled.
+   * - **disabled**: Disabled.
    * 
    * @example
    * enabled

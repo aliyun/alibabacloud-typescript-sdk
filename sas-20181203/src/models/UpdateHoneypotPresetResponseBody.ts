@@ -21,7 +21,7 @@ export class UpdateHoneypotPresetResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned for the request.
+   * The response message.
    * 
    * @example
    * successful

@@ -5,8 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetInterceptionSummaryRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the ID of the cluster to query. This parameter takes effect only on the InterceptionCountInDays response parameter.
-   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+   * The ID of the cluster to query. This parameter applies only to the InterceptionCountInDays response parameter. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the cluster ID.
    * 
    * @example
    * c2999***bb61b
@@ -18,6 +17,9 @@ export class GetInterceptionSummaryRequest extends $dara.Model {
    */
   excludeClusterTypes?: string[];
   /**
+   * @remarks
+   * The ID of the member accounts of the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

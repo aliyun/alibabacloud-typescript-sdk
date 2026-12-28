@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParamList extends $dara.Model {
   /**
    * @remarks
-   * If the value of paramType is 1, this parameter is empty. If the value of paramType is 2, this parameter provides the options that can be selected for paramType.
+   * This value is empty when ParamType is set to 1. When ParamType is set to 2, this value indicates the available options.
    * 
    * @example
    * 0,1,2,3
@@ -13,7 +13,7 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParam
   enumValue?: string;
   /**
    * @remarks
-   * The maximum value of the parameter.
+   * The maximum value of the rule parameter for the check item of the baseline subtype.
    * 
    * @example
    * 999
@@ -21,7 +21,7 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParam
   maxValue?: number;
   /**
    * @remarks
-   * The minimum value of the parameter.
+   * The minimum value of the rule parameter for the check item of the baseline subtype.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParam
   minValue?: number;
   /**
    * @remarks
-   * The default value of the parameter.
+   * The default value of the configurable parameter for the custom check item.
    * 
    * @example
    * 7
@@ -37,7 +37,7 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParam
   paramDefaultValue?: string;
   /**
    * @remarks
-   * The description of the parameter.
+   * The description of the rule parameter for the check item of the baseline subtype.
    * 
    * @example
    * The setting value is 0 means no definition, 1 means success, 2 means failure, 3 means success and failure
@@ -45,7 +45,7 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParam
   paramDesc?: string;
   /**
    * @remarks
-   * The name of the parameter.
+   * The name of the rule parameter for the check item of the baseline subtype.
    * 
    * @example
    * range_val
@@ -53,10 +53,10 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParam
   paramName?: string;
   /**
    * @remarks
-   * The configuration type of the parameter. Valid values:
+   * The configuration type of the rule parameter for the check item of the baseline subtype. Valid values:
    * 
-   * *   **1**: input
-   * *   **2**: selection
+   * - **1**: input
+   * - **2**: selection
    * 
    * @example
    * 1
@@ -98,10 +98,9 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParam
 export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the baseline can be edited. Valid values:
-   * 
-   * *   **0**: no
-   * *   **1**: yes
+   * Specifies whether the check item of the baseline subtype can be edited. Valid values:
+   * - **0**: No.
+   * - **1**: Yes.
    * 
    * @example
    * 1
@@ -109,12 +108,12 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules exte
   optional?: number;
   /**
    * @remarks
-   * An array that consists of the parameters in the rule for the baseline.
+   * The rule parameters of the check item for the baseline subtype.
    */
   paramList?: DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRulesParamList[];
   /**
    * @remarks
-   * The description of the rule for the baseline.
+   * The description of the check item rule for the baseline subtype.
    * 
    * @example
    * Please customize the password expiration time detection standard as
@@ -122,7 +121,7 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules exte
   ruleDesc?: string;
   /**
    * @remarks
-   * The ID of the rule for the baseline.
+   * The ID of the check item rule for the baseline subtype.
    * 
    * @example
    * audit.audit_policy.auditpolicychange.cus
@@ -161,7 +160,7 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules exte
 export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails extends $dara.Model {
   /**
    * @remarks
-   * The description of the baseline.
+   * The description of the check item for the baseline subtype.
    * 
    * @example
    * Set password expiration time, force regular modification of password, reduce password leakage and guess risk.Use non-password login (e.g. key pair) please ignore this item.
@@ -169,7 +168,7 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails extends $
   checkDesc?: string;
   /**
    * @remarks
-   * The ID of the baseline.
+   * The unique ID of the check item for the baseline subtype.
    * 
    * @example
    * 1299
@@ -177,7 +176,7 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails extends $
   checkId?: number;
   /**
    * @remarks
-   * The baseline.
+   * The check item of the baseline subtype.
    * 
    * @example
    * Ensure password expiration period is set.
@@ -185,7 +184,7 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails extends $
   checkItem?: string;
   /**
    * @remarks
-   * An array that consists of the rule details about the baseline.
+   * The rule details of the check item for the baseline subtype.
    */
   rules?: DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetailsRules[];
   static names(): { [key: string]: string } {
@@ -229,10 +228,10 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypes extends $dara.Model {
   alias?: string;
   /**
    * @remarks
-   * The baseline subtype permission flag of the current user version. Valid values:
+   * Indicates whether the current user edition has permissions on the baseline. Valid values:
    * 
-   * - **true**: Have access
-   * - **false**: No permissions
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -240,12 +239,12 @@ export class DescribeRiskTypeResponseBodyRiskTypesSubTypes extends $dara.Model {
   authFlag?: boolean;
   /**
    * @remarks
-   * An array that consists of the check details about the baseline subtype.
+   * The check details of the baseline subtype.
    */
   checkDetails?: DescribeRiskTypeResponseBodyRiskTypesSubTypesCheckDetails[];
   /**
    * @remarks
-   * The operating system type of the server. Valid values:
+   * The supported operating systems. Valid values:
    * 
    * - **windows**
    * - **linux**
@@ -305,10 +304,10 @@ export class DescribeRiskTypeResponseBodyRiskTypes extends $dara.Model {
   alias?: string;
   /**
    * @remarks
-   * The baseline type flag of the current user version. Valid values:
+   * Indicates whether the current user edition has permissions on the category. Valid values:
    * 
-   * - **true**: Have access
-   * - **false**: No permissions
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -316,7 +315,7 @@ export class DescribeRiskTypeResponseBodyRiskTypes extends $dara.Model {
   authFlag?: boolean;
   /**
    * @remarks
-   * An array that consists of the information about baseline subtypes.
+   * The baseline subtypes.
    */
   subTypes?: DescribeRiskTypeResponseBodyRiskTypesSubTypes[];
   /**
@@ -360,7 +359,7 @@ export class DescribeRiskTypeResponseBodyRiskTypes extends $dara.Model {
 export class DescribeRiskTypeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * F22037B5-FCE4-5178-A9E7-71798E1F9270
@@ -368,7 +367,7 @@ export class DescribeRiskTypeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * An array that consists of the information about baseline types.
+   * The baseline types.
    */
   riskTypes?: DescribeRiskTypeResponseBodyRiskTypes[];
   static names(): { [key: string]: string } {

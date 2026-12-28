@@ -5,11 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteClientUserDefineRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of IDs of the user logon rules to delete.
+   * The IDs of the user-defined rules to delete.
    * 
    * This parameter is required.
    */
   idList?: number[];
+  /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

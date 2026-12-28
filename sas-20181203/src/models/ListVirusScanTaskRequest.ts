@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVirusScanTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the number of the page to return. Default value: **1**.
+   * The number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end time of the task to query. The value is a timestamp in milliseconds.
+   * The end time of the task to query. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1680919232999
@@ -29,7 +29,7 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   internetIp?: string;
   /**
    * @remarks
-   * The internal IP address.
+   * The private IP address.
    * 
    * @example
    * 172.26.XX.XX
@@ -37,11 +37,10 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   intranetIp?: string;
   /**
    * @remarks
-   * Specifies the language of the request and response. Default value: **zh**.
-   * Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -57,13 +56,16 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   machineName?: string;
   /**
    * @remarks
-   * The Settings for paging in a paged query. Specifies the number of nodes to return on each page. Default value: **20**, which indicates that each page contains 20 nodes.
+   * The number of tasks to include on each page during paging. Default value: **20**, which indicates 20 tasks per page.
    * 
    * @example
    * 20
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -78,8 +80,7 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   rootTask?: boolean;
   /**
    * @remarks
-   * The ID of the root task.
-   * > You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain this parameter.
+   * The ID of the root task. You can call the [GetVirusScanLatestTaskStatistic](~~GetVirusScanLatestTaskStatistic~~) operation to obtain this parameter.
    * 
    * @example
    * 89f5d7813bd59dd237580a8664b3xxxx
@@ -87,11 +88,10 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   rootTaskId?: string;
   /**
    * @remarks
-   * Specifies the scan type of the virus scan task to query.
-   * Valid values:
+   * The scan type of the virus scan task to query. Valid values:
    * 
-   * - **system**: automatic system scan
-   * - **user**: custom scan
+   * - **system**: Automatic system scan.
+   * - **user**: User-defined scan.
    * 
    * @example
    * user
@@ -99,7 +99,7 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   scanType?: string;
   /**
    * @remarks
-   * The start time of the task to query. The value is a timestamp in milliseconds.
+   * The start time of the task to query. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1680919232000
@@ -107,12 +107,11 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The execution status of the virus scan task.
-   * Valid values:
-   * - **1**: scanning
-   * - **2**: completed
-   * - **3**: failed
-   * - **4**: timed out
+   * The execution status of the virus scan task. Valid values:
+   * - **1**: Scanning.
+   * - **2**: Completed.
+   * - **3**: Failed.
+   * - **4**: Timed out.
    * 
    * @example
    * 1
@@ -120,13 +119,12 @@ export class ListVirusScanTaskRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The list of statuses used for filtering.
+   * The list of statuses for filtering.
    */
   statusList?: number[];
   /**
    * @remarks
-   * Specifies the ID of the virus scan task to query.
-   * > You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain this parameter.
+   * The ID of the virus scan task to query. You can call the [ListVirusScanTask](~~ListVirusScanTask~~) operation to obtain this parameter.
    * 
    * @example
    * 1471d8ebb96795b41ede090b9758****

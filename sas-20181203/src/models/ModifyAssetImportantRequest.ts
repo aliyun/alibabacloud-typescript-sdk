@@ -7,9 +7,9 @@ export class ModifyAssetImportantRequest extends $dara.Model {
    * @remarks
    * The importance level. Valid values:
    * 
-   * - **0**: test
-   * - **1**: normal
-   * - **2**: important.
+   * - **0**: Test.
+   * - **1**: Normal.
+   * - **2**: Important.
    * 
    * @example
    * 0
@@ -17,7 +17,7 @@ export class ModifyAssetImportantRequest extends $dara.Model {
   importantCode?: number;
   /**
    * @remarks
-   * The UUIDs of the servers. Separate multiple UUIDs with commas (,).
+   * The list of server UUIDs. Separate multiple UUIDs with commas (,).
    * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * @example

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatusResponseSecurityEventOperationStatuses extends $dara.Model {
   /**
    * @remarks
-   * The error code returned when the security alert event is processed.
+   * The error code returned when processing the security alert event.
    * 
    * @example
    * ignore.Success
@@ -21,10 +21,10 @@ export class DescribeSecurityEventOperationStatusResponseBodySecurityEventOperat
   securityEventId?: string;
   /**
    * @remarks
-   * The processing status of the security alert. Valid values:
+   * The processing status of the security alert.
    * - **Processing**: The task is being processed.
-   * - **Success**: The task is executed successfully.
-   * - **Failed**: The task fails to be executed.
+   * - **Success**: The task succeeded.
+   * - **Failed**: The task failed.
    * 
    * @example
    * Success
@@ -63,10 +63,10 @@ export class DescribeSecurityEventOperationStatusResponseBodySecurityEventOperat
   securityEventOperationStatuses?: DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatusResponseSecurityEventOperationStatuses[];
   /**
    * @remarks
-   * The status of the task that handles the security alert event. Valid values:
+   * The status of the task that handles the security alert events.
    * - **Processing**: The task is being processed.
-   * - **Success**: The task is processed successfully.
-   * - **Failure**: The task fails to be processed.
+   * - **Success**: The task succeeded.
+   * - **Failure**: The task failed.
    * - **Pending**: The task is pending.
    * 
    * @example
@@ -110,7 +110,7 @@ export class DescribeSecurityEventOperationStatusResponseBody extends $dara.Mode
   requestId?: string;
   /**
    * @remarks
-   * The processing status result of the security alert event.
+   * The processing status results of the security alert events.
    */
   securityEventOperationStatusResponse?: DescribeSecurityEventOperationStatusResponseBodySecurityEventOperationStatusResponse;
   static names(): { [key: string]: string } {

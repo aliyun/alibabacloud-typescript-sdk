@@ -21,12 +21,12 @@ export class DescribeSasPmAgentListResponseBodySasPmAgentList extends $dara.Mode
   aliyunMonitorId?: string;
   /**
    * @remarks
-   * The installation execution result of Cloud Assistant. Valid values:
+   * The execution result of the Cloud Assistant installation. Valid values:
    * - **0**: SUCCESS
    * - **1**: MISSING_PARAM
    * - **2**: UNKNOWN_SYSTEM
    * - **3**: DOWNLOAD_FAILED
-   * - **4**: INSTALL_FAILED.
+   * - **4**: INSTALL_FAILED
    * 
    * @example
    * 0
@@ -35,10 +35,10 @@ export class DescribeSasPmAgentListResponseBodySasPmAgentList extends $dara.Mode
   /**
    * @remarks
    * The installation status of Cloud Assistant. Valid values:
-   * - **0**: Installing.
-   * - **1**: Installed.
-   * - **2**: Installation failed.
-   * - **3**: Installation timed out.
+   * - **0**: Installing
+   * - **1**: Installed
+   * - **2**: Installation failed
+   * - **3**: Installation timed out
    * 
    * @example
    * 1
@@ -46,9 +46,9 @@ export class DescribeSasPmAgentListResponseBodySasPmAgentList extends $dara.Mode
   assistInstallStatus?: number;
   /**
    * @remarks
-   * The installation execution result of CloudMonitor. Valid values:
-   * - **0**: Failed.
-   * - **1**: Succeeded.
+   * The execution result of the CloudMonitor installation. Valid values:
+   * - **0**: Failed
+   * - **1**: Succeeded
    * 
    * @example
    * 1
@@ -57,8 +57,8 @@ export class DescribeSasPmAgentListResponseBodySasPmAgentList extends $dara.Mode
   /**
    * @remarks
    * The installation status of CloudMonitor. Valid values:
-   * - **0**: Failed.
-   * - **1**: Succeeded.
+   * - **0**: Failed
+   * - **1**: Succeeded
    * 
    * @example
    * 1
@@ -108,7 +108,7 @@ export class DescribeSasPmAgentListResponseBodySasPmAgentList extends $dara.Mode
 export class DescribeSasPmAgentListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 8EF3ACC2-9400-5B64-B72D-4A1D35113750
@@ -116,7 +116,7 @@ export class DescribeSasPmAgentListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The query result list.
+   * The list of query results.
    */
   sasPmAgentList?: DescribeSasPmAgentListResponseBodySasPmAgentList[];
   static names(): { [key: string]: string } {

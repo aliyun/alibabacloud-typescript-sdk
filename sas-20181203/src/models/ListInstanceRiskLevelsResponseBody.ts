@@ -26,7 +26,7 @@ export class ListInstanceRiskLevelsResponseBodyInstanceRiskLevels extends $dara.
   level?: string;
   /**
    * @remarks
-   * The UUID of the server for which you want to modify the rules to prevent brute-force attacks.
+   * The UUID of the server for which you want to modify the protection rule against brute-force attacks.
    * You can invoke the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain the UUID of the server.
    * 
    * @example
@@ -61,7 +61,7 @@ export class ListInstanceRiskLevelsResponseBodyInstanceRiskLevels extends $dara.
 export class ListInstanceRiskLevelsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The security risk levels of the instances.
+   * The instance risk levels.
    */
   instanceRiskLevels?: ListInstanceRiskLevelsResponseBodyInstanceRiskLevels[];
   /**

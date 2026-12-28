@@ -3,12 +3,19 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetInterceptionTargetDetailRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The ID of the network object.
-   * 
-   * > You can call the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to query the IDs of network objects.
+   * > You can call the [ListInterceptionTargetPage](~~ListInterceptionTargetPage~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

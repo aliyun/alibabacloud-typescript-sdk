@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyPostPayModuleSwitchResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -37,9 +37,9 @@ export class ModifyPostPayModuleSwitchResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status of the API call. Valid values:
-   * - **true**: The API call succeeded.
-   * - **false**: The API call failed.
+   * The status of the operation. Valid values:
+   * - **true**: The operation is successful.
+   * - **false**: The operation fails.
    * 
    * @example
    * true

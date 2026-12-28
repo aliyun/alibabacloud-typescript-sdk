@@ -13,7 +13,7 @@ export class CreateJenkinsImageScanTaskResponseBodyData extends $dara.Model {
   imageScanCapacity?: number;
   /**
    * @remarks
-   * The repository ID.
+   * The ID of the repository.
    * 
    * @example
    * crr-upze3gcopm9c****
@@ -37,7 +37,7 @@ export class CreateJenkinsImageScanTaskResponseBodyData extends $dara.Model {
   repoRegionId?: string;
   /**
    * @remarks
-   * The scan node ID.
+   * The ID of the scan task.
    * 
    * @example
    * fc98d58eb56f699d49bf7ebbd6d7****
@@ -85,12 +85,12 @@ export class CreateJenkinsImageScanTaskResponseBodyData extends $dara.Model {
 export class CreateJenkinsImageScanTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: CreateJenkinsImageScanTaskResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 52870893-48A7-5A9E-9E05-6253E5B6****

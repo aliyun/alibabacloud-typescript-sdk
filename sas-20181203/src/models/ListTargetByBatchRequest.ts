@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListTargetByBatchRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the release batch. This parameter is required. If this parameter is not specified, the service returns a 503 ServiceUnavailable error.
+   * The release batch ID.
+   * 
+   * This parameter is required. If this parameter is not provided, the service returns a 503 ServiceUnavailable error.
    * 
    * @example
    * 1371
@@ -13,7 +15,7 @@ export class ListTargetByBatchRequest extends $dara.Model {
   batchId?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The current page number for paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -25,9 +27,9 @@ export class ListTargetByBatchRequest extends $dara.Model {
    * @remarks
    * The asset selection dimension. Valid values:
    * 
-   * - **0**: Machine instance.
-   * - **1**: Machine group.
-   * - **2**: VPC-connected instance ID.
+   * - **0**: Server instance
+   * - **1**: Server group
+   * - **2**: VPC-connected instance ID
    * 
    * @example
    * 0
@@ -35,7 +37,7 @@ export class ListTargetByBatchRequest extends $dara.Model {
   operationBase?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paging query.
+   * The maximum number of entries per page for paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -44,6 +46,10 @@ export class ListTargetByBatchRequest extends $dara.Model {
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

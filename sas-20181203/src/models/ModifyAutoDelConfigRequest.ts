@@ -5,13 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyAutoDelConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The automatic deletion time for expired vulnerabilities. Valid values:
+   * Sets the automatic deletion time for invalid vulnerabilities. Valid values:
    * 
-   * - 7
-   * - 30
-   * - 90
-   * 
-   * Unit: days.
+   * - 7 days
+   * - 30 days
+   * - 90 days
    * 
    * @example
    * 30

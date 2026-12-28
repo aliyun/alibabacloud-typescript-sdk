@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyImageFixCycleConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The cycle of the scheduled fix. Unit: day.
+   * The scheduled fix cycle. Unit: days.
    * 
    * @example
    * 7
@@ -13,11 +13,10 @@ export class ModifyImageFixCycleConfigRequest extends $dara.Model {
   imageFixCycle?: number;
   /**
    * @remarks
-   * Specifies whether to enable the schedule image fix.
+   * The scheduled image fix switch.
    * 
-   * - **on**: enable
-   * 
-   * - **off**: disable
+   * - **on**: Enabled.
+   * - **off**: Disabled.
    * 
    * @example
    * on
@@ -25,11 +24,12 @@ export class ModifyImageFixCycleConfigRequest extends $dara.Model {
   imageFixSwitch?: string;
   /**
    * @remarks
-   * The range of the scheduled fix. The value of this parameter is in the JSON format and contains the following fields:
+   * The scope of scheduled image fixes. This parameter is in JSON format and includes the following fields:
    * 
-   * - **type**: The type of the image. The value is fixed to repo.
+   * - **type**: The target type. Fixed value: repo.
+   * - **target**: The target content. Format: namespace/image repository.
    * 
-   * - **target**: The content of the image. The value is in the format of Namespace/Image repository.
+   * This parameter is required when ImageFixSwitch is set to on. If this parameter is not provided, the service returns HTTP 400, error code -101, and the error message "illegal parameter, param is fixTarget".
    * 
    * @example
    * {\"type\":\"repo\",\"target\":[\"cdp-uat/zentao\",\"qa-dac/yyuan9\",\"cafdms-qa/xxl-job-admin\"]}
@@ -37,18 +37,28 @@ export class ModifyImageFixCycleConfigRequest extends $dara.Model {
   imageFixTarget?: string;
   /**
    * @remarks
-   * The time range during which the image was modified. Unit: day.
+   * The time range during which the image was modified. Unit: days.
    * 
    * @example
    * 30
    */
   imageTimeRange?: number;
+  /**
+   * @remarks
+   * The ID of the resource folder member account (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       imageFixCycle: 'ImageFixCycle',
       imageFixSwitch: 'ImageFixSwitch',
       imageFixTarget: 'ImageFixTarget',
       imageTimeRange: 'ImageTimeRange',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -58,6 +68,7 @@ export class ModifyImageFixCycleConfigRequest extends $dara.Model {
       imageFixSwitch: 'string',
       imageFixTarget: 'string',
       imageTimeRange: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

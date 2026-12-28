@@ -6,9 +6,8 @@ export class GetHoneypotNodeResponseBodyHoneypotNode extends $dara.Model {
   /**
    * @remarks
    * Specifies whether the honeypot is allowed to access the Internet. Valid values:
-   * 
-   * - **true**: Allowed.
-   * - **false**: Not allowed.
+   * - **true**: allowed
+   * - **false**: not allowed
    * 
    * @example
    * true
@@ -88,18 +87,17 @@ export class GetHoneypotNodeResponseBodyHoneypotNode extends $dara.Model {
   probeUsedCount?: number;
   /**
    * @remarks
-   * The allowed CIDR blocks.
+   * The collection of allowed CIDR blocks.
    */
   securityGroupProbeIpList?: string[];
   /**
    * @remarks
    * The status of the management node. Valid values:
-   * 
-   * - **0**: Preparing
-   * - **1**: Running normally
-   * - **2**: Abnormal
-   * - **4**: Starting
-   * - **5**: Upgrading
+   * - **0**: preparing
+   * - **1**: running normally
+   * - **2**: abnormal
+   * - **4**: starting
+   * - **5**: upgrading
    * 
    * @example
    * 2
@@ -107,10 +105,9 @@ export class GetHoneypotNodeResponseBodyHoneypotNode extends $dara.Model {
   totalStatus?: number;
   /**
    * @remarks
-   * Specifies whether the node can be upgraded to a major version. Valid values:
-   * 
-   * - **true**: The node can be upgraded.
-   * - **false**: The node cannot be upgraded.
+   * Indicates whether the node can be upgraded to a major version. Valid values:
+   * - **true**: upgradable
+   * - **false**: not upgradable
    * 
    * @example
    * true
@@ -167,7 +164,7 @@ export class GetHoneypotNodeResponseBodyHoneypotNode extends $dara.Model {
 export class GetHoneypotNodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -188,7 +185,7 @@ export class GetHoneypotNodeResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The message returned by the request.
+   * The message returned by the API request.
    * 
    * @example
    * successful
@@ -204,9 +201,9 @@ export class GetHoneypotNodeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * - **true**: The request is successful.
-   * - **false**: The request fails.
+   * Indicates whether the API call is successful. Valid values:
+   * - **true**: successful
+   * - **false**: failed
    * 
    * @example
    * true

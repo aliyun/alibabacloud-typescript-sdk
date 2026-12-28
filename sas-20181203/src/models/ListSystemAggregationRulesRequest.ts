@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListSystemAggregationRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the rule aggregation.
+   * The IDs of the rule clusters.
    */
   aggregationIds?: number[];
   /**
    * @remarks
-   * The page number of the current page for a paging query.
+   * The page number of the current page returned during paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -20,9 +20,9 @@ export class ListSystemAggregationRulesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -30,7 +30,7 @@ export class ListSystemAggregationRulesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries returned per page for a paging query.
+   * The maximum number of entries returned per page during paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -38,6 +38,14 @@ export class ListSystemAggregationRulesRequest extends $dara.Model {
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. This is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

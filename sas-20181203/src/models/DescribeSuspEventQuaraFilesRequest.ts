@@ -39,7 +39,7 @@ export class DescribeSuspEventQuaraFilesRequest extends $dara.Model {
   groupingId?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page during paging.
+   * The maximum number of entries to return on each page during paging for a paged query.
    * 
    * @example
    * 20
@@ -54,6 +54,10 @@ export class DescribeSuspEventQuaraFilesRequest extends $dara.Model {
    */
   quaraTag?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -72,8 +76,8 @@ export class DescribeSuspEventQuaraFilesRequest extends $dara.Model {
    * - **quaraFailed**: Quarantine failed.
    * - **quaraDone**: Quarantine succeeded.
    * - **quaraing**: Quarantining.
-   * - **rollbackFailed**: Restore failed.
-   * - **rollbackDone**: Restore succeeded.
+   * - **rollbackFailed**: Restoration failed.
+   * - **rollbackDone**: Restoration succeeded.
    * - **rollbacking**: Restoring.
    * 
    * @example

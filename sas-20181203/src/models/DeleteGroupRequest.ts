@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the ID of the server group to delete.
+   * The ID of the server group to delete.
    * > To delete a server group, you must provide the server group ID. You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to obtain the ID.
    * 
    * This parameter is required.
@@ -15,6 +15,10 @@ export class DeleteGroupRequest extends $dara.Model {
    */
   groupId?: number;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

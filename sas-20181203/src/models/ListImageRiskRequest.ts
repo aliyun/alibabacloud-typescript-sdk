@@ -13,7 +13,8 @@ export class ListImageRiskRequest extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The ID of the container cluster to query. You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
+   * The ID of the container cluster to query.
+   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to retrieve the value of this parameter.
    * 
    * @example
    * c80f79959fd724a888e1187779b13****
@@ -21,7 +22,7 @@ export class ListImageRiskRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page when paging in a paged query.
    * 
    * @example
    * 1
@@ -45,13 +46,17 @@ export class ListImageRiskRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paging query. Default value: 20.
+   * The maximum number of entries to return on each page when paging in a paged query. Default value: 20.
    * 
    * @example
    * 20
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve the value of this parameter.
+   * 
    * @example
    * 127608589417****
    */

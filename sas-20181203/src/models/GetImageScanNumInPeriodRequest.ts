@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetImageScanNumInPeriodRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of days.
+   * The number of days to query.
    * 
    * This parameter is required.
    * 
@@ -13,6 +13,14 @@ export class GetImageScanNumInPeriodRequest extends $dara.Model {
    * 7
    */
   pastDay?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. This is an Alibaba Cloud account.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

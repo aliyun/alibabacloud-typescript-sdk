@@ -21,7 +21,7 @@ export class DescribeImageLatestScanTaskResponseBodyTask extends $dara.Model {
   finish?: number;
   /**
    * @remarks
-   * The time when the task ended. This parameter is returned only when the task status is Finished. Otherwise, an empty value is returned. This value is a UNIX timestamp. Unit: milliseconds.
+   * The end time of the task. This parameter has a value only when the task status is Finished. Otherwise, an empty value is returned. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1669693430977
@@ -29,7 +29,7 @@ export class DescribeImageLatestScanTaskResponseBodyTask extends $dara.Model {
   finishTime?: number;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * 9755662
@@ -45,7 +45,7 @@ export class DescribeImageLatestScanTaskResponseBodyTask extends $dara.Model {
   modified?: string;
   /**
    * @remarks
-   * The task name.
+   * The name of the task.
    * 
    * @example
    * IMAGE_SCAN
@@ -53,10 +53,10 @@ export class DescribeImageLatestScanTaskResponseBodyTask extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The creation method. The task can be created from the console or by calling an API operation. Valid values:
+   * The creation method. The task can be created in the console or by calling an API operation. Valid values:
    * 
    * - **console_batch**: console
-   * - **openapi**: API
+   * - **openapi**: OpenAPI
    * 
    * @example
    * console_batch
@@ -64,7 +64,7 @@ export class DescribeImageLatestScanTaskResponseBodyTask extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The time when the task started. This value is a UNIX timestamp. Unit: milliseconds.
+   * The start time of the task. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1668614400000
@@ -72,13 +72,13 @@ export class DescribeImageLatestScanTaskResponseBodyTask extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The task status. Valid values:
+   * The status of the task. Valid values:
    * 
-   * - **PROCESSING**: The task is being executed.
+   * - **PROCESSING**: The task is running.
    * - **START**: The task is starting.
-   * - **MESSAGE_SEND**: The scan is being distributed.
+   * - **MESSAGE_SEND**: The detection task is being distributed.
    * - **PRE_ANALYZER**: The image is being pre-checked.
-   * - **SUCCESS**: The task is executed.
+   * - **SUCCESS**: The task succeeded.
    * - **FAIL**: The task failed.
    * - **TIMOUT**: The task timed out.
    * 
@@ -96,7 +96,7 @@ export class DescribeImageLatestScanTaskResponseBodyTask extends $dara.Model {
   target?: string;
   /**
    * @remarks
-   * The scan target type. Valid values:
+   * The type of the scan target. Valid values:
    * 
    * - **IMAGE**: image
    * 
@@ -114,7 +114,7 @@ export class DescribeImageLatestScanTaskResponseBodyTask extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The task type. Valid values:
+   * The type of the task. Valid values:
    * - **IMAGE_SCAN**: image scan
    * 
    * @example
@@ -169,7 +169,7 @@ export class DescribeImageLatestScanTaskResponseBodyTask extends $dara.Model {
 export class DescribeImageLatestScanTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 0B48AB3C-84FC-424D-A01D-B9270EF4****

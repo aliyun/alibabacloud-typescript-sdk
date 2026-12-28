@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCustomizedStrategyTargetsRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type for requests and responses. Valid values:
+   * The language of the request and response. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * en
@@ -15,7 +15,7 @@ export class DescribeCustomizedStrategyTargetsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 39.170.43.**

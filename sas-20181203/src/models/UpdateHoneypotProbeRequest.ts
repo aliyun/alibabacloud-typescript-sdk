@@ -13,7 +13,7 @@ export class UpdateHoneypotProbeRequest extends $dara.Model {
   arp?: boolean;
   /**
    * @remarks
-   * The probe name.
+   * The name of the probe.
    * 
    * @example
    * svwsx-vpc-4430
@@ -40,8 +40,8 @@ export class UpdateHoneypotProbeRequest extends $dara.Model {
   ping?: boolean;
   /**
    * @remarks
-   * The probe ID.
-   * >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+   * The ID of the probe.
+   * > Call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -49,6 +49,15 @@ export class UpdateHoneypotProbeRequest extends $dara.Model {
    * bbe7e382-956f-473e-beed-bc73a258****
    */
   probeId?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of listening IP addresses.
@@ -61,6 +70,7 @@ export class UpdateHoneypotProbeRequest extends $dara.Model {
       lang: 'Lang',
       ping: 'Ping',
       probeId: 'ProbeId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       serviceIpList: 'ServiceIpList',
     };
   }
@@ -72,6 +82,7 @@ export class UpdateHoneypotProbeRequest extends $dara.Model {
       lang: 'string',
       ping: 'boolean',
       probeId: 'string',
+      resourceDirectoryAccountId: 'number',
       serviceIpList: { 'type': 'array', 'itemType': 'string' },
     };
   }

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyUniBackupPolicyRequest extends $dara.Model {
   /**
    * @remarks
-   * The username of the database account.
+   * The name of the database account.
    * 
    * @example
    * sa
@@ -26,7 +26,7 @@ export class ModifyUniBackupPolicyRequest extends $dara.Model {
    * - **start**: the backup start time.
    * - **interval**: the interval.
    * - **type**: the unit of the interval.
-   * - **days**: the days of the week on which the backup is performed.
+   * - **days**: the days of the week when the backup is performed.
    * 
    * @example
    * {"days":[4],"interval":1,"planType":"weekly","startTime":"22:00:00"}
@@ -38,7 +38,7 @@ export class ModifyUniBackupPolicyRequest extends $dara.Model {
    * - **start**: the backup start time.
    * - **interval**: the interval.
    * - **type**: the unit of the interval.
-   * - **days**: the days of the week on which the backup is performed.
+   * - **days**: the days of the week when the backup is performed.
    * 
    * @example
    * {"interval":1,"planType":"daily","startTime":"23:30:00"}
@@ -46,8 +46,8 @@ export class ModifyUniBackupPolicyRequest extends $dara.Model {
   incPlan?: { [key: string]: any };
   /**
    * @remarks
-   * The ID of the anti-ransomware backup policy for databases.
-   * >You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
+   * The ID of the database anti-ransomware backup policy.
+   * > You can call the [DescribeUniBackupPolicies](~~DescribeUniBackupPolicies~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -57,7 +57,7 @@ export class ModifyUniBackupPolicyRequest extends $dara.Model {
   policyId?: number;
   /**
    * @remarks
-   * The name of the anti-ransomware backup policy for databases.
+   * The name of the database anti-ransomware backup policy.
    * 
    * @example
    * databak
@@ -75,7 +75,16 @@ export class ModifyUniBackupPolicyRequest extends $dara.Model {
   policyStatus?: string;
   /**
    * @remarks
-   * The number of days for which backup snapshots are retained.
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The retention period of backup snapshots, in days.
    * 
    * @example
    * 7
@@ -83,7 +92,7 @@ export class ModifyUniBackupPolicyRequest extends $dara.Model {
   retention?: number;
   /**
    * @remarks
-   * The network bandwidth throttling for backup network bandwidth. Unit: bytes.
+   * The network bandwidth throttling for backups. Unit: bytes.
    * 
    * @example
    * 1048576
@@ -98,6 +107,7 @@ export class ModifyUniBackupPolicyRequest extends $dara.Model {
       policyId: 'PolicyId',
       policyName: 'PolicyName',
       policyStatus: 'PolicyStatus',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       retention: 'Retention',
       speedLimiter: 'SpeedLimiter',
     };
@@ -112,6 +122,7 @@ export class ModifyUniBackupPolicyRequest extends $dara.Model {
       policyId: 'number',
       policyName: 'string',
       policyStatus: 'string',
+      resourceDirectoryAccountId: 'number',
       retention: 'number',
       speedLimiter: 'number',
     };

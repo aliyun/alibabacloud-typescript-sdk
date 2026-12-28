@@ -14,13 +14,16 @@ export class DeleteHybridProxyRequest extends $dara.Model {
    */
   clusterName?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The UUID of the proxy server to delete. The UUID starts with inet-proxy-.
+   * The UUID of the proxy server to delete, which starts with inet-proxy-.
    * 
    * This parameter is required.
    * 

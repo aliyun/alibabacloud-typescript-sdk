@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVulAutoRepairConfigResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of configurations for automatically fixable vulnerabilities on the current page.
+   * The number of auto-fixable vulnerability configurations returned on the current page.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class ListVulAutoRepairConfigResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of configurations for automatically fixable vulnerabilities to return on each page during paging in a paged query. Default value: **10**, which indicates that 10 configurations for automatically fixable vulnerabilities are displayed on each page.
+   * The number of auto-fixable vulnerability configurations returned per page during paging in a paged query. Default value: **10**, which indicates that 10 auto-fixable vulnerability configurations are displayed per page.
    * 
    * @example
    * 10
@@ -29,7 +29,7 @@ export class ListVulAutoRepairConfigResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of configurations for automatically fixable vulnerabilities.
+   * The total number of auto-fixable vulnerability configurations returned.
    * 
    * @example
    * 11
@@ -73,7 +73,7 @@ export class ListVulAutoRepairConfigResponseBodyVulAutoRepairConfigList extends 
   aliasName?: string;
   /**
    * @remarks
-   * The ID of the configuration for the automatically fixable vulnerability.
+   * The ID of the auto-fixable vulnerability configuration.
    * 
    * @example
    * 37338
@@ -98,8 +98,8 @@ export class ListVulAutoRepairConfigResponseBodyVulAutoRepairConfigList extends 
   /**
    * @remarks
    * The vulnerability type. Valid values:
-   * - **cve**: Linux vulnerability.
-   * - **sys**: Windows vulnerability.
+   * - **cve**: Linux vulnerability
+   * - **sys**: Windows vulnerability
    * 
    * @example
    * cve
@@ -137,7 +137,7 @@ export class ListVulAutoRepairConfigResponseBodyVulAutoRepairConfigList extends 
 export class ListVulAutoRepairConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. A value of **200** indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success. Other values indicate failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -174,10 +174,10 @@ export class ListVulAutoRepairConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Indicates whether the request was successful. Valid values:
    * 
-   * - **true**: The request is successful.
-   * - **false**: The request fails.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true
@@ -185,7 +185,7 @@ export class ListVulAutoRepairConfigResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The list of configurations for automatically fixable vulnerabilities.
+   * The list of auto-fixable vulnerability configurations.
    */
   vulAutoRepairConfigList?: ListVulAutoRepairConfigResponseBodyVulAutoRepairConfigList[];
   static names(): { [key: string]: string } {

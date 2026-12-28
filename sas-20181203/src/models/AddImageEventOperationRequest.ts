@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddImageEventOperationRequest extends $dara.Model {
   /**
    * @remarks
-   * The rule conditions in JSON format. Valid keys:
+   * The rule conditions. The value is in JSON format. Valid keys:
    * - **condition**: The matching condition.
    * - **type**: The matching type.
    * - **value**: The matching value.
@@ -16,7 +16,7 @@ export class AddImageEventOperationRequest extends $dara.Model {
   conditions?: string;
   /**
    * @remarks
-   * The alert item keyword.
+   * The keyword of the alert item.
    * 
    * @example
    * PEM
@@ -24,7 +24,7 @@ export class AddImageEventOperationRequest extends $dara.Model {
   eventKey?: string;
   /**
    * @remarks
-   * The alert item name.
+   * The name of the alert item.
    * 
    * @example
    * PEM
@@ -32,8 +32,8 @@ export class AddImageEventOperationRequest extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The alerting type. Valid values:
-   * - **sensitiveFile**: Sensitive files.
+   * The Alarm Metric for alerting. Valid values:
+   * - **sensitiveFile**: Sensitive file.
    * 
    * @example
    * sensitiveFile
@@ -41,7 +41,7 @@ export class AddImageEventOperationRequest extends $dara.Model {
   eventType?: string;
   /**
    * @remarks
-   * The note to be added.
+   * The note to add.
    * 
    * @example
    * test
@@ -57,16 +57,20 @@ export class AddImageEventOperationRequest extends $dara.Model {
    */
   operationCode?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The rule scope in JSON format. Valid keys:
+   * The rule scope. The value is in JSON format. Valid keys:
    * - **type**: The scope type.
    * - **value**: The scope value.
-   * > This parameter and **Source** cannot be left empty at the same time. If **Source** is set to **agentless**, this parameter is invalid.
+   * > This parameter and **Source** cannot be left empty at the same time. If **Source** is set to **agentless**, this parameter does not take effect.
    * 
    * @example
    * {\"type\": \"repo\", \"value\": \"test-aaa/shenzhen-repo-01\"}
@@ -77,7 +81,7 @@ export class AddImageEventOperationRequest extends $dara.Model {
    * The source of the whitelist. Valid values:
    * - **image**: Image.
    * - **agentless**: Agentless detection.
-   * > This parameter and **Scenarios** cannot be left empty at the same time. If this parameter is set to **agentless**, the **Scenarios** parameter is invalid.
+   * > This parameter and **Scenarios** cannot be left empty at the same time. If this parameter is set to **agentless**, the **Scenarios** parameter does not take effect.
    * 
    * @example
    * agentless

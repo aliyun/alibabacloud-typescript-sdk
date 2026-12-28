@@ -16,7 +16,7 @@ export class PublicSyncAndCreateImageScanTaskRequest extends $dara.Model {
    *     - gitlab: GitLab
    *     - dockerhub: Docker Hub
    * - **RepoId**: The ID of the image repository.
-   * - **InstanceId**: The ID of the ACR image repository instance, which is the ID of the ACR Enterprise instance (in the cri-xxx format). The server uses this ID to invoke the ACR Enterprise Edition GetRepository operation to verify the image repository. A failed verification returns IllegalParameter (HTTP 400, error code -101). Numeric IDs of other image repository types cannot pass this verification.
+   * - **InstanceId**: The ID of the ACR image repository instance, which is the ID of the ACR Enterprise instance (in the cri-xxx format). The server uses this ID to invoke the ACR Enterprise Edition GetRepository operation to verify the image repository. If the verification failed, IllegalParameter (HTTP 400, error code -101) is returned. Numeric IDs of other image repository types cannot pass this verification.
    * - **RepoNamespace**: The namespace of the image repository.
    * - **RegionId**: The region ID of the image.
    * - **RepoName**: The name of the image repository.
@@ -33,6 +33,15 @@ export class PublicSyncAndCreateImageScanTaskRequest extends $dara.Model {
   images?: string;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The IP address of the access source.
    * 
    * @example
@@ -42,6 +51,7 @@ export class PublicSyncAndCreateImageScanTaskRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       images: 'Images',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -49,6 +59,7 @@ export class PublicSyncAndCreateImageScanTaskRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       images: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

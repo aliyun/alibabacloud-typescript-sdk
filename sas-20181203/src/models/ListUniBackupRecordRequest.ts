@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUniBackupRecordRequest extends $dara.Model {
   /**
    * @remarks
-   * The region where the anti-ransomware backup service is deployed.
+   * The region where the anti-ransomware backup service is located.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListUniBackupRecordRequest extends $dara.Model {
   backupRegionId?: string;
   /**
    * @remarks
-   * The Settings for the page number of the current page during paging in a paged query. Default value: **1**.
+   * The page number of the current page for a paged query. You can adjust the paging Settings to specify the page number. Default value: **1**.
    * 
    * @example
    * 1
@@ -23,7 +23,7 @@ export class ListUniBackupRecordRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.
+   * The identification information of the server protected by the anti-ransomware policy that you want to query. You can enter the IP address or instance ID of the server.
    * 
    * @example
    * 1.1.XX.XX
@@ -31,12 +31,20 @@ export class ListUniBackupRecordRequest extends $dara.Model {
   machineRemark?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page during paging in a paged query.
+   * The maximum number of entries to return per page for a paged query. This parameter controls the paging behavior.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the Resource Directory folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

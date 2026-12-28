@@ -3,10 +3,18 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeCustomizedDictUploadInfoRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The source IP address.
+   * The IP address of the access source.
    * 
    * @example
    * 106.11.43.***

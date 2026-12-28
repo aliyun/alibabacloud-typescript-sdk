@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteTagWithUuidRequest extends $dara.Model {
   /**
    * @remarks
-   * The label name.
+   * The tag name.
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class DeleteTagWithUuidRequest extends $dara.Model {
   /**
    * @remarks
    * The list of server UUIDs.
-   * > If UuidList is specified, Security Center deletes the label only from the servers included in UuidList. If UuidList is empty, Security Center deletes the label from all servers.
+   * > If UuidList is specified, Security Center deletes the tag only from the servers specified in UuidList when you call this operation. If UuidList is empty, Security Center deletes the tag from all servers.
    * 
    * @example
    * 111-xx,aa-bb

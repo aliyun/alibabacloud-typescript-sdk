@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePropertyProcItemRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number for a paging query.
+   * The page number of the current page returned during paging for a paged query.
    * 
    * @example
    * 1
@@ -29,12 +29,20 @@ export class DescribePropertyProcItemRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page for a paging query.
+   * The maximum number of entries to return per page during paging for a paged query.
    * 
    * @example
    * 10
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

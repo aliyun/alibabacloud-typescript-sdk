@@ -16,12 +16,21 @@ export class ModifyVulWhitelistTargetRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The reason for adding the whitelist.
+   * The reason for adding the servers to the whitelist.
    * 
    * @example
    * 1221
    */
   reason?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address.
@@ -33,11 +42,11 @@ export class ModifyVulWhitelistTargetRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies the scope where the whitelist takes effect. This field is in JSON format and contains the following fields:
-   * - **type**: the scope type. Valid values:
-   *     - **GroupId**: group
-   *     - **Uuid**: server asset
-   * - **uuids**: the collection of server asset UUIDs.
-   * - **groupIds**: the collection of group IDs.
+   * - **type**: the target type. Valid values:
+   *     - **GroupId**: server group
+   *     - **Uuid**: server
+   * - **uuids**: the UUIDs of the servers.
+   * - **groupIds**: the IDs of the server groups.
    * > If this value is empty, the whitelist applies to all servers. If **type** is set to **GroupId**, **groupIds** cannot be empty. If **type** is set to **Uuid**, **uuids** cannot be empty.
    * 
    * @example
@@ -54,6 +63,7 @@ export class ModifyVulWhitelistTargetRequest extends $dara.Model {
     return {
       id: 'Id',
       reason: 'Reason',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       targetInfo: 'TargetInfo',
     };
@@ -63,6 +73,7 @@ export class ModifyVulWhitelistTargetRequest extends $dara.Model {
     return {
       id: 'number',
       reason: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       targetInfo: 'string',
     };

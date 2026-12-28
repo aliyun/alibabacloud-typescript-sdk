@@ -7,9 +7,8 @@ export class ModifyContainerDefenseRuleRequestScope extends $dara.Model {
    * @remarks
    * Specifies whether to include all namespaces. Valid values:
    * 
-   * - **0**: no
-   * 
-   * - **1**: yes
+   * - **0**: No.
+   * - **1**: Yes.
    * 
    * @example
    * 1
@@ -17,9 +16,8 @@ export class ModifyContainerDefenseRuleRequestScope extends $dara.Model {
   allNamespace?: number;
   /**
    * @remarks
-   * The ID of the cluster on which the rule takes effect.
-   * 
-   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+   * The ID of the cluster where the rule takes effect.
+   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
    * 
    * @example
    * c54b***1501
@@ -27,7 +25,7 @@ export class ModifyContainerDefenseRuleRequestScope extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The namespaces.
+   * The list of namespaces.
    */
   namespaces?: string[];
   static names(): { [key: string]: string } {
@@ -61,21 +59,19 @@ export class ModifyContainerDefenseRuleRequestScope extends $dara.Model {
 export class ModifyContainerDefenseRuleRequestWhitelist extends $dara.Model {
   /**
    * @remarks
-   * The hash values of the files that need to be added to the whitelist.
-   * 
-   * > This parameter is not supported.
+   * The file hash.>Notice: This parameter is not supported.
    * 
    * @deprecated
    */
   hash?: string[];
   /**
    * @remarks
-   * The images that need to be added to the whitelist.
+   * The image to be added to the whitelist.
    */
   image?: string[];
   /**
    * @remarks
-   * The paths to the files that need to be added to the whitelist.
+   * The list of file paths added to the whitelist.
    */
   path?: string[];
   static names(): { [key: string]: string } {
@@ -118,17 +114,25 @@ export class ModifyContainerDefenseRuleRequest extends $dara.Model {
    * The description of the rule.
    * 
    * @example
-   * 防御规则。
+   * Defense rule
    */
   description?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The action specified in the rule. Valid values:
+   * The action of the rule. Valid values:
    * 
-   * - **1**: alert
+   * - **1**: Alert.
    * 
-   * - **2**: block
+   * - **2**: Block.
    * 
    * @example
    * 1
@@ -137,8 +141,8 @@ export class ModifyContainerDefenseRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the rule.
-   * 
-   * > You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to query the IDs of rules.
+   * > You can call the [ListContainerDefenseRule](https://help.aliyun.com/document_detail/2590599.html) operation to obtain this parameter.
+   * > Note: This parameter is actually required. If it is not provided, the API returns a 400 error.
    * 
    * @example
    * 123
@@ -154,11 +158,10 @@ export class ModifyContainerDefenseRuleRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The status of the rule. Valid values:
+   * The status of the rule switch. Valid values:
    * 
-   * - **1**: enabled
-   * 
-   * - **0**: disabled
+   * - **1**: Enabled.
+   * - **0**: Disabled.
    * 
    * @example
    * 1
@@ -167,10 +170,8 @@ export class ModifyContainerDefenseRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the rule. Valid values:
-   * 
-   * - 1: system rule
-   * 
-   * - 2: custom rule
+   * - 1: System rule
+   * - 2: User rule
    * 
    * @example
    * 1
@@ -178,7 +179,8 @@ export class ModifyContainerDefenseRuleRequest extends $dara.Model {
   ruleType?: number;
   /**
    * @remarks
-   * The effective scope of the rule.
+   * The list of effective scopes for the rule.
+   * > Note: This parameter is actually required. If it is not provided, the API returns a 400 error.
    */
   scope?: ModifyContainerDefenseRuleRequestScope[];
   /**

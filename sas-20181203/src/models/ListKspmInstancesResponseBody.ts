@@ -97,7 +97,7 @@ export class ListKspmInstancesResponseBodyInstances extends $dara.Model {
   riskStatus?: string;
   /**
    * @remarks
-   * The security information of the asset.
+   * The security information about the asset.
    * 
    * @example
    * {\"seriousNum\":0,\"appNum\":0,\"baselineMedium\":0,\"remindNum\":0,\"imageVulNntf\":0,\"cveNum\":0,\"vul\":0,\"uuid\":\"rm-uf6t6u05n6g485o70\",\"emgNum\":0,\"weakPWNum\":0,\"imageMaliciousFileRemind\":0,\"imageBaselineMedium\":0,\"laterVulCount\":0,\"cmsNum\":0,\"imageMaliciousFileSerious\":0,\"agentlessMalicious\":0,\"suspNum\":0,\"imageBaselineHigh\":0,\"asapVulCount\":0,\"imageVulLater\":0,\"agentlessAll\":0,\"sysNum\":0,\"containerLater\":0,\"containerSuspicious\":0,\"imageBaselineNum\":0,\"newSuspicious\":0,\"nntfVulCount\":0,\"scaNum\":0,\"containerNntf\":0,\"health\":0,\"trojan\":0,\"suspicious\":0,\"imageMaliciousFileSuspicious\":0,\"containerRemind\":0,\"baselineLow\":0,\"imageVulAsap\":0,\"imageBaselineLow\":0,\"containerAsap\":0,\"agentlessBaseline\":0,\"agentlessVulSca\":0,\"agentlessVulCve\":0,\"containerSerious\":0,\"baselineHigh\":0,\"account\":0,\"baselineNum\":6}
@@ -177,7 +177,7 @@ export class ListKspmInstancesResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The current page number in a paged query.
+   * The current page number for paging in a paged query.
    * 
    * @example
    * 1
@@ -185,7 +185,7 @@ export class ListKspmInstancesResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query.
+   * The maximum number of entries returned per page for paging in a paged query.
    * 
    * @example
    * 20
@@ -234,7 +234,7 @@ export class ListKspmInstancesResponseBody extends $dara.Model {
   instances?: ListKspmInstancesResponseBodyInstances[];
   /**
    * @remarks
-   * The page information for a paged query.
+   * The page information for paging in a paged query.
    */
   pageInfo?: ListKspmInstancesResponseBodyPageInfo;
   /**
@@ -247,9 +247,9 @@ export class ListKspmInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call is successful. Valid values:
-   * - **true**: Successful.
-   * - **false**: Failed.
+   * Indicates whether the request is successful. Valid values:
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

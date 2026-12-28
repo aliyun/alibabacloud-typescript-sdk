@@ -29,7 +29,7 @@ export class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles extends $dara.Mod
   id?: number;
   /**
    * @remarks
-   * The instance ID of the asset.
+   * The asset instance ID.
    * 
    * @example
    * i-2ze9t1qp36n1436m****
@@ -37,7 +37,7 @@ export class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles extends $dara.Mod
   instanceId?: string;
   /**
    * @remarks
-   * The name of the server where the quarantined file resides.
+   * The name of the server where the quarantined file is located.
    * 
    * @example
    * iZwz98dkiw3vbrtqrt5v****
@@ -45,7 +45,7 @@ export class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles extends $dara.Mod
   instanceName?: string;
   /**
    * @remarks
-   * The public IP address of the server where the quarantined file resides.
+   * The public IP address of the server where the quarantined file is located.
    * 
    * @example
    * 47.XX.XX.131
@@ -53,7 +53,7 @@ export class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles extends $dara.Mod
   internetIp?: string;
   /**
    * @remarks
-   * The private IP address of the server where the quarantined file resides.
+   * The private IP address of the server where the quarantined file is located.
    * 
    * @example
    * 192.168.XX.XX
@@ -61,7 +61,7 @@ export class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles extends $dara.Mod
   intranetIp?: string;
   /**
    * @remarks
-   * The public IP address of the server where the quarantined file resides.
+   * The public IP address of the server where the quarantined file is located.
    * 
    * @example
    * 47.XX.XX.131
@@ -105,8 +105,8 @@ export class DescribeSuspEventQuaraFilesResponseBodyQuaraFiles extends $dara.Mod
    * - **quaraFailed**: Quarantine failed.
    * - **quaraDone**: Quarantine succeeded.
    * - **quaraing**: Quarantining.
-   * - **rollbackFailed**: Restore failed.
-   * - **rollbackDone**: Restore succeeded.
+   * - **rollbackFailed**: Restoration failed.
+   * - **rollbackDone**: Restoration succeeded.
    * - **rollbacking**: Restoring.
    * 
    * @example
@@ -197,7 +197,7 @@ export class DescribeSuspEventQuaraFilesResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of quarantined files returned per page.
+   * The maximum number of quarantined files returned on each page.
    * 
    * @example
    * 20

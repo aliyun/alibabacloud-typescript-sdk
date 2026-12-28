@@ -55,7 +55,7 @@ export class ModifyContainerPluginRuleResponseBodyData extends $dara.Model {
 export class ModifyContainerPluginRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of escape prevention rules.
+   * The list of container escape prevention rules.
    */
   data?: ModifyContainerPluginRuleResponseBodyData;
   /**

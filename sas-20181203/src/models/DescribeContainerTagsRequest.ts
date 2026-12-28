@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeContainerTagsRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the application.
+   * The application name.
    * 
    * @example
    * node-exporter
@@ -13,9 +13,8 @@ export class DescribeContainerTagsRequest extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * The ID of the cluster to which the container belongs.
-   * 
-   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the IDs of clusters.
+   * The ID of the container cluster to query.
+   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the parameter value.
    * 
    * @example
    * c22143730ab6e40b09ec7c1c51d4d****
@@ -33,15 +32,12 @@ export class DescribeContainerTagsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The name of the attribute that is used for the query. Valid values:
+   * The search field. Valid values:
    * 
-   * - **namespace**: the namespace
-   * 
-   * - **appName**: the application name
-   * 
-   * - **image**: the image
-   * 
-   * - **tag**: the tag
+   * - **namespace**: The namespace.
+   * - **appName**: The application name.
+   * - **image**: The image.
+   * - **tag**: The tag.
    * 
    * This parameter is required.
    * 
@@ -51,7 +47,7 @@ export class DescribeContainerTagsRequest extends $dara.Model {
   fieldName?: string;
   /**
    * @remarks
-   * The value of the attribute that is used for the query.
+   * The value corresponding to the search field.
    * 
    * @example
    * demo4
@@ -67,7 +63,7 @@ export class DescribeContainerTagsRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The number of entries to return on each page. Default value: 200.
+   * The maximum number of entries to return on each page during paging for a paged query. Default value: 200.
    * 
    * This parameter is required.
    * 
@@ -75,6 +71,14 @@ export class DescribeContainerTagsRequest extends $dara.Model {
    * 200
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the Resource Directory (folder).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter value.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

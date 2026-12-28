@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeConcernNecessityRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type of the request and response messages. Valid values:
+   * The language of the request and response messages. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 

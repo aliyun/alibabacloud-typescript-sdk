@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The rule ID. This parameter is optional. If you do not specify this parameter, a whitelist rule is created.
+   * The rule ID. This parameter is optional. If you do not specify this parameter, a new whitelist rule is created.
    * 
    * @example
    * 1
@@ -14,7 +14,7 @@ export class UpdateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The alerting name. Valid values:
-   * - ALL: all Alarm Metric.
+   * - ALL: all Alarm Metric
    * 
    * @example
    * ALL
@@ -38,8 +38,8 @@ export class UpdateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   fieldValue?: string;
   /**
    * @remarks
-   * The operator used for rule matching. Valid values:
-   * - strEqual: string equals.
+   * The operator used for rule evaluation. Valid values:
+   * - strEqual: string equality
    * 
    * @example
    * strEqual
@@ -47,7 +47,7 @@ export class UpdateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   operator?: string;
   /**
    * @remarks
-   * The remarks.
+   * The remark.
    * 
    * @example
    * test
@@ -55,8 +55,17 @@ export class UpdateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The business source. Valid values:
-   * - agentless: agentless detection.
+   * - agentless: agentless detection
    * 
    * @example
    * agentless
@@ -64,9 +73,9 @@ export class UpdateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The type of the target scope. Valid values:
+   * The type of the target to which the rule applies. Valid values:
    * - ALL: all assets
-   * - SELECTION_KEY: assets selected by using the asset selection component.
+   * - SELECTION_KEY: assets selected by using the asset selection component
    * 
    * @example
    * ALL
@@ -74,9 +83,9 @@ export class UpdateMaliciousFileWhitelistConfigRequest extends $dara.Model {
   targetType?: string;
   /**
    * @remarks
-   * The target scope. Valid values:
+   * The scope of the target to which the rule applies. Valid values:
    * - ALL: all assets
-   * - Other values: the key of the asset scope selected by using the asset selection component.
+   * - Other values: the key of the asset scope selected by using the asset selection component
    * 
    * @example
    * ALL
@@ -90,6 +99,7 @@ export class UpdateMaliciousFileWhitelistConfigRequest extends $dara.Model {
       fieldValue: 'FieldValue',
       operator: 'Operator',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       targetType: 'TargetType',
       targetValue: 'TargetValue',
@@ -104,6 +114,7 @@ export class UpdateMaliciousFileWhitelistConfigRequest extends $dara.Model {
       fieldValue: 'string',
       operator: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       targetType: 'string',
       targetValue: 'string',

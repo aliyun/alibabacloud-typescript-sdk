@@ -7,8 +7,8 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
    * @remarks
    * The defense mode. Valid values:
    * 
-   * - **block**: Block.
-   * - **audit**: Alert.
+   * - **block**: block
+   * - **audit**: alert
    * 
    * This parameter is required.
    * 
@@ -18,7 +18,7 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
   defenceMode?: string;
   /**
    * @remarks
-   * The full path of the directory that you want to protect.
+   * The protected directory, which is the full path of the directory that you want to protect.
    * 
    * This parameter is required.
    * 
@@ -28,8 +28,8 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
   dir?: string;
   /**
    * @remarks
-   * The directory that does not require web tamper-proofing protection (excluded directory).
-   * > This parameter is required when the protection pattern **Mode** is set to **blacklist**.
+   * The directory that does not require web tamper-proofing (namely, the excluded directory).
+   * > If you set the defense pattern **Mode** to **blacklist**, you must configure this parameter.
    * 
    * @example
    * /home/admin/test
@@ -37,8 +37,8 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
   exclusiveDir?: string;
   /**
    * @remarks
-   * The file that does not require web tamper-proofing protection (excluded file).
-   * > This parameter is required when the protection pattern **Mode** is set to **blacklist**.
+   * The files that do not require web tamper-proofing (namely, the excluded files).
+   * > If you set the defense pattern **Mode** to **blacklist**, you must configure this parameter.
    * 
    * @example
    * /home/admin/apache.log
@@ -46,7 +46,7 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
   exclusiveFile?: string;
   /**
    * @remarks
-   * The file types that do not require web tamper-proofing protection (excluded file types). Separate multiple file types with semicolons (;). Valid values:
+   * The file types that do not require web tamper-proofing (namely, the excluded file types). Separate multiple file types with semicolons. Valid values:
    * - php
    * - jsp
    * - asp
@@ -62,7 +62,7 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
    * - gif
    * - png
    * 
-   * > This parameter is required when the protection pattern **Mode** is set to **blacklist**.
+   * > If you set the defense pattern **Mode** to **blacklist**, you must configure this parameter.
    * 
    * @example
    * jpg
@@ -81,8 +81,8 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The file that requires protection.
-   * > This parameter is required when the protection pattern **Mode** is set to **whitelist**.
+   * The files that require protection.
+   * > If you set the defense pattern **Mode** to **whitelist**, you must configure this parameter.
    * 
    * @example
    * /home/admin/test.log
@@ -90,7 +90,7 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
   inclusiveFile?: string;
   /**
    * @remarks
-   * The file types that require web tamper-proofing protection. Separate multiple file types with semicolons (;). Valid values:
+   * The file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:
    * - php
    * - jsp
    * - asp
@@ -106,7 +106,7 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
    * - gif
    * - png
    * 
-   * > This parameter is required when the protection pattern **Mode** is set to **whitelist**.
+   * > If you set the defense pattern **Mode** to **whitelist**, you must configure this parameter.
    * 
    * @example
    * jpg
@@ -116,7 +116,7 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
    * @remarks
    * The language of the request and response. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -124,10 +124,10 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The local backup path for securely backing up the protected directory.  
-   * The format of the directory path may differ between Linux servers and Windows servers. Make sure that you enter the correct format. Refer to the following directory formats:
+   * The local backup path used to securely back up the protected directory.  
+   * The format of the protected directory path may differ between Linux and Windows servers. Make sure that you enter the correct format. You can refer to the following directory formats:
    *  - Linux server: /usr/local/aegis/bak
-   *  - Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak.
+   *  - Windows server: C:\Program Files (x86)\Alibaba\Aegis\bak
    * 
    * This parameter is required.
    * 
@@ -137,9 +137,9 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
   localBackupDir?: string;
   /**
    * @remarks
-   * The protection pattern. Valid values:
-   * - **whitelist**: whitelist mode. Protects only the specified directories and file types.
-   * - **blacklist**: blacklist mode. Protects all subdirectories, file types, and files under the specified directory except those that are excluded.
+   * The defense pattern. Valid values:
+   * - **whitelist**: whitelist mode, which protects the added protected directories and file types.
+   * - **blacklist**: blacklist mode, which protects every non-excluded subdirectory, file type, and specified file under the added protected directory.
    * 
    * @example
    * blacklist
@@ -147,7 +147,16 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The source IP address.
    * 
    * @example
    * 36.112.XX.XX
@@ -155,7 +164,7 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The UUID of the server whose protected directory you want to modify.
+   * The UUID of the server for which you want to modify the protected directory.
    * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the UUID of the server.
    * 
    * This parameter is required.
@@ -177,6 +186,7 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
       lang: 'Lang',
       localBackupDir: 'LocalBackupDir',
       mode: 'Mode',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       uuid: 'Uuid',
     };
@@ -195,6 +205,7 @@ export class ModifyWebLockUpdateConfigRequest extends $dara.Model {
       lang: 'string',
       localBackupDir: 'string',
       mode: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       uuid: 'string',
     };

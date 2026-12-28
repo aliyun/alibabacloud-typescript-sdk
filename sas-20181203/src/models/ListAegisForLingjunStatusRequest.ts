@@ -3,12 +3,17 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class ListAegisForLingjunStatusRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The list of UUIDs that uniquely identify Lingjun bare metal instances.
-   * 
-   * This parameter is required. If this parameter is not provided, the service returns an HTTP 400 fault with the error message "illegal parameter, param is uuids".
+   * The list of universally unique identifiers (UUIDs) of Lingjun bare metal instances. This parameter is required. If this parameter is not specified, the service returns HTTP 400 with the error message: illegal parameter, param is uuids.
    */
   uuids?: string[];
   static names(): { [key: string]: string } {

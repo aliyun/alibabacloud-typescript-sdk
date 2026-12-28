@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWebLockFileEventsRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return. Default value: **1**.
+   * The page number of the returned results. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,10 +13,9 @@ export class DescribeWebLockFileEventsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies whether the event on web tamper proofing is handled. Valid values:
-   * 
-   * *   **n**: The event on web tamper proofing is handled.
-   * *   **y**: The event on web tamper proofing is not handled.
+   * Specifies whether the web tamper-proofing events to query are handled. Valid values:
+   * - **n**: unhandled
+   * - **y**: handled
    * 
    * @example
    * n
@@ -24,7 +23,7 @@ export class DescribeWebLockFileEventsRequest extends $dara.Model {
   dealed?: string;
   /**
    * @remarks
-   * The number of entries to return on each page. Default value: **10**.
+   * The number of tamper-proofing events to return per page in a paged query. Default value: **10**, which indicates that 10 check results are displayed per page during paging.
    * 
    * @example
    * 20
@@ -32,7 +31,7 @@ export class DescribeWebLockFileEventsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The name of the process.
+   * The process name.
    * 
    * @example
    * sys_create
@@ -40,18 +39,25 @@ export class DescribeWebLockFileEventsRequest extends $dara.Model {
   processName?: string;
   /**
    * @remarks
-   * The name of the asset.
-   * 
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the names of assets.
+   * The asset name.
+   * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the asset name.
    * 
    * @example
    * test-ecs
    */
   remark?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource directory folder (Alibaba Cloud account).
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The beginning of the time range to query. The value is a UNIX timestamp.
+   * The start timestamp of the query.
    * 
    * @example
    * 1660649981419
@@ -59,7 +65,7 @@ export class DescribeWebLockFileEventsRequest extends $dara.Model {
   tsBegin?: number;
   /**
    * @remarks
-   * The end of the time range to query. The value is a UNIX timestamp.
+   * The end timestamp of the query.
    * 
    * @example
    * 1660649981419

@@ -15,9 +15,9 @@ export class ModifyCustomBlockRecordRequest extends $dara.Model {
   blockIp?: string;
   /**
    * @remarks
-   * The direction of the IP address blocked by the brute-force attacks blocking policy for the server. Valid values:
-   * - **in**: Inbound.
-   * - **out**: Outbound.
+   * The direction of traffic for the IP address blocked by the server brute-force attacks prevention policy. Valid values:
+   * - **in**: inbound
+   * - **out**: outbound
    * 
    * This parameter is required.
    * 
@@ -35,6 +35,14 @@ export class ModifyCustomBlockRecordRequest extends $dara.Model {
    * 1940899881000
    */
   expireTime?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**

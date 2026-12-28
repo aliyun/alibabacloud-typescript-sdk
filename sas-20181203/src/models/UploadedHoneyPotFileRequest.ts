@@ -8,7 +8,7 @@ export class UploadedHoneyPotFileRequest extends $dara.Model {
    * The FileKey used to upload the file.
    * > Format: HONEYPOT_FILE/{timestamp}_{custom file name}
    * 
-   * You must obtain this value by calling GetHoneyPotUploadPolicyInfo and using the returned Data.Key. Do not construct this value based on the format. Obtain the upload policy first, use the policy to upload the file, and then call this operation to register the upload result.
+   * You must obtain this value from GetHoneyPotUploadPolicyInfo by using the returned Data.Key. Do not construct this value based on the format. Obtain the upload policy first, use the policy to upload the file, and then call this operation to register the upload result.
    * 
    * This parameter is required.
    * 
@@ -40,7 +40,7 @@ export class UploadedHoneyPotFileRequest extends $dara.Model {
    * @remarks
    * The name of the honeypot image.
    * 
-   * Valid values must be obtained by calling ListAvailableHoneypot. Use the value of the HoneypotImageName field in the response.
+   * To obtain a valid value, call ListAvailableHoneypot and use the HoneypotImageName field in the response.
    * 
    * This parameter is required.
    * 
@@ -50,7 +50,7 @@ export class UploadedHoneyPotFileRequest extends $dara.Model {
   honeypotImageName?: string;
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
+   * The language type for sending requests and receiving messages. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -63,12 +63,21 @@ export class UploadedHoneyPotFileRequest extends $dara.Model {
    * @remarks
    * The ID of the honeypot management node.
    * > Call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
-   * Note: This parameter is required. If it is not provided, the API returns InvalidParam(400). Call ListHoneypotNode to obtain a valid NodeId.
+   * Note: This parameter is actually required. If you do not specify this parameter, the API returns InvalidParam(400). Call ListHoneypotNode to obtain a valid NodeId.
    * 
    * @example
    * cc427e14-f257-4670-9d2b-d83bbbe*****
    */
   nodeId?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The template prompt for the uploaded file.
@@ -87,6 +96,7 @@ export class UploadedHoneyPotFileRequest extends $dara.Model {
       honeypotImageName: 'HoneypotImageName',
       lang: 'Lang',
       nodeId: 'NodeId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       templateExtra: 'TemplateExtra',
     };
   }
@@ -99,6 +109,7 @@ export class UploadedHoneyPotFileRequest extends $dara.Model {
       honeypotImageName: 'string',
       lang: 'string',
       nodeId: 'string',
+      resourceDirectoryAccountId: 'number',
       templateExtra: 'string',
     };
   }

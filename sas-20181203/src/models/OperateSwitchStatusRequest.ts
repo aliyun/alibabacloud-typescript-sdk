@@ -5,8 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class OperateSwitchStatusRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the member account (Alibaba Cloud account) in the resource directory.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The rule ID.
-   * > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to obtain this parameter.
+   * > You can call the [ListSasContainerWebDefenseRule](https://help.aliyun.com/document_detail/2623606.html) operation to obtain the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -28,6 +37,7 @@ export class OperateSwitchStatusRequest extends $dara.Model {
   status?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleId: 'RuleId',
       status: 'Status',
     };
@@ -35,6 +45,7 @@ export class OperateSwitchStatusRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       ruleId: 'number',
       status: 'string',
     };

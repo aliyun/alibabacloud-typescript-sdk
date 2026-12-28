@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetHoneypotProbeRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the language type for requests and responses. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -17,7 +17,7 @@ export class GetHoneypotProbeRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the probe.
-   * >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+   * >You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to query this parameter.
    * 
    * This parameter is required.
    * 
@@ -25,6 +25,14 @@ export class GetHoneypotProbeRequest extends $dara.Model {
    * d6c1ebc9-a90d-4c9e-9490-328814d1ca00
    */
   probeId?: string;
+  /**
+   * @remarks
+   * The ID of the Resource folder member accounts (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

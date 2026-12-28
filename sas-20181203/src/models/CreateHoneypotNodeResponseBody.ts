@@ -43,7 +43,7 @@ export class CreateHoneypotNodeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The information about the created honeypot management node.
+   * The honeypot management node information.
    */
   honeypotNode?: CreateHoneypotNodeResponseBodyHoneypotNode;
   /**

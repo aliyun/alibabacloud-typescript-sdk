@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateImageVulWhitelistTargetResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to determine the cause of a failure.
+   * The result code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -13,10 +13,10 @@ export class UpdateImageVulWhitelistTargetResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The processing result. Valid values:
+   * The processing result.
    * 
-   * - **true**: Succeeded.
-   * - **false**: Failed.
+   * - **true**: The operation succeeded.
+   * - **false**: The operation failed.
    * 
    * @example
    * true
@@ -32,7 +32,7 @@ export class UpdateImageVulWhitelistTargetResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The returned message of the request result.
+   * The returned message.
    * 
    * @example
    * successful
@@ -40,7 +40,7 @@ export class UpdateImageVulWhitelistTargetResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 9F4E6157-9600-5588-86B9-38F09067****
@@ -48,10 +48,10 @@ export class UpdateImageVulWhitelistTargetResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call was successful. Valid values:
+   * Indicates whether the call was successful. Valid values:
    * 
-   * - **true**: The API call was successful.
-   * - **false**: The API call failed.
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

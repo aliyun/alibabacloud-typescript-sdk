@@ -24,7 +24,7 @@ export class ListUnknownThreatDetectProcessRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end time of the time range when the process was first detected. The value is a timestamp in milliseconds.
+   * The end time of the time range for the first detection. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1768891966345
@@ -32,7 +32,7 @@ export class ListUnknownThreatDetectProcessRequest extends $dara.Model {
   firstTimeEnd?: number;
   /**
    * @remarks
-   * The start time of the time range when the process was first detected. The value is a timestamp in milliseconds.
+   * The start time of the time range for the first detection. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1768891966344
@@ -48,7 +48,7 @@ export class ListUnknownThreatDetectProcessRequest extends $dara.Model {
   md5?: string;
   /**
    * @remarks
-   * The maximum number of entries per page in a paging query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * @example
    * 20
@@ -78,6 +78,14 @@ export class ListUnknownThreatDetectProcessRequest extends $dara.Model {
    * 172.20.XX.XX
    */
   remark?: string;
+  /**
+   * @remarks
+   * The ID of the member account (Alibaba Cloud account) in the resource directory.
+   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
@@ -97,7 +105,9 @@ export class ListUnknownThreatDetectProcessRequest extends $dara.Model {
   tag?: string;
   /**
    * @remarks
-   * The UUID of the server to query.
+   * The UUID of the server to be queried.
+   * 
+   * This parameter is required. If you do not specify this parameter, the service returns an InvalidUuid error (HTTP 400) with the error message "Invalid Uuid! uuid must not be null!".
    * 
    * @example
    * 50d213b4-3a35-427a-b8a5-04b0c7e1****

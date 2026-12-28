@@ -31,7 +31,16 @@ export class ModifyInterceptionTargetRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The list of labels.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The list of tags.
    * >You can call the [DescribeContainerTags](~~DescribeContainerTags~~) operation to obtain this parameter.
    */
   tagList?: string[];
@@ -59,7 +68,7 @@ export class ModifyInterceptionTargetRequest extends $dara.Model {
   /**
    * @remarks
    * The target type. Valid values:
-   * - **IMAGE**: image.
+   * - **IMAGE**: image
    * 
    * This parameter is required.
    * 
@@ -72,6 +81,7 @@ export class ModifyInterceptionTargetRequest extends $dara.Model {
       appName: 'AppName',
       imageList: 'ImageList',
       namespace: 'Namespace',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       tagList: 'TagList',
       targetId: 'TargetId',
       targetName: 'TargetName',
@@ -84,6 +94,7 @@ export class ModifyInterceptionTargetRequest extends $dara.Model {
       appName: 'string',
       imageList: { 'type': 'array', 'itemType': 'string' },
       namespace: 'string',
+      resourceDirectoryAccountId: 'number',
       tagList: { 'type': 'array', 'itemType': 'string' },
       targetId: 'number',
       targetName: 'string',

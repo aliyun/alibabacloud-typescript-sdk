@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageRepoDetailListRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the conditions for searching assets. This parameter is in JSON format and includes the following fields:
-   * - **name**: The search field.
-   * - **value**: The value of the search field.
-   * - **logicalExp**: The logical relationship among multiple search field values. Valid values:
-   *     - **OR**: Indicates an OR relationship among multiple search field values.
-   *     - **AND**: Indicates an AND relationship among multiple search field values.
+   * Sets the conditions for searching assets. This parameter is in JSON format and contains the following fields:
+   * - **name**: the search criterion.
+   * - **value**: the value of the search criterion.
+   * - **logicalExp**: the logical relationship among multiple search criterion values. Valid values:
+   *     - **OR**: The logical relationship among multiple search criterion values is **OR**.
+   *     - **AND**: The logical relationship among multiple search criterion values is **AND**.
    * > You can call the [DescribeImageRepoCriteria](~~DescribeImageRepoCriteria~~) operation to query the supported search conditions.
    * 
    * @example
@@ -19,7 +19,7 @@ export class DescribeImageRepoDetailListRequest extends $dara.Model {
   criteria?: string;
   /**
    * @remarks
-   * The page number of the page to return. Default value: **1**.
+   * The number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -27,9 +27,9 @@ export class DescribeImageRepoDetailListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies the logical relationship among multiple search conditions. Valid values:
-   * - **OR**: Indicates an OR relationship among multiple search conditions.
-   * - **AND**: Indicates an AND relationship among multiple search conditions.
+   * Sets the logical relationship among multiple search conditions. Valid values:
+   * - **OR**: The logical relationship among multiple conditions is **OR**.
+   * - **AND**: The logical relationship among multiple conditions is **AND**.
    * 
    * @example
    * OR
@@ -37,13 +37,21 @@ export class DescribeImageRepoDetailListRequest extends $dara.Model {
   logicalExp?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in paging. The default number of entries per page is 20. If this parameter is left empty, 20 entries are returned by default.
-   * > Specify a value for this parameter.
+   * The maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+   * > Do not leave PageSize empty.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
@@ -55,7 +63,7 @@ export class DescribeImageRepoDetailListRequest extends $dara.Model {
   sortField?: string;
   /**
    * @remarks
-   * The sort order. Valid values: ASC and DESC. Default value: DESC when SortField is specified.
+   * The sort order. Valid values: ASC and DESC. If SortField is specified, the default value is DESC.
    * 
    * @example
    * DESC

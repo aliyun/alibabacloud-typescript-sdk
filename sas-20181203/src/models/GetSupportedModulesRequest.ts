@@ -7,8 +7,8 @@ export class GetSupportedModulesRequest extends $dara.Model {
    * @remarks
    * Specifies the language type for requests and response messages. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh

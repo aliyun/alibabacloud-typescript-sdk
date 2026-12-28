@@ -13,6 +13,14 @@ export class DescribeWhiteListStrategyUuidCountRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
@@ -24,8 +32,8 @@ export class DescribeWhiteListStrategyUuidCountRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The ID of the policy.
-   * > You can call the [DescribeWhiteListStrategyStatistics](~~DescribeWhiteListStrategyStatistics~~) operation to query the value of this parameter.
+   * The policy ID.
+   * > You can call the [DescribeWhiteListStrategyStatistics](~~DescribeWhiteListStrategyStatistics~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -35,7 +43,7 @@ export class DescribeWhiteListStrategyUuidCountRequest extends $dara.Model {
   strategyId?: number;
   /**
    * @remarks
-   * The type of the policy. Valid values:
+   * The policy type. Valid values:
    * - **1**: learning policy
    * - **2**: application policy
    * 

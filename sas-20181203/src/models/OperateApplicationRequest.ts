@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class OperateApplicationRequestContainerWebDefenseApplicationDTOS extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster to which the container belongs.
-   * 
-   * >  You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to query the cluster ID.
+   * The ID of the container cluster to query.
+   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -17,10 +16,10 @@ export class OperateApplicationRequestContainerWebDefenseApplicationDTOS extends
   clusterId?: string;
   /**
    * @remarks
-   * Specifies whether to apply the configuration to the asset. Valid values:
+   * The configuration identifier of the application. Valid values:
    * 
-   * *   **add**: applied
-   * *   **del**: not applied
+   * - **add**: Applies to the asset.
+   * - **del**: Does not apply to the asset.
    * 
    * This parameter is required.
    * 
@@ -30,7 +29,7 @@ export class OperateApplicationRequestContainerWebDefenseApplicationDTOS extends
   flag?: string;
   /**
    * @remarks
-   * The application ID. If the application is newly added, you do not need to specify this parameter.
+   * The unique identifier of the application. This parameter is not required when you add an application.
    * 
    * @example
    * 196
@@ -38,7 +37,7 @@ export class OperateApplicationRequestContainerWebDefenseApplicationDTOS extends
   id?: number;
   /**
    * @remarks
-   * The value of the application tag.
+   * The tag value of the application.
    * 
    * This parameter is required.
    * 
@@ -76,14 +75,23 @@ export class OperateApplicationRequestContainerWebDefenseApplicationDTOS extends
 export class OperateApplicationRequest extends $dara.Model {
   /**
    * @remarks
-   * The container application that is protected from being tampered with.
+   * The list of applications for container tamper-proofing.
    * 
    * This parameter is required.
    */
   containerWebDefenseApplicationDTOS?: OperateApplicationRequestContainerWebDefenseApplicationDTOS[];
   /**
    * @remarks
-   * The ID of the rule.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The rule ID.
    * 
    * This parameter is required.
    * 
@@ -94,6 +102,7 @@ export class OperateApplicationRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       containerWebDefenseApplicationDTOS: 'ContainerWebDefenseApplicationDTOS',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleId: 'RuleId',
     };
   }
@@ -101,6 +110,7 @@ export class OperateApplicationRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       containerWebDefenseApplicationDTOS: { 'type': 'array', 'itemType': OperateApplicationRequestContainerWebDefenseApplicationDTOS },
+      resourceDirectoryAccountId: 'number',
       ruleId: 'number',
     };
   }

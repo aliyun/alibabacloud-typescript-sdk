@@ -18,7 +18,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end timestamp.
+   * The end time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1650470399999
@@ -58,7 +58,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
   internetIp?: string;
   /**
    * @remarks
-   * The internal IP address.
+   * The private IP address.
    * 
    * @example
    * 172.26.XX.XX
@@ -72,7 +72,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
    * - **WRITE**: File write.
    * - **READ**: File read.
    * - **RENAME**: File rename.
-   * - **CHOWN**: Change of file owner and group.
+   * - **CHOWN**: File owner and group change.
    * 
    * @example
    * READ
@@ -94,10 +94,18 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
    * c:/windows/system32/i****
    */
   procPath?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The name of the configured rule.
+   * The name of the rule.
    * 
    * @example
    * text-001
@@ -113,7 +121,7 @@ export class ListFileProtectClientEventRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The status of the event. Valid values:
+   * The event status. Valid values:
    * - **0**: Unhandled.
    * - **1**: Handled.
    * - **2**: Whitelisted.

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSyncAssetTaskListResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of IDC scan tasks on the current page.
+   * The number of IDC scan tasks displayed on the current page.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class DescribeSyncAssetTaskListResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The current page number during paging in a paged query.
+   * The current page number during paging for a paged query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeSyncAssetTaskListResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of IDC scan nodes returned per page in a paged query. Default value: 20, which indicates that 20 configurations for automatically fixable vulnerabilities are displayed on each page during paging.
+   * The number of IDC scan nodes returned per page during paging for a paged query. Default value: 20, which indicates that 20 auto-fixable vulnerability configurations are displayed on each page.
    * 
    * @example
    * 20
@@ -65,7 +65,7 @@ export class DescribeSyncAssetTaskListResponseBodyPageInfo extends $dara.Model {
 export class DescribeSyncAssetTaskListResponseBodyTaskRecords extends $dara.Model {
   /**
    * @remarks
-   * The number of assets discovered by the task.
+   * The number of assets discovered by this task.
    * 
    * @example
    * 100
@@ -89,7 +89,7 @@ export class DescribeSyncAssetTaskListResponseBodyTaskRecords extends $dara.Mode
   processRate?: number;
   /**
    * @remarks
-   * The ID of the root task.
+   * The root task ID.
    * 
    * @example
    * 73c392f9c505129a257472a3f911d65d
@@ -105,7 +105,7 @@ export class DescribeSyncAssetTaskListResponseBodyTaskRecords extends $dara.Mode
   taskEndTime?: number;
   /**
    * @remarks
-   * The name of the task.
+   * The task name.
    * 
    * @example
    * IDC_PROBE_SCAN-1.1.1..124-lse_ubuntu_test1
@@ -113,7 +113,7 @@ export class DescribeSyncAssetTaskListResponseBodyTaskRecords extends $dara.Mode
   taskName?: string;
   /**
    * @remarks
-   * The actual start timestamp of the task, in milliseconds.
+   * The actual start timestamp of the task. Unit: milliseconds.
    * 
    * @example
    * 1633746651715
@@ -135,7 +135,7 @@ export class DescribeSyncAssetTaskListResponseBodyTaskRecords extends $dara.Mode
   taskStatus?: string;
   /**
    * @remarks
-   * The type of the task. The value is fixed as **IDC_PROBE_SCAN**, which indicates an IDC scan task.
+   * The task type. The value is fixed as **IDC_PROBE_SCAN**, which indicates an IDC scan task.
    * 
    * @example
    * IDC_PROBE_SCAN

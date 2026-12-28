@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryGroupedSecurityEventMarkMissListResponseBodyList extends $dara.Model {
   /**
    * @remarks
-   * The ID of the user.
+   * The user ID.
    * 
    * @example
    * 31412647
@@ -15,8 +15,8 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyList extends $dara
    * @remarks
    * The handling method. Valid values:
    * 
-   * *   **auto_add_white**: Automatically Added to Whitelist
-   * *   **defense_not_notification**: Defense Without Notification
+   * - **auto_add_white**: automatic whitelisting
+   * - **defense_not_notification**: defense only without notification
    * 
    * @example
    * auto_add_white
@@ -24,7 +24,7 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyList extends $dara
   disposalWay?: string;
   /**
    * @remarks
-   * The name of the alert event. The value indicates a subtype.
+   * The name of the alert event (subtype).
    * 
    * @example
    * Login with unusual location
@@ -32,7 +32,7 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyList extends $dara
   eventName?: string;
   /**
    * @remarks
-   * The name of the alert event. The value indicates a type.
+   * The original name of the alert event (parent type).
    * 
    * @example
    * login_common_location
@@ -40,7 +40,7 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyList extends $dara
   eventNameOriginal?: string;
   /**
    * @remarks
-   * The subtype of the alert event.
+   * The alerting event type (child class).
    * 
    * @example
    * Unusual Logon
@@ -48,15 +48,15 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyList extends $dara
   eventType?: string;
   /**
    * @remarks
-   * The type of the alert event.
+   * The original alerting event type (parent type).
    * 
    * @example
-   * Unusual logon
+   * Abnormal logon
    */
   eventTypeOriginal?: string;
   /**
    * @remarks
-   * The field that is used in the whitelist rule.
+   * The whitelisted field.
    * 
    * @example
    * type
@@ -64,7 +64,7 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyList extends $dara
   field?: string;
   /**
    * @remarks
-   * The value of the field.
+   * The whitelisted value.
    * 
    * @example
    * root
@@ -72,7 +72,7 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyList extends $dara
   fieldValue?: string;
   /**
    * @remarks
-   * The alias of the field.
+   * The alias of the whitelisted field.
    * 
    * @example
    * Logon Time
@@ -82,11 +82,11 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyList extends $dara
    * @remarks
    * The operator. Valid values:
    * 
-   * *   **contains**: contains
-   * *   **notContains**: does not contain
-   * *   **strEqual**: equals
-   * *   **strNotEqual**: does not equal
-   * *   **regex**: regular expression
+   * - **contains**: contains
+   * - **notContains**: does not contain
+   * - **strEqual**: equal to
+   * - **strNotEqual**: not equal to
+   * - **regex**: regular expression
    * 
    * @example
    * contains
@@ -94,7 +94,7 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyList extends $dara
   operate?: string;
   /**
    * @remarks
-   * The UUIDs of assets. Multiple UUIDs are separated by commas (,).
+   * The asset IDs. Separate multiple asset IDs with commas (,).
    * 
    * @example
    * 6985b88c-eb19-4d27-98ad-e4a42312****,5721d503-9b04-4243-89ca-1fb8ca5e****,db2678c3-10e3-4a20-92f1-265f6****
@@ -144,7 +144,7 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyList extends $dara
 export class QueryGroupedSecurityEventMarkMissListResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of whitelist rules on the current page.
    * 
    * @example
    * 9
@@ -152,7 +152,7 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyPageInfo extends $
   count?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -160,7 +160,7 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyPageInfo extends $
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page. Default value: **20**.
+   * The number of whitelist rules returned per page in a paged query. Default value: **20**, which indicates that 20 whitelist rules are displayed on each page during paging.
    * 
    * @example
    * 20
@@ -168,7 +168,7 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyPageInfo extends $
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of whitelist rules returned.
    * 
    * @example
    * 69
@@ -204,7 +204,7 @@ export class QueryGroupedSecurityEventMarkMissListResponseBodyPageInfo extends $
 export class QueryGroupedSecurityEventMarkMissListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned. The status code **200** indicates that the request is successful. Other status codes indicate that the request fails. You can identify the cause of the failure based on the status code.
+   * The status code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -212,12 +212,12 @@ export class QueryGroupedSecurityEventMarkMissListResponseBody extends $dara.Mod
   code?: string;
   /**
    * @remarks
-   * An array that consists of the whitelist rules.
+   * The collection of whitelist rules.
    */
   list?: QueryGroupedSecurityEventMarkMissListResponseBodyList[];
   /**
    * @remarks
-   * The error message returned.
+   * The detailed information about the error code.
    * 
    * @example
    * There was an error with your request.
@@ -230,7 +230,7 @@ export class QueryGroupedSecurityEventMarkMissListResponseBody extends $dara.Mod
   pageInfo?: QueryGroupedSecurityEventMarkMissListResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * 965F9282-D403-4FA2-B1B9-10F62DC719BF
@@ -238,10 +238,9 @@ export class QueryGroupedSecurityEventMarkMissListResponseBody extends $dara.Mod
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * 
-   * *   **true**: yes
-   * *   **false**: no
+   * Indicates whether the request was successful. Valid values:
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

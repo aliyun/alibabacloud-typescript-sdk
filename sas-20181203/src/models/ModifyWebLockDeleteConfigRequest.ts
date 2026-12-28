@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyWebLockDeleteConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the protected directory to delete.
+   * The ID of the protected directory to be deleted.
    * > You can call the [DescribeWebLockConfigList](~~DescribeWebLockConfigList~~) operation to obtain the ID of the protected directory.
    * 
    * This parameter is required.
@@ -16,15 +16,24 @@ export class ModifyWebLockDeleteConfigRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The language type for requests and responses. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource directory (folder). The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The IP address of the access source.
@@ -48,6 +57,7 @@ export class ModifyWebLockDeleteConfigRequest extends $dara.Model {
     return {
       id: 'Id',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       uuid: 'Uuid',
     };
@@ -57,6 +67,7 @@ export class ModifyWebLockDeleteConfigRequest extends $dara.Model {
     return {
       id: 'number',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       uuid: 'string',
     };

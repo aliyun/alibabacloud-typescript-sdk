@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCustomBlockRecordsRequest extends $dara.Model {
   /**
    * @remarks
-   * The IP address to be blocked to prevent brute-force attacks.
+   * The IP address to block to prevent brute-force attacks.
    * 
    * @example
    * 117.66.XX.XX
@@ -13,7 +13,7 @@ export class DescribeCustomBlockRecordsRequest extends $dara.Model {
   blockIp?: string;
   /**
    * @remarks
-   * Specifies the page number of the returned results. Default value: **1**.
+   * Specifies the page number from which to display the query results. Default value: **1**.
    * 
    * @example
    * 1
@@ -21,20 +21,28 @@ export class DescribeCustomBlockRecordsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Settings for paging. Specifies the number of records to return on each page during a paged query. Default value: **20**, which indicates that 20 records are displayed on each page.
+   * Settings for paging in a paged query: the number of record entries to display per page. Default value: **20**, which indicates that 20 records are displayed per page.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
    * The status of the defense rule against brute-force attacks. Valid values:
-   * - **0**: invalid
-   * - **1**: enabled
-   * - **2**: failed
+   * - **0**: Inactive.
+   * - **1**: Enabled.
+   * - **2**: Failed.
    * 
    * @example
    * 1

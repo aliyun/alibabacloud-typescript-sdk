@@ -16,7 +16,8 @@ export class DeleteHoneypotProbeRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The probe ID. You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
+   * The ID of the probe.
+   * > You can call the [ListHoneypotProbe](~~ListHoneypotProbe~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -24,6 +25,14 @@ export class DeleteHoneypotProbeRequest extends $dara.Model {
    * 95f0f79c-f7e9-4b09-a6e3-95a4cb6d****
    */
   probeId?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

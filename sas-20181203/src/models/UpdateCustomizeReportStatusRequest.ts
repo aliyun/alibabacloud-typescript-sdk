@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateCustomizeReportStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The time when the report is pinned. Unit: milliseconds.
+   * The pin time. Unit: milliseconds.
    * 
    * @example
    * 1717430400000
@@ -14,7 +14,7 @@ export class UpdateCustomizeReportStatusRequest extends $dara.Model {
   /**
    * @remarks
    * The report ID.
-   * >You can call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to obtain this parameter.
+   * >You can call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to retrieve this parameter.
    * 
    * This parameter is required.
    * 
@@ -24,9 +24,9 @@ export class UpdateCustomizeReportStatusRequest extends $dara.Model {
   reportId?: number;
   /**
    * @remarks
-   * The status of the report. Valid values:
-   *  - **0**: disabled
-   *  - **1**: enabled
+   * The report status. Valid values:
+   *  - **0**: Disabled.
+   *  - **1**: Enabled.
    * 
    * This parameter is required.
    * 
@@ -34,11 +34,21 @@ export class UpdateCustomizeReportStatusRequest extends $dara.Model {
    * 1
    */
   reportStatus?: number;
+  /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       pinnedTime: 'PinnedTime',
       reportId: 'ReportId',
       reportStatus: 'ReportStatus',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -47,6 +57,7 @@ export class UpdateCustomizeReportStatusRequest extends $dara.Model {
       pinnedTime: 'number',
       reportId: 'number',
       reportStatus: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

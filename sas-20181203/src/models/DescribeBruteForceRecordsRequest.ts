@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBruteForceRecordsRequest extends $dara.Model {
   /**
    * @remarks
-   * The IP address blocked in defense against brute-force attacks.
+   * The IP address blocked by the prevention policy for brute-force attacks.
    * 
    * @example
    * 175.106.XX.XX
@@ -13,7 +13,7 @@ export class DescribeBruteForceRecordsRequest extends $dara.Model {
   blockIp?: string;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page for paging in a paged query.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribeBruteForceRecordsRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paging query. Default value: 20. If you leave this parameter empty, 20 entries are returned. Specify a value for this parameter.
+   * The maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default. Specify this parameter.
    * 
    * @example
    * 20
@@ -43,6 +43,14 @@ export class DescribeBruteForceRecordsRequest extends $dara.Model {
    * 222.185.XX.XX
    */
   remark?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**

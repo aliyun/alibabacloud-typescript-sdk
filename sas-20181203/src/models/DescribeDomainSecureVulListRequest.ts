@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDomainSecureVulListRequest extends $dara.Model {
   /**
    * @remarks
-   * The identifier of the request source. Set the value to sas.
+   * The identifier of the request source. The value is fixed to sas.
    * 
    * @example
    * sas
@@ -13,7 +13,7 @@ export class DescribeDomainSecureVulListRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * Specifies the language type for the request and response messages. Default value: **zh**. Valid values:
    * - **zh**: Chinese
    * - **en**: English
    * 
@@ -21,6 +21,14 @@ export class DescribeDomainSecureVulListRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

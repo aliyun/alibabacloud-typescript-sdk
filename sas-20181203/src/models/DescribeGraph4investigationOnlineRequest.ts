@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGraph4InvestigationOnlineRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the alert event. You can call [DescribeSuspEvents](~~DescribeSuspEvents~~) to obtain the alert event ID. The value is in the data.SuspEvents[index].UniqueInfo path.
+   * The ID of the alert event. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain the alert event ID. The value path is data.SuspEvents[index].UniqueInfo.
    * 
    * This parameter is required. If this parameter is not specified, the API returns error code -101.
    * 
@@ -15,7 +15,7 @@ export class DescribeGraph4InvestigationOnlineRequest extends $dara.Model {
   anomalyId?: string;
   /**
    * @remarks
-   * The UUID of the asset associated with the alert event. You can call [DescribeSuspEvents](~~DescribeSuspEvents~~) to obtain the asset UUID. The value is in the data.SuspEvents[index].Uuid path.
+   * The UUID of the asset associated with the alert event. You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain the asset UUID. The value path is data.SuspEvents[index].Uuid.
    * 
    * This parameter is required. If this parameter is not specified, the API returns error code -101.
    * 
@@ -25,7 +25,7 @@ export class DescribeGraph4InvestigationOnlineRequest extends $dara.Model {
   anomalyUuid?: string;
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -36,7 +36,7 @@ export class DescribeGraph4InvestigationOnlineRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The namespace of the graph. Set this parameter to hundun_dc_online.
+   * The namespace of the graph. Set the value to hundun_dc_online.
    * 
    * This parameter is required.
    * 
@@ -44,10 +44,18 @@ export class DescribeGraph4InvestigationOnlineRequest extends $dara.Model {
    * hundun_dc_online
    */
   namespace?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The vertex ID. You do not need to specify this parameter.
+   * The ID of the vertex. You do not need to specify this parameter.
    * 
    * @example
    * 29872354f741b1b044b8a9b4e2ab****

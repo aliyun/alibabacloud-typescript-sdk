@@ -21,7 +21,7 @@ export class DescribeContainerGroupedFieldDetailResponseBodyData extends $dara.M
   appName?: string;
   /**
    * @remarks
-   * The version of the current online server in the cluster.
+   * The current version of the online servers in the cluster.
    * 
    * @example
    * 1.14.8-aliyun.1
@@ -45,15 +45,15 @@ export class DescribeContainerGroupedFieldDetailResponseBodyData extends $dara.M
   clusterName?: string;
   /**
    * @remarks
-   * The cluster status. Valid values:
+   * The cluster state. Valid values:
    * - STARTING: Starting.
-   * - START_FAILED: Failed to start.
-   * - BOOTSTRAPPING: Initializing bootstrap actions.
+   * - START_FAILED: Start failed.
+   * - BOOTSTRAPPING: Bootstrapping.
    * - RUNNING: Running.
    * - TERMINATING: Terminating.
    * - TERMINATED: Terminated.
    * - TERMINATED_WITH_ERRORS: Terminated due to an exception.
-   * - TERMINATE_FAILED: Failed to terminate.
+   * - TERMINATE_FAILED: Termination failed.
    * 
    * @example
    * RUNNING
@@ -62,9 +62,9 @@ export class DescribeContainerGroupedFieldDetailResponseBodyData extends $dara.M
   /**
    * @remarks
    * The cluster type. Valid values:
-   * - **Kubernetes**: dedicated Kubernetes cluster.
-   * - **ManagedKubernetes**: standard managed cluster (edge cluster).
-   * - **Ask**: standard serverless cluster.
+   * - **Kubernetes**: Dedicated Serverless cluster.
+   * - **ManagedKubernetes**: Managed Serverless cluster (edge cluster).
+   * - **Ask**: Serverless Serverless cluster.
    * 
    * @example
    * ManagedKubernetes
@@ -112,7 +112,7 @@ export class DescribeContainerGroupedFieldDetailResponseBodyData extends $dara.M
   nodeName?: string;
   /**
    * @remarks
-   * The POD name.
+   * The pod name.
    * 
    * @example
    * node-local-dns-zwsxl
@@ -120,7 +120,7 @@ export class DescribeContainerGroupedFieldDetailResponseBodyData extends $dara.M
   pod?: string;
   /**
    * @remarks
-   * The number of PODs.
+   * The number of pods.
    * 
    * @example
    * 1
@@ -128,7 +128,7 @@ export class DescribeContainerGroupedFieldDetailResponseBodyData extends $dara.M
   podCount?: number;
   /**
    * @remarks
-   * The IP address of the POD.
+   * The pod IP address.
    * 
    * @example
    * 192.168.1.1
@@ -211,7 +211,7 @@ export class DescribeContainerGroupedFieldDetailResponseBody extends $dara.Model
   data?: DescribeContainerGroupedFieldDetailResponseBodyData;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 7532B7EE-7CE7-5F4D-BF04-B12447DD****

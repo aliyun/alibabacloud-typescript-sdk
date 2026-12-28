@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageEventOperationPageRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return in a paged query.
+   * The page number of the current page in a paged query with paging.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeImageEventOperationPageRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The keyword of the alert metric.
+   * The keyword of the alert item.
    * 
    * @example
    * PEM
@@ -21,7 +21,7 @@ export class DescribeImageEventOperationPageRequest extends $dara.Model {
   eventKey?: string;
   /**
    * @remarks
-   * The name of the alert metric.
+   * The name of the alert item.
    * 
    * @example
    * PEM
@@ -29,8 +29,8 @@ export class DescribeImageEventOperationPageRequest extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The alerting type. Valid values:
-   * - **sensitiveFile**: sensitive file tampering.
+   * The alerting Alarm Metric. Valid values:
+   * - **sensitiveFile**: Sensitive files.
    * 
    * @example
    * sensitiveFile
@@ -46,9 +46,9 @@ export class DescribeImageEventOperationPageRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The language of the content in the request and response. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese
+   * - **zh**: Chinese.
    * - **en**: English.
    * 
    * @example
@@ -57,18 +57,26 @@ export class DescribeImageEventOperationPageRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query.
+   * The maximum number of entries to return on each page in a paged query with paging.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source of the alert handling rule. Valid values:
-   * - **default**: image
-   * - **agentless**: agentless detection.
+   * - **default**: Image.
+   * - **agentless**: Agentless detection.
    * 
    * @example
    * agentless

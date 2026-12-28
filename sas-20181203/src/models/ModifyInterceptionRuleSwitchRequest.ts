@@ -5,8 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyInterceptionRuleSwitchRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster that you want to modify.
+   * The ID of the cluster to modify.
    * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+   * 
+   * This parameter is required. If it is not provided, the service returns HTTP 400, error code -101, and the error message illegal parameter, param is clusterId.
    * 
    * @example
    * ce5c29aba99694ade9ba85dc620b4****
@@ -14,7 +16,16 @@ export class ModifyInterceptionRuleSwitchRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The list of rule IDs to operate on. Separate multiple IDs with commas (,).
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The IDs of the rules to manage. Separate multiple IDs with commas (,).
    * > You can call the [ListInterceptionRulePage](~~ListInterceptionRulePage~~) operation to obtain this parameter.
    * 
    * @example
@@ -35,6 +46,7 @@ export class ModifyInterceptionRuleSwitchRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       clusterId: 'ClusterId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleIds: 'RuleIds',
       ruleSwitch: 'RuleSwitch',
     };
@@ -43,6 +55,7 @@ export class ModifyInterceptionRuleSwitchRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clusterId: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleIds: 'string',
       ruleSwitch: 'number',
     };

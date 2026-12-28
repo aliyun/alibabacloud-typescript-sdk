@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class SaveWhiteListStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
-   * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -16,7 +15,16 @@ export class SaveWhiteListStrategyRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
    * 
    * @example
    * 124.89.XX.XX
@@ -24,9 +32,8 @@ export class SaveWhiteListStrategyRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The ID of the application whitelist policy.
-   * 
-   * >  You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query the ID.
+   * The policy ID.
+   * > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query this parameter.
    * 
    * @example
    * 8494
@@ -34,7 +41,7 @@ export class SaveWhiteListStrategyRequest extends $dara.Model {
   strategyId?: number;
   /**
    * @remarks
-   * The name of the application whitelist policy.
+   * The policy name.
    * 
    * This parameter is required.
    * 
@@ -55,6 +62,7 @@ export class SaveWhiteListStrategyRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       strategyId: 'StrategyId',
       strategyName: 'StrategyName',
@@ -65,6 +73,7 @@ export class SaveWhiteListStrategyRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       strategyId: 'number',
       strategyName: 'string',

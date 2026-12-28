@@ -4,13 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class DescribePropertyUsageTopRequest extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account ID.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The Asset Fingerprints type. Valid values:
+   * The type of Asset Fingerprints. Valid values:
    * 
    * - **port**: port
    * - **process**: process

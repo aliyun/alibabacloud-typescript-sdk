@@ -65,7 +65,7 @@ export class ListOperationTaskRequest extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page returned in a paging query.
    * 
    * @example
    * 1
@@ -75,8 +75,8 @@ export class ListOperationTaskRequest extends $dara.Model {
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -84,7 +84,7 @@ export class ListOperationTaskRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The instance information of the operation tasks to query.
+   * The instance information of the operation task to query.
    */
   operationTaskInstances?: ListOperationTaskRequestOperationTaskInstances[];
   /**
@@ -96,6 +96,10 @@ export class ListOperationTaskRequest extends $dara.Model {
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
@@ -104,26 +108,26 @@ export class ListOperationTaskRequest extends $dara.Model {
    * @remarks
    * The list of task statuses. Separate multiple statuses with commas (,). Valid values:
    * 
-   * - **INIT**: Initialized.
-   * - **FAIL**: Processing failed.
-   * - **THROTTLING**: Repairing concurrently.
-   * - **IN_BACKUP**: Backing up.
-   * - **BACKED_UP**: Backed up.
-   * - **BACKUP_FAIL**: Backup failed.
-   * - **REPAIRING**: Repairing.
-   * - **REPAIR_SUCCESS**: Repair succeeded.
-   * - **REPAIR_FAIL**: Repair failed.
-   * - **REPAIR_SUCCESS_VERIFYING**: Verifying repair success.
-   * - **REPAIR_SUCCESS_UNVERIFIED**: Verification of repair success failed.
-   * - **REPAIR_SUCCESS_VERIFIED**: Verification of repair success succeeded.
-   * - **REPAIR_RE_EXECUTE**: Re-executing repair.
-   * - **ROLL_BACKING**: Rolling back.
-   * - **ROLL_BACKED**: Rolled back.
-   * - **ROLL_BACK_FAIL**: Rollback failed.
-   * - **ROLL_BACK_INIT**: Rollback initiated.
-   * - **ROLL_BACK_VERIFYING**: Verifying rollback success.
-   * - **ROLL_BACK_UNVERIFIED**: Verification of rollback success failed.
-   * - **ROLL_BACK_VERIFIED**: Rollback success verified.
+   * - **INIT**: initialized
+   * - **FAIL**: failed
+   * - **THROTTLING**: throttled
+   * - **IN_BACKUP**: backing up
+   * - **BACKED_UP**: backed up
+   * - **BACKUP_FAIL**: backup failed
+   * - **REPAIRING**: repairing
+   * - **REPAIR_SUCCESS**: repair succeeded
+   * - **REPAIR_FAIL**: repair failed
+   * - **REPAIR_SUCCESS_VERIFYING**: verifying repair success
+   * - **REPAIR_SUCCESS_UNVERIFIED**: repair success verification failed
+   * - **REPAIR_SUCCESS_VERIFIED**: repair success verified
+   * - **REPAIR_RE_EXECUTE**: re-executing repair
+   * - **ROLL_BACKING**: rolling back
+   * - **ROLL_BACKED**: rolled back
+   * - **ROLL_BACK_FAIL**: rollback failed
+   * - **ROLL_BACK_INIT**: rollback initiated
+   * - **ROLL_BACK_VERIFYING**: verifying rollback success
+   * - **ROLL_BACK_UNVERIFIED**: rollback success verification failed
+   * - **ROLL_BACK_VERIFIED**: rollback success verified
    */
   statuses?: string[];
   /**
@@ -137,8 +141,8 @@ export class ListOperationTaskRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the operation task to query. Valid values:
-   * - REPAIR: Repair.
-   * - ROLLBACK: Rollback.
+   * - REPAIR: repair
+   * - ROLLBACK: rollback
    * 
    * @example
    * REPAIR

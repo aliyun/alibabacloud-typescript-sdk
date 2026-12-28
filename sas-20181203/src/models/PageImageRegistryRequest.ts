@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PageImageRegistryRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class PageImageRegistryRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query. Default value: 20.
+   * The maximum number of entries to return on each page in a paging query. Default value: 20.
    * 
    * @example
    * 20
@@ -21,7 +21,7 @@ export class PageImageRegistryRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The image repository name. Fuzzy match is supported.
+   * The name of the image repository. Fuzzy match is supported.
    * 
    * @example
    * asa
@@ -29,7 +29,7 @@ export class PageImageRegistryRequest extends $dara.Model {
   registryNameLike?: string;
   /**
    * @remarks
-   * The list of image repository types to include.
+   * The list of image repository types.
    */
   registryTypeInList?: string[];
   /**
@@ -37,6 +37,15 @@ export class PageImageRegistryRequest extends $dara.Model {
    * The list of image repository types to exclude.
    */
   registryTypeNotInList?: string[];
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the request.
@@ -52,6 +61,7 @@ export class PageImageRegistryRequest extends $dara.Model {
       registryNameLike: 'RegistryNameLike',
       registryTypeInList: 'RegistryTypeInList',
       registryTypeNotInList: 'RegistryTypeNotInList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -63,6 +73,7 @@ export class PageImageRegistryRequest extends $dara.Model {
       registryNameLike: 'string',
       registryTypeInList: { 'type': 'array', 'itemType': 'string' },
       registryTypeNotInList: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

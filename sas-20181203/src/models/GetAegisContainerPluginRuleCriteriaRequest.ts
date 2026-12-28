@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAegisContainerPluginRuleCriteriaRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type for requesting and receiving messages. Valid values:
+   * The language of the request and response messages. Valid values:
    * - **zh**: Chinese
    * - **en**: English
    * 
@@ -13,10 +13,18 @@ export class GetAegisContainerPluginRuleCriteriaRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The matching condition value of the plugin.
+   * The value of the matching condition for the plug-in.
    * 
    * @example
    * ss

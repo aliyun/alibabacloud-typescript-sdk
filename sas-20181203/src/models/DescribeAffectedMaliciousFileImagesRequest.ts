@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the container cluster to query.
-   * > Call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+   * Specifies the ID of the container cluster to query.
+   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
    * 
    * @example
    * c60b77fe62093480db6164a3c2fa5****
@@ -14,7 +14,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The name of the cluster.
+   * The cluster name.
    * 
    * @example
    * minikube
@@ -22,7 +22,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The ID of the container.
+   * The container ID.
    * 
    * @example
    * cc20a1024011c44b6a8710d6f8b****
@@ -30,7 +30,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   containerId?: string;
   /**
    * @remarks
-   * The page number of the current page when using paging. Minimum value: **1**. Default value: **1**.
+   * Specifies the page number of the current page returned for a paging query. Pages start from **1**. Default value: **1**.
    * 
    * This parameter is required.
    * 
@@ -40,7 +40,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The name of the container image.
+   * The container image name.
    * 
    * @example
    * registry.cn-wulanchabu.aliyuncs.com/sas_test/huxin-test-001:nuxeo6-****
@@ -48,7 +48,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   image?: string;
   /**
    * @remarks
-   * The digest of the image.
+   * Specifies the image digest.
    * 
    * @example
    * 6a5e103187b31a94592a47a5858617f7a179ead61df7606****
@@ -56,7 +56,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   imageDigest?: string;
   /**
    * @remarks
-   * The layer of the image.
+   * Specifies the image layer.
    * 
    * @example
    * 27213ad375b53628dd152a5ca****
@@ -64,7 +64,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   imageLayer?: string;
   /**
    * @remarks
-   * The tag of the image.
+   * Specifies the image tag.
    * 
    * @example
    * 0.2
@@ -72,9 +72,9 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   imageTag?: string;
   /**
    * @remarks
-   * The language type of the request and response. Valid values:
+   * Specifies the language of the request and response. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -82,10 +82,10 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The severity levels. Separate multiple values with commas (,). Valid values:
-   * * **serious**: urgent
-   * * **suspicious**: suspicious
-   * * **remind**: reminder.
+   * The priority levels. Separate multiple values with commas (,). Valid values:
+   * * **serious**: Urgent
+   * * **suspicious**: Suspicious
+   * * **remind**: Reminder
    * 
    * @example
    * serious,suspicious
@@ -93,8 +93,8 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   levels?: string;
   /**
    * @remarks
-   * The MD5 hash of the malicious file.
-   * > Call the [DescribeGroupedMaliciousFiles](~~DescribeGroupedMaliciousFiles~~) operation to obtain the MD5 hash of the malicious file.
+   * Specifies the MD5 hash of the malicious file.
+   * > You can call the [DescribeGroupedMaliciousFiles](~~DescribeGroupedMaliciousFiles~~) operation to obtain the MD5 hash of the malicious file.
    * 
    * @example
    * d836968041f7683b5459****
@@ -110,7 +110,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The maximum number of entries per page when using paging. Default value: **20**.
+   * Specifies the maximum number of entries to return on each page in a paging query. Default value: **20**.
    * 
    * This parameter is required.
    * 
@@ -128,8 +128,8 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   pod?: string;
   /**
    * @remarks
-   * The ID of the image repository.
-   * > Call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry. You can obtain the image repository ID from the **RepoId** response parameter.
+   * Specifies the ID of the image repository.
+   * > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the repository ID from the **RepoId** response parameter.
    * 
    * @example
    * crr-vridcl4****
@@ -137,8 +137,8 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   repoId?: string;
   /**
    * @remarks
-   * The ID of the container image instance.
-   * > Call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry. You can obtain the container image instance ID from the **InstanceId** response parameter.
+   * Specifies the ID of the Container Registry instance.
+   * > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the instance ID from the **InstanceId** response parameter.
    * 
    * @example
    * cri-datvailb****
@@ -146,7 +146,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   repoInstanceId?: string;
   /**
    * @remarks
-   * The name of the image repository.
+   * Specifies the name of the image repository.
    * > Fuzzy match is supported.
    * 
    * @example
@@ -155,7 +155,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   repoName?: string;
   /**
    * @remarks
-   * The namespace of the image repository.
+   * Specifies the name of the namespace to which the image repository belongs.
    * > Fuzzy match is supported.
    * 
    * @example
@@ -164,7 +164,7 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
   repoNamespace?: string;
   /**
    * @remarks
-   * The region ID of the image repository. Valid values:
+   * Specifies the region ID of the image repository. Valid values:
    * - **cn-beijing**: China (Beijing)
    * - **cn-zhangjiakou**: China (Zhangjiakou)
    * - **cn-hangzhou**: China (Hangzhou)
@@ -176,25 +176,33 @@ export class DescribeAffectedMaliciousFileImagesRequest extends $dara.Model {
    * - **us-east-1**: US (Virginia)
    * - **us-west-1**: US (Silicon Valley)
    * - **eu-central-1**: Germany (Frankfurt)
-   * - **eu-west-1**: UK (London).
+   * - **eu-west-1**: UK (London)
    * 
    * @example
    * cn-hangzhou
    */
   repoRegionId?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The collection of scan ranges.
+   * The collection of scan scopes.
    */
   scanRange?: string[];
   /**
    * @remarks
    * The processing status of the malicious image sample. Valid values:
-   * - **0**: unhandled
-   * - **1**: handled
-   * - **2**: verifying
-   * - **3**: added to whitelist.
+   * - **0**: Unhandled
+   * - **1**: Handled
+   * - **2**: Verifying
+   * - **3**: Whitelisted
    * 
    * @example
    * 0

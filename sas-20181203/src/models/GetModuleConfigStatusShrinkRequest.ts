@@ -11,6 +11,10 @@ export class GetModuleConfigStatusShrinkRequest extends $dara.Model {
    */
   moduleNamesShrink?: string;
   /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * >Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

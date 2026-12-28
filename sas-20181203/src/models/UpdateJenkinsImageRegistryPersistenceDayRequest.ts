@@ -13,7 +13,7 @@ export class UpdateJenkinsImageRegistryPersistenceDayRequest extends $dara.Model
   persistenceDay?: number;
   /**
    * @remarks
-   * The image repository ID.
+   * The ID of the image repository.
    * >You can call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
    * 
    * @example
@@ -22,7 +22,16 @@ export class UpdateJenkinsImageRegistryPersistenceDayRequest extends $dara.Model
   registryId?: number;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The source IP address.
    * 
    * @example
    * 106.11.XXX.XXX
@@ -32,6 +41,7 @@ export class UpdateJenkinsImageRegistryPersistenceDayRequest extends $dara.Model
     return {
       persistenceDay: 'PersistenceDay',
       registryId: 'RegistryId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -40,6 +50,7 @@ export class UpdateJenkinsImageRegistryPersistenceDayRequest extends $dara.Model
     return {
       persistenceDay: 'number',
       registryId: 'number',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

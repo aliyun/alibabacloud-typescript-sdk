@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteK8sAccessInfoRequest extends $dara.Model {
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated and can be ignored.
+   * **[Deprecated]** This parameter is deprecated. You can ignore it.
    * 
    * @example
    * None
@@ -15,7 +15,7 @@ export class DeleteK8sAccessInfoRequest extends $dara.Model {
   aliyunYundunGatewayApiName?: string;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated and can be ignored.
+   * **[Deprecated]** This parameter is deprecated. You can ignore it.
    * 
    * @example
    * None
@@ -25,7 +25,7 @@ export class DeleteK8sAccessInfoRequest extends $dara.Model {
   aliyunYundunGatewayPopName?: string;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated and can be ignored.
+   * **[Deprecated]** This parameter is deprecated. You can ignore it.
    * 
    * @example
    * None
@@ -35,7 +35,7 @@ export class DeleteK8sAccessInfoRequest extends $dara.Model {
   aliyunYundunGatewayProjectName?: string;
   /**
    * @remarks
-   * The cluster ID. To delete a multi-cloud installation, you must provide both the folder ClusterId and the record Id. If this parameter is omitted, the legacy self-managed path is retained.
+   * Both the directory cluster ID and the record ID are required to delete a multi-cloud installation. If omitted, the legacy self-managed path is retained.
    * 
    * @example
    * cf3824769c85441b4bf3****
@@ -43,7 +43,7 @@ export class DeleteK8sAccessInfoRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The default value generated when connecting to Kubernetes. You can obtain the ID by calling the [GenerateK8sAccessInfo](https://help.aliyun.com/document_detail/2623602.html) operation.
+   * The default value generated for Kubernetes access. You can obtain the ID by calling the [GenerateK8sAccessInfo](https://help.aliyun.com/document_detail/2623602.html) operation.
    * 
    * This parameter is required.
    * 
@@ -51,6 +51,14 @@ export class DeleteK8sAccessInfoRequest extends $dara.Model {
    * 200
    */
   id?: number;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

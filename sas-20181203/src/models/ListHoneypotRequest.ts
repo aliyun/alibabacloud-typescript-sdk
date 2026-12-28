@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHoneypotRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page when paging is used.
+   * The page number of the current page in paging queries.
    * 
    * @example
    * 1
@@ -42,12 +42,20 @@ export class ListHoneypotRequest extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page when paging is used.
+   * The maximum number of entries to return on each page in paging queries.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

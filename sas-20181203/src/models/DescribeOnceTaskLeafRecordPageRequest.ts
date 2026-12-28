@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeOnceTaskLeafRecordPageRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the current page when paging in a paged query.
+   * The number of the current page in a paging query.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class DescribeOnceTaskLeafRecordPageRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * Specifies the maximum number of entries to return on each page when paging in a paged query. Default value: 20.
+   * The maximum number of entries to return per page in a paging query. Default value: 20.
    * 
    * This parameter is required.
    * 
@@ -41,6 +41,14 @@ export class DescribeOnceTaskLeafRecordPageRequest extends $dara.Model {
    * true
    */
   relateInfo?: boolean;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
@@ -65,7 +73,7 @@ export class DescribeOnceTaskLeafRecordPageRequest extends $dara.Model {
   statusList?: string[];
   /**
    * @remarks
-   * The ID of the task to query.
+   * The ID of the task to retrieve.
    * 
    * @example
    * 1471d8ebb96795b41ede090b9758****
@@ -74,8 +82,8 @@ export class DescribeOnceTaskLeafRecordPageRequest extends $dara.Model {
   /**
    * @remarks
    * The task type. Valid values:
-   * - **IMAGE_SCAN**: Image scanning.
-   * - **IMAGE_REGISTRY_PULL**: Image asset synchronization.
+   * - **IMAGE_SCAN**: image scanning.
+   * - **IMAGE_REGISTRY_PULL**: image asset synchronization.
    * 
    * This parameter is required.
    * 

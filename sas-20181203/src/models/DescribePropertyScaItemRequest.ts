@@ -5,13 +5,13 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePropertyScaItemRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of Asset Fingerprints to query. Default value: **sca**. Valid values:
+   * Specifies the type of asset fingerprint to query. Default value: **sca**. Valid values:
    * 
    * - **sca**: middleware
    * - **sca_database**: database
    * - **sca_web**: web service
    * 
-   * > If you do not specify the Settings for this parameter, the default value **sca** is used, which indicates that middleware Asset Fingerprints information is queried.
+   * > If you do not specify this parameter, the default value **sca** is used, which indicates that middleware in Asset Fingerprints is queried.
    * 
    * @example
    * sca
@@ -19,7 +19,7 @@ export class DescribePropertyScaItemRequest extends $dara.Model {
   biz?: string;
   /**
    * @remarks
-   * The number of the page to return. Default value: **1**.
+   * Specifies the page number of the page to return. Default value: **1**, which indicates the first page.
    * 
    * @example
    * 1
@@ -28,8 +28,8 @@ export class DescribePropertyScaItemRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to forcibly refresh the data to be queried. Valid values:
-   * - **true**: Forcibly refreshes the data.
-   * - **false**: Does not forcibly refresh the data.
+   * - **true**: forcibly refreshes the data.
+   * - **false**: does not forcibly refresh the data.
    * 
    * @example
    * false
@@ -48,19 +48,27 @@ export class DescribePropertyScaItemRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page during paging in a paged query.
-   * > Do not leave PageSize empty.
+   * Specifies the maximum number of entries to return on each page in a paged query.
+   * > We recommend that you specify a value for PageSize during paging.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The content to query. The content you need to enter varies based on the value of **SearchItem**:
-   * - If **SearchItem** is set to **name**, enter the name of the asset fingerprint.
-   * - If **SearchItem** is set to **type**, select the type of the asset fingerprint to query. Valid values:   
+   * Specifies the search content. You must enter different search content based on the value of **SearchItem**:
+   * - If **SearchItem** is set to **name**, you must enter the name of the asset fingerprint.
+   * - If **SearchItem** is set to **type**, you must select the type of the asset fingerprint to query. Valid values:   
    *     - **system_service**: system service
    *     - **software_library**: software library
    *     - **docker_component**: container component
@@ -69,7 +77,7 @@ export class DescribePropertyScaItemRequest extends $dara.Model {
    *     - **jar**: JAR package
    *     - **web_framework**: web framework  
    * 
-   * > The **SearchItem** and **SearchInfo** parameters must be used together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specified name or type.
+   * > You must use **SearchItem** and **SearchInfo** together. By specifying both parameters, you can view all data of Asset Fingerprints that match the specified name or type. Specifying only one of the parameters does not take effect.
    * 
    * @example
    * system_service
@@ -77,11 +85,11 @@ export class DescribePropertyScaItemRequest extends $dara.Model {
   searchInfo?: string;
   /**
    * @remarks
-   * The type of the search condition. Valid values:
+   * Specifies the type of the search condition. Valid values:
    * - **name**: the name of the middleware, database, or web service.
    * - **type**: the type of the middleware, database, or web service.
    * 
-   * > The **SearchItem** and **SearchInfo** parameters must be used together. By specifying both parameters (specifying only one is invalid), you can view all data of asset fingerprints with a specified name or type.
+   * > You must use **SearchItem** and **SearchInfo** together. By specifying both parameters, you can view all data of Asset Fingerprints that match the specified name or type. Specifying only one of the parameters does not take effect.
    * 
    * @example
    * type

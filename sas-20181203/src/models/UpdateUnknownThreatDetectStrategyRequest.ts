@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateUnknownThreatDetectStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the number of days the model continues to learn after initial creation.
+   * The number of days to continue learning after the model is initially created.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class UpdateUnknownThreatDetectStrategyRequest extends $dara.Model {
   durationDaysAfterInit?: number;
   /**
    * @remarks
-   * Specifies the number of days without new processes before the model stops.
+   * The number of days after which the model stops if no new processes are added.
    * 
    * @example
    * 1
@@ -39,6 +39,15 @@ export class UpdateUnknownThreatDetectStrategyRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The whitelist mode. Valid values:
    * 
    * - **hash**: process hash
@@ -54,6 +63,7 @@ export class UpdateUnknownThreatDetectStrategyRequest extends $dara.Model {
       durationDaysAfterStop: 'DurationDaysAfterStop',
       id: 'Id',
       name: 'Name',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       studyMode: 'StudyMode',
     };
   }
@@ -64,6 +74,7 @@ export class UpdateUnknownThreatDetectStrategyRequest extends $dara.Model {
       durationDaysAfterStop: 'number',
       id: 'string',
       name: 'string',
+      resourceDirectoryAccountId: 'number',
       studyMode: 'string',
     };
   }

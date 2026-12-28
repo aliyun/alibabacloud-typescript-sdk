@@ -7,7 +7,7 @@ export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
    * @remarks
    * The subtype of the cloud service asset.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud service asset.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud service asset.
    * 
    * @example
    * 0
@@ -17,7 +17,7 @@ export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
    * @remarks
    * The type of the cloud service asset.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud service asset.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
    * 
    * @example
    * 0
@@ -27,7 +27,7 @@ export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
    * @remarks
    * Instance ID of the cloud service asset instance.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query instance ID of the cloud service asset instance.
    * 
    * @example
    * i-8vb0e8qdaj0yyxjo****
@@ -36,8 +36,8 @@ export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
   /**
    * @remarks
    * The node type. Valid values:
-   * - **start**: The start node.
-   * - **end**: The end node.
+   * - **start**: start node
+   * - **end**: end node
    * 
    * @example
    * start
@@ -47,7 +47,7 @@ export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
    * @remarks
    * The region ID of the cloud service asset instance.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud service asset instance.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud service asset instance.
    * 
    * @example
    * cn-shanghai
@@ -57,7 +57,7 @@ export class UpdateAttackPathWhitelistRequestAttackPathAssetList extends $dara.M
    * @remarks
    * The vendor of the cloud service asset.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud service asset.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud service asset.
    * 
    * @example
    * 0
@@ -103,7 +103,7 @@ export class UpdateAttackPathWhitelistRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the attack path whitelist.
-   * > You can call [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) to query the ID of the attack path whitelist.
+   * > You can call the [ListAttackPathWhitelist](~~ListAttackPathWhitelist~~) operation to query the ID of the attack path whitelist.
    * 
    * This parameter is required.
    * 
@@ -115,7 +115,7 @@ export class UpdateAttackPathWhitelistRequest extends $dara.Model {
    * @remarks
    * The path name.
    * 
-   * > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path name.
+   * > You can call the [ListAvailableAttackPath](~~ListAvailableAttackPath~~) operation to query the path name.
    * 
    * @example
    * ecs_get_credential_by_create_login_profile
@@ -124,7 +124,7 @@ export class UpdateAttackPathWhitelistRequest extends $dara.Model {
   /**
    * @remarks
    * The path type.
-   * > You can call [ListAvailableAttackPath](~~ListAvailableAttackPath~~) to query the path type.
+   * > You can call the [ListAvailableAttackPath](~~ListAvailableAttackPath~~) operation to query the path type.
    * 
    * @example
    * role_escalation
@@ -140,6 +140,15 @@ export class UpdateAttackPathWhitelistRequest extends $dara.Model {
   remark?: string;
   /**
    * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The name of the whitelist.
    * 
    * @example
@@ -150,8 +159,8 @@ export class UpdateAttackPathWhitelistRequest extends $dara.Model {
    * @remarks
    * The whitelist type. Valid values:
    * 
-   * - **ALL_ASSET**: All assets.
-   * - **PART_ASSET**: Partial assets.
+   * - **ALL_ASSET**: all assets
+   * - **PART_ASSET**: partial assets
    * 
    * @example
    * ALL_ASSET
@@ -164,6 +173,7 @@ export class UpdateAttackPathWhitelistRequest extends $dara.Model {
       pathName: 'PathName',
       pathType: 'PathType',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       whitelistName: 'WhitelistName',
       whitelistType: 'WhitelistType',
     };
@@ -176,6 +186,7 @@ export class UpdateAttackPathWhitelistRequest extends $dara.Model {
       pathName: 'string',
       pathType: 'string',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       whitelistName: 'string',
       whitelistType: 'string',
     };

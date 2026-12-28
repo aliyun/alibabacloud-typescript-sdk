@@ -53,6 +53,10 @@ export class ListPodRiskRequest extends $dara.Model {
    */
   podName?: string;
   /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

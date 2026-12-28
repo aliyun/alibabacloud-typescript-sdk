@@ -13,7 +13,7 @@ export class ListInterceptionTargetPageRequest extends $dara.Model {
   appName?: string;
   /**
    * @remarks
-   * Specifies the page number from which to display the query results. Default value: **1**.
+   * The number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListInterceptionTargetPageRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The list of images contained in the network object.
+   * The list of images included in the network object.
    */
   imageList?: string[];
   /**
@@ -34,17 +34,25 @@ export class ListInterceptionTargetPageRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * Specifies the maximum number of entries to return on each page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-   * > Do not leave this parameter empty.
+   * The maximum number of entries to return per page in a paging query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+   * > Specify a value for PageSize.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The list of tags contained in the network object.
+   * The list of tags included in the network object.
    */
   tagList?: string[];
   /**
@@ -58,7 +66,7 @@ export class ListInterceptionTargetPageRequest extends $dara.Model {
   /**
    * @remarks
    * The object type. Valid values:
-   * - IMAGE: Image.
+   * - IMAGE: image
    * 
    * @example
    * IMAGE

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBackupPoliciesRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the first page to return. Default value: 1, which indicates that results are returned starting from page 1.
+   * The page number of the page to return. Default value: 1.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeBackupPoliciesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The identification information of the server that is protected by the anti-ransomware policy you want to query. You can enter the IP address or instance ID of the server.
+   * The identification information of the server protected by the anti-ransomware policy to query. You can enter the IP address or instance ID of the server.
    * 
    * @example
    * 1.1.XX.XX
@@ -23,7 +23,7 @@ export class DescribeBackupPoliciesRequest extends $dara.Model {
   machineRemark?: string;
   /**
    * @remarks
-   * The name of the anti-ransomware mitigation policy that you want to query.
+   * The name of the anti-ransomware mitigation policies to query.
    * 
    * @example
    * SecurityStrategy-20200303
@@ -31,7 +31,7 @@ export class DescribeBackupPoliciesRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The number of backup policies per page in a paged query. Default value: 10, which indicates that each page contains 10 mitigation policies.
+   * The number of backup policy items to return on each page when you configure the settings for paged queries. Default value: 10, which indicates that 10 mitigation policies are returned on each page.
    * 
    * This parameter is required.
    * 
@@ -39,16 +39,24 @@ export class DescribeBackupPoliciesRequest extends $dara.Model {
    * 10
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The status of the anti-ransomware mitigation policy.
+   * The status of the anti-ransomware mitigation policies. Valid values:
    * 
-   * - **enabled**: The policy is manually enabled.
+   * - **enabled**: The mitigation policy is manually enabled.
    * 
-   * - **disabled**: The policy is manually disabled. After the policy is disabled, running backup nodes are stopped.
+   * - **disabled**: The mitigation policy is manually disabled. After the mitigation policy is disabled, running backup nodes are stopped.
    * 
-   * - **closed**: The anti-ransomware capacity is exceeded, and the system disables the policy.
+   * - **closed**: The mitigation policy is disabled by the system because the anti-ransomware capacity is exceeded.
    * 
    * @example
    * enabled

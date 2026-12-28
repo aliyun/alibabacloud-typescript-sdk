@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateDynamicDictRequest extends $dara.Model {
   /**
    * @remarks
-   * The keyword of the dictionary.
+   * The custom keywords for weak passwords.
    * 
    * @example
-   * keyword
+   * Admin
    */
   argKeywords?: string;
   /**
    * @remarks
-   * The domain name for custom weak passwords.
+   * The custom domain names for weak passwords.
    * 
    * @example
    * https://www.aliyun.com
@@ -21,16 +21,23 @@ export class GenerateDynamicDictRequest extends $dara.Model {
   domains?: string;
   /**
    * @remarks
-   * The company name for custom weak passwords.
+   * The custom company names for weak passwords.
    * 
    * @example
    * Alibaba
    */
   names?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The source IP address.
    * 
    * @example
    * 58.248.XX.XX

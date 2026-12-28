@@ -5,9 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class SaveImageBaselineStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * The baseline items.
-   * 
-   * > You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) API to obtain the value of this parameter.
+   * The list of baseline sub-items.
+   * >You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -17,7 +16,7 @@ export class SaveImageBaselineStrategyRequest extends $dara.Model {
   baselineItemList?: string;
   /**
    * @remarks
-   * The baseline risk retention period, in days.
+   * The retention period of baseline risks. Unit: days.
    * 
    * @example
    * 90
@@ -25,10 +24,9 @@ export class SaveImageBaselineStrategyRequest extends $dara.Model {
   imageVulClean?: number;
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese.
-   * 
    * - **en**: English.
    * 
    * @example
@@ -37,10 +35,17 @@ export class SaveImageBaselineStrategyRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The data source. If you do not specify this parameter, the operation queries image baseline strategies by default. Valid values:
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The data source. If this parameter is left empty, image baseline policies are queried by default. Valid values:
    * - **default**: image
-   * 
    * - **agentless**: agentless
    * 
    * @example
@@ -49,9 +54,8 @@ export class SaveImageBaselineStrategyRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The ID of the baseline check strategy.
-   * 
-   * > You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) API to obtain the value of this parameter.
+   * The ID of the baseline check policy.
+   * >You can call the [DescribeImageBaselineStrategy](~~DescribeImageBaselineStrategy~~) operation to obtain this parameter.
    * 
    * @example
    * 8639
@@ -59,7 +63,7 @@ export class SaveImageBaselineStrategyRequest extends $dara.Model {
   strategyId?: number;
   /**
    * @remarks
-   * The name of the baseline check strategy.
+   * The name of the baseline check policy.
    * 
    * @example
    * default
@@ -70,6 +74,7 @@ export class SaveImageBaselineStrategyRequest extends $dara.Model {
       baselineItemList: 'BaselineItemList',
       imageVulClean: 'ImageVulClean',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       strategyId: 'StrategyId',
       strategyName: 'StrategyName',
@@ -81,6 +86,7 @@ export class SaveImageBaselineStrategyRequest extends $dara.Model {
       baselineItemList: 'string',
       imageVulClean: 'number',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       strategyId: 'number',
       strategyName: 'string',

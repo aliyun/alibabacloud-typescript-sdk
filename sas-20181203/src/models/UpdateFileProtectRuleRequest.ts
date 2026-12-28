@@ -7,13 +7,13 @@ export class UpdateFileProtectRuleRequest extends $dara.Model {
    * @remarks
    * The alert notification level. Valid values:
    * 
-   * - 0: no alert
+   * - 0: No alert.
    * 
-   * - 1: reminder
+   * - 1: Reminder.
    * 
-   * - 2: suspicious
+   * - 2: Suspicious.
    * 
-   * - 3: high-risk
+   * - 3: High-risk.
    * 
    * @example
    * 0
@@ -28,14 +28,14 @@ export class UpdateFileProtectRuleRequest extends $dara.Model {
   fileOps?: string[];
   /**
    * @remarks
-   * The list of monitored file paths. Wildcards are supported.
+   * The list of file paths to monitor. Wildcards are supported.
    * 
    * This parameter is required.
    */
   filePaths?: string[];
   /**
    * @remarks
-   * The rule ID.
+   * The ID of the rule.
    * 
    * @example
    * 1062
@@ -43,18 +43,27 @@ export class UpdateFileProtectRuleRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The list of process listening paths.
+   * The list of paths monitored for processes.
    * 
    * This parameter is required.
    */
   procPaths?: string[];
   /**
    * @remarks
-   * The behavior of the rule on the client. Valid values:
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
    * 
-   * - pass: allow
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The action of the rule on the client. Valid values:
    * 
-   * - alert: alert
+   * - pass: Allow.
+   * 
+   * - alert: Alert.
    * 
    * @example
    * pass
@@ -62,7 +71,7 @@ export class UpdateFileProtectRuleRequest extends $dara.Model {
   ruleAction?: string;
   /**
    * @remarks
-   * The rule name.
+   * The name of the rule.
    * 
    * This parameter is required.
    * 
@@ -72,9 +81,9 @@ export class UpdateFileProtectRuleRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The rule status. Valid values:
-   * - **0**: disabled
-   * - **1**: enabled
+   * The status of the rule. Valid values:
+   * - **0**: Disabled.
+   * - **1**: Enabled.
    * 
    * @example
    * 1
@@ -87,6 +96,7 @@ export class UpdateFileProtectRuleRequest extends $dara.Model {
       filePaths: 'FilePaths',
       id: 'Id',
       procPaths: 'ProcPaths',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleAction: 'RuleAction',
       ruleName: 'RuleName',
       status: 'Status',
@@ -100,6 +110,7 @@ export class UpdateFileProtectRuleRequest extends $dara.Model {
       filePaths: { 'type': 'array', 'itemType': 'string' },
       id: 'number',
       procPaths: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       ruleAction: 'string',
       ruleName: 'string',
       status: 'number',

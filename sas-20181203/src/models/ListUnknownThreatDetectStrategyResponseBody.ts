@@ -13,7 +13,7 @@ export class ListUnknownThreatDetectStrategyResponseBodyData extends $dara.Model
   assetSelectionType?: string;
   /**
    * @remarks
-   * The number of days after the model is initially created before learning ends.
+   * The number of days the model continues to learn after it is initially created.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListUnknownThreatDetectStrategyResponseBodyData extends $dara.Model
   durationDaysAfterInit?: number;
   /**
    * @remarks
-   * The number of days after which the model ends when no new processes are added.
+   * The number of days after which the model stops if no new processes are added.
    * 
    * @example
    * 1
@@ -98,7 +98,7 @@ export class ListUnknownThreatDetectStrategyResponseBodyData extends $dara.Model
 export class ListUnknownThreatDetectStrategyResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries on the current page.
+   * The number of entries returned on the current page.
    * 
    * @example
    * 20
@@ -106,7 +106,7 @@ export class ListUnknownThreatDetectStrategyResponseBodyPageInfo extends $dara.M
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query. This is used for paging.
+   * The page number of the current page when paging in a paged query.
    * 
    * @example
    * 1
@@ -114,7 +114,7 @@ export class ListUnknownThreatDetectStrategyResponseBodyPageInfo extends $dara.M
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query. This is used for paging.
+   * The maximum number of entries returned per page when paging in a paged query.
    * 
    * @example
    * 20

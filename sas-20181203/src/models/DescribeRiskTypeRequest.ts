@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRiskTypeRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
-   * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -17,9 +16,8 @@ export class DescribeRiskTypeRequest extends $dara.Model {
   /**
    * @remarks
    * The data source. Valid values:
-   * 
-   * *   **default**: host baseline
-   * *   **agentless**: agentless baseline
+   * - **default**: server baseline
+   * - **agentless**: agentless baseline
    * 
    * @example
    * agentless
@@ -27,7 +25,7 @@ export class DescribeRiskTypeRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The source IP address.
    * 
    * @example
    * 192.168.X.X

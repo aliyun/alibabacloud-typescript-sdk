@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyLoginSwitchConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the logon security settings that you want to enable or disable. Valid values:
-   * 
-   * *   **login_common_ip**: unapproved logon IP addresses
-   * *   **login_common_time**: unapproved logon time ranges
-   * *   **login_common_account**: unapproved logon accounts
+   * Specifies the type of the switch to enable or disable. Valid values:
+   * - **login_common_ip**: Unusual logon IP address alerts.
+   * - **login_common_time**: Unusual logon time alerts.
+   * - **login_common_account**: Unusual logon account alerts.
    * 
    * This parameter is required.
    * 
@@ -19,10 +18,18 @@ export class ModifyLoginSwitchConfigRequest extends $dara.Model {
   item?: string;
   /**
    * @remarks
-   * Specifies whether to enable the logon security settings. Valid values:
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
-   * *   **0**: no
-   * *   **1**: yes
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * Specifies the status of the switch to configure. Valid values:
+   * - **0**: Disabled.
+   * - **1**: Enabled.
    * 
    * This parameter is required.
    * 
@@ -33,6 +40,7 @@ export class ModifyLoginSwitchConfigRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       item: 'Item',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
     };
   }
@@ -40,6 +48,7 @@ export class ModifyLoginSwitchConfigRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       item: 'string',
+      resourceDirectoryAccountId: 'number',
       status: 'number',
     };
   }

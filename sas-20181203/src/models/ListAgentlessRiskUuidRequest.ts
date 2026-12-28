@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentlessRiskUuidRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page for paging.
+   * The page number of the current page for the paging query.
    * 
    * @example
    * 1
@@ -47,10 +47,10 @@ export class ListAgentlessRiskUuidRequest extends $dara.Model {
    * @remarks
    * The language of the report. Valid values:
    * 
-   * - `zh`: Chinese
-   * - `en`: English
+   * - `zh`: Chinese.
+   * - `en`: English.
    * 
-   * If this parameter is not specified or is left empty, a Chinese report is returned by default.
+   * If this parameter is not specified or is left empty, the report is returned in Chinese by default.
    * 
    * @example
    * en
@@ -66,23 +66,27 @@ export class ListAgentlessRiskUuidRequest extends $dara.Model {
   machineName?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page for paging.
+   * The maximum number of entries to return on each page for the paging query.
    * 
    * @example
    * 10
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the member account in the Resource Directory (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * Specifies whether a risk exists. Valid values:
+   * Specifies whether risks exist. Valid values:
    * 
-   * - **true**: A risk exists.
-   * - **false**: No risk exists.
+   * - **true**: Risks exist.
+   * - **false**: No risks exist.
    * 
    * @example
    * true

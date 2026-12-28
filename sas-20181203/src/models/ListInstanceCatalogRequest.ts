@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstanceCatalogRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type of the request and response messages. Valid values:
+   * The language of the request and response. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -18,7 +18,7 @@ export class ListInstanceCatalogRequest extends $dara.Model {
    * Specifies whether to filter assets that support custom checks. Valid values:
    * 
    * - **true**: Filters assets that support custom checks.
-   * - **false**: All check assets. This is the default value.
+   * - **false**: All checked assets. This is the default value.
    * 
    * @example
    * true
@@ -26,7 +26,7 @@ export class ListInstanceCatalogRequest extends $dara.Model {
   onlyCustom?: boolean;
   /**
    * @remarks
-   * The ID of the region where the instance to be queried is located. Valid values:
+   * The ID of the region where the instances to query reside. Valid values:
    * 
    * - **cn-hangzhou**: Center.
    * - **ap-southeast-1**: Singapore.

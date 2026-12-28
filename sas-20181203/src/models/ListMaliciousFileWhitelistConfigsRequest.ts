@@ -13,8 +13,8 @@ export class ListMaliciousFileWhitelistConfigsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The alert name. Valid values:
-   * - ALL: all alert types
+   * The alerting name. Valid values:
+   * - ALL: all Alarm Metric types
    * 
    * @example
    * ALL
@@ -22,7 +22,7 @@ export class ListMaliciousFileWhitelistConfigsRequest extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The event IDs.
+   * The event ID.
    * 
    * >Notice: **[Deprecated]**</notice>
    * 
@@ -44,13 +44,17 @@ export class ListMaliciousFileWhitelistConfigsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paging query. Default value: 20.
+   * Specifies the maximum number of entries to return on each page during paging in a paged query. Default value: 20.
    * 
    * @example
    * 20
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the member accounts of the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

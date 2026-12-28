@@ -61,7 +61,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   handleTime?: number;
   /**
    * @remarks
-   * The ID of the event.
+   * The event ID.
    * 
    * @example
    * 3719
@@ -107,7 +107,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
    * - **WRITE**: File write.
    * - **READ**: File read.
    * - **RENAME**: File rename.
-   * - **CHOWN**: Change of file owner and group.
+   * - **CHOWN**: File owner and group change.
    * 
    * @example
    * DELETE
@@ -115,7 +115,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   operation?: string;
   /**
    * @remarks
-   * The type of the operating system. Valid values:
+   * The operating system type. Valid values:
    * 
    * - **windows**: Windows.
    * - **linux**: Linux.
@@ -134,7 +134,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   procPath?: string;
   /**
    * @remarks
-   * The permissions of the process.
+   * The process permissions.
    * 
    * @example
    * rwxr-xr-x
@@ -158,7 +158,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   remark?: string;
   /**
    * @remarks
-   * The action of the rule. Valid values:
+   * The rule action. Valid values:
    * 
    * - **block**: Block.
    * 
@@ -178,7 +178,7 @@ export class ListFileProtectClientEventResponseBodyEventList extends $dara.Model
   ruleName?: string;
   /**
    * @remarks
-   * The status of the event. Valid values:
+   * The event status. Valid values:
    * 
    * - 0: Unhandled. 
    * - 1: Handled.

@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyImageFixCycleConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the configurations of the scheduled image fix are modified.
+   * The processing result.
    * 
-   * - **true**
-   * 
-   * - **false**
+   * - **true**: The processing succeeded.
+   * - **false**: The processing failed.
    * 
    * @example
    * true

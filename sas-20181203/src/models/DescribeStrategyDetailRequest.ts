@@ -26,7 +26,7 @@ export class DescribeStrategyDetailRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The source IP address.
+   * The IP address of the access source.
    * 
    * @example
    * 192.168.XX.XX

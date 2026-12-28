@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdatePublishBatchRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the release batch.
+   * The release batch ID.
    * 
    * @example
    * 52370
@@ -13,7 +13,7 @@ export class UpdatePublishBatchRequest extends $dara.Model {
   batchId?: number;
   /**
    * @remarks
-   * The name of the release batch.
+   * The release batch name.
    * 
    * @example
    * Batch 1
@@ -21,7 +21,7 @@ export class UpdatePublishBatchRequest extends $dara.Model {
   batchName?: string;
   /**
    * @remarks
-   * The interval between release batches.
+   * The release batch interval.
    * 
    * @example
    * 60
@@ -39,12 +39,22 @@ export class UpdatePublishBatchRequest extends $dara.Model {
    * 0
    */
   operationBase?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       batchId: 'BatchId',
       batchName: 'BatchName',
       interval: 'Interval',
       operationBase: 'OperationBase',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -54,6 +64,7 @@ export class UpdatePublishBatchRequest extends $dara.Model {
       batchName: 'string',
       interval: 'number',
       operationBase: 'number',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

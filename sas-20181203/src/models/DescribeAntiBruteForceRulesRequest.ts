@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAntiBruteForceRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the number of the page to return. Default value: **1**.
+   * Specifies the page number from which to display the query results. Default value: **1**, which indicates that the first page is displayed.
    * 
    * @example
    * 1
@@ -14,7 +14,7 @@ export class DescribeAntiBruteForceRulesRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the rule against brute-force attacks.
-   * >You can invoke the [DescribeAntiBruteForceRules](~~DescribeAntiBruteForceRules~~) operation to obtain this parameter.
+   * >You can invoke the [DescribeAntiBruteForceRules](~~DescribeAntiBruteForceRules~~) operation to retrieve this parameter.
    * 
    * @example
    * 1141****
@@ -30,17 +30,25 @@ export class DescribeAntiBruteForceRulesRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The maximum number of entries to display per page during paging in a paged query.
+   * The maximum number of entries to return on each page in a paging query.
    * 
    * @example
    * 10
    */
   pageSize?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory. The member account is an Alibaba Cloud account.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 121.69.XX.XX

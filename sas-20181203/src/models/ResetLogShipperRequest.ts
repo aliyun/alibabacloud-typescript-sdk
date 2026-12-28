@@ -14,9 +14,9 @@ export class ResetLogShipperRequestLogMetaList extends $dara.Model {
   configLogStore?: string;
   /**
    * @remarks
-   * The data retention period in the hot storage tier of the Logstore.
+   * The retention period of data in the hot storage tier of the Logstore.
    * 
-   * > Valid values: greater than or equal to 7 days and less than the log retention period. Specifying the data retention period in the hot storage tier for a single Logstore overrides the global settings.
+   * > The value must be greater than or equal to 7 days and less than the log retention period. Specifying the retention period of data in the hot storage tier for a single Logstore overrides the global settings.
    * 
    * @example
    * 7
@@ -25,8 +25,8 @@ export class ResetLogShipperRequestLogMetaList extends $dara.Model {
   /**
    * @remarks
    * The current enabling status. Valid values:
-   * - **disabled**: The feature is disabled.
-   * - **enabled**: The feature is enabled.
+   * - **disabled**: Disabled.
+   * - **enabled**: Enabled.
    * 
    * @example
    * enabled
@@ -72,9 +72,9 @@ export class ResetLogShipperRequestLogMetaList extends $dara.Model {
 export class ResetLogShipperRequest extends $dara.Model {
   /**
    * @remarks
-   * The global data retention period in the hot storage tier.
+   * The global retention period of data in the hot storage tier.
    * 
-   * > Valid values: greater than or equal to 7 days and less than the log retention period.
+   * > The value must be greater than or equal to 7 days and less than the log retention period.
    * 
    * @example
    * 7
@@ -82,9 +82,18 @@ export class ResetLogShipperRequest extends $dara.Model {
   hotTtl?: number;
   /**
    * @remarks
-   * The configuration information for log analysis in Security Center.
+   * The configuration information of the log analysis feature in Security Center.
    */
   logMetaList?: ResetLogShipperRequestLogMetaList[];
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The global log retention period in days.
@@ -99,6 +108,7 @@ export class ResetLogShipperRequest extends $dara.Model {
     return {
       hotTtl: 'HotTtl',
       logMetaList: 'LogMetaList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ttl: 'Ttl',
     };
   }
@@ -107,6 +117,7 @@ export class ResetLogShipperRequest extends $dara.Model {
     return {
       hotTtl: 'number',
       logMetaList: { 'type': 'array', 'itemType': ResetLogShipperRequestLogMetaList },
+      resourceDirectoryAccountId: 'number',
       ttl: 'number',
     };
   }

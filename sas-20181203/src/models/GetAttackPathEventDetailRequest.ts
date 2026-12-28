@@ -6,7 +6,7 @@ export class GetAttackPathEventDetailRequest extends $dara.Model {
   /**
    * @remarks
    * The event ID.
-   * > You can call [ListAttackPathEvent](~~ListAttackPathEvent~~) to query the event ID.
+   * > You can call the [ListAttackPathEvent](~~ListAttackPathEvent~~) operation to query the event ID.
    * > Note: This parameter is actually required. If it is not provided, the API returns InvalidParam (HTTP 400) with the error message "The parameter EventId should not be null".
    * 
    * @example
@@ -25,7 +25,7 @@ export class GetAttackPathEventDetailRequest extends $dara.Model {
   eventSource?: string;
   /**
    * @remarks
-   * The language of the request and response messages. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -33,6 +33,14 @@ export class GetAttackPathEventDetailRequest extends $dara.Model {
    * en
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

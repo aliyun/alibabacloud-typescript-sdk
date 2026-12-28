@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteHoneypotNodeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, and any other value indicates failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -37,7 +37,7 @@ export class DeleteHoneypotNodeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * - **true**: successful
    * - **false**: failed
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SetSensitiveDefineRuleConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The custom primary key.
+   * The primary key of the custom configuration.
    * 
    * @example
    * 44616
@@ -35,7 +35,7 @@ export class SetSensitiveDefineRuleConfigResponseBodyData extends $dara.Model {
 export class SetSensitiveDefineRuleConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The status code returned by the request.
    * 
    * @example
    * 200
@@ -48,7 +48,7 @@ export class SetSensitiveDefineRuleConfigResponseBody extends $dara.Model {
   data?: SetSensitiveDefineRuleConfigResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The message returned by the request.
    * 
    * @example
    * successful
@@ -56,7 +56,7 @@ export class SetSensitiveDefineRuleConfigResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 0B48AB3C-84FC-424D-A01D-B9270EF4****
@@ -66,8 +66,8 @@ export class SetSensitiveDefineRuleConfigResponseBody extends $dara.Model {
    * @remarks
    * Indicates whether the request was successful. Valid values:
    * 
-   * *   **true**
-   * *   **false**
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * @example
    * true

@@ -13,7 +13,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The timestamp at which the event on web tamper proofing was first detected.
+   * The timestamp when the event first occurred.
    * 
    * @example
    * 1657178400000
@@ -21,7 +21,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   ds?: number;
   /**
    * @remarks
-   * The name of the event on web tamper proofing.
+   * The name of the web tamper-proofing event.
    * 
    * @example
    * modify
@@ -29,18 +29,17 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The status of the event on web tamper proofing. Valid values:
-   * 
-   * *   **1**: unhandled
-   * *   **2**: ignored
-   * *   **4**: deprecated
-   * *   **8**: marked as false positive
-   * *   **10**: added to the whitelist
-   * *   **16**: handling
-   * *   **32**: defended
-   * *   **64**: invalid
-   * *   **128**: deleted
-   * *   **512**: automatically handled
+   * The status. Valid values:
+   * - **1**: unhandled
+   * - **2**: ignored
+   * - **4**: offline
+   * - **8**: false positive
+   * - **10**: whitelisted
+   * - **16**: processing
+   * - **32**: defended
+   * - **64**: invalid
+   * - **128**: deleted
+   * - **512**: automatically handled
    * 
    * @example
    * 1
@@ -48,10 +47,9 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   eventStatus?: string;
   /**
    * @remarks
-   * The prevention mode. Valid values:
-   * 
-   * *   **audit**: Interception Mode
-   * *   **web_lock**: Alert Mode
+   * The protection mode. Valid values:
+   * - **audit**: Block Mode.
+   * - **web_lock**: alert mode.
    * 
    * @example
    * audit
@@ -59,7 +57,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   eventType?: string;
   /**
    * @remarks
-   * The timestamp at which the event on web tamper proofing was last detected.
+   * The timestamp when the event last occurred.
    * 
    * @example
    * 1657178400000
@@ -67,7 +65,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   gmtEvent?: number;
   /**
    * @remarks
-   * The ID of the event on web tamper proofing.
+   * The event ID.
    * 
    * @example
    * 3555953980
@@ -75,7 +73,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The name of the asset.
+   * The name of the asset instance.
    * 
    * @example
    * sql-test-001
@@ -83,7 +81,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The public IP address of the affected asset.
+   * The public IP address of the affected asset instance.
    * 
    * @example
    * 8.210.XX.XX
@@ -91,7 +89,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   internetIp?: string;
   /**
    * @remarks
-   * The private IP address of the asset.
+   * The private IP address of the current asset.
    * 
    * @example
    * 172.25.XX.XX
@@ -107,7 +105,8 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   ip?: string;
   /**
    * @remarks
-   * The severity of the event on web tamper proofing. Valid values: **medium**
+   * The urgency level. Valid values:
+   * - **medium**: medium-risk
    * 
    * @example
    * medium
@@ -123,7 +122,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The name of the process.
+   * The process name.
    * 
    * @example
    * python3.7
@@ -131,7 +130,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   processName?: string;
   /**
    * @remarks
-   * The path to the process.
+   * The process path.
    * 
    * @example
    * C:\Windows\explorer.exe
@@ -139,18 +138,17 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   processPath?: string;
   /**
    * @remarks
-   * The status of the event on web tamper proofing. Valid values:
-   * 
-   * *   **1**: unhandled
-   * *   **2**: ignored
-   * *   **4**: deprecated
-   * *   **8**: marked as false positive
-   * *   **10**: added to the whitelist
-   * *   **16**: handling
-   * *   **32**: defended
-   * *   **64**: invalid
-   * *   **128**: deleted
-   * *   **512**: automatically handled
+   * The status. Valid values:
+   * - **1**: unhandled
+   * - **2**: ignored
+   * - **4**: offline
+   * - **8**: false positive
+   * - **10**: whitelisted
+   * - **16**: processing
+   * - **32**: defended
+   * - **64**: invalid
+   * - **128**: deleted
+   * - **512**: automatically handled
    * 
    * @example
    * 1
@@ -158,7 +156,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The UUID of the asset.
+   * The UUID of the asset instance.
    * 
    * @example
    * 49e25e0f-bb51-4a5a-a1b3-13a4ddaa****
@@ -220,7 +218,7 @@ export class DescribeWebLockFileEventsResponseBodyList extends $dara.Model {
 export class DescribeWebLockFileEventsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number of the current page displayed during paging in a paged query.
    * 
    * @example
    * 2
@@ -228,12 +226,12 @@ export class DescribeWebLockFileEventsResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * An array that consists of events on web tamper proofing returned.
+   * The list of web tamper-proofing events.
    */
   list?: DescribeWebLockFileEventsResponseBodyList[];
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The maximum number of entries displayed per page during paging in a paged query.
    * 
    * @example
    * 20
@@ -241,7 +239,7 @@ export class DescribeWebLockFileEventsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request, which is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 79CFF74D-E967-5407-8A78-EE03B925FDAA
@@ -249,7 +247,7 @@ export class DescribeWebLockFileEventsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of events on web tamper proofing returned.
+   * The total number of web tamper-proofing events.
    * 
    * @example
    * 100

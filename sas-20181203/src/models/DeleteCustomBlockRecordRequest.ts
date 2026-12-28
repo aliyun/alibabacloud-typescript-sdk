@@ -14,6 +14,14 @@ export class DeleteCustomBlockRecordRequest extends $dara.Model {
    * 381**
    */
   id?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   static names(): { [key: string]: string } {

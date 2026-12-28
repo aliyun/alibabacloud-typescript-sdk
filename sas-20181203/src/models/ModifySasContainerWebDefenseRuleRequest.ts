@@ -59,8 +59,8 @@ export class ModifySasContainerWebDefenseRuleRequestPathConfDTOList extends $dar
   excludeFileType?: string;
   /**
    * @remarks
-   * The Defense mode. Valid values:
-   * - **0**: Basic pattern (whitelist). 
+   * The defense mode. Valid values:
+   * - **0**: Basic pattern (whitelist).
    * - **1**: Complex pattern (blacklist).
    * 
    * This parameter is required.
@@ -95,7 +95,7 @@ export class ModifySasContainerWebDefenseRuleRequestPathConfDTOList extends $dar
   pathConfId?: number;
   /**
    * @remarks
-   * The list of whitelisted processes.
+   * The process whitelist.
    */
   processPathList?: string[];
   static names(): { [key: string]: string } {
@@ -145,9 +145,18 @@ export class ModifySasContainerWebDefenseRuleRequestPathConfDTOList extends $dar
 export class ModifySasContainerWebDefenseRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns an HTTP 400 error with the error code -101.
+   * The list of defense paths for the rule. This parameter is required. If it is not provided, the service returns HTTP 400 with error code -101.
    */
   pathConfDTOList?: ModifySasContainerWebDefenseRuleRequestPathConfDTOList[];
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The rule ID.
@@ -169,6 +178,7 @@ export class ModifySasContainerWebDefenseRuleRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       pathConfDTOList: 'PathConfDTOList',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleId: 'RuleId',
       ruleName: 'RuleName',
     };
@@ -177,6 +187,7 @@ export class ModifySasContainerWebDefenseRuleRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       pathConfDTOList: { 'type': 'array', 'itemType': ModifySasContainerWebDefenseRuleRequestPathConfDTOList },
+      resourceDirectoryAccountId: 'number',
       ruleId: 'number',
       ruleName: 'string',
     };

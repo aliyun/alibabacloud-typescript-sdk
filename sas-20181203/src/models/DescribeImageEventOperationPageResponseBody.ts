@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageEventOperationPageResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The rule conditions in JSON format. Valid keys:
-   * - **condition**: the matching condition.
-   * - **type**: the matching type.
-   * - **value**: the matching value.
+   * The rule conditions. The value is in JSON format. Valid keys:
+   * - **condition**: The matching condition.
+   * - **type**: The matching type.
+   * - **value**: The matching value.
    * 
    * @example
    * [{\"condition\": \"MD5\", \"type\": \"equals\", \"value\": \"0083a31cc0083a31ccf7c10367a6e783e\"}]
@@ -16,7 +16,7 @@ export class DescribeImageEventOperationPageResponseBodyDataList extends $dara.M
   conditions?: string;
   /**
    * @remarks
-   * The keyword of the alert metric.
+   * The keyword of the alert item.
    * 
    * @example
    * PEM
@@ -24,7 +24,7 @@ export class DescribeImageEventOperationPageResponseBodyDataList extends $dara.M
   eventKey?: string;
   /**
    * @remarks
-   * The name of the alert metric.
+   * The name of the alert item.
    * 
    * @example
    * PEM
@@ -32,8 +32,8 @@ export class DescribeImageEventOperationPageResponseBodyDataList extends $dara.M
   eventName?: string;
   /**
    * @remarks
-   * The alerting type. Valid values:
-   * - **sensitiveFile**: sensitive file tampering.
+   * The alerting Alarm Metric. Valid values:
+   * - **sensitiveFile**: Sensitive files.
    * 
    * @example
    * sensitiveFile
@@ -52,13 +52,13 @@ export class DescribeImageEventOperationPageResponseBodyDataList extends $dara.M
    * The remarks.
    * 
    * @example
-   * 已检查该告警。
+   * The alert has been checked
    */
   note?: string;
   /**
    * @remarks
    * The operation code. Valid values:
-   * - **whitelist**: whitelist.
+   * - **whitelist**: Whitelist.
    * 
    * @example
    * whitelist
@@ -66,9 +66,9 @@ export class DescribeImageEventOperationPageResponseBodyDataList extends $dara.M
   operationCode?: string;
   /**
    * @remarks
-   * The rule scope in JSON format. Valid keys:
-   * - **type**: the scope type.
-   * - **value**: the scope value.
+   * The rule scope. The value is in JSON format. Valid keys:
+   * - **type**: The scope type.
+   * - **value**: The scope value.
    * 
    * @example
    * {\"type\": \"repo\", \"value\": \"test-aaa/shenzhen-repo-01\"}
@@ -77,8 +77,8 @@ export class DescribeImageEventOperationPageResponseBodyDataList extends $dara.M
   /**
    * @remarks
    * The source of the alert handling rule. Valid values:
-   * - **default**: image
-   * - **agentless**: agentless.
+   * - **default**: Image.
+   * - **agentless**: Agentless.
    * 
    * @example
    * default
@@ -124,7 +124,7 @@ export class DescribeImageEventOperationPageResponseBodyDataList extends $dara.M
 export class DescribeImageEventOperationPageResponseBodyDataPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return in a paged query.
+   * The page number of the current page in a paged query with paging.
    * 
    * @example
    * 1
@@ -132,7 +132,7 @@ export class DescribeImageEventOperationPageResponseBodyDataPageInfo extends $da
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query.
+   * The maximum number of entries to return on each page in a paged query with paging.
    * 
    * @example
    * 20
@@ -179,7 +179,7 @@ export class DescribeImageEventOperationPageResponseBodyData extends $dara.Model
   list?: DescribeImageEventOperationPageResponseBodyDataList[];
   /**
    * @remarks
-   * The paged query parameters.
+   * The query parameter for paging in a paged query.
    */
   pageInfo?: DescribeImageEventOperationPageResponseBodyDataPageInfo;
   static names(): { [key: string]: string } {
@@ -235,7 +235,7 @@ export class DescribeImageEventOperationPageResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * A3D7C47D-3F11-57BB-90E8-E5C20C61****
@@ -243,10 +243,10 @@ export class DescribeImageEventOperationPageResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call was successful. Valid values:
+   * Indicates whether the request is successful. Valid values:
    * 
-   * - **true**: The API call was successful.
-   * - **false**: The API call failed.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

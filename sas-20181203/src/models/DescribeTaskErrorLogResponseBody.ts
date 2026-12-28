@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTaskErrorLogResponseBodyLogs extends $dara.Model {
   /**
    * @remarks
-   * The text content of the log.
+   * The text content of the log entry.
    * 
    * @example
    * mv: cannot move \"CentOS-Base.repo\" to \"CentOS-Base.repo.backup\": Permission denied

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteVulAutoRepairConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The alias of the vulnerability.
+   * The vulnerability alias.
    * 
    * @example
    * RHSA-2017:0184-Important: mysql security update
@@ -14,9 +14,17 @@ export class DeleteVulAutoRepairConfigRequest extends $dara.Model {
   /**
    * @remarks
    * The list of configuration IDs to delete.
-   * > You can call the [ListVulAutoRepairConfig](~~ListVulAutoRepairConfig~~) operation to retrieve the configuration IDs.
+   * > You can call the [ListVulAutoRepairConfig](~~ListVulAutoRepairConfig~~) operation to retrieve configuration IDs.
    */
   configIdList?: number[];
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

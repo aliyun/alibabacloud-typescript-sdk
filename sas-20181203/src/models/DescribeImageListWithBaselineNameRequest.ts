@@ -24,7 +24,7 @@ export class DescribeImageListWithBaselineNameRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The name of the cluster.
+   * The cluster name.
    * 
    * @example
    * docker-law
@@ -32,7 +32,7 @@ export class DescribeImageListWithBaselineNameRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The ID of the container.
+   * The container ID.
    * 
    * @example
    * c08d5fc1a329a4b88950a253d082f****
@@ -67,7 +67,7 @@ export class DescribeImageListWithBaselineNameRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The name of the container image.
+   * The container image name.
    * 
    * @example
    * registry.cn-wulanchabu.aliyuncs.com/sas_test/huxin-test-001:nuxeo6-****
@@ -102,7 +102,7 @@ export class DescribeImageListWithBaselineNameRequest extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The Settings for the number of image baseline check result details to return on each page in a paged query. Default value: **10**, which indicates that 10 image baseline check result details are displayed on each page for paging.
+   * The number of details of image baseline check results to display on each page when you configure the Settings for paging in a paged query. Default value: **10**, which indicates that 10 details of image baseline check results are displayed on each page.
    * 
    * @example
    * 10
@@ -140,10 +140,18 @@ export class DescribeImageListWithBaselineNameRequest extends $dara.Model {
    * libssh2
    */
   repoNamespace?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The scan scopes.
+   * The scan ranges.
    */
   scanRange?: string[];
   static names(): { [key: string]: string } {

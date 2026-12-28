@@ -4,14 +4,18 @@ import * as $dara from '@darabonba/typescript';
 
 export class DescribeScanTaskProgressRequest extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The ID of the virus scan task to query.
-   * > You can call the [StartVirusScanTask](~~StartVirusScanTask~~) operation to retrieve this parameter.
+   * The ID of the virus scan task.
+   * > You can call the [StartVirusScanTask](~~StartVirusScanTask~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

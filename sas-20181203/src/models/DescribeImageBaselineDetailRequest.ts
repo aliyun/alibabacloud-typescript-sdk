@@ -6,16 +6,16 @@ export class DescribeImageBaselineDetailRequest extends $dara.Model {
   /**
    * @remarks
    * The key of the baseline sub-item.
-   * > You can call the [DescribeImageBaselineItemList](~~DescribeImageBaselineItemList~~) operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey field in the response.
-   * This parameter is required. If it is not provided, the API returns HTTP 400 with the error code -101.
+   * > You can call the [DescribeImageBaselineItemList](~~DescribeImageBaselineItemList~~) operation to obtain this parameter from the BaselineItemInfos[].BaselineItemKey parameter in the response.
+   * This parameter is required. If this parameter is not specified, the API returns HTTP 400 and the error code -101.
    * 
    * @example
-   * Valid values include but are not limited to: ak_leak, duplicate_uid, duplicate_pwd_hash, and non_pwd_user
+   * Values include but are not limited to: ak_leak, duplicate_uid, duplicate_pwd_hash, and non_pwd_user
    */
   baselineItemKey?: string;
   /**
    * @remarks
-   * The image UUID.
+   * The UUID of the image.
    * 
    * @example
    * 06293273b67d19516cfcc712194f****
@@ -25,13 +25,21 @@ export class DescribeImageBaselineDetailRequest extends $dara.Model {
    * @remarks
    * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

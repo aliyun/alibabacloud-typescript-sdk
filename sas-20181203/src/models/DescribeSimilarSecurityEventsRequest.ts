@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSimilarSecurityEventsRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the page number of the returned page to query. Default value: **1**.
+   * Specifies the page number of the returned results. Default value: **1**, which indicates that the first page is returned.
    * 
    * @example
    * 1
@@ -24,17 +24,25 @@ export class DescribeSimilarSecurityEventsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of alert events to return on each page during a paged query. Default value: **20**.
+   * The number of alert events to return on each page. Default value: **20**, which indicates that 20 alert events are returned on each page.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The source IP address.
+   * The IP address of the access source.
    * 
    * @example
    * 1.2.XX.XX
@@ -42,7 +50,7 @@ export class DescribeSimilarSecurityEventsRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The ID of the query task. You can call the [CreateSimilarSecurityEventsQueryTask](~~CreateSimilarSecurityEventsQueryTask~~) operation to obtain the task ID.
+   * The ID of the query task. You can call the [CreateSimilarSecurityEventsQueryTask](~~CreateSimilarSecurityEventsQueryTask~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

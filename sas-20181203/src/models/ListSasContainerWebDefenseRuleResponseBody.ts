@@ -129,7 +129,7 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
 export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleList extends $dara.Model {
   /**
    * @remarks
-   * The user ID.
+   * The ID of the user.
    * 
    * @example
    * 1766185894104675
@@ -183,7 +183,6 @@ export class ListSasContainerWebDefenseRuleResponseBodyContainerWebDefenseRuleLi
   /**
    * @remarks
    * The status of the rule. Valid values:
-   * 
    * - **1**: Enabled.
    * - **0**: Disabled.
    * 

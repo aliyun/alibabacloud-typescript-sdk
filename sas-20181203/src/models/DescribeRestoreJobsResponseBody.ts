@@ -13,7 +13,7 @@ export class DescribeRestoreJobsResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The current page number.
+   * The current page number in a paging query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeRestoreJobsResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of restoration tasks displayed on each page. Default value: **10**, which indicates that 10 restoration tasks are displayed per page.
+   * The number of restoration tasks to return per page in a paging query. Default value: **10**, which indicates that 10 restoration tasks are displayed on each page.
    * 
    * @example
    * 10
@@ -161,7 +161,7 @@ export class DescribeRestoreJobsResponseBodyRestoreJobs extends $dara.Model {
   eta?: number;
   /**
    * @remarks
-   * The directories excluded from the files to be restored. These directories are specified when the anti-ransomware protection policy is created, which are the directories that do not need to be protected.
+   * The directories excluded from the restored files. These directories are specified when the anti-ransomware protection policy is created and represent the directories that do not need to be protected.
    * 
    * @example
    * ["/home/user"]
@@ -193,7 +193,7 @@ export class DescribeRestoreJobsResponseBodyRestoreJobs extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The original directory of the files to be restored. This directory is specified when the anti-ransomware protection policy is created, which is the directory to be protected.
+   * The original directory of the restored files. This directory is specified when the anti-ransomware protection policy is created and represents the directory to be protected.
    * 
    * @example
    * ["/root/disk-uuid-test","/root/install.sh"]
@@ -289,11 +289,11 @@ export class DescribeRestoreJobsResponseBodyRestoreJobs extends $dara.Model {
   restoreName?: string;
   /**
    * @remarks
-   * The type of the files to be restored. Valid values:
+   * The type of the restored file. Valid values:
    * 
-   * - **ECS_FILE**: files from Elastic Compute Service (ECS) servers.
+   * - **ECS_FILE**: Files from Elastic Compute Service (ECS) servers.
    * 
-   * - **FILE**: files from on-premises servers.
+   * - **FILE**: Files from local servers.
    * 
    * @example
    * ECS_FILE
@@ -309,7 +309,7 @@ export class DescribeRestoreJobsResponseBodyRestoreJobs extends $dara.Model {
   snapshotHash?: string;
   /**
    * @remarks
-   * The ID of the snapshot hash value that stores the backup data when the server data is backed up.
+   * The ID of the snapshot that stores the backup data when the server data is backed up.
    * 
    * @example
    * s-000gmcypy5dy54e39yny
@@ -333,7 +333,7 @@ export class DescribeRestoreJobsResponseBodyRestoreJobs extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The ID of the anti-ransomware client that generates the backup data.
+   * The ID of the anti-ransomware client that generated the backup data.
    * 
    * @example
    * c-000gmcypy5dyf9ey3uv7
@@ -363,11 +363,11 @@ export class DescribeRestoreJobsResponseBodyRestoreJobs extends $dara.Model {
    * 
    * - **PARTIAL_COMPLETE**: The restoration task is partially completed.
    * 
-   * - **CREATED**: The restoration task is created but has not started.
+   * - **CREATED**: The restoration task is created but not started.
    * 
    * - **EXPIRED**: The restoration task is not updated.
    * 
-   * - **QUEUED**: The restoration task is queued.
+   * - **QUEUED**: The restoration task is queued for startup.
    * 
    * - **CLIENT_DELETED**: The anti-ransomware client is deleted, and the task failed.
    * 

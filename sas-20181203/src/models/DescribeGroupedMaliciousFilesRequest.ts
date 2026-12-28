@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster to which the server whose abnormal events you want to query belongs.
+   * The cluster ID of the server for which you want to query exception events.
    * 
    * @example
    * c556c8133b5ad4378b7fc533ddbda****
@@ -13,7 +13,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The page number of the page to return. Pages start from page **1**. Default value: **1**.
+   * The page number of the returned page. Pages start from **1**. Default value: **1**.
    * 
    * This parameter is required.
    * 
@@ -23,8 +23,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The name of the malicious file to query.
-   * > Fuzzy search is supported.
+   * The name of the malicious file to query. Fuzzy match is supported.
    * 
    * @example
    * Mining
@@ -66,7 +65,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The severity levels of the malicious samples in images to query. You can specify multiple values separated by commas (,). Valid values:
+   * The severity levels of the malicious image samples to query. You can specify multiple values separated by commas (,). Valid values:
    * - **serious**: Urgent
    * - **suspicious**: Suspicious
    * - **remind**: Reminder
@@ -77,7 +76,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   levels?: string;
   /**
    * @remarks
-   * The MD5 hash of the malicious file.
+   * The MD5 hash value of the malicious file.
    * 
    * @example
    * d836968041f7683b5459****
@@ -85,7 +84,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   maliciousMd5?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page during paging in a paged query. Default value: **20**.
+   * The maximum number of entries to return on each page. Default value: **20**.
    * 
    * This parameter is required.
    * 
@@ -95,8 +94,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   pageSize?: string;
   /**
    * @remarks
-   * The ID of the image repository.
-   * > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the repository ID from the **RepoId** response parameter.
+   * The ID of the image repository. You can obtain the repository ID by calling the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry and using the value of the **RepoId** response parameter.
    * 
    * @example
    * crr-vridcl4****
@@ -104,8 +102,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   repoId?: string;
   /**
    * @remarks
-   * The ID of the Container Registry instance.
-   * > You can call the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry to obtain the instance ID from the **InstanceId** response parameter.
+   * The ID of the Container Registry instance. You can obtain the instance ID by calling the [ListRepository](https://help.aliyun.com/document_detail/145293.html) operation of Container Registry and using the value of the **InstanceId** response parameter.
    * 
    * @example
    * cri-datvailb****
@@ -113,8 +110,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   repoInstanceId?: string;
   /**
    * @remarks
-   * The name of the image repository.
-   * > Fuzzy search is supported.
+   * The name of the image repository. Fuzzy match is supported.
    * 
    * @example
    * centos
@@ -122,8 +118,7 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
   repoName?: string;
   /**
    * @remarks
-   * The name of the namespace to which the image repository belongs.
-   * > Fuzzy search is supported.
+   * The name of the namespace for the image repository. Fuzzy match is supported.
    * 
    * @example
    * hanghai-namespace
@@ -149,10 +144,17 @@ export class DescribeGroupedMaliciousFilesRequest extends $dara.Model {
    * cn-shanghai
    */
   repoRegionId?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The scan scopes.
+   * The scan ranges.
    */
   scanRange?: string[];
   static names(): { [key: string]: string } {

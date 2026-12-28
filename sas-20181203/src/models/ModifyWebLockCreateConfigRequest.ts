@@ -7,8 +7,8 @@ export class ModifyWebLockCreateConfigRequest extends $dara.Model {
    * @remarks
    * The defense mode. Valid values:
    * 
-   * - **block**: Blocks requests.
-   * - **audit**: Generates alerts.
+   * - **block**: Block.
+   * - **audit**: Alert.
    * 
    * This parameter is required.
    * 
@@ -28,8 +28,8 @@ export class ModifyWebLockCreateConfigRequest extends $dara.Model {
   dir?: string;
   /**
    * @remarks
-   * The directory that does not require web tamper-proofing (excluded directory).
-   * > If the defense pattern **Mode** is set to **blacklist**, you must configure this parameter.
+   * The directory to exclude from web tamper-proofing.
+   * > You must configure this parameter when the defense pattern **Mode** is set to **blacklist**.
    * 
    * @example
    * /home/admin/test
@@ -37,8 +37,8 @@ export class ModifyWebLockCreateConfigRequest extends $dara.Model {
   exclusiveDir?: string;
   /**
    * @remarks
-   * The files that do not require web tamper-proofing (excluded files).
-   * > If the defense pattern **Mode** is set to **blacklist**, you must configure this parameter.
+   * The files to exclude from web tamper-proofing.
+   * > You must configure this parameter when the defense pattern **Mode** is set to **blacklist**.
    * 
    * @example
    * /home/admin/apache.log
@@ -46,7 +46,7 @@ export class ModifyWebLockCreateConfigRequest extends $dara.Model {
   exclusiveFile?: string;
   /**
    * @remarks
-   * The file types that do not require web tamper-proofing (excluded file types). Separate multiple file types with a semicolon. Valid values:
+   * The file types to exclude from web tamper-proofing. Separate multiple file types with semicolons. Valid values:
    * - php
    * - jsp
    * - asp
@@ -62,7 +62,7 @@ export class ModifyWebLockCreateConfigRequest extends $dara.Model {
    * - gif
    * - png
    * 
-   * > If the defense pattern **Mode** is set to **blacklist**, you must configure this parameter.
+   * > You must configure this parameter when the defense pattern **Mode** is set to **blacklist**.
    * 
    * @example
    * jpg
@@ -70,8 +70,8 @@ export class ModifyWebLockCreateConfigRequest extends $dara.Model {
   exclusiveFileType?: string;
   /**
    * @remarks
-   * The files that require protection.
-   * > If the defense pattern **Mode** is set to **whitelist**, you must configure this parameter.
+   * The files to protect.
+   * > You must configure this parameter when the defense pattern **Mode** is set to **whitelist**.
    * 
    * @example
    * /home/admin/test.log
@@ -79,7 +79,7 @@ export class ModifyWebLockCreateConfigRequest extends $dara.Model {
   inclusiveFile?: string;
   /**
    * @remarks
-   * The file types that require web tamper-proofing. Separate multiple file types with a semicolon. Valid values:
+   * The file types that require web tamper-proofing. Separate multiple file types with semicolons. Valid values:
    * - php
    * - jsp
    * - asp
@@ -95,7 +95,7 @@ export class ModifyWebLockCreateConfigRequest extends $dara.Model {
    * - gif
    * - png
    * 
-   * > If the defense pattern **Mode** is set to **whitelist**, you must configure this parameter.
+   * > You must configure this parameter when the defense pattern **Mode** is set to **whitelist**.
    * 
    * @example
    * jpg
@@ -123,9 +123,9 @@ export class ModifyWebLockCreateConfigRequest extends $dara.Model {
   localBackupDir?: string;
   /**
    * @remarks
-   * The protection mode of the directory. Valid values:
+   * The protection mode for the directory. Valid values:
    * - **whitelist**: Whitelist mode. Protects the added protected directories and file types.
-   * - **blacklist**: Blacklist mode. Protects all subdirectories, file types, and specified files under the added protected directory that are not excluded.
+   * - **blacklist**: Blacklist mode. Protects all non-excluded subdirectories, file types, and specified files under the added protected directory.
    * 
    * @example
    * whitelist
@@ -133,7 +133,16 @@ export class ModifyWebLockCreateConfigRequest extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The source IP address.
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The IP address of the access source.
    * 
    * @example
    * 39.170.XX.XX
@@ -162,6 +171,7 @@ export class ModifyWebLockCreateConfigRequest extends $dara.Model {
       lang: 'Lang',
       localBackupDir: 'LocalBackupDir',
       mode: 'Mode',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       uuid: 'Uuid',
     };
@@ -179,6 +189,7 @@ export class ModifyWebLockCreateConfigRequest extends $dara.Model {
       lang: 'string',
       localBackupDir: 'string',
       mode: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       uuid: 'string',
     };

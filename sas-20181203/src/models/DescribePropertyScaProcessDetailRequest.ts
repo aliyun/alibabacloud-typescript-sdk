@@ -7,8 +7,8 @@ export class DescribePropertyScaProcessDetailRequest extends $dara.Model {
    * @remarks
    * The type of the application process. Default value: **java**. Valid values:
    * 
-   * - **java**: Java process
-   * - **php**: PHP process
+   * - **java**: java process
+   * - **php**: php process
    * 
    * @example
    * java
@@ -33,7 +33,7 @@ export class DescribePropertyScaProcessDetailRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query. The default number of entries per page for paging is 10. If this parameter is left empty, 10 entries are returned by default.
+   * The maximum number of entries to return on each page during paging in a paged query. Default value: 10. If the PageSize parameter is left empty, 10 entries are returned by default.
    * > Specify a value for this parameter.
    * 
    * @example
@@ -57,6 +57,14 @@ export class DescribePropertyScaProcessDetailRequest extends $dara.Model {
    * 10.167.XX.XX
    */
   remark?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

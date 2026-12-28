@@ -13,7 +13,7 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
    * 
    * - 2: Suspicious.
    * 
-   * - 3: High risk.
+   * - 3: High-risk.
    * 
    * @example
    * 0
@@ -26,7 +26,7 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
   excludeIdList?: number[];
   /**
    * @remarks
-   * The name of the file.
+   * The file name.
    * 
    * @example
    * test
@@ -39,7 +39,7 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
   idList?: number[];
   /**
    * @remarks
-   * The type of the operating system. Valid values:
+   * The operating system type. Valid values:
    * 
    * - **windows**: Windows.
    * - **linux**: Linux.
@@ -48,6 +48,15 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
    * linux
    */
   platform?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The action of the rule. Valid values:
@@ -99,6 +108,7 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
       fileName: 'FileName',
       idList: 'IdList',
       platform: 'Platform',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleAction: 'RuleAction',
       ruleName: 'RuleName',
       selectAll: 'SelectAll',
@@ -113,6 +123,7 @@ export class UpdateFileProtectClientRuleStatusRequest extends $dara.Model {
       fileName: 'string',
       idList: { 'type': 'array', 'itemType': 'number' },
       platform: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleAction: 'string',
       ruleName: 'string',
       selectAll: 'boolean',

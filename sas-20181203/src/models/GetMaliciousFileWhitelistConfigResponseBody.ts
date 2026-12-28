@@ -6,7 +6,7 @@ export class GetMaliciousFileWhitelistConfigResponseBodyData extends $dara.Model
   /**
    * @remarks
    * The number of effective assets.
-   * > Note: This field has a value only when TargetType is SELECTION_KEY.
+   * > Note: This field has a value only when the targetType is SELECTION_KEY.
    * 
    * @example
    * 0
@@ -15,7 +15,7 @@ export class GetMaliciousFileWhitelistConfigResponseBodyData extends $dara.Model
   /**
    * @remarks
    * The alerting name. Valid values:
-   * - ALL: all Alarm Metrics.
+   * - ALL: all Alarm Metrics
    * 
    * @example
    * ALL
@@ -63,8 +63,8 @@ export class GetMaliciousFileWhitelistConfigResponseBodyData extends $dara.Model
   id?: number;
   /**
    * @remarks
-   * The evaluation operator of the rule. Valid values:
-   * - strEqual: string equality.
+   * The rule evaluation operator. Valid values:
+   * - strEqual: string equality
    * 
    * @example
    * strEqual
@@ -73,7 +73,7 @@ export class GetMaliciousFileWhitelistConfigResponseBodyData extends $dara.Model
   /**
    * @remarks
    * The business source. Valid values:
-   * - agentless: agentless detection.
+   * - agentless: agentless detection
    * 
    * @example
    * agentless
@@ -82,8 +82,8 @@ export class GetMaliciousFileWhitelistConfigResponseBodyData extends $dara.Model
   /**
    * @remarks
    * The effective target type. Valid values:
-   * - ALL: all assets.
-   * - SELECTION_KEY: assets selected by the asset selection component.
+   * - ALL: all assets
+   * - SELECTION_KEY: assets selected by using the asset selection component
    * 
    * @example
    * ALL
@@ -91,9 +91,9 @@ export class GetMaliciousFileWhitelistConfigResponseBodyData extends $dara.Model
   targetType?: string;
   /**
    * @remarks
-   * The effective target scope. Valid values:
-   * - ALL: all assets.
-   * - Other values: the key of the asset scope selected by the asset selection component.
+   * The target effective scope. Valid values:
+   * - ALL: all assets
+   * - Other: the key of the asset scope selected by the asset selection component
    * 
    * @example
    * ALL
@@ -143,7 +143,7 @@ export class GetMaliciousFileWhitelistConfigResponseBodyData extends $dara.Model
 export class GetMaliciousFileWhitelistConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to determine the cause of the failure.
    * 
    * @example
    * 200
@@ -156,7 +156,7 @@ export class GetMaliciousFileWhitelistConfigResponseBody extends $dara.Model {
   data?: GetMaliciousFileWhitelistConfigResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code returned for the request. A status code of 200 indicates that the request was sent successfully.
+   * The HTTP status code returned for the request. A status code of 200 indicates that the request was successful.
    * 
    * @example
    * 200
@@ -181,8 +181,8 @@ export class GetMaliciousFileWhitelistConfigResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the API call was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * - **true**: success
+   * - **false**: failure
    * 
    * @example
    * true

@@ -65,11 +65,11 @@ export class UpdateFileProtectRemarkRequest extends $dara.Model {
    * @remarks
    * The type of operation performed on the file. Valid values:
    * 
-   * - **DELETE**: Delete the file.
-   * - **WRITE**: Write to the file.
-   * - **READ**: Read the file.
-   * - **RENAME**: Rename the file.
-   * - **CHOWN**: Change the file owner and file group.
+   * - **DELETE**: File deletion.
+   * - **WRITE**: File write.
+   * - **READ**: File read.
+   * - **RENAME**: File rename.
+   * - **CHOWN**: File owner and group change.
    * 
    * @example
    * READ
@@ -82,7 +82,16 @@ export class UpdateFileProtectRemarkRequest extends $dara.Model {
   remark?: string[];
   /**
    * @remarks
-   * The rule name.
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The name of the rule.
    * 
    * @example
    * test-rule-1
@@ -126,6 +135,7 @@ export class UpdateFileProtectRemarkRequest extends $dara.Model {
       intranetIp: 'IntranetIp',
       operation: 'Operation',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleName: 'RuleName',
       selectAllAcrossPages: 'SelectAllAcrossPages',
       startTime: 'StartTime',
@@ -145,6 +155,7 @@ export class UpdateFileProtectRemarkRequest extends $dara.Model {
       intranetIp: 'string',
       operation: 'string',
       remark: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       ruleName: 'string',
       selectAllAcrossPages: 'boolean',
       startTime: 'number',

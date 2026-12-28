@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCanTrySasRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the request is initiated from the ECS console. Valid values:
+   * Specifies whether the request is initiated from the Elastic Compute Service (ECS) console. Valid values:
    * - **true**: Yes.
    * - **false**: No.
    * 
@@ -25,6 +25,14 @@ export class GetCanTrySasRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

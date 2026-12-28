@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara.Model {
   /**
    * @remarks
-   * The hardening suggestions for the baseline check risk item.
+   * The hardening suggestions for the risk items of the baseline check.
    * 
    * @example
    * Delete the leaked AccessKey information
@@ -48,12 +48,12 @@ export class DescribeImageBaselineDetailResponseBodyBaselineDetail extends $dara
    * The description of the baseline risk item.
    * 
    * @example
-   * AccessKey leakage may lead to the risk of AccessKey misuse
+   * AccessKey leakage poses the risk of unauthorized use of the AccessKey
    */
   description?: string;
   /**
    * @remarks
-   * The risk level of the check item. Valid values:
+   * The risk level of the check item.
    * 
    * - **high**: High. Indicates a high risk level.
    * 

@@ -310,7 +310,7 @@ export class ListAgentlessRelateMaliciousResponseBodyPageInfo extends $dara.Mode
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page for the paging query.
    * 
    * @example
    * 1
@@ -318,7 +318,7 @@ export class ListAgentlessRelateMaliciousResponseBodyPageInfo extends $dara.Mode
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paging query.
+   * The maximum number of entries to return per page for the paging query.
    * 
    * @example
    * 20
@@ -362,12 +362,12 @@ export class ListAgentlessRelateMaliciousResponseBodyPageInfo extends $dara.Mode
 export class ListAgentlessRelateMaliciousResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of servers associated with the risks.
+   * The list of servers associated with the risk.
    */
   list?: ListAgentlessRelateMaliciousResponseBodyList[];
   /**
    * @remarks
-   * The page information for a paging query.
+   * The page information for the paging query.
    */
   pageInfo?: ListAgentlessRelateMaliciousResponseBodyPageInfo;
   /**

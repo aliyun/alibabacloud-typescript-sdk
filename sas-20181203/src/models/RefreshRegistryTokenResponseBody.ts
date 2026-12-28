@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RefreshRegistryTokenResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned token.
+   * The token result.
    * 
    * @example
    * 77ba3bf5-af95-4b77-aa94-***********
@@ -13,7 +13,7 @@ export class RefreshRegistryTokenResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * 7BC55C8F-226E-5AF5-9A2C-2EC43864****

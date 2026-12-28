@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUnknownThreatDetectStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page when using paged query. This is used for paging.
+   * The page number of the current page when paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class ListUnknownThreatDetectStrategyRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The number of entries to display on each page when using paged query. This is used for paging.
+   * The number of entries to return on the current page when paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -39,6 +39,14 @@ export class ListUnknownThreatDetectStrategyRequest extends $dara.Model {
    * 20
    */
   pageSize?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud accounts) in the resource directory folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

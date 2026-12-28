@@ -45,12 +45,12 @@ export class DescribeContainerServiceK8sClustersResponseBodyK8sClusters extends 
 export class DescribeContainerServiceK8sClustersResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the clusters.
+   * The cluster information.
    */
   k8sClusters?: DescribeContainerServiceK8sClustersResponseBodyK8sClusters[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 20456DD5-5CBF-5015-9173-12CA4246B***

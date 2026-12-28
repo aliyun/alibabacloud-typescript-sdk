@@ -5,8 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateJenkinsImageRegistryNameRequest extends $dara.Model {
   /**
    * @remarks
-   * The image repository ID.
-   * >You can call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
+   * The ID of the image repository. You can call the [PageImageRegistry](~~PageImageRegistry~~) operation to obtain this parameter.
    * 
    * @example
    * 25090
@@ -14,7 +13,7 @@ export class UpdateJenkinsImageRegistryNameRequest extends $dara.Model {
   registryId?: number;
   /**
    * @remarks
-   * The image repository name.
+   * The name of the image repository.
    * 
    * @example
    * a0603tk1
@@ -22,7 +21,15 @@ export class UpdateJenkinsImageRegistryNameRequest extends $dara.Model {
   registryName?: string;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The source IP address.
    * 
    * @example
    * 121.33.XXX.XXX
@@ -32,6 +39,7 @@ export class UpdateJenkinsImageRegistryNameRequest extends $dara.Model {
     return {
       registryId: 'RegistryId',
       registryName: 'RegistryName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -40,6 +48,7 @@ export class UpdateJenkinsImageRegistryNameRequest extends $dara.Model {
     return {
       registryId: 'number',
       registryName: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

@@ -15,7 +15,8 @@ export class GetHoneypotNodeRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The ID of the management node. > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to query this parameter.
+   * The ID of the management node.
+   * >You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -23,6 +24,14 @@ export class GetHoneypotNodeRequest extends $dara.Model {
    * d3dd3864-4e02-4abd-8b6a-8f5f6fec4715
    */
   nodeId?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

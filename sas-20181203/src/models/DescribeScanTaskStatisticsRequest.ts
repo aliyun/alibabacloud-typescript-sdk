@@ -5,16 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeScanTaskStatisticsRequest extends $dara.Model {
   /**
    * @remarks
-   * The severities of the alert events handled by the virus detection task. Separate multiple severities with commas (,). The severities decrease in descending order. Valid values:
-   * 
-   * *   **serious**
-   * *   **suspicious**
-   * *   **remind**
+   * The urgency levels of the virus detection alert events to query. Separate multiple urgency levels with commas (,). The urgency levels are listed in descending order. Valid values:
+   * - **serious**: urgent
+   * - **suspicious**: suspicious
+   * - **remind**: reminder
    * 
    * @example
    * serious,suspicious,remind
    */
   levels?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

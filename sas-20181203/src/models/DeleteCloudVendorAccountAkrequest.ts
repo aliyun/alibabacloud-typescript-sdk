@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCloudVendorAccountAKRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique ID of the AccessKey (AK).
+   * The unique ID of the AK.
    * 
    * > You can call the [DescribeCloudVendorAccountAKList](~~DescribeCloudVendorAccountAKList~~) operation to obtain the AuthId.
    * > -
@@ -21,6 +21,13 @@ export class DeleteCloudVendorAccountAKRequest extends $dara.Model {
    * The list of modules associated with the AK.
    */
   authModules?: string[];
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

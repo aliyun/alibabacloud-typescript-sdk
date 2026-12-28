@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTotalStatisticsRequest extends $dara.Model {
   /**
    * @remarks
-   * The source of the data request. Default value: **aqs**. Valid values:
+   * The request source of the data. Default value: **aqs**. Valid values:
    * - **sas**: The data request source is Security Center.
    * - **aqs**: The data request source is Server Guard.
    * 
@@ -16,7 +16,7 @@ export class DescribeTotalStatisticsRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the asset group to query.
-   * > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain the value of this parameter.
+   * > You can call the [DescribeAllGroups](https://help.aliyun.com/document_detail/130972.html) operation to obtain this parameter.
    * 
    * @example
    * 8076980
@@ -24,12 +24,20 @@ export class DescribeTotalStatisticsRequest extends $dara.Model {
   groupId?: number;
   /**
    * @remarks
-   * The name or public IP address of the asset.
+   * The asset name or public IP address.
    * 
    * @example
    * 222.185.XX.XX
    */
   remark?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

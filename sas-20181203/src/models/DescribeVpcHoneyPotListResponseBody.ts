@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVpcHoneyPotListResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page during paging for a paged query.
+   * The paging information indicating the number of entries returned on the current page in a paged query.
    * 
    * @example
    * 2
@@ -13,7 +13,7 @@ export class DescribeVpcHoneyPotListResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page during paging for a paged query.
+   * The paging information indicating the page number of the current page in a paged query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribeVpcHoneyPotListResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned per page during paging for a paged query.
+   * The paging information indicating the maximum number of entries returned on each page in a paged query.
    * 
    * @example
    * 20
@@ -123,7 +123,7 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   cidrBlock?: string;
   /**
    * @remarks
-   * The time to create a VPC-connected instance. Unit: milliseconds.
+   * The time when the system starts to create a VPC-connected instance. Unit: milliseconds.
    * 
    * @example
    * 1607365213000
@@ -162,11 +162,11 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   honeyPotExistence?: boolean;
   /**
    * @remarks
-   * The cloud honeypot instance status. Valid values:
+   * The instance status of the cloud honeypot. Valid values:
    * - **pending**: Creating.
-   * - **deleting**: In delete state.
-   * - **off**: Shutdown.
-   * - **suspending**: In pause state.
+   * - **deleting**: delete
+   * - **off**: shutdown
+   * - **suspending**: pause
    * - **on**: Enabled.
    * 
    * @example
@@ -200,7 +200,7 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   /**
    * @remarks
    * The region ID of the VPC where the cloud honeypot instance resides.
-   * > For the mappings between region IDs and region names, see [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
+   * > For the mappings between region IDs and region names, refer to [Regions and zones](https://help.aliyun.com/document_detail/40654.html).
    * 
    * @example
    * ap-southeast-2
@@ -209,7 +209,7 @@ export class DescribeVpcHoneyPotListResponseBodyVpcHoneyPotDTOList extends $dara
   /**
    * @remarks
    * The status of the VPC-connected instance. Valid values:
-   * - **Available**: Active (running normally).
+   * - **Available**: active (Normal operating status).
    * - **Pending**: Configuring.
    * 
    * @example

@@ -42,7 +42,7 @@ export class ListOssBucketResponseBodyData extends $dara.Model {
   storageClass?: string;
   /**
    * @remarks
-   * Specifies whether detection is supported. Valid values:
+   * Indicates whether detection is supported. Valid values:
    * 
    * - true: Supported.
    * - false: Not supported.
@@ -53,7 +53,7 @@ export class ListOssBucketResponseBodyData extends $dara.Model {
   support?: boolean;
   /**
    * @remarks
-   * Specifies whether configuration is supported. Valid values:
+   * Indicates whether configuration is supported. Valid values:
    * 
    * * true: Supported.
    * * false: Not supported.

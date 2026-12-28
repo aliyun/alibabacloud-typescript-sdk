@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeChartListRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type of the request and response messages. Valid values:
-   * - **zh**: Chinese.
-   * - **en**: English.
+   * The language of the request and response messages. Valid values:
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -17,7 +17,7 @@ export class DescribeChartListRequest extends $dara.Model {
    * @remarks
    * The project code. Valid values:
    * 
-   * - **customize_report**: Custom report.
+   * - **customize_report**: custom report
    * 
    * This parameter is required.
    * 
@@ -29,12 +29,20 @@ export class DescribeChartListRequest extends $dara.Model {
    * @remarks
    * The report ID.
    * 
-   * > Call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to obtain this parameter.
+   * > Call the [DescribeCustomizeReportList](~~DescribeCustomizeReportList~~) operation to retrieve this parameter.
    * 
    * @example
    * 720549
    */
   reportId?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

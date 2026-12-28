@@ -10,7 +10,7 @@ export class UpdateFileProtectClientEventRequest extends $dara.Model {
   alertLevels?: number[];
   /**
    * @remarks
-   * The end time. The value is a UNIX timestamp.
+   * The end time.
    * 
    * @example
    * 1650470399999
@@ -100,9 +100,18 @@ export class UpdateFileProtectClientEventRequest extends $dara.Model {
    * @remarks
    * The remark.
    * 
-   * This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns HTTP 500 with the error code -100.
+   * This parameter is required when SelectAll is set to true. If this parameter is not provided, the service returns an HTTP 500 error with the error code -100.
    */
   remark?: string[];
+  /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The name of the rule.
@@ -131,7 +140,7 @@ export class UpdateFileProtectClientEventRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The event status. Valid values:
+   * The status of the event. Valid values:
    * - **0**: Unhandled.
    * - **1**: Handled.
    * - **2**: Whitelisted.
@@ -163,6 +172,7 @@ export class UpdateFileProtectClientEventRequest extends $dara.Model {
       operation: 'Operation',
       procPath: 'ProcPath',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleName: 'RuleName',
       selectAll: 'SelectAll',
       startTime: 'StartTime',
@@ -186,6 +196,7 @@ export class UpdateFileProtectClientEventRequest extends $dara.Model {
       operation: 'string',
       procPath: 'string',
       remark: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       ruleName: 'string',
       selectAll: 'boolean',
       startTime: 'number',

@@ -24,13 +24,21 @@ export class ListCheckTypesRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned per page during paging.
+   * The maximum number of entries to return on each page in a paged query. Default value: 20. If the PageSize parameter is left empty, 20 entries are returned by default during paging.
    * > Specify a value for this parameter.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
@@ -56,7 +64,7 @@ export class ListCheckTypesRequest extends $dara.Model {
   /**
    * @remarks
    * The source of the data. Valid values:
-   * - **default**: host baseline
+   * - **default**: server baseline
    * - **agentless**: agentless baseline
    * 
    * @example

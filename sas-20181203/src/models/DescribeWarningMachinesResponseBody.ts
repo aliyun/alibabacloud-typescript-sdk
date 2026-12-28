@@ -5,8 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Model {
   /**
    * @remarks
-   * The type of cloud product assets.
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the types of cloud product assets.
+   * The type of the cloud service asset.
+   * 
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
    * 
    * @example
    * 0
@@ -14,14 +15,14 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   assetType?: string;
   /**
    * @remarks
-   * The edition of Security Center that is authorized to protect the asset. Valid values:
+   * The authorization version of the asset. Valid values:
    * 
-   * *   **1**: Basic edition
-   * *   **6**: Anti-virus edition
-   * *   **5**: Advanced edition
-   * *   **3**: Enterprise edition
-   * *   **7**: Ultimate edition
-   * *   **10**: Value-added Plan edition
+   * - **1**: Free Edition
+   * - **6**: Anti-virus Edition
+   * - **5**: Advanced Edition
+   * - **3**: Enterprise Edition
+   * - **7**: Ultimate Edition
+   * - **10**: Value-added Service Edition
    * 
    * @example
    * 7
@@ -29,10 +30,10 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   authVersion?: number;
   /**
    * @remarks
-   * Indicates whether Security Center is authorized to protect the asset. Valid values:
+   * Specifies whether the asset is bound to an authorization. Valid values:
    * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The asset is bound to an authorization.
+   * - **false**: The asset is not bound to an authorization.
    * 
    * @example
    * true
@@ -48,7 +49,7 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   containerId?: string;
   /**
    * @remarks
-   * The name of the container.
+   * The container name.
    * 
    * @example
    * redis
@@ -56,7 +57,7 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   containerName?: string;
   /**
    * @remarks
-   * The number of **high-risk** items on the server.
+   * The number of **high-risk** check items on the server.
    * 
    * @example
    * 10
@@ -64,7 +65,7 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   highWarningCount?: number;
   /**
    * @remarks
-   * The server ID.
+   * The instance ID of the server.
    * 
    * @example
    * i-m5ee8b9nr3h30mhb****
@@ -72,7 +73,7 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   instanceId?: string;
   /**
    * @remarks
-   * The name of the server.
+   * The name of the server instance.
    * 
    * @example
    * oracle-win-00****
@@ -96,7 +97,7 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   intranetIp?: string;
   /**
    * @remarks
-   * The number of **low-risk** items on the server.
+   * The number of **low-risk** check items on the server.
    * 
    * @example
    * 3
@@ -104,7 +105,7 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   lowWarningCount?: number;
   /**
    * @remarks
-   * The number of **medium-risk** items on the server.
+   * The number of **medium-risk** check items on the server.
    * 
    * @example
    * 2
@@ -112,10 +113,9 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   mediumWarningCount?: number;
   /**
    * @remarks
-   * Indicates whether the agent is online. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * Specifies whether the client is online. Valid values:
+   * - **true**: Online.
+   * - **false**: Offline.
    * 
    * @example
    * true
@@ -123,7 +123,7 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   online?: boolean;
   /**
    * @remarks
-   * The number of the check items that passed the baseline check on the server.
+   * The number of check items that the server passed.
    * 
    * @example
    * 10
@@ -131,10 +131,11 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   passCount?: number;
   /**
    * @remarks
-   * Indicates whether a port on the server is accessible over the Internet. Valid values:
+   * Specifies whether the server has ports exposed to the Internet. Valid values:
    * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The server has ports exposed to the Internet.
+   * 
+   * - **false**: The server does not have ports exposed to the Internet.
    * 
    * @example
    * true
@@ -142,7 +143,7 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   portOpen?: boolean;
   /**
    * @remarks
-   * The ID of the region in which the server is deployed.
+   * The region ID of the server.
    * 
    * @example
    * cn-qingdao
@@ -150,10 +151,11 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
   regionId?: string;
   /**
    * @remarks
-   * The verification status of the risk item after the risk item is fixed. Valid values:
+   * The verification status of the risk item after the baseline check risk item is fixed. Valid values:
    * 
-   * *   **1**: complete
-   * *   **2**: verifying
+   * - **1**: Completed 
+   * 
+   * - **2**: Verifying
    * 
    * @example
    * 1
@@ -225,7 +227,7 @@ export class DescribeWarningMachinesResponseBodyWarningMachines extends $dara.Mo
 export class DescribeWarningMachinesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page.
+   * The number of server entries returned on the current page in a paging query.
    * 
    * @example
    * 10
@@ -233,7 +235,7 @@ export class DescribeWarningMachinesResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -241,7 +243,7 @@ export class DescribeWarningMachinesResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page. Default value: **10**.
+   * The number of server entries returned per page in a paging query. Default value: **10**, which indicates that 10 server entries are returned per page.
    * 
    * @example
    * 10
@@ -249,7 +251,7 @@ export class DescribeWarningMachinesResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the request, which is used to locate and troubleshoot issues.
+   * The ID of the request.
    * 
    * @example
    * 6E4CBE87-E887-5AF1-86D2-78EB4AA3E771
@@ -257,7 +259,7 @@ export class DescribeWarningMachinesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned server entries.
    * 
    * @example
    * 1
@@ -265,7 +267,7 @@ export class DescribeWarningMachinesResponseBody extends $dara.Model {
   totalCount?: number;
   /**
    * @remarks
-   * The information about the servers.
+   * The details of the servers.
    */
   warningMachines?: DescribeWarningMachinesResponseBodyWarningMachines[];
   static names(): { [key: string]: string } {

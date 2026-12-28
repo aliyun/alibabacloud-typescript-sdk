@@ -5,8 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateOpaStrategyNewShrinkRequestScopes extends $dara.Model {
   /**
    * @remarks
-   * The policy instance ID in the cluster.
-   * > You can invoke the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain this parameter.
+   * The instance ID of the policy in the cluster.
+   * > You can invoke the [GetOpaStrategyDetailNew](~~GetOpaStrategyDetailNew~~) operation to obtain the value of this parameter.
    * 
    * @example
    * ack-1
@@ -26,7 +26,7 @@ export class UpdateOpaStrategyNewShrinkRequestScopes extends $dara.Model {
   /**
    * @remarks
    * The ID of the container cluster.
-   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain this parameter.
+   * > You can call the [DescribeGroupedContainerInstances](~~DescribeGroupedContainerInstances~~) operation to obtain the value of this parameter.
    * 
    * @example
    * cdcb56a931c**
@@ -36,7 +36,7 @@ export class UpdateOpaStrategyNewShrinkRequestScopes extends $dara.Model {
    * @remarks
    * The list of namespaces.
    * 
-   * >Notice: This parameter is valid only when AllNamespace is set to 0.</notice>
+   * >Notice: This parameter takes effect only when AllNamespace is set to 0.</notice>
    */
   namespaceList?: string[];
   static names(): { [key: string]: string } {
@@ -77,9 +77,9 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   alarmDetailShrink?: string;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
-   * >Notice: This parameter is deprecated. Use the Scopes parameter to specify the effective cluster scope.</notice>
+   * >Notice: **[Deprecated]** Use the Scopes parameter to specify the effective cluster scope.</notice>
    * 
    * @example
    * c870ec78ecbcb41d2a35c679823ef****
@@ -89,8 +89,8 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The name of the cluster.
-   * >Notice: This parameter is deprecated.</notice>
+   * The cluster name.
+   * >Notice: **[Deprecated]**</notice>
    * 
    * @example
    * docker-law
@@ -100,7 +100,7 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The description of the policy.
+   * The policy description.
    * 
    * @example
    * 4566
@@ -118,7 +118,7 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   label?: string[];
   /**
    * @remarks
-   * Specifies whether the policy applies to malicious images from the Internet. Valid values:
+   * Specifies whether the policy supports malicious images from the Internet. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -134,7 +134,16 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   registryScopeShrink?: string;
   /**
    * @remarks
-   * The action to perform when the policy is matched. Valid values:
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The action to perform when the policy is triggered. Valid values:
    * 
    * - **1**: Alert.
    * - **2**: Block.
@@ -151,8 +160,8 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   scopes?: UpdateOpaStrategyNewShrinkRequestScopes[];
   /**
    * @remarks
-   * The ID of the policy.
-   * >You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain this parameter.
+   * The policy ID.
+   * > You can call the [ListOpaClusterStrategyNew](https://help.aliyun.com/document_detail/2623574.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 1003
@@ -168,8 +177,8 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   strategyName?: string;
   /**
    * @remarks
-   * The ID of the policy template.
-   * >You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain this parameter.
+   * The policy template ID.
+   * > You can call the [GetOpaStrategyTemplateSummary](https://help.aliyun.com/document_detail/2539952.html) operation to obtain the value of this parameter.
    * 
    * @example
    * 109
@@ -177,7 +186,7 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
   strategyTemplateId?: number;
   /**
    * @remarks
-   * Specifies whether the policy applies to unscanned images. Valid values:
+   * Specifies whether the policy supports unscanned images. Valid values:
    * 
    * - **true**: Supported.
    * - **false**: Not supported.
@@ -201,6 +210,7 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
       label: 'Label',
       maliciousImage: 'MaliciousImage',
       registryScopeShrink: 'RegistryScope',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleAction: 'RuleAction',
       scopes: 'Scopes',
       strategyId: 'StrategyId',
@@ -221,6 +231,7 @@ export class UpdateOpaStrategyNewShrinkRequest extends $dara.Model {
       label: { 'type': 'array', 'itemType': 'string' },
       maliciousImage: 'boolean',
       registryScopeShrink: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleAction: 'number',
       scopes: { 'type': 'array', 'itemType': UpdateOpaStrategyNewShrinkRequestScopes },
       strategyId: 'number',

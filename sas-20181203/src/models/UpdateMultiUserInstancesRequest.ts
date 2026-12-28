@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary extends $dara.Model {
   /**
    * @remarks
-   * The number of authorized cores allocated to the member.
+   * The number of core authorizations allocated to the member.
    * 
    * @example
    * 6
@@ -13,7 +13,7 @@ export class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary extend
   coreCount?: number;
   /**
    * @remarks
-   * The number of authorized instances allocated to the member.
+   * The number of ECS instance authorizations allocated to the member.
    * 
    * @example
    * 3
@@ -22,13 +22,13 @@ export class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary extend
   /**
    * @remarks
    * The Security Center edition of the member accounts. Valid values:  
-   * - **1**: Free Edition. 
-   * - **3**: Enterprise Edition.
-   * - **5**: Premium Edition.
-   * - **6**: Anti-virus Edition.    
-   * - **7**: Ultimate Edition.   
-   * - **8**: Multiple editions.   
-   * - **10**: Value-added services only.
+   * - **1**: Free Edition 
+   * - **3**: Enterprise Edition
+   * - **5**: Premium Edition
+   * - **6**: Anti-virus Edition    
+   * - **7**: Ultimate Edition   
+   * - **8**: Multi-edition   
+   * - **10**: Value-added services only
    * 
    * @example
    * 5
@@ -79,8 +79,9 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   /**
    * @remarks
    * The billing method. Valid values:
-   * - **PREPAID**: subscription
-   * - **POSTPAID** (default): pay-as-you-go
+   * - **PREPAID**: subscription.
+   * - **POSTPAID**: pay-as-you-go.
+   * Default value: POSTPAID.
    * 
    * @example
    * PREPAID
@@ -88,7 +89,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   chargeType?: string;
   /**
    * @remarks
-   * The number of Cloud Security Posture Management (CSPM) scans allocated to the member. Unit: scans/month.
+   * The number of cloud platform configuration check scans allocated to the member. Unit: scans per month.
    * 
    * @example
    * 0
@@ -104,7 +105,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   cspmInstanceCapacity?: number;
   /**
    * @remarks
-   * The number of cloud honeypot authorizations allocated to the member.
+   * The number of honeypot authorizations allocated to the member.
    * 
    * @example
    * 0
@@ -120,7 +121,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   imageScanCapacity?: number;
   /**
    * @remarks
-   * The instance ID of the Security Center instance purchased by the member accounts.
+   * The Security Center instance ID purchased by the member accounts.
    * 
    * @example
    * sas-p0anpb26my69
@@ -139,7 +140,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   optType?: string;
   /**
    * @remarks
-   * The number of application protection quotas allocated to the member. Unit: quotas/month.
+   * The number of application protection authorizations allocated to the member. Unit: authorizations per month.
    * 
    * @example
    * 0
@@ -164,8 +165,8 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   /**
    * @remarks
    * The instance status of the member accounts. Valid values:
-   * - **1**: valid.
-   * - **2**: invalid.
+   * - **1**: valid
+   * - **2**: invalid
    * 
    * @example
    * 1
@@ -181,7 +182,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   threatAnalysisCapacity?: number;
   /**
    * @remarks
-   * The log ingestion traffic for threat analysis and response allocated to the member. Unit: GB/day.
+   * The log ingestion traffic for Cloud Threat Detection and Response (CTDR) allocated to the member. Unit: GB per day.
    * 
    * @example
    * 0
@@ -190,11 +191,11 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   /**
    * @remarks
    * The Security Center edition to be bound. Valid values:  
-   * - **1**: Free Edition. 
-   * - **3**: Enterprise Edition.
-   * - **5**: Premium Edition.
-   * - **6**: Anti-virus Edition.    
-   * - **7**: Ultimate Edition.
+   * - **1**: Free Edition 
+   * - **3**: Enterprise Edition
+   * - **5**: Premium Edition
+   * - **6**: Anti-virus Edition    
+   * - **7**: Ultimate Edition
    * 
    * @example
    * 7
@@ -277,15 +278,26 @@ export class UpdateMultiUserInstancesRequest extends $dara.Model {
    * The member instances.
    */
   memberInstances?: UpdateMultiUserInstancesRequestMemberInstances[];
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       memberInstances: 'MemberInstances',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       memberInstances: { 'type': 'array', 'itemType': UpdateMultiUserInstancesRequestMemberInstances },
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWhiteListStrategyStatisticsRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies the page number of the page to return. Default value: **1**.
+   * The page number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DescribeWhiteListStrategyStatisticsRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -24,14 +24,22 @@ export class DescribeWhiteListStrategyStatisticsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Specifies the maximum number of entries to return on each page during paging. In a paged query, the maximum value is 1000. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
+   * The maximum number of entries to return on each page during paging for a paged query. Maximum value: 1000. Default value: 20. If you leave this parameter empty, 20 entries are returned by default.
    * 
-   * > Specify a value for the PageSize parameter.
+   * > Do not leave this parameter empty.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

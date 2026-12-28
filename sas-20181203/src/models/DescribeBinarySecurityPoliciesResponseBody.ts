@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPoliciesClusters extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * c316702acdf5f45e1a9dc7fc52f21****
@@ -45,12 +45,12 @@ export class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPoliciesClu
 export class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies extends $dara.Model {
   /**
    * @remarks
-   * The information about clusters.
+   * The cluster information.
    */
   clusters?: DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPoliciesClusters[];
   /**
    * @remarks
-   * The name of the policy.
+   * The policy name.
    * 
    * @example
    * logtail
@@ -58,10 +58,9 @@ export class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies ex
   name?: string;
   /**
    * @remarks
-   * The content of the policy. The value is in the JSON format. A key supports the following values:
-   * 
-   * *   **policyMode**: the type of the policy. Default value: requireAttestor.
-   * *   **requiredAttestors**: the required witnesses.
+   * The policy content in JSON format. Valid keys:
+   * - **policyMode**: the policy type. Default value: requireAttestor.
+   * - **requiredAttestors**: the required attestors.
    * 
    * @example
    * {\"PolicyMode\":\"requireAttestor\",\"RequiredAttestors\":[\"test-xcs-04-11-hhht\"]}
@@ -69,7 +68,7 @@ export class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies ex
   policy?: { [key: string]: any };
   /**
    * @remarks
-   * The description.
+   * The remark.
    * 
    * @example
    * test
@@ -77,10 +76,9 @@ export class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies ex
   remark?: string;
   /**
    * @remarks
-   * The status of the policy. Valid values:
-   * 
-   * *   **enabled**
-   * *   **disabled**
+   * The policy status. Valid values:
+   * - **enabled**: Enabled.
+   * - **disabled**: Disabled.
    * 
    * @example
    * enabled
@@ -124,7 +122,7 @@ export class DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies ex
 export class DescribeBinarySecurityPoliciesResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on each page.
+   * The total number of entries returned in a paging query.
    * 
    * @example
    * 20
@@ -132,7 +130,7 @@ export class DescribeBinarySecurityPoliciesResponseBodyPageInfo extends $dara.Mo
   count?: number;
   /**
    * @remarks
-   * The page number.
+   * The page number of the current page returned in a paging query.
    * 
    * @example
    * 1
@@ -140,7 +138,7 @@ export class DescribeBinarySecurityPoliciesResponseBodyPageInfo extends $dara.Mo
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The maximum number of entries per page returned in a paging query.
    * 
    * @example
    * 20
@@ -148,7 +146,7 @@ export class DescribeBinarySecurityPoliciesResponseBodyPageInfo extends $dara.Mo
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries returned in a paging query.
    * 
    * @example
    * 218
@@ -184,7 +182,7 @@ export class DescribeBinarySecurityPoliciesResponseBodyPageInfo extends $dara.Mo
 export class DescribeBinarySecurityPoliciesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about security policies.
+   * The security policy information.
    */
   binarySecurityPolicies?: DescribeBinarySecurityPoliciesResponseBodyBinarySecurityPolicies[];
   /**
@@ -194,7 +192,7 @@ export class DescribeBinarySecurityPoliciesResponseBody extends $dara.Model {
   pageInfo?: DescribeBinarySecurityPoliciesResponseBodyPageInfo;
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 1EE7B150-D67E-53FD-A52D-3E8E669A****

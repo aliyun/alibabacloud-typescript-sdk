@@ -55,12 +55,12 @@ export class DescribeSecurityStatInfoResponseBodyAttackEvent extends $dara.Model
 export class DescribeSecurityStatInfoResponseBodyHealthCheck extends $dara.Model {
   /**
    * @remarks
-   * The statistical time points in the trend chart of baseline check issues.
+   * The statistical time points in the trend chart of baseline issues.
    */
   dateArray?: string[];
   /**
    * @remarks
-   * The number of high-risk baseline check issues on the current day.
+   * The number of high-risk baseline issues on the current day.
    * 
    * @example
    * 10
@@ -68,17 +68,17 @@ export class DescribeSecurityStatInfoResponseBodyHealthCheck extends $dara.Model
   highCount?: number;
   /**
    * @remarks
-   * The numbers of high-risk baseline check issues at each statistical time point.
+   * The numbers of high-risk baseline issues at each statistical time point.
    */
   highList?: string[];
   /**
    * @remarks
-   * The risk levels of baseline check issues included in the statistics.
+   * The risk levels of baselines that are included in the statistics.
    */
   levelsOn?: string[];
   /**
    * @remarks
-   * The number of low-risk baseline check issues on the current day.
+   * The number of low-risk baseline issues on the current day.
    * 
    * @example
    * 0
@@ -86,12 +86,12 @@ export class DescribeSecurityStatInfoResponseBodyHealthCheck extends $dara.Model
   lowCount?: number;
   /**
    * @remarks
-   * The numbers of low-risk baseline check issues that occurred at each statistical time point.
+   * The numbers of low-risk baseline issues that occurred at each statistical time point.
    */
   lowList?: string[];
   /**
    * @remarks
-   * The number of medium-risk baseline check issues on the current day.
+   * The number of medium-risk baseline issues on the current day.
    * 
    * @example
    * 21
@@ -99,17 +99,17 @@ export class DescribeSecurityStatInfoResponseBodyHealthCheck extends $dara.Model
   mediumCount?: number;
   /**
    * @remarks
-   * The numbers of medium-risk baseline check issues that occurred at each statistical time point.
+   * The numbers of medium-risk baseline issues that occurred at each statistical time point.
    */
   mediumList?: string[];
   /**
    * @remarks
-   * The statistical time periods for baseline check issues.
+   * The baseline statistical time periods.
    */
   timeArray?: string[];
   /**
    * @remarks
-   * The total number of baseline check issues on the current day.
+   * The total number of baseline issues on the current day.
    * 
    * @example
    * 32
@@ -117,7 +117,7 @@ export class DescribeSecurityStatInfoResponseBodyHealthCheck extends $dara.Model
   totalCount?: number;
   /**
    * @remarks
-   * The total numbers of baseline check issues at each statistical time point.
+   * The total numbers of baseline issues at each statistical time point.
    */
   valueArray?: string[];
   static names(): { [key: string]: string } {
@@ -185,17 +185,17 @@ export class DescribeSecurityStatInfoResponseBodyHealthCheck extends $dara.Model
 export class DescribeSecurityStatInfoResponseBodySecurityEvent extends $dara.Model {
   /**
    * @remarks
-   * The statistical time points in the trend chart of pending alerts.
+   * The statistical time points in the trend chart of unhandled alerts.
    */
   dateArray?: string[];
   /**
    * @remarks
-   * The severity levels of pending alerts included in the statistics.
+   * The severity levels of unhandled alerts that are included in the statistics.
    */
   levelsOn?: string[];
   /**
    * @remarks
-   * The number of alerts with the **Reminder** severity level detected on the current day.
+   * The number of alerts at the **Reminder** severity level that were detected on the current day.
    * 
    * @example
    * 0
@@ -203,12 +203,12 @@ export class DescribeSecurityStatInfoResponseBodySecurityEvent extends $dara.Mod
   remindCount?: number;
   /**
    * @remarks
-   * The numbers of alerts with the Reminder severity level that occurred at each statistical time point.
+   * The numbers of alerts at the Reminder severity level that occurred at each statistical time point.
    */
   remindList?: string[];
   /**
    * @remarks
-   * The number of alerts with the **Urgent** severity level that occurred on the current day.
+   * The number of alerts at the **Urgent** severity level that occurred on the current day.
    * 
    * @example
    * 404
@@ -216,12 +216,12 @@ export class DescribeSecurityStatInfoResponseBodySecurityEvent extends $dara.Mod
   seriousCount?: number;
   /**
    * @remarks
-   * The numbers of alert events with the Urgent severity level that occurred at each statistical time point.
+   * The numbers of alert events at the Urgent severity level that occurred at each statistical time point.
    */
   seriousList?: string[];
   /**
    * @remarks
-   * The number of alerts with the **Suspicious** severity level that occurred on the current day.
+   * The number of alerts at the **Suspicious** severity level that occurred on the current day.
    * 
    * @example
    * 148
@@ -229,17 +229,17 @@ export class DescribeSecurityStatInfoResponseBodySecurityEvent extends $dara.Mod
   suspiciousCount?: number;
   /**
    * @remarks
-   * The numbers of alert events with the Suspicious severity level that occurred at each statistical time point.
+   * The numbers of alert events at the Suspicious severity level that occurred at each statistical time point.
    */
   suspiciousList?: string[];
   /**
    * @remarks
-   * The statistical time periods for the same alerts.
+   * The identical alert statistical time periods.
    */
   timeArray?: string[];
   /**
    * @remarks
-   * The total number of pending alerts on the current day.
+   * The total number of unhandled alerts on the current day.
    * 
    * @example
    * 552
@@ -247,7 +247,7 @@ export class DescribeSecurityStatInfoResponseBodySecurityEvent extends $dara.Mod
   totalCount?: number;
   /**
    * @remarks
-   * The numbers of pending alerts at each statistical time point.
+   * The numbers of unhandled alerts at each statistical time point.
    */
   valueArray?: string[];
   static names(): { [key: string]: string } {
@@ -315,7 +315,7 @@ export class DescribeSecurityStatInfoResponseBodySecurityEvent extends $dara.Mod
 export class DescribeSecurityStatInfoResponseBodyVulnerability extends $dara.Model {
   /**
    * @remarks
-   * The number of vulnerabilities to be fixed with the **High** priority on the current day.
+   * The number of unfixed vulnerabilities with the **High** priority on the current day.
    * 
    * @example
    * 109
@@ -323,17 +323,17 @@ export class DescribeSecurityStatInfoResponseBodyVulnerability extends $dara.Mod
   asapCount?: number;
   /**
    * @remarks
-   * The numbers of vulnerabilities to be fixed with the High priority at each statistical time point.
+   * The numbers of unfixed vulnerabilities with the High priority at each statistical time point.
    */
   asapList?: string[];
   /**
    * @remarks
-   * The statistical time points in the trend chart of vulnerabilities to be fixed.
+   * The statistical time points in the trend chart of unfixed vulnerabilities.
    */
   dateArray?: string[];
   /**
    * @remarks
-   * The number of vulnerabilities to be fixed with the **Medium** priority on the current day.
+   * The number of unfixed vulnerabilities with the **Medium** priority on the current day.
    * 
    * @example
    * 275
@@ -341,17 +341,17 @@ export class DescribeSecurityStatInfoResponseBodyVulnerability extends $dara.Mod
   laterCount?: number;
   /**
    * @remarks
-   * The numbers of vulnerabilities to be fixed with the Medium priority at each statistical time point.
+   * The numbers of unfixed vulnerabilities with the Medium priority at each statistical time point.
    */
   laterList?: string[];
   /**
    * @remarks
-   * The priorities of vulnerabilities to be fixed included in the statistics.
+   * The priorities of unfixed vulnerabilities that are included in the statistics.
    */
   levelsOn?: string[];
   /**
    * @remarks
-   * The number of vulnerabilities to be fixed with the **Low** priority on the current day.
+   * The number of unfixed vulnerabilities with the **Low** priority on the current day.
    * 
    * @example
    * 0
@@ -359,17 +359,17 @@ export class DescribeSecurityStatInfoResponseBodyVulnerability extends $dara.Mod
   nntfCount?: number;
   /**
    * @remarks
-   * The numbers of vulnerabilities to be fixed with the Low priority at each statistical time point.
+   * The numbers of unfixed vulnerabilities with the Low priority at each statistical time point.
    */
   nntfList?: string[];
   /**
    * @remarks
-   * The statistical time periods for vulnerabilities to be fixed.
+   * The statistical time periods for unfixed vulnerabilities.
    */
   timeArray?: string[];
   /**
    * @remarks
-   * The total number of vulnerabilities to be fixed on the current day.
+   * The total number of unfixed vulnerabilities on the current day.
    * 
    * @example
    * 384
@@ -377,7 +377,7 @@ export class DescribeSecurityStatInfoResponseBodyVulnerability extends $dara.Mod
   totalCount?: number;
   /**
    * @remarks
-   * The numbers of vulnerabilities to be fixed at each statistical time point.
+   * The numbers of unfixed vulnerabilities at each statistical time point.
    */
   valueArray?: string[];
   static names(): { [key: string]: string } {
@@ -450,12 +450,12 @@ export class DescribeSecurityStatInfoResponseBody extends $dara.Model {
   attackEvent?: DescribeSecurityStatInfoResponseBodyAttackEvent;
   /**
    * @remarks
-   * The statistical details of baseline check issues.
+   * The statistical details of baseline issues.
    */
   healthCheck?: DescribeSecurityStatInfoResponseBodyHealthCheck;
   /**
    * @remarks
-   * The ID of the request.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * A3E61730-85E2-4789-8017-B9B1B70F0568
@@ -463,7 +463,7 @@ export class DescribeSecurityStatInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The statistical details of pending alerts.
+   * The statistical details of unhandled alerts.
    */
   securityEvent?: DescribeSecurityStatInfoResponseBodySecurityEvent;
   /**
@@ -478,7 +478,7 @@ export class DescribeSecurityStatInfoResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The statistics information of vulnerabilities to be fixed.
+   * The statistics information of unfixed vulnerabilities.
    */
   vulnerability?: DescribeSecurityStatInfoResponseBodyVulnerability;
   static names(): { [key: string]: string } {

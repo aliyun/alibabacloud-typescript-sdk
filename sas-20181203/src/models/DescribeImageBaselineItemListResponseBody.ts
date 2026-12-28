@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeImageBaselineItemListResponseBodyBaselineItemInfos extends $dara.Model {
   /**
    * @remarks
-   * The alias of the baseline category.
+   * The alias of the primary baseline category.
    * 
    * @example
-   * Access key leakage
+   * AccessKey leak
    */
   baselineClassAlias?: string;
   /**
    * @remarks
-   * The key of the baseline category.
+   * The key of the primary baseline category.
    * 
    * @example
    * ak_leak
@@ -24,7 +24,7 @@ export class DescribeImageBaselineItemListResponseBodyBaselineItemInfos extends 
    * The alias of the baseline sub-item.
    * 
    * @example
-   * Access key leakage
+   * AccessKey leak
    */
   baselineItemAlias?: string;
   /**
@@ -37,15 +37,15 @@ export class DescribeImageBaselineItemListResponseBodyBaselineItemInfos extends 
   baselineItemKey?: string;
   /**
    * @remarks
-   * The alias of the baseline name.
+   * The alias of the primary baseline name.
    * 
    * @example
-   * Access key leakage
+   * AccessKey leak
    */
   baselineNameAlias?: string;
   /**
    * @remarks
-   * The key of the baseline name.
+   * The key of the primary baseline name.
    * 
    * @example
    * ak_leak
@@ -57,7 +57,7 @@ export class DescribeImageBaselineItemListResponseBodyBaselineItemInfos extends 
    * - **0**: unfixed
    * - **1**: fixed
    * - **2**: pending verification
-   * - **3**: fix failed.
+   * - **3**: fix failed
    * 
    * @example
    * 0
@@ -67,7 +67,7 @@ export class DescribeImageBaselineItemListResponseBodyBaselineItemInfos extends 
    * @remarks
    * The whitelist status of the baseline check item. Valid values:
    * - **0**: not whitelisted
-   * - **1**: whitelisted.
+   * - **1**: whitelisted
    * 
    * @example
    * 0
@@ -111,7 +111,7 @@ export class DescribeImageBaselineItemListResponseBodyBaselineItemInfos extends 
 export class DescribeImageBaselineItemListResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries on the current page in a paged query.
+   * The number of entries returned on the current page in a paging query.
    * 
    * @example
    * 20
@@ -119,7 +119,7 @@ export class DescribeImageBaselineItemListResponseBodyPageInfo extends $dara.Mod
   count?: number;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -127,7 +127,7 @@ export class DescribeImageBaselineItemListResponseBodyPageInfo extends $dara.Mod
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page in a paged query.
+   * The maximum number of entries returned per page in a paging query.
    * 
    * @example
    * 20
@@ -135,7 +135,7 @@ export class DescribeImageBaselineItemListResponseBodyPageInfo extends $dara.Mod
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 253
@@ -176,7 +176,7 @@ export class DescribeImageBaselineItemListResponseBody extends $dara.Model {
   baselineItemInfos?: DescribeImageBaselineItemListResponseBodyBaselineItemInfos[];
   /**
    * @remarks
-   * The pagination information of the query results.
+   * The pagination information of the query result.
    */
   pageInfo?: DescribeImageBaselineItemListResponseBodyPageInfo;
   /**

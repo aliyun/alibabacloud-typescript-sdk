@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUuidsByWebPathRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page for paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListUuidsByWebPathRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paging query.
+   * The maximum number of entries per page for paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -24,16 +24,20 @@ export class ListUuidsByWebPathRequest extends $dara.Model {
    */
   pageSize?: number;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource directory folder, which is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The type of the web path. Valid values:
+   * The web path type. Valid values:
    * 
-   * - **def**: Automatically identified by the system.
-   * - **customize**: Manually added.
+   * - **def**: automatically identified by the system
+   * - **customize**: manually added
    * 
    * @example
    * def

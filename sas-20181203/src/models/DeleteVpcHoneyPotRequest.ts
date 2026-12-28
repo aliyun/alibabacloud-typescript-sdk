@@ -3,12 +3,20 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DeleteVpcHoneyPotRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The VPC ID of the honeypot instance to be deleted.
+   * The VPC ID of the honeypot instance to delete.
    * 
-   * > You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to obtain the VPC ID of the honeypot instance.
+   * > You can call the [DescribeVpcHoneyPotList](~~DescribeVpcHoneyPotList~~) operation to retrieve the VPC ID of the honeypot instance.
    * 
    * This parameter is required.
    * 

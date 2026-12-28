@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePropertyProcItemResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page for a paging query.
+   * The number of entries returned on the current page during paging for a paged query.
    * 
    * @example
    * 5
@@ -13,7 +13,7 @@ export class DescribePropertyProcItemResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The current page number for a paging query.
+   * The page number of the current page returned during paging for a paged query.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribePropertyProcItemResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return per page for a paging query.
+   * The maximum number of entries to return per page during paging for a paged query.
    * 
    * @example
    * 5
@@ -115,7 +115,7 @@ export class DescribePropertyProcItemResponseBody extends $dara.Model {
   propertyItems?: DescribePropertyProcItemResponseBodyPropertyItems[];
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * BD8AD4C6-A169-4FA3-BA1F-ED40ED52973B

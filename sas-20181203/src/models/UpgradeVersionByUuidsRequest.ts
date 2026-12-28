@@ -5,7 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeVersionByUuidsRequest extends $dara.Model {
   /**
    * @remarks
-   * The target version to which the agent is upgraded.
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * Specifies the target version for the upgrade.
    * 
    * This parameter is required.
    * 
@@ -15,13 +24,14 @@ export class UpgradeVersionByUuidsRequest extends $dara.Model {
   upgradeVersion?: string;
   /**
    * @remarks
-   * The UUIDs of the assets to be checked.
+   * Specifies the list of UUIDs of the assets to be checked.
    * 
    * This parameter is required.
    */
   uuidList?: string[];
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       upgradeVersion: 'UpgradeVersion',
       uuidList: 'UuidList',
     };
@@ -29,6 +39,7 @@ export class UpgradeVersionByUuidsRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       upgradeVersion: 'string',
       uuidList: { 'type': 'array', 'itemType': 'string' },
     };

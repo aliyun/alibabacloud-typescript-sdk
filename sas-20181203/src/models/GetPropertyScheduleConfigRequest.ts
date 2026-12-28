@@ -4,13 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetPropertyScheduleConfigRequest extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The type of Asset Fingerprints for which the automatic collection frequency is configured. Valid values:
+   * The type of the Asset Fingerprints for which the automatic collection frequency is configured. Valid values:
    * 
    * - **scheduler_port_period**: listening ports
    * - **scheduler_process_period**: running processes

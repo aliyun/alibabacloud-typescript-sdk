@@ -6,8 +6,8 @@ export class ListUnknownThreatDetectEventRequest extends $dara.Model {
   /**
    * @remarks
    * The analysis result. Valid values:
-   * - **black**: Abnormal process
-   * - **white**: Normal process
+   * - **black**: Abnormal process.
+   * - **white**: Normal process.
    * 
    * @example
    * white
@@ -32,8 +32,8 @@ export class ListUnknownThreatDetectEventRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Default value: **zh**. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -65,12 +65,20 @@ export class ListUnknownThreatDetectEventRequest extends $dara.Model {
   processPath?: string;
   /**
    * @remarks
-   * The keyword used to filter results by instance name or IP address.
+   * Filters alerts by instance name or IP address.
    * 
    * @example
    * 10.167.XX.XX
    */
   remark?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

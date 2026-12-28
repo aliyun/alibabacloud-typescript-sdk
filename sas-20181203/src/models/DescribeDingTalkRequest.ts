@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDingTalkRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page to display in a paged query.
+   * The page number of the current page during paging.
    * 
    * @example
    * 1
@@ -13,12 +13,19 @@ export class DescribeDingTalkRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of notifications to display per page in a paged query. Default value: **20**, which indicates that up to 20 entries are displayed per page.
+   * The maximum number of notifications displayed per page during paging. Default value: **20**, which indicates that 20 entries are displayed per page.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory. This is an Alibaba Cloud account ID. You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

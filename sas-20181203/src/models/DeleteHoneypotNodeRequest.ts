@@ -17,7 +17,7 @@ export class DeleteHoneypotNodeRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the management node.
-   * > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
+   * >You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -25,6 +25,14 @@ export class DeleteHoneypotNodeRequest extends $dara.Model {
    * 670baeee-86c4-46b9-8200-a2c38141a453
    */
   nodeId?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {

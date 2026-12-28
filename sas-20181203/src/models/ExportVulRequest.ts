@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ExportVulRequestVulEntityList extends $dara.Model {
   /**
    * @remarks
-   * The name of the component.
+   * The component name.
    * 
    * @example
    * Ollama
@@ -13,7 +13,7 @@ export class ExportVulRequestVulEntityList extends $dara.Model {
   entityName?: string;
   /**
    * @remarks
-   * The version of the component.
+   * The component version.
    * 
    * @example
    * 1.0.0
@@ -53,9 +53,9 @@ export class ExportVulRequest extends $dara.Model {
   aliasName?: string;
   /**
    * @remarks
-   * The asset type where the vulnerability resides. Separate multiple types with commas (,). Valid values:
-   * - **ECS**: server asset
-   * - **CONTAINER**: container asset
+   * The asset type of the vulnerability. Separate multiple types with commas (,). Valid values:
+   * - **ECS**: Server asset
+   * - **CONTAINER**: Container asset
    * 
    * @example
    * ECS
@@ -63,9 +63,9 @@ export class ExportVulRequest extends $dara.Model {
   assetType?: string;
   /**
    * @remarks
-   * The additional vulnerability type when you query application vulnerabilities. You must configure this parameter when you query application vulnerabilities, which means the Type parameter is set to app. Set the value to **sca**.
+   * The additional vulnerability type used when you query application vulnerabilities. You must set this parameter when you query application vulnerabilities (that is, Type is set to **app**). Set this parameter to **sca**.
    * 
-   * > If you set this parameter to **sca**, you can query application vulnerabilities (type **app**) and software composition analysis (type **sca**) vulnerabilities. If you do not set this parameter, only application vulnerabilities are queried.
+   * > If this parameter is set to **sca**, you can query application vulnerabilities (**app** type) and software composition analysis (**sca** type) vulnerabilities. If this parameter is not set, only application vulnerabilities are queried.
    * 
    * @example
    * sca
@@ -82,7 +82,7 @@ export class ExportVulRequest extends $dara.Model {
   /**
    * @remarks
    * The end time of the first scan.
-   * > The value is a UNIX timestamp. Unit: milliseconds.
+   * > The value is a timestamp in milliseconds.
    * 
    * @example
    * 1696186800000
@@ -91,7 +91,7 @@ export class ExportVulRequest extends $dara.Model {
   /**
    * @remarks
    * The start time of the first scan.
-   * > The value is a UNIX timestamp. Unit: milliseconds.
+   * > The value is a timestamp in milliseconds.
    * 
    * @example
    * 1696128144000
@@ -109,8 +109,8 @@ export class ExportVulRequest extends $dara.Model {
    * @remarks
    * Specifies whether the vulnerabilities to be queried are fixed. Valid values:
    * 
-   * - **y**: fixed
-   * - **n**: unfixed
+   * - **y**: Fixed.
+   * - **n**: Unfixed.
    * 
    * @example
    * n
@@ -118,7 +118,7 @@ export class ExportVulRequest extends $dara.Model {
   dealed?: string;
   /**
    * @remarks
-   * The ID of the asset group to which the servers affected by the vulnerabilities to be queried belong.
+   * The ID of the asset group to which the servers with the vulnerabilities to be queried belong.
    * > You can call the [DescribeAllGroups](~~DescribeAllGroups~~) operation to obtain the value of this parameter.
    * 
    * @example
@@ -135,7 +135,7 @@ export class ExportVulRequest extends $dara.Model {
   imageName?: string;
   /**
    * @remarks
-   * Specifies the language of the request and response. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * 
    * - zh: Chinese
    * - en: English
@@ -148,9 +148,9 @@ export class ExportVulRequest extends $dara.Model {
    * @remarks
    * The priorities of the vulnerabilities to be queried. Separate multiple priorities with commas (,). Valid values:
    * 
-   * - **asap**: high
-   * - **later**: medium
-   * - **nntf**: low
+   * - **asap**: High
+   * - **later**: Medium
+   * - **nntf**: Low
    * 
    * @example
    * asap
@@ -168,8 +168,8 @@ export class ExportVulRequest extends $dara.Model {
    * @remarks
    * Specifies whether Runtime Application Self-Protection (RASP) supports real-time protection against the vulnerability. Valid values:
    * 
-   * - **0**: not supported
-   * - **1**: supported
+   * - **0**: Not supported.
+   * - **1**: Supported.
    * 
    * @example
    * 0
@@ -177,10 +177,11 @@ export class ExportVulRequest extends $dara.Model {
   raspDefend?: number;
   /**
    * @remarks
-   * The ID of the resource directory account.
+   * The ID of the member account (Alibaba Cloud account) in the resource directory.
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
    * 
    * @example
-   * 1
+   * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
@@ -201,7 +202,7 @@ export class ExportVulRequest extends $dara.Model {
    * - **Remote utilization**
    * - **EXP exists**
    * - **Available**
-   * - **Elevation of privilege**
+   * - **Privilege escalation**
    * - **Code execution**
    * 
    * @example
@@ -215,8 +216,8 @@ export class ExportVulRequest extends $dara.Model {
    * - **cve**: Linux software vulnerability
    * - **sys**: Windows system vulnerability
    * - **cms**: Web-CMS vulnerability
-   * - **app**: application vulnerability
-   * - **emg**: emergency vulnerability
+   * - **app**: Application vulnerability
+   * - **emg**: Emergency vulnerability
    * 
    * This parameter is required.
    * 
@@ -234,7 +235,7 @@ export class ExportVulRequest extends $dara.Model {
   uuids?: string;
   /**
    * @remarks
-   * The IDs of the VPC-connected instances where the vulnerabilities to be queried reside. Separate multiple IDs with commas (,).
+   * The IDs of the VPC-connected instances on which you want to query vulnerabilities. Separate multiple IDs with commas (,).
    * > You can call the [DescribeVpcList](~~DescribeVpcList~~) operation to obtain the value of this parameter.
    * 
    * @example
@@ -243,7 +244,7 @@ export class ExportVulRequest extends $dara.Model {
   vpcInstanceIds?: string;
   /**
    * @remarks
-   * The list of vulnerability component information.
+   * The vulnerability component information list.
    */
   vulEntityList?: ExportVulRequestVulEntityList[];
   static names(): { [key: string]: string } {

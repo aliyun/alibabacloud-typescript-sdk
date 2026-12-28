@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFileImagesResponse extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * c08d5fc1a329a4b88950a253d082f1****
@@ -13,7 +13,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
   clusterId?: string;
   /**
    * @remarks
-   * The name of the cluster.
+   * The cluster name.
    * 
    * @example
    * docker-law
@@ -21,7 +21,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
   clusterName?: string;
   /**
    * @remarks
-   * The ID of the container.
+   * The container ID.
    * 
    * @example
    * 04d20e98c8e2c93b7b864372084320a15a58c8671e53c972ce3a71d9c163****
@@ -29,7 +29,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
   containerId?: string;
   /**
    * @remarks
-   * The digest of the image.
+   * The image digest.
    * 
    * @example
    * 6a5e1031a5858617f7d8a179ead6****
@@ -45,7 +45,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
   downloadUrl?: string;
   /**
    * @remarks
-   * The file path of the image.
+   * The path of the image file.
    * 
    * @example
    * /d836968041f7683b5605a****
@@ -69,7 +69,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
   highLight?: string;
   /**
    * @remarks
-   * The ID of the alert event.
+   * The alert event ID.
    * 
    * @example
    * 1000040
@@ -77,7 +77,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
   id?: number;
   /**
    * @remarks
-   * The name of the image.
+   * The image name.
    * 
    * @example
    * registry.cn-wulanchabu.aliyuncs.com/sas_test/huxin-test-001:nuxeo6-conta****
@@ -133,7 +133,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
   latestVerifyTimestamp?: number;
   /**
    * @remarks
-   * The layer of the image.
+   * The image layer.
    * 
    * @example
    * 27213ad3447f0209dd152a5cadea****
@@ -141,10 +141,10 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
   layer?: string;
   /**
    * @remarks
-   * The severity level of the malicious image sample. Valid values:
-   * - **serious**: urgent
-   * - **suspicious**: suspicious
-   * - **remind**: reminder.
+   * The priority level of the malicious image sample. Valid values:
+   * - **serious**: Urgent
+   * - **suspicious**: Suspicious
+   * - **remind**: Reminder
    * 
    * @example
    * serious
@@ -209,10 +209,10 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
   /**
    * @remarks
    * The processing status of the malicious image sample. Valid values:
-   * - **0**: unhandled
-   * - **1**: handled
-   * - **2**: verifying
-   * - **3**: added to whitelist.
+   * - **0**: Unhandled
+   * - **1**: Handled
+   * - **2**: Verifying
+   * - **3**: Whitelisted
    * 
    * @example
    * 1
@@ -220,7 +220,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
   status?: number;
   /**
    * @remarks
-   * The tag of the image.
+   * The image tag.
    * 
    * @example
    * 0.2
@@ -228,7 +228,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
   tag?: string;
   /**
    * @remarks
-   * The ID of the scan target.
+   * The ID of the scanned object.
    * 
    * @example
    * m-bp17m0pc0xprzbwo****
@@ -236,7 +236,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
   targetId?: string;
   /**
    * @remarks
-   * The name of the scan target.
+   * The name of the scanned object.
    * 
    * @example
    * source-test-obj-9LaLJ
@@ -246,8 +246,8 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyAffectedMaliciousFil
    * @remarks
    * The object type of the scan target. Valid values:
    * 
-   * - **ECS_IMAGE**: image.
-   * - **ECS_SNAPSHOT**: snapshot.
+   * - **ECS_IMAGE**: Image
+   * - **ECS_SNAPSHOT**: Snapshot
    * 
    * @example
    * ECS_IMAGE
@@ -353,7 +353,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyPageInfo extends $da
   count?: number;
   /**
    * @remarks
-   * The page number of the current page when using paging. Minimum value: **1**. Default value: **1**.
+   * Specifies the page number of the current page returned for a paging query. Pages start from **1**. Default value: **1**.
    * 
    * @example
    * 1
@@ -361,7 +361,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBodyPageInfo extends $da
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page when using paging. Default value: **20**.
+   * Specifies the maximum number of entries to return on each page in a paging query. Default value: **20**.
    * 
    * @example
    * 20
@@ -415,7 +415,7 @@ export class DescribeAffectedMaliciousFileImagesResponseBody extends $dara.Model
   pageInfo?: DescribeAffectedMaliciousFileImagesResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.
+   * The request ID.
    * 
    * @example
    * ACF97412-FD09-4D1F-994F-34DF12BREF20

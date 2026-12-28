@@ -8,7 +8,7 @@ export class QueryPreCheckDatabaseRequest extends $dara.Model {
    * The unique identifier of the database backup client on the server.
    * > You can call the [DescribeUniBackupDatabase](~~DescribeUniBackupDatabase~~) operation to obtain this parameter.
    * 
-   * You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with error code -106.
+   * You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with the error code -106.
    * 
    * @example
    * ebc895506c6911ed800000163e0e****
@@ -16,12 +16,21 @@ export class QueryPreCheckDatabaseRequest extends $dara.Model {
   instanceUuid?: string;
   /**
    * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The ID of the database precheck task.
    * > You can call the [StartPreCheckDatabase](~~StartPreCheckDatabase~~) operation to obtain this parameter.
    * 
-   * You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with error code -106.
+   * You must specify at least one of TaskId and InstanceUuid. If neither is specified, the API returns HTTP 400 with the error code -106.
    * 
-   * Call DescribeUniBackupDatabase to obtain InstanceUuid, and then pass it to StartPreCheckDatabase. The CreateMark returned by StartPreCheckDatabase is the TaskId required for this operation.
+   * Call DescribeUniBackupDatabase to obtain the InstanceUuid, and then pass it to StartPreCheckDatabase. The CreateMark returned by StartPreCheckDatabase is the TaskId required for this operation.
    * 
    * @example
    * t-000bc9nqwxsbyvod****
@@ -40,6 +49,7 @@ export class QueryPreCheckDatabaseRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       instanceUuid: 'InstanceUuid',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       taskId: 'TaskId',
       uniRegionId: 'UniRegionId',
     };
@@ -48,6 +58,7 @@ export class QueryPreCheckDatabaseRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       instanceUuid: 'string',
+      resourceDirectoryAccountId: 'number',
       taskId: 'string',
       uniRegionId: 'string',
     };

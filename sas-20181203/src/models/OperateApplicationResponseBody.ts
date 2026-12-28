@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OperateApplicationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * 79B067A4-54EB-5560-B5C8-425ABEDC2784

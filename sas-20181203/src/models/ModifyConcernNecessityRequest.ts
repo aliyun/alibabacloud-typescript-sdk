@@ -5,13 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyConcernNecessityRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of vulnerability fix necessity levels.
-   * 
-   * - asap: High
-   * 
-   * - later: Medium
-   * 
-   * - nntf: Low
+   * The list of vulnerability priorities. Valid values:
+   * - asap: High.
+   * - later: Medium.
+   * - nntf: Low.
    * 
    * @example
    * asap,nntf

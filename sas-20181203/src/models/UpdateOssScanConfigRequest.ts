@@ -28,7 +28,7 @@ export class UpdateOssScanConfigRequest extends $dara.Model {
   bucketNameList?: string[];
   /**
    * @remarks
-   * The maximum number of files to decompress. Valid values: 1 to 1000. If the number of files exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.
+   * The maximum number of files to decompress. Minimum value: 1. Maximum value: 1000. If the number of files exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.
    * 
    * @example
    * 100
@@ -36,7 +36,7 @@ export class UpdateOssScanConfigRequest extends $dara.Model {
   decompressMaxFileCount?: number;
   /**
    * @remarks
-   * The maximum number of decompression layers for nested compressed files. Valid values: 1 to 5. If the number of layers exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.
+   * The maximum number of decompression layers for nested compressed files. Minimum value: 1. Maximum value: 5. If the number of layers exceeds the maximum value, the decompression stops. The scan of the decompressed files is not affected.
    * 
    * @example
    * 1
@@ -80,12 +80,12 @@ export class UpdateOssScanConfigRequest extends $dara.Model {
   keyPrefixList?: string[];
   /**
    * @remarks
-   * The list of file name extensions.
+   * The list of file suffixes.
    */
   keySuffixList?: string[];
   /**
    * @remarks
-   * The start timestamp for the last modification time of the files to be scanned. Unit: milliseconds.
+   * Scans files that were last modified after the specified timestamp. Unit: milliseconds.
    * 
    * @example
    * 1724301769834
@@ -93,7 +93,7 @@ export class UpdateOssScanConfigRequest extends $dara.Model {
   lastModifiedStartTime?: number;
   /**
    * @remarks
-   * The configuration policy name.
+   * The policy name.
    * 
    * @example
    * testStrategy
@@ -109,12 +109,21 @@ export class UpdateOssScanConfigRequest extends $dara.Model {
   realTimeIncr?: boolean;
   /**
    * @remarks
-   * The days of the week when scans are performed. A number represents a day of the week.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The days of the week to perform scans. A number represents a day of the week.
    */
   scanDayList?: number[];
   /**
    * @remarks
-   * The service source. Valid values:
+   * The business source. Valid values:
    * - **OSS**: OSS.
    * - **NAS**: NAS.
    * 
@@ -146,6 +155,7 @@ export class UpdateOssScanConfigRequest extends $dara.Model {
       lastModifiedStartTime: 'LastModifiedStartTime',
       name: 'Name',
       realTimeIncr: 'RealTimeIncr',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       scanDayList: 'ScanDayList',
       source: 'Source',
       startTime: 'StartTime',
@@ -168,6 +178,7 @@ export class UpdateOssScanConfigRequest extends $dara.Model {
       lastModifiedStartTime: 'number',
       name: 'string',
       realTimeIncr: 'boolean',
+      resourceDirectoryAccountId: 'number',
       scanDayList: { 'type': 'array', 'itemType': 'number' },
       source: 'string',
       startTime: 'string',

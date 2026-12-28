@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSasPmAgentListRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type for the request and response. Default value: **zh**. Valid values:
+   * Sets the language type for requests and received messages. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * en

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class QueryGroupedSecurityEventMarkMissListRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of the page to return. Default value: **1**.
+   * The page number of the page to return. Default value: **1**.
    * 
    * @example
    * 1
@@ -15,8 +15,8 @@ export class QueryGroupedSecurityEventMarkMissListRequest extends $dara.Model {
    * @remarks
    * The handling method. Valid values:
    * 
-   * *   **1**: Automatically Added to Whitelist
-   * *   **2**: Defense Without Notification
+   * - **1**: automatic whitelisting
+   * - **2**: defense only without notification
    * 
    * @example
    * 1
@@ -24,7 +24,7 @@ export class QueryGroupedSecurityEventMarkMissListRequest extends $dara.Model {
   disposalWay?: string;
   /**
    * @remarks
-   * The name of the alert event. The value indicates a subtype.
+   * The name of the alert event (subtype).
    * 
    * @example
    * Login with unusual location
@@ -32,7 +32,7 @@ export class QueryGroupedSecurityEventMarkMissListRequest extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The ID of the request source. Set the value to sas.
+   * The source of the request. Set the value to sas.
    * 
    * @example
    * sas
@@ -40,10 +40,9 @@ export class QueryGroupedSecurityEventMarkMissListRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
-   * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese
+   * - **en**: English
    * 
    * @example
    * zh
@@ -51,7 +50,7 @@ export class QueryGroupedSecurityEventMarkMissListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of entries to return on each page. Default value: **20**.
+   * The number of whitelist rules to return on each page during paging. Default value: **20**, which indicates that 20 whitelist rules are displayed on each page in a paged query.
    * 
    * @example
    * 20
@@ -59,17 +58,26 @@ export class QueryGroupedSecurityEventMarkMissListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The condition that is used to query alert events by asset. You can specify a value of the following types:
+   * The asset search criterion. Valid values:
    * 
-   * *   The IP address of the asset.
-   * *   The public IP address of the asset.
-   * *   The private IP address of the asset.
-   * *   The name of the asset.
+   * - asset IP address
+   * - public IP address
+   * - internal IP address
+   * - asset name
    * 
    * @example
    * 222.185.XX.XX
    */
   remark?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the request.
@@ -87,6 +95,7 @@ export class QueryGroupedSecurityEventMarkMissListRequest extends $dara.Model {
       lang: 'Lang',
       pageSize: 'PageSize',
       remark: 'Remark',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -100,6 +109,7 @@ export class QueryGroupedSecurityEventMarkMissListRequest extends $dara.Model {
       lang: 'string',
       pageSize: 'number',
       remark: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
     };
   }

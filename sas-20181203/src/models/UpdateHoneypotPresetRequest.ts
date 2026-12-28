@@ -24,7 +24,7 @@ export class UpdateHoneypotPresetRequest extends $dara.Model {
   honeypotPresetId?: string;
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
+   * Specifies the language type for requests and responses. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -35,10 +35,10 @@ export class UpdateHoneypotPresetRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The custom parameters of the honeypot template. The value is a JSON string. It includes the following fields:
-   * - **portrait_option**: social tracing
-   * - **burp**: Burp countermeasure
-   * - **trojan_git**: Git countermeasure
+   * The custom parameters of the honeypot template. The value is a JSON string that contains the following fields:
+   * - **portrait_option**: Social tracing
+   * - **burp**: Burp countermeasures
+   * - **trojan_git**: Git countermeasures
    * 
    * @example
    * {"portrait_option":true,"burp":"open"}
@@ -52,6 +52,15 @@ export class UpdateHoneypotPresetRequest extends $dara.Model {
    * apc_web_python
    */
   presetName?: string;
+  /**
+   * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       honeypotImageName: 'HoneypotImageName',
@@ -59,6 +68,7 @@ export class UpdateHoneypotPresetRequest extends $dara.Model {
       lang: 'Lang',
       meta: 'Meta',
       presetName: 'PresetName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -69,6 +79,7 @@ export class UpdateHoneypotPresetRequest extends $dara.Model {
       lang: 'string',
       meta: 'string',
       presetName: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

@@ -16,12 +16,12 @@ export class DescribeImageBaselineItemListRequest extends $dara.Model {
    * The key of the baseline name.
    * 
    * @example
-   * Access key leakage
+   * AccessKey leak
    */
   baselineNameKey?: string;
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -39,9 +39,9 @@ export class DescribeImageBaselineItemListRequest extends $dara.Model {
   imageUuid?: string;
   /**
    * @remarks
-   * The language type for the request and response messages. Default value: **zh**. Valid values:
+   * The language of the request and response. Default value: **zh**. Valid values:
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -49,16 +49,24 @@ export class DescribeImageBaselineItemListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The number of entries per page in a paged query.
+   * The number of entries to return per page in a paging query.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The scan scope collection.
+   * The scan ranges.
    */
   scanRange?: string[];
   /**
@@ -67,7 +75,7 @@ export class DescribeImageBaselineItemListRequest extends $dara.Model {
    * - **0**: unfixed
    * - **1**: fixed
    * - **2**: pending verification
-   * - **3**: fix failed.
+   * - **3**: fix failed
    * 
    * @example
    * 0

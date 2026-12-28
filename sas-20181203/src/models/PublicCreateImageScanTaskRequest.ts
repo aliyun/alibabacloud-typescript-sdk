@@ -41,7 +41,7 @@ export class PublicCreateImageScanTaskRequest extends $dara.Model {
   registryTypes?: string;
   /**
    * @remarks
-   * The IDs of the image repositories. Separate multiple image repository IDs with commas (,).
+   * The IDs of the image repositories. Separate multiple repository IDs with commas (,).
    * 
    * @example
    * crr-vridcl4****
@@ -49,7 +49,7 @@ export class PublicCreateImageScanTaskRequest extends $dara.Model {
   repoIds?: string;
   /**
    * @remarks
-   * The names of the image repositories. Separate multiple image repository names with commas (,).
+   * The names of the image repositories. Separate multiple repository names with commas (,).
    * 
    * @example
    * centos
@@ -63,6 +63,15 @@ export class PublicCreateImageScanTaskRequest extends $dara.Model {
    * hanghai-namespace
    */
   repoNamespaces?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The IP address of the access source.
@@ -88,6 +97,7 @@ export class PublicCreateImageScanTaskRequest extends $dara.Model {
       repoIds: 'RepoIds',
       repoNames: 'RepoNames',
       repoNamespaces: 'RepoNamespaces',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       tags: 'Tags',
     };
@@ -102,6 +112,7 @@ export class PublicCreateImageScanTaskRequest extends $dara.Model {
       repoIds: 'string',
       repoNames: 'string',
       repoNamespaces: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       tags: 'string',
     };

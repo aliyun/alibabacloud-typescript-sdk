@@ -7,10 +7,13 @@ export class GetFileProtectClientRuleResponseBodyData extends $dara.Model {
    * @remarks
    * The alert notification level. Valid values:
    * 
-   * - 0: no alert
-   * - 1: reminder
-   * - 2: suspicious
-   * - 3: high-risk
+   * - 0: No alert.
+   * 
+   * - 1: Notice.
+   * 
+   * - 2: Suspicious.
+   * 
+   * - 3: High risk.
    * 
    * @example
    * 1
@@ -23,7 +26,7 @@ export class GetFileProtectClientRuleResponseBodyData extends $dara.Model {
   excludeUsers?: string[];
   /**
    * @remarks
-   * The operations performed on files.
+   * The operations performed on the file.
    */
   fileOps?: string[];
   /**
@@ -33,7 +36,7 @@ export class GetFileProtectClientRuleResponseBodyData extends $dara.Model {
   filePaths?: string[];
   /**
    * @remarks
-   * The protected file types.
+   * The types of protected files.
    */
   fileTypes?: string[];
   /**
@@ -48,8 +51,8 @@ export class GetFileProtectClientRuleResponseBodyData extends $dara.Model {
    * @remarks
    * The operating system type. Valid values:
    * 
-   * - **windows**: Windows
-   * - **linux**: Linux
+   * - **windows**: Windows.
+   * - **linux**: Linux.
    * 
    * @example
    * linux
@@ -62,11 +65,13 @@ export class GetFileProtectClientRuleResponseBodyData extends $dara.Model {
   procPaths?: string[];
   /**
    * @remarks
-   * The behavior of the rule on the client. Valid values:
+   * The action of the rule on the client. Valid values:
    * 
-   * - monitor: alert
-   * - block: block
-   * - pass: allow
+   * - monitor: Alert.
+   * 
+   * - block: Block.
+   * 
+   * - pass: Allow.
    * 
    * @example
    * pass
@@ -84,8 +89,8 @@ export class GetFileProtectClientRuleResponseBodyData extends $dara.Model {
    * @remarks
    * The rule status. Valid values:
    * 
-   * - **0**: disabled
-   * - **1**: enabled
+   * - **0**: Disabled.
+   * - **1**: Enabled.
    * 
    * @example
    * 0

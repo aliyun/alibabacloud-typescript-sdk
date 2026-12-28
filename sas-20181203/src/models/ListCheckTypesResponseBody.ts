@@ -115,7 +115,7 @@ export class ListCheckTypesResponseBodyData extends $dara.Model {
 export class ListCheckTypesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code.
+   * The status code returned for the request.
    * 
    * @example
    * 200
@@ -144,7 +144,7 @@ export class ListCheckTypesResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The returned message.
+   * The message returned for the request.
    * 
    * @example
    * successful
@@ -161,8 +161,8 @@ export class ListCheckTypesResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * - **true**: yes
-   * - **false**: no
+   * - **true**: successful
+   * - **false**: failed
    * 
    * @example
    * true

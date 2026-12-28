@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateImageEventOperationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the alert handling rule, which is the same as the alert handling rule ID in the request parameters.
+   * The ID of the alert handling rule, which is the same as the ID specified in the request.
    * 
    * @example
    * 67429
@@ -35,7 +35,7 @@ export class UpdateImageEventOperationResponseBodyData extends $dara.Model {
 export class UpdateImageEventOperationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned by the API request.
+   * The status code returned.
    * 
    * @example
    * 200
@@ -56,7 +56,7 @@ export class UpdateImageEventOperationResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique request ID.
+   * The ID of the request.
    * 
    * @example
    * 7532B7EE-7CE7-5F4D-BF04-B12447DD****
@@ -64,7 +64,7 @@ export class UpdateImageEventOperationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status of the request response. Valid values:
+   * The status of the response. Valid values:
    * 
    * - **true**: The request was successful.
    * - **false**: The request failed.

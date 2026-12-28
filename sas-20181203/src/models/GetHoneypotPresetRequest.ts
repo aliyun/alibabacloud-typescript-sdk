@@ -6,7 +6,7 @@ export class GetHoneypotPresetRequest extends $dara.Model {
   /**
    * @remarks
    * The unique ID of the honeypot template.
-   * You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
+   * >You can call the [ListHoneypotPreset](~~ListHoneypotPreset~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -16,7 +16,7 @@ export class GetHoneypotPresetRequest extends $dara.Model {
   honeypotPresetId?: string;
   /**
    * @remarks
-   * The language of the request and response messages. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -26,6 +26,10 @@ export class GetHoneypotPresetRequest extends $dara.Model {
    */
   lang?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

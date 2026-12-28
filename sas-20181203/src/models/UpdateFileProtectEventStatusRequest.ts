@@ -57,11 +57,11 @@ export class UpdateFileProtectEventStatusRequest extends $dara.Model {
    * @remarks
    * The type of operation performed on the file. Valid values:
    * 
-   * - **DELETE**: Deletes a file.
-   * - **WRITE**: Writes to a file.
-   * - **READ**: Reads a file.
-   * - **RENAME**: Renames a file.
-   * - **CHOWN**: Changes the file owner and associated file group.
+   * - **DELETE**: Deletes the file.
+   * - **WRITE**: Writes to the file.
+   * - **READ**: Reads the file.
+   * - **RENAME**: Renames the file.
+   * - **CHOWN**: Changes the owner and associated group of the file.
    * 
    * @example
    * READ
@@ -69,7 +69,16 @@ export class UpdateFileProtectEventStatusRequest extends $dara.Model {
   operation?: string;
   /**
    * @remarks
-   * The rule name.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The name of the rule.
    * 
    * @example
    * tetsRule
@@ -78,8 +87,8 @@ export class UpdateFileProtectEventStatusRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to select all items across pages. Valid values:
-   * - **true**: Selected.
-   * - **false**: Not selected.
+   * - **true**: Yes.
+   * - **false**: No.
    */
   selectAllAcrossPages?: boolean;
   /**
@@ -92,10 +101,10 @@ export class UpdateFileProtectEventStatusRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The event handling status.
+   * The processing status of the event. Valid values:
    * - **0**: Unhandled
    * - **1**: Manually handled
-   * - **2**: Added to whitelist
+   * - **2**: Whitelisted
    * - **3**: Ignored
    * 
    * @example
@@ -120,6 +129,7 @@ export class UpdateFileProtectEventStatusRequest extends $dara.Model {
       internetIp: 'InternetIp',
       intranetIp: 'IntranetIp',
       operation: 'Operation',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       ruleName: 'RuleName',
       selectAllAcrossPages: 'SelectAllAcrossPages',
       startTime: 'StartTime',
@@ -138,6 +148,7 @@ export class UpdateFileProtectEventStatusRequest extends $dara.Model {
       internetIp: 'string',
       intranetIp: 'string',
       operation: 'string',
+      resourceDirectoryAccountId: 'number',
       ruleName: 'string',
       selectAllAcrossPages: 'boolean',
       startTime: 'number',

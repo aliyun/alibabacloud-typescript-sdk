@@ -63,7 +63,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceCspmCapacity extends $d
   assigned?: number;
   /**
    * @remarks
-   * The purchased number of cloud platform configuration check scans. Unit: scans per month.
+   * The purchased cloud platform configuration check scan quota. Unit: scans per month.
    * 
    * @example
    * 180000
@@ -71,7 +71,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceCspmCapacity extends $d
   count?: number;
   /**
    * @remarks
-   * The used number of cloud platform configuration check scans. Unit: scans per month.
+   * The used cloud platform configuration check scan quota. Unit: scans per month.
    * 
    * @example
    * 31569
@@ -121,7 +121,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceCspmInstanceCapacity ex
   count?: number;
   /**
    * @remarks
-   * The number of used authorized instances for cloud platform configuration checks.
+   * The used authorized instance quota for cloud platform configuration checks.
    * 
    * @example
    * 0
@@ -171,7 +171,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceHoneypotCapacity extend
   count?: number;
   /**
    * @remarks
-   * The used number of cloud honeypot authorizations.
+   * The used honeypot authorization quota.
    * 
    * @example
    * 9
@@ -255,7 +255,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceImageScanCapacity exten
 export class ListMultiUserInstancesResponseBodyDaInstanceRaspCapacity extends $dara.Model {
   /**
    * @remarks
-   * The allocated number of application protection instances. Unit: instances per month.
+   * The allocated application protection quota. Unit: quotas per month.
    * 
    * @example
    * 0
@@ -263,7 +263,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceRaspCapacity extends $d
   assigned?: number;
   /**
    * @remarks
-   * The purchased number of application protection instances. Unit: instances per month.
+   * The purchased application protection quota. Unit: quotas per month.
    * 
    * @example
    * 7
@@ -271,7 +271,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceRaspCapacity extends $d
   count?: number;
   /**
    * @remarks
-   * The used number of application protection instances. Unit: instances per month.
+   * The used application protection quota. Unit: quotas per month.
    * 
    * @example
    * 6
@@ -321,7 +321,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceSdkCapacity extends $da
   count?: number;
   /**
    * @remarks
-   * The used number of malicious file detection SDK authorizations.
+   * The used malicious file detection SDK authorization quota.
    * 
    * @example
    * 0
@@ -455,7 +455,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisCapacity 
 export class ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisFlow extends $dara.Model {
   /**
    * @remarks
-   * The allocated threat analysis and response log ingestion traffic. Unit: GB per day.
+   * The allocated log ingestion traffic for threat analysis and response. Unit: GB/day.
    * 
    * @example
    * 0
@@ -463,7 +463,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisFlow exte
   assigned?: number;
   /**
    * @remarks
-   * The purchased threat analysis and response log ingestion traffic. Unit: GB per day.
+   * The purchased log ingestion traffic for threat analysis and response. Unit: GB/day.
    * 
    * @example
    * 300
@@ -471,7 +471,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisFlow exte
   count?: number;
   /**
    * @remarks
-   * The used log ingestion traffic for CTDR. Unit: GB per day.
+   * The used log ingestion traffic for threat analysis and response. Unit: GB per day.
    * 
    * @example
    * 0
@@ -505,7 +505,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisFlow exte
 export class ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryCoreCount extends $dara.Model {
   /**
    * @remarks
-   * The allocated number of authorized cores.
+   * The assigned authorized core quota.
    * 
    * @example
    * 4
@@ -521,7 +521,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryCoreCount
   count?: number;
   /**
    * @remarks
-   * The used number of authorized cores.
+   * The used authorized core quota.
    * 
    * @example
    * 68
@@ -555,7 +555,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryCoreCount
 export class ListMultiUserInstancesResponseBodyDaInstanceVersionSummaryEcsCount extends $dara.Model {
   /**
    * @remarks
-   * The allocated number of purchased authorized servers.
+   * The allocated quota of purchased authorized servers.
    * 
    * @example
    * 3
@@ -606,9 +606,9 @@ export class ListMultiUserInstancesResponseBodyDaInstanceVersionSummary extends 
   /**
    * @remarks
    * The authorization type consumed during binding. Valid values:
-   * - ASSET: Consumes instance authorizations.
+   * - ASSET: Consumes asset authorizations.
    * - CORE: Consumes core authorizations.
-   * - ASSET_AND_CORE: Consumes both instance and core authorizations.
+   * - ASSET_AND_CORE: Consumes both asset and core authorizations.
    * 
    * @example
    * ASSET_AND_CORE
@@ -675,7 +675,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceVersionSummary extends 
 export class ListMultiUserInstancesResponseBodyDaInstanceWebLockCapacity extends $dara.Model {
   /**
    * @remarks
-   * The number of allocated tamper-proofing authorizations.
+   * The number of allocated web tamper-proofing authorizations.
    * 
    * @example
    * 0
@@ -683,7 +683,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceWebLockCapacity extends
   assigned?: number;
   /**
    * @remarks
-   * The number of purchased tamper-proofing authorizations.
+   * The number of purchased web tamper-proofing authorizations.
    * 
    * @example
    * 5
@@ -691,7 +691,7 @@ export class ListMultiUserInstancesResponseBodyDaInstanceWebLockCapacity extends
   count?: number;
   /**
    * @remarks
-   * The number of used tamper-proofing authorizations.
+   * The number of used web tamper-proofing authorizations.
    * 
    * @example
    * 3
@@ -770,7 +770,7 @@ export class ListMultiUserInstancesResponseBodyDaInstance extends $dara.Model {
   /**
    * @remarks
    * The purchase type of the instance. Valid values:
-   * - **0**: Self-purchased.
+   * - **0**: Purchased directly.
    * - **1**: Allocated.
    * 
    * @example
@@ -809,14 +809,14 @@ export class ListMultiUserInstancesResponseBodyDaInstance extends $dara.Model {
   threatAnalysisCapacity?: ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisCapacity;
   /**
    * @remarks
-   * The usage and allocation of threat analysis and response log ingestion traffic for the administrator account.
+   * The usage and allocation of log ingestion traffic for threat analysis and response in the administrator account.
    */
   threatAnalysisFlow?: ListMultiUserInstancesResponseBodyDaInstanceThreatAnalysisFlow;
   /**
    * @remarks
    * The user type. Valid values:
-   * - **Administrator user**: 1.
-   * - **Regular user**: 2.
+   * - **1**: Administrator.
+   * - **2**: Regular user.
    * 
    * @example
    * 1
@@ -844,7 +844,7 @@ export class ListMultiUserInstancesResponseBodyDaInstance extends $dara.Model {
   versionSummary?: ListMultiUserInstancesResponseBodyDaInstanceVersionSummary[];
   /**
    * @remarks
-   * The usage and allocation of tamper-proofing authorizations for the administrator account.
+   * The usage and allocation of web tamper-proofing authorizations for the administrator account.
    */
   webLockCapacity?: ListMultiUserInstancesResponseBodyDaInstanceWebLockCapacity;
   static names(): { [key: string]: string } {
@@ -941,7 +941,7 @@ export class ListMultiUserInstancesResponseBodyDaInstance extends $dara.Model {
 export class ListMultiUserInstancesResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The current page number for paged query and paging.
+   * The current page number for paging in a paged query.
    * 
    * @example
    * 1
@@ -949,7 +949,7 @@ export class ListMultiUserInstancesResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per batch.
+   * The number of entries returned per query.
    * 
    * @example
    * 1000
@@ -957,7 +957,7 @@ export class ListMultiUserInstancesResponseBodyPageInfo extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The NextToken value returned for pagination.
+   * The next token used to query the next page.
    * 
    * @example
    * B604532DEF982B875E8360A6EFA3B***
@@ -965,7 +965,7 @@ export class ListMultiUserInstancesResponseBodyPageInfo extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The maximum number of entries per page for paged query and paging.
+   * The maximum number of entries per page for paging in a paged query.
    * 
    * @example
    * 20
@@ -1051,7 +1051,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListAntiRansomwareCap
 export class ListMultiUserInstancesResponseBodySaleInstanceListCspmCapacity extends $dara.Model {
   /**
    * @remarks
-   * The allocated number of cloud platform configuration check scans. Unit: scans per month.
+   * The allocated cloud platform configuration check scan quota. Unit: scans per month.
    * 
    * @example
    * 0
@@ -1059,7 +1059,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListCspmCapacity exte
   count?: number;
   /**
    * @remarks
-   * The used number of cloud platform configuration check scans. Unit: scans per month.
+   * The used cloud platform configuration check scan quota. Unit: scans per month.
    * 
    * @example
    * 0
@@ -1091,7 +1091,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListCspmCapacity exte
 export class ListMultiUserInstancesResponseBodySaleInstanceListCspmInstanceCapacity extends $dara.Model {
   /**
    * @remarks
-   * The number of authorized instances for cloud platform configuration checks.
+   * The authorized instance quota for cloud platform configuration checks.
    * 
    * @example
    * 0
@@ -1099,7 +1099,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListCspmInstanceCapac
   count?: number;
   /**
    * @remarks
-   * The number of used authorized instances for cloud platform configuration checks.
+   * The used authorized instance quota for cloud platform configuration checks.
    * 
    * @example
    * 0
@@ -1131,7 +1131,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListCspmInstanceCapac
 export class ListMultiUserInstancesResponseBodySaleInstanceListHoneypotCapacity extends $dara.Model {
   /**
    * @remarks
-   * The allocated number of cloud honeypot authorizations.
+   * The allocated honeypot authorization quota.
    * 
    * @example
    * 0
@@ -1139,7 +1139,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListHoneypotCapacity 
   count?: number;
   /**
    * @remarks
-   * The used number of cloud honeypot authorizations.
+   * The used honeypot authorization quota.
    * 
    * @example
    * 0
@@ -1171,7 +1171,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListHoneypotCapacity 
 export class ListMultiUserInstancesResponseBodySaleInstanceListImageScanCapacity extends $dara.Model {
   /**
    * @remarks
-   * The allocated number of image scan authorizations.
+   * The allocated image scan authorization quota.
    * 
    * @example
    * 0
@@ -1179,7 +1179,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListImageScanCapacity
   count?: number;
   /**
    * @remarks
-   * The used number of image scan authorizations.
+   * The used image scan authorization quota.
    * 
    * @example
    * 0
@@ -1211,7 +1211,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListImageScanCapacity
 export class ListMultiUserInstancesResponseBodySaleInstanceListRaspCapacity extends $dara.Model {
   /**
    * @remarks
-   * The allocated number of application protection instances. Unit: instances per month.
+   * The allocated application protection quota. Unit: quotas per month.
    * 
    * @example
    * 0
@@ -1219,7 +1219,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListRaspCapacity exte
   count?: number;
   /**
    * @remarks
-   * The used number of application protection instances. Unit: instances per month.
+   * The used application protection quota. Unit: quotas per month.
    * 
    * @example
    * 0
@@ -1251,7 +1251,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListRaspCapacity exte
 export class ListMultiUserInstancesResponseBodySaleInstanceListSdkCapacity extends $dara.Model {
   /**
    * @remarks
-   * The allocated number of malicious file detection SDK authorizations.
+   * The allocated malicious file detection SDK authorization quota.
    * 
    * @example
    * 0
@@ -1259,7 +1259,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListSdkCapacity exten
   count?: number;
   /**
    * @remarks
-   * The used number of malicious file detection SDK authorizations.
+   * The used malicious file detection SDK authorization quota.
    * 
    * @example
    * 0
@@ -1371,7 +1371,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisCap
 export class ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisFlow extends $dara.Model {
   /**
    * @remarks
-   * The allocated log ingestion traffic for CTDR. Unit: GB per day.
+   * The allocated log ingestion traffic for threat analysis and response. Unit: GB per day.
    * 
    * @example
    * 0
@@ -1379,7 +1379,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisFlo
   count?: number;
   /**
    * @remarks
-   * The used log ingestion traffic for CTDR. Unit: GB per day.
+   * The used log ingestion traffic for threat analysis and response. Unit: GB per day.
    * 
    * @example
    * 0
@@ -1411,7 +1411,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisFlo
 export class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCoreCount extends $dara.Model {
   /**
    * @remarks
-   * The allocated number of authorized cores.
+   * The assigned authorized core quota.
    * 
    * @example
    * 0
@@ -1419,7 +1419,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCor
   assigned?: number;
   /**
    * @remarks
-   * The allocated number of authorized cores.
+   * The allocated authorized core quota.
    * 
    * @example
    * 4
@@ -1427,7 +1427,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCor
   count?: number;
   /**
    * @remarks
-   * The used number of authorized cores.
+   * The used authorized core quota.
    * 
    * @example
    * 0
@@ -1461,7 +1461,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCor
 export class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryEcsCount extends $dara.Model {
   /**
    * @remarks
-   * The allocated number of purchased authorized servers.
+   * The allocated quota of purchased authorized servers.
    * 
    * @example
    * 0
@@ -1469,7 +1469,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryEcs
   assigned?: number;
   /**
    * @remarks
-   * The allocated number of authorized servers.
+   * The allocated authorized server quota.
    * 
    * @example
    * 0
@@ -1477,7 +1477,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryEcs
   count?: number;
   /**
    * @remarks
-   * The used number of authorized servers.
+   * The used authorized server quota.
    * 
    * @example
    * 0
@@ -1514,7 +1514,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummary ex
    * The authorization type consumed during binding. Valid values:
    * - **ASSET**: Consumes the authorized server quota.
    * - **CORE**: Consumes the authorized core quota.
-   * - **ASSET_AND_CORE**: Consumes both the authorized server and core quotas.
+   * - **ASSET_AND_CORE**: Consumes both the authorized server quota and the authorized core quota.
    * 
    * @example
    * ASSET_AND_CORE
@@ -1522,23 +1522,23 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummary ex
   authBindType?: string;
   /**
    * @remarks
-   * The authorization usage of the authorized cores for the member accounts.
+   * The usage of the authorization core quota for the member accounts.
    */
   coreCount?: ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryCoreCount;
   /**
    * @remarks
-   * The authorization usage of the authorized servers for the member accounts.
+   * The usage of the authorization server quota for the member accounts.
    */
   ecsCount?: ListMultiUserInstancesResponseBodySaleInstanceListVersionSummaryEcsCount;
   /**
    * @remarks
-   * The Security Center edition of the member accounts. Valid values:
-   * - **1**: Free Edition.
+   * The Security Center edition of the member accounts. Valid values:  
+   * - **1**: Free Edition. 
    * - **3**: Enterprise Edition.
    * - **5**: Premium Edition.
-   * - **6**: Anti-virus Edition.
-   * - **7**: Ultimate Edition.
-   * - **8**: Multi-edition.
+   * - **6**: Anti-virus Edition.    
+   * - **7**: Ultimate Edition.   
+   * - **8**: Multi-edition.   
    * - **10**: Value-added services only.
    * 
    * @example
@@ -1581,7 +1581,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListVersionSummary ex
 export class ListMultiUserInstancesResponseBodySaleInstanceListWebLockCapacity extends $dara.Model {
   /**
    * @remarks
-   * The allocated number of web tamper proofing authorizations.
+   * The allocated web tamper-proofing authorization quota.
    * 
    * @example
    * 0
@@ -1589,7 +1589,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceListWebLockCapacity e
   count?: number;
   /**
    * @remarks
-   * The used number of web tamper proofing authorizations.
+   * The used web tamper-proofing authorization quota.
    * 
    * @example
    * 0
@@ -1629,12 +1629,12 @@ export class ListMultiUserInstancesResponseBodySaleInstanceList extends $dara.Mo
   aliUid?: number;
   /**
    * @remarks
-   * The anti-ransomware capacity usage of the member accounts.
+   * The usage of the anti-ransomware capacity for the member accounts.
    */
   antiRansomwareCapacity?: ListMultiUserInstancesResponseBodySaleInstanceListAntiRansomwareCapacity;
   /**
    * @remarks
-   * The cloud platform configuration check scan usage of the member accounts.
+   * The usage of the cloud platform configuration check scan quota for the member accounts.
    */
   cspmCapacity?: ListMultiUserInstancesResponseBodySaleInstanceListCspmCapacity;
   /**
@@ -1647,12 +1647,12 @@ export class ListMultiUserInstancesResponseBodySaleInstanceList extends $dara.Mo
   cspmInstanceCapacity?: ListMultiUserInstancesResponseBodySaleInstanceListCspmInstanceCapacity;
   /**
    * @remarks
-   * The cloud honeypot authorization usage of the member accounts.
+   * The usage of the honeypot authorization quota for the member accounts.
    */
   honeypotCapacity?: ListMultiUserInstancesResponseBodySaleInstanceListHoneypotCapacity;
   /**
    * @remarks
-   * The image scan authorization usage of the member accounts.
+   * The usage of the image scan authorization quota for the member accounts.
    */
   imageScanCapacity?: ListMultiUserInstancesResponseBodySaleInstanceListImageScanCapacity;
   /**
@@ -1666,7 +1666,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceList extends $dara.Mo
   /**
    * @remarks
    * The purchase type of the instance. Valid values:
-   * - **0**: Self-purchased.
+   * - **0**: Purchased directly.
    * - **1**: Allocated.
    * 
    * @example
@@ -1675,17 +1675,17 @@ export class ListMultiUserInstancesResponseBodySaleInstanceList extends $dara.Mo
   instancePurchaseType?: number;
   /**
    * @remarks
-   * The application protection usage of the member accounts.
+   * The usage of the application protection quota for the member accounts.
    */
   raspCapacity?: ListMultiUserInstancesResponseBodySaleInstanceListRaspCapacity;
   /**
    * @remarks
-   * The malicious file detection SDK authorization usage of the member accounts.
+   * The usage of the malicious file detection SDK authorization quota for the member accounts.
    */
   sdkCapacity?: ListMultiUserInstancesResponseBodySaleInstanceListSdkCapacity;
   /**
    * @remarks
-   * The log storage capacity usage of the member accounts.
+   * The usage of the log storage capacity for the member accounts.
    */
   slsCapacity?: ListMultiUserInstancesResponseBodySaleInstanceListSlsCapacity;
   /**
@@ -1700,19 +1700,19 @@ export class ListMultiUserInstancesResponseBodySaleInstanceList extends $dara.Mo
   status?: number;
   /**
    * @remarks
-   * The threat analysis capacity usage of the member accounts.
+   * The usage of the threat analysis capacity for the member accounts.
    */
   threatAnalysisCapacity?: ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisCapacity;
   /**
    * @remarks
-   * The Cloud Threat Detection and Response (CTDR) log ingestion traffic usage of the member accounts.
+   * The usage of the log ingestion traffic for threat analysis and response for the member accounts.
    */
   threatAnalysisFlow?: ListMultiUserInstancesResponseBodySaleInstanceListThreatAnalysisFlow;
   /**
    * @remarks
    * The user type. Valid values:
-   * - **Administrator user**: 1.
-   * - **Regular user**: 2.
+   * - **1**: Administrator.
+   * - **2**: Regular user.
    * 
    * @example
    * 2
@@ -1720,13 +1720,13 @@ export class ListMultiUserInstancesResponseBodySaleInstanceList extends $dara.Mo
   userType?: number;
   /**
    * @remarks
-   * The Security Center edition of the member accounts. Valid values:
-   * - **1**: Free Edition.
+   * The Security Center edition of the member accounts. Valid values:  
+   * - **1**: Free Edition. 
    * - **3**: Enterprise Edition.
    * - **5**: Premium Edition.
-   * - **6**: Anti-virus Edition.
-   * - **7**: Ultimate Edition.
-   * - **8**: Multi-edition.
+   * - **6**: Anti-virus Edition.    
+   * - **7**: Ultimate Edition.   
+   * - **8**: Multi-edition.   
    * - **10**: Value-added services only.
    * 
    * @example
@@ -1740,7 +1740,7 @@ export class ListMultiUserInstancesResponseBodySaleInstanceList extends $dara.Mo
   versionSummary?: ListMultiUserInstancesResponseBodySaleInstanceListVersionSummary[];
   /**
    * @remarks
-   * The web tamper proofing authorization usage of the member accounts.
+   * The usage of the web tamper-proofing authorization quota for the member accounts.
    */
   webLockCapacity?: ListMultiUserInstancesResponseBodySaleInstanceListWebLockCapacity;
   static names(): { [key: string]: string } {
@@ -1847,7 +1847,7 @@ export class ListMultiUserInstancesResponseBody extends $dara.Model {
   pageInfo?: ListMultiUserInstancesResponseBodyPageInfo;
   /**
    * @remarks
-   * The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
+   * The ID of the request. This unique identifier is generated by Alibaba Cloud for the request and can be used for troubleshooting.
    * 
    * @example
    * 88F2A6CD-E500-5038-B992-0107B99AA88C

@@ -10,7 +10,7 @@ export class ListFileProtectEventRequest extends $dara.Model {
   alertLevels?: number[];
   /**
    * @remarks
-   * The page number of the current page in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -18,7 +18,7 @@ export class ListFileProtectEventRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end timestamp.
+   * The timestamp of the end time.
    * 
    * @example
    * 1683257937775
@@ -60,11 +60,11 @@ export class ListFileProtectEventRequest extends $dara.Model {
    * @remarks
    * The type of operation performed on the file. Valid values:
    * 
-   * - **DELETE**: Deletes a file.
-   * - **WRITE**: Writes to a file.
-   * - **READ**: Reads a file.
-   * - **RENAME**: Renames a file.
-   * - **CHOWN**: Changes the owner and group of a file.
+   * - **DELETE**: File deletion.
+   * - **WRITE**: File writing.
+   * - **READ**: File reading.
+   * - **RENAME**: File renaming.
+   * - **CHOWN**: Changing the file owner and associated group.
    * 
    * @example
    * READ
@@ -72,12 +72,20 @@ export class ListFileProtectEventRequest extends $dara.Model {
   operation?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in a paged query.
+   * The maximum number of entries per page in a paging query.
    * 
    * @example
    * 20
    */
   pageSize?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
@@ -89,7 +97,7 @@ export class ListFileProtectEventRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The start timestamp.
+   * The timestamp of the start time.
    * 
    * @example
    * 1656038740435
@@ -111,7 +119,7 @@ export class ListFileProtectEventRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the server to query.
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
+   * >You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * @example
    * 4fe8e1cd-3c37-4851-b9de-124da32c****

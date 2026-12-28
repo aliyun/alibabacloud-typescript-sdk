@@ -3,10 +3,18 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetAgentlessTaskCountBatchRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The object type for detection. Valid values:
+   * The detection object type. Valid values:
    * 
    * - **1**: host snapshot
    * - **2**: host image

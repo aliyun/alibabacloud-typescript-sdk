@@ -35,7 +35,7 @@ export class DeleteImageEventOperationResponseBodyData extends $dara.Model {
 export class DeleteImageEventOperationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the API call.
+   * The status code.
    * 
    * @example
    * 200
@@ -48,7 +48,7 @@ export class DeleteImageEventOperationResponseBody extends $dara.Model {
   data?: DeleteImageEventOperationResponseBodyData;
   /**
    * @remarks
-   * The message returned in the response.
+   * The returned message.
    * 
    * @example
    * successful
@@ -64,9 +64,9 @@ export class DeleteImageEventOperationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * Indicates whether the API call is successful. Valid values:
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

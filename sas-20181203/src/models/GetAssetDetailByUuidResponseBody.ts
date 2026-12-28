@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAssetDetailByUuidResponseBodyAssetDetailDiskInfoList extends $dara.Model {
   /**
    * @remarks
-   * The name of the disk.
+   * The disk name.
    * 
    * @example
    * /dev/vda1
@@ -13,7 +13,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetailDiskInfoList extends $da
   diskName?: string;
   /**
    * @remarks
-   * The total disk capacity, in GB.
+   * The total capacity of the disk. Unit: GB.
    * 
    * @example
    * 40
@@ -21,7 +21,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetailDiskInfoList extends $da
   totalSize?: number;
   /**
    * @remarks
-   * The total disk capacity, in bytes.
+   * The total capacity of the disk. Unit: bytes.
    * 
    * @example
    * 42140479488
@@ -29,7 +29,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetailDiskInfoList extends $da
   totalSizeByte?: number;
   /**
    * @remarks
-   * The used disk capacity, in GB.
+   * The used capacity of the disk. Unit: GB.
    * 
    * @example
    * 2
@@ -37,7 +37,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetailDiskInfoList extends $da
   useSize?: number;
   /**
    * @remarks
-   * The used disk capacity, in bytes.
+   * The used capacity of the disk. Unit: bytes.
    * 
    * @example
    * 2998996992
@@ -76,14 +76,14 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   /**
    * @remarks
    * The asset type. Valid values:  
-   * - **0**: Elastic Compute Service (ECS) server.
-   * - **1**: Server Load Balancer (SLB).
-   * - **2**: NAT gateway.
-   * - **3**: ApsaraDB RDS database.
-   * - **4**: ApsaraDB for MongoDB database.
-   * - **5**: ApsaraDB for Redis database.
-   * - **6**: container image.
-   * - **7**: container.
+   * - **0**: Elastic Compute Service (ECS) server
+   * - **1**: Server Load Balancer (SLB)
+   * - **2**: NAT gateway
+   * - **3**: RDS database
+   * - **4**: MongoDB database
+   * - **5**: Redis database
+   * - **6**: Container image
+   * - **7**: Container
    * 
    * @example
    * 0
@@ -91,7 +91,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   assetType?: string;
   /**
    * @remarks
-   * The timestamp when the asset authorization was bound, in milliseconds.
+   * The timestamp when the asset authorization was bound. Unit: milliseconds.
    * 
    * @example
    * 1627974044000
@@ -101,11 +101,11 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
    * @remarks
    * The authorization version of the asset. Valid values:
    * 
-   * - **1**: Free Edition (unauthorized).
-   * - **6**: Anti-virus Edition.
-   * - **5**: Advanced Edition.
-   * - **3**: Enterprise Edition.
-   * - **7**: Ultimate Edition.
+   * - **1**: Free Edition (unauthorized)
+   * - **6**: Anti-virus Edition
+   * - **5**: Advanced Edition
+   * - **3**: Enterprise Edition
+   * - **7**: Ultimate Edition
    * 
    * @example
    * 7
@@ -127,7 +127,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
    * The status of the Security Center agent. Valid values:  
    * - **pause**: Protection paused.
    * - **online**: Protected.
-   * - **offline**: Not protected.
+   * - **offline**: Unprotected.
    * 
    * @example
    * online
@@ -135,13 +135,13 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   clientStatus?: string;
   /**
    * @remarks
-   * The sub-status of the client on the instance. Valid values:
+   * The sub-status of the agent on the instance. Valid values:
    * 
-   * - **online**: Online. The Security Center agent is **enabled**.
-   * - **offline**: Offline. The Security Center agent is **disabled**.
-   * - **pause**: Paused. The Security Center agent is in **protection paused** state.
-   * - **uninstalled**: Not installed. The Security Center agent is **not installed**.
-   * - **stopped**: Server shut down. The Security Center agent is in **server shut down** state.
+   * - **online**: Online. This indicates that the Security Center agent on the asset is **enabled**.
+   * - **offline**: Offline. This indicates that the Security Center agent on the asset is **disabled**.
+   * - **pause**: Paused. This indicates that the Security Center agent on the asset is **paused for protection**.
+   * - **uninstalled**: Uninstalled. This indicates that the Security Center agent is **not installed** on the asset.
+   * - **stopped**: Stopped. This indicates that the server where the asset resides is **shut down**.
    * 
    * @example
    * online
@@ -173,7 +173,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   cpuInfo?: string;
   /**
    * @remarks
-   * The timestamp when Security Center recorded the asset information, in milliseconds.
+   * The timestamp when Security Center recorded the current asset information. Unit: milliseconds.
    * 
    * @example
    * 1603863599000
@@ -181,15 +181,15 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The list of disk information.
+   * The disk information list.
    */
   diskInfoList?: GetAssetDetailByUuidResponseBodyAssetDetailDiskInfoList[];
   /**
    * @remarks
    * Indicates whether the asset is an Alibaba Cloud asset. Valid values:
    * 
-   * - **0**: Alibaba Cloud asset.
-   * - **1**: Non-Alibaba Cloud asset.
+   * - **0**: Alibaba Cloud asset
+   * - **1**: Non-Alibaba Cloud asset
    * 
    * @example
    * 0
@@ -245,7 +245,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   intranetIp?: string;
   /**
    * @remarks
-   * The IP address assigned by ECS.
+   * The IP address assigned to the ECS instance.
    * 
    * @example
    * 120.47.XX.XX
@@ -253,7 +253,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   ip?: string;
   /**
    * @remarks
-   * The list of IP addresses of the server.
+   * The IP addresses of the server.
    */
   ipList?: string[];
   /**
@@ -271,7 +271,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   macList?: string[];
   /**
    * @remarks
-   * The memory size, in GB.
+   * The memory size. Unit: GB.
    * 
    * @example
    * 16
@@ -279,7 +279,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   mem?: number;
   /**
    * @remarks
-   * The memory size, in MB.
+   * The memory size. Unit: MB.
    * 
    * @example
    * 16384
@@ -295,7 +295,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   os?: string;
   /**
    * @remarks
-   * The operating system version and architecture of the server.
+   * The bit version of the operating system on the server.
    * 
    * @example
    * Linux 64bit
@@ -303,7 +303,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   osDetail?: string;
   /**
    * @remarks
-   * The operating system name of the server.
+   * The name of the server operating system.
    * 
    * @example
    * CentOS  7.4 64bit
@@ -343,7 +343,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   sysInfo?: string;
   /**
    * @remarks
-   * The tag of the server.
+   * The tags of the server.
    * 
    * @example
    * InternetIp
@@ -360,7 +360,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   /**
    * @remarks
    * The name of the account to which the AccessKey pair belongs.
-   * > This parameter is returned only for third-party host assets. If the value is empty, this parameter is not returned.
+   * > This parameter is returned only for third-party host assets. If the value of this parameter is empty, it is not returned.
    * 
    * @example
    * test
@@ -480,7 +480,7 @@ export class GetAssetDetailByUuidResponseBody extends $dara.Model {
   assetDetail?: GetAssetDetailByUuidResponseBodyAssetDetail;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 4892B68B-47BC-5E56-B327-9C2ACC6C1C09

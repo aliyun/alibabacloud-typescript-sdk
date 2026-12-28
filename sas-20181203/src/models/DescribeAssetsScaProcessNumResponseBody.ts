@@ -7,7 +7,7 @@ export class DescribeAssetsScaProcessNumResponseBodyData extends $dara.Model {
    * @remarks
    * The number of processes.
    * 
-   * > If no processes exist under the asset, this statistical result is not returned.
+   * > If no processes exist on the asset, this statistical result is not returned.
    * 
    * @example
    * 2
@@ -17,7 +17,7 @@ export class DescribeAssetsScaProcessNumResponseBodyData extends $dara.Model {
    * @remarks
    * The UUID of the asset instance.
    * 
-   * > If no processes exist under the asset, this statistical result is not returned.
+   * > If no processes exist on the asset, this statistical result is not returned.
    * 
    * @example
    * 6690a46c-0edb-4663-a641-3629d1a9****
@@ -49,7 +49,7 @@ export class DescribeAssetsScaProcessNumResponseBodyData extends $dara.Model {
 export class DescribeAssetsScaProcessNumResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The collection of statistical results.
+   * The list of statistical results.
    */
   data?: DescribeAssetsScaProcessNumResponseBodyData[];
   /**

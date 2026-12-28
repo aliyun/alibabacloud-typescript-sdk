@@ -5,8 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyCycleTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the configuration.
-   * >Call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to obtain this parameter.
+   * The ID of the configuration. You can call the [DescribeCycleTaskList](~~DescribeCycleTaskList~~) operation to query the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -17,8 +16,8 @@ export class ModifyCycleTaskRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to enable the task. Valid values:
-   * - **1**: enabled.
-   * - **0**: disabled.
+   * - **1**: enabled
+   * - **0**: disabled
    * 
    * @example
    * 1
@@ -64,8 +63,8 @@ export class ModifyCycleTaskRequest extends $dara.Model {
   /**
    * @remarks
    * The unit of the scan cycle. Valid values:
-   * - **day**: day.
-   * - **hour**: hour.
+   * - **day**: day
+   * - **hour**: hour
    * 
    * @example
    * day
@@ -73,7 +72,7 @@ export class ModifyCycleTaskRequest extends $dara.Model {
   periodUnit?: string;
   /**
    * @remarks
-   * The task end time, in hours.
+   * The end time of the task, in hours.
    * 
    * @example
    * 6
@@ -81,7 +80,7 @@ export class ModifyCycleTaskRequest extends $dara.Model {
   targetEndTime?: number;
   /**
    * @remarks
-   * The task start time, in hours.
+   * The start time of the task, in hours.
    * 
    * @example
    * 0
@@ -89,10 +88,10 @@ export class ModifyCycleTaskRequest extends $dara.Model {
   targetStartTime?: number;
   /**
    * @remarks
-   * The node name. Valid values:
-   * - **VIRUS_VUL_SCHEDULE_SCAN**: virus scan.
-   * - **IMAGE_SCAN**: image scan.
-   * - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
+   * The name of the node. Valid values:
+   * - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning
+   * - **IMAGE_SCAN**: image scanning
+   * - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning
    * 
    * @example
    * EMG_VUL_SCHEDULE_SCAN
@@ -100,10 +99,10 @@ export class ModifyCycleTaskRequest extends $dara.Model {
   taskName?: string;
   /**
    * @remarks
-   * The node type. Valid values:
-   * - **VIRUS_VUL_SCHEDULE_SCAN**: virus scan.
-   * - **IMAGE_SCAN**: image scan.
-   * - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
+   * The type of the node. Valid values:
+   * - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning
+   * - **IMAGE_SCAN**: image scanning
+   * - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning
    * 
    * @example
    * VIRUS_VUL_SCHEDULE_SCAN

@@ -15,7 +15,8 @@ export class UpdateHoneypotNodeRequest extends $dara.Model {
   availableProbeNum?: number;
   /**
    * @remarks
-   * The ID of the management node. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
+   * The ID of the management node.
+   * >You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -35,6 +36,15 @@ export class UpdateHoneypotNodeRequest extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The list of allowed CIDR blocks.
    */
   securityGroupProbeIpList?: string[];
@@ -43,6 +53,7 @@ export class UpdateHoneypotNodeRequest extends $dara.Model {
       availableProbeNum: 'AvailableProbeNum',
       nodeId: 'NodeId',
       nodeName: 'NodeName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       securityGroupProbeIpList: 'SecurityGroupProbeIpList',
     };
   }
@@ -52,6 +63,7 @@ export class UpdateHoneypotNodeRequest extends $dara.Model {
       availableProbeNum: 'number',
       nodeId: 'string',
       nodeName: 'string',
+      resourceDirectoryAccountId: 'number',
       securityGroupProbeIpList: { 'type': 'array', 'itemType': 'string' },
     };
   }

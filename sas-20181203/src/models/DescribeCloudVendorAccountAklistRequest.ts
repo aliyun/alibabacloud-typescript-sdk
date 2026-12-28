@@ -13,7 +13,7 @@ export class DescribeCloudVendorAccountAKListRequest extends $dara.Model {
   authIds?: string;
   /**
    * @remarks
-   * The page number of the current page during paging. Default value: 1.
+   * The page number of the current page in a paging query. Default value: 1.
    * 
    * @example
    * 1
@@ -32,7 +32,7 @@ export class DescribeCloudVendorAccountAKListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page during paging. Default value: 20.
+   * The maximum number of entries to return on each page in a paging query. Default value: 20.
    * 
    * @example
    * 20
@@ -51,7 +51,7 @@ export class DescribeCloudVendorAccountAKListRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The username of the sub-account of the cloud service provider to which the AK belongs.
+   * The username of the sub-account of the cloud provider to which the AK belongs.
    * 
    * @example
    * AlibabaCloud_***
@@ -59,9 +59,9 @@ export class DescribeCloudVendorAccountAKListRequest extends $dara.Model {
   subAccountName?: string;
   /**
    * @remarks
-   * The cloud service provider. Valid values:
+   * The cloud asset provider. Valid values:
    * - **Tencent**: Tencent Cloud.
-   * - **HUAWEICLOUD**: Huawei Cloud.
+   * - **HUAWEICLOUD**: HUAWEI CLOUD.
    * - **Azure**: Azure.
    * - **AWS**: AWS.
    * - **VOLCENGINE**: Volcengine.

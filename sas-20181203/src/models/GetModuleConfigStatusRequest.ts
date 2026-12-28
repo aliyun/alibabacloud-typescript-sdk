@@ -11,6 +11,10 @@ export class GetModuleConfigStatusRequest extends $dara.Model {
    */
   moduleNames?: string[];
   /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * >Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

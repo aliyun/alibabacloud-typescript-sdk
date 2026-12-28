@@ -13,7 +13,7 @@ export class IgnoreCheckItemsRequestCheckAndRiskTypeList extends $dara.Model {
   checkId?: number;
   /**
    * @remarks
-   * The baseline type of the check item.
+   * The baseline risk type.
    * 
    * @example
    * weak_password
@@ -45,7 +45,7 @@ export class IgnoreCheckItemsRequestCheckAndRiskTypeList extends $dara.Model {
 export class IgnoreCheckItemsRequestContainerItems extends $dara.Model {
   /**
    * @remarks
-   * The names of the containers that need to be whitelisted for the current asset, separated by English commas.
+   * The names of the containers to add to the whitelist for the current asset, separated by commas.
    * 
    * @example
    * "anythingllm,ChuanhuChat"
@@ -53,9 +53,7 @@ export class IgnoreCheckItemsRequestContainerItems extends $dara.Model {
   containerNames?: string;
   /**
    * @remarks
-   * The UUID of the server.
-   * 
-   * > You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to query the UUIDs of servers.
+   * The UUID of the asset. You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * @example
    * 14eb2fb6-ab02-4869-a1e1-2cdb0f7*****
@@ -87,25 +85,24 @@ export class IgnoreCheckItemsRequestContainerItems extends $dara.Model {
 export class IgnoreCheckItemsRequest extends $dara.Model {
   /**
    * @remarks
-   * The information about check items.
+   * The list of check items to ignore. You must specify at least one of CheckIds and CheckAndRiskTypeList. If neither is specified, the service returns HcIllegalParameter (HTTP 400).
    */
   checkAndRiskTypeList?: IgnoreCheckItemsRequestCheckAndRiskTypeList[];
   /**
    * @remarks
-   * The IDs of check items.
+   * The list of check item IDs. You must specify at least one of CheckIds and CheckAndRiskTypeList. If neither is specified, the service returns HcIllegalParameter (HTTP 400).
    */
   checkIds?: number[];
   /**
    * @remarks
-   * List of container names that need to be whitelisted.
+   * The list of names of the containers to add to the whitelist.
    */
   containerItems?: IgnoreCheckItemsRequestContainerItems[];
   /**
    * @remarks
-   * The language of the content within the request and response. Default value: **zh**. Valid values:
-   * 
-   * *   **zh**: Chinese
-   * *   **en**: English
+   * The language of the request and response. Default value: **zh**. Valid values:
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -113,19 +110,25 @@ export class IgnoreCheckItemsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The reason why you add the risk item to the whitelist.
+   * The reason for whitelisting.
    * 
    * @example
    * already config in another way
    */
   reason?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The data source. Valid values:
-   * 
-   * *   **default**: host baseline
-   * *   **agentless**: agentless baseline
+   * - **default**: Host baseline.
+   * - **agentless**: Agentless baseline.
    * 
    * @example
    * agentless
@@ -133,9 +136,9 @@ export class IgnoreCheckItemsRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The operation that you want to perform on the risk item.Valid values:
-   * *  **1**: adds the risk item to the whitelist
-   * *  **2**: removes the risk item from the whitelist
+   * The operation type. Valid values:
+   * - **1**: Ignore.
+   * - **2**: Cancel ignore.
    * 
    * This parameter is required.
    * 
@@ -145,9 +148,7 @@ export class IgnoreCheckItemsRequest extends $dara.Model {
   type?: number;
   /**
    * @remarks
-   * The UUIDs of the servers.
-   * 
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+   * The list of UUIDs of the servers to ignore. You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain the UUIDs of the servers.
    */
   uuidList?: string[];
   static names(): { [key: string]: string } {

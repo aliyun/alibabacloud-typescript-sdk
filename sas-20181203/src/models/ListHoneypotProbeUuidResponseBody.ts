@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHoneypotProbeUuidResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success. Other values indicate failure. You can use this field to determine the cause of the failure.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class ListHoneypotProbeUuidResponseBody extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The list of resources corresponding to the probes.
+   * The list of resources corresponding to the probe.
    */
   data?: string[];
   /**
@@ -50,9 +50,9 @@ export class ListHoneypotProbeUuidResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - **true**: successful
-   * - **false**: failed
+   * Indicates whether the API call was successful. Valid values:
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

@@ -8,15 +8,15 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
    * The description of the analysis result.
    * 
    * @example
-   * The detection result is a normal process
+   * The detection result indicates a normal process
    */
   analyzeDesc?: string;
   /**
    * @remarks
    * The analysis result. Valid values:
-   * - **black**: Malicious process
-   * - **white**: Normal process
-   * - **abnormal**: Abnormal process
+   * - **black**: Malicious process.
+   * - **white**: Normal process.
+   * - **abnormal**: Abnormal process.
    * 
    * @example
    * white
@@ -56,7 +56,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   firstTime?: number;
   /**
    * @remarks
-   * The remarks on the handling.
+   * The remarks for the handling action.
    * 
    * @example
    * Confirmed and handled
@@ -120,7 +120,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   lastTime?: number;
   /**
    * @remarks
-   * The MD5 hash value of the file.
+   * The MD5 hash of the file.
    * 
    * @example
    * 5b394b54ca632fe51c4ab4a6dbaf****
@@ -168,7 +168,7 @@ export class ListUnknownThreatDetectEventResponseBodyData extends $dara.Model {
   processPath?: string;
   /**
    * @remarks
-   * The SHA-256 hash value of the file.
+   * The SHA-256 hash of the file.
    * 
    * @example
    * 3a6fed5fc11392b3ee9f81caf017b48640d7458766a8eb0382899a605b41****
@@ -278,7 +278,7 @@ export class ListUnknownThreatDetectEventResponseBodyPageInfo extends $dara.Mode
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned on each page for paging in a paged query.
+   * The maximum number of entries returned per page for paging in a paged query.
    * 
    * @example
    * 20
@@ -332,7 +332,7 @@ export class ListUnknownThreatDetectEventResponseBody extends $dara.Model {
   pageInfo?: ListUnknownThreatDetectEventResponseBodyPageInfo;
   /**
    * @remarks
-   * Id of the request
+   * The ID of the request.
    * 
    * @example
    * 7532B7EE-7CE7-5F4D-BF04-B12447******

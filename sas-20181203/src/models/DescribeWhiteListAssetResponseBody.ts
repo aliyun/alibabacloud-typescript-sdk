@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWhiteListAssetResponseBodyAssets extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the server can be selected. Valid values:
-   * 
-   * *   **0**: no
-   * *   **1**: yes
+   * Specifies whether the server can be selected. Valid values:
+   * - **0**: no
+   * - **1**: yes
    * 
    * @example
    * 1
@@ -16,7 +15,7 @@ export class DescribeWhiteListAssetResponseBodyAssets extends $dara.Model {
   allowSelected?: number;
   /**
    * @remarks
-   * The group ID of the server.
+   * The ID of the server group to which the server belongs.
    * 
    * @example
    * 11028551
@@ -48,10 +47,9 @@ export class DescribeWhiteListAssetResponseBodyAssets extends $dara.Model {
   machineName?: string;
   /**
    * @remarks
-   * Indicates whether the server is selected. Valid values:
-   * 
-   * *   **0**: no
-   * *   **1**: yes
+   * Specifies whether the server is selected by the policy. Valid values:
+   * - **0**: no
+   * - **1**: yes
    * 
    * @example
    * 0
@@ -101,12 +99,12 @@ export class DescribeWhiteListAssetResponseBodyAssets extends $dara.Model {
 export class DescribeWhiteListAssetResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the servers.
+   * The list of server information.
    */
   assets?: DescribeWhiteListAssetResponseBodyAssets[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * A3D7C47D-3F11-57BB-90E8-E5C20C61****

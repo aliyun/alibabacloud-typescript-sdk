@@ -7,7 +7,7 @@ export class UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList exte
    * @remarks
    * The subtype of the cloud service asset.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the subtype of the cloud service asset.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the subtype of the cloud service asset.
    * 
    * This parameter is required.
    * 
@@ -19,7 +19,7 @@ export class UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList exte
    * @remarks
    * The type of the cloud service asset.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the type of the cloud service asset.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the type of the cloud service asset.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList exte
    * @remarks
    * Instance ID of the cloud service asset instance.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query instance ID of the cloud service asset instance.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query instance ID of the cloud service asset instance.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList exte
    * @remarks
    * The region ID of the cloud service asset instance.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the region ID of the cloud service asset instance.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the region ID of the cloud service asset instance.
    * 
    * This parameter is required.
    * 
@@ -55,7 +55,7 @@ export class UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList exte
    * @remarks
    * The vendor of the cloud service asset.
    * 
-   * > You can call [ListCloudAssetInstances](~~ListCloudAssetInstances~~) to query the vendor of the cloud service asset.
+   * > You can call the [ListCloudAssetInstances](~~ListCloudAssetInstances~~) operation to query the vendor of the cloud service asset.
    * 
    * This parameter is required.
    * 
@@ -110,10 +110,20 @@ export class UpdateAttackPathSensitiveAssetConfigRequest extends $dara.Model {
    * apsac-123
    */
   attackPathSensitiveAssetConfigId?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       attackPathAssetList: 'AttackPathAssetList',
       attackPathSensitiveAssetConfigId: 'AttackPathSensitiveAssetConfigId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -121,6 +131,7 @@ export class UpdateAttackPathSensitiveAssetConfigRequest extends $dara.Model {
     return {
       attackPathAssetList: { 'type': 'array', 'itemType': UpdateAttackPathSensitiveAssetConfigRequestAttackPathAssetList },
       attackPathSensitiveAssetConfigId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

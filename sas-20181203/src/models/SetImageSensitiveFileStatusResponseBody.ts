@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SetImageSensitiveFileStatusResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The primary key ID of the database.
+   * The database primary key ID.
    * 
    * @example
    * 18551
@@ -43,12 +43,12 @@ export class SetImageSensitiveFileStatusResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: SetImageSensitiveFileStatusResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The message returned for the request.
    * 
    * @example
    * successful
@@ -56,7 +56,7 @@ export class SetImageSensitiveFileStatusResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 20456DD5-5CBF-5015-9173-12CA4246****
@@ -64,10 +64,9 @@ export class SetImageSensitiveFileStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * Specifies whether the call was successful. Valid values:
+   * - **true**: The call was successful.
+   * - **false**: The call failed.
    * 
    * @example
    * true

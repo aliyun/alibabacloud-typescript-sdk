@@ -39,10 +39,10 @@ export class GetVulWhitelistResponseBodyVulWhitelist extends $dara.Model {
    * @remarks
    * The scope of the rule. The value is a JSON string that contains the following fields:
    * 
-   * - **type**: The application type. Valid values:
+   * - **type**: The applicable type. Valid values:
    * 
-   *      - **Uuid**: server
-   *      - **GroupId**: group
+   *      - **Uuid**: Server
+   *      - **GroupId**: Group
    * 
    * - **groupIds**: The IDs of the applicable asset groups.
    * - **uuids**: The UUIDs of the applicable assets.
@@ -74,11 +74,11 @@ export class GetVulWhitelistResponseBodyVulWhitelist extends $dara.Model {
    * - **Name**: The name of the vulnerability.
    * - **Type**: The type of the vulnerability. Valid values:
    * 
-   *     - **cve**: Linux vulnerability
+   *     -  **cve**: Linux vulnerability
    *     - **sys**: Windows vulnerability
    *     - **cms**: Web-CMS vulnerability
-   *     - **app**: application vulnerability
-   *     - **emg**: emergency vulnerability
+   *     - **app**: Application vulnerability
+   *     - **emg**: Emergency vulnerability
    * 
    * - **AliasName**: The alias of the vulnerability.
    * 
@@ -136,7 +136,7 @@ export class GetVulWhitelistResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The detailed information about the vulnerability whitelist.
+   * The details of the vulnerability whitelist.
    */
   vulWhitelist?: GetVulWhitelistResponseBodyVulWhitelist;
   static names(): { [key: string]: string } {

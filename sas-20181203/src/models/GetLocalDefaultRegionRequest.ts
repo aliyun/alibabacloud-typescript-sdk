@@ -3,17 +3,25 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class GetLocalDefaultRegionRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The cloud asset vendor. Valid values:
    * 
    * - **Tencent**: Tencent Cloud.
-   * - **HUAWEICLOUD**: Huawei Cloud.
+   * - **HUAWEICLOUD**: HUAWEI CLOUD.
    * - **Azure**: Azure.
    * - **AWS**: AWS.
    * 
-   * This parameter is required in practice. If this parameter is not specified, the API returns an HTTP 400 error (code: -101).
+   * This parameter is required. If you do not specify this parameter, the API returns an HTTP 400 error (code: -101).
    * 
    * @example
    * Tencent

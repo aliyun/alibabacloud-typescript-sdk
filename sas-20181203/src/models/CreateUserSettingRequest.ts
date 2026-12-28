@@ -13,7 +13,7 @@ export class CreateUserSettingRequest extends $dara.Model {
   alertLevels?: string;
   /**
    * @remarks
-   * The number of days to retain false positive alerts.
+   * The number of days to retain invalid alerts.
    * 
    * @example
    * 7
@@ -21,7 +21,7 @@ export class CreateUserSettingRequest extends $dara.Model {
   invalidWarningKeepDays?: number;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The source IP address.
    * 
    * @example
    * 112.48.16.***

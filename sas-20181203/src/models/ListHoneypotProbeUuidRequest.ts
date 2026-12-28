@@ -5,8 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListHoneypotProbeUuidRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the management node.
-   * > You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
+   * The ID of the control node. You can call the [ListHoneypotNode](~~ListHoneypotNode~~) operation to obtain this value.
    * 
    * @example
    * a882e590-b87b-45a6-87b9-d0a3e5a0****
@@ -25,19 +24,22 @@ export class ListHoneypotProbeUuidRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The probe type. Valid values:
+   * The type of the probe. Valid values:
    * 
    * - **host_probe**: host probe
    * 
    * - **vpc_black_hole_probe**: VPC blackhole probe
    * 
-   * This parameter is required. If you do not specify this parameter, the service returns InvalidParam (HTTP 400).
+   * This parameter is required. If it is not specified, the service returns InvalidParam (HTTP 400).
    * 
    * @example
    * host_probe
    */
   probeType?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts. You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

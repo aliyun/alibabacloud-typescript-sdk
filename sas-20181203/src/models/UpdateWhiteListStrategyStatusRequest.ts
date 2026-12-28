@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateWhiteListStrategyStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the request and response. Default value: **zh**. Valid values:
+   * Specifies the language for the request and response messages. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
    * - **en**: English
@@ -14,6 +14,15 @@ export class UpdateWhiteListStrategyStatusRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the request. You do not need to specify this parameter. The system automatically retrieves the value.
@@ -25,11 +34,11 @@ export class UpdateWhiteListStrategyStatusRequest extends $dara.Model {
   /**
    * @remarks
    * The status of the policy. Valid values:
-   * - **0**: deleted
-   * - **1**: learning
-   * - **2**: paused
-   * - **3**: learning completed
-   * - **4**: effective
+   * - **0**: Deleted
+   * - **1**: Learning
+   * - **2**: Paused
+   * - **3**: Learning completed
+   * - **4**: Effective
    * 
    * > - You can change the status from **Learning** only to **Paused**.
    * > - You can change the status from **Paused** only to **Learning**.
@@ -43,8 +52,8 @@ export class UpdateWhiteListStrategyStatusRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The policy ID.
-   * > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to obtain the value of this parameter.
+   * The IDs of the policies.
+   * > You can call the [DescribeWhiteListStrategyList](~~DescribeWhiteListStrategyList~~) operation to query the value of this parameter.
    * 
    * This parameter is required.
    * 
@@ -55,6 +64,7 @@ export class UpdateWhiteListStrategyStatusRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       status: 'Status',
       strategyIds: 'StrategyIds',
@@ -64,6 +74,7 @@ export class UpdateWhiteListStrategyStatusRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       status: 'number',
       strategyIds: 'string',

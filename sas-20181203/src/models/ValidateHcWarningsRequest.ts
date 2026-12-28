@@ -7,8 +7,8 @@ export class ValidateHcWarningsRequest extends $dara.Model {
    * @remarks
    * The IDs of the check items. Separate multiple IDs with commas (,).
    * 
-   * > You can call the [DescribeCheckWarningSummary](https://help.aliyun.com/document_detail/116179.html) operation to obtain the IDs of the check items.
-   * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns the HcIllegalParameter error.
+   * > You can call the [DescribeCheckWarningSummary](https://help.aliyun.com/document_detail/116179.html) operation to obtain the check item IDs.
+   * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns an HcIllegalParameter error.
    * 
    * @example
    * 695,234
@@ -16,9 +16,18 @@ export class ValidateHcWarningsRequest extends $dara.Model {
   checkIds?: string;
   /**
    * @remarks
-   * The list of IDs of the risk items to be verified. Separate multiple IDs with commas (,).
-   * > You can call the [DescribeCheckWarnings](~~DescribeCheckWarnings~~) operation to obtain the parameter value.
-   * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns the HcIllegalParameter error.
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The IDs of the risk items to be verified. Separate multiple IDs with commas (,).
+   * > You can call the [DescribeCheckWarnings](~~DescribeCheckWarnings~~) operation to obtain this parameter.
+   * Note: You must specify at least one of RiskIds and CheckIds. Otherwise, the API returns an HcIllegalParameter error.
    * 
    * @example
    * 43
@@ -26,7 +35,7 @@ export class ValidateHcWarningsRequest extends $dara.Model {
   riskIds?: string;
   /**
    * @remarks
-   * The status of the check items. Valid values:
+   * The status of the verified check item. Valid values:
    * 
    * - 1: Failed.
    * 
@@ -51,6 +60,7 @@ export class ValidateHcWarningsRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       checkIds: 'CheckIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskIds: 'RiskIds',
       status: 'Status',
       uuids: 'Uuids',
@@ -60,6 +70,7 @@ export class ValidateHcWarningsRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       checkIds: 'string',
+      resourceDirectoryAccountId: 'number',
       riskIds: 'string',
       status: 'number',
       uuids: 'string',

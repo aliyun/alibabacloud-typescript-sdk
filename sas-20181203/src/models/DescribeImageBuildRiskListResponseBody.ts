@@ -45,7 +45,7 @@ export class DescribeImageBuildRiskListResponseBodyDataList extends $dara.Model 
   riskClassName?: string;
   /**
    * @remarks
-   * The key of the build risk rule. You can obtain the **RiskKey** by calling the [DescribeImageBuildRiskList](~~~~) operation.
+   * The key of the build risk rule. You can call the [DescribeImageBuildRiskList](~~~~) operation to obtain the **RiskKey**.
    * 
    * @example
    * no_user
@@ -62,9 +62,12 @@ export class DescribeImageBuildRiskListResponseBodyDataList extends $dara.Model 
   /**
    * @remarks
    * The risk level. Valid values:
-   * - **high**: High risk.
-   * - **medium**: Medium risk.
-   * - **low**: Low risk.
+   * 
+   * - **high**: high risk
+   * 
+   * - **medium**: medium risk
+   * 
+   * - **low**: low risk
    * 
    * @example
    * medium
@@ -118,7 +121,7 @@ export class DescribeImageBuildRiskListResponseBodyDataList extends $dara.Model 
 export class DescribeImageBuildRiskListResponseBodyDataPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in paging. Default value: **1**.
+   * The page number of the current page for paging in a paged query. Default value: **1**.
    * 
    * @example
    * 1
@@ -126,8 +129,8 @@ export class DescribeImageBuildRiskListResponseBodyDataPageInfo extends $dara.Mo
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page in paging. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
-   * > Specify a value for PageSize.
+   * The maximum number of entries to return on each page for paging in a paged query. Default value: 20. If this parameter is left empty, 20 entries are returned by default.
+   * > Do not leave this parameter empty.
    * 
    * @example
    * 20
@@ -135,7 +138,7 @@ export class DescribeImageBuildRiskListResponseBodyDataPageInfo extends $dara.Mo
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of entries returned.
    * 
    * @example
    * 109
@@ -174,7 +177,7 @@ export class DescribeImageBuildRiskListResponseBodyData extends $dara.Model {
   list?: DescribeImageBuildRiskListResponseBodyDataList[];
   /**
    * @remarks
-   * The paged query parameters.
+   * The paging query parameter for the paged query.
    */
   pageInfo?: DescribeImageBuildRiskListResponseBodyDataPageInfo;
   static names(): { [key: string]: string } {
@@ -209,7 +212,7 @@ export class DescribeImageBuildRiskListResponseBodyData extends $dara.Model {
 export class DescribeImageBuildRiskListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success. Any other value indicates failure. You can use this field to identify the cause of the failure.
+   * The result code. A value of **200** indicates success, whereas any other value indicates failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -222,7 +225,7 @@ export class DescribeImageBuildRiskListResponseBody extends $dara.Model {
   data?: DescribeImageBuildRiskListResponseBodyData;
   /**
    * @remarks
-   * The error message.
+   * The details of the error code.
    * 
    * @example
    * successful
@@ -238,9 +241,9 @@ export class DescribeImageBuildRiskListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * - **true**: The request is successful.
-   * - **false**: The request fails.
+   * The status of the API call. Valid values:
+   * - **true**: The API call is successful.
+   * - **false**: The API call fails.
    * 
    * @example
    * true

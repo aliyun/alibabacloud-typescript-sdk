@@ -10,12 +10,20 @@ export class HandleUnknownThreatDetectEventRequest extends $dara.Model {
   eventIdList?: string[];
   /**
    * @remarks
-   * The handling remarks.
+   * The handling remark.
    * 
    * @example
-   * Confirmed and handled
+   * Confirmed
    */
   handleRemark?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

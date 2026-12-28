@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeReportRecipientStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * The language type of the request and response. Default value: **zh**. Valid values:
+   * Specifies the language of the request and response. Default value: **zh**. Valid values:
    * 
    * - **zh**: Chinese
-   * - **en**: English.
+   * - **en**: English
    * 
    * @example
    * zh
@@ -16,7 +16,7 @@ export class DescribeReportRecipientStatusRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The email addresses of the contacts. Separate multiple email addresses with commas (,).
+   * The email addresses of the contacts. Separate multiple email addresses with commas.
    * 
    * This parameter is required.
    * 
@@ -25,6 +25,10 @@ export class DescribeReportRecipientStatusRequest extends $dara.Model {
    */
   recipients?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
    * @example
    * 127608589417****
    */

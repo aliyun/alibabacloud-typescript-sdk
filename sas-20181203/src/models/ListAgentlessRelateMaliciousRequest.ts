@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentlessRelateMaliciousRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page for the paging query.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class ListAgentlessRelateMaliciousRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return per page in a paging query.
+   * The maximum number of entries to return per page for the paging query.
    * 
    * This parameter is required.
    * 
@@ -43,11 +43,19 @@ export class ListAgentlessRelateMaliciousRequest extends $dara.Model {
    * 20
    */
   pageSize?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The scenario for batch processing. Valid values:
-   * - same_file_md5: Same file MD5.
+   * The batch processing scenario. Valid values:
+   * - same_file_md5: Same file MD5 hash.
    * - default: Same alerting type. This is the default value.
    * 
    * @example

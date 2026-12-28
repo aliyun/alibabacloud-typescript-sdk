@@ -41,9 +41,18 @@ export class UpdateBaselineCheckWhiteRecordRequest extends $dara.Model {
   recordId?: number;
   /**
    * @remarks
-   * The list of UUIDs of the assets whose container names need to be removed from the whitelist.
+   * The UUIDs of the assets whose container names need to be removed from the whitelist.
    */
   removeContainerUuids?: string[];
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The data source. Valid values:
@@ -71,6 +80,7 @@ export class UpdateBaselineCheckWhiteRecordRequest extends $dara.Model {
       reason: 'Reason',
       recordId: 'RecordId',
       removeContainerUuids: 'RemoveContainerUuids',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       targetType: 'TargetType',
     };
@@ -83,6 +93,7 @@ export class UpdateBaselineCheckWhiteRecordRequest extends $dara.Model {
       reason: 'string',
       recordId: 'number',
       removeContainerUuids: { 'type': 'array', 'itemType': 'string' },
+      resourceDirectoryAccountId: 'number',
       source: 'string',
       targetType: 'string',
     };

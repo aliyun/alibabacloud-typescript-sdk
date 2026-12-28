@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVulTargetStatisticsResponseBodyTargetStatsTargets extends $dara.Model {
   /**
    * @remarks
-   * The type of configuration effect. Valid values:
+   * The configuration application type. Valid values:
    * 
-   * - **add**: The configuration takes effect on the server.
-   * - **del**: The configuration does not take effect on the server.
+   * - **add**: Applies to the server.
+   * - **del**: Does not apply to the server.
    * 
    * @example
    * add
@@ -16,7 +16,7 @@ export class DescribeVulTargetStatisticsResponseBodyTargetStatsTargets extends $
   flag?: string;
   /**
    * @remarks
-   * The group ID or UUID of the asset on which the configuration takes effect.
+   * The group ID or UUID of the asset to which the configuration applies.
    * 
    * @example
    * 0011ea53-738c-4bff-93be-ce6a1cc9****
@@ -26,8 +26,8 @@ export class DescribeVulTargetStatisticsResponseBodyTargetStatsTargets extends $
    * @remarks
    * The target type. Valid values:
    * 
-   * - **uuid**: asset.
-   * - **groupId**: server group.
+   * - **uuid**: asset
+   * - **groupId**: server group
    * 
    * @example
    * uuid
@@ -66,7 +66,7 @@ export class DescribeVulTargetStatisticsResponseBodyTargetStats extends $dara.Mo
   targets?: DescribeVulTargetStatisticsResponseBodyTargetStatsTargets[];
   /**
    * @remarks
-   * The total number of assets returned.
+   * The total number of queried assets.
    * 
    * @example
    * 1
@@ -74,7 +74,7 @@ export class DescribeVulTargetStatisticsResponseBodyTargetStats extends $dara.Mo
   totalCount?: number;
   /**
    * @remarks
-   * The number of servers on which the configuration takes effect.
+   * The number of servers to which the configuration applies.
    * 
    * @example
    * 1
@@ -82,12 +82,12 @@ export class DescribeVulTargetStatisticsResponseBodyTargetStats extends $dara.Mo
   uuidCount?: number;
   /**
    * @remarks
-   * The type of vulnerability to query. Valid values:
+   * The type of the vulnerability to query. Valid values:
    * 
-   * - cve: Linux software vulnerability
-   * - sys: Windows system vulnerability
+   * - cve: Linux vulnerability
+   * - sys: Windows vulnerability
    * - cms: Web-CMS vulnerability
-   * - emg: emergency vulnerability.
+   * - emg: Emergency vulnerability
    * 
    * @example
    * cve
@@ -126,7 +126,7 @@ export class DescribeVulTargetStatisticsResponseBodyTargetStats extends $dara.Mo
 export class DescribeVulTargetStatisticsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page when paging is used in a paged query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -134,7 +134,7 @@ export class DescribeVulTargetStatisticsResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries per page when paging is used in a paged query.
+   * The maximum number of entries returned per page in a paging query.
    * 
    * @example
    * 10
@@ -142,7 +142,7 @@ export class DescribeVulTargetStatisticsResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 23AD0BD2-8771-5647-819E-6BA51E212F80
@@ -150,7 +150,7 @@ export class DescribeVulTargetStatisticsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The statistics of vulnerability configurations.
+   * The statistical results of the vulnerability configurations.
    */
   targetStats?: DescribeVulTargetStatisticsResponseBodyTargetStats[];
   /**

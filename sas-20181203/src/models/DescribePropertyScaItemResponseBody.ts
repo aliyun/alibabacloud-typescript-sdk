@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePropertyScaItemResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of middleware Asset Fingerprints entries returned on the current page.
+   * The number of Asset Fingerprints middleware entries returned on the current page for the asset.
    * 
    * @example
    * 20
@@ -13,7 +13,7 @@ export class DescribePropertyScaItemResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The current page number during paging in a paged query.
+   * The page number of the current page returned in a paged query during paging.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class DescribePropertyScaItemResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of middleware Asset Fingerprints entries returned on each page during paging in a paged query.
+   * The number of Asset Fingerprints middleware entries returned on each page in a paged query during paging.
    * 
    * @example
    * 20
@@ -29,7 +29,7 @@ export class DescribePropertyScaItemResponseBodyPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of middleware Asset Fingerprints entries returned.
+   * The total number of Asset Fingerprints middleware entries returned for the asset.
    * 
    * @example
    * 27
@@ -137,7 +137,7 @@ export class DescribePropertyScaItemResponseBody extends $dara.Model {
   pageInfo?: DescribePropertyScaItemResponseBodyPageInfo;
   /**
    * @remarks
-   * The middleware Asset Fingerprints entries.
+   * The middleware information in Asset Fingerprints.
    */
   propertyItems?: DescribePropertyScaItemResponseBodyPropertyItems[];
   /**

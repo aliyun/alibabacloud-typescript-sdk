@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentlessTaskShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page returned for a paging query.
+   * The page number of the current page during paging in a paged query.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListAgentlessTaskShrinkRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The end timestamp.
+   * The timestamp of the end time.
    * 
    * @example
    * 1635575219000
@@ -48,7 +48,7 @@ export class ListAgentlessTaskShrinkRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The name of the instance.
+   * The instance name.
    * 
    * @example
    * oracle-win-001****
@@ -56,19 +56,27 @@ export class ListAgentlessTaskShrinkRequest extends $dara.Model {
   machineName?: string;
   /**
    * @remarks
-   * The maximum number of entries per page returned for a paging query.
+   * The maximum number of entries to return on each page during paging in a paged query.
    * 
    * @example
    * 20
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * Specifies whether to query the root task list. Valid values:
+   * Specifies whether to query root tasks. Valid values:
    * 
-   * - **true**: root task
-   * - **false**: subtask
+   * - **true**: root tasks
+   * - **false**: subtasks
    * 
    * @example
    * false
@@ -84,7 +92,7 @@ export class ListAgentlessTaskShrinkRequest extends $dara.Model {
   rootTaskId?: string;
   /**
    * @remarks
-   * The start timestamp.
+   * The timestamp of the start time.
    * 
    * @example
    * 1651290987000
@@ -92,9 +100,9 @@ export class ListAgentlessTaskShrinkRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * The scan status. Valid values:
+   * The detection status. Valid values:
    * 
-   * - **1**: scanning
+   * - **1**: detecting
    * - **2**: completed
    * - **3**: failed
    * - **4**: timed out
@@ -105,7 +113,7 @@ export class ListAgentlessTaskShrinkRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The name of the scan target.
+   * The name of the detection object.
    * 
    * @example
    * source-test-obj-0****
@@ -113,7 +121,7 @@ export class ListAgentlessTaskShrinkRequest extends $dara.Model {
   targetName?: string;
   /**
    * @remarks
-   * The object type of the scan target. Valid values:
+   * The object type of the scanned object. Valid values:
    * 
    * - **1**: snapshot 
    * - **2**: image
@@ -124,7 +132,7 @@ export class ListAgentlessTaskShrinkRequest extends $dara.Model {
   targetType?: number;
   /**
    * @remarks
-   * The ID of the root task. Specify this parameter to query the subtasks of a root task.
+   * The ID of the root task. This parameter is required if you query the subtasks under a root task.
    * 
    * @example
    * d7b2acf8d362742123e4a84e1bf8****
@@ -132,7 +140,7 @@ export class ListAgentlessTaskShrinkRequest extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The list of task IDs to return. You can specify up to 100 IDs. You must specify RootTask, and you cannot specify this parameter together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is specified, the intersection is returned.
+   * The list of task IDs to return. A maximum of 100 IDs can be specified. RootTask must be specified, and this parameter cannot be specified together with TaskId. If RootTask is set to true, root tasks are queried. If RootTask is set to false, subtasks are queried, and cross-root task queries are allowed. If RootTaskId is also specified, the intersection is returned.
    */
   taskIdListShrink?: string;
   /**

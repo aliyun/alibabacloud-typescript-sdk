@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeWebLockBindListRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page returned for a paging query. Pages start from 1. Default value: 1.
+   * The page number of the current page returned in a paging query. Pages start from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -14,8 +14,8 @@ export class DescribeWebLockBindListRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the request and response. Valid values:
-   * - **zh**: Chinese
-   * - **en**: English
+   * - **zh**: Chinese.
+   * - **en**: English.
    * 
    * @example
    * zh
@@ -23,7 +23,7 @@ export class DescribeWebLockBindListRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of entries to return on each page for a paging query. Default value: 20.
+   * The maximum number of entries to return on each page in a paging query. Default value: 20.
    * 
    * @example
    * 20
@@ -31,12 +31,20 @@ export class DescribeWebLockBindListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The fuzzy match keyword for the server, which can be the server name or IP address.
+   * The keyword used to fuzzy match servers. It can be the server name or IP address.
    * 
    * @example
    * 192.168.XX.XX
    */
   remark?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks

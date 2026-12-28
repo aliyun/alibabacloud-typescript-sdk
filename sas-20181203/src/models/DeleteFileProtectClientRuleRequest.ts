@@ -7,10 +7,13 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
    * @remarks
    * The alert notification level. Valid values:
    * 
-   * - 0: no alert
-   * - 1: reminder
-   * - 2: suspicious
-   * - 3: high-risk
+   * - 0: Does not generate an alert.
+   * 
+   * - 1: Reminder.
+   * 
+   * - 2: Suspicious.
+   * 
+   * - 3: High-risk.
    * 
    * @example
    * 0
@@ -38,21 +41,29 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
    * @remarks
    * The operating system type. Valid values:
    * 
-   * - **windows**: Windows
-   * - **linux**: Linux
+   * - **windows**: Windows.
+   * - **linux**: Linux.
    * 
    * @example
    * linux
    */
   platform?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The action to be performed by the policy. Valid values:
    * 
-   * - **monitor**: alert
-   * - **block**: block
-   * - **pass**: allow
+   * - **monitor**: Generates an alert.
+   * - **block**: Blocks the request.
+   * - **pass**: Allows the request.
    * 
    * @example
    * pass
@@ -60,7 +71,7 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
   ruleAction?: string;
   /**
    * @remarks
-   * The name of the rule.
+   * The name of the configuration rule.
    * 
    * @example
    * text-001
@@ -68,7 +79,7 @@ export class DeleteFileProtectClientRuleRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * Specifies whether to select all items.
+   * Specifies whether to select all.
    * 
    * This parameter is required.
    * 

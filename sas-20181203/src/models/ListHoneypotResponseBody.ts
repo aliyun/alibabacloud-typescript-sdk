@@ -61,7 +61,7 @@ export class ListHoneypotResponseBodyList extends $dara.Model {
   nodeId?: string;
   /**
    * @remarks
-   * The ID of the custom honeypot parameter.
+   * The ID of the custom parameter for the honeypot.
    * 
    * @example
    * a882e590-b87b-45a6-87b9-d0a3e5a0****
@@ -115,7 +115,7 @@ export class ListHoneypotResponseBodyList extends $dara.Model {
 export class ListHoneypotResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries on the current page.
+   * The number of entries returned on the current page.
    * 
    * @example
    * 2
@@ -123,7 +123,7 @@ export class ListHoneypotResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page when paging is used.
+   * The page number of the current page in paging queries.
    * 
    * @example
    * 1
@@ -131,7 +131,7 @@ export class ListHoneypotResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page when paging is used.
+   * The maximum number of entries to return on each page in paging queries.
    * 
    * @example
    * 20
@@ -175,7 +175,7 @@ export class ListHoneypotResponseBodyPageInfo extends $dara.Model {
 export class ListHoneypotResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result code. A value of **200** indicates success, and other values indicate failure. You can use this field to identify the cause of the failure.
+   * The status code. A value of **200** indicates success, whereas other values indicate failure. You can use this field to identify the cause of the failure.
    * 
    * @example
    * 200
@@ -196,7 +196,7 @@ export class ListHoneypotResponseBody extends $dara.Model {
   list?: ListHoneypotResponseBodyList[];
   /**
    * @remarks
-   * The error message.
+   * The detailed information about the error code.
    * 
    * @example
    * successful
@@ -217,9 +217,10 @@ export class ListHoneypotResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call is successful. Valid values:
-   * - **true**: The API call is successful.
-   * - **false**: The API call failed.
+   * Indicates whether the request is successful. Valid values:
+   * 
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true

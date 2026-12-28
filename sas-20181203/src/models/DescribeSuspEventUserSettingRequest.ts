@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSuspEventUserSettingRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request source. Set the value to **sas**.
+   * The request source identifier. Set the value to **sas**.
    * 
    * @example
    * sas
@@ -13,16 +13,24 @@ export class DescribeSuspEventUserSettingRequest extends $dara.Model {
   from?: string;
   /**
    * @remarks
-   * The ID. You do not need to specify this parameter.
+   * The ID. You do not need to specify this parameter when you initiate a request.
    * 
    * @example
    * 123
    */
   id?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The IP address of the request. You do not need to specify this parameter.
+   * The source IP address. You do not need to specify this parameter when you initiate a request.
    * 
    * @example
    * 127.0.XX.XX

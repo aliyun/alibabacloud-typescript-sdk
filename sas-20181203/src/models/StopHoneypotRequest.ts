@@ -6,7 +6,7 @@ export class StopHoneypotRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the honeypot.
-   * > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain the value.
+   * > You can call the [ListHoneypot](~~ListHoneypot~~) operation to obtain this value.
    * 
    * This parameter is required.
    * 
@@ -24,10 +24,20 @@ export class StopHoneypotRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud accounts).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       honeypotId: 'HoneypotId',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -35,6 +45,7 @@ export class StopHoneypotRequest extends $dara.Model {
     return {
       honeypotId: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

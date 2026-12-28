@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMappingMarkFields extends $dara.Model {
   /**
    * @remarks
-   * The description of the whitelist configuration for precise defense.
+   * The description of the whitelist handling for precise defense.
    * 
    * @example
    * test
@@ -13,9 +13,9 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   description?: string;
   /**
    * @remarks
-   * Specifies whether the value of the current whitelisted field can be modified. Valid values:
-   * - **CUSTOM**: modifiable
-   * - **SYSTEM**: not modifiable
+   * Indicates whether the value of the current whitelisted field can be modified. Valid values:
+   * - **CUSTOM**: Modifiable.
+   * - **SYSTEM**: Unmodifiable.
    * 
    * @example
    * CUSTOM
@@ -23,7 +23,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   fillType?: string;
   /**
    * @remarks
-   * The maximum length of the value for the whitelist configuration of precise defense.
+   * The maximum length of the input for the whitelist handling information for precise defense.
    * 
    * @example
    * 2048
@@ -31,7 +31,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   maxLength?: number;
   /**
    * @remarks
-   * The minimum length of the value for the whitelist configuration of precise defense.
+   * The minimum length of the input for the whitelist handling information for precise defense.
    * 
    * @example
    * 1024
@@ -39,7 +39,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   minLength?: number;
   /**
    * @remarks
-   * The name of the field that can be whitelisted for precise defense.
+   * The name of the field supported for whitelisting in precise defense.
    * 
    * @example
    * pid
@@ -47,9 +47,9 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   name?: string;
   /**
    * @remarks
-   * Specifies whether the parameter is required. Valid values:
-   * - **true**: required
-   * - **false**: not required
+   * Indicates whether the parameter is required. Valid values:
+   * - **true**: Required.
+   * - **false**: Optional.
    * 
    * @example
    * true
@@ -57,7 +57,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   required?: boolean;
   /**
    * @remarks
-   * The display name of the field to be whitelisted in the whitelist rule.
+   * The display name of the field to be whitelisted that can be configured in the whitelist rule.
    * 
    * @example
    * pid
@@ -65,7 +65,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   showName?: string;
   /**
    * @remarks
-   * The display name of the field that can be whitelisted for precise defense.
+   * The display name of the field supported for whitelisting in precise defense.
    * 
    * @example
    * 1791
@@ -73,7 +73,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   showValue?: string;
   /**
    * @remarks
-   * The value of the field that can be whitelisted for precise defense.
+   * The value of the field supported for whitelisting in precise defense.
    * 
    * @example
    * 1791
@@ -119,7 +119,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
 export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkField extends $dara.Model {
   /**
    * @remarks
-   * The name of the field to be whitelisted in the configured whitelist rule.
+   * The alias of the field to be whitelisted in the configured whitelist rule.
    * 
    * @example
    * file path
@@ -136,11 +136,11 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   /**
    * @remarks
    * The wildcard in the configured whitelist rule. Valid values:
-   * - **contains**: contains
-   * - **notContains**: does not contain
-   * - **regex**: regular expression
-   * - **strEqual**: equals
-   * - **strNotEqual**: does not equal
+   * - **contains**: Contains.
+   * - **notContains**: Does not contain.
+   * - **regex**: Regular expression.
+   * - **strEqual**: Equal to.
+   * - **strNotEqual**: Not equal to.
    * 
    * @example
    * contains
@@ -156,7 +156,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   markMisValue?: string;
   /**
    * @remarks
-   * The specific operations supported for adding to the whitelist.
+   * The information about the specific operations supported for adding to the whitelist.
    */
   supportedMisType?: string[];
   /**
@@ -204,7 +204,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
 export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkFieldsSource extends $dara.Model {
   /**
    * @remarks
-   * The name of the field to be whitelisted in the whitelist rule.
+   * The alias of the field to be whitelisted that can be configured in the whitelist rule.
    * 
    * @example
    * file path
@@ -212,7 +212,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   filedAliasName?: string;
   /**
    * @remarks
-   * The field to be whitelisted in the whitelist rule.
+   * The field to be whitelisted that can be configured in the whitelist rule.
    * 
    * @example
    * gmtModified
@@ -228,7 +228,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   markMisValue?: string;
   /**
    * @remarks
-   * The specific operations supported for adding to the whitelist.
+   * The information about the specific operations supported for adding to the whitelist.
    */
   supportedMisType?: string[];
   static names(): { [key: string]: string } {
@@ -264,37 +264,37 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
 export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponse extends $dara.Model {
   /**
    * @remarks
-   * The list of whitelist configurations for precise defense.
+   * The list of whitelist handling information for precise defense.
    */
   mappingMarkFields?: DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMappingMarkFields[];
   /**
    * @remarks
-   * The list of configurations for the **advance_mark_mis_info** operation.
+   * The list of configuration information when the handling method is **advance_mark_mis_info**.
    */
   markField?: DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkField[];
   /**
    * @remarks
-   * The list of available configuration types for the whitelist operation.
+   * The list of configuration types available for the whitelist operation.
    */
   markFieldsSource?: DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponseMarkFieldsSource[];
   /**
    * @remarks
-   * The operation for handling the alert. Valid values:
+   * The handling method for the alert. Valid values:
    * 
-   * - **block_ip**: block
-   * - **advance_mark_mis_info**: add to whitelist
-   * - **ignore**: ignore
-   * - **manual_handled**: manually handled
-   * - **kill_process**: terminate process
-   * - **cleanup**: deep scan and remove
-   * - **kill_and_quara**: virus scan and removal
-   * - **disable_malicious_defense**: disable malicious behavior defense
-   * - **client_problem_check**: troubleshoot
-   * - **quara**: quarantine
-   * - **defense_mark_mis_info**: defend without notification
-   * - **rm_defense_mark_mis_info**: enable message notification
-   * - **rm_mark_mis_info**: remove from whitelist
-   * - **cancle_manual**: cancel manual handling
+   * - **block_ip**: Block.
+   * - **advance_mark_mis_info**: Add to whitelist.
+   * - **ignore**: Ignore.
+   * - **manual_handled**: Manually handled.
+   * - **kill_process**: Terminate process.
+   * - **cleanup**: Deep scan and remove.
+   * - **kill_and_quara**: Scan and remove viruses.
+   * - **disable_malicious_defense**: Disable malicious behavior defense.
+   * - **client_problem_check**: Troubleshoot.
+   * - **quara**: Quarantine.
+   * - **defense_mark_mis_info**: Defend only without notification.
+   * - **rm_defense_mark_mis_info**: Enable message notification.
+   * - **rm_mark_mis_info**: Remove from whitelist.
+   * - **cancle_manual**: Cancel manual handling.
    * 
    * @example
    * advance_mark_mis_info
@@ -302,7 +302,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   operationCode?: string;
   /**
    * @remarks
-   * The configuration of the sub-operation for handling the alert event.
+   * The configuration of the sub-operation for the alert event handling method.
    * 
    * > This parameter is required only when the value of **OperationCode** is **kill_and_quara** or **block_ip**. If **OperationCode** is set to other values, this parameter can be left empty.
    * 
@@ -312,10 +312,10 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
   operationParams?: string;
   /**
    * @remarks
-   * Specifies whether the current edition of Security Center allows you to handle this alert. Valid values:
+   * Indicates whether the current edition of Security Center supports handling this alert. Valid values:
    * 
-   * - **true**: allowed
-   * - **false**: not allowed
+   * - **true**: Supported.
+   * - **false**: Not supported.
    * 
    * @example
    * false
@@ -364,7 +364,7 @@ export class DescribeSecurityEventOperationsResponseBodySecurityEventOperationsR
 export class DescribeSecurityEventOperationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID. Alibaba Cloud generates a unique identifier for each request to help troubleshoot and locate issues.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
    * 
    * @example
    * B7A2000F-497E-5DA0-B14D-615CD410DD7E
@@ -372,7 +372,7 @@ export class DescribeSecurityEventOperationsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of details about the operations for handling the alert event.
+   * The detailed list of operations available for handling alert events.
    */
   securityEventOperationsResponse?: DescribeSecurityEventOperationsResponseBodySecurityEventOperationsResponse[];
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListVirusScanMachineRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number for a paging query.
+   * The page number of the current page for paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListVirusScanMachineRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries per page for a paging query.
+   * The number of entries to display on the current page for paging in a paged query.
    * 
    * This parameter is required.
    * 
@@ -32,6 +32,10 @@ export class ListVirusScanMachineRequest extends $dara.Model {
    */
   remark?: string;
   /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
    * @example
    * 127608589417****
    */

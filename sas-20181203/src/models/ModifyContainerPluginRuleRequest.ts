@@ -16,13 +16,21 @@ export class ModifyContainerPluginRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The action mode of the rule. Valid values:
-   * - **1**: alert
-   * - **2**: block
+   * - **1**: Alert
+   * - **2**: Block
    * 
    * @example
    * 1
    */
   mode?: number;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
@@ -46,8 +54,8 @@ export class ModifyContainerPluginRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The rule type. Valid values:
-   * - **0**: custom
-   * - **1**: built-in
+   * - **0**: Custom
+   * - **1**: Built-in
    * 
    * @example
    * 0

@@ -14,15 +14,26 @@ export class UnMarkMonitorAccountsRequest extends $dara.Model {
    * 125267953644XXXX,125807832682XXXX
    */
   accountIds?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       accountIds: 'AccountIds',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       accountIds: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

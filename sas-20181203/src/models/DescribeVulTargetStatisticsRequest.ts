@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVulTargetStatisticsRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of vulnerability to query. Valid values:
+   * The type of the vulnerability to query. Valid values:
    * 
-   * - **cve**: Linux software vulnerability
-   * - **sys**: Windows system vulnerability
+   * - **cve**: Linux vulnerability
+   * - **sys**: Windows vulnerability
    * - **cms**: Web-CMS vulnerability
-   * - **emg**: emergency vulnerability.
+   * - **emg**: Emergency vulnerability
    * 
    * @example
    * cve

@@ -3,12 +3,20 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeSimilarEventScenariosRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the member account in the resource directory, which is an Alibaba Cloud account.
+   * >You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   resourceOwnerId?: number;
   /**
    * @remarks
    * The ID of the alert event.
-   * > You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to obtain this parameter.
+   * >You can call the [DescribeSuspEvents](~~DescribeSuspEvents~~) operation to retrieve this parameter.
    * 
    * This parameter is required.
    * 

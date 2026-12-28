@@ -4,14 +4,18 @@ import * as $dara from '@darabonba/typescript';
 
 export class DeleteAutoTagRulesRequest extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the member accounts (Alibaba Cloud accounts) in the resource folder.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter.
+   * 
    * @example
    * 127608589417****
    */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The rule IDs. Separate multiple IDs with commas (,).
-   * > You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to obtain the value of this parameter.
+   * The IDs of the rules. Separate multiple IDs with commas.
+   * > You can call the [ListAutoTagRules](~~ListAutoTagRules~~) operation to query the IDs.
    * 
    * This parameter is required.
    * 

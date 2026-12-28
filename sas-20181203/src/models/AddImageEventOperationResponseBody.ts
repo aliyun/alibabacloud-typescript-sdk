@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddImageEventOperationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The rule conditions in JSON format. Valid keys:
+   * The rule conditions. The value is in JSON format. Valid keys:
    * - **condition**: The matching condition.
    * - **type**: The matching type.
    * - **value**: The matching value.
@@ -16,7 +16,7 @@ export class AddImageEventOperationResponseBodyData extends $dara.Model {
   conditions?: string;
   /**
    * @remarks
-   * The alert item keyword.
+   * The keyword of the alert item.
    * 
    * @example
    * PEM
@@ -24,7 +24,7 @@ export class AddImageEventOperationResponseBodyData extends $dara.Model {
   eventKey?: string;
   /**
    * @remarks
-   * The alert item name.
+   * The name of the alert item.
    * 
    * @example
    * PEM
@@ -32,8 +32,8 @@ export class AddImageEventOperationResponseBodyData extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The alerting type. Valid values:
-   * - **sensitiveFile**: Sensitive files.
+   * The Alarm Metric for alerting. Valid values:
+   * - **sensitiveFile**: Sensitive file.
    * 
    * @example
    * sensitiveFile
@@ -58,7 +58,7 @@ export class AddImageEventOperationResponseBodyData extends $dara.Model {
   operationCode?: string;
   /**
    * @remarks
-   * The rule scope in JSON format. Valid keys:
+   * The rule scope. The value is in JSON format. Valid keys:
    * - **type**: The scope type.
    * - **value**: The scope value.
    * 
@@ -131,7 +131,7 @@ export class AddImageEventOperationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the API call was successful. Valid values:
+   * Specifies whether the API call was successful. Valid values:
    * 
    * - **true**: The API call was successful.
    * - **false**: The API call failed.

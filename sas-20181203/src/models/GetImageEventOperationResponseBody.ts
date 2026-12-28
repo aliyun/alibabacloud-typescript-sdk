@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetImageEventOperationResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The rule conditions in JSON format. Valid keys:
+   * The rule conditions. The value is in JSON format. Valid keys:
    * - **condition**: The matching condition.
    * - **type**: The matching type.
    * - **value**: The matching value.
@@ -16,7 +16,7 @@ export class GetImageEventOperationResponseBodyData extends $dara.Model {
   conditions?: string;
   /**
    * @remarks
-   * The keyword of the alert metric.
+   * The keyword of the alert item.
    * 
    * @example
    * PEM
@@ -24,7 +24,7 @@ export class GetImageEventOperationResponseBodyData extends $dara.Model {
   eventKey?: string;
   /**
    * @remarks
-   * The name of the alert metric.
+   * The name of the alert item.
    * 
    * @example
    * PEM
@@ -32,7 +32,7 @@ export class GetImageEventOperationResponseBodyData extends $dara.Model {
   eventName?: string;
   /**
    * @remarks
-   * The alerting type. Valid values:
+   * The Alarm Metric for alerting. Valid values:
    * - **sensitiveFile**: Sensitive file.
    * 
    * @example
@@ -66,7 +66,7 @@ export class GetImageEventOperationResponseBodyData extends $dara.Model {
   operationCode?: string;
   /**
    * @remarks
-   * The rule scope in JSON format. Valid keys:
+   * The rule scope. The value is in JSON format. Valid keys:
    * - **type**: The scope type.
    * - **value**: The scope value.
    * 
@@ -124,7 +124,7 @@ export class GetImageEventOperationResponseBodyData extends $dara.Model {
 export class GetImageEventOperationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned by the API request.
+   * The status code returned by the request.
    * 
    * @example
    * 200
@@ -137,7 +137,7 @@ export class GetImageEventOperationResponseBody extends $dara.Model {
   data?: GetImageEventOperationResponseBodyData;
   /**
    * @remarks
-   * The message returned by the API request.
+   * The message returned by the request.
    * 
    * @example
    * successful
@@ -153,9 +153,9 @@ export class GetImageEventOperationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status of the query result. Valid values:
-   * - **true**: Success.
-   * - **false**: Failure.
+   * Indicates whether the request was successful. Valid values:
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true
