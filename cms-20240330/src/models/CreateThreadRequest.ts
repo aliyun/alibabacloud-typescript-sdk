@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateThreadRequestVariables extends $dara.Model {
   /**
    * @remarks
-   * The Simple Log Service project name.
+   * The name of the Simple Log Service project.
    * 
    * @example
    * project
@@ -13,7 +13,7 @@ export class CreateThreadRequestVariables extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * The workspace name.
+   * The name of the workspace.
    * 
    * @example
    * workspace
@@ -53,7 +53,7 @@ export class CreateThreadRequest extends $dara.Model {
   attributes?: { [key: string]: string };
   /**
    * @remarks
-   * The session title.
+   * The title of the session.
    * 
    * @example
    * test
@@ -61,7 +61,7 @@ export class CreateThreadRequest extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The session properties.
+   * The session attributes.
    */
   variables?: CreateThreadRequestVariables;
   static names(): { [key: string]: string } {

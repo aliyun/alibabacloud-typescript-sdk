@@ -21,7 +21,7 @@ export class ListTagKeysRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The paging token for the paged query. Leave this parameter empty for the first query. To query the next page, use the nextToken returned in the previous response and keep resourceType and category unchanged.
+   * The paging token for the paged query. Leave this parameter empty for the first request. To retrieve the next page, use the nextToken value returned in the previous response and keep the resourceType and category parameters unchanged.
    * 
    * @example
    * EzhdgqfM8RY7YIWqz_QZPmOIrdL3HEFmi7DV-h9EaY6z2P0iR2yRttsAJUpvlLne

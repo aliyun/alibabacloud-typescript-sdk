@@ -66,7 +66,7 @@ export class DescribeIntranetRegionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the region query is successful. A value of `true` indicates success, and `false` indicates failure.
+   * Indicates whether the region query was successful. `true` indicates success, and `false` indicates failure.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

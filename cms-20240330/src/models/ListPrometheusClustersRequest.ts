@@ -67,7 +67,7 @@ export class ListPrometheusClustersRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The name of the instance. Partial matching is supported.
+   * The name of the instance. Partial match is supported.
    * 
    * @example
    * name1

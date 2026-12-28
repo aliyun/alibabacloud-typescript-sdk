@@ -10,15 +10,15 @@ import { MergeWebhook } from "./MergeWebhook";
 export class SyncNotifyTargetFromV1ManuallyResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The contact group conflicts detected during this synchronization. The key is the contact group identifier `identifier`, and the value is the list of conflict records for the identifier.
+   * The contact group conflicts detected during this synchronization. The key is the contact group identifier, and the value is the list of conflict records for that identifier.
    * 
    * @example
-   * {"group1":[{"identifier":"group1","name":"O&M contact group","source":"OBS"},{"identifier":"group1","name":"group1","source":"CMS"}]}
+   * {"group1":[{"identifier":"group1","name":"Operations Contact Group","source":"OBS"},{"identifier":"group1","name":"group1","source":"CMS"}]}
    */
   conflictContactGroups?: { [key: string]: MergeContactGroup[] };
   /**
    * @remarks
-   * The contact conflicts detected during this synchronization. The key is the contact identifier `identifier`, and the value is the list of conflict records for the identifier.
+   * The contact conflicts detected during this synchronization. The key is the contact identifier, and the value is the list of conflict records for that identifier.
    * 
    * @example
    * {"contact1":[{"identifier":"contact1","name":"John ARMS","source":"ARMS"},{"identifier":"contact1","name":"John SLS","source":"SLS"}]}
@@ -26,7 +26,7 @@ export class SyncNotifyTargetFromV1ManuallyResponseBodyData extends $dara.Model 
   conflictContacts?: { [key: string]: MergeContact[] };
   /**
    * @remarks
-   * The identifier conflicts of duty schedules. The key is the duty schedule identifier `identifier`, and the value is the list of source schedules that share the same identifier with existing schedules in CloudMonitor 2.0.
+   * The identifier conflicts of duty schedules. The key is the duty schedule identifier, and the value is the list of source schedules that share the same identifier with existing schedules in CloudMonitor 2.0.
    * 
    * @example
    * {"ops-oncall":[{"identifier":"ops-oncall","name":"ops-oncall","source":"CMS"}]}
@@ -34,7 +34,7 @@ export class SyncNotifyTargetFromV1ManuallyResponseBodyData extends $dara.Model 
   conflictDuties?: { [key: string]: MergeOncallSchedule[] };
   /**
    * @remarks
-   * The notification robot conflicts detected during this synchronization. The key is the configuration identifier `identifier`, and the value is the list of conflict-related records for the identifier.
+   * The notification robot conflicts detected during this synchronization. The key is the configuration identifier, and the value is the list of conflict-related records for that identifier.
    * 
    * @example
    * {"robot-demo-1":[{"identifier":"robot-demo-1","name":"Cloud monitoring alert robot","source":"OBS"},{"identifier":"robot-demo-1","name":"ARMS alert robot","source":"ARMS"}]}
@@ -42,7 +42,7 @@ export class SyncNotifyTargetFromV1ManuallyResponseBodyData extends $dara.Model 
   conflictRobots?: { [key: string]: MergeRobot[] };
   /**
    * @remarks
-   * The custom webhook conflicts detected during this synchronization. The key is the configuration identifier `identifier`, and the value is the list of conflict-related records for the identifier.
+   * The custom webhook conflicts detected during this synchronization. The key is the configuration identifier, and the value is the list of conflict-related records for that identifier.
    * 
    * @example
    * {"webhook1":[{"identifier":"webhook1","name":"Cloud monitoring alert callback","source":"OBS"},{"identifier":"webhook1","name":"ARMS alert callback","source":"ARMS"}]}

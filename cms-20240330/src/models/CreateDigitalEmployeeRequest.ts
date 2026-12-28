@@ -8,7 +8,7 @@ import { AutoPassPolicy } from "./AutoPassPolicy";
 export class CreateDigitalEmployeeRequestKnowledgesBailian extends $dara.Model {
   /**
    * @remarks
-   * The properties of the knowledge base.
+   * The attributes of the knowledge base.
    * 
    * @example
    * test
@@ -16,7 +16,7 @@ export class CreateDigitalEmployeeRequestKnowledgesBailian extends $dara.Model {
   attributes?: string;
   /**
    * @remarks
-   * The ID of the Bailian index.
+   * The ID of the Model Studio index.
    * 
    * @example
    * index-xxxx
@@ -24,7 +24,7 @@ export class CreateDigitalEmployeeRequestKnowledgesBailian extends $dara.Model {
   indexId?: string;
   /**
    * @remarks
-   * The region of the Bailian knowledge base.
+   * The region of the Model Studio knowledge base.
    * 
    * @example
    * cn-beijing
@@ -32,7 +32,7 @@ export class CreateDigitalEmployeeRequestKnowledgesBailian extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The ID of the Bailian workspace.
+   * The ID of the Model Studio workspace.
    * 
    * @example
    * llm-xxxxx
@@ -68,12 +68,12 @@ export class CreateDigitalEmployeeRequestKnowledgesBailian extends $dara.Model {
 export class CreateDigitalEmployeeRequestKnowledges extends $dara.Model {
   /**
    * @remarks
-   * The list of Bailian knowledge bases.
+   * The list of Model Studio knowledge bases.
    */
   bailian?: CreateDigitalEmployeeRequestKnowledgesBailian[];
   /**
    * @remarks
-   * The list of Standard Operating Procedure (SOP) knowledge bases.
+   * The list of SOP knowledge bases.
    */
   sop?: { [key: string]: any }[];
   static names(): { [key: string]: string } {
@@ -108,17 +108,17 @@ export class CreateDigitalEmployeeRequestKnowledges extends $dara.Model {
 export class CreateDigitalEmployeeRequestSandboxNetworkPolicy extends $dara.Model {
   /**
    * @remarks
-   * 允许访问的 CIDR 或 IP 列表，最多 50 个。
+   * The list of allowed CIDR blocks or IP addresses. A maximum of 50 entries are supported.
    */
   allowCidrs?: string[];
   /**
    * @remarks
-   * 允许访问的 FQDN 列表，最多 50 个。
+   * The list of allowed FQDNs. A maximum of 50 FQDNs are supported.
    */
   allowFqdns?: string[];
   /**
    * @remarks
-   * 是否启用沙箱网络 ACL。
+   * Specifies whether to enable the sandbox network ACL.
    * 
    * @example
    * false
@@ -158,7 +158,7 @@ export class CreateDigitalEmployeeRequestSandboxNetworkPolicy extends $dara.Mode
 export class CreateDigitalEmployeeRequestToolPolicyAliyunStatements extends $dara.Model {
   /**
    * @remarks
-   * Aliyun OpenAPI Action 列表，格式为 product:ApiName、product:Prefix* 或 product:*。
+   * The list of Alibaba Cloud OpenAPI actions. The format is product:ApiName, product:Prefix*, or product:*.
    * 
    * @example
    * ["log:GetProject","log:CreateDashboard"]
@@ -166,7 +166,7 @@ export class CreateDigitalEmployeeRequestToolPolicyAliyunStatements extends $dar
   actions?: string[];
   /**
    * @remarks
-   * 本条语句对应的 Aliyun OpenAPI API 版本。
+   * The Alibaba Cloud OpenAPI version corresponding to this statement.
    * 
    * @example
    * 2020-12-30
@@ -176,7 +176,7 @@ export class CreateDigitalEmployeeRequestToolPolicyAliyunStatements extends $dar
   apiVersion?: string;
   /**
    * @remarks
-   * 命中该 API 后的执行策略。
+   * The execution policy after the API is matched.
    * 
    * @example
    * user_ack
@@ -184,7 +184,7 @@ export class CreateDigitalEmployeeRequestToolPolicyAliyunStatements extends $dar
   decision?: string;
   /**
    * @remarks
-   * 本条语句对应的 Aliyun OpenAPI 产品名。
+   * The Alibaba Cloud OpenAPI product name corresponding to this statement.
    * 
    * @example
    * Sls
@@ -223,7 +223,7 @@ export class CreateDigitalEmployeeRequestToolPolicyAliyunStatements extends $dar
 export class CreateDigitalEmployeeRequestToolPolicyAliyun extends $dara.Model {
   /**
    * @remarks
-   * 自动放行策略。条目为 RAM Action 字符串，格式为 product:ApiName、product:Prefix* 或 product:*。命中则自动放行，不走人工确认。为空或不配置时内置只读（Get*、List*、Describe*）自动放行；未命中一律走人工确认（HIL）。
+   * The auto-pass policy. Entries are RAM action strings in the format of product:ApiName, product:Prefix*, or product:*. Matched operations are automatically allowed without manual confirmation. If this parameter is empty or not configured, built-in read-only actions (Get*, List*, and Describe*) are automatically allowed. Unmatched operations require human-in-the-loop (HIL) confirmation.
    * 
    * @example
    * ["log:Get*","log:List*"]
@@ -231,7 +231,7 @@ export class CreateDigitalEmployeeRequestToolPolicyAliyun extends $dara.Model {
   autoPassPolicy?: string[];
   /**
    * @remarks
-   * 显式拒绝策略，优先级最高。条目为 RAM Action 字符串，格式为 product:ApiName、product:Prefix* 或 product:*。为空或不配置时不主动拒绝任何操作。STAROps 命中直接拒绝；Pop 侧再做二次兜底。
+   * The explicit deny policy, which has the highest priority. Entries are RAM action strings in the format of product:ApiName, product:Prefix*, or product:*. If this parameter is empty or not configured, no operations are actively denied. STAROps directly denies matched operations, and the POP side performs a secondary fallback check.
    * 
    * @example
    * ["ecs:RunCommand","ecs:Delete*"]
@@ -239,7 +239,7 @@ export class CreateDigitalEmployeeRequestToolPolicyAliyun extends $dara.Model {
   denyPolicy?: string[];
   /**
    * @remarks
-   * 是否启用 Aliyun MCP 工具策略。缺省为启用，仅显式设置为 false 时关闭。
+   * Specifies whether to enable the Alibaba Cloud MCP tool policy. Default value: true. The policy is disabled only when explicitly set to false.
    * 
    * @example
    * true
@@ -247,7 +247,7 @@ export class CreateDigitalEmployeeRequestToolPolicyAliyun extends $dara.Model {
   enable?: boolean;
   /**
    * @remarks
-   * 已废弃，请改用 denyPolicy 与 autoPassPolicy。过渡期仍会回读。 原说明：Aliyun OpenAPI 工具策略语句列表。
+   * **[Deprecated]** Use denyPolicy and autoPassPolicy instead. This field is still read during the transition period. Original description: The list of Alibaba Cloud OpenAPI tool policy statements.
    * 
    * @example
    * [{"decision":"user_ack","product":"Sls","apiVersion":"2020-12-30","actions":["log:GetProject","log:CreateDashboard"]}]
@@ -294,7 +294,7 @@ export class CreateDigitalEmployeeRequestToolPolicyAliyun extends $dara.Model {
 export class CreateDigitalEmployeeRequestToolPolicyGlobal extends $dara.Model {
   /**
    * @remarks
-   * 自动放行规则列表。每项对应 SessionApprovalOptions 的一个选择：version 必填，fullCommand 与 commandPrefix 必须且只能选择一个；commandPrefix 仅包含一个选中的命令前缀。
+   * The auto-pass policy for tool operations.
    * 
    * @example
    * [{"version":"v1.0.0","fullCommand":"starops tool list"},{"version":"v1.0.0","commandPrefix":["starops sls"]}]
@@ -327,7 +327,7 @@ export class CreateDigitalEmployeeRequestToolPolicyGlobal extends $dara.Model {
 export class CreateDigitalEmployeeRequestToolPolicy extends $dara.Model {
   /**
    * @remarks
-   * Aliyun MCP 工具调用安全策略配置。
+   * The security policy configuration for Alibaba Cloud MCP tool invocation.
    * 
    * @example
    * {"enable":true,"denyPolicy":["ecs:RunCommand","ecs:Delete*"],"autoPassPolicy":["log:Get*","log:List*"],"statements":[{"decision":"user_ack","product":"Sls","apiVersion":"2020-12-30","actions":["log:GetProject","log:CreateDashboard"]}]}
@@ -335,12 +335,12 @@ export class CreateDigitalEmployeeRequestToolPolicy extends $dara.Model {
   aliyun?: CreateDigitalEmployeeRequestToolPolicyAliyun;
   /**
    * @remarks
-   * 数字员工全局工具自动放行策略配置。
+   * The global auto-pass configuration for tool invocation.
    */
   global?: CreateDigitalEmployeeRequestToolPolicyGlobal;
   /**
    * @remarks
-   * 完整的 Hook 配置列表，按数组顺序加载和执行；每个 Hook 配置一个处理器和一个事件，仅启用且匹配 scope、event 和工具名称时执行。同名 Hook 独立执行。空数组表示不加载数字员工 Hook。
+   * The hook configuration.
    */
   hooks?: Hook[];
   static names(): { [key: string]: string } {
@@ -378,6 +378,13 @@ export class CreateDigitalEmployeeRequestToolPolicy extends $dara.Model {
 }
 
 export class CreateDigitalEmployeeRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The attributes.
+   * 
+   * @example
+   * {"findingsEnabled":"true"}
+   */
   attributes?: { [key: string]: string };
   /**
    * @remarks
@@ -428,7 +435,7 @@ export class CreateDigitalEmployeeRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The Alibaba Cloud Resource Name (ARN) of the RAM role.
+   * The ARN of the role.
    * 
    * This parameter is required.
    * 
@@ -438,7 +445,7 @@ export class CreateDigitalEmployeeRequest extends $dara.Model {
   roleArn?: string;
   /**
    * @remarks
-   * 数字员工沙箱网络 ACL 策略配置。
+   * The sandbox network ACL policy configuration for the digital employee.
    * 
    * @example
    * {"allowFqdns":["api.example.com"],"allowCidrs":["1.2.3.0/24","8.8.8.8"],"enableAcl":false}
@@ -451,7 +458,7 @@ export class CreateDigitalEmployeeRequest extends $dara.Model {
   tags?: Tag[];
   /**
    * @remarks
-   * 数字员工工具调用安全策略配置。
+   * The security policy configuration for digital employee tool invocation.
    * 
    * @example
    * {"aliyun":{"enable":true,"denyPolicy":["ecs:RunCommand","ecs:Delete*"],"autoPassPolicy":["log:Get*","log:List*"],"statements":[{"decision":"user_ack","product":"Sls","apiVersion":"2020-12-30","actions":["log:GetProject","log:CreateDashboard"]}]}}

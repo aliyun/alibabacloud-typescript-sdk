@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVswitchForIntranetSyntheticResponseBodyVswitches extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the zone where the vSwitch resides supports internal network probing. A value of `true` indicates that internal network probing is supported, and a value of `false` indicates that internal network probing is not supported.
+   * Indicates whether the zone where the vSwitch resides supports internal network probing. A value of `true` indicates that internal network probing is supported. A value of `false` indicates that internal network probing is not supported.
    */
   available?: boolean;
   /**
@@ -26,7 +26,7 @@ export class DescribeVswitchForIntranetSyntheticResponseBodyVswitches extends $d
   vswitchName?: string;
   /**
    * @remarks
-   * The ID of the zone where the vSwitch resides.
+   * The zone ID of the vSwitch.
    * 
    * @example
    * cn-hangzhou-d
@@ -70,7 +70,7 @@ export class DescribeVswitchForIntranetSyntheticResponseBody extends $dara.Model
   message?: string;
   /**
    * @remarks
-   * The page number of the query result. If `queryAll=true` and pagination information is returned, the value is 1.
+   * The page number of the query result. When `queryAll=true` and pagination information is returned, this value is 1.
    * 
    * @example
    * 1
@@ -78,7 +78,7 @@ export class DescribeVswitchForIntranetSyntheticResponseBody extends $dara.Model
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page in a paged query. If `queryAll=true`, this value indicates the number of vSwitches returned in the current request.
+   * The number of entries per page in a paged query. When `queryAll=true`, this value is the number of vSwitches returned in the current response.
    * 
    * @example
    * 10
@@ -99,7 +99,7 @@ export class DescribeVswitchForIntranetSyntheticResponseBody extends $dara.Model
   success?: boolean;
   /**
    * @remarks
-   * The total number of vSwitches that meet the query conditions. If `queryAll=true`, this value indicates the number of vSwitches returned in the current request.
+   * The total number of vSwitches that meet the query conditions. When `queryAll=true`, this value is the number of vSwitches returned in the current response.
    * 
    * @example
    * 1
@@ -107,7 +107,7 @@ export class DescribeVswitchForIntranetSyntheticResponseBody extends $dara.Model
   totalCount?: number;
   /**
    * @remarks
-   * The list of vSwitches that meet the query conditions. Each item includes the vSwitch ID, name, zone, and internal network probing availability status.
+   * The list of vSwitches that meet the query conditions. Each item includes the vSwitch ID, name, zone, and availability status for internal network probing.
    */
   vswitches?: DescribeVswitchForIntranetSyntheticResponseBodyVswitches[];
   static names(): { [key: string]: string } {

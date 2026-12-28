@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ProxyApiForMemberAccountRequest extends $dara.Model {
   /**
    * @remarks
-   * The request parameters passed to the proxied API. The request body uses a JSON object. The fields depend on the API specified by proxyApi.
+   * The request parameters passed to the proxied API. The request body is a JSON object, and its fields depend on the API specified by proxyApi.
    * 
    * @example
    * {"MaxResults":10}

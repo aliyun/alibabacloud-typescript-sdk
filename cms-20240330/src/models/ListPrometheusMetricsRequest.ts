@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPrometheusMetricsRequest extends $dara.Model {
   /**
    * @remarks
-   * The language. Default value: zh. Valid values: zh, en.
+   * The locale. Default value: zh. Valid values: zh, en.
    * 
    * @example
    * zh
@@ -13,7 +13,7 @@ export class ListPrometheusMetricsRequest extends $dara.Model {
   aliyunLang?: string;
   /**
    * @remarks
-   * The end time, in seconds. Default value: the current time. Limit: endTime - startTime <= 10 minutes.
+   * The end time in seconds. Default value: the current time. Limit: endTime - startTime <= 10 minutes.
    * 
    * @example
    * 1737685396
@@ -40,7 +40,7 @@ export class ListPrometheusMetricsRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The start time, in seconds. Default value: 10 minutes before the end time.
+   * The start time in seconds. Default value: 10 minutes before the end time.
    * 
    * @example
    * 1737685096

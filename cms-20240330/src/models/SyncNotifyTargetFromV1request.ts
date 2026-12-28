@@ -6,7 +6,7 @@ export class SyncNotifyTargetFromV1Request extends $dara.Model {
   /**
    * @remarks
    * The merge strategy used when synchronizing notification recipients. Valid values:
-   * - `MERGE_BY_ID`: Merges by identifier. Webhooks are merged by a combination of identifier and type.
+   * - `MERGE_BY_ID`: Merges by ID. Webhooks are merged by a combination of ID and type.
    * - `MERGE_BY_NAME`: Merges by the preceding rules first, and then by name.
    * 
    * Default value: `MERGE_BY_ID`.

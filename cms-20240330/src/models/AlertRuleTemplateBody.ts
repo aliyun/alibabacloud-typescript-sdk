@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import { Tag } from "./Tag";
 
 
 export class AlertRuleTemplateBody extends $dara.Model {
@@ -19,6 +20,14 @@ export class AlertRuleTemplateBody extends $dara.Model {
    * {"env":"prod"}
    */
   labels?: string;
+  /**
+   * @remarks
+   * 仅自定义 v2 模板支持。创建时可指定资源组，须通过前置鉴权确认；省略时由前置检查确定。更新已有模板时仅允许省略或传入原资源组，迁移资源组请使用 ChangeResourceGroup。不能通过 labels 设置或修改资源组。
+   * 
+   * @example
+   * rg-example
+   */
+  resourceGroupId?: string;
   /**
    * @remarks
    * 规则配置，v2 wire JSON 对象字符串，顶层必须包含 datasourceConfig
@@ -53,6 +62,14 @@ export class AlertRuleTemplateBody extends $dara.Model {
   status?: number;
   /**
    * @remarks
+   * 仅自定义 v2 模板支持。省略时不额外替换用户标签；空数组清空用户标签；非空数组替换整个用户标签集合。与 labels 同键不同值时返回参数错误。最多 20 个标签，key/value 最长 64 个字符；key 不得为空、重复、以 _ 开头或为 acs:rm:rgId。内部标签与资源组字段不作为用户标签返回。
+   * 
+   * @example
+   * [{"key":"env","value":"prod"}]
+   */
+  tags?: Tag[];
+  /**
+   * @remarks
    * 模板名称
    * 
    * @example
@@ -63,10 +80,12 @@ export class AlertRuleTemplateBody extends $dara.Model {
     return {
       description: 'description',
       labels: 'labels',
+      resourceGroupId: 'resourceGroupId',
       ruleConfigs: 'ruleConfigs',
       scenes: 'scenes',
       schemaVersion: 'schemaVersion',
       status: 'status',
+      tags: 'tags',
       templateName: 'templateName',
     };
   }
@@ -75,15 +94,20 @@ export class AlertRuleTemplateBody extends $dara.Model {
     return {
       description: 'string',
       labels: 'string',
+      resourceGroupId: 'string',
       ruleConfigs: 'string',
       scenes: 'string',
       schemaVersion: 'string',
       status: 'number',
+      tags: { 'type': 'array', 'itemType': Tag },
       templateName: 'string',
     };
   }
 
   validate() {
+    if(Array.isArray(this.tags)) {
+      $dara.Model.validateArray(this.tags);
+    }
     super.validate();
   }
 

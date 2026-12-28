@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class InitializeSyntheticsResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the CloudMonitor 2.0 workspace for which to initialize synthetic monitoring resources.
+   * The name of the CloudMonitor 2.0 workspace where you want to initialize the synthetic monitoring resources.
    * 
    * @example
    * synthetics-demo-workspace

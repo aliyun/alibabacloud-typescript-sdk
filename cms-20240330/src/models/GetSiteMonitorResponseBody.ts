@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class GetSiteMonitorResponseBodySiteMonitorCustomSchedule extends $dara.Model {
   /**
    * @remarks
-   * The list of day numbers of the week when probing is executed.
+   * The list of day numbers in a week when probes are executed.
    */
   days?: number[];
   /**
    * @remarks
-   * The end hour of the daily probing period, interpreted in the time zone specified by `timeZone`.
+   * The end hour of the daily probing period, interpreted in the time zone specified by timeZone.
    * 
    * @example
    * 9
@@ -18,7 +18,7 @@ export class GetSiteMonitorResponseBodySiteMonitorCustomSchedule extends $dara.M
   endHour?: number;
   /**
    * @remarks
-   * The start hour of the daily probing period, interpreted in the time zone specified by `timeZone`.
+   * The start hour of the daily probing period, interpreted in the time zone specified by timeZone.
    * 
    * @example
    * 8
@@ -97,7 +97,7 @@ export class GetSiteMonitorResponseBodySiteMonitorIspCities extends $dara.Model 
   ispName?: string;
   /**
    * @remarks
-   * The node type of the detection point. For example, `IDC` indicates a data center detection node.
+   * The node type of the detection point. For example, IDC indicates a data center detection node.
    * 
    * @example
    * IDC
@@ -235,7 +235,7 @@ export class GetSiteMonitorResponseBodySiteMonitorVpcConfig extends $dara.Model 
 export class GetSiteMonitorResponseBodySiteMonitor extends $dara.Model {
   /**
    * @remarks
-   * The target address for task probing. HTTP(S) probing uses a URL, and PING probing uses a domain name or an IP address.
+   * The target address for task probing. HTTP(S) probes use URLs, and PING probes use domain names or IP addresses.
    * 
    * @example
    * www.aliyun.com
@@ -243,7 +243,7 @@ export class GetSiteMonitorResponseBodySiteMonitor extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * The type of detection points used by the task. For example, `PC` indicates PC-based detection.
+   * The type of detection points used by the task. For example, PC indicates PC-based detection.
    * 
    * @example
    * PC
@@ -251,12 +251,12 @@ export class GetSiteMonitorResponseBodySiteMonitor extends $dara.Model {
   agentGroup?: string;
   /**
    * @remarks
-   * The scheduling configuration for executing probing on specified days of the week and daily time periods.
+   * The scheduling configuration for executing probes on specified days of the week and daily time slots.
    */
   customSchedule?: GetSiteMonitorResponseBodySiteMonitorCustomSchedule;
   /**
    * @remarks
-   * The probing interval value configured for the task. The `intervalUnit` parameter returns the unit marker.
+   * The probing interval value configured for the task. The intervalUnit field returns the unit marker.
    * 
    * @example
    * 5
@@ -264,7 +264,7 @@ export class GetSiteMonitorResponseBodySiteMonitor extends $dara.Model {
   interval?: number;
   /**
    * @remarks
-   * The unit marker of the probing interval returned by the API operation. `min` indicates minutes, and `ms` indicates milliseconds.
+   * The unit marker of the probing interval returned by the API. min indicates minutes, and ms indicates milliseconds.
    * 
    * @example
    * min
@@ -285,7 +285,7 @@ export class GetSiteMonitorResponseBodySiteMonitor extends $dara.Model {
   option?: string;
   /**
    * @remarks
-   * The region of the resource.
+   * The resource region.
    * 
    * @example
    * cn-beijing
@@ -306,7 +306,7 @@ export class GetSiteMonitorResponseBodySiteMonitor extends $dara.Model {
   tags?: GetSiteMonitorResponseBodySiteMonitorTags[];
   /**
    * @remarks
-   * The returned ID of the site monitoring task, which corresponds to the `taskId` in the request path.
+   * The returned ID of the site monitoring task, which corresponds to the taskId in the request path.
    * 
    * @example
    * 3a64aa01-02bc-4e6d-8f00-0123456789ab
@@ -322,7 +322,7 @@ export class GetSiteMonitorResponseBodySiteMonitor extends $dara.Model {
   taskName?: string;
   /**
    * @remarks
-   * The status code of the site monitoring task. For example, `1` indicates that the task is enabled.
+   * The status code of the site monitoring task. For example, 1 indicates that the task is enabled.
    * 
    * @example
    * 1
@@ -330,7 +330,7 @@ export class GetSiteMonitorResponseBodySiteMonitor extends $dara.Model {
   taskState?: number;
   /**
    * @remarks
-   * The probing type of the site monitoring task. For example, `PING` indicates Ping probing.
+   * The probe type of the site monitoring task. For example, PING indicates a Ping probe.
    * 
    * @example
    * PING
@@ -338,7 +338,7 @@ export class GetSiteMonitorResponseBodySiteMonitor extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The internal network probing configuration in a VPC, including the VPC, vSwitch, security group, and region.
+   * The internal network probing configuration for the VPC, including the VPC, vSwitch, security group, and region.
    */
   vpcConfig?: GetSiteMonitorResponseBodySiteMonitorVpcConfig;
   static names(): { [key: string]: string } {
@@ -405,7 +405,7 @@ export class GetSiteMonitorResponseBodySiteMonitor extends $dara.Model {
 export class GetSiteMonitorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the API request, which can be used to locate the call.
+   * The unique identifier of the API request. You can use it to trace the call.
    * 
    * @example
    * 69AA0000-0012-4ED1-8100-0123456789AB

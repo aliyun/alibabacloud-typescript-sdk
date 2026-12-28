@@ -9,12 +9,12 @@ export class ListMissionsResponseBodyMissionsNotificationPolicy extends $dara.Mo
    * The HIL IM notification channels.
    * 
    * @example
-   * {"slack":[{"id":"C0123456789","displayName":"Routine inspection notification group","targetType":"group"}]}
+   * {"slack":[{"id":"C0123456789","displayName":"Inspection notification group","targetType":"group"}]}
    */
   hilChannels?: { [key: string]: MissionConnectorTarget[] };
   /**
    * @remarks
-   * The ID of the region used for the notification policy. An empty string is returned if no region is configured.
+   * The ID of the region used by the notification policy. An empty string is returned if it is not configured.
    * 
    * @example
    * cn-hangzhou
@@ -22,7 +22,7 @@ export class ListMissionsResponseBodyMissionsNotificationPolicy extends $dara.Mo
   region?: string;
   /**
    * @remarks
-   * The name of the workspace used for the notification policy. An empty string is returned if no workspace is configured.
+   * The name of the workspace used by the notification policy. An empty string is returned if it is not configured.
    * 
    * @example
    * ops-demo
@@ -59,7 +59,7 @@ export class ListMissionsResponseBodyMissionsNotificationPolicy extends $dara.Mo
 export class ListMissionsResponseBodyMissions extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the mission in ISO 8601 format.
+   * The time when the mission was created. The time is in the ISO 8601 format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -85,7 +85,7 @@ export class ListMissionsResponseBodyMissions extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The enabled status of the mission. A value of true indicates that the mission is enabled, and a value of false indicates that the mission is disabled.
+   * Indicates whether the mission is enabled. A value of true indicates that the mission is enabled. A value of false indicates that the mission is disabled.
    */
   enabled?: boolean;
   /**
@@ -98,12 +98,12 @@ export class ListMissionsResponseBodyMissions extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The notification policy of the mission, including the region, workspace, and human-in-the-loop (HIL) instant messaging notification channels.
+   * The notification policy of the mission, which includes the region, workspace, and human-in-the-loop (HIL) instant messaging notification channels.
    */
   notificationPolicy?: ListMissionsResponseBodyMissionsNotificationPolicy;
   /**
    * @remarks
-   * The last updated time of the mission in ISO 8601 format.
+   * The time when the mission was last updated. The time is in the ISO 8601 format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -113,7 +113,7 @@ export class ListMissionsResponseBodyMissions extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The runtime variables of the mission. The variables are returned as an object consisting of variable names and string values.
+   * The runtime variables of the mission, returned as an object consisting of variable names and string values.
    * 
    * @example
    * {"workspace":"ops-demo"}
@@ -163,7 +163,7 @@ export class ListMissionsResponseBodyMissions extends $dara.Model {
 export class ListMissionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results returned per page in this query.
+   * The maximum number of items returned per page in this query.
    * 
    * @example
    * 1
@@ -176,7 +176,7 @@ export class ListMissionsResponseBody extends $dara.Model {
   missions?: ListMissionsResponseBodyMissions[];
   /**
    * @remarks
-   * The pagination cursor for the next page. If more results are available, pass this value as is to the nextToken parameter in the next request. If no more results are available, an empty string is returned.
+   * The pagination cursor for the next page. If more results are available, pass this value as the nextToken parameter in the next request. If no more results are available, an empty string is returned.
    * 
    * @example
    * pY4F9_xA2-Vw1Q6R3s0nBA
@@ -184,7 +184,7 @@ export class ListMissionsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID. You can use this ID to locate and troubleshoot issues.
+   * The ID of the request. You can use the ID to locate and troubleshoot call issues.
    * 
    * @example
    * 7C3E1A5B-68E0-4D6C-92BB-8C7D6A1E5D20
@@ -192,7 +192,7 @@ export class ListMissionsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of missions that meet the filter conditions and are visible to the caller across all pages.
+   * The total number of missions that meet the filter conditions and are visible to the caller, including all pages.
    * 
    * @example
    * 3

@@ -7,7 +7,7 @@ import { AlertRuleNotificationFilter } from "./AlertRuleNotificationFilter";
 export class CountAlertRulesByFieldsRequest extends $dara.Model {
   /**
    * @remarks
-   * The business source, which is the monitoring type. The valid values are the same as the app codes in CloudMonitor 2.0.
+   * The business source (monitoring type). The valid values are the same as the app codes of CloudMonitor 2.0.
    * 
    * @example
    * CMS_ENT
@@ -31,7 +31,7 @@ export class CountAlertRulesByFieldsRequest extends $dara.Model {
   displayNameKeyWord?: string;
   /**
    * @remarks
-   * Specifies whether the rule is enabled.
+   * The enabled status of the rule.
    * 
    * @example
    * true
@@ -44,7 +44,7 @@ export class CountAlertRulesByFieldsRequest extends $dara.Model {
   fieldList?: string[];
   /**
    * @remarks
-   * The filter condition for rule tags.
+   * The tag filter conditions for rules.
    */
   labelFilter?: AlertRuleLabelFilter;
   /**
@@ -54,7 +54,7 @@ export class CountAlertRulesByFieldsRequest extends $dara.Model {
   notificationFilter?: AlertRuleNotificationFilter;
   /**
    * @remarks
-   * Filters alert rules by the scope of monitored resources. A value of `true` includes only rules that monitor all resources. A value of `false` includes only rules that monitor specific resources, and you must also specify observeResourceInstanceId. If observeResourceInstanceId is specified, this parameter is processed as `false`.
+   * Filters alert rules by the scope of monitored resources. A value of `true` includes only rules that monitor all resources. A value of `false` includes only rules that monitor specified resources, and you must also specify `observeResourceInstanceId`. If `observeResourceInstanceId` is specified, this parameter is processed as `false`.
    */
   observeResourceGlobalScope?: boolean;
   /**

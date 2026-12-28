@@ -4,9 +4,15 @@ import { IncidentEscalationPolicyForModify } from "./IncidentEscalationPolicyFor
 
 
 export class UpdateEscalationPolicyRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The update configuration for the incident escalation policy. For field definitions, see `IncidentEscalationPolicyForModify`.
+   */
   body?: IncidentEscalationPolicyForModify;
   /**
    * @remarks
+   * The name of the workspace to which the incident escalation policy to be updated belongs.
+   * 
    * This parameter is required.
    * 
    * @example

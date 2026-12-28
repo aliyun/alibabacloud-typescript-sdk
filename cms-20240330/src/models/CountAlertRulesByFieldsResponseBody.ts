@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CountAlertRulesByFieldsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The key is the name of the field used for grouping.
+   * The key is the name of the group-by field.
    * 
    * @example
    * {"level":{"CRITICAL":1}}
@@ -21,7 +21,7 @@ export class CountAlertRulesByFieldsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of rules that meet the query conditions.
+   * The total number of rules that match the query conditions.
    * 
    * @example
    * 66

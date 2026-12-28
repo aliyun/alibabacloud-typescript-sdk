@@ -195,7 +195,7 @@ export class ListThreadsResponseBody extends $dara.Model {
   threads?: ListThreadsResponseBodyThreads[];
   /**
    * @remarks
-   * The total number of entries.
+   * The total count.
    * 
    * @example
    * 1

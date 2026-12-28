@@ -35,12 +35,12 @@ export class DeleteSiteMonitorResponseBodyData extends $dara.Model {
 export class DeleteSiteMonitorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The deletion result, including the number of site monitoring task records affected by the deletion operation.
+   * The deletion result, which includes the number of site monitoring task records affected by the deletion operation.
    */
   data?: DeleteSiteMonitorResponseBodyData;
   /**
    * @remarks
-   * The ID of the request, used to locate call logs and troubleshoot issues.
+   * The ID of the request. You can use this ID to locate call logs and troubleshoot issues.
    * 
    * @example
    * 6C4E7D2F-B1A3-4D0B-8F52-94E7A10C6B3D

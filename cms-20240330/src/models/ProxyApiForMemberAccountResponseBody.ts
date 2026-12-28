@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ProxyApiForMemberAccountResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response content of the proxied API, returned as a JSON string. Exceptions captured during proxy execution are also serialized into this field.
+   * The response content of the proxied API, returned as a JSON string. Exceptions caught during proxy execution are also serialized into this field.
    * 
    * @example
    * {"body":{"requestId":"B8E87A64-C589-53F2-A710-EB6D1D0C69E4","tagKeys":["test_key"]},"headers":{"content-type":"application/json"},"statusCode":200}

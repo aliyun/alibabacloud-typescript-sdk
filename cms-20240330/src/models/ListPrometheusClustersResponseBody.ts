@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListPrometheusClustersResponseBodyPrometheusClusters extends $dara.Model {
   /**
    * @remarks
-   * The time when the instance was created. The time is displayed in UTC+0 in the yyyy-MM-ddTHH:mmZ format.
+   * The time when the instance was created. The time is in UTC+0 and formatted as yyyy-MM-ddTHH:mmZ.
    * 
    * @example
    * 2025-07-22T02:16:38Z
@@ -22,8 +22,8 @@ export class ListPrometheusClustersResponseBodyPrometheusClusters extends $dara.
   /**
    * @remarks
    * The billing method. Valid values:
-   * - POSTPAY: pay-as-you-go based on metric volume.
-   * - POSTPAY_GB: pay-as-you-go based on write volume.
+   * - POSTPAY: Pay-as-you-go based on the number of metrics.
+   * - POSTPAY_GB: Pay-as-you-go based on the amount of written data.
    * 
    * @example
    * POSTPAY

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAddonAlertTemplatesRequest extends $dara.Model {
   /**
    * @remarks
-   * The add-on version.
+   * The version of the add-on.
    * 
    * @example
    * 1.2.29
@@ -13,7 +13,7 @@ export class GetAddonAlertTemplatesRequest extends $dara.Model {
   addonVersion?: string;
   /**
    * @remarks
-   * The language. Valid values: zh, en. Default value: zh.
+   * The language. Default value: zh. Valid values: zh, en.
    * 
    * @example
    * zh

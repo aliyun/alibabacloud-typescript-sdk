@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class CountIntegrationEventRequest extends $dara.Model {
   /**
+   * @remarks
+   * The name of the workspace where the integration access policy resides.
+   * 
    * @example
    * default-cms-0000000000000000-cn-hangzhou
    */

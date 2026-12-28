@@ -21,7 +21,7 @@ export class ListEventMetaCacheKeysResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination cursor used to query the next page. If a value is returned, pass this value as is in the nextToken parameter of the next request. If the cursor is empty, the pagination for the current query ends.
+   * The pagination cursor used to query the next page. If a value is present, pass it exactly as the nextToken in the next request. If the cursor is empty, pagination for the current query ends.
    * 
    * @example
    * eyJ0eXBlIjoiZ3JvdXBieSIsImN1cnNvciI6Il9jbXNfcnVsZV9uYW1lIn0

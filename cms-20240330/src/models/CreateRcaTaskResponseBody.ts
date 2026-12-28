@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateRcaTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The title of the digital employee conversation. This field is populated when the operation retrieves the title.
+   * The title of the digital employee session. This field is populated when the operation retrieves the title.
    * 
    * @example
    * Application alert root cause analysis
@@ -21,7 +21,7 @@ export class CreateRcaTaskResponseBodyData extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The name of the digital employee associated with the task, which is the same as `digitalEmployeeName` in the request.
+   * The name of the digital employee associated with the task, which is the same as digitalEmployeeName in the request.
    * 
    * @example
    * apsara-ops
@@ -29,7 +29,7 @@ export class CreateRcaTaskResponseBodyData extends $dara.Model {
   digitalEmployeeName?: string;
   /**
    * @remarks
-   * The status of the root cause analysis task. For example, `analyzing` indicates that the analysis is in progress, and `failed` indicates that the analysis failed.
+   * The status of the root cause analysis task. For example, analyzing indicates that the analysis is in progress, and failed indicates that the analysis failed.
    * 
    * @example
    * analyzing
@@ -45,7 +45,7 @@ export class CreateRcaTaskResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The ID of the digital employee conversation associated with the task, which is the same as `threadId` in the request.
+   * The ID of the digital employee session associated with the task, which is the same as threadId in the request.
    * 
    * @example
    * thread-k8m3p2-6r0sq4bv1dz9c
@@ -85,7 +85,7 @@ export class CreateRcaTaskResponseBodyData extends $dara.Model {
 export class CreateRcaTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the newly created root cause analysis node, including the node ID, node status, and associated digital employee session information.
+   * The information about the newly created root cause analysis task, including the task ID, task status, and associated digital employee session information.
    */
   data?: CreateRcaTaskResponseBodyData;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCustomRawEventTopNResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of the most recent raw events reported for the custom event integration, sorted by receive time in descending order.
+   * The list of most recent raw events reported for the custom event integration, sorted by receive time in descending order.
    */
   eventList?: string[];
   /**

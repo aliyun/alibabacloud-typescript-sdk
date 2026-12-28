@@ -6,7 +6,7 @@ import { NotifyPolicySummary } from "./NotifyPolicySummary";
 export class ListNotifyPoliciesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries returned for this request.
+   * The maximum number of entries returned for the request.
    * 
    * @example
    * 10

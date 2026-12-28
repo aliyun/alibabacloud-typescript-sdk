@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import { Tag } from "./Tag";
 
 
 export class AlertRuleTemplate extends $dara.Model {
@@ -13,7 +14,7 @@ export class AlertRuleTemplate extends $dara.Model {
   alertType?: string;
   /**
    * @remarks
-   * The number of rules that have been applied from this template.
+   * The number of applied rules.
    * 
    * @example
    * 5
@@ -29,7 +30,7 @@ export class AlertRuleTemplate extends $dara.Model {
   bizType?: string;
   /**
    * @remarks
-   * The data source, in JSON string format.
+   * The data source (JSON string).
    * 
    * @example
    * {"type":"SLS","project":"my-project"}
@@ -40,12 +41,12 @@ export class AlertRuleTemplate extends $dara.Model {
    * The template description.
    * 
    * @example
-   * Triggers an alert when the CPU usage of an ECS instance exceeds the threshold
+   * Triggers an alert when the CPU utilization of an ECS instance exceeds the threshold
    */
   description?: string;
   /**
    * @remarks
-   * The creation time, in UNIX millisecond timestamp format.
+   * The creation time (UNIX timestamp in milliseconds).
    * 
    * @example
    * 1700000000000
@@ -53,7 +54,7 @@ export class AlertRuleTemplate extends $dara.Model {
   gmtCreate?: number;
   /**
    * @remarks
-   * The last modified time, in UNIX millisecond timestamp format.
+   * The last modification time (UNIX timestamp in milliseconds).
    * 
    * @example
    * 1700000000000
@@ -69,7 +70,7 @@ export class AlertRuleTemplate extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * Indicates whether the template is a system template. Valid values: 1: yes. 0: no.
+   * Specifies whether the template is a system template. Valid values: 1: Yes. 0: No.
    * 
    * @example
    * 1
@@ -77,7 +78,7 @@ export class AlertRuleTemplate extends $dara.Model {
   isSystem?: number;
   /**
    * @remarks
-   * The labels, in JSON string format.
+   * The labels (JSON string).
    * 
    * @example
    * {"env":"prod","team":"ops"}
@@ -101,7 +102,15 @@ export class AlertRuleTemplate extends $dara.Model {
   productCategory?: string;
   /**
    * @remarks
-   * The rule configurations, in JSON string format.
+   * The resource group to which the custom v2 template belongs, projected from labels. This field is not returned for system or runbook templates.
+   * 
+   * @example
+   * rg-example
+   */
+  resourceGroupId?: string;
+  /**
+   * @remarks
+   * The rule configurations (JSON string).
    * 
    * @example
    * {"threshold":80,"duration":60}
@@ -133,7 +142,7 @@ export class AlertRuleTemplate extends $dara.Model {
   sourceType?: string;
   /**
    * @remarks
-   * The template status. Valid values: 1: enabled. 0: disabled.
+   * The template status. Valid values: 1: Enabled. 0: Disabled.
    * 
    * @example
    * 1
@@ -149,15 +158,20 @@ export class AlertRuleTemplate extends $dara.Model {
   subType?: string;
   /**
    * @remarks
+   * The user tags for custom v2 templates, projected from labels. This field does not include tags with the _ prefix or acs:rm:rgId. This field is not returned for system or runbook templates.
+   */
+  tags?: Tag[];
+  /**
+   * @remarks
    * The template name.
    * 
    * @example
-   * ECS CPU Usage Alert Template
+   * ECS CPU utilization alert template
    */
   templateName?: string;
   /**
    * @remarks
-   * The ID of the user to whom the template belongs.
+   * The ID of the owner user.
    * 
    * @example
    * 1234567890
@@ -185,12 +199,14 @@ export class AlertRuleTemplate extends $dara.Model {
       labels: 'labels',
       namespace: 'namespace',
       productCategory: 'productCategory',
+      resourceGroupId: 'resourceGroupId',
       ruleConfigs: 'ruleConfigs',
       scenes: 'scenes',
       schemaVersion: 'schemaVersion',
       sourceType: 'sourceType',
       status: 'status',
       subType: 'subType',
+      tags: 'tags',
       templateName: 'templateName',
       userId: 'userId',
       uuid: 'uuid',
@@ -211,12 +227,14 @@ export class AlertRuleTemplate extends $dara.Model {
       labels: 'string',
       namespace: 'string',
       productCategory: 'string',
+      resourceGroupId: 'string',
       ruleConfigs: 'string',
       scenes: 'string',
       schemaVersion: 'string',
       sourceType: 'string',
       status: 'number',
       subType: 'string',
+      tags: { 'type': 'array', 'itemType': Tag },
       templateName: 'string',
       userId: 'string',
       uuid: 'string',
@@ -224,6 +242,9 @@ export class AlertRuleTemplate extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.tags)) {
+      $dara.Model.validateArray(this.tags);
+    }
     super.validate();
   }
 

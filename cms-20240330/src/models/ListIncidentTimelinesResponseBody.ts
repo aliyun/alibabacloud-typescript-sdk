@@ -6,7 +6,7 @@ import { IncidentTimelineForView } from "./IncidentTimelineForView";
 export class ListIncidentTimelinesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of records returned for the current request.
+   * The maximum number of records returned for this request.
    * 
    * @example
    * 10

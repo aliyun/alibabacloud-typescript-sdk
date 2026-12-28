@@ -3,10 +3,17 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class UpdateThreadRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The properties.
+   * 
+   * @example
+   * {"scenario":"incident-review"}
+   */
   attributes?: { [key: string]: string };
   /**
    * @remarks
-   * The status of the session.
+   * The session status.
    * 
    * @example
    * active
@@ -14,7 +21,7 @@ export class UpdateThreadRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The title of the session.
+   * The session title.
    * 
    * @example
    * title

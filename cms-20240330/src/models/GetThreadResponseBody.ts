@@ -46,6 +46,9 @@ export class GetThreadResponseBody extends $dara.Model {
   /**
    * @remarks
    * The attributes.
+   * 
+   * @example
+   * {"missionName":"m-apm"}
    */
   attributes?: { [key: string]: string };
   /**
@@ -106,7 +109,7 @@ export class GetThreadResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The session variables.
+   * The session properties.
    */
   variables?: GetThreadResponseBodyVariables;
   /**

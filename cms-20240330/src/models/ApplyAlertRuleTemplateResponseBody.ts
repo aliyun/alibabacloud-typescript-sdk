@@ -14,7 +14,7 @@ export class ApplyAlertRuleTemplateResponseBodyData extends $dara.Model {
   convertFailed?: string;
   /**
    * @remarks
-   * The list of template information corresponding to the alert rules that are successfully created or updated. This list is empty when no rules are successfully created or updated.
+   * The list of template information corresponding to the successfully created or updated alert rules. This list is empty if no rules are successfully created or updated.
    */
   data?: AlertRuleTemplate[];
   /**
@@ -40,7 +40,7 @@ export class ApplyAlertRuleTemplateResponseBodyData extends $dara.Model {
   skipped?: string;
   /**
    * @remarks
-   * The number of alert rules that are successfully created.
+   * The number of successfully created alert rules.
    * 
    * @example
    * 1
@@ -106,7 +106,7 @@ export class ApplyAlertRuleTemplateResponseBodyData extends $dara.Model {
 export class ApplyAlertRuleTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The application result of the alert rule template. During synchronous execution, this includes rule processing statistics, processing details, and information about successfully applied templates.
+   * The application result of the alert rule template. For synchronous execution, this includes rule processing statistics, processing details, and information about successfully applied templates.
    */
   data?: ApplyAlertRuleTemplateResponseBodyData;
   /**

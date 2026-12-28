@@ -6,7 +6,7 @@ import { SubscriptionAndNotifyStrategyForModify } from "./SubscriptionAndNotifyS
 export class CreateSubscriptionAndNotifyStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * The JSON configuration for creating the subscription and notification policy. `notifyStrategy` is used to configure the notification policy, and `subscription` is used to configure the associated primary subscription.
+   * The JSON configuration for creating a subscription and notification policy. `notifyStrategy` is used to configure the notification policy, and `subscription` is used to configure the associated primary subscription.
    */
   body?: SubscriptionAndNotifyStrategyForModify;
   /**

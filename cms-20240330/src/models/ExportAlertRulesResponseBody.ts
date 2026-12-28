@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ExportAlertRulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of exported alert rules. Each element is a JSON object that represents a rule. If no rules are found, an empty array is returned.
+   * The list of exported alert rules. Each element is a JSON object of a rule. If no rules are matched, an empty array is returned.
    */
   data?: any[];
   /**

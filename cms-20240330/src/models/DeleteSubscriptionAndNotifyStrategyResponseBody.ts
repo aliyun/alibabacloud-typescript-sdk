@@ -18,7 +18,7 @@ export class DeleteSubscriptionAndNotifyStrategyResponseBody extends $dara.Model
   success?: boolean;
   /**
    * @remarks
-   * The UUID of the deleted subscription and notification policy. If the deletion is successful, the value is the same as the uuid request parameter.
+   * The UUID of the deleted subscription and notification policy. If the deletion is successful, the value is the same as the `uuid` request parameter.
    * 
    * @example
    * e7a1c9b26d3f4e859ab137cdf60e4d22

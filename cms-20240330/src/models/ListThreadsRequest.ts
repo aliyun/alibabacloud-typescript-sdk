@@ -49,7 +49,7 @@ export class ListThreadsRequestFilter extends $dara.Model {
 export class ListThreadsRequest extends $dara.Model {
   /**
    * @remarks
-   * The filter conditions for the query. If this parameter is not specified, all threads under the instance are queried.
+   * The filter conditions for the query. If this parameter is not specified, all topics under the instance are queried.
    */
   filter?: ListThreadsRequestFilter[];
   /**

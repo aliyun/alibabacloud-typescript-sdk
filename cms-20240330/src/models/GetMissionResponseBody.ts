@@ -6,7 +6,7 @@ import { MissionConnectorTarget } from "./MissionConnectorTarget";
 export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   /**
    * @remarks
-   * The concurrency policy configuration saved for the calendar blueprint. Valid values: `skip` and `queue`.
+   * The concurrent execution policy configuration saved for the calendar blueprint. Valid values: skip and queue.
    * 
    * @example
    * skip
@@ -25,7 +25,7 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
    * The description of the calendar blueprint, which describes the execution content of the blueprint.
    * 
    * @example
-   * Periodically checks the application health status based on calendar rules
+   * Periodically check the application health status according to calendar rules
    */
   description?: string;
   /**
@@ -51,7 +51,7 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The scheduling priority configuration when the blueprint triggers a task.
+   * The scheduling priority configuration when the blueprint triggers an item.
    * 
    * @example
    * 1
@@ -59,10 +59,10 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The execution instruction passed to the digital employee when the blueprint triggers a task.
+   * The execution instructions provided to the digital employee when the blueprint triggers an item.
    * 
    * @example
-   * Checks the application health status and records anomalies
+   * Check the application health status and record anomalies
    */
   prompt?: string;
   /**
@@ -75,12 +75,12 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   rrule?: string;
   /**
    * @remarks
-   * Indicates whether the task is configured to run immediately when the schedule is created or enabled.
+   * Indicates whether to execute the item immediately when the schedule is created or enabled.
    */
   runImmediately?: boolean;
   /**
    * @remarks
-   * The scheduling time zone of the blueprint, represented as a `±HHMM` offset from UTC.
+   * The scheduling time zone of the blueprint, represented as a ±HHMM offset from UTC.
    * 
    * @example
    * +0800
@@ -88,7 +88,7 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   timeZone?: string;
   /**
    * @remarks
-   * The timeout configuration in seconds for a single task triggered by the blueprint.
+   * The timeout configuration in seconds for a single item triggered by the blueprint.
    * 
    * @example
    * 120
@@ -96,7 +96,7 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
   timeoutSeconds?: number;
   /**
    * @remarks
-   * The variable object passed to the task triggered by the blueprint, where both keys and values are strings.
+   * The variable object passed to the item triggered by the blueprint, where both keys and values are strings.
    * 
    * @example
    * {"region":"cn-hangzhou"}
@@ -153,7 +153,9 @@ export class GetMissionResponseBodyBlueprintCalendar extends $dara.Model {
 export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
   /**
    * @remarks
-   * The concurrent execution policy of the blueprint. A value of `skip` indicates that the current trigger is skipped if a task is already running. A value of `queue` indicates that the task is queued.
+   * The concurrent execution policy of the blueprint. Valid values:
+   * - skip: Skips the current trigger if an item is already running.
+   * - queue: Queues the trigger for later execution.
    * 
    * @example
    * queue
@@ -161,7 +163,7 @@ export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
   concurrencyPolicy?: string;
   /**
    * @remarks
-   * The Cron expression used to determine the trigger time of the scheduled task.
+   * The Cron expression used to determine the trigger time of the scheduled item.
    * 
    * @example
    * 0 * * * *
@@ -180,7 +182,7 @@ export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
    * The description of the Cron blueprint, which describes the execution content of the blueprint.
    * 
    * @example
-   * Checks application error logs and response latencies every hour
+   * Check the application error logs and response latency every hour
    */
   description?: string;
   /**
@@ -206,7 +208,7 @@ export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The scheduling priority configuration when the blueprint triggers a task.
+   * The scheduling priority configuration when the blueprint triggers an item.
    * 
    * @example
    * 2
@@ -214,7 +216,7 @@ export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The execution instruction passed to the digital employee when the blueprint triggers a task.
+   * The execution instructions provided to the digital employee when the blueprint triggers an item.
    * 
    * @example
    * Summarize application errors and slow requests from the past hour
@@ -222,12 +224,12 @@ export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
   prompt?: string;
   /**
    * @remarks
-   * Indicates whether the task is configured to run immediately when the schedule is created or enabled.
+   * Indicates whether to execute the item immediately when the schedule is created or enabled.
    */
   runImmediately?: boolean;
   /**
    * @remarks
-   * The scheduling time zone of the blueprint, represented as a `±HHMM` offset from UTC.
+   * The scheduling time zone of the blueprint, represented as a ±HHMM offset from UTC.
    * 
    * @example
    * +0000
@@ -235,7 +237,7 @@ export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
   timeZone?: string;
   /**
    * @remarks
-   * The timeout configuration in seconds for a single task triggered by the blueprint.
+   * The timeout configuration in seconds for a single item triggered by the blueprint.
    * 
    * @example
    * 60
@@ -243,7 +245,7 @@ export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
   timeoutSeconds?: number;
   /**
    * @remarks
-   * The variable object passed to the task triggered by the blueprint, where both keys and values are strings.
+   * The variable object passed to the item triggered by the blueprint, where both keys and values are strings.
    * 
    * @example
    * {"k":"v"}
@@ -300,7 +302,7 @@ export class GetMissionResponseBodyBlueprintCron extends $dara.Model {
 export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   /**
    * @remarks
-   * The concurrency control policy for event triggers. Valid values: `skip` and `queue`.
+   * The concurrency control policy for event triggers. Valid values: skip and queue.
    * 
    * @example
    * skip
@@ -319,7 +321,7 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
    * The description of the event blueprint, which describes the execution content of the blueprint.
    * 
    * @example
-   * Aggregates application error events and generates anomaly analysis
+   * Aggregate application error events and generate anomaly analysis
    */
   description?: string;
   /**
@@ -345,7 +347,7 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The name of the Simple Log Service Logstore where the custom event source is located, paired with `project`.
+   * The name of the Simple Log Service Logstore where the custom event source is located, paired with project.
    * 
    * @example
    * test-logstore
@@ -353,7 +355,7 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   logstore?: string;
   /**
    * @remarks
-   * The maximum number of event-triggered tasks allowed to run concurrently for the blueprint.
+   * The maximum number of event-triggered items allowed to run concurrently for the blueprint.
    * 
    * @example
    * 10
@@ -361,7 +363,7 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   maxConcurrency?: number;
   /**
    * @remarks
-   * The scheduling priority configuration when the blueprint triggers a task.
+   * The scheduling priority configuration when the blueprint triggers an item.
    * 
    * @example
    * 3
@@ -369,7 +371,7 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The name of the Simple Log Service project where the custom event source is located, paired with `logstore`.
+   * The name of the Simple Log Service project where the custom event source is located, paired with logstore.
    * 
    * @example
    * test-project
@@ -377,15 +379,15 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   project?: string;
   /**
    * @remarks
-   * The execution instruction passed to the digital employee when the blueprint triggers a task.
+   * The execution instructions provided to the digital employee when the blueprint triggers an item.
    * 
    * @example
-   * Analyzes aggregated application error events and provides troubleshooting clues
+   * Analyze the aggregated application error events and provide troubleshooting clues
    */
   prompt?: string;
   /**
    * @remarks
-   * The SPL filter statement executed before events enter the trigger log. It starts with `*` and can include filter conditions added through pipes.
+   * The SPL filtering statement executed before events enter the trigger log. It starts with * and can include filtering conditions added through pipes.
    * 
    * @example
    * * | where level = \"ERROR\"
@@ -393,7 +395,7 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   spl?: string;
   /**
    * @remarks
-   * The timeout configuration in seconds for the event blueprint. When triggered manually, it is used to check whether unfinished tasks exist within the specified time.
+   * The timeout configuration in seconds for the event blueprint. When triggered manually, it is used to check whether there are unfinished items within the specified time.
    * 
    * @example
    * 600
@@ -401,7 +403,7 @@ export class GetMissionResponseBodyBlueprintEvent extends $dara.Model {
   timeoutSeconds?: number;
   /**
    * @remarks
-   * The variable object passed to the task triggered by the blueprint, where both keys and values are strings.
+   * The variable object passed to the item triggered by the blueprint, where both keys and values are strings.
    * 
    * @example
    * {"region":"cn-hangzhou"}
@@ -520,7 +522,7 @@ export class GetMissionResponseBodyBlueprint extends $dara.Model {
 export class GetMissionResponseBodyConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The reserved credit limit for the long-term task, echoed based on the saved configuration value.
+   * The reserved credit limit for the long-term task, echoed according to the saved configuration value.
    * 
    * @example
    * 42
@@ -536,12 +538,12 @@ export class GetMissionResponseBodyConfiguration extends $dara.Model {
   customConfig?: { [key: string]: any };
   /**
    * @remarks
-   * Specifies whether to enable a login-free sharing link for task report artifacts.
+   * Indicates whether to enable a login-free sharing link for task report artifacts.
    */
   enableShareToken?: boolean;
   /**
    * @remarks
-   * The model configuration, returned as a JSON string. When a model is specified, `provider` and `modelId` appear in pairs.
+   * The model configuration, returned as a JSON string. When a model is specified, provider and modelId appear in pairs.
    * 
    * @example
    * {"temperature":0.3}
@@ -554,9 +556,9 @@ export class GetMissionResponseBodyConfiguration extends $dara.Model {
    * @example
    * # Application health inspection plan
    * 
-   * 1. Query application error logs, request volumes, and response latencies from the past hour in the task workspace, and record services with anomalies.
-   * 2. Compare the anomalies with time series metrics from the same time period to organize the occurrence time, impact scope, and troubleshooting clues.
-   * 3. Summarize the inspection results, generate an inspection report, and send it to the configured notification recipients for this task
+   * 1. Query the application error logs, request volume, and response latency in the task workspace over the past hour, and record the services with anomalies.
+   * 2. Compare the anomalies with the time series metrics in the same time period to organize the occurrence time, impact scope, and locating clues.
+   * 3. Summarize the inspection results and generate an inspection report, and send it to the notification recipients configured for this task
    */
   plan?: string;
   static names(): { [key: string]: string } {
@@ -594,7 +596,7 @@ export class GetMissionResponseBodyConfiguration extends $dara.Model {
 export class GetMissionResponseBodyNotification extends $dara.Model {
   /**
    * @remarks
-   * Reserved field. The IDs of voice notification recipients.
+   * Reserved field. The list of IDs of voice notification recipients.
    */
   call?: string[];
   /**
@@ -607,7 +609,7 @@ export class GetMissionResponseBodyNotification extends $dara.Model {
   connector?: { [key: string]: MissionConnectorTarget[] };
   /**
    * @remarks
-   * Reserved field. The IDs of CloudMonitor contact groups.
+   * Reserved field. The list of IDs of CloudMonitor contact groups.
    */
   contactGroup?: string[];
   /**
@@ -617,12 +619,12 @@ export class GetMissionResponseBodyNotification extends $dara.Model {
   dingtalk?: string[];
   /**
    * @remarks
-   * The IDs of CloudMonitor contacts configured with email addresses.
+   * The list of IDs of CloudMonitor contacts configured with email addresses.
    */
   email?: string[];
   /**
    * @remarks
-   * The IDs of CloudMonitor Lark chatbots.
+   * The list of IDs of CloudMonitor Lark chatbots.
    */
   feishu?: string[];
   /**
@@ -632,12 +634,12 @@ export class GetMissionResponseBodyNotification extends $dara.Model {
   slack?: string[];
   /**
    * @remarks
-   * The IDs of CloudMonitor contacts configured with phone numbers.
+   * The list of IDs of CloudMonitor contacts configured with phone numbers.
    */
   sms?: string[];
   /**
    * @remarks
-   * The IDs of CloudMonitor custom webhook objects.
+   * The list of IDs of CloudMonitor custom webhook objects.
    */
   webhook?: string[];
   /**
@@ -725,7 +727,7 @@ export class GetMissionResponseBodyNotificationPolicy extends $dara.Model {
   hilChannels?: { [key: string]: MissionConnectorTarget[] };
   /**
    * @remarks
-   * The ID of the region associated with the notification policy, paired with `workspace`.
+   * The ID of the region associated with the notification policy, paired with workspace.
    * 
    * @example
    * cn-hangzhou
@@ -733,7 +735,7 @@ export class GetMissionResponseBodyNotificationPolicy extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The name of the observability workspace associated with the notification policy, paired with `region`.
+   * The name of the observability workspace associated with the notification policy, paired with region.
    * 
    * @example
    * default-workspace
@@ -780,7 +782,7 @@ export class GetMissionResponseBody extends $dara.Model {
   configuration?: GetMissionResponseBodyConfiguration;
   /**
    * @remarks
-   * The creation time of the long-term task, returned in the `YYYY-MM-DD HH:mm:ss` format.
+   * The creation time of the long-term task, returned in the YYYY-MM-DD HH:mm:ss format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 
@@ -793,7 +795,7 @@ export class GetMissionResponseBody extends $dara.Model {
    * The description of the long-term task, which describes the task objectives and execution content.
    * 
    * @example
-   * Periodically checks application error rates and response latencies, and summarizes anomalies
+   * Periodically check the application error rate and response latency, and summarize anomalies
    */
   description?: string;
   /**
@@ -827,7 +829,7 @@ export class GetMissionResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The notification recipient configuration for the long-term task, including CloudMonitor notification recipient IDs and IM connector receiving targets.
+   * The notification receiving configuration of the long-term task, including the CloudMonitor notification recipient IDs and IM connector receiving targets.
    */
   notification?: GetMissionResponseBodyNotification;
   /**
@@ -837,7 +839,7 @@ export class GetMissionResponseBody extends $dara.Model {
   notificationPolicy?: GetMissionResponseBodyNotificationPolicy;
   /**
    * @remarks
-   * The request ID for the current query, used to trace call records.
+   * The request ID of the query, used to trace the call record.
    * 
    * @example
    * 41A7F2BC-7C30-49A2-8E11-10AB32CD45EF
@@ -845,7 +847,7 @@ export class GetMissionResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The last update time of the long-term task, returned in the `YYYY-MM-DD HH:mm:ss` format.
+   * The last update time of the long-term task, returned in the YYYY-MM-DD HH:mm:ss format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mmZ
    * 

@@ -13,7 +13,7 @@ export class ListTagValuesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next page. To query the next page, pass this value as is to the nextToken parameter in the request. If no next page exists, the value is an empty string.
+   * The pagination token for the next page. To query the next page, pass this value as the nextToken parameter in the request. If no next page exists, the value is an empty string.
    * 
    * @example
    * cGFnaW5hdGlvbi10b2tlbi1mb3JtYXQtZXhhbXBsZS1vbmx5

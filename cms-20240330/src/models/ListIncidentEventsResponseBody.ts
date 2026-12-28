@@ -11,7 +11,7 @@ export class ListIncidentEventsResponseBody extends $dara.Model {
   eventList?: IncidentEventForView[];
   /**
    * @remarks
-   * The maximum number of records returned for the current request.
+   * The maximum number of records returned for this request.
    * 
    * @example
    * 10

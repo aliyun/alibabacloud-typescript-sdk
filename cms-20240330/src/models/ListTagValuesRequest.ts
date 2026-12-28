@@ -5,7 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class ListTagValuesRequest extends $dara.Model {
   /**
    * @remarks
-   * The tag category used for filtering. Valid values: all for all tags, custom for custom tags, and system for system tags. Default value: all.
+   * The tag category used for filtering. Valid values:
+   * - all: All tags.
+   * - custom: Custom tags.
+   * - system: System tags.
+   * Default value: all.
    * 
    * @example
    * custom
@@ -31,7 +35,7 @@ export class ListTagValuesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. This parameter is optional for the first query. To query the next page, pass the nextToken value returned in the previous response as is, and keep the resourceType, key, and category parameters unchanged.
+   * The pagination token. This parameter is optional for the first query. To query the next page, pass the nextToken value from the previous response as is, and keep the resourceType, key, and category parameters unchanged.
    * 
    * @example
    * cGFnaW5hdGlvbi10b2tlbi1mb3JtYXQtZXhhbXBsZS1vbmx5

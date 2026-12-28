@@ -4,17 +4,65 @@ import { MissionConnectorTarget } from "./MissionConnectorTarget";
 
 
 export class UpdateMissionRequestBlueprintCalendar extends $dara.Model {
+  /**
+   * @remarks
+   * Reserved. The concurrent execution policy of the calendar-based blueprint.
+   */
   concurrencyPolicy?: string;
+  /**
+   * @remarks
+   * Reserved. The trigger delay for the calendar schedule, in seconds.
+   */
   delay?: number;
+  /**
+   * @remarks
+   * Reserved. The description of the calendar-based blueprint.
+   */
   description?: string;
+  /**
+   * @remarks
+   * Reserved. The display name of the calendar-based blueprint.
+   */
   displayName?: string;
+  /**
+   * @remarks
+   * Reserved. The unique identifier of the calendar-based blueprint in the long-term mission.
+   */
   id?: string;
+  /**
+   * @remarks
+   * Reserved. The scheduling priority of the calendar-based blueprint.
+   */
   priority?: number;
+  /**
+   * @remarks
+   * Reserved. The execution instruction passed to the digital employee when the calendar trigger is fired.
+   */
   prompt?: string;
+  /**
+   * @remarks
+   * Reserved. The iCalendar recurrence rule expression for the calendar trigger.
+   */
   rrule?: string;
+  /**
+   * @remarks
+   * Reserved. The switch for immediate triggering of the calendar schedule.
+   */
   runImmediately?: boolean;
+  /**
+   * @remarks
+   * Reserved. The time zone offset for the calendar schedule, in the `±HHMM` format.
+   */
   timeZone?: string;
+  /**
+   * @remarks
+   * Reserved. The execution timeout setting for a single calendar schedule, in seconds.
+   */
   timeoutSeconds?: number;
+  /**
+   * @remarks
+   * Reserved. The custom variables passed to the calendar-based blueprint. The variables are represented as a JSON object, and the variable values are strings.
+   */
   variables?: { [key: string]: any };
   static names(): { [key: string]: string } {
     return {
@@ -64,57 +112,94 @@ export class UpdateMissionRequestBlueprintCalendar extends $dara.Model {
 
 export class UpdateMissionRequestBlueprintCron extends $dara.Model {
   /**
+   * @remarks
+   * The concurrent execution policy when cron triggers overlap. `skip` indicates that the current trigger is skipped, and `queue` indicates that the trigger is queued.
+   * 
    * @example
    * queue
    */
   concurrencyPolicy?: string;
   /**
+   * @remarks
+   * The cron expression used to specify the trigger time of the blueprint.
+   * 
    * @example
    * 0 * * * *
    */
   cronExpression?: string;
   /**
+   * @remarks
+   * The trigger delay for the cron schedule, in seconds.
+   * 
    * @example
    * 1
    */
   delay?: number;
   /**
+   * @remarks
+   * The description of the cron-based blueprint.
+   * 
    * @example
-   * 每小时汇总核心服务的错误日志。
+   * Summarize the error logs of core services every hour
    */
   description?: string;
   /**
+   * @remarks
+   * The display name of the cron-based blueprint.
+   * 
    * @example
-   * 每小时服务巡检
+   * Hourly service inspection
    */
   displayName?: string;
   /**
+   * @remarks
+   * The identifier of the cron-based blueprint. The blueprint identifier must be unique within the same long-term mission.
+   * 
    * @example
    * cron-hourly-check
    */
   id?: string;
   /**
+   * @remarks
+   * The scheduling priority of the cron task.
+   * 
    * @example
    * 2
    */
   priority?: number;
   /**
+   * @remarks
+   * The execution instruction passed to the digital employee when the cron trigger is fired.
+   * 
    * @example
-   * 汇总最近一小时的服务错误日志，输出异常摘要。
+   * Summarize the service error logs from the last hour and output an exception summary
    */
   prompt?: string;
+  /**
+   * @remarks
+   * The reserved switch for immediate triggering. Omit this field in the current call.
+   */
   runImmediately?: boolean;
   /**
+   * @remarks
+   * The time zone offset used for the cron expression, in the `±HHMM` format.
+   * 
    * @example
    * +0800
    */
   timeZone?: string;
   /**
+   * @remarks
+   * The execution timeout duration for a single cron task, in seconds. Valid values: 60 to 7200.
+   * 
    * @example
    * 60
    */
   timeoutSeconds?: number;
   /**
+   * @remarks
+   * The custom variables passed to the cron task. The variables are represented as a JSON object, and the variable values are strings.
+   * 
    * @example
    * {"region":"cn-hangzhou"}
    */
@@ -167,71 +252,113 @@ export class UpdateMissionRequestBlueprintCron extends $dara.Model {
 
 export class UpdateMissionRequestBlueprintEvent extends $dara.Model {
   /**
+   * @remarks
+   * The concurrency policy for event triggers. `skip` skips the current trigger when the concurrency limit is reached. `queue` directly attempts to trigger in the current implementation.
+   * 
    * @example
    * skip
    */
   concurrencyPolicy?: string;
   /**
+   * @remarks
+   * The debounce window for event aggregation, in seconds. Events within the window are aggregated before triggering a task.
+   * 
    * @example
    * 60
    */
   debounceSeconds?: number;
   /**
+   * @remarks
+   * The description of the event-based blueprint.
+   * 
    * @example
-   * 核心服务出现错误事件时生成分析摘要。
+   * Generate an analysis summary when an error event occurs in core services
    */
   description?: string;
   /**
+   * @remarks
+   * The display name of the event-based blueprint.
+   * 
    * @example
-   * 服务错误事件分析
+   * Service error event analysis
    */
   displayName?: string;
   /**
+   * @remarks
+   * The identifier of the event-based blueprint. The blueprint identifier must be unique within the same long-term mission.
+   * 
    * @example
    * event-error-check
    */
   id?: string;
   /**
+   * @remarks
+   * The name of the SLS Logstore for the custom event source, provided in pairs with `project`. When updating an existing event-based blueprint, the original Logstore is retained.
+   * 
    * @example
    * test-logstore
    */
   logstore?: string;
   /**
+   * @remarks
+   * The maximum number of concurrent tasks allowed for the event-based blueprint under the `skip` policy. When this concurrency limit is reached, new triggers are skipped.
+   * 
    * @example
    * 10
    */
   maxConcurrency?: number;
   /**
+   * @remarks
+   * The scheduling priority of the event task.
+   * 
    * @example
    * 3
    */
   priority?: number;
   /**
+   * @remarks
+   * The name of the Simple Log Service (SLS) project for the custom event source, provided in pairs with `logstore`. When updating an existing event-based blueprint, the original project is retained.
+   * 
    * @example
    * test-project
    */
   project?: string;
   /**
+   * @remarks
+   * The execution instruction passed to the digital employee when the event trigger is fired.
+   * 
    * @example
-   * 分析匹配到的错误事件，汇总影响范围和建议处理步骤。
+   * Analyze the matched error events, and summarize the impact scope and recommended handling steps
    */
   prompt?: string;
   /**
+   * @remarks
+   * The Search Processing Language (SPL) filter statement for the event source, executed before triggering the digital employee. Use `*` as the input, followed by pipeline filter conditions. If left empty, all events are forwarded.
+   * 
    * @example
    * * | where stage = \"ResponseStarted\"
    */
   spl?: string;
   /**
+   * @remarks
+   * The timeout setting for the event-based blueprint, in seconds. Valid values: 60 to 7200. It is used to check unfinished tasks during manual triggering.
+   * 
    * @example
    * 600
    */
   timeoutSeconds?: number;
   /**
+   * @remarks
+   * The custom variables passed to the event task. The variables are represented as a JSON object, and the variable values are strings.
+   * 
    * @example
    * {"region":"cn-hangzhou"}
    */
   variables?: { [key: string]: any };
   /**
+   * @remarks
+   * The name of the CloudMonitor workspace where the default event source is located. This can be omitted when using a custom `project` and `logstore`. When updating an existing default event source, the original workspace is retained.
+   * 
    * @example
    * test-workspace
    */
@@ -287,8 +414,20 @@ export class UpdateMissionRequestBlueprintEvent extends $dara.Model {
 }
 
 export class UpdateMissionRequestBlueprint extends $dara.Model {
+  /**
+   * @remarks
+   * The reserved list of calendar-based scheduling blueprints. Passing a non-empty list returns `400 NotSupported`. Omit this field when updating by using this operation.
+   */
   calendar?: UpdateMissionRequestBlueprintCalendar[];
+  /**
+   * @remarks
+   * The list of blueprints executed on a schedule based on cron expressions. Each blueprint configures the execution content and scheduling parameters for the scheduled trigger.
+   */
   cron?: UpdateMissionRequestBlueprintCron[];
+  /**
+   * @remarks
+   * The list of blueprints triggered by log or workspace events. Each blueprint can specify the event source, filter conditions, and execution content.
+   */
   event?: UpdateMissionRequestBlueprintEvent[];
   static names(): { [key: string]: string } {
     return {
@@ -326,28 +465,44 @@ export class UpdateMissionRequestBlueprint extends $dara.Model {
 
 export class UpdateMissionRequestConfiguration extends $dara.Model {
   /**
+   * @remarks
+   * The reserved credit limit for the long-term mission. Currently, this configuration is only saved and echoed back.
+   * 
    * @example
    * 99
    */
   credits?: number;
   /**
+   * @remarks
+   * The custom configuration of the long-term mission. It is represented as a JSON object, and the values are strings. The service saves and returns the submitted configuration content.
+   * 
    * @example
    * {"reportLanguage":"zh-CN"}
    */
   customConfig?: { [key: string]: any };
+  /**
+   * @remarks
+   * Specifies whether to enable the logon-free sharing link for task report artifacts. Set to `true` to enable, and `false` to disable.
+   */
   enableShareToken?: boolean;
   /**
+   * @remarks
+   * The model configuration, passed as a serialized JSON object string. When setting the model, both `provider` and `modelId` must be provided. You can also set only supported inference parameters such as `temperature`.
+   * 
    * @example
    * {"temperature":0.3}
    */
   modelConfig?: string;
   /**
+   * @remarks
+   * The Markdown plan that guides the execution of the long-term mission. If not empty, the length must be 256 to 40,960 bytes.
+   * 
    * @example
-   * # 每小时服务巡检
-   * 1. 每小时检查当前工作空间内核心服务的错误率、请求量和响应耗时。将结果与上一小时对比，并记录明显变化的服务名称和发生时间。
-   * 2. 查看异常时段的错误日志，按服务汇总错误类型和数量。对照同一时段的告警，说明哪些告警与日志中的异常对应，并标出需要进一步核对的现象。
-   * 3. 输出本次巡检报告，写明观测时间范围、主要发现和待跟进事项。将报告发送给任务绑定的通知对象。若核心指标保持稳定，报告中记录巡检范围和检查时间。
-   * 4. 在报告中注明数据来源和观测时间窗口，附上便于复查的日志检索条件。按影响范围排序，优先列出需要当班人员确认的异常。
+   * # Hourly service inspection
+   * 1. Check the error rate, request volume, and response time of core services in the current workspace every hour. Compare the results with the previous hour, and record the service names and the time of occurrence for those with significant changes.
+   * 2. View the error logs during the abnormal period, and summarize the error types and quantities by service. Compare with the alerts during the same period, explain which alerts correspond to the exceptions in the logs, and highlight the phenomena that require further verification.
+   * 3. Output the inspection report for this session, specifying the observation time range, main findings, and follow-up items. Send the report to the notification recipients bound to the node. If the core metrics remain stable, record the inspection scope and check time in the report.
+   * 4. Note the data source and observation time window in the report, and attach log search conditions for easy review. Sort by impact scope, prioritizing the exceptions that require confirmation by the on-duty personnel
    */
   plan?: string;
   static names(): { [key: string]: string } {
@@ -383,19 +538,58 @@ export class UpdateMissionRequestConfiguration extends $dara.Model {
 }
 
 export class UpdateMissionRequestNotification extends $dara.Model {
+  /**
+   * @remarks
+   * The list of reserved notification recipient IDs for voice call notifications. Omit this channel in the current call.
+   */
   call?: string[];
   /**
    * @remarks
-   * 按小写 provider 分组的 IM 接收目标；键为 provider（如 dingtalk、slack、wecom、msteams），不是 Connector 名称。配置目标本身不触发任务结束自动群发。
+   * The IM connector notification targets.
+   * 
+   * @example
+   * {"slack":[{"id":"C0DEMO12345","targetType":"group","displayName":"Inspection notification group"}]}
    */
   connector?: { [key: string]: MissionConnectorTarget[] };
+  /**
+   * @remarks
+   * The list of reserved notification recipient IDs for alert contact group notifications. Omit this channel in the current call.
+   */
   contactGroup?: string[];
+  /**
+   * @remarks
+   * The list of object IDs for CloudMonitor DingTalk chatbots.
+   */
   dingtalk?: string[];
+  /**
+   * @remarks
+   * The list of CloudMonitor contact IDs for email notifications. You must configure a valid email address for each contact.
+   */
   email?: string[];
+  /**
+   * @remarks
+   * The list of object IDs for CloudMonitor Lark chatbots.
+   */
   feishu?: string[];
+  /**
+   * @remarks
+   * The list of object IDs for CloudMonitor Slack chatbots.
+   */
   slack?: string[];
+  /**
+   * @remarks
+   * The list of CloudMonitor contact IDs for text message notifications. You must configure a valid mobile phone number for each contact.
+   */
   sms?: string[];
+  /**
+   * @remarks
+   * The list of object IDs for CloudMonitor custom alert webhooks.
+   */
   webhook?: string[];
+  /**
+   * @remarks
+   * The list of object IDs for CloudMonitor WeCom chatbots.
+   */
   wechat?: string[];
   static names(): { [key: string]: string } {
     return {
@@ -469,15 +663,24 @@ export class UpdateMissionRequestNotification extends $dara.Model {
 export class UpdateMissionRequestNotificationPolicy extends $dara.Model {
   /**
    * @remarks
-   * 按小写 provider 分组的 HIL 卡片接收目标；键为 provider（如 dingtalk、slack、wecom、msteams），不是 Connector 名称。未配置时不转发 HIL 卡片。
+   * The HIL IM notification channels.
+   * 
+   * @example
+   * {"slack":[{"id":"C0DEMO12345","targetType":"group","displayName":"Inspection notification group"}]}
    */
   hilChannels?: { [key: string]: MissionConnectorTarget[] };
   /**
+   * @remarks
+   * The region ID associated with the notification policy. This parameter must be provided together with `workspace`.
+   * 
    * @example
    * cn-hangzhou
    */
   region?: string;
   /**
+   * @remarks
+   * The name of the CloudMonitor workspace associated with the notification policy. This parameter must be provided together with `region`.
+   * 
    * @example
    * test_workspace
    */
@@ -511,15 +714,28 @@ export class UpdateMissionRequestNotificationPolicy extends $dara.Model {
 }
 
 export class UpdateMissionRequest extends $dara.Model {
+  /**
+   * @remarks
+   * The execution blueprints of the long-term mission. You can configure cron-based scheduled triggers and event-based triggers. When passed, the blueprint list is updated based on the submitted list, and existing blueprints retain their original trigger types.
+   */
   blueprint?: UpdateMissionRequestBlueprint;
+  /**
+   * @remarks
+   * The runtime configuration of the long-term mission, including the execution plan, model configuration, and custom configuration. Omitted configuration sub-fields retain their original values.
+   */
   configuration?: UpdateMissionRequestConfiguration;
   /**
+   * @remarks
+   * The description of the long-term mission, which can summarize the mission objectives and inspection content.
+   * 
    * @example
-   * 每小时检查核心服务的错误率和响应延迟，并汇总异常。
+   * Check the error rate and response latency of core services every hour, and summarize exceptions
    */
   description?: string;
   /**
    * @remarks
+   * The name of the digital employee currently bound to the long-term mission. Specify the original bound name to retain the binding during the update.
+   * 
    * This parameter is required.
    * 
    * @example
@@ -527,14 +743,32 @@ export class UpdateMissionRequest extends $dara.Model {
    */
   digitalEmployeeName?: string;
   /**
+   * @remarks
+   * The display name of the long-term mission.
+   * 
    * @example
-   * 每小时服务巡检
+   * Hourly service inspection
    */
   displayName?: string;
+  /**
+   * @remarks
+   * The enablement status of the long-term task. Set to `true` to enable or `false` to disable. The setting is synchronized to subordinate blueprints. If omitted, the existing status is retained.
+   */
   enabled?: boolean;
+  /**
+   * @remarks
+   * The notification settings for long-term tasks. You can specify CloudMonitor notification recipient IDs and the receiving targets for instant messaging connectors.
+   */
   notification?: UpdateMissionRequestNotification;
+  /**
+   * @remarks
+   * The notification policy for the long-term task, including the routing region, workspace, and instant messaging notification channels for human intervention.
+   */
   notificationPolicy?: UpdateMissionRequestNotificationPolicy;
   /**
+   * @remarks
+   * The custom variables at the long-term task level. The variables are represented as a JSON object with string values. The original variables of the task are retained during updates.
+   * 
    * @example
    * {"workspace":"ws"}
    */

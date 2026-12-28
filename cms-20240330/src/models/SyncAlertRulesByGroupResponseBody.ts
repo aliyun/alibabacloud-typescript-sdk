@@ -34,7 +34,7 @@ export class SyncAlertRulesByGroupResponseBodyData extends $dara.Model {
   group?: string;
   /**
    * @remarks
-   * The severity level of the alert rule. For example, `WARNING` indicates a warning alert.
+   * The severity level of the alert rule. For example, `WARNING` indicates a warning.
    * 
    * @example
    * WARNING
@@ -82,7 +82,7 @@ export class SyncAlertRulesByGroupResponseBodyData extends $dara.Model {
 export class SyncAlertRulesByGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of alert rules that are created or updated in the current synchronization.
+   * The list of alert rules created or updated in this synchronization.
    */
   data?: SyncAlertRulesByGroupResponseBodyData[];
   /**

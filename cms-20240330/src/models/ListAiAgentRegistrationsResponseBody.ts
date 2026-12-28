@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAiAgentRegistrationsResponseBodyAgentList extends $dara.Model {
   /**
    * @remarks
-   * The primary feature description of the AI Agent.
+   * The main feature description of the AI agent.
    * 
    * @example
    * Automatically performs root cause analysis on alerts, generates analysis reports, and sends notifications
@@ -13,7 +13,7 @@ export class ListAiAgentRegistrationsResponseBodyAgentList extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The English feature description of the AI Agent.
+   * The English feature description of the AI agent.
    * 
    * @example
    * Automatically performs root cause analysis on alerts, generates reports, and notifies.
@@ -21,7 +21,7 @@ export class ListAiAgentRegistrationsResponseBodyAgentList extends $dara.Model {
   descriptionEn?: string;
   /**
    * @remarks
-   * The primary display name of the AI Agent.
+   * The primary display name of the AI agent.
    * 
    * @example
    * Intelligent Root Cause Analysis Agent
@@ -29,7 +29,7 @@ export class ListAiAgentRegistrationsResponseBodyAgentList extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The English display name of the AI Agent.
+   * The English display name of the AI agent.
    * 
    * @example
    * RCA Agent
@@ -37,7 +37,7 @@ export class ListAiAgentRegistrationsResponseBodyAgentList extends $dara.Model {
   nameEn?: string;
   /**
    * @remarks
-   * The maximum rate for delivering events to the AI Agent, in events per minute.
+   * The maximum rate for delivering events to the AI agent, in events per minute.
    * 
    * @example
    * 5000
@@ -45,7 +45,7 @@ export class ListAiAgentRegistrationsResponseBodyAgentList extends $dara.Model {
   rateLimitPerMin?: number;
   /**
    * @remarks
-   * The source of the AI Agent registration record. SYSTEM indicates a system-level registration.
+   * The source of the AI agent registration record. `SYSTEM` indicates a system-level registration.
    * 
    * @example
    * SYSTEM
@@ -53,7 +53,7 @@ export class ListAiAgentRegistrationsResponseBodyAgentList extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The registration status of the AI Agent. ACTIVE indicates that the AI Agent is enabled.
+   * The registration status of the AI agent. `ACTIVE` indicates that the AI agent is enabled.
    * 
    * @example
    * ACTIVE
@@ -61,7 +61,7 @@ export class ListAiAgentRegistrationsResponseBodyAgentList extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The unique identifier of the AI Agent.
+   * The unique identifier of the AI agent.
    * 
    * @example
    * agent-rca-001
@@ -105,7 +105,7 @@ export class ListAiAgentRegistrationsResponseBodyAgentList extends $dara.Model {
 export class ListAiAgentRegistrationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of enabled AI Agent registration records returned on the current page.
+   * The list of enabled AI agent registration records returned on the current page.
    */
   agentList?: ListAiAgentRegistrationsResponseBodyAgentList[];
   /**
@@ -118,7 +118,7 @@ export class ListAiAgentRegistrationsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token used to query the next page. If a non-empty value is returned, pass it as is to the nextToken parameter in the next request. An empty string indicates that no more pages are available.
+   * The pagination token used to query the next page. If a non-empty value is returned, pass it as is to the `nextToken` parameter in the next request. An empty string indicates that no more pages are available.
    * 
    * @example
    * c3lzOjIw
@@ -134,7 +134,7 @@ export class ListAiAgentRegistrationsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of registration records that meet the query conditions, returned in the first query. Subsequent pages return -1. You can use the total count returned on the first page.
+   * The total number of registration records that meet the query conditions, returned in the first query. Subsequent pages return `-1`. You can use the total count returned on the first page.
    * 
    * @example
    * 21

@@ -5,19 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class ListIncidentTimelinesRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters the timeline by the change type. Valid values:
+   * Filters the incident timeline records by change type. Valid values:
    * 
-   * - IncidentCreation: Creates an incident.
-   * - EventAssociation: Associates an event.
-   * - IncidentAcknowledgement: Acknowledges an incident.
-   * - IncidentResolution: Resolves an incident.
-   * - IncidentEscalation: Escalates an incident.
-   * - NotificationSuppression: Suppresses notifications.
-   * - IncidentReassignment: Reassigns the handler of an incident.
-   * - NoteCreation: Adds a note.
-   * - SeverityChange: Changes the severity level.
-   * - IncidentReopen: Reopens an incident.
-   * - IncidentClosure: Closes an incident.
+   * - IncidentCreation: incident creation
+   * - EventAssociation: event association
+   * - IncidentAcknowledgement: incident acknowledgement
+   * - IncidentResolution: incident resolution
+   * - IncidentEscalation: incident escalation
+   * - NotificationSuppression: notification suppression
+   * - IncidentReassignment: incident reassignment
+   * - NoteCreation: note creation
+   * - SeverityChange: severity change
+   * - IncidentReopen: incident reopening
+   * - IncidentClosure: incident closure
    * 
    * @example
    * NotificationSuppression
@@ -25,7 +25,7 @@ export class ListIncidentTimelinesRequest extends $dara.Model {
   changeType?: string;
   /**
    * @remarks
-   * The end time of the query time range. The time is a UNIX timestamp in milliseconds and is inclusive. If you omit this parameter, the current server time is used. The maximum query time span is 30 days.
+   * The end time of the query time range. Use a millisecond-level UNIX timestamp. The end time is inclusive. If this parameter is omitted, the current server time is used. The maximum query time span is 30 days.
    * 
    * @example
    * 1784628693000
@@ -49,7 +49,7 @@ export class ListIncidentTimelinesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. You can omit this parameter when you query the first page. To query the next page, pass the nextToken value from the previous response.
+   * The pagination token. This parameter is optional when you query the first page. To query the next page, pass the nextToken value from the previous response.
    * 
    * @example
    * dGltZWxpbmUtcGFnZS1leGFtcGxl
@@ -65,7 +65,7 @@ export class ListIncidentTimelinesRequest extends $dara.Model {
   operator?: string;
   /**
    * @remarks
-   * The start time of the query time range. The time is a UNIX timestamp in milliseconds and is inclusive. If you omit this parameter, the start time is 30 days before the end time.
+   * The start time of the query time range. Use a millisecond-level UNIX timestamp. The start time is inclusive. If this parameter is omitted, the time 30 days before the end time is used.
    * 
    * @example
    * 1784625093000
@@ -73,7 +73,7 @@ export class ListIncidentTimelinesRequest extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * Filters the timeline by the title of the record. Specify the text included in the title.
+   * Filters the timeline records by title. Specify the text contained in the title.
    * 
    * @example
    * testLive
@@ -81,7 +81,7 @@ export class ListIncidentTimelinesRequest extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * Filters the timeline by the operation source. A value of sys indicates a system operation, and a value of user indicates a user operation.
+   * Filters the incident timeline by operation source. sys indicates system operations, and user indicates user operations.
    * 
    * @example
    * sys

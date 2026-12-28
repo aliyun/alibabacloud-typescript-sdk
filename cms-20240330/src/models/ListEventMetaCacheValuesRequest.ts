@@ -13,7 +13,7 @@ export class ListEventMetaCacheValuesRequest extends $dara.Model {
   fieldType?: string;
   /**
    * @remarks
-   * The metadata key name for which to query the value list.
+   * The metadata key for which to query the list of values.
    * 
    * @example
    * _cms_rule_id
@@ -21,7 +21,7 @@ export class ListEventMetaCacheValuesRequest extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The keyword used for fuzzy matching of metadata values.
+   * The keyword used to fuzzy match metadata values.
    * 
    * @example
    * rule-abc
@@ -37,7 +37,7 @@ export class ListEventMetaCacheValuesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination cursor. Do not specify this parameter for the first request. To query subsequent pages, specify the nextToken value returned in the previous response.
+   * The pagination token. Do not specify this parameter for the first request. To query the next page, specify the `nextToken` value returned in the previous response.
    * 
    * @example
    * eyJ0eXBlIjoiZ3JvdXBieSIsImN1cnNvciI6InJ1bGUteHl6LTQ1NiJ9
@@ -45,7 +45,7 @@ export class ListEventMetaCacheValuesRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The workspace ID. If this parameter is not specified, the query is performed across workspaces.
+   * The workspace ID. If not specified, the query is performed across workspaces.
    * 
    * @example
    * default-cms-cn-hangzhou-278432

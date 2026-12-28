@@ -21,7 +21,7 @@ export class ListAlertRulesShrinkRequest extends $dara.Model {
   bizSource?: string;
   /**
    * @remarks
-   * The data source type of the alert rule used for filtering. Examples: CMS_BASIC_DS (CloudMonitor basic monitoring data source) and PROMETHEUS_DS (Prometheus data source).
+   * The data source type used to filter alert rules, such as CMS_BASIC_DS for the CloudMonitor basic monitoring data source or PROMETHEUS_DS for the Prometheus data source.
    * 
    * @example
    * CMS_BASIC_DS
@@ -79,7 +79,7 @@ export class ListAlertRulesShrinkRequest extends $dara.Model {
   notifyStrategyId?: string;
   /**
    * @remarks
-   * Specifies whether to filter by the global scope of monitored resources. A value of true indicates that the alert rule applies to all resources of the specified type in the account and region. A value of false indicates that the alert rule does not apply to all resources. If observeResourceInstanceId is specified, the API queries rules with a non-global scope, and this parameter is overridden to false even if true is passed.
+   * Specifies whether to filter by the global scope of the monitored resources. A value of true indicates that the alert rule applies to all resources of the specified type in the account and region. A value of false indicates that the alert rule does not apply to all resources. If observeResourceInstanceId is specified, the API queries non-global scopes, and this parameter is overridden to false even if true is passed.
    */
   observeResourceGlobalScope?: boolean;
   /**
@@ -92,7 +92,7 @@ export class ListAlertRulesShrinkRequest extends $dara.Model {
   observeResourceInstanceId?: string;
   /**
    * @remarks
-   * The monitored resource or entity type associated with the alert rule used for filtering. Examples: acs.ecs.instance (ECS instance) and apm.service (APM service).
+   * The monitored resource or entity type associated with the alert rule, used for filtering. Examples include acs.ecs.instance for ECS instances and apm.service for APM services.
    * 
    * @example
    * apm.service
@@ -100,7 +100,7 @@ export class ListAlertRulesShrinkRequest extends $dara.Model {
   observeResourceType?: string;
   /**
    * @remarks
-   * The page number. Pages start from page 1.
+   * The page number. Pages start from 1.
    * 
    * @example
    * 1
@@ -124,7 +124,7 @@ export class ListAlertRulesShrinkRequest extends $dara.Model {
   partitionKey?: string;
   /**
    * @remarks
-   * The alert severity levels configured for the rule used for filtering. Separate multiple levels with commas (,). The values are case-insensitive, and rules matching any specified level are returned. Valid values: CRITICAL, ERROR, WARNING, and INFO. If this parameter is not specified or is left empty, rules are not filtered by severity level. Unrecognized levels return a parameter error.
+   * The alert severity levels configured for the rule, used for filtering. Separate multiple levels with commas (,). The values are case-insensitive, and rules matching any specified level are returned. Valid values: CRITICAL, ERROR, WARNING, and INFO. If this parameter is not specified or is left empty, rules are not filtered by severity level. Unrecognized levels return a parameter error.
    * 
    * @example
    * CRITICAL,ERROR

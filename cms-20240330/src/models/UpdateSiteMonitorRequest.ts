@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateSiteMonitorRequestCustomSchedule extends $dara.Model {
   /**
    * @remarks
-   * The list of day numbers of the week on which probes are executed.
+   * The list of day numbers of the week when probes are executed.
    */
   days?: number[];
   /**
    * @remarks
-   * The end hour of the probe period, using the time zone specified by timeZone.
+   * The end hour of the probing period, using the time zone specified by timeZone.
    * 
    * @example
    * 9
@@ -18,7 +18,7 @@ export class UpdateSiteMonitorRequestCustomSchedule extends $dara.Model {
   endHour?: number;
   /**
    * @remarks
-   * The start hour of the probe period, using the time zone specified by timeZone.
+   * The start hour of the probing period, using the time zone specified by timeZone.
    * 
    * @example
    * 8
@@ -26,7 +26,7 @@ export class UpdateSiteMonitorRequestCustomSchedule extends $dara.Model {
   startHour?: number;
   /**
    * @remarks
-   * The time zone of the probe schedule, used to interpret startHour and endHour.
+   * The time zone of the probing schedule, used to interpret startHour and endHour.
    * 
    * @example
    * Asia/Shanghai
@@ -81,7 +81,7 @@ export class UpdateSiteMonitorRequestIspCities extends $dara.Model {
   isp?: string;
   /**
    * @remarks
-   * The network type of the detection point, such as IDC (data center), LASTMILE (home broadband), and MOBILE (mobile network). The available types depend on the detection point and task type.
+   * The network type of the detection point, such as IDC (data center), LASTMILE (last mile), and MOBILE (mobile network). Available types depend on the detection point and task type.
    * 
    * @example
    * IDC
@@ -115,7 +115,7 @@ export class UpdateSiteMonitorRequestIspCities extends $dara.Model {
 export class UpdateSiteMonitorRequest extends $dara.Model {
   /**
    * @remarks
-   * The target address to probe. Specify a URL, domain name, or IP address based on the probe protocol of the task.
+   * The target address to monitor. Specify a URL, domain name, or IP address based on the probing protocol of the task.
    * 
    * @example
    * www.example.com
@@ -123,12 +123,12 @@ export class UpdateSiteMonitorRequest extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * The custom probe schedule, which specifies the probe days of the week, start and end hours, and time zone.
+   * The custom probing schedule, which specifies the probing days of the week, start and end hours, and time zone.
    */
   customSchedule?: UpdateSiteMonitorRequestCustomSchedule;
   /**
    * @remarks
-   * The time interval between two consecutive probes. Values from 1 to 60 are interpreted in minutes, and values from 1000 to 60000 are interpreted in milliseconds. The available values in milliseconds are limited by account permissions and probe types.
+   * The time interval between two consecutive probes. Values from 1 to 60 are interpreted as minutes, and values from 1000 to 60000 are interpreted as milliseconds. Available values in milliseconds are subject to account permissions and probe types.
    * 
    * @example
    * 60
@@ -136,7 +136,7 @@ export class UpdateSiteMonitorRequest extends $dara.Model {
   interval?: number;
   /**
    * @remarks
-   * The unit of the probe interval. min indicates minutes, and ms indicates milliseconds. When you update interval, the server determines the actual unit based on its value.
+   * The unit of the probing interval. min indicates minutes, and ms indicates milliseconds. When updating interval, the server determines the actual unit based on its value.
    * 
    * @example
    * min
@@ -149,7 +149,7 @@ export class UpdateSiteMonitorRequest extends $dara.Model {
   ispCities?: UpdateSiteMonitorRequestIspCities[];
   /**
    * @remarks
-   * The extended configuration for the probe protocol, passed as a JSON string. The supported configuration items vary based on the probe protocol of the task.
+   * The extended configuration corresponding to the probing protocol, passed as a JSON string. The supported configuration items vary depending on the probing protocol of the task.
    * 
    * @example
    * {"http_method":"get"}

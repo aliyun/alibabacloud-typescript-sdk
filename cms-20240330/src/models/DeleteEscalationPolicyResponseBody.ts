@@ -13,7 +13,7 @@ export class DeleteEscalationPolicyResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the deleted escalation policy, which is the same as the `uuid` in the request.
+   * The ID of the deleted escalation policy, which is the same as the uuid in the request.
    * 
    * @example
    * e317cd2170444fb187523ae50a9a690c

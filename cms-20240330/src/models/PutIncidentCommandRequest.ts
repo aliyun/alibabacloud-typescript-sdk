@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PutIncidentCommandRequest extends $dara.Model {
   /**
    * @remarks
-   * The event command passed as a JSON string. The `command` field specifies the operation to execute. For example, `CLAIM` indicates claiming an event. Other fields depend on the selected command. When constructing an HTTP query string directly, URL-encode this value.
+   * The event command passed as a JSON string. The command field specifies the operation to execute, such as CLAIM for claiming an event. Other fields depend on the selected command. When constructing an HTTP query string directly, URL-encode this value.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class PutIncidentCommandRequest extends $dara.Model {
   commandContent?: string;
   /**
    * @remarks
-   * The session JWT of the event handling page. This value is obtained from the `sessionId` parameter in the page URL and is used to identify the calling user and the workspace.
+   * The session JWT of the event handling page. This value is obtained from the sessionId parameter in the page URL and is used to identify the calling user and the workspace.
    * 
    * @example
    * [REDACTED JWT]
@@ -23,7 +23,7 @@ export class PutIncidentCommandRequest extends $dara.Model {
   session?: string;
   /**
    * @remarks
-   * The operation JWT used for event handling. When executing regular event commands, use an unexpired token that is issued after logon and matches the current calling identity.
+   * The operation JWT used for event handling. When executing standard event commands, use an unexpired token that is issued after logon and matches the current calling identity.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class PutIncidentCommandRequest extends $dara.Model {
   token?: string;
   /**
    * @remarks
-   * The CloudMonitor workspace ID. When calling this operation from the console, pass the ID of the workspace to which the target event belongs.
+   * The CloudMonitor workspace ID. When calling this operation from the console, specify the ID of the workspace to which the target event belongs.
    * 
    * @example
    * default-cms-1234567890123456-cn-hangzhou

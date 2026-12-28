@@ -35,7 +35,7 @@ export class EnableSiteMonitorResponseBodyData extends $dara.Model {
 export class EnableSiteMonitorResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of the start operation, including the number of site monitoring tasks updated in this operation.
+   * The result of the start operation, including the number of site monitoring tasks updated.
    */
   data?: EnableSiteMonitorResponseBodyData;
   /**

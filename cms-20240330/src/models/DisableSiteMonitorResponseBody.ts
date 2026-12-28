@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class DisableSiteMonitorResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The number of site monitoring task records updated by this disable operation.
+   * 
    * @example
    * 1
    */
@@ -30,8 +33,15 @@ export class DisableSiteMonitorResponseBodyData extends $dara.Model {
 }
 
 export class DisableSiteMonitorResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The result of disabling the site monitoring task, including the number of task records updated by this operation.
+   */
   data?: DisableSiteMonitorResponseBodyData;
   /**
+   * @remarks
+   * Id of the request
+   * 
    * @example
    * 3B817A2E-6D54-4AC8-9D7B-2ACF5E71480C
    */

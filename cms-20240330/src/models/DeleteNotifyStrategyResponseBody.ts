@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteNotifyStrategyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the notification policy returned upon successful deletion. The value is the same as the notifyStrategyId request parameter.
+   * The ID of the notification policy returned upon successful deletion, which is the same as the notifyStrategyId request parameter.
    * 
    * @example
    * 5c3a1e8078364b4f9d11c9a2e041b782

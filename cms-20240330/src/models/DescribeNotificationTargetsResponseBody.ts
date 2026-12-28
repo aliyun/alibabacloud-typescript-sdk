@@ -4,15 +4,25 @@ import * as $dara from '@darabonba/typescript';
 
 export class DescribeNotificationTargetsResponseBodyTargetsChannels extends $dara.Model {
   /**
+   * @remarks
+   * The notification address of the channel. Email channels return email addresses, SMS and call channels return phone numbers, and webhook channels return webhook URLs.
+   * 
    * @example
    * ops@example.com
    */
   address?: string;
   /**
+   * @remarks
+   * The type of the channel. The valid values are the same as the enum values of the `channelType` request parameter.
+   * 
    * @example
    * EMAIL
    */
   channelType?: string;
+  /**
+   * @remarks
+   * Indicates whether the channel address is verified. This field is returned only for email, SMS, and call channels. A value of `true` indicates that the address is verified. A value of `false` indicates that the address is not verified.
+   */
   verified?: boolean;
   static names(): { [key: string]: string } {
     return {
@@ -40,15 +50,25 @@ export class DescribeNotificationTargetsResponseBodyTargetsChannels extends $dar
 }
 
 export class DescribeNotificationTargetsResponseBodyTargets extends $dara.Model {
+  /**
+   * @remarks
+   * The list of notification channels returned in this query. If `channelType` is specified, only channels of that type are returned for each target.
+   */
   channels?: DescribeNotificationTargetsResponseBodyTargetsChannels[];
   /**
+   * @remarks
+   * The identifier of the notification target. You can use this value to specify the receiving target when sending notifications.
+   * 
    * @example
    * opscontact
    */
   identifier?: string;
   /**
+   * @remarks
+   * The display name of the notification target.
+   * 
    * @example
-   * 运维值班
+   * Operations Duty
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -81,12 +101,22 @@ export class DescribeNotificationTargetsResponseBodyTargets extends $dara.Model 
 
 export class DescribeNotificationTargetsResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * Id of the request
+   * 
    * @example
    * 81A7C20D-CED4-2B35-A518-6D7E92407483
    */
   requestId?: string;
+  /**
+   * @remarks
+   * The list of notification targets returned in this query. Each target includes an identifier, a display name, and a list of channels.
+   */
   targets?: DescribeNotificationTargetsResponseBodyTargets[];
   /**
+   * @remarks
+   * The number of notification targets returned in this request, which is equal to the number of elements in `targets`.
+   * 
    * @example
    * 2
    */

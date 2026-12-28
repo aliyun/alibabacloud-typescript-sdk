@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class VerifyItsmOperatorResponseBodyData extends $dara.Model {
   /**
+   * @remarks
+   * The name of the contact who passed the verification code check.
+   * 
    * @example
-   * 李明
+   * Li Ming
    */
   operator?: string;
   /**
+   * @remarks
+   * The operation token issued after the verification code is verified. This token is used to identify the operator in subsequent event operations.
+   * 
    * @example
    * [REDACTED JWT]
    */
@@ -37,8 +43,15 @@ export class VerifyItsmOperatorResponseBodyData extends $dara.Model {
 }
 
 export class VerifyItsmOperatorResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The operator information returned after the verification code is verified. The information includes the operator name and operation token.
+   */
   data?: VerifyItsmOperatorResponseBodyData;
   /**
+   * @remarks
+   * Id of the request
+   * 
    * @example
    * A1B2C3D4-E5F6-47A8-9B01-C2D3E4F56789
    */

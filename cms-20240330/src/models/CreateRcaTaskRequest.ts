@@ -13,7 +13,7 @@ export class CreateRcaTaskRequest extends $dara.Model {
   alertRuleId?: string;
   /**
    * @remarks
-   * The name of the digital employee corresponding to `threadId`.
+   * The name of the digital employee corresponding to threadId.
    * 
    * This parameter is required.
    * 
@@ -31,7 +31,7 @@ export class CreateRcaTaskRequest extends $dara.Model {
   incidentUuid?: string;
   /**
    * @remarks
-   * The region ID of the root cause analysis task. When initiating analysis by alert, the operation queries alert rules in this region.
+   * The region ID of the root cause analysis task. When initiating analysis based on an alert, the operation queries alert rules in this region.
    * 
    * This parameter is required.
    * 
@@ -41,7 +41,7 @@ export class CreateRcaTaskRequest extends $dara.Model {
   rcaRegionId?: string;
   /**
    * @remarks
-   * The ID of the digital employee conversation. Initiate a digital employee conversation first, and then pass the obtained conversation ID to this operation.
+   * The ID of the digital employee session. Initiate a digital employee session first, and then pass the obtained session ID to this operation.
    * 
    * This parameter is required.
    * 

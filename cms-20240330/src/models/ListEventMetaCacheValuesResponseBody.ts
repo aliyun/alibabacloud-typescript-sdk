@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListEventMetaCacheValuesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The value list.
+   * The list of values.
    * 
    * @example
    * ["rule-abc-123","rule-xyz-456"]
@@ -21,7 +21,7 @@ export class ListEventMetaCacheValuesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination cursor used to query the next page. If this parameter is empty, the query is complete.
+   * The pagination token used to query the next page. An empty value indicates that the query is complete.
    * 
    * @example
    * eyJ0eXBlIjoiZ3JvdXBieSIsImN1cnNvciI6InJ1bGUteHl6LTQ1NiJ9

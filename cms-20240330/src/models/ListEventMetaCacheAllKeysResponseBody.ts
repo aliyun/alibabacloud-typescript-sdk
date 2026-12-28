@@ -6,7 +6,7 @@ import { ListEventMetaCacheAllKeysDataResult } from "./ListEventMetaCacheAllKeys
 export class ListEventMetaCacheAllKeysResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The lists of keys grouped by field type.
+   * The keys grouped by field type.
    */
   data?: ListEventMetaCacheAllKeysDataResult;
   /**
