@@ -17302,7 +17302,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disassociates the TOTP from a specified user.
+   * Unbinds the TOTP of a specified user.
    * 
    * @param request - UnbindTotpAuthenticatorRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -17313,6 +17313,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.totpAuthenticatorId)) {
+      query["TotpAuthenticatorId"] = request.totpAuthenticatorId;
     }
 
     if (!$dara.isNull(request.userId)) {
@@ -17337,7 +17341,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disassociates the TOTP from a specified user.
+   * Unbinds the TOTP of a specified user.
    * 
    * @param request - UnbindTotpAuthenticatorRequest
    * @returns UnbindTotpAuthenticatorResponse
