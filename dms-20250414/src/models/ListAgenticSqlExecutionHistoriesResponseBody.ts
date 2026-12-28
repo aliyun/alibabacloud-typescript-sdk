@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actor. User IDs start with usr_, and agent IDs start with agt_.
+   * The ID of the executor. User IDs start with usr_, and agent IDs start with agt_.
    * 
    * @example
    * usr_10001
@@ -13,7 +13,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   actorId?: string;
   /**
    * @remarks
-   * The name of the actor.
+   * The name of the executor.
    * 
    * @example
    * demo-user
@@ -21,9 +21,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   actorName?: string;
   /**
    * @remarks
-   * The type of the actor. Valid values:
-   * - HUMAN: User.
-   * - AGENT: Agent.
+   * The type of the executor. Valid values: HUMAN, which indicates a user, and AGENT, which indicates an agent.
    * 
    * @example
    * HUMAN
@@ -63,7 +61,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   apiName?: string;
   /**
    * @remarks
-   * The catalog UUID to which this execution belongs.
+   * The catalog UUID to which the current execution belongs.
    * 
    * @example
    * mc-HZ-OfjcNc2z***
@@ -71,7 +69,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   catalogUuid?: string;
   /**
    * @remarks
-   * The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when not recorded.
+   * The IP address of the client that initiated the execution, excluding the port. This parameter is empty in workflow scenarios or when the IP address is not recorded.
    * 
    * @example
    * 203.0.113.10
@@ -95,7 +93,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   databaseSearchName?: string;
   /**
    * @remarks
-   * The database UUID to which this execution belongs.
+   * The database UUID to which the current execution belongs.
    * 
    * @example
    * md-HZ-fp9K7r***
@@ -103,7 +101,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   databaseUuid?: string;
   /**
    * @remarks
-   * The error message when the execution fails.
+   * The error message returned when the execution fails.
    * 
    * @example
    * syntax error
@@ -119,15 +117,20 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   executedSql?: string;
   /**
    * @remarks
-   * The execution status. Valid values:
-   * - SUCCESS: The execution succeeded.
-   * - FAILED: The execution failed.
-   * - BLOCKED: The execution was blocked or not actually executed.
+   * The execution status. Valid values: SUCCESS, FAILED, and BLOCKED. A value of BLOCKED indicates that the execution was intercepted or not actually executed.
    * 
    * @example
    * SUCCESS
    */
   executionStatus?: string;
+  /**
+   * @remarks
+   * The network type of the client for the current execution. Valid values: public, private, and internal. This parameter is empty when the network type is not recorded or cannot be identified. It is not inferred from the client IP address.
+   * 
+   * @example
+   * public
+   */
+  networkType?: string;
   /**
    * @remarks
    * The original SQL statement.
@@ -138,7 +141,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   originalSql?: string;
   /**
    * @remarks
-   * The query ID of this execution.
+   * The query ID of the current execution.
    * 
    * @example
    * trace-10001
@@ -154,9 +157,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
   returnedRows?: number;
   /**
    * @remarks
-   * The execution scenario. Valid values:
-   * - AGENT_QUERY: The agent directly executes the SQL statement.
-   * - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+   * The execution scenario. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow.
    * 
    * @example
    * AGENT_QUERY
@@ -203,6 +204,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
       error: 'Error',
       executedSql: 'ExecutedSql',
       executionStatus: 'ExecutionStatus',
+      networkType: 'NetworkType',
       originalSql: 'OriginalSql',
       queryId: 'QueryId',
       returnedRows: 'ReturnedRows',
@@ -230,6 +232,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBodyData extends $dara.Mode
       error: 'string',
       executedSql: 'string',
       executionStatus: 'string',
+      networkType: 'string',
       originalSql: 'string',
       queryId: 'string',
       returnedRows: 'number',
@@ -281,9 +284,7 @@ export class ListAgenticSqlExecutionHistoriesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * - true: The request is successful.
-   * - false: The request fails.
+   * Indicates whether the request is successful. Valid values: true and false.
    */
   success?: boolean;
   /**

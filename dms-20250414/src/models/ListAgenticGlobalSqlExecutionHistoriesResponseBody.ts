@@ -21,9 +21,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   actorName?: string;
   /**
    * @remarks
-   * The type of the actor. Valid values:
-   * - HUMAN: User.
-   * - AGENT: Agent.
+   * The type of the actor. HUMAN indicates a user, and AGENT indicates an agent.
    * 
    * @example
    * HUMAN
@@ -39,7 +37,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   affectedRows?: number;
   /**
    * @remarks
-   * The ID of the user to whom the agent belongs, starting with usr_.
+   * The ID of the user to which the agent belongs, starting with usr_.
    * 
    * @example
    * usr_10001
@@ -63,7 +61,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   apiName?: string;
   /**
    * @remarks
-   * The catalog UUID to which this execution belongs.
+   * The catalog UUID to which the current execution belongs.
    * 
    * @example
    * mc-HZ-OfjcNc2z***
@@ -71,7 +69,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   catalogUuid?: string;
   /**
    * @remarks
-   * The IP address of the client that initiated the execution, excluding the port. This field is empty in workflow scenarios or when the IP address is not recorded.
+   * The IP address of the client that initiates the execution, excluding the port. This field is empty in workflow scenarios or when not recorded.
    * 
    * @example
    * 203.0.113.10
@@ -95,7 +93,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   databaseSearchName?: string;
   /**
    * @remarks
-   * The database UUID to which this execution belongs.
+   * The database UUID to which the current execution belongs.
    * 
    * @example
    * md-HZ-fp9K7r***
@@ -103,7 +101,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   databaseUuid?: string;
   /**
    * @remarks
-   * The error message returned when the execution fails.
+   * The error message when the execution fails.
    * 
    * @example
    * syntax error
@@ -111,7 +109,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   error?: string;
   /**
    * @remarks
-   * The actual SQL statement executed.
+   * The actually executed SQL statement.
    * 
    * @example
    * SELECT 1
@@ -119,15 +117,20 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   executedSql?: string;
   /**
    * @remarks
-   * The execution status. Valid values:
-   * - SUCCESS: The execution is successful.
-   * - FAILED: The execution fails.
-   * - BLOCKED: The execution is intercepted or not actually executed.
+   * The execution status. SUCCESS indicates success, FAILED indicates failure, and BLOCKED indicates that the execution was blocked or not actually executed.
    * 
    * @example
    * SUCCESS
    */
   executionStatus?: string;
+  /**
+   * @remarks
+   * The client network type of the current execution. Valid values: public, private, and internal. This field is empty when not recorded or unidentifiable, and is not inferred from the client IP address.
+   * 
+   * @example
+   * public
+   */
+  networkType?: string;
   /**
    * @remarks
    * The original SQL statement.
@@ -138,7 +141,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   originalSql?: string;
   /**
    * @remarks
-   * The query ID of this execution.
+   * The query ID of the current execution.
    * 
    * @example
    * trace-10001
@@ -154,9 +157,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   returnedRows?: number;
   /**
    * @remarks
-   * The execution scenario. Valid values:
-   * - AGENT_QUERY: The agent directly executes the SQL statement.
-   * - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+   * The execution scenario. AGENT_QUERY indicates that the agent directly executes the SQL statement, and WORKFLOW_QUERY indicates that the SQL statement is asynchronously executed through a workflow.
    * 
    * @example
    * AGENT_QUERY
@@ -172,7 +173,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
   sqlType?: string;
   /**
    * @remarks
-   * The execution start time. Format: yyyy-MM-dd HH:mm:ss.
+   * The execution start time, in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2026-01-01 00:00:00
@@ -203,6 +204,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
       error: 'Error',
       executedSql: 'ExecutedSql',
       executionStatus: 'ExecutionStatus',
+      networkType: 'NetworkType',
       originalSql: 'OriginalSql',
       queryId: 'QueryId',
       returnedRows: 'ReturnedRows',
@@ -230,6 +232,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBodyData extends $dar
       error: 'string',
       executedSql: 'string',
       executionStatus: 'string',
+      networkType: 'string',
       originalSql: 'string',
       queryId: 'string',
       returnedRows: 'number',
@@ -281,9 +284,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesResponseBody extends $dara.Mo
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * - true: The request is successful.
-   * - false: The request fails.
+   * Indicates whether the request is successful. true indicates success, and false indicates failure.
    */
   success?: boolean;
   /**

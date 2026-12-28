@@ -4716,7 +4716,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
+   * Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
    * 
    * @param request - ListAgenticSqlExecutionHistoriesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4791,7 +4791,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
+   * Queries the SQL execution history visible to the current caller, sorted in descending order by execution start time. Only includes AGENT_QUERY and WORKFLOW_QUERY.
    * 
    * @param request - ListAgenticSqlExecutionHistoriesRequest
    * @returns ListAgenticSqlExecutionHistoriesResponse

@@ -13,7 +13,7 @@ export class OneMetaKnowledgeBaseDocument extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The number of chunks.
+   * The number of knowledge chunks.
    * 
    * @example
    * 123
@@ -21,7 +21,7 @@ export class OneMetaKnowledgeBaseDocument extends $dara.Model {
   docsCount?: number;
   /**
    * @remarks
-   * The name of the document loader.
+   * The document loader name.
    * 
    * @example
    * ADBPGLoader
@@ -29,7 +29,7 @@ export class OneMetaKnowledgeBaseDocument extends $dara.Model {
   documentLoaderName?: string;
   /**
    * @remarks
-   * The file extension.
+   * The document extension type.
    * 
    * @example
    * md
@@ -37,7 +37,7 @@ export class OneMetaKnowledgeBaseDocument extends $dara.Model {
   fileExt?: string;
   /**
    * @remarks
-   * The file size, in bytes.
+   * The document size in bytes.
    * 
    * @example
    * 20307
@@ -45,7 +45,7 @@ export class OneMetaKnowledgeBaseDocument extends $dara.Model {
   fileSize?: number;
   /**
    * @remarks
-   * When the document was created.
+   * The document creation time.
    * 
    * @example
    * 2026-04-22 22:59:35
@@ -53,7 +53,7 @@ export class OneMetaKnowledgeBaseDocument extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * When the document was last modified.
+   * The document modification time.
    * 
    * @example
    * 2026-04-24 21:22:53
@@ -69,7 +69,7 @@ export class OneMetaKnowledgeBaseDocument extends $dara.Model {
   kbUuid?: string;
   /**
    * @remarks
-   * Keywords extracted from the document.
+   * The document keywords.
    * 
    * @example
    * ["test","abc"]
@@ -85,17 +85,13 @@ export class OneMetaKnowledgeBaseDocument extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The document status. Valid values are:
+   * The document status. Valid values:
    * 
-   * - **0**: Complete.
-   * 
-   * - **-1**: Unprocessed.
-   * 
-   * - **-2**: Parsing.
-   * 
-   * - **-3**: Failed.
-   * 
-   * - **-4**: Canceled.
+   * - **0**: The document is parsed.
+   * - **-1**: The document is not parsed.
+   * - **-2**: The document is being parsed.
+   * - **-3**: The document parsing failed.
+   * - **-4**: The document parsing is canceled.
    * 
    * @example
    * 0
@@ -103,7 +99,7 @@ export class OneMetaKnowledgeBaseDocument extends $dara.Model {
   state?: number;
   /**
    * @remarks
-   * The summary of the document.
+   * The document summary.
    * 
    * @example
    * This is a test document.
@@ -111,7 +107,7 @@ export class OneMetaKnowledgeBaseDocument extends $dara.Model {
   summary?: string;
   /**
    * @remarks
-   * The name of the text splitter.
+   * The document tokenizer name.
    * 
    * @example
    * ChineseRecursiveTextSplitter

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OneMetaKnowledgeBase extends $dara.Model {
   /**
    * @remarks
-   * The creator of the knowledge base.
+   * The creator.
    * 
    * @example
    * 20464374909***
@@ -13,7 +13,7 @@ export class OneMetaKnowledgeBase extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * The description of the knowledge base.
+   * The knowledge base description.
    * 
    * @example
    * order knowledgebase
@@ -21,7 +21,7 @@ export class OneMetaKnowledgeBase extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The domain of the knowledge base.
+   * The knowledge base scope.
    * 
    * @example
    * vehicle
@@ -29,7 +29,7 @@ export class OneMetaKnowledgeBase extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * Additional information about the knowledge base.
+   * The additional information of the knowledge base.
    * 
    * @example
    * {"keywords":"sales,vehicle brand"}
@@ -37,7 +37,7 @@ export class OneMetaKnowledgeBase extends $dara.Model {
   extraInfo?: string;
   /**
    * @remarks
-   * The time when the knowledge base was created.
+   * The creation time.
    * 
    * @example
    * 2026-05-14 11:30:00
@@ -45,7 +45,7 @@ export class OneMetaKnowledgeBase extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the knowledge base was last modified.
+   * The update time.
    * 
    * @example
    * 2026-05-14 11:30:39
@@ -53,7 +53,7 @@ export class OneMetaKnowledgeBase extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The UUID of the knowledge base.
+   * The knowledge base UUID.
    * 
    * @example
    * kb-***
@@ -61,7 +61,7 @@ export class OneMetaKnowledgeBase extends $dara.Model {
   kbUuid?: string;
   /**
    * @remarks
-   * The name of the knowledge base.
+   * The knowledge base name.
    * 
    * @example
    * order_kb
@@ -69,7 +69,9 @@ export class OneMetaKnowledgeBase extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The state of the knowledge base. Valid values include 0 (No data) and 1 (Available).
+   * The knowledge base status. Valid values:
+   * - 0: No data
+   * - 1: Available
    * 
    * @example
    * 1
@@ -77,7 +79,7 @@ export class OneMetaKnowledgeBase extends $dara.Model {
   state?: number;
   /**
    * @remarks
-   * The tag of the knowledge base.
+   * The knowledge base tags.
    * 
    * @example
    * 4phsj52f81ymlm***

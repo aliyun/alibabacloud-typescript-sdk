@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class OneMetaKnowledgeBaseChunk extends $dara.Model {
   /**
    * @remarks
-   * The time when the chunk was last modified.
+   * The knowledge chunk modification time.
    * 
    * @example
    * 2026-04-20 15:51:27
@@ -13,7 +13,7 @@ export class OneMetaKnowledgeBaseChunk extends $dara.Model {
   chunkMtime?: string;
   /**
    * @remarks
-   * The title of the chunk.
+   * The knowledge chunk title.
    * 
    * @example
    * titile1
@@ -21,7 +21,7 @@ export class OneMetaKnowledgeBaseChunk extends $dara.Model {
   chunkTitle?: string;
   /**
    * @remarks
-   * The content of the chunk.
+   * The knowledge chunk content.
    * 
    * @example
    * abc
@@ -29,7 +29,7 @@ export class OneMetaKnowledgeBaseChunk extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The name of the document.
+   * The document name.
    * 
    * @example
    * test.md
@@ -37,7 +37,7 @@ export class OneMetaKnowledgeBaseChunk extends $dara.Model {
   docName?: string;
   /**
    * @remarks
-   * The unique identifier for the chunk.
+   * The knowledge chunk ID.
    * 
    * @example
    * 2e12aeb5-52cd-4834-bcd8-****

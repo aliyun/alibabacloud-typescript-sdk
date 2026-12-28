@@ -3,29 +3,8 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DLColumn extends $dara.Model {
-  /**
-   * @remarks
-   * The comment of the column.
-   * 
-   * @example
-   * from deserializer
-   */
   comment?: string;
-  /**
-   * @remarks
-   * The name of the column.
-   * 
-   * @example
-   * col
-   */
   name?: string;
-  /**
-   * @remarks
-   * The data type of the column. Valid values: array, bigint, binary, boolean, char, date, decimal, double, float, int, interval, map, set, smallint, string, struct, timestamp, tinyint, union, and varchar.
-   * 
-   * @example
-   * string
-   */
   type?: string;
   static names(): { [key: string]: string } {
     return {

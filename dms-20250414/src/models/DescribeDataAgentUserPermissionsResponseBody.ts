@@ -23,7 +23,7 @@ export class DescribeDataAgentUserPermissionsResponseBodyDataRowColumnPermission
   deniedColumns?: string[];
   /**
    * @remarks
-   * The row filter condition for this row and column permission. For example, `month=\"b\"` indicates filtering by the month field. An empty value indicates that no row filtering is performed.
+   * The row filter condition for this row and column permission. For example, `month=\"b\"` indicates filtering by the month field. An empty value indicates that no row filtering is applied.
    * 
    * @example
    * month=\"b\"

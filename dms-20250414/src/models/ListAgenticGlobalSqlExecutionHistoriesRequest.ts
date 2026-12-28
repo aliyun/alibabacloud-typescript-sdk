@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgenticGlobalSqlExecutionHistoriesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, all records within the current tenant are queried. If you specify a user ID, the records of the user and their agents are included. If you specify an agent ID, only the records of the agent are matched. The actor must belong to the current tenant.
+   * The ID of the actor. User IDs start with usr_, and agent IDs start with agt_. If not specified, all records within the current tenant are queried. If a user ID is specified, the records of the user and their agents are included. If an agent ID is specified, only the records of the agent are matched. The actor must belong to the current tenant.
    * 
    * @example
    * usr_10001
@@ -13,7 +13,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesRequest extends $dara.Model {
   actorId?: string;
   /**
    * @remarks
-   * The name of the actor for exact matching.
+   * The name of the actor for exact match.
    * 
    * @example
    * demo-user
@@ -21,9 +21,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesRequest extends $dara.Model {
   actorName?: string;
   /**
    * @remarks
-   * The type of the actor for exact matching. Valid values:
-   * - HUMAN: User.
-   * - AGENT: Agent.
+   * The type of the actor for exact match. Valid values: HUMAN and AGENT.
    * 
    * @example
    * HUMAN
@@ -31,7 +29,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesRequest extends $dara.Model {
   actorType?: string;
   /**
    * @remarks
-   * The catalog UUID for exact matching. You can obtain this value by calling ListAgenticCatalog or SearchAgenticCatalog.
+   * The catalog UUID for exact match. You can obtain this value by calling ListAgenticCatalog or SearchAgenticCatalog.
    * 
    * @example
    * mc-HZ-OfjcNc2z***
@@ -39,7 +37,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesRequest extends $dara.Model {
   catalogUuid?: string;
   /**
    * @remarks
-   * The database UUID for exact matching. You can obtain this value by calling ListAgenticDatabase or SearchAgenticDatabase.
+   * The database UUID for exact match. You can obtain this value by calling ListAgenticDatabase or SearchAgenticDatabase.
    * 
    * @example
    * md-HZ-fp9K7r***
@@ -47,7 +45,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesRequest extends $dara.Model {
   databaseUuid?: string;
   /**
    * @remarks
-   * The end time of the query. Format: yyyy-MM-dd HH:mm:ss. Default value: the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
+   * The end time of the query, in the yyyy-MM-dd HH:mm:ss format. If not specified, the default value is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
    * 
    * @example
    * 2026-06-01 00:00:00
@@ -55,7 +53,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1. Default value: 1.
+   * The page number, starting from 1. Default value: 1.
    * 
    * @example
    * 1
@@ -63,10 +61,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesRequest extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The execution scenario for exact matching. Valid values:
-   * - AGENT_QUERY: The agent directly executes the SQL statement.
-   * - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
-   * If you do not specify this parameter, both scenarios are queried.
+   * The execution scenario for exact match. AGENT_QUERY indicates that the agent directly executes the SQL statement, and WORKFLOW_QUERY indicates that the SQL statement is asynchronously executed through a workflow. If not specified, both scenarios are queried.
    * 
    * @example
    * AGENT_QUERY
@@ -82,7 +77,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesRequest extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The keyword for fuzzy matching against the original SQL statement.
+   * The keyword for fuzzy match against the original SQL statement.
    * 
    * @example
    * SELECT
@@ -90,7 +85,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesRequest extends $dara.Model {
   sqlKeyword?: string;
   /**
    * @remarks
-   * The SQL type for exact matching.
+   * The SQL type for exact match.
    * 
    * @example
    * SELECT
@@ -98,7 +93,7 @@ export class ListAgenticGlobalSqlExecutionHistoriesRequest extends $dara.Model {
   sqlType?: string;
   /**
    * @remarks
-   * The start time of the query. Format: yyyy-MM-dd HH:mm:ss. Default value: the last 7 days. If the specified time is earlier than 730 days ago or the format cannot be parsed, the query starts from 730 days ago.
+   * The start time of the query, in the yyyy-MM-dd HH:mm:ss format. If not specified, the default time range is the last 7 days. If the specified time is earlier than 730 days ago or cannot be parsed, the query starts from 730 days ago.
    * 
    * @example
    * 2026-01-01 00:00:00
