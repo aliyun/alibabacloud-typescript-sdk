@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentSessionsShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The correlation identifier for this call. This identifier is echoed in the response and does not provide idempotency guarantees.
+   * The correlation identifier for this call. It is echoed in the response and does not provide idempotency guarantees.
    * 
    * @example
    * request-001
@@ -13,7 +13,7 @@ export class ListAgentSessionsShrinkRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The JSON-RPC protocol version. Set this parameter to 2.0.
+   * The JSON-RPC protocol version. Set the value to `2.0`.
    * 
    * @example
    * 2.0

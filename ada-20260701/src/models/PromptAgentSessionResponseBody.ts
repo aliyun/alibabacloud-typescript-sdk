@@ -45,7 +45,7 @@ export class PromptAgentSessionResponseBody extends $dara.Model {
   params?: any;
   /**
    * @remarks
-   * The request diagnostic identifier. This identifier is not guaranteed to be included in every frame. You should also retain the diagnostic information in the response headers.
+   * The request diagnostic identifier. This field is not guaranteed to be included in every frame. You should also retain the diagnostic information in the response headers.
    * 
    * @example
    * 0A1B2C3D-4E5F-6789-ABCD-EF0123456789

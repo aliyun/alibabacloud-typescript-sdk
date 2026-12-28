@@ -13,7 +13,7 @@ export class ListAgentSessionsResponseBodyJsonRpcResponseResult extends $dara.Mo
   maxResults?: number;
   /**
    * @remarks
-   * The credential for querying the next page. Pass this value as is to Params.NextToken. Pagination ends when this value is not returned or is empty.
+   * The token for querying the next page. Pass it as is to Params.NextToken. Pagination ends when it is not returned or is empty.
    * 
    * @example
    * next-token-example
@@ -55,7 +55,7 @@ export class ListAgentSessionsResponseBodyJsonRpcResponseResult extends $dara.Mo
 export class ListAgentSessionsResponseBodyJsonRpcResponse extends $dara.Model {
   /**
    * @remarks
-   * The Id from the request, echoed as is.
+   * The Id in the request, echoed as is.
    * 
    * @example
    * request-001
@@ -71,7 +71,7 @@ export class ListAgentSessionsResponseBodyJsonRpcResponse extends $dara.Model {
   jsonrpc?: string;
   /**
    * @remarks
-   * The paginated result.
+   * The paged result.
    * 
    * @example
    * {"MaxResults":20,"NextToken":"next-token-example","SessionList":[{"sessionId":"0123456789abcdef0123456789abcdef"}]}
@@ -116,7 +116,7 @@ export class ListAgentSessionsResponseBody extends $dara.Model {
   jsonRpcResponse?: ListAgentSessionsResponseBodyJsonRpcResponse;
   /**
    * @remarks
-   * The server-side request ID used to troubleshoot this call.
+   * The server-side request ID. It is used to troubleshoot this call.
    * 
    * @example
    * 0A1B2C3D-4E5F-6789-ABCD-EF0123456789

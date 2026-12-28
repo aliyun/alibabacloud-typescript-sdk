@@ -21,7 +21,7 @@ export class PromptAgentSessionRequest extends $dara.Model {
   jsonrpc?: string;
   /**
    * @remarks
-   * The structure of the business parameters. For core nested fields, refer to the supplementary instructions.
+   * The business parameter structure. For core nested fields, see the supplementary description.
    * 
    * This parameter is required.
    * 

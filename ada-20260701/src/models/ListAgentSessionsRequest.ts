@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentSessionsRequestParams extends $dara.Model {
   /**
    * @remarks
-   * Optional. Filters sessions by agent name. The maximum length is 64 characters.
+   * Optional. Filters sessions by agent name. The maximum length is 64.
    * 
    * @example
    * review-agent-demo
@@ -21,7 +21,7 @@ export class ListAgentSessionsRequestParams extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The NextToken returned from the previous page. Do not pass this parameter on the first page. In the first phase, the default uses a native opaque cursor. Keep the same filter conditions and pass the token back as is.
+   * The NextToken returned in the previous response. Do not specify this parameter for the first page. In Phase 1, native opaque cursors are used by default. Keep the same filter conditions and pass the token back unchanged.
    * 
    * @example
    * next-token-example
@@ -55,7 +55,7 @@ export class ListAgentSessionsRequestParams extends $dara.Model {
 export class ListAgentSessionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The correlation identifier for this call. This identifier is echoed in the response and does not provide idempotency guarantees.
+   * The correlation identifier for this call. It is echoed in the response and does not provide idempotency guarantees.
    * 
    * @example
    * request-001
@@ -63,7 +63,7 @@ export class ListAgentSessionsRequest extends $dara.Model {
   id?: string;
   /**
    * @remarks
-   * The JSON-RPC protocol version. Set this parameter to 2.0.
+   * The JSON-RPC protocol version. Set the value to `2.0`.
    * 
    * @example
    * 2.0
