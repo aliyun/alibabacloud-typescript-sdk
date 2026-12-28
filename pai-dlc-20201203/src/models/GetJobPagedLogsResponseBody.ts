@@ -7,12 +7,12 @@ import { LogInfo } from "./LogInfo";
 export class GetJobPagedLogsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the containers that may be associated with the node.
+   * The information about containers that may be associated with the node.
    */
   containerInfo?: ContainerInfo;
   /**
    * @remarks
-   * The names of the containers whose logs are filtered. Separate multiple container names with commas (,).
+   * The names of the containers used to filter logs. Separate multiple container names with commas (,).
    * 
    * @example
    * pytorch,aimaster-worker
@@ -62,7 +62,7 @@ export class GetJobPagedLogsResponseBody extends $dara.Model {
   pods?: string[];
   /**
    * @remarks
-   * The ID of the request.
+   * The ID of the request, which is used for diagnostics and troubleshooting.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E
@@ -70,9 +70,10 @@ export class GetJobPagedLogsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether the logs are sorted in descending order. Valid values:
-   * - **true**: The logs are sorted in descending order.
-   * - **false**: The logs are sorted in ascending order.
+   * Indicates whether the logs are sorted in descending order. Valid values:
+   * 
+   *   - **true**: The logs are sorted in descending order.
+   *   - **false**: The logs are sorted in ascending order.
    * 
    * @example
    * true

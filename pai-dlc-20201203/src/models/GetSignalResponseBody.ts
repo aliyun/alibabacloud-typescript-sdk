@@ -13,7 +13,7 @@ export class GetSignalResponseBody extends $dara.Model {
   gmtCreated?: string;
   /**
    * @remarks
-   * The update time.
+   * The modification time.
    * 
    * @example
    * 2026-03-18T10:02:04+08:00
@@ -29,7 +29,7 @@ export class GetSignalResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The **status description**, which includes a summary for each pod, such as the number of successful deliveries and the names of failed or pending pods.
+   * **Status description**, which includes a summary for each pod, such as the number of successful deliveries and the names of failed or pending pods.
    * 
    * @example
    * signal delivered to 1 pods
@@ -42,7 +42,7 @@ export class GetSignalResponseBody extends $dara.Model {
   podNames?: string[];
   /**
    * @remarks
-   * The **status reason code**, such as `Completed`, `SignalFailed`, or `StoppedByJobEnded`.
+   * **Status reason code**, such as `Completed`, `SignalFailed`, or `StoppedByJobEnded`.
    * 
    * @example
    * Completed

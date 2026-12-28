@@ -13,7 +13,7 @@ export class GetPodPagedLogsRequest extends $dara.Model {
   containers?: string;
   /**
    * @remarks
-   * The end time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If the task is running, the default value is the current time. If the task has finished or stopped, the default value is the end time of the task.
+   * The end time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. The time is in UTC. If the job is running, the default value is the current time. If the job has finished or stopped, the default value is the end time of the job.
    * 
    * @example
    * 2026-11-09T16:00:00Z
@@ -21,7 +21,7 @@ export class GetPodPagedLogsRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * Specifies whether to ignore log truncation. If you set this parameter to false, single log entries that exceed a specific length threshold are truncated in the response. If you set this parameter to true, no log entries are truncated, but the logs may be returned in advance.
+   * Specifies whether to ignore log truncation. If this parameter is set to false, single log entries that exceed a specific length threshold are truncated in the response. If this parameter is set to true, no log entries are truncated, but the logs may be returned early.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class GetPodPagedLogsRequest extends $dara.Model {
   ignoreTruncate?: boolean;
   /**
    * @remarks
-   * The search keyword. If this parameter is specified, only logs that contain the keyword are returned. By default, this parameter is left empty and all logs are retrieved. For more information about search rules, see [View task logs](https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si).
+   * The keyword for search. If this parameter is not empty, only logs that contain the keyword are returned. By default, this parameter is empty, and all logs are returned. For more information about search rules, see [View job logs](https://www.alibabacloud.com/help/en/pai/view-training-jobs#2d60e12b946si).
    * 
    * @example
    * Error
@@ -37,7 +37,7 @@ export class GetPodPagedLogsRequest extends $dara.Model {
   keyWords?: string;
   /**
    * @remarks
-   * The number of log lines to return for the paging query of logs. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. Recommended value: 100.
+   * The number of log lines to return in a paginated log query. Valid values: 0 to 500. Default value: 100. A larger value results in a longer response time. The recommended value is 100.
    * 
    * @example
    * 100
@@ -45,7 +45,7 @@ export class GetPodPagedLogsRequest extends $dara.Model {
   maxLines?: number;
   /**
    * @remarks
-   * The offset for the paging query of logs. The starting value is 0. Default value: 0.
+   * The offset for paginated log queries. The starting value is 0. Default value: 0.
    * 
    * @example
    * 10
@@ -61,7 +61,7 @@ export class GetPodPagedLogsRequest extends $dara.Model {
   podUids?: string;
   /**
    * @remarks
-   * Specifies whether to search logs in reverse order. If you set this parameter to true, logs with an offset less than the specified value are searched, and the returned logs are sorted in reverse chronological order. If you set this parameter to false, logs are returned in normal chronological order.
+   * Specifies whether to search logs in reverse order. If this parameter is set to true, logs with an offset less than the specified value are searched, and the returned logs are sorted in reverse chronological order. If this parameter is set to false, logs are returned in normal order.
    * 
    * @example
    * false
@@ -70,9 +70,9 @@ export class GetPodPagedLogsRequest extends $dara.Model {
   /**
    * @remarks
    * The log source. Valid values:
-   * - stdout: Standard output. 
-   * - stderr: Standard error.
-   * If this parameter is left empty, logs from all sources are queried.
+   *      - stdout: standard output. 
+   *      - stderr: standard error.
+   *      If this parameter is left empty, logs from all sources are returned.
    * 
    * @example
    * stderr
@@ -80,7 +80,7 @@ export class GetPodPagedLogsRequest extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The start time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. If this parameter is left empty, the start time of the task is used by default.
+   * The start time of the time range for the query. Logs within the [StartTime, EndTime) range are queried. If this parameter is left empty, the start time of the job is used by default.
    * 
    * @example
    * 2026-11-08T16:00:00Z

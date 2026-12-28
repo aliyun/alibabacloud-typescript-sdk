@@ -21,7 +21,7 @@ export class RLSample extends $dara.Model {
   latestStage?: string;
   /**
    * @remarks
-   * The latest sample_status.
+   * The latest sample status.
    * 
    * @example
    * COMPLETE
@@ -29,7 +29,7 @@ export class RLSample extends $dara.Model {
   latestStatus?: string;
   /**
    * @remarks
-   * The millisecond timestamp of the latest event.
+   * The timestamp of the latest event in milliseconds.
    * 
    * @example
    * 1787293215480
@@ -45,7 +45,7 @@ export class RLSample extends $dara.Model {
   promptUid?: string;
   /**
    * @remarks
-   * The trajectory ordinal number (numeric string).
+   * The trajectory index (numeric string).
    * 
    * @example
    * 2
@@ -53,7 +53,7 @@ export class RLSample extends $dara.Model {
   sampleIndex?: string;
   /**
    * @remarks
-   * The desired state. Valid values: trained (training completed) and empty string (in progress). The current frame does not perform oversampling, so discarded and cancelled do not occur.
+   * A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates that the trajectory is discarded, and cancelled indicates that the trajectory is canceled. An empty string indicates that the terminal state has not been recorded.
    * 
    * @example
    * trained
@@ -61,7 +61,7 @@ export class RLSample extends $dara.Model {
   terminalState?: string;
   /**
    * @remarks
-   * The number of trace rows for the trajectory, including B/C type allocations.
+   * The number of event records associated with the trajectory.
    * 
    * @example
    * 10

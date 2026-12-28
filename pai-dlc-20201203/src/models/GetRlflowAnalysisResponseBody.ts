@@ -14,7 +14,15 @@ import { RLFlowWaste } from "./RlflowWaste";
 export class GetRLFlowAnalysisResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether trajectory data exists within the query window.
+   * Indicates whether the result uses the evaluation process. If TrajectoryKind is set to eval, this parameter is true even if no matching trajectories are found. If TrajectoryKind is omitted or left empty, this parameter is true only when the query window contains only evaluation trajectories.
+   * 
+   * @example
+   * true
+   */
+  evalOnly?: boolean;
+  /**
+   * @remarks
+   * Indicates whether trajectory data exists within the window.
    * 
    * @example
    * true
@@ -22,7 +30,7 @@ export class GetRLFlowAnalysisResponseBody extends $dara.Model {
   found?: boolean;
   /**
    * @remarks
-   * The 6-level funnel: traj → dispatch → run → push → selected → trained.
+   * The trajectory flow funnel with six levels: traj, dispatch, run, push, selected, and trained.
    */
   funnel?: RLFlowFunnelStage[];
   /**
@@ -40,7 +48,7 @@ export class GetRLFlowAnalysisResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 or 1.
+   * The offset of the Megatron global_step relative to the FORM_BATCH batch_id. Valid values: 0 and 1.
    * 
    * @example
    * 0
@@ -72,7 +80,7 @@ export class GetRLFlowAnalysisResponseBody extends $dara.Model {
   sankey?: RLFlowSankey;
   /**
    * @remarks
-   * The time source of steps. A value of progress indicates that the time is extracted from the step markers in the task logs. A value of trace indicates that the time is grouped by global_step in the trace. An empty value indicates that no step data is available.
+   * The time source for steps. A value of progress indicates that the time is obtained from the step markers in the node logs. A value of trace indicates that the time is aligned with the global_step in the trace. An empty value indicates that no step data is available.
    * 
    * @example
    * progress
@@ -85,7 +93,7 @@ export class GetRLFlowAnalysisResponseBody extends $dara.Model {
   steps?: RLFlowStep[];
   /**
    * @remarks
-   * The top 100 in-flight stuck points, sorted by IdleSec in descending order.
+   * The top 100 in-flight bottlenecks sorted by IdleSec in descending order.
    */
   stuck?: RLFlowStuckItem[];
   /**
@@ -101,12 +109,12 @@ export class GetRLFlowAnalysisResponseBody extends $dara.Model {
   totals?: RLFlowTotals;
   /**
    * @remarks
-   * The percentile statistics for the duration in seconds of 8 stages.
+   * The percentile statistics for the duration in seconds of eight stages.
    */
   transitions?: RLFlowTransition[];
   /**
    * @remarks
-   * The distribution of generation turns.
+   * The generation turn distribution.
    * 
    * @example
    * {\"Count\": 0, \"Max\": None, \"Avg\": None, \"P50\": None, \"P90\": None}
@@ -128,6 +136,7 @@ export class GetRLFlowAnalysisResponseBody extends $dara.Model {
   waste?: RLFlowWaste;
   static names(): { [key: string]: string } {
     return {
+      evalOnly: 'EvalOnly',
       found: 'Found',
       funnel: 'Funnel',
       inflightByMilestone: 'InflightByMilestone',
@@ -148,6 +157,7 @@ export class GetRLFlowAnalysisResponseBody extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      evalOnly: 'boolean',
       found: 'boolean',
       funnel: { 'type': 'array', 'itemType': RLFlowFunnelStage },
       inflightByMilestone: { 'type': 'array', 'itemType': RLFlowMilestoneCount },

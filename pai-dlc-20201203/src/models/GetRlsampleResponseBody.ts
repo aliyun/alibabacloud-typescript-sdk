@@ -43,7 +43,7 @@ export class GetRLSampleResponseBody extends $dara.Model {
   sampleIndex?: string;
   /**
    * @remarks
-   * The total number of returned events.
+   * The number of returned events.
    * 
    * @example
    * 116

@@ -41,12 +41,12 @@ export class GetRLTrainingProgressResponseBody extends $dara.Model {
   eval?: RLProgressEval;
   /**
    * @remarks
-   * The fatal errors. Up to 5 errors are included, and sandbox business noise is excluded.
+   * The fatal errors. A maximum of 5 errors are returned, and sandbox business noise is excluded.
    */
   fatal?: RLProgressFatal[];
   /**
    * @remarks
-   * Indicates whether master-0 has logs within the window. If the value is false, other fields use default values.
+   * Indicates whether master-0 has logs within the query window. If the value is false, other fields use default values.
    * 
    * @example
    * true
@@ -54,7 +54,7 @@ export class GetRLTrainingProgressResponseBody extends $dara.Model {
   found?: boolean;
   /**
    * @remarks
-   * Indicates whether no fatal errors are found. If Fatal is empty, the value is true.
+   * Indicates whether no fatal errors are found. The value is true if the Fatal field is empty.
    * 
    * @example
    * true
@@ -110,7 +110,7 @@ export class GetRLTrainingProgressResponseBody extends $dara.Model {
   rollout?: RLProgressRollout;
   /**
    * @remarks
-   * The current server time in UNIX seconds, used by the frontend to calculate the time since the last log.
+   * The current server time in UNIX seconds, used by the frontend to calculate the time elapsed since the last log.
    * 
    * @example
    * 1787475398
@@ -118,7 +118,7 @@ export class GetRLTrainingProgressResponseBody extends $dara.Model {
   serverNow?: number;
   /**
    * @remarks
-   * The soft alerts for slow inference. Up to 20 details are included.
+   * The soft alerts for slow inference. A maximum of 20 details are returned.
    * 
    * **if can be null:**
    * true
@@ -137,7 +137,7 @@ export class GetRLTrainingProgressResponseBody extends $dara.Model {
   stages?: RLProgressStages;
   /**
    * @remarks
-   * The step progress. Pace is calculated based on the difference between two adjacent step markers. ETA = (Total - Current) × Pace.
+   * The step progress. Pace is calculated by the difference between two adjacent step markers. ETA = (Total - Current) × Pace.
    * 
    * @example
    * 1
@@ -164,7 +164,7 @@ export class GetRLTrainingProgressResponseBody extends $dara.Model {
   trainMode?: string;
   /**
    * @remarks
-   * The internal status of the trainer, such as mini-batch, micro-batch, or parameter synchronization.
+   * The internal status of the trainer, including mini-batch, micro-batch, and parameter synchronization.
    * 
    * **if can be null:**
    * true

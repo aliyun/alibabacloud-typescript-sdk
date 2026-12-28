@@ -13,7 +13,7 @@ export class ListSignalsResponseBodySignals extends $dara.Model {
   gmtCreated?: string;
   /**
    * @remarks
-   * The modification time.
+   * The update time.
    * 
    * @example
    * 2025-12-30T14:07:38+08:00
@@ -21,7 +21,7 @@ export class ListSignalsResponseBodySignals extends $dara.Model {
   gmtModified?: string;
   /**
    * @remarks
-   * The prompt message for the returned result.
+   * The message returned in the result.
    * 
    * @example
    * signal delivered to 1 pods
@@ -157,7 +157,7 @@ export class ListSignalsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of signal records for the job. The structure of each element is the same as that returned by GetSignal.
+   * The list of signal records for the job. The structure of each element is the same as the response of GetSignal.
    */
   signals?: ListSignalsResponseBodySignals[];
   /**

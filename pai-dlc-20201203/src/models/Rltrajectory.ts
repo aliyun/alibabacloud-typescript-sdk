@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RLTrajectory extends $dara.Model {
   /**
    * @remarks
-   * The latest event millisecond UNIX timestamp.
+   * The timestamp of the latest event in milliseconds.
    * 
    * @example
    * 1787293215480
@@ -13,7 +13,7 @@ export class RLTrajectory extends $dara.Model {
   latestTimestampMs?: number;
   /**
    * @remarks
-   * The trajectory ordinal number.
+   * The trajectory index.
    * 
    * @example
    * 2
@@ -21,11 +21,7 @@ export class RLTrajectory extends $dara.Model {
   sampleIndex?: string;
   /**
    * @remarks
-   * The desired state. Valid values:
-   * - trained: Training is complete.
-   * - Empty string: In progress.
-   * 
-   * The current frame does not perform oversampling, so discarded and cancelled do not occur.
+   * A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates a discarded trajectory, and cancelled indicates a canceled trajectory. An empty string indicates that the terminal state is not yet recorded.
    * 
    * @example
    * trained
@@ -33,7 +29,7 @@ export class RLTrajectory extends $dara.Model {
   terminalState?: string;
   /**
    * @remarks
-   * The number of trace rows.
+   * The number of trace lines.
    * 
    * @example
    * 10
