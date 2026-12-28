@@ -2221,6 +2221,45 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.
+   * 
+   * @param request - DeleteSessionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteSessionResponse
+   */
+  async deleteSessionWithOptions(SessionID: string, request: $_model.DeleteSessionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteSessionResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteSession",
+      version: "2015-12-15",
+      protocol: "HTTPS",
+      pathname: `/intelligence/sessions/${$dara.URL.percentEncode(SessionID)}`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteSessionResponse>(await this.callApi(params, req, runtime), new $_model.DeleteSessionResponse({}));
+  }
+
+  /**
+   * Deletes a specified session based on the session ID. After the session is deleted, it no longer appears in the session list.
+   * 
+   * @param request - DeleteSessionRequest
+   * @returns DeleteSessionResponse
+   */
+  async deleteSession(SessionID: string, request: $_model.DeleteSessionRequest): Promise<$_model.DeleteSessionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteSessionWithOptions(SessionID, request, headers, runtime);
+  }
+
+  /**
    * Deletes an orchestration template that is no longer needed.
    * 
    * @param headers - map
@@ -4169,6 +4208,94 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.describeResourcesDeleteProtectionWithOptions(ClusterId, ResourceType, request, headers, runtime);
+  }
+
+  /**
+   * Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.
+   * 
+   * @param request - DescribeSessionRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSessionResponse
+   */
+  async describeSessionWithOptions(SessionID: string, request: $_model.DescribeSessionRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSessionResponse> {
+    request.validate();
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeSession",
+      version: "2015-12-15",
+      protocol: "HTTPS",
+      pathname: `/intelligence/sessions/${$dara.URL.percentEncode(SessionID)}`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeSessionResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSessionResponse({}));
+  }
+
+  /**
+   * Queries the session title, mode, context, and summary based on the session ID. To view historical messages, call DescribeSessionMessages.
+   * 
+   * @param request - DescribeSessionRequest
+   * @returns DescribeSessionResponse
+   */
+  async describeSession(SessionID: string, request: $_model.DescribeSessionRequest): Promise<$_model.DescribeSessionResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.describeSessionWithOptions(SessionID, request, headers, runtime);
+  }
+
+  /**
+   * Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.
+   * 
+   * @param request - DescribeSessionMessagesRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DescribeSessionMessagesResponse
+   */
+  async describeSessionMessagesWithOptions(SessionID: string, request: $_model.DescribeSessionMessagesRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeSessionMessagesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["max_results"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["next_token"] = request.nextToken;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DescribeSessionMessages",
+      version: "2015-12-15",
+      protocol: "HTTPS",
+      pathname: `/intelligence/sessions/${$dara.URL.percentEncode(SessionID)}/messages`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DescribeSessionMessagesResponse>(await this.callApi(params, req, runtime), new $_model.DescribeSessionMessagesResponse({}));
+  }
+
+  /**
+   * Queries historical messages by session ID. If max_results and next_token are not specified, all visible messages are returned. In a paging query, the most recent messages are returned first, and messages on each page are sorted in chronological order.
+   * 
+   * @param request - DescribeSessionMessagesRequest
+   * @returns DescribeSessionMessagesResponse
+   */
+  async describeSessionMessages(SessionID: string, request: $_model.DescribeSessionMessagesRequest): Promise<$_model.DescribeSessionMessagesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.describeSessionMessagesWithOptions(SessionID, request, headers, runtime);
   }
 
   /**

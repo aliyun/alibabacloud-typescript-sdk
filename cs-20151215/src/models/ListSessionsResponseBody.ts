@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListSessionsResponseBodySessions extends $dara.Model {
   /**
    * @remarks
-   * The session summary. The content varies depending on the session source and may be empty if no summary is generated.
+   * The session summary. The content varies based on the session source and may be empty if no summary is generated.
    * 
    * @example
    * {"title":"Query cluster status"}
@@ -21,7 +21,7 @@ export class ListSessionsResponseBodySessions extends $dara.Model {
   clusterId?: string;
   /**
    * @remarks
-   * The session context. The specific content varies depending on the session scenario.
+   * The session context. The specific content varies based on the session scenario.
    * 
    * @example
    * {"cluster_id":"c0123456789abcdef0123456789abcdef"}
@@ -29,7 +29,7 @@ export class ListSessionsResponseBodySessions extends $dara.Model {
   context?: { [key: string]: any };
   /**
    * @remarks
-   * The time when the session was created, in RFC 3339 format and the UTC time zone.
+   * The time when the session was created. The time follows the RFC 3339 standard and is displayed in UTC.
    * 
    * @example
    * 2026-12-22T08:00:00Z
@@ -45,7 +45,7 @@ export class ListSessionsResponseBodySessions extends $dara.Model {
   mode?: string;
   /**
    * @remarks
-   * The ID of the session.
+   * The session ID, which is used to identify a session.
    * 
    * @example
    * 3ab93bc4c0f842f18f12db2ea11cbfa7
@@ -69,7 +69,7 @@ export class ListSessionsResponseBodySessions extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The time when the session was last updated, in RFC 3339 format and the UTC time zone.
+   * The time when the session was last updated. The time follows the RFC 3339 standard and is displayed in UTC.
    * 
    * @example
    * 2026-12-22T08:01:00Z
@@ -121,7 +121,7 @@ export class ListSessionsResponseBodySessions extends $dara.Model {
 export class ListSessionsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of sessions returned per page for this query.
+   * The maximum number of sessions to return per page for this query.
    * 
    * @example
    * 20
