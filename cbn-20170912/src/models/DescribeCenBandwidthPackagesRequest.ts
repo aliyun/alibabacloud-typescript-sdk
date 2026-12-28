@@ -5,15 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCenBandwidthPackagesRequestFilter extends $dara.Model {
   /**
    * @remarks
-   * The filter condition.
-   * You can use filter conditions to filter the bandwidth plan instances to be viewed. The system supports the following filter conditions:
+   * The filter condition. You can use filter conditions to filter the bandwidth plan instances to view. The system supports the following filter conditions:
    * 
    * - **CenId**: The ID of the Cloud Enterprise Network (CEN) instance.
    * 
    * - **Status**: The status of the bandwidth plan instance. Valid values:
    * 
-   *     - **Idle**: Unbound.
-   *     - **InUse**: Bound.
+   *     - **Idle**: Not associated.
+   *     - **InUse**: Associated.
    * 
    * - **CenBandwidthPackageId**: The ID of the bandwidth plan.
    * 
@@ -26,10 +25,10 @@ export class DescribeCenBandwidthPackagesRequestFilter extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The filter value specified based on **Key**. You can specify multiple filter values for a single **Key**. The filter values have an **OR** relationship. A match occurs when any of the filter values is met.
+   * The filter value specified based on **Key**. A single **Key** supports multiple filter values. The relationship between multiple filter values is **OR**. If a value matches any of the filter values, the filter condition is met.
    * 
    * @example
-   * Idle
+   * ["cen-xxjsjfkffkfkfjkf****"]
    */
   value?: string[];
   static names(): { [key: string]: string } {
@@ -61,11 +60,7 @@ export class DescribeCenBandwidthPackagesRequestFilter extends $dara.Model {
 export class DescribeCenBandwidthPackagesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource.
-   * 
-   * This parameter cannot be an empty string once specified. It can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
-   * 
-   * You can specify up to 20 tag keys at a time.
+   * The tag key of the resource. If this parameter is specified, it cannot be an empty string. The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`. You can specify up to 20 tag keys at a time.
    * 
    * @example
    * TagKey
@@ -73,11 +68,7 @@ export class DescribeCenBandwidthPackagesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the resource.
-   * 
-   * The tag value can be empty or a string of up to 128 characters. It cannot start with `aliyun` or `acs:`, or contain `http://` or `https://`.
-   * 
-   * Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
+   * The tag value of the resource. The tag value can be empty or a string of up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`. Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
    * 
    * @example
    * TagValue
@@ -109,7 +100,7 @@ export class DescribeCenBandwidthPackagesRequestTag extends $dara.Model {
 export class DescribeCenBandwidthPackagesRequest extends $dara.Model {
   /**
    * @remarks
-   * The filter conditions.
+   * The filter information.
    */
   filter?: DescribeCenBandwidthPackagesRequestFilter[];
   /**
@@ -126,11 +117,11 @@ export class DescribeCenBandwidthPackagesRequest extends $dara.Model {
   includeReservationData?: boolean;
   /**
    * @remarks
-   * The logical relationship between filter conditions. Valid values:
+   * The relationship between filter conditions. Valid values:
    * 
-   * - **false** (default): The filter conditions have an **AND** relationship. A match occurs only when all filter conditions are met.
+   * - **false** (default): The relationship between filter conditions is **AND**. A result is considered a match only if it meets all filter conditions.
    * 
-   * - **true**: The filter conditions have an **OR** relationship. A match occurs when any of the filter conditions is met.
+   * - **true**: The relationship between filter conditions is **OR**. A result is considered a match if it meets any of the filter conditions.
    * 
    * @example
    * false
@@ -148,7 +139,7 @@ export class DescribeCenBandwidthPackagesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page for a paged query. Maximum value: **50**. Default value: **10**.
+   * The number of entries per page in a paged query. Maximum value: **50**. Default value: **10**.
    * 
    * @example
    * 2
@@ -166,9 +157,7 @@ export class DescribeCenBandwidthPackagesRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The list of tag information.
-   * 
-   * You can specify up to 20 tags at a time.
+   * The list of tag information. You can specify up to 20 tags at a time.
    */
   tag?: DescribeCenBandwidthPackagesRequestTag[];
   static names(): { [key: string]: string } {

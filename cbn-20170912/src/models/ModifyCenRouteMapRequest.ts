@@ -7,9 +7,9 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
    * @remarks
    * The match mode of the AS path list. Valid values:
    * 
-   * - **Include**: fuzzy match. A match is successful if the AS path in the match condition overlaps with the AS path of the route to be matched. 
+   * - **Include**: fuzzy match. A route matches the condition if the AS path in the match condition overlaps with the AS path of the evaluated route. 
    * 
-   * - **Complete**: exact match. A match is successful only if the AS path in the match condition is the same as the AS path of the route to be matched.
+   * - **Complete**: exact match. A route matches the condition only if the AS path in the match condition is exactly the same as the AS path of the evaluated route.
    * 
    * @example
    * Include
@@ -17,7 +17,7 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   asPathMatchMode?: string;
   /**
    * @remarks
-   * The instance ID of the Cloud Enterprise Network (CEN) instance.
+   * The Cloud Enterprise Network (CEN) instance ID.
    * 
    * This parameter is required.
    * 
@@ -27,7 +27,7 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   cenId?: string;
   /**
    * @remarks
-   * The ID of the region where the routing policy is applied.
+   * The ID of the region where the route map is applied.
    * 
    * You can call the [DescribeChildInstanceRegions](https://help.aliyun.com/document_detail/132080.html) operation to query region IDs.
    * 
@@ -41,13 +41,13 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
    * @remarks
    * The match mode of the prefix list. Valid values:
    * 
-   * - **Include**: fuzzy match. A match is successful if the route prefix in the match condition contains the route prefix of the route to be matched.
+   * - **Include**: fuzzy match. A route matches the condition if the route prefix in the match condition contains the route prefix of the evaluated route.
    * 
-   *  For example, a policy that defines 10.10.0.0/16 can fuzzy match the route 10.10.1.0/24.
+   *  For example, if the match condition specifies 10.10.0.0/16, a route with the prefix 10.10.1.0/24 matches the condition.
    * 
-   * - **Complete**: exact match. A match is successful only if the route prefix in the match condition is the same as the route prefix of the route to be matched. 
+   * - **Complete**: exact match. A route matches the condition only if the route prefix in the match condition is exactly the same as the route prefix of the evaluated route. 
    * 
-   *  For example, a policy that defines 10.10.0.0/16 can exact match only the route 10.10.0.0/16.
+   *  For example, if the match condition specifies 10.10.0.0/16, only a route with the prefix 10.10.0.0/16 matches the condition.
    * 
    * @example
    * Include
@@ -55,13 +55,13 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   cidrMatchMode?: string;
   /**
    * @remarks
-   * The match mode of the Community. Valid values:
+   * The match mode of the community. Valid values:
    * 
-   * - **Include**: fuzzy match. A match is successful if the Community in the match condition overlaps with the Community of the route to be matched. 
+   * - **Include**: fuzzy match. A route matches the condition if the community in the match condition overlaps with the community of the evaluated route. 
    * 
-   * - **Complete**: exact match. A match is successful only if the Community in the match condition is the same as the Community of the route to be matched.
+   * - **Complete**: exact match. A route matches the condition only if the community in the match condition is exactly the same as the community of the evaluated route.
    * 
-   * - **Contain**: contains match. A match is successful only if the Community of the route to be matched contains all the Communities specified in the match condition.
+   * - **Contain**: inclusive match. A route matches the condition only if the community of the evaluated route contains all communities specified in the match condition.
    * 
    * @example
    * Include
@@ -69,13 +69,11 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   communityMatchMode?: string;
   /**
    * @remarks
-   * The action to perform on the Community. Valid values:
+   * The action that is performed on the community of a route that meets the match conditions. Valid values:
    * 
-   * - **Additive**: adds the Community to the route.
+   * - **Additive**: adds a community to the route.
    * 
-   * - **Replace**: replaces the original Community of the route.
-   * 
-   * This parameter specifies the action to perform on a route after the route matches the match conditions.
+   * - **Replace**: replaces the existing community of the route.
    * 
    * @example
    * Additive
@@ -83,9 +81,9 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   communityOperateMode?: string;
   /**
    * @remarks
-   * The description of the routing policy.
+   * The description of the route map.
    * 
-   * The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.
+   * The description can be empty or 1 to 256 characters in length. It cannot start with `http://` or `https://`.
    * 
    * @example
    * desctest
@@ -93,59 +91,59 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The list of destination instance types that the route must match. The following instance types are supported:
+   * The types of the destination instances to be matched. Valid values:
    * 
-   * - **VPC**: VPC instance.
+   * - **VPC**: VPC
    * 
-   * - **VBR**: VBR instance.
+   * - **VBR**: VBR
    * 
-   * - **CCN**: CCN instance.
+   * - **CCN**: CCN
    * 
-   * - **VPN**: IPsec connection.
+   * - **VPN**: IPsec-VPN connection
    * 
-   *     > If the IPsec connection or SSL server is bound to a VPN gateway instance and is connected to a transit router instance through the VPC associated with the VPN gateway instance, this parameter does not take effect. This parameter takes effect only when the IPsec connection is directly bound to a transit router instance.
+   *     > If an IPsec-VPN connection or SSL server is associated with a VPN gateway, and the VPN gateway is connected to a transit router through its associated VPC, this parameter does not take effect. This parameter takes effect only when an IPsec-VPN connection is directly associated with a transit router.
    * 
-   * The destination instance type list takes effect only when the direction of the routing policy is Export from Regional Gateway and the destination instance types are instance types in the local region.
+   * The destination instance type list takes effect only when the transmission direction of the route map is set to outbound from the regional gateway and the destination instances are deployed in the local region.
    * 
    * @example
-   * VPC
+   * ["VPC"]
    */
   destinationChildInstanceTypes?: string[];
   /**
    * @remarks
-   * The prefix list that the route must match.
+   * The prefix list to be matched.
    * 
-   * IP address ranges in the prefix list are in CIDR format. A maximum of 64 IP address ranges can be specified.
+   * The CIDR blocks in the prefix list must be in CIDR format. You can enter up to 64 CIDR blocks.
    * 
    * @example
-   * 10.10.10.0/24
+   * ["10.10.10.0/24"]
    */
   destinationCidrBlocks?: string[];
   /**
    * @remarks
-   * The list of destination instance IDs that the route must match. The following types of instance IDs are supported:
+   * The IDs of the destination instances to be matched. You can enter the IDs of the following types of instances:
    * 
-   * - Virtual Private Cloud (VPC) instance ID
-   * - Virtual Border Router (VBR) instance ID
-   * - Cloud Connect Network (CCN) instance ID
-   * - Smart Access Gateway instance ID
-   * - IPsec connection ID
+   * - Virtual private cloud (VPC)
+   * - Virtual border router (VBR)
+   * - Cloud Connect Network (CCN)
+   * - Smart Access Gateway (SAG)
+   * - IPsec-VPN connection
    * 
-   * A maximum of 64 instance IDs can be specified.
+   * You can enter up to 64 instance IDs.
    * 
-   * > The destination instance ID list takes effect only when the direction of the routing policy is Export from Regional Gateway and the destination instance IDs are in the local region.
+   * > The destination instance ID list takes effect only when the transmission direction of the route map is set to outbound from the regional gateway and the destination instances are deployed in the local region.
    * 
    * @example
-   * vpc-avcdsg34ds****
+   * ["vpc-avcdsg34ds****"]
    */
   destinationInstanceIds?: string[];
   /**
    * @remarks
-   * Specifies whether to use the reverse match mode for the destination instance ID list. Valid values:
+   * Specifies whether to enable the reverse match mode for the destination instance ID list. Valid values:
    * 
-   * - **false** (default): No. A match is successful if the destination instance ID of the route is in **DestinationInstanceIds.N**.
+   * - **false** (default): disables the reverse match mode. A route matches the condition if its destination instance ID is in the **DestinationInstanceIds.N** list.
    * 
-   * - **true**: Yes. A match is successful if the destination instance ID of the route is not in **DestinationInstanceIds.N**.
+   * - **true**: enables the reverse match mode. A route matches the condition if its destination instance ID is not in the **DestinationInstanceIds.N** list.
    * 
    * @example
    * false
@@ -153,26 +151,26 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   destinationInstanceIdsReverseMatch?: boolean;
   /**
    * @remarks
-   * The list of destination region IDs that the route must match. A maximum of 64 region IDs can be specified.
+   * The IDs of the destination regions to be matched. You can enter up to 64 region IDs.
    */
   destinationRegionIds?: string[];
   /**
    * @remarks
-   * The list of destination route table IDs that the route must match. A maximum of 64 route table IDs can be specified.
+   * The IDs of the destination route tables to be matched. You can enter up to 64 route table IDs.
    * 
-   * > The destination route table ID list takes effect only when the direction of the routing policy is Export from Regional Gateway and the destination route table IDs are route table IDs of network instances in the local region.
+   * > The destination route table ID list takes effect only when the transmission direction of the route map is set to outbound from the regional gateway and the destination route tables belong to network instances in the local region.
    * 
    * @example
-   * vtb-adfg53c322v****
+   * ["vtb-adfg53c322v****"]
    */
   destinationRouteTableIds?: string[];
   /**
    * @remarks
-   * The action to perform on a route that matches all the match conditions. Valid values:
+   * The action that is performed when a route meets all match conditions. Valid values:
    * 
-   * - **Permit**: The route is permitted to pass.
+   * - **Permit**: Permits the matched route.
    * 
-   * - **Deny**: The route is denied from passing.
+   * - **Deny**: Denies the matched route.
    * 
    * This parameter is required.
    * 
@@ -182,12 +180,12 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   mapResult?: string;
   /**
    * @remarks
-   * The IP address type that the route must match. Valid values:
+   * The IP address family of the route to be matched. Valid values:
    * 
    * - **IPv4**: matches only IPv4 routes.
    * - **IPv6**: matches only IPv6 routes.
    * 
-   * This parameter can be left empty, which indicates that all types of routes are matched.
+   * If this parameter is left empty, all types of routes are matched.
    * 
    * @example
    * IPv4
@@ -195,35 +193,35 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   matchAddressType?: string;
   /**
    * @remarks
-   * The AS path list that the route must match.
+   * The AS path list to be matched.
    * 
-   * > Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. Specifically, only AS number lists are supported. Sets and sublists are not supported.
+   * > Only AS SEQUENCE is supported. AS SET, AS CONFED SEQUENCE, and AS CONFED SET are not supported. You can specify only a list of AS numbers. Sets and sublists are not supported.
    * 
    * @example
-   * 65501
+   * [65501]
    */
   matchAsns?: number[];
   /**
    * @remarks
-   * The Community set that the route must match.
+   * The community set to be matched.
    * 
-   * Each Community is in the n:m format, where the value ranges of n and m are **1** to **65535**. Communities must comply with RFC 1997. Large Communities (RFC 8092) are not supported.
+   * Each community must be in the `n:m` format, where `n` and `m` are integers from **1** to **65535**. Communities must comply with RFC 1997. Large communities defined in RFC 8092 are not supported.
    * 
-   * A maximum of 64 Communities can be specified.
+   * You can enter up to 64 communities.
    * 
-   * > Incorrect Community configurations may cause routes to fail to be advertised to on-premises data centers.
+   * > Incorrect community configurations may prevent routes from being advertised to the on-premises data center.
    * 
    * @example
-   * 65501:1
+   * ["65501:1"]
    */
   matchCommunitySet?: string[];
   /**
    * @remarks
-   * Policy priority of the next associated routing policy.
+   * Policy priority of the next route map to be associated.
    * 
-   * - You can set policy priority of the next associated routing policy only when **MapResult** is set to **Permit**. Only routes that are permitted to pass continue to match the next associated routing policy.
-   * - The next associated routing policy must have the same region and direction as the current routing policy.
-   * - Policy priority of the next associated routing policy must be lower than (a number greater than) policy priority of the current routing policy.
+   * - You can set policy priority of the associated route map only when **MapResult** is set to **Permit**. Only permitted routes are evaluated against the next associated route map.
+   * - The next route map to be associated must be applied in the same region and transmission direction as the current route map.
+   * - Policy priority of the next associated route map must be lower (policy priority value must be greater) than that of the current route map.
    * 
    * @example
    * 20
@@ -231,27 +229,25 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   nextPriority?: number;
   /**
    * @remarks
-   * The Community set to be executed.
+   * The community set to be operated on.
    * 
-   * Each Community is in the n:m format, where the value ranges of n and m are **1** to **65535**. Communities must comply with RFC 1997. Large Communities (RFC 8092) are not supported.
+   * Each community must be in the `n:m` format, where `n` and `m` are integers from **1** to **65535**. Communities must comply with RFC 1997. Large communities defined in RFC 8092 are not supported.
    * 
-   * A maximum of 32 Communities can be specified.
+   * You can enter up to 32 communities.
    * 
-   * > Incorrect Community configurations may cause routes to fail to be advertised to on-premises data centers.
+   * > Incorrect community configurations may prevent routes from being advertised to the on-premises data center.
    * 
    * @example
-   * 65501:1
+   * ["65501:1"]
    */
   operateCommunitySet?: string[];
   ownerAccount?: string;
   ownerId?: number;
   /**
    * @remarks
-   * The priority of the route to be modified.
+   * The priority of the route. This action is performed when a route meets the match conditions.
    * 
-   * Valid values: **1** to **100**. The default priority of a route is **50**. A smaller value indicates a higher priority.
-   * 
-   * This parameter specifies the action to perform on a route after the route matches the match conditions.
+   * Valid values: **1** to **100**. The default value is **50**. A smaller value indicates a higher priority.
    * 
    * @example
    * 22
@@ -259,26 +255,25 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   preference?: number;
   /**
    * @remarks
-   * The AS path that is prepended when the regional gateway receives or publishes route entries.
+   * The AS path to be prepended when the regional gateway accepts a route or performs a publish route entry.
    * 
-   * The requirements for configuring the prepended AS path vary based on the direction of the routing policy:
+   * The requirements for prepending an AS path vary based on the application direction of the routing policy:
    * 
-   * - When configuring the prepended AS path for the Import to Regional Gateway direction, you must configure the source instance ID list and source region in the match conditions, and the source region must be the same as the region where the routing policy is applied.
+   * - When configuring an additional AS path in the inbound direction to the regional gateway, the match conditions must include the source instance ID list and source region, and the source region must be the same as the region where the routing policy is applied.
    * 
-   * - When configuring the prepended AS path for the Export from Regional Gateway direction, you must configure the destination instance ID list in the match conditions.
+   * - When configuring an additional AS path in the outbound direction from the regional gateway, the match conditions must include the destination instance ID list.
    * 
-   * 
-   * This parameter specifies the action to execute on a route after the route matches the match conditions.
+   * This parameter indicates the operation to execute after the routing passes the match conditions.
    * 
    * @example
-   * 65501
+   * [65501]
    */
   prependAsPath?: number[];
   /**
    * @remarks
-   * Policy priority of the routing policy. Valid values: **1** to **100**. A smaller value indicates a higher priority.
+   * The policy priority. Valid values: **1** to **100**. A smaller value indicates a higher priority.
    * 
-   * > Policy priority of routing policies in the same region and with the same direction must be unique. When the system executes routing policies, it starts matching conditional statements from the routing policy with the smallest priority number. Specify policy priority based on the expected matching order.
+   * > The policy priority of each route map applied in the same region and transmission direction must be unique. When the system executes a route map, it starts matching conditional statements from the route map with the smallest policy priority value. Therefore, when specifying the policy priority of a route map, ensure it meets the expected matching order of statements.
    * 
    * This parameter is required.
    * 
@@ -290,7 +285,7 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The ID of the routing policy.
+   * The ID of the route map.
    * 
    * This parameter is required.
    * 
@@ -300,60 +295,60 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   routeMapId?: string;
   /**
    * @remarks
-   * The list of routing types that the route must match. The following routing types are supported:
+   * The types of the routes to be matched. Valid values:
    * 
-   * - **System**: system routes that are automatically generated by the system.
+   * - **System**: system route, which is automatically generated by the system.
    * 
-   * - **Custom**: custom routes that are manually added by users.
+   * - **Custom**: custom route, which is manually added by users.
    * 
-   * - **BGP**: BGP routes that are propagated through the BGP routing protocol.
+   * - **BGP**: BGP route, which is propagated through the BGP routing protocol.
    * 
    * @example
-   * System
+   * ["System"]
    */
   routeTypes?: string[];
   /**
    * @remarks
-   * The list of source instance types that the route must match. The following instance types are supported:
+   * The types of the source instances to be matched. Valid values:
    * 
-   * - **VPC**: VPC instance.
+   * - **VPC**: VPC
    * 
    * - **VBR**: border router instance.
    * 
-   * - **CCN**: CCN instance.
+   * - **CCN**: CCN
    * 
-   * - **VPN**: VPN gateway instance or IPsec connection.
+   * - **VPN**: VPN gateway instance or IPsec-VPN connection
    *     
-   *     - If the IPsec connection or SSL server is attached to a VPN gateway instance, the VPC associated with the VPN gateway instance must be connected to a transit router instance, and the VPN gateway instance must run the BGP dynamic routing protocol for this parameter to take effect.
-   *     - If the IPsec connection is directly attached to a transit router instance, this parameter takes effect.
+   *     - If an IPsec-VPN connection or SSL server is attached to a VPN gateway instance, the VPC associated with the VPN gateway instance must be connected to a forward router instance, and the VPN gateway instance must run the BGP dynamic routing protocol for this parameter to take effect.
+   *     - If an IPsec-VPN connection is directly attached to a forward router instance, this parameter takes effect.
    * 
    * @example
-   * VPC
+   * ["VPC"]
    */
   sourceChildInstanceTypes?: string[];
   /**
    * @remarks
-   * The list of source instance IDs that the route must match. The following types of instance IDs are supported:
+   * The IDs of the source instances to be matched. You can enter the IDs of the following types of instances:
    * 
-   * - Virtual Private Cloud (VPC) instance ID
-   * - Virtual Border Router (VBR) instance ID
-   * - Cloud Connect Network (CCN) instance ID
-   * - Smart Access Gateway instance ID
-   * - IPsec connection ID
+   * - Virtual private cloud (VPC)
+   * - Virtual border router (VBR)
+   * - Cloud Connect Network (CCN)
+   * - Smart Access Gateway (SAG)
+   * - IPsec-VPN connection
    * 
-   * A maximum of 64 instance IDs can be specified.
+   * You can enter up to 64 instance IDs.
    * 
    * @example
-   * vpc-afsfdf5435vcvc****
+   * ["vpc-afsfdf5435vcvc****"]
    */
   sourceInstanceIds?: string[];
   /**
    * @remarks
-   * Specifies whether to use the reverse match mode for the source instance ID list. Valid values:
+   * Specifies whether to enable the reverse match mode for the source instance ID list. Valid values:
    * 
-   * - **false** (default): No. A match is successful if the source instance ID of the route is in **SourceInstanceIds.N**.
+   * - **false** (default): disables the reverse match mode. A route matches the condition if its source instance ID is in the **SourceInstanceIds.N** list.
    * 
-   * - **true**: Yes. A match is successful if the source instance ID of the route is not in **SourceInstanceIds.N**.
+   * - **true**: enables the reverse match mode. A route matches the condition if its source instance ID is not in the **SourceInstanceIds.N** list.
    * 
    * @example
    * false
@@ -361,20 +356,20 @@ export class ModifyCenRouteMapRequest extends $dara.Model {
   sourceInstanceIdsReverseMatch?: boolean;
   /**
    * @remarks
-   * The list of source region IDs that the route must match. A maximum of 64 region IDs can be specified.
+   * The IDs of the source regions to be matched. You can enter up to 64 region IDs.
    * 
    * You can call the [DescribeChildInstanceRegions](https://help.aliyun.com/document_detail/132080.html) operation to query region IDs.
    * 
    * @example
-   * cn-beijing
+   * ["cn-beijing"]
    */
   sourceRegionIds?: string[];
   /**
    * @remarks
-   * The list of source route table IDs that the route must match. A maximum of 64 route table IDs can be specified.
+   * The IDs of the source route tables to be matched. You can enter up to 64 route table IDs.
    * 
    * @example
-   * vtb-acdbvtbr342cd****
+   * ["vtb-acdbvtbr342cd****"]
    */
   sourceRouteTableIds?: string[];
   static names(): { [key: string]: string } {

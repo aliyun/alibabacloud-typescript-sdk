@@ -47,7 +47,7 @@ export class ListRouteMapsResponseBodyRouteMaps extends $dara.Model {
    * @remarks
    * The time when the route map was created.
    * 
-   * The time follows the ISO 8601 standard in the `YYYY-MM-DDThh:mmZ` format. The time is displayed in UTC.
+   * The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -65,9 +65,10 @@ export class ListRouteMapsResponseBodyRouteMaps extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The direction of the route map. Valid values: 
-   * - **Inbound**: inbound.
-   * - **Outbound**: outbound.
+   * The direction of the route map. Valid values:
+   * 
+   * - Inbound: inbound.
+   * - Outbound: outbound.
    * 
    * @example
    * Inbound
@@ -109,10 +110,10 @@ export class ListRouteMapsResponseBodyRouteMaps extends $dara.Model {
    * @remarks
    * The status of the route map. Valid values:
    * 
-   * - **Creating**: creating.
-   * - **Updating**: updating.
-   * - **Active**: active.
-   * - **Deleting**: deleting.
+   * - **Creating**: The route map is being created.
+   * - **Updating**: The route map is being updated.
+   * - **Active**: The route map is available.
+   * - **Deleting**: The route map is being deleted.
    * 
    * @example
    * Active
@@ -126,6 +127,7 @@ export class ListRouteMapsResponseBodyRouteMaps extends $dara.Model {
   /**
    * @remarks
    * The version number of the route map configuration.
+   * 
    * The version number increases each time the route map and its associated route map rules are modified.
    * 
    * @example
@@ -185,10 +187,10 @@ export class ListRouteMapsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to retrieve the next page of results. Valid values:
+   * The token for the next query. Valid values:
    * 
-   * - If NextToken is empty, no subsequent query is to be sent.
-   * - If NextToken is returned, the value indicates the token used to start the next query.
+   * - If **NextToken** is empty, no next query is available.
+   * - If **NextToken** returns a value, the value is the token for the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -196,7 +198,7 @@ export class ListRouteMapsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * B2063B16-852B-5B66-B73D-4ED4D1A5E5C2
@@ -204,7 +206,7 @@ export class ListRouteMapsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The information about the route maps.
+   * The route map information.
    */
   routeMaps?: ListRouteMapsResponseBodyRouteMaps[];
   /**

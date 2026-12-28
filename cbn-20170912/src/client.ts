@@ -530,9 +530,9 @@ export default class Client extends OpenApi {
    * Associates a policy route table.
    * 
    * @remarks
-   * The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns an association ID for the policy route table, but the association is not yet complete and the creation task is still running in the background. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.
-   * - If the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations.
-   * - If the policy route table association is in the Active state, the association is created.
+   * The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns a policy route table association ID, but the association is not yet complete and the background creation task is still in progress. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.
+   * - When the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations and cannot perform other operations.
+   * - When the policy route table association is in the Active state, the association is complete.
    * 
    * @param request - AssociateTransitRouterPolicyTableRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -578,9 +578,9 @@ export default class Client extends OpenApi {
    * Associates a policy route table.
    * 
    * @remarks
-   * The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns an association ID for the policy route table, but the association is not yet complete and the creation task is still running in the background. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.
-   * - If the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations.
-   * - If the policy route table association is in the Active state, the association is created.
+   * The AssociateTransitRouterPolicyTable operation is asynchronous. The system first returns a policy route table association ID, but the association is not yet complete and the background creation task is still in progress. You can call the DescribeTransitRouterPolicyTableAssociations operation to query the status of the policy route table association.
+   * - When the policy route table association is in the Associating state, the association is being created. In this state, you can only perform query operations and cannot perform other operations.
+   * - When the policy route table association is in the Active state, the association is complete.
    * 
    * @param request - AssociateTransitRouterPolicyTableRequest
    * @returns AssociateTransitRouterPolicyTableResponse
@@ -1333,13 +1333,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a route map for Cloud Enterprise Network (CEN) to filter route information and customize network connectivity management on Alibaba Cloud.
+   * Creates a route map to filter route information and customize network connectivity on Alibaba Cloud.
    * 
    * @remarks
-   * Route maps are sorted by priority. A smaller priority value indicates a higher priority. Each route map is a collection of conditional statements and execution statements. When a policy is executed, routing starts matching conditional statements from the policy with the highest priority. For routing that meets all match conditions, the policy will permit or deny the routing based on the policy action. Modifying the route property is supported for permitted routing. For routing that does not meet all match conditions, the system permits the routing to pass by default. For more information, see [Route map overview](https://help.aliyun.com/document_detail/124157.html).
-   * The `CreateCenRouteMap` operation is asynchronous. After you invoke this operation, the system returns a route map ID, but the route map is not immediately created. The creation node is still running in the background. You can invoke the `DescribeCenRouteMaps` operation to query the status of the route map.
-   * - If the route map is in the **Creating** state, the route map is being created. In this state, you can only execute query operations.
-   * - If the route map is in the **Active** state, the route map is created.
+   * Routing policies are sorted by priority. A smaller priority value indicates a higher priority. Each routing policy is a collection of conditional statements and execution statements. When a routing policy is executed, routing is matched against the conditional statements of the routing policy with the highest priority first. For routing that meets all match conditions, the routing policy will allow or deny the routing based on the configured action. You can modify the property of allowed routing. For routing that does not meet all match conditions, the system allows it by default. For more information, see [Routing policy overview](https://help.aliyun.com/document_detail/124157.html).
+   * The CreateCenRouteMap operation is asynchronous. The system returns a routing policy ID before the routing policy is created, and the creation node continues in the background. You can invoke the DescribeCenRouteMaps operation to query the status of the routing policy.
+   * - If the routing policy is in the **Creating** state, the routing policy is being created. In this state, you can only execute query operations.
+   * - If the routing policy is in the **Active** state, the routing policy is created.
    * 
    * @param request - CreateCenRouteMapRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1502,13 +1502,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a route map for Cloud Enterprise Network (CEN) to filter route information and customize network connectivity management on Alibaba Cloud.
+   * Creates a route map to filter route information and customize network connectivity on Alibaba Cloud.
    * 
    * @remarks
-   * Route maps are sorted by priority. A smaller priority value indicates a higher priority. Each route map is a collection of conditional statements and execution statements. When a policy is executed, routing starts matching conditional statements from the policy with the highest priority. For routing that meets all match conditions, the policy will permit or deny the routing based on the policy action. Modifying the route property is supported for permitted routing. For routing that does not meet all match conditions, the system permits the routing to pass by default. For more information, see [Route map overview](https://help.aliyun.com/document_detail/124157.html).
-   * The `CreateCenRouteMap` operation is asynchronous. After you invoke this operation, the system returns a route map ID, but the route map is not immediately created. The creation node is still running in the background. You can invoke the `DescribeCenRouteMaps` operation to query the status of the route map.
-   * - If the route map is in the **Creating** state, the route map is being created. In this state, you can only execute query operations.
-   * - If the route map is in the **Active** state, the route map is created.
+   * Routing policies are sorted by priority. A smaller priority value indicates a higher priority. Each routing policy is a collection of conditional statements and execution statements. When a routing policy is executed, routing is matched against the conditional statements of the routing policy with the highest priority first. For routing that meets all match conditions, the routing policy will allow or deny the routing based on the configured action. You can modify the property of allowed routing. For routing that does not meet all match conditions, the system allows it by default. For more information, see [Routing policy overview](https://help.aliyun.com/document_detail/124157.html).
+   * The CreateCenRouteMap operation is asynchronous. The system returns a routing policy ID before the routing policy is created, and the creation node continues in the background. You can invoke the DescribeCenRouteMaps operation to query the status of the routing policy.
+   * - If the routing policy is in the **Creating** state, the routing policy is being created. In this state, you can only execute query operations.
+   * - If the routing policy is in the **Active** state, the routing policy is created.
    * 
    * @param request - CreateCenRouteMapRequest
    * @returns CreateCenRouteMapResponse
@@ -1662,7 +1662,7 @@ export default class Client extends OpenApi {
    * Creates a route map to control the routing behavior between network instances.
    * 
    * @remarks
-   * The `CreateRouteMap` operation is asynchronous. The system returns a route map ID before the route map is created, and the creation task continues in the background. You can call the `ListRouteMaps` operation to query the status of the route map.
+   * The `CreateRouteMap` operation is asynchronous. The system returns a route map ID, but the route map is not yet created. The creation task is still running in the background. You can call the `ListRouteMaps` operation to query the status of the route map.
    * - If the route map is in the **Creating** state, the route map is being created. In this state, you can only perform query operations.
    * - If the route map is in the **Active** state, the route map is created.
    * 
@@ -1726,7 +1726,7 @@ export default class Client extends OpenApi {
    * Creates a route map to control the routing behavior between network instances.
    * 
    * @remarks
-   * The `CreateRouteMap` operation is asynchronous. The system returns a route map ID before the route map is created, and the creation task continues in the background. You can call the `ListRouteMaps` operation to query the status of the route map.
+   * The `CreateRouteMap` operation is asynchronous. The system returns a route map ID, but the route map is not yet created. The creation task is still running in the background. You can call the `ListRouteMaps` operation to query the status of the route map.
    * - If the route map is in the **Creating** state, the route map is being created. In this state, you can only perform query operations.
    * - If the route map is in the **Active** state, the route map is created.
    * 
@@ -1743,11 +1743,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - RouteMapId is a required parameter that specifies the route map to which the new rule belongs.
-   * - Priority is a required parameter. A smaller value indicates a higher priority. Rules within the same route map cannot have duplicate priorities.
+   * - RouteMapId is a required parameter used to specify the route map to which the new rule belongs.
+   * - Priority is a required parameter. A smaller value indicates a higher priority. Rule priorities within the same route map must be unique.
    * - Name and Description are optional parameters used to identify the rule and describe its purpose.
-   * - MatchConditions defines the match conditions for the rule, and SetActions defines the actions to be performed when a route meets all match conditions. Both are passed as JSON strings.
-   * - DryRun is an optional parameter used to perform a dry run of the request without actually creating the route map rule.
+   * - MatchConditions is used to define the match conditions of the rule, and SetActions is used to define the actions to be performed after a route meets all match conditions. Both are passed as JSON strings.
+   * - DryRun is an optional parameter used to precheck the request without actually creating the route map rule.
    * 
    * @param tmpReq - CreateRouteMapRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1820,11 +1820,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - RouteMapId is a required parameter that specifies the route map to which the new rule belongs.
-   * - Priority is a required parameter. A smaller value indicates a higher priority. Rules within the same route map cannot have duplicate priorities.
+   * - RouteMapId is a required parameter used to specify the route map to which the new rule belongs.
+   * - Priority is a required parameter. A smaller value indicates a higher priority. Rule priorities within the same route map must be unique.
    * - Name and Description are optional parameters used to identify the rule and describe its purpose.
-   * - MatchConditions defines the match conditions for the rule, and SetActions defines the actions to be performed when a route meets all match conditions. Both are passed as JSON strings.
-   * - DryRun is an optional parameter used to perform a dry run of the request without actually creating the route map rule.
+   * - MatchConditions is used to define the match conditions of the rule, and SetActions is used to define the actions to be performed after a route meets all match conditions. Both are passed as JSON strings.
+   * - DryRun is an optional parameter used to precheck the request without actually creating the route map rule.
    * 
    * @param request - CreateRouteMapRuleRequest
    * @returns CreateRouteMapRuleResponse
@@ -2259,24 +2259,24 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an Express Connect Router (ECR) connection to connect an ECR network instance to a transit router in the same region.
+   * Connects an Express Connect Router (ECR) network instance to a transit router in the same region.
    * 
    * @remarks
    * - Only Enterprise Edition transit routers support ECR connections.
-   * - You can create an ECR connection on an Enterprise Edition transit router in one of the following ways: 
+   * - You can create an ECR connection on an Enterprise Edition transit router by using one of the following methods: 
    *   - If you have already created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying **EcrId**, **RegionId**, and **TransitRouterId**. 
-   *   - If you do not have an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying **EcrId**, **CenId**, and **RegionId**. During the creation of the ECR connection, the system performs automatic creation of an Enterprise Edition transit router. 
-   * - The CreateTransitRouterEcrAttachment operation is asynchronous. The system first returns an ECR connection ID, but the ECR connection is not fully created and the creation node is still running in the background. You can invoke the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. 
-   *   - If the ECR connection is in the **Attaching** state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot execute other operations. 
+   *   - If you have not created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying **EcrId**, **CenId**, and **RegionId**. The system automatically creates an Enterprise Edition transit router when the ECR connection is created. 
+   * - CreateTransitRouterEcrAttachment is an asynchronous operation. The system returns an ECR connection ID, but the ECR connection is not yet created and the creation task is still running in the background. You can call the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. 
+   *   - If the ECR connection is in the **Attaching** state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot perform other operations. 
    *   - If the ECR connection is in the **Attached** state, the ECR connection is created. 
-   * - After an ECR connection is created, the ECR connection does not establish routing learning or associated forwarding relationships with any Enterprise Edition transit router routing tables by default. 
-   *   After the ECR connection establishes a [routing learning relationship](https://help.aliyun.com/document_detail/468300.html) with an Enterprise Edition transit router routing table, the system automatically propagates routing from the ECR instance to the Enterprise Edition transit router routing table.
-   * - After an ECR connection is created, the system automatically propagates routing from the associated Enterprise Edition transit router routing table to the routing table of the ECR instance.
+   * - After an ECR connection is created, the ECR connection does not establish route learning or route table associations with any Enterprise Edition transit router route tables by default. 
+   *   After the ECR connection establishes a [route learning relationship](https://help.aliyun.com/document_detail/468300.html) with an Enterprise Edition transit router route table, the system automatically propagates the routes of the ECR instance to the Enterprise Edition transit router route table.
+   * - After an ECR connection is created, the system automatically propagates the routes in the Enterprise Edition transit router route table associated with the ECR connection to the route table of the ECR instance.
    * ### Before you begin 
    * - The Alibaba Cloud account to which the Enterprise Edition transit router belongs and the Alibaba Cloud account to which the ECR instance belongs must belong to the same enterprise. 
-   * - Enterprise Edition transit routers support connections to ECR instances within the same account or across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see [Grant permissions on cross-account network instances](https://help.aliyun.com/document_detail/181553.html).
-   * - **Before you invoke this operation to create an ECR connection, invoke the [CreateExpressConnectRouterAssociation](https://help.aliyun.com/document_detail/2712082.html) operation to associate the ECR instance with the Enterprise Edition transit router instance.**
-   *   **When you invoke the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete the association separately.**
+   * - Enterprise Edition transit routers support connections to ECR instances within the same account and across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see [Cross-account authorization for network instances](https://help.aliyun.com/document_detail/181553.html).
+   * - **Before you call this operation to create an ECR connection, call the [CreateExpressConnectRouterAssociation](https://help.aliyun.com/document_detail/2712082.html) operation to associate the ECR instance with the Enterprise Edition transit router instance.**
+   *   **When you call the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete it separately.**
    * 
    * @param request - CreateTransitRouterEcrAttachmentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2359,24 +2359,24 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an Express Connect Router (ECR) connection to connect an ECR network instance to a transit router in the same region.
+   * Connects an Express Connect Router (ECR) network instance to a transit router in the same region.
    * 
    * @remarks
    * - Only Enterprise Edition transit routers support ECR connections.
-   * - You can create an ECR connection on an Enterprise Edition transit router in one of the following ways: 
+   * - You can create an ECR connection on an Enterprise Edition transit router by using one of the following methods: 
    *   - If you have already created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying **EcrId**, **RegionId**, and **TransitRouterId**. 
-   *   - If you do not have an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying **EcrId**, **CenId**, and **RegionId**. During the creation of the ECR connection, the system performs automatic creation of an Enterprise Edition transit router. 
-   * - The CreateTransitRouterEcrAttachment operation is asynchronous. The system first returns an ECR connection ID, but the ECR connection is not fully created and the creation node is still running in the background. You can invoke the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. 
-   *   - If the ECR connection is in the **Attaching** state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot execute other operations. 
+   *   - If you have not created an Enterprise Edition transit router in the target region, you can create an ECR connection by specifying **EcrId**, **CenId**, and **RegionId**. The system automatically creates an Enterprise Edition transit router when the ECR connection is created. 
+   * - CreateTransitRouterEcrAttachment is an asynchronous operation. The system returns an ECR connection ID, but the ECR connection is not yet created and the creation task is still running in the background. You can call the ListTransitRouterEcrAttachments operation to query the status of the ECR connection. 
+   *   - If the ECR connection is in the **Attaching** state, the ECR connection is being created. In this state, you can only query the ECR connection and cannot perform other operations. 
    *   - If the ECR connection is in the **Attached** state, the ECR connection is created. 
-   * - After an ECR connection is created, the ECR connection does not establish routing learning or associated forwarding relationships with any Enterprise Edition transit router routing tables by default. 
-   *   After the ECR connection establishes a [routing learning relationship](https://help.aliyun.com/document_detail/468300.html) with an Enterprise Edition transit router routing table, the system automatically propagates routing from the ECR instance to the Enterprise Edition transit router routing table.
-   * - After an ECR connection is created, the system automatically propagates routing from the associated Enterprise Edition transit router routing table to the routing table of the ECR instance.
+   * - After an ECR connection is created, the ECR connection does not establish route learning or route table associations with any Enterprise Edition transit router route tables by default. 
+   *   After the ECR connection establishes a [route learning relationship](https://help.aliyun.com/document_detail/468300.html) with an Enterprise Edition transit router route table, the system automatically propagates the routes of the ECR instance to the Enterprise Edition transit router route table.
+   * - After an ECR connection is created, the system automatically propagates the routes in the Enterprise Edition transit router route table associated with the ECR connection to the route table of the ECR instance.
    * ### Before you begin 
    * - The Alibaba Cloud account to which the Enterprise Edition transit router belongs and the Alibaba Cloud account to which the ECR instance belongs must belong to the same enterprise. 
-   * - Enterprise Edition transit routers support connections to ECR instances within the same account or across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see [Grant permissions on cross-account network instances](https://help.aliyun.com/document_detail/181553.html).
-   * - **Before you invoke this operation to create an ECR connection, invoke the [CreateExpressConnectRouterAssociation](https://help.aliyun.com/document_detail/2712082.html) operation to associate the ECR instance with the Enterprise Edition transit router instance.**
-   *   **When you invoke the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete the association separately.**
+   * - Enterprise Edition transit routers support connections to ECR instances within the same account and across accounts. Before you create a cross-account ECR connection, obtain authorization for the cross-account ECR instance. For more information, see [Cross-account authorization for network instances](https://help.aliyun.com/document_detail/181553.html).
+   * - **Before you call this operation to create an ECR connection, call the [CreateExpressConnectRouterAssociation](https://help.aliyun.com/document_detail/2712082.html) operation to associate the ECR instance with the Enterprise Edition transit router instance.**
+   *   **When you call the DeleteTransitRouterEcrAttachment operation to force delete an ECR connection, the system also deletes the association between the ECR instance and the Enterprise Edition transit router instance. You do not need to delete it separately.**
    * 
    * @param request - CreateTransitRouterEcrAttachmentRequest
    * @returns CreateTransitRouterEcrAttachmentResponse
@@ -2489,17 +2489,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * After network instances (VPCs, VBRs, and IPsec connections) are connected to a transit router, you must create an inter-region connection between transit routers to enable communication between network instances in different regions. You can call the CreateTransitRouterPeerAttachment operation to create an inter-region connection for an Enterprise Edition transit router instance.
+   * After network instances (VPCs, VBRs, and IPsec connections) are connected to a transit router, to enable communication between network instances in different regions, you must create a cross-region connection under the transit router to which the network instances are connected. You can call the CreateTransitRouterPeerAttachment operation to create a cross-region connection for an Enterprise Edition transit router instance.
    * 
    * @remarks
-   * - Enterprise Edition transit routers support the following two bandwidth allocation methods:
-   *   - **Allocate from bandwidth package**:
-   *     To use this method, you must first purchase a bandwidth package and allocate bandwidth from the bandwidth package to the inter-region connection. For more information about how to purchase a bandwidth package, see [CreateCenBandwidthPackage](https://help.aliyun.com/document_detail/65919.html).
+   * - An Enterprise Edition transit router supports the following bandwidth allocation methods:
+   *   - **Allocate from a bandwidth plan**:
+   *     To use this method, you must first purchase a bandwidth plan and allocate bandwidth to the cross-region connection from the bandwidth plan. For more information about how to purchase a bandwidth plan, see [CreateCenBandwidthPackage](https://help.aliyun.com/document_detail/65919.html).
    *   - **Pay-by-data-transfer**:
-   *     To use this method, you must set a bandwidth limit for the inter-region connection. The system charges you based on the actual traffic of the inter-region connection. For more information about billing, see [Inter-region data transfer](https://help.aliyun.com/document_detail/337827.html).
-   * - **CreateTransitRouterPeerAttachment** is an asynchronous operation. After you send a request, the system returns an inter-region connection ID, but the inter-region connection is not yet created. The creation task still runs in the background. You can call the **ListTransitRouterPeerAttachments** operation to query the status of the inter-region connection.
-   *   - If the inter-region connection is in the **Attaching** state, the inter-region connection is being created. In this state, you can only query the inter-region connection but cannot perform other operations on it.
-   *   - If the inter-region connection is in the **Attached** state, the inter-region connection is created.
+   *     To use this method, you must set a bandwidth limit for the cross-inter-region connection. You are billed based on the actual data transfer of the cross-inter-region connection. For more information about billing, see [Cross-region data transfer](https://help.aliyun.com/document_detail/337827.html).
+   * - The **CreateTransitRouterPeerAttachment** operation is asynchronous. The system returns a cross-inter-region connection ID, but the connection is not fully created and the creation task is still running in the background. You can call the **ListTransitRouterPeerAttachments** operation to query the status of the cross-inter-region connection.
+   *   - When the cross-region connection is in the **Attaching** state, inter-region connection is being created. In this state, you can only query inter-region connection and cannot perform other operations.
+   *   - When the cross-region connection is in the **Attached** state, inter-region connection is created.
    * 
    * @param request - CreateTransitRouterPeerAttachmentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2602,17 +2602,17 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * After network instances (VPCs, VBRs, and IPsec connections) are connected to a transit router, you must create an inter-region connection between transit routers to enable communication between network instances in different regions. You can call the CreateTransitRouterPeerAttachment operation to create an inter-region connection for an Enterprise Edition transit router instance.
+   * After network instances (VPCs, VBRs, and IPsec connections) are connected to a transit router, to enable communication between network instances in different regions, you must create a cross-region connection under the transit router to which the network instances are connected. You can call the CreateTransitRouterPeerAttachment operation to create a cross-region connection for an Enterprise Edition transit router instance.
    * 
    * @remarks
-   * - Enterprise Edition transit routers support the following two bandwidth allocation methods:
-   *   - **Allocate from bandwidth package**:
-   *     To use this method, you must first purchase a bandwidth package and allocate bandwidth from the bandwidth package to the inter-region connection. For more information about how to purchase a bandwidth package, see [CreateCenBandwidthPackage](https://help.aliyun.com/document_detail/65919.html).
+   * - An Enterprise Edition transit router supports the following bandwidth allocation methods:
+   *   - **Allocate from a bandwidth plan**:
+   *     To use this method, you must first purchase a bandwidth plan and allocate bandwidth to the cross-region connection from the bandwidth plan. For more information about how to purchase a bandwidth plan, see [CreateCenBandwidthPackage](https://help.aliyun.com/document_detail/65919.html).
    *   - **Pay-by-data-transfer**:
-   *     To use this method, you must set a bandwidth limit for the inter-region connection. The system charges you based on the actual traffic of the inter-region connection. For more information about billing, see [Inter-region data transfer](https://help.aliyun.com/document_detail/337827.html).
-   * - **CreateTransitRouterPeerAttachment** is an asynchronous operation. After you send a request, the system returns an inter-region connection ID, but the inter-region connection is not yet created. The creation task still runs in the background. You can call the **ListTransitRouterPeerAttachments** operation to query the status of the inter-region connection.
-   *   - If the inter-region connection is in the **Attaching** state, the inter-region connection is being created. In this state, you can only query the inter-region connection but cannot perform other operations on it.
-   *   - If the inter-region connection is in the **Attached** state, the inter-region connection is created.
+   *     To use this method, you must set a bandwidth limit for the cross-inter-region connection. You are billed based on the actual data transfer of the cross-inter-region connection. For more information about billing, see [Cross-region data transfer](https://help.aliyun.com/document_detail/337827.html).
+   * - The **CreateTransitRouterPeerAttachment** operation is asynchronous. The system returns a cross-inter-region connection ID, but the connection is not fully created and the creation task is still running in the background. You can call the **ListTransitRouterPeerAttachments** operation to query the status of the cross-inter-region connection.
+   *   - When the cross-region connection is in the **Attaching** state, inter-region connection is being created. In this state, you can only query inter-region connection and cannot perform other operations.
+   *   - When the cross-region connection is in the **Attached** state, inter-region connection is created.
    * 
    * @param request - CreateTransitRouterPeerAttachmentRequest
    * @returns CreateTransitRouterPeerAttachmentResponse
@@ -2623,10 +2623,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a policy-based routing rule in the policy route table of an Enterprise Edition transit router.
+   * Adds a policy-based route entry to a policy-based route table of an Enterprise Edition transit router.
    * 
    * @remarks
-   * The **CreateTransitRouterPolicyBasedRoute** operation is asynchronous. After you call this operation, the system returns a route entry ID, but the route entry is not completely created and the creation task is still running in the background. You can call the **DescribeTransitRouterPolicyBasedRoutes** operation to query the status of the route entry. 
+   * The **CreateTransitRouterPolicyBasedRoute** API operation is asynchronous. The system returns a route entry ID before the route entry is created, and the creation task continues in the background. You can call the **DescribeTransitRouterPolicyBasedRoutes** API operation to query the status of the route entry. 
    * - If the route entry is in the **Creating** state, the route entry is being created. In this state, you can only query the route entry and cannot perform other operations.
    * - If the route entry is in the **Active** state, the route entry is created.
    * 
@@ -2711,10 +2711,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a policy-based routing rule in the policy route table of an Enterprise Edition transit router.
+   * Adds a policy-based route entry to a policy-based route table of an Enterprise Edition transit router.
    * 
    * @remarks
-   * The **CreateTransitRouterPolicyBasedRoute** operation is asynchronous. After you call this operation, the system returns a route entry ID, but the route entry is not completely created and the creation task is still running in the background. You can call the **DescribeTransitRouterPolicyBasedRoutes** operation to query the status of the route entry. 
+   * The **CreateTransitRouterPolicyBasedRoute** API operation is asynchronous. The system returns a route entry ID before the route entry is created, and the creation task continues in the background. You can call the **DescribeTransitRouterPolicyBasedRoutes** API operation to query the status of the route entry. 
    * - If the route entry is in the **Creating** state, the route entry is being created. In this state, you can only query the route entry and cannot perform other operations.
    * - If the route entry is in the **Active** state, the route entry is created.
    * 
@@ -2730,10 +2730,10 @@ export default class Client extends OpenApi {
    * Creates a policy route table for an Enterprise Edition transit router.
    * 
    * @remarks
-   * - Currently, only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see [What is Cloud Enterprise Network?](https://help.aliyun.com/document_detail/181681.html).
-   * - The **CreateTransitRouterPolicyTable** API operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the **DescribeTransitRouterPolicyTables** operation to query the status of the policy route table.
-   *     - If the policy route table is in the **Creating** state, the policy route table is being created. In this state, you can only perform query operations.
-   *     - If the policy route table is in the **Active** state, the policy route table is created.
+   * - Only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see [What is Cloud Enterprise Network?](https://help.aliyun.com/document_detail/181681.html).
+   * - The **CreateTransitRouterPolicyTable** operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the **DescribeTransitRouterPolicyTables** operation to query the status of the policy route table.
+   *     - If the policy route table is in the **Creating** state, it indicates that the policy route table is being created. In this state, you can only perform query operations.
+   *     - If the policy route table is in the **Active** state, it indicates that the policy route table is created.
    * 
    * @param request - CreateTransitRouterPolicyTableRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2787,10 +2787,10 @@ export default class Client extends OpenApi {
    * Creates a policy route table for an Enterprise Edition transit router.
    * 
    * @remarks
-   * - Currently, only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see [What is Cloud Enterprise Network?](https://help.aliyun.com/document_detail/181681.html).
-   * - The **CreateTransitRouterPolicyTable** API operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the **DescribeTransitRouterPolicyTables** operation to query the status of the policy route table.
-   *     - If the policy route table is in the **Creating** state, the policy route table is being created. In this state, you can only perform query operations.
-   *     - If the policy route table is in the **Active** state, the policy route table is created.
+   * - Only Enterprise Edition transit routers support the creation of policy route tables. For information about the regions and zones supported by Enterprise Edition transit routers, see [What is Cloud Enterprise Network?](https://help.aliyun.com/document_detail/181681.html).
+   * - The **CreateTransitRouterPolicyTable** operation is asynchronous. After you call this operation, the system returns a policy route table ID, but the policy route table is not yet created and the creation task is still running in the background. You can call the **DescribeTransitRouterPolicyTables** operation to query the status of the policy route table.
+   *     - If the policy route table is in the **Creating** state, it indicates that the policy route table is being created. In this state, you can only perform query operations.
+   *     - If the policy route table is in the **Active** state, it indicates that the policy route table is created.
    * 
    * @param request - CreateTransitRouterPolicyTableRequest
    * @returns CreateTransitRouterPolicyTableResponse
@@ -2805,9 +2805,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Before you associate a prefix list with an Enterprise Edition transit router route table, make sure that the following conditions are met:
-   * - You have learned about the limits and routing compatibility information of prefix lists. For more information, see [Prefix lists](https://help.aliyun.com/document_detail/445605.html).
-   * - You have created a prefix list. For more information, see [CreateVpcPrefixList](https://help.aliyun.com/document_detail/437367.html).
-   * - If you want to associate a cross-account prefix list with an Enterprise Edition transit router route table, make sure that the prefix list has been shared with the Alibaba Cloud account that owns the Enterprise Edition transit router route table. For more information about how to share a prefix list, see [Overview of resource sharing](https://help.aliyun.com/document_detail/160622.html) and [API reference (Resource Sharing)](https://help.aliyun.com/document_detail/193445.html).
+   * - You understand the usage limits and routing compatibility of prefix lists. For more information, see [Prefix lists](https://help.aliyun.com/document_detail/445605.html).
+   * - A prefix list is created. For more information, see [CreateVpcPrefixList](https://help.aliyun.com/document_detail/437367.html).
+   * - If the Enterprise Edition transit router route table needs to be associated with a cross-account prefix list, make sure that the prefix list to be associated is shared with the Alibaba Cloud account to which the transit router route table belongs. For more information about how to share a prefix list, see [Resource Sharing overview](https://help.aliyun.com/document_detail/160622.html) and [Resource Sharing API reference](https://help.aliyun.com/document_detail/193445.html).
    * 
    * @param request - CreateTransitRouterPrefixListAssociationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2890,9 +2890,9 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Before you associate a prefix list with an Enterprise Edition transit router route table, make sure that the following conditions are met:
-   * - You have learned about the limits and routing compatibility information of prefix lists. For more information, see [Prefix lists](https://help.aliyun.com/document_detail/445605.html).
-   * - You have created a prefix list. For more information, see [CreateVpcPrefixList](https://help.aliyun.com/document_detail/437367.html).
-   * - If you want to associate a cross-account prefix list with an Enterprise Edition transit router route table, make sure that the prefix list has been shared with the Alibaba Cloud account that owns the Enterprise Edition transit router route table. For more information about how to share a prefix list, see [Overview of resource sharing](https://help.aliyun.com/document_detail/160622.html) and [API reference (Resource Sharing)](https://help.aliyun.com/document_detail/193445.html).
+   * - You understand the usage limits and routing compatibility of prefix lists. For more information, see [Prefix lists](https://help.aliyun.com/document_detail/445605.html).
+   * - A prefix list is created. For more information, see [CreateVpcPrefixList](https://help.aliyun.com/document_detail/437367.html).
+   * - If the Enterprise Edition transit router route table needs to be associated with a cross-account prefix list, make sure that the prefix list to be associated is shared with the Alibaba Cloud account to which the transit router route table belongs. For more information about how to share a prefix list, see [Resource Sharing overview](https://help.aliyun.com/document_detail/160622.html) and [Resource Sharing API reference](https://help.aliyun.com/document_detail/193445.html).
    * 
    * @param request - CreateTransitRouterPrefixListAssociationRequest
    * @returns CreateTransitRouterPrefixListAssociationResponse
@@ -3093,18 +3093,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a VBR connection on an Enterprise Edition transit router. You can invoke the CreateTransitRouterVbrAttachment operation to connect a virtual border router (VBR) network instance to a transit router instance that can forward and perform routing in the same region. After the connection is established, the transit router enables private network peering.
+   * You can invoke the CreateTransitRouterVbrAttachment operation to connect a virtual border router (VBR) network instance to a transit router instance in the same region. After the connection is established, the transit router can forward traffic and perform routing to enable private network peering.
    * 
    * @remarks
    * - For information about the regions and zones supported by Enterprise Edition transit routers, see [What is Cloud Enterprise Network?](https://help.aliyun.com/document_detail/181681.html).
    * - You can create a VBR connection on an Enterprise Edition transit router by using one of the following methods:
-   *     - If you have already created an Enterprise Edition transit router instance that can forward and perform routing in the target region, you can create a VBR connection by specifying **VbrId**, **RegionId**, and **TransitRouterId**.
-   *     - If you have not created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying **VbrId**, **CenId**, and **RegionId**. The system performs automatic creation of an Enterprise Edition transit router instance that can forward and perform routing when the VBR connection is created.
-   * - **CreateTransitRouterVbrAttachment** is an asynchronous operation. The system returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call **ListTransitRouterVbrAttachments** to query the status of the VBR connection.
-   *     - If the VBR connection is in the **Attaching** state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.
-   *     - If the VBR connection is in the **Attached** state, the VBR connection is created.
-   * - The Alibaba Cloud account to which the transit router belongs and the Alibaba Cloud account to which the VBR belongs must belong to the same enterprise.
-   * - Transit routers support connecting VBRs within the same account and across accounts. Before creating a cross-account VBR connection, obtain authorization for the cross-account VBR. For more information, see [Grant permissions on cross-account network instances](https://help.aliyun.com/document_detail/181553.html).
+   *     - If you have already created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying **VbrId**, **RegionId**, and **TransitRouterId**. The transit router instance will forward traffic and handle routing.
+   *     - If you do not have an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying **VbrId**, **CenId**, and **RegionId**. When creating the VBR connection, the system performs automatic creation of an Enterprise Edition transit router instance for you, which will forward traffic and handle routing.
+   * - The **CreateTransitRouterVbrAttachment** operation is asynchronous. The system first returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call the **ListTransitRouterVbrAttachments** operation to query the status of the VBR connection.
+   *     - When the VBR connection is in the **Attaching** state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.
+   *     - When the VBR connection is in the **Attached** state, the VBR connection is created.
+   * - The Alibaba Cloud account that owns the transit router and the Alibaba Cloud account that owns the VBR must belong to the same enterprise.
+   * - Transit routers support connections to VBRs within the same account and across accounts. Before you create a cross-account VBR connection, you must obtain authorization for the cross-account VBR. For more information, see [Grant permissions on cross-account network instances](https://help.aliyun.com/document_detail/181553.html).
    * - After a VBR connection is created, the VBR connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.
    * 
    * @param request - CreateTransitRouterVbrAttachmentRequest
@@ -3192,18 +3192,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a VBR connection on an Enterprise Edition transit router. You can invoke the CreateTransitRouterVbrAttachment operation to connect a virtual border router (VBR) network instance to a transit router instance that can forward and perform routing in the same region. After the connection is established, the transit router enables private network peering.
+   * You can invoke the CreateTransitRouterVbrAttachment operation to connect a virtual border router (VBR) network instance to a transit router instance in the same region. After the connection is established, the transit router can forward traffic and perform routing to enable private network peering.
    * 
    * @remarks
    * - For information about the regions and zones supported by Enterprise Edition transit routers, see [What is Cloud Enterprise Network?](https://help.aliyun.com/document_detail/181681.html).
    * - You can create a VBR connection on an Enterprise Edition transit router by using one of the following methods:
-   *     - If you have already created an Enterprise Edition transit router instance that can forward and perform routing in the target region, you can create a VBR connection by specifying **VbrId**, **RegionId**, and **TransitRouterId**.
-   *     - If you have not created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying **VbrId**, **CenId**, and **RegionId**. The system performs automatic creation of an Enterprise Edition transit router instance that can forward and perform routing when the VBR connection is created.
-   * - **CreateTransitRouterVbrAttachment** is an asynchronous operation. The system returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call **ListTransitRouterVbrAttachments** to query the status of the VBR connection.
-   *     - If the VBR connection is in the **Attaching** state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.
-   *     - If the VBR connection is in the **Attached** state, the VBR connection is created.
-   * - The Alibaba Cloud account to which the transit router belongs and the Alibaba Cloud account to which the VBR belongs must belong to the same enterprise.
-   * - Transit routers support connecting VBRs within the same account and across accounts. Before creating a cross-account VBR connection, obtain authorization for the cross-account VBR. For more information, see [Grant permissions on cross-account network instances](https://help.aliyun.com/document_detail/181553.html).
+   *     - If you have already created an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying **VbrId**, **RegionId**, and **TransitRouterId**. The transit router instance will forward traffic and handle routing.
+   *     - If you do not have an Enterprise Edition transit router instance in the target region, you can create a VBR connection by specifying **VbrId**, **CenId**, and **RegionId**. When creating the VBR connection, the system performs automatic creation of an Enterprise Edition transit router instance for you, which will forward traffic and handle routing.
+   * - The **CreateTransitRouterVbrAttachment** operation is asynchronous. The system first returns a VBR connection ID, but the VBR connection is not yet created and the creation task is still running in the background. You can call the **ListTransitRouterVbrAttachments** operation to query the status of the VBR connection.
+   *     - When the VBR connection is in the **Attaching** state, the VBR connection is being created. In this state, you can only query the VBR connection and cannot perform other operations.
+   *     - When the VBR connection is in the **Attached** state, the VBR connection is created.
+   * - The Alibaba Cloud account that owns the transit router and the Alibaba Cloud account that owns the VBR must belong to the same enterprise.
+   * - Transit routers support connections to VBRs within the same account and across accounts. Before you create a cross-account VBR connection, you must obtain authorization for the cross-account VBR. For more information, see [Grant permissions on cross-account network instances](https://help.aliyun.com/document_detail/181553.html).
    * - After a VBR connection is created, the VBR connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.
    * 
    * @param request - CreateTransitRouterVbrAttachmentRequest
@@ -3215,21 +3215,21 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Calls the CreateTransitRouterVpcAttachment operation to attach a Virtual Private Cloud (VPC) instance to an Enterprise Edition transit router instance to enable private network peering. After the attachment is created, the transit router instance helps you implement private network connectivity through forwarding and routing.
+   * Connects a virtual private cloud (VPC) instance to a transit router instance. After the connection is established, the transit router instance helps you implement private network peering.
    * 
    * @remarks
-   * - You can create a VPC attachment for an Enterprise Edition transit router in two ways:
-   *     - If you have already created an Enterprise Edition transit router instance in the target region, specify **VpcId**, **ZoneMappings.N.VSwitchId**, **ZoneMappings.N.ZoneId**, **TransitRouterId**, and **RegionId** to create the VPC attachment.
-   *     - If you have not created an Enterprise Edition transit router instance in the target region, specify **VpcId**, **ZoneMappings.N.VSwitchId**, **ZoneMappings.N.ZoneId**, **CenId**, and **RegionId** to create the VPC attachment. The system uses automatic creation to create an Enterprise Edition transit router instance when you create the VPC attachment.
-   * - **CreateTransitRouterVpcAttachment** is an asynchronous operation. The system returns a VPC attachment ID before the VPC attachment is created. The creation task runs in the background. Call [ListTransitRouterVpcAttachments](https://help.aliyun.com/document_detail/261222.html) to query the status of the VPC attachment.
-   *     - When the VPC attachment is in the **Attaching** state, the VPC attachment is being created. In this state, you can only query the VPC attachment and cannot execute other operations.
-   *     - When the VPC attachment is in the **Attached** state, the VPC attachment is created.
-   * - After a VPC attachment is created, it does not associate with any transit router route table for route learning relationships or forwarding relationships by default.
+   * - You can create a VPC connection on an Enterprise Edition transit router by using one of the following methods:
+   *     - If you have already created an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying **VpcId**, **ZoneMappings.N.VSwitchId**, **ZoneMappings.N.ZoneId**, **TransitRouterId**, and **RegionId**.
+   *     - If you do not have an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying **VpcId**, **ZoneMappings.N.VSwitchId**, **ZoneMappings.N.ZoneId**, **CenId**, and **RegionId**. The system automatically creates an Enterprise Edition transit router instance when you create the VPC connection.
+   * - The **CreateTransitRouterVpcAttachment** operation is asynchronous. After you call the operation, the system returns a VPC connection ID, but the VPC connection is not immediately created and the creation task is still running in the background. You can call the [ListTransitRouterVpcAttachments](https://help.aliyun.com/document_detail/261222.html) operation to query the status of the VPC connection.
+   *     - If the VPC connection is in the **Attaching** state, the VPC connection is being created. In this state, you can only query the VPC connection and cannot perform other operations.
+   *     - If the VPC connection is in the **Attached** state, the VPC connection is created.
+   * - After a VPC connection is created, it does not establish route learning or associated forwarding relationships with any transit router route tables by default.
    * ### Before you begin
-   * Before you call this operation to create a VPC attachment, make sure that the following requirements are met:
-   * - The VPC instance has at least one vSwitch instance with at least one available IP address in a zone supported by the Enterprise Edition transit router. For information about the regions and zones supported by Enterprise Edition transit routers, see [Regions and zones supported by Enterprise Edition transit routers](https://help.aliyun.com/document_detail/181681.html).
-   * - If you want to attach a VPC-connected instance that belongs to a different account, obtain cross-account authorization first. For more information, see [Cross-account VPC-connected instance authorization](https://help.aliyun.com/document_detail/181553.html).
-   * - Creating a VPC attachment incurs fees. Make sure that you understand the billing rules. For more information, see [Billing](https://help.aliyun.com/document_detail/189836.html).
+   * Before you call this operation to create a VPC connection, make sure that the following conditions are met:
+   * - The VPC has at least one vSwitch in a zone supported by the Enterprise Edition transit router, and the vSwitch has at least one idle IP address. For more information about the regions and zones supported by the Enterprise Edition transit router, see [Regions and zones supported by Enterprise Edition transit routers](https://help.aliyun.com/document_detail/181681.html).
+   * - If you want to connect a VPC-connected instance that belongs to another Alibaba Cloud account, you must first obtain cross-account authorization for the VPC-connected instance. For more information, see [Cross-account VPC-connected instance authorization](https://help.aliyun.com/document_detail/181553.html).
+   * - You are charged after a VPC connection is created. Make sure that you understand the billing rules. For more information, see [Billing overview](https://help.aliyun.com/document_detail/189836.html).
    * 
    * @param tmpReq - CreateTransitRouterVpcAttachmentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3342,21 +3342,21 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Calls the CreateTransitRouterVpcAttachment operation to attach a Virtual Private Cloud (VPC) instance to an Enterprise Edition transit router instance to enable private network peering. After the attachment is created, the transit router instance helps you implement private network connectivity through forwarding and routing.
+   * Connects a virtual private cloud (VPC) instance to a transit router instance. After the connection is established, the transit router instance helps you implement private network peering.
    * 
    * @remarks
-   * - You can create a VPC attachment for an Enterprise Edition transit router in two ways:
-   *     - If you have already created an Enterprise Edition transit router instance in the target region, specify **VpcId**, **ZoneMappings.N.VSwitchId**, **ZoneMappings.N.ZoneId**, **TransitRouterId**, and **RegionId** to create the VPC attachment.
-   *     - If you have not created an Enterprise Edition transit router instance in the target region, specify **VpcId**, **ZoneMappings.N.VSwitchId**, **ZoneMappings.N.ZoneId**, **CenId**, and **RegionId** to create the VPC attachment. The system uses automatic creation to create an Enterprise Edition transit router instance when you create the VPC attachment.
-   * - **CreateTransitRouterVpcAttachment** is an asynchronous operation. The system returns a VPC attachment ID before the VPC attachment is created. The creation task runs in the background. Call [ListTransitRouterVpcAttachments](https://help.aliyun.com/document_detail/261222.html) to query the status of the VPC attachment.
-   *     - When the VPC attachment is in the **Attaching** state, the VPC attachment is being created. In this state, you can only query the VPC attachment and cannot execute other operations.
-   *     - When the VPC attachment is in the **Attached** state, the VPC attachment is created.
-   * - After a VPC attachment is created, it does not associate with any transit router route table for route learning relationships or forwarding relationships by default.
+   * - You can create a VPC connection on an Enterprise Edition transit router by using one of the following methods:
+   *     - If you have already created an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying **VpcId**, **ZoneMappings.N.VSwitchId**, **ZoneMappings.N.ZoneId**, **TransitRouterId**, and **RegionId**.
+   *     - If you do not have an Enterprise Edition transit router instance in the target region, you can create a VPC connection by specifying **VpcId**, **ZoneMappings.N.VSwitchId**, **ZoneMappings.N.ZoneId**, **CenId**, and **RegionId**. The system automatically creates an Enterprise Edition transit router instance when you create the VPC connection.
+   * - The **CreateTransitRouterVpcAttachment** operation is asynchronous. After you call the operation, the system returns a VPC connection ID, but the VPC connection is not immediately created and the creation task is still running in the background. You can call the [ListTransitRouterVpcAttachments](https://help.aliyun.com/document_detail/261222.html) operation to query the status of the VPC connection.
+   *     - If the VPC connection is in the **Attaching** state, the VPC connection is being created. In this state, you can only query the VPC connection and cannot perform other operations.
+   *     - If the VPC connection is in the **Attached** state, the VPC connection is created.
+   * - After a VPC connection is created, it does not establish route learning or associated forwarding relationships with any transit router route tables by default.
    * ### Before you begin
-   * Before you call this operation to create a VPC attachment, make sure that the following requirements are met:
-   * - The VPC instance has at least one vSwitch instance with at least one available IP address in a zone supported by the Enterprise Edition transit router. For information about the regions and zones supported by Enterprise Edition transit routers, see [Regions and zones supported by Enterprise Edition transit routers](https://help.aliyun.com/document_detail/181681.html).
-   * - If you want to attach a VPC-connected instance that belongs to a different account, obtain cross-account authorization first. For more information, see [Cross-account VPC-connected instance authorization](https://help.aliyun.com/document_detail/181553.html).
-   * - Creating a VPC attachment incurs fees. Make sure that you understand the billing rules. For more information, see [Billing](https://help.aliyun.com/document_detail/189836.html).
+   * Before you call this operation to create a VPC connection, make sure that the following conditions are met:
+   * - The VPC has at least one vSwitch in a zone supported by the Enterprise Edition transit router, and the vSwitch has at least one idle IP address. For more information about the regions and zones supported by the Enterprise Edition transit router, see [Regions and zones supported by Enterprise Edition transit routers](https://help.aliyun.com/document_detail/181681.html).
+   * - If you want to connect a VPC-connected instance that belongs to another Alibaba Cloud account, you must first obtain cross-account authorization for the VPC-connected instance. For more information, see [Cross-account VPC-connected instance authorization](https://help.aliyun.com/document_detail/181553.html).
+   * - You are charged after a VPC connection is created. Make sure that you understand the billing rules. For more information, see [Billing overview](https://help.aliyun.com/document_detail/189836.html).
    * 
    * @param request - CreateTransitRouterVpcAttachmentRequest
    * @returns CreateTransitRouterVpcAttachmentResponse
@@ -3367,15 +3367,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Transit routers support connections to IPsec connections of VPN gateways. An on-premises data center can directly connect to a transit router through an IPsec connection, and then communicate with other networks through the transit router. Calls the CreateTransitRouterVpnAttachment operation to create a VPN connection.
+   * Creates a VPN connection. Transit routers support IPsec connections to VPN gateways. You can connect an on-premises data center directly to a transit router through an IPsec connection and use the transit router to establish network connectivity with other networks.
    * 
    * @remarks
-   * - After a VPN connection is created, the VPN connection does not establish route learning or association forwarding relationships with any transit router route table by default.
-   * - When you call the `CreateTransitRouterVpnAttachment` operation, if you specify values for the **CenId** and **RegionId** parameters, you do not need to specify the **TransitRouterId** parameter. If you specify values for the **TransitRouterId** and **RegionId** parameters, you do not need to specify the **CenId** parameter.
+   * - After a VPN connection is created, the VPN connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.
+   * - When you call the `CreateTransitRouterVpnAttachment` operation, if you specify the **CenId** and **RegionId** parameters, you do not need to specify the **TransitRouterId** parameter. If you specify the **TransitRouterId** and **RegionId** parameters, you do not need to specify the **CenId** parameter.
    * ### Before you begin
-   * - Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router instance resides and that the IPsec connection is not bindeded to any resource. For more information, see [CreateVpnAttachment](https://help.aliyun.com/document_detail/442455.html).
-   * - If the transit router instance needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection has been authorized to the transit router instance. For more information, see [GrantInstanceToTransitRouter](https://help.aliyun.com/document_detail/417520.html).
-   * - Before you create a VPN connection, make sure that you have configured the TR CIDR block for the transit router. For more information, see [CreateTransitRouterCidr](https://help.aliyun.com/document_detail/468230.html).
+   * - Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router is deployed and that the IPsec connection is not associated with any resources. For more information, see [CreateVpnAttachment](https://api.aliyun.com/document/Vpc/2016-04-28/CreateVpnAttachment).
+   * - If the transit router needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection is authorized to the transit router. For more information, see [GrantInstanceToTransitRouter](https://help.aliyun.com/document_detail/417520.html).
+   * - Before you create a VPN connection, make sure that you have configured the CIDR block of the transit router. For more information, see [CreateTransitRouterCidr](https://help.aliyun.com/document_detail/468230.html).
    * 
    * @param request - CreateTransitRouterVpnAttachmentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3470,15 +3470,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Transit routers support connections to IPsec connections of VPN gateways. An on-premises data center can directly connect to a transit router through an IPsec connection, and then communicate with other networks through the transit router. Calls the CreateTransitRouterVpnAttachment operation to create a VPN connection.
+   * Creates a VPN connection. Transit routers support IPsec connections to VPN gateways. You can connect an on-premises data center directly to a transit router through an IPsec connection and use the transit router to establish network connectivity with other networks.
    * 
    * @remarks
-   * - After a VPN connection is created, the VPN connection does not establish route learning or association forwarding relationships with any transit router route table by default.
-   * - When you call the `CreateTransitRouterVpnAttachment` operation, if you specify values for the **CenId** and **RegionId** parameters, you do not need to specify the **TransitRouterId** parameter. If you specify values for the **TransitRouterId** and **RegionId** parameters, you do not need to specify the **CenId** parameter.
+   * - After a VPN connection is created, the VPN connection does not establish route learning or associated forwarding relationships with any transit router route tables by default.
+   * - When you call the `CreateTransitRouterVpnAttachment` operation, if you specify the **CenId** and **RegionId** parameters, you do not need to specify the **TransitRouterId** parameter. If you specify the **TransitRouterId** and **RegionId** parameters, you do not need to specify the **CenId** parameter.
    * ### Before you begin
-   * - Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router instance resides and that the IPsec connection is not bindeded to any resource. For more information, see [CreateVpnAttachment](https://help.aliyun.com/document_detail/442455.html).
-   * - If the transit router instance needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection has been authorized to the transit router instance. For more information, see [GrantInstanceToTransitRouter](https://help.aliyun.com/document_detail/417520.html).
-   * - Before you create a VPN connection, make sure that you have configured the TR CIDR block for the transit router. For more information, see [CreateTransitRouterCidr](https://help.aliyun.com/document_detail/468230.html).
+   * - Before you create a VPN connection, make sure that you have created an IPsec connection in the region where the transit router is deployed and that the IPsec connection is not associated with any resources. For more information, see [CreateVpnAttachment](https://api.aliyun.com/document/Vpc/2016-04-28/CreateVpnAttachment).
+   * - If the transit router needs to connect to an IPsec connection that belongs to a different Alibaba Cloud account, make sure that the IPsec connection is authorized to the transit router. For more information, see [GrantInstanceToTransitRouter](https://help.aliyun.com/document_detail/417520.html).
+   * - Before you create a VPN connection, make sure that you have configured the CIDR block of the transit router. For more information, see [CreateTransitRouterCidr](https://help.aliyun.com/document_detail/468230.html).
    * 
    * @param request - CreateTransitRouterVpnAttachmentRequest
    * @returns CreateTransitRouterVpnAttachmentResponse
@@ -3572,19 +3572,19 @@ export default class Client extends OpenApi {
    * Deletes a Cloud Enterprise Network (CEN) instance.
    * 
    * @remarks
-   * *DeleteCen** is an asynchronous operation. After you send a request, the system returns a **RequestId**, but the CEN instance is not yet deleted. The deletion task continues to run in the background. You can call the **DescribeCens** operation to query the status of the CEN instance. 
-   * - If the CEN instance is in the **Deleting** state, the CEN instance is being deleted. In this state, you can only query the CEN instance. You cannot perform other operations on it.
-   * - If the CEN instance cannot be found, the CEN instance is deleted.
+   * The **DeleteCen** operation is asynchronous. The system returns a **RequestId**, but the Cloud Enterprise Network (CEN) instance is not immediately deleted. The deletion task continues to run in the background. You can call the **DescribeCens** operation to query the status of the CEN instance. 
+   * - If the CEN instance is in the **Deleting** state, the instance is being deleted. In this state, you can only query the instance and cannot perform other operations.
+   * - If the specified CEN instance cannot be queried, the instance is deleted.
    * ### Before you begin
-   * Before you delete a CEN instance, make sure that no bandwidth plans exist under the CEN instance, and that no network instance connections or custom route tables exist under the transit routers of the CEN instance:
-   * - To delete network instance connections, see:
+   * Before you delete a CEN instance, make sure that no bandwidth plans are associated with the CEN instance, and no network instance connections or custom route tables exist on the transit routers of the CEN instance:
+   * - To delete network instance connections, refer to:
    *     - [DeleteTransitRouterVpcAttachment](https://help.aliyun.com/document_detail/261220.html)
    *     - [DeleteTransitRouterVbrAttachment](https://help.aliyun.com/document_detail/261223.html)
-   *     - [DeleteTransitRouterVpnAttachment](https://help.aliyun.com/document_detail/443992.html)
+   *     - [DeleteTransitRouterVpnAttachment](https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment)
    *     - [DeleteTransitRouterPeerAttachment](https://help.aliyun.com/document_detail/261227.html)
-   *     > To delete network instance connections under a Basic Edition transit router, see [DetachCenChildInstance](https://help.aliyun.com/document_detail/65915.html).
-   * - To delete custom route tables of an Enterprise Edition transit router, see [DeleteTransitRouterRouteTable](https://help.aliyun.com/document_detail/261235.html).
-   * - To disassociate a bandwidth plan from a CEN instance, see [UnassociateCenBandwidthPackage](https://help.aliyun.com/document_detail/65935.html).
+   *     > To delete a network instance connection on a Basic Edition transit router, refer to [DetachCenChildInstance](https://help.aliyun.com/document_detail/65915.html).
+   * - To delete a custom route table on an Enterprise Edition transit router, refer to [DeleteTransitRouterRouteTable](https://help.aliyun.com/document_detail/261235.html).
+   * - To disassociate a bandwidth plan from a CEN instance, refer to [UnassociateCenBandwidthPackage](https://help.aliyun.com/document_detail/65935.html).
    * 
    * @param request - DeleteCenRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3634,19 +3634,19 @@ export default class Client extends OpenApi {
    * Deletes a Cloud Enterprise Network (CEN) instance.
    * 
    * @remarks
-   * *DeleteCen** is an asynchronous operation. After you send a request, the system returns a **RequestId**, but the CEN instance is not yet deleted. The deletion task continues to run in the background. You can call the **DescribeCens** operation to query the status of the CEN instance. 
-   * - If the CEN instance is in the **Deleting** state, the CEN instance is being deleted. In this state, you can only query the CEN instance. You cannot perform other operations on it.
-   * - If the CEN instance cannot be found, the CEN instance is deleted.
+   * The **DeleteCen** operation is asynchronous. The system returns a **RequestId**, but the Cloud Enterprise Network (CEN) instance is not immediately deleted. The deletion task continues to run in the background. You can call the **DescribeCens** operation to query the status of the CEN instance. 
+   * - If the CEN instance is in the **Deleting** state, the instance is being deleted. In this state, you can only query the instance and cannot perform other operations.
+   * - If the specified CEN instance cannot be queried, the instance is deleted.
    * ### Before you begin
-   * Before you delete a CEN instance, make sure that no bandwidth plans exist under the CEN instance, and that no network instance connections or custom route tables exist under the transit routers of the CEN instance:
-   * - To delete network instance connections, see:
+   * Before you delete a CEN instance, make sure that no bandwidth plans are associated with the CEN instance, and no network instance connections or custom route tables exist on the transit routers of the CEN instance:
+   * - To delete network instance connections, refer to:
    *     - [DeleteTransitRouterVpcAttachment](https://help.aliyun.com/document_detail/261220.html)
    *     - [DeleteTransitRouterVbrAttachment](https://help.aliyun.com/document_detail/261223.html)
-   *     - [DeleteTransitRouterVpnAttachment](https://help.aliyun.com/document_detail/443992.html)
+   *     - [DeleteTransitRouterVpnAttachment](https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment)
    *     - [DeleteTransitRouterPeerAttachment](https://help.aliyun.com/document_detail/261227.html)
-   *     > To delete network instance connections under a Basic Edition transit router, see [DetachCenChildInstance](https://help.aliyun.com/document_detail/65915.html).
-   * - To delete custom route tables of an Enterprise Edition transit router, see [DeleteTransitRouterRouteTable](https://help.aliyun.com/document_detail/261235.html).
-   * - To disassociate a bandwidth plan from a CEN instance, see [UnassociateCenBandwidthPackage](https://help.aliyun.com/document_detail/65935.html).
+   *     > To delete a network instance connection on a Basic Edition transit router, refer to [DetachCenChildInstance](https://help.aliyun.com/document_detail/65915.html).
+   * - To delete a custom route table on an Enterprise Edition transit router, refer to [DeleteTransitRouterRouteTable](https://help.aliyun.com/document_detail/261235.html).
+   * - To disassociate a bandwidth plan from a CEN instance, refer to [UnassociateCenBandwidthPackage](https://help.aliyun.com/document_detail/65935.html).
    * 
    * @param request - DeleteCenRequest
    * @returns DeleteCenResponse
@@ -3909,13 +3909,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a traffic scheduling policy by calling the DeleteCenInterRegionTrafficQosPolicy operation.
+   * Deletes a traffic scheduling policy.
    * 
    * @remarks
-   * - Before you delete a traffic scheduling policy, you must delete all queues except the default queue from the traffic scheduling policy. For more information, see [DeleteCenInterRegionTrafficQosQueue](https://help.aliyun.com/document_detail/419062.html).
-   * - **DeleteCenInterRegionTrafficQosPolicy** is an asynchronous operation. After you send a request, the system returns a **RequestId** but the traffic scheduling policy is not yet deleted. The deletion task runs in the background. You can call the **ListCenInterRegionTrafficQosPolicies** operation to query the status of the traffic scheduling policy. 
-   *     - If the traffic scheduling policy is in the **Deleting** state, the traffic scheduling policy is being deleted. In this state, you can only query the traffic scheduling policy but cannot perform other operations on it.
-   *     - If the traffic scheduling policy cannot be found, the traffic scheduling policy is deleted.
+   * - Before deleting a traffic scheduling policy, delete all queues under the policy except the default queue. For more information, see [DeleteCenInterRegionTrafficQosQueue](https://help.aliyun.com/document_detail/419062.html).
+   * - The **DeleteCenInterRegionTrafficQosPolicy** operation is asynchronous. After you send the request, the system returns a **RequestId**, but the traffic scheduling policy is not immediately deleted. The deletion task is still running in the background. You can call the **ListCenInterRegionTrafficQosPolicies** operation to query the status of the traffic scheduling policy. 
+   *     - If the traffic scheduling policy is in the **Deleting** state, the policy is being deleted. In this state, you can only query the policy and cannot perform other operations.
+   *     - If the specified traffic scheduling policy cannot be queried, the policy is deleted.
    * 
    * @param request - DeleteCenInterRegionTrafficQosPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3970,13 +3970,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a traffic scheduling policy by calling the DeleteCenInterRegionTrafficQosPolicy operation.
+   * Deletes a traffic scheduling policy.
    * 
    * @remarks
-   * - Before you delete a traffic scheduling policy, you must delete all queues except the default queue from the traffic scheduling policy. For more information, see [DeleteCenInterRegionTrafficQosQueue](https://help.aliyun.com/document_detail/419062.html).
-   * - **DeleteCenInterRegionTrafficQosPolicy** is an asynchronous operation. After you send a request, the system returns a **RequestId** but the traffic scheduling policy is not yet deleted. The deletion task runs in the background. You can call the **ListCenInterRegionTrafficQosPolicies** operation to query the status of the traffic scheduling policy. 
-   *     - If the traffic scheduling policy is in the **Deleting** state, the traffic scheduling policy is being deleted. In this state, you can only query the traffic scheduling policy but cannot perform other operations on it.
-   *     - If the traffic scheduling policy cannot be found, the traffic scheduling policy is deleted.
+   * - Before deleting a traffic scheduling policy, delete all queues under the policy except the default queue. For more information, see [DeleteCenInterRegionTrafficQosQueue](https://help.aliyun.com/document_detail/419062.html).
+   * - The **DeleteCenInterRegionTrafficQosPolicy** operation is asynchronous. After you send the request, the system returns a **RequestId**, but the traffic scheduling policy is not immediately deleted. The deletion task is still running in the background. You can call the **ListCenInterRegionTrafficQosPolicies** operation to query the status of the traffic scheduling policy. 
+   *     - If the traffic scheduling policy is in the **Deleting** state, the policy is being deleted. In this state, you can only query the policy and cannot perform other operations.
+   *     - If the specified traffic scheduling policy cannot be queried, the policy is deleted.
    * 
    * @param request - DeleteCenInterRegionTrafficQosPolicyRequest
    * @returns DeleteCenInterRegionTrafficQosPolicyResponse
@@ -3987,11 +3987,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a queue from a traffic scheduling policy by calling the DeleteCenInterRegionTrafficQosQueue operation.
+   * Deletes a queue from a traffic scheduling policy.
    * 
    * @remarks
    * - The default queue cannot be deleted.
-   * - **DeleteCenInterRegionTrafficQosQueue** is an asynchronous operation. After you send a request, the system returns a **RequestId** but the queue is not yet deleted because the deletion task is still running in the background. You can call the **ListCenInterRegionTrafficQosPolicies** operation to query the queue information. If the specified queue cannot be found, the queue is deleted.
+   * - The **DeleteCenInterRegionTrafficQosQueue** operation is asynchronous. The system returns a **RequestId** before the queue is deleted, and the deletion task continues in the background. You can call the **ListCenInterRegionTrafficQosPolicies** operation to query the queue information. If the specified queue cannot be found, the queue is deleted.
    * 
    * @param request - DeleteCenInterRegionTrafficQosQueueRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4046,11 +4046,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a queue from a traffic scheduling policy by calling the DeleteCenInterRegionTrafficQosQueue operation.
+   * Deletes a queue from a traffic scheduling policy.
    * 
    * @remarks
    * - The default queue cannot be deleted.
-   * - **DeleteCenInterRegionTrafficQosQueue** is an asynchronous operation. After you send a request, the system returns a **RequestId** but the queue is not yet deleted because the deletion task is still running in the background. You can call the **ListCenInterRegionTrafficQosPolicies** operation to query the queue information. If the specified queue cannot be found, the queue is deleted.
+   * - The **DeleteCenInterRegionTrafficQosQueue** operation is asynchronous. The system returns a **RequestId** before the queue is deleted, and the deletion task continues in the background. You can call the **ListCenInterRegionTrafficQosPolicies** operation to query the queue information. If the specified queue cannot be found, the queue is deleted.
    * 
    * @param request - DeleteCenInterRegionTrafficQosQueueRequest
    * @returns DeleteCenInterRegionTrafficQosQueueResponse
@@ -4220,11 +4220,11 @@ export default class Client extends OpenApi {
    * Deletes a specified route map.
    * 
    * @remarks
-   * If the route map to be deleted is still associated with any resources, this operation fails.
-   * If route map rules exist under the route map, this operation is not supported.
-   * The `DeleteRouteMap` operation is asynchronous. The system first returns a **RequestId**, but the route map is not completely deleted. The deletion task is still running in the background. You can call the `ListRouteMaps` operation to query the status of the route map.
-   * - When the route map is in the **Deleting** state, it indicates that the route map is being deleted. In this state, you can only perform query operations and cannot perform other operations.
-   * - When the route map cannot be queried by calling the `ListRouteMaps` operation, it indicates that the route map is completely deleted.
+   * This operation fails if the route map to be deleted is still associated with any resources.
+   * This operation is not supported if the route map contains route map rules.
+   * The `DeleteRouteMap` operation is asynchronous. The system returns a **RequestId**, but the route map is not completely deleted. The deletion task continues in the background. You can call the `ListRouteMaps` operation to query the status of the route map.
+   * - If the route map is in the **Deleting** state, the route map is being deleted. In this state, you can only perform query operations.
+   * - If the route map cannot be queried by calling the `ListRouteMaps` operation, the route map is completely deleted.
    * 
    * @param request - DeleteRouteMapRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4266,11 +4266,11 @@ export default class Client extends OpenApi {
    * Deletes a specified route map.
    * 
    * @remarks
-   * If the route map to be deleted is still associated with any resources, this operation fails.
-   * If route map rules exist under the route map, this operation is not supported.
-   * The `DeleteRouteMap` operation is asynchronous. The system first returns a **RequestId**, but the route map is not completely deleted. The deletion task is still running in the background. You can call the `ListRouteMaps` operation to query the status of the route map.
-   * - When the route map is in the **Deleting** state, it indicates that the route map is being deleted. In this state, you can only perform query operations and cannot perform other operations.
-   * - When the route map cannot be queried by calling the `ListRouteMaps` operation, it indicates that the route map is completely deleted.
+   * This operation fails if the route map to be deleted is still associated with any resources.
+   * This operation is not supported if the route map contains route map rules.
+   * The `DeleteRouteMap` operation is asynchronous. The system returns a **RequestId**, but the route map is not completely deleted. The deletion task continues in the background. You can call the `ListRouteMaps` operation to query the status of the route map.
+   * - If the route map is in the **Deleting** state, the route map is being deleted. In this state, you can only perform query operations.
+   * - If the route map cannot be queried by calling the `ListRouteMaps` operation, the route map is completely deleted.
    * 
    * @param request - DeleteRouteMapRequest
    * @returns DeleteRouteMapResponse
@@ -4341,12 +4341,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Call the DeleteRouteServiceInCen operation to delete the configuration of an Alibaba Cloud service from a Basic Edition transit router.
+   * Deletes the cloud service configuration for a Basic Edition transit router.
    * 
    * @remarks
-   * *DeleteRouteServiceInCen** is an asynchronous operation. After you send a request, the system returns a **RequestId**, but the operation continues in the background. The system returns a request ID even if you specify an invalid parameter. In this case, the Alibaba Cloud service configuration is not deleted. You can call the **DescribeRouteServicesInCen** operation to query the status of the Alibaba Cloud service.
-   * - If the Alibaba Cloud service is in the **Deleting** state, you can only query its configuration. You cannot perform other operations.
-   * - If the specified Alibaba Cloud service configuration is not found, the configuration has been deleted.
+   * *DeleteRouteServiceInCen** is an asynchronous operation. The system returns a **RequestId** before the cloud service configuration is deleted, and the deletion task continues to run in the background. If you specify invalid parameter values, the system still returns a RequestId, but the cloud service configuration is not deleted. You can call the **DescribeRouteServicesInCen** operation to query the status of the cloud service. 
+   * - If the cloud service is in the **Deleting** state, the cloud service configuration is being deleted. In this state, you can only query the cloud service configuration and cannot perform other operations.
+   * - If the specified cloud service configuration cannot be found, the cloud service configuration is deleted.
    * 
    * @param request - DeleteRouteServiceInCenRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4409,12 +4409,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Call the DeleteRouteServiceInCen operation to delete the configuration of an Alibaba Cloud service from a Basic Edition transit router.
+   * Deletes the cloud service configuration for a Basic Edition transit router.
    * 
    * @remarks
-   * *DeleteRouteServiceInCen** is an asynchronous operation. After you send a request, the system returns a **RequestId**, but the operation continues in the background. The system returns a request ID even if you specify an invalid parameter. In this case, the Alibaba Cloud service configuration is not deleted. You can call the **DescribeRouteServicesInCen** operation to query the status of the Alibaba Cloud service.
-   * - If the Alibaba Cloud service is in the **Deleting** state, you can only query its configuration. You cannot perform other operations.
-   * - If the specified Alibaba Cloud service configuration is not found, the configuration has been deleted.
+   * *DeleteRouteServiceInCen** is an asynchronous operation. The system returns a **RequestId** before the cloud service configuration is deleted, and the deletion task continues to run in the background. If you specify invalid parameter values, the system still returns a RequestId, but the cloud service configuration is not deleted. You can call the **DescribeRouteServicesInCen** operation to query the status of the cloud service. 
+   * - If the cloud service is in the **Deleting** state, the cloud service configuration is being deleted. In this state, you can only query the cloud service configuration and cannot perform other operations.
+   * - If the specified cloud service configuration cannot be found, the cloud service configuration is deleted.
    * 
    * @param request - DeleteRouteServiceInCenRequest
    * @returns DeleteRouteServiceInCenResponse
@@ -5020,9 +5020,9 @@ export default class Client extends OpenApi {
    * Deletes a policy-based routing rule from the policy-based route table of an Enterprise Edition transit router.
    * 
    * @remarks
-   * - The **DeleteTransitRouterPolicyBasedRoute** operation is asynchronous. After you call this operation, the system returns a **RequestId**, but the policy-based routing rule is not immediately deleted. The deletion task runs in the background. You can call the **DescribeTransitRouterPolicyBasedRoutes** operation to query the status of the policy-based routing rule. 
-   *     - If the policy-based routing rule is in the **Deleting** state, the rule is being deleted. In this state, you can only query the rule and cannot perform other operations.
-   *     - If the specified policy-based routing rule cannot be queried, the rule is deleted.
+   * - The **DeleteTransitRouterPolicyBasedRoute** operation is asynchronous. After you call this operation, the system returns a **RequestId**, but the policy-based routing rule is not immediately deleted. The deletion task is still running in the background. You can call the **DescribeTransitRouterPolicyBasedRoutes** operation to query the status of the policy-based routing rule. 
+   *     - If the policy-based routing rule is in the **Deleting** state, it is being deleted. In this state, you can only query the policy-based routing rule and cannot perform other operations.
+   *     - If the specified policy-based routing rule cannot be queried, it is deleted.
    * 
    * @param request - DeleteTransitRouterPolicyBasedRouteRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5064,9 +5064,9 @@ export default class Client extends OpenApi {
    * Deletes a policy-based routing rule from the policy-based route table of an Enterprise Edition transit router.
    * 
    * @remarks
-   * - The **DeleteTransitRouterPolicyBasedRoute** operation is asynchronous. After you call this operation, the system returns a **RequestId**, but the policy-based routing rule is not immediately deleted. The deletion task runs in the background. You can call the **DescribeTransitRouterPolicyBasedRoutes** operation to query the status of the policy-based routing rule. 
-   *     - If the policy-based routing rule is in the **Deleting** state, the rule is being deleted. In this state, you can only query the rule and cannot perform other operations.
-   *     - If the specified policy-based routing rule cannot be queried, the rule is deleted.
+   * - The **DeleteTransitRouterPolicyBasedRoute** operation is asynchronous. After you call this operation, the system returns a **RequestId**, but the policy-based routing rule is not immediately deleted. The deletion task is still running in the background. You can call the **DescribeTransitRouterPolicyBasedRoutes** operation to query the status of the policy-based routing rule. 
+   *     - If the policy-based routing rule is in the **Deleting** state, it is being deleted. In this state, you can only query the policy-based routing rule and cannot perform other operations.
+   *     - If the specified policy-based routing rule cannot be queried, it is deleted.
    * 
    * @param request - DeleteTransitRouterPolicyBasedRouteRequest
    * @returns DeleteTransitRouterPolicyBasedRouteResponse
@@ -5077,12 +5077,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the policy route table of an Enterprise Edition transit router.
+   * Deletes a policy route table of an Enterprise Edition transit router.
    * 
    * @remarks
-   * - The **DeleteTransitRouterPolicyTable** operation is asynchronous. After you send the request, the system returns a **RequestId**, but the policy route table is not immediately deleted. The deletion task continues to run in the background. You can call the **DescribeTransitRouterPolicyTables** operation to query the status of the policy route table. 
-   *     - If the policy route table is in the Deleting state, it is being deleted. In this state, you can only query the policy route table and cannot perform other operations on it.
-   *     - If the specified policy route table cannot be queried, it is deleted.
+   * - The **DeleteTransitRouterPolicyTable** operation is asynchronous. After you call this operation, the system returns a **RequestId**, but the policy route table is not immediately deleted. The deletion task runs in the background. You can call the **DescribeTransitRouterPolicyTables** operation to query the status of the policy route table. 
+   *     - If the policy route table is in the Deleting state, the policy route table is being deleted. In this state, you can only query the policy route table and cannot perform other operations.
+   *     - If the specified policy route table cannot be found, the policy route table is deleted.
    * 
    * @param request - DeleteTransitRouterPolicyTableRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5121,12 +5121,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes the policy route table of an Enterprise Edition transit router.
+   * Deletes a policy route table of an Enterprise Edition transit router.
    * 
    * @remarks
-   * - The **DeleteTransitRouterPolicyTable** operation is asynchronous. After you send the request, the system returns a **RequestId**, but the policy route table is not immediately deleted. The deletion task continues to run in the background. You can call the **DescribeTransitRouterPolicyTables** operation to query the status of the policy route table. 
-   *     - If the policy route table is in the Deleting state, it is being deleted. In this state, you can only query the policy route table and cannot perform other operations on it.
-   *     - If the specified policy route table cannot be queried, it is deleted.
+   * - The **DeleteTransitRouterPolicyTable** operation is asynchronous. After you call this operation, the system returns a **RequestId**, but the policy route table is not immediately deleted. The deletion task runs in the background. You can call the **DescribeTransitRouterPolicyTables** operation to query the status of the policy route table. 
+   *     - If the policy route table is in the Deleting state, the policy route table is being deleted. In this state, you can only query the policy route table and cannot perform other operations.
+   *     - If the specified policy route table cannot be found, the policy route table is deleted.
    * 
    * @param request - DeleteTransitRouterPolicyTableRequest
    * @returns DeleteTransitRouterPolicyTableResponse
@@ -5416,10 +5416,10 @@ export default class Client extends OpenApi {
    * Deletes a virtual border router (VBR) connection from an Enterprise Edition transit router.
    * 
    * @remarks
-   * *DeleteTransitRouterVbrAttachment** is an asynchronous operation. After you send a request, the system returns a **RequestId** but the VBR connection is not yet deleted. The deletion task continues to run in the background. You can call **ListTransitRouterVbrAttachments** to query the status of the VBR connection. 
-   * - If the VBR connection is in the **Detaching** state, the VBR connection is being deleted. In this state, you can only query the VBR connection but cannot perform other operations on it.
-   * - If the specified VBR connection cannot be found, the VBR connection is deleted.
-   * When calling the DeleteTransitRouterVbrAttachment operation, make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system still returns a RequestId but does not delete the VBR connection from the Enterprise Edition transit router.
+   * *DeleteTransitRouterVbrAttachment** is an asynchronous operation. The system returns a **RequestId**, but the VBR connection is not immediately deleted. The deletion task continues in the background. You can call **ListTransitRouterVbrAttachments** to query the status of the VBR connection. 
+   * - If the VBR connection is in the **Detaching** state, the VBR connection is being deleted. In this state, you can only query the VBR connection and cannot perform other operations.
+   * - If the specified VBR connection cannot be queried, the VBR connection is deleted.
+   * Make sure that the input parameters are correct when you call the DeleteTransitRouterVbrAttachment operation. If the parameters are incorrect, the system still returns a RequestId, but the VBR connection is not deleted from the Enterprise Edition transit router.
    * 
    * @param request - DeleteTransitRouterVbrAttachmentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5481,10 +5481,10 @@ export default class Client extends OpenApi {
    * Deletes a virtual border router (VBR) connection from an Enterprise Edition transit router.
    * 
    * @remarks
-   * *DeleteTransitRouterVbrAttachment** is an asynchronous operation. After you send a request, the system returns a **RequestId** but the VBR connection is not yet deleted. The deletion task continues to run in the background. You can call **ListTransitRouterVbrAttachments** to query the status of the VBR connection. 
-   * - If the VBR connection is in the **Detaching** state, the VBR connection is being deleted. In this state, you can only query the VBR connection but cannot perform other operations on it.
-   * - If the specified VBR connection cannot be found, the VBR connection is deleted.
-   * When calling the DeleteTransitRouterVbrAttachment operation, make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system still returns a RequestId but does not delete the VBR connection from the Enterprise Edition transit router.
+   * *DeleteTransitRouterVbrAttachment** is an asynchronous operation. The system returns a **RequestId**, but the VBR connection is not immediately deleted. The deletion task continues in the background. You can call **ListTransitRouterVbrAttachments** to query the status of the VBR connection. 
+   * - If the VBR connection is in the **Detaching** state, the VBR connection is being deleted. In this state, you can only query the VBR connection and cannot perform other operations.
+   * - If the specified VBR connection cannot be queried, the VBR connection is deleted.
+   * Make sure that the input parameters are correct when you call the DeleteTransitRouterVbrAttachment operation. If the parameters are incorrect, the system still returns a RequestId, but the VBR connection is not deleted from the Enterprise Edition transit router.
    * 
    * @param request - DeleteTransitRouterVbrAttachmentRequest
    * @returns DeleteTransitRouterVbrAttachmentResponse
@@ -5581,7 +5581,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除VPN连接
+   * Deletes a VPN connection.
+   * 
+   * @remarks
+   * Make sure that the parameter values are correct when you call the **DeleteTransitRouterVpnAttachment** operation. If you specify invalid parameters, the operation still returns a **RequestId**, but the VPN connection is not deleted.
    * 
    * @param request - DeleteTransitRouterVpnAttachmentRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5640,7 +5643,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 删除VPN连接
+   * Deletes a VPN connection.
+   * 
+   * @remarks
+   * Make sure that the parameter values are correct when you call the **DeleteTransitRouterVpnAttachment** operation. If you specify invalid parameters, the operation still returns a **RequestId**, but the VPN connection is not deleted.
    * 
    * @param request - DeleteTransitRouterVpnAttachmentRequest
    * @returns DeleteTransitRouterVpnAttachmentResponse
@@ -6661,7 +6667,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the status, IPv6 status, and list of associated bandwidth plans for Cloud Enterprise Network (CEN) instances under the current Alibaba Cloud account.
+   * Queries the status, IPv6 enablement status, and associated bandwidth plans of Cloud Enterprise Network (CEN) instances under the current Alibaba Cloud account.
    * 
    * @param request - DescribeCensRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6724,7 +6730,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the status, IPv6 status, and list of associated bandwidth plans for Cloud Enterprise Network (CEN) instances under the current Alibaba Cloud account.
+   * Queries the status, IPv6 enablement status, and associated bandwidth plans of Cloud Enterprise Network (CEN) instances under the current Alibaba Cloud account.
    * 
    * @param request - DescribeCensRequest
    * @returns DescribeCensResponse
@@ -6735,10 +6741,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the regions that support network instances loaded to Cloud Enterprise Network (CEN).
+   * Queries the regions where Cloud Enterprise Network (CEN) supports attaching network instances.
    * 
    * @remarks
-   * CEN supports different regions for different network instance types. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.
+   * The regions supported by CEN vary based on the network instance type. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.
    * 
    * @param request - DescribeChildInstanceRegionsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6789,10 +6795,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the regions that support network instances loaded to Cloud Enterprise Network (CEN).
+   * Queries the regions where Cloud Enterprise Network (CEN) supports attaching network instances.
    * 
    * @remarks
-   * CEN supports different regions for different network instance types. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.
+   * The regions supported by CEN vary based on the network instance type. You can specify the ProductType parameter to query the regions supported by CEN for a specific network instance type. If you do not specify the ProductType parameter, the system queries the regions supported by CEN for all network instance types by default.
    * 
    * @param request - DescribeChildInstanceRegionsRequest
    * @returns DescribeChildInstanceRegionsResponse
@@ -7231,7 +7237,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes the DescribeRouteConflict operation to query the routing information about route entry conflicts in a network instance.
+   * Queries the information about conflicting route entries in a network instance.
    * 
    * @param request - DescribeRouteConflictRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7302,7 +7308,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes the DescribeRouteConflict operation to query the routing information about route entry conflicts in a network instance.
+   * Queries the information about conflicting route entries in a network instance.
    * 
    * @param request - DescribeRouteConflictRequest
    * @returns DescribeRouteConflictResponse
@@ -7587,7 +7593,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the policy-based route rules in the policy route table of an Enterprise Edition transit router.
+   * Queries the information about policy-based route rules in the policy route table of an Enterprise Edition transit router.
    * 
    * @param request - DescribeTransitRouterPolicyBasedRoutesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7630,7 +7636,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the policy-based route rules in the policy route table of an Enterprise Edition transit router.
+   * Queries the information about policy-based route rules in the policy route table of an Enterprise Edition transit router.
    * 
    * @param request - DescribeTransitRouterPolicyBasedRoutesRequest
    * @returns DescribeTransitRouterPolicyBasedRoutesResponse
@@ -7752,7 +7758,7 @@ export default class Client extends OpenApi {
    * Detaches a network instance from a Cloud Enterprise Network (CEN) instance.
    * 
    * @remarks
-   * The **DetachCenChildInstance** operation supports detaching only specified network instances from Basic Edition transit routers.
+   * The **DetachCenChildInstance** operation only supports detaching specified network instances from Basic Edition transit routers.
    * 
    * @param request - DetachCenChildInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7822,7 +7828,7 @@ export default class Client extends OpenApi {
    * Detaches a network instance from a Cloud Enterprise Network (CEN) instance.
    * 
    * @remarks
-   * The **DetachCenChildInstance** operation supports detaching only specified network instances from Basic Edition transit routers.
+   * The **DetachCenChildInstance** operation only supports detaching specified network instances from Basic Edition transit routers.
    * 
    * @param request - DetachCenChildInstanceRequest
    * @returns DetachCenChildInstanceResponse
@@ -8077,12 +8083,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disassociates a network instance connection from a transit router policy table.
+   * Disassociates a transit router policy table association.
    * 
    * @remarks
-   * The **DisassociateTransitRouterPolicyTable** operation is asynchronous. After you invoke this operation, the system returns a request ID, but the deletion node is still running in the background. You can invoke the **DescribeTransitRouterPolicyTableAssociations** operation to query the status of the policy routing table association.
-   * - When the policy routing table association is in the **Dissociating** state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.
-   * - If the **DescribeTransitRouterPolicyTableAssociations** operation does not return the association between the network instance connection and the policy routing table, the association is successfully dissociated.
+   * The **DisassociateTransitRouterPolicyTable** operation is asynchronous. The system first returns a request ID, but the transit router policy routing table association is not completely deleted. The background deletion node continues to run. You can invoke the **DescribeTransitRouterPolicyTableAssociations** operation to query the status of the transit router policy routing table association.
+   * - When the transit router policy routing table association is in the **Dissociating** state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.
+   * - If the **DescribeTransitRouterPolicyTableAssociations** operation cannot query the association between the network instance connection and the transit router policy routing table, the association is successfully dissociated.
    * 
    * @param request - DisassociateTransitRouterPolicyTableRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8121,12 +8127,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disassociates a network instance connection from a transit router policy table.
+   * Disassociates a transit router policy table association.
    * 
    * @remarks
-   * The **DisassociateTransitRouterPolicyTable** operation is asynchronous. After you invoke this operation, the system returns a request ID, but the deletion node is still running in the background. You can invoke the **DescribeTransitRouterPolicyTableAssociations** operation to query the status of the policy routing table association.
-   * - When the policy routing table association is in the **Dissociating** state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.
-   * - If the **DescribeTransitRouterPolicyTableAssociations** operation does not return the association between the network instance connection and the policy routing table, the association is successfully dissociated.
+   * The **DisassociateTransitRouterPolicyTable** operation is asynchronous. The system first returns a request ID, but the transit router policy routing table association is not completely deleted. The background deletion node continues to run. You can invoke the **DescribeTransitRouterPolicyTableAssociations** operation to query the status of the transit router policy routing table association.
+   * - When the transit router policy routing table association is in the **Dissociating** state, the association is being deleted. In this state, you can only execute query operations and cannot execute other operations.
+   * - If the **DescribeTransitRouterPolicyTableAssociations** operation cannot query the association between the network instance connection and the transit router policy routing table, the association is successfully dissociated.
    * 
    * @param request - DisassociateTransitRouterPolicyTableRequest
    * @returns DisassociateTransitRouterPolicyTableResponse
@@ -8605,14 +8611,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about traffic scheduling policies by calling the ListCenInterRegionTrafficQosPolicies operation.
+   * Queries the information about traffic scheduling policies.
    * 
    * @remarks
    * When you call the **ListCenInterRegionTrafficQosPolicies** operation:
    * - Specify at least one of the **TransitRouterId** and **TrafficQosPolicyId** parameters.
-   * - If you do not specify a traffic scheduling policy ID (that is, you do not specify the **TrafficQosPolicyId** parameter), the operation returns only the traffic scheduling policy information based on the values of the **TransitRouterId**, **TransitRouterAttachmentId**, **TrafficQosPolicyName**, and **TrafficQosPolicyDescription** parameters. The queue information under the traffic scheduling policy is not returned (that is, the response does not include the **TrafficQosQueues** field).
-   * - If you specify a traffic scheduling policy ID (that is, you specify the **TrafficQosPolicyId** parameter), the operation returns the traffic scheduling policy information and the queue information under the traffic scheduling policy (that is, the response includes the **TrafficQosQueues** field). If the **TrafficQosQueues** field is an empty array, only the default queue exists under the traffic scheduling policy.
-   * - Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the operation still returns a RequestId but does not return traffic scheduling policy information.
+   * - If you do not specify a traffic scheduling policy ID (that is, you do not specify the **TrafficQosPolicyId** parameter), the operation returns only the information about the traffic scheduling policies based on the **TransitRouterId**, **TransitRouterAttachmentId**, **TrafficQosPolicyName**, and **TrafficQosPolicyDescription** parameters. It does not query the information about the queues under the traffic scheduling policies (that is, the response does not include the **TrafficQosQueues** field).
+   * - If you specify a traffic scheduling policy ID (that is, you specify the **TrafficQosPolicyId** parameter), the operation returns the information about the traffic scheduling policy and the queues under the policy (that is, the response includes the **TrafficQosQueues** field). If the **TrafficQosQueues** field is an empty array, it indicates that only the default queue exists under the current traffic scheduling policy.
+   * - Make sure that the parameter values you specify are valid. If you specify invalid parameter values, the operation still returns a RequestId, but does not return the information about the traffic scheduling policies.
    * 
    * @param request - ListCenInterRegionTrafficQosPoliciesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8683,14 +8689,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about traffic scheduling policies by calling the ListCenInterRegionTrafficQosPolicies operation.
+   * Queries the information about traffic scheduling policies.
    * 
    * @remarks
    * When you call the **ListCenInterRegionTrafficQosPolicies** operation:
    * - Specify at least one of the **TransitRouterId** and **TrafficQosPolicyId** parameters.
-   * - If you do not specify a traffic scheduling policy ID (that is, you do not specify the **TrafficQosPolicyId** parameter), the operation returns only the traffic scheduling policy information based on the values of the **TransitRouterId**, **TransitRouterAttachmentId**, **TrafficQosPolicyName**, and **TrafficQosPolicyDescription** parameters. The queue information under the traffic scheduling policy is not returned (that is, the response does not include the **TrafficQosQueues** field).
-   * - If you specify a traffic scheduling policy ID (that is, you specify the **TrafficQosPolicyId** parameter), the operation returns the traffic scheduling policy information and the queue information under the traffic scheduling policy (that is, the response includes the **TrafficQosQueues** field). If the **TrafficQosQueues** field is an empty array, only the default queue exists under the traffic scheduling policy.
-   * - Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the operation still returns a RequestId but does not return traffic scheduling policy information.
+   * - If you do not specify a traffic scheduling policy ID (that is, you do not specify the **TrafficQosPolicyId** parameter), the operation returns only the information about the traffic scheduling policies based on the **TransitRouterId**, **TransitRouterAttachmentId**, **TrafficQosPolicyName**, and **TrafficQosPolicyDescription** parameters. It does not query the information about the queues under the traffic scheduling policies (that is, the response does not include the **TrafficQosQueues** field).
+   * - If you specify a traffic scheduling policy ID (that is, you specify the **TrafficQosPolicyId** parameter), the operation returns the information about the traffic scheduling policy and the queues under the policy (that is, the response includes the **TrafficQosQueues** field). If the **TrafficQosQueues** field is an empty array, it indicates that only the default queue exists under the current traffic scheduling policy.
+   * - Make sure that the parameter values you specify are valid. If you specify invalid parameter values, the operation still returns a RequestId, but does not return the information about the traffic scheduling policies.
    * 
    * @param request - ListCenInterRegionTrafficQosPoliciesRequest
    * @returns ListCenInterRegionTrafficQosPoliciesResponse
@@ -8701,11 +8707,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about traffic scheduling policy queues by calling the ListCenInterRegionTrafficQosQueues operation.
+   * Queries information about traffic scheduling policy queues.
    * 
    * @remarks
-   * When you call this operation, specify at least one of the following parameters: **TransitRouterId**, **TrafficQosPolicyId**, or **TrafficQosQueueId**.
-   * Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system returns a **RequestId** but does not return information about traffic scheduling policies.
+   * When you call this operation, make sure that you specify at least one of the **TransitRouterId**, **TrafficQosPolicyId**, and **TrafficQosQueueId** parameters.
+   * When you call this operation, make sure that the specified parameter values are correct. If you specify invalid parameter values, the operation still returns a **RequestId**, but does not return the information about the traffic scheduling policy.
    * 
    * @param request - ListCenInterRegionTrafficQosQueuesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8784,11 +8790,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about traffic scheduling policy queues by calling the ListCenInterRegionTrafficQosQueues operation.
+   * Queries information about traffic scheduling policy queues.
    * 
    * @remarks
-   * When you call this operation, specify at least one of the following parameters: **TransitRouterId**, **TrafficQosPolicyId**, or **TrafficQosQueueId**.
-   * Make sure that the parameter values you specify are correct. If you specify incorrect parameter values, the system returns a **RequestId** but does not return information about traffic scheduling policies.
+   * When you call this operation, make sure that you specify at least one of the **TransitRouterId**, **TrafficQosPolicyId**, and **TrafficQosQueueId** parameters.
+   * When you call this operation, make sure that the specified parameter values are correct. If you specify invalid parameter values, the operation still returns a **RequestId**, but does not return the information about the traffic scheduling policy.
    * 
    * @param request - ListCenInterRegionTrafficQosQueuesRequest
    * @returns ListCenInterRegionTrafficQosQueuesResponse
@@ -8983,11 +8989,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - RouteMapId: specifies the route map to which the rules to be queried belong.
-   * - RouteMapRuleIds: the list of rule IDs to query. This parameter and filter conditions can be used together for matching, and the relationship is OR.
+   * - RouteMapId: specifies the ID of the route map whose rules you want to query.
+   * - RouteMapRuleIds: the list of rule IDs to query. You can use this parameter together with filter conditions. The logical relationship between them is OR.
    * - Filter: the filter conditions. You can filter by attributes such as direction. Supported filter conditions include Status and Direction.
    * - DryRun: specifies whether to enable the dry run mode. Default value: false.
-   * You must specify at least one of RouteMapId and RouteMapRuleIds. If both are provided, a joint query is performed based on these two parameters. If only RouteMapId is provided, all rules under the route map are returned. If only RouteMapRuleIds is provided, the details of these rules are returned.
+   * You must specify at least one of RouteMapId and RouteMapRuleIds. If you specify both, the system performs a joint query based on the two parameters. If you specify only RouteMapId, all rules under the route map are returned. If you specify only RouteMapRuleIds, the details of the specified rules are returned.
    * 
    * @param request - ListRouteMapRulesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9046,11 +9052,11 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - RouteMapId: specifies the route map to which the rules to be queried belong.
-   * - RouteMapRuleIds: the list of rule IDs to query. This parameter and filter conditions can be used together for matching, and the relationship is OR.
+   * - RouteMapId: specifies the ID of the route map whose rules you want to query.
+   * - RouteMapRuleIds: the list of rule IDs to query. You can use this parameter together with filter conditions. The logical relationship between them is OR.
    * - Filter: the filter conditions. You can filter by attributes such as direction. Supported filter conditions include Status and Direction.
    * - DryRun: specifies whether to enable the dry run mode. Default value: false.
-   * You must specify at least one of RouteMapId and RouteMapRuleIds. If both are provided, a joint query is performed based on these two parameters. If only RouteMapId is provided, all rules under the route map are returned. If only RouteMapRuleIds is provided, the details of these rules are returned.
+   * You must specify at least one of RouteMapId and RouteMapRuleIds. If you specify both, the system performs a joint query based on the two parameters. If you specify only RouteMapId, all rules under the route map are returned. If you specify only RouteMapRuleIds, the details of the specified rules are returned.
    * 
    * @param request - ListRouteMapRulesRequest
    * @returns ListRouteMapRulesResponse
@@ -9065,12 +9071,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - **RouteMapIds**: Optional. The IDs of the route maps to query. If you do not specify this parameter, all route maps are queried.
+   * - **RouteMapIds**: Optional. The list of IDs of one or more route maps to query. If you do not specify this parameter, all route maps are queried by default.
    * - **Filter**: Optional. The filter conditions used to filter route maps based on specific attributes such as name and direction.
    * - **ResourceGroupId**: Optional. The ID of the resource group used to further filter the results.
-   * - **DryRun**: Optional. Specifies whether to perform a dry run.
-   * - **MaxResults** and **NextToken**: The pagination parameters used to control the number of returned results and retrieve the next page.
-   * Note: If you specify both RouteMapIds and Filter, the logical OR operator is used. A route map that meets either condition is returned.
+   * - **DryRun**: Optional. Specifies whether to precheck the request without actually performing the operation.
+   * - **MaxResults** and **NextToken**: Pagination parameters used to control the number of returned results and obtain the next page of data.
+   * Note: When both RouteMapIds and Filter are used, they have an OR relationship. A route map is returned if it meets either condition.
    * 
    * @param request - ListRouteMapsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9129,12 +9135,12 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - **RouteMapIds**: Optional. The IDs of the route maps to query. If you do not specify this parameter, all route maps are queried.
+   * - **RouteMapIds**: Optional. The list of IDs of one or more route maps to query. If you do not specify this parameter, all route maps are queried by default.
    * - **Filter**: Optional. The filter conditions used to filter route maps based on specific attributes such as name and direction.
    * - **ResourceGroupId**: Optional. The ID of the resource group used to further filter the results.
-   * - **DryRun**: Optional. Specifies whether to perform a dry run.
-   * - **MaxResults** and **NextToken**: The pagination parameters used to control the number of returned results and retrieve the next page.
-   * Note: If you specify both RouteMapIds and Filter, the logical OR operator is used. A route map that meets either condition is returned.
+   * - **DryRun**: Optional. Specifies whether to precheck the request without actually performing the operation.
+   * - **MaxResults** and **NextToken**: Pagination parameters used to control the number of returned results and obtain the next page of data.
+   * Note: When both RouteMapIds and Filter are used, they have an OR relationship. A route map is returned if it meets either condition.
    * 
    * @param request - ListRouteMapsRequest
    * @returns ListRouteMapsResponse
@@ -9145,15 +9151,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the tags associated with Cloud Enterprise Network (CEN) instances.
+   * Queries the tags attached to Cloud Enterprise Network (CEN) instances.
    * 
    * @remarks
    * When you call the ListTagResources operation, you must specify at least one of the **ResourceId.N** and **Tag.N.Key** request parameters:
-   * - If you specify only **ResourceId.N**, the system queries the tags associated with the specified CEN instances.
-   * - If you specify only **Tag.N.Key**, the system queries all CEN instances associated with the specified tag key.
-   * - If you specify both **ResourceId.N** and **Tag.N.Key**, the system queries the specified tags associated with the specified CEN instances.
+   * - If you specify only **ResourceId.N**, the system queries the tags attached to the specified resources.
+   * - If you specify only **Tag.N.Key**, the system queries all resources to which the specified tag key is attached.
+   * - If you specify both **ResourceId.N** and **Tag.N.Key**, the system queries the specified tags attached to the specified resources.
    *     - Make sure that the values of **ResourceId.N** and **Tag.N.Key** correspond to each other. Otherwise, an empty result is returned.
-   *     - If you specify multiple tag keys, the logical **AND** relation is applied to the tag keys.
+   *     - If you specify multiple tag keys, the tag keys are evaluated by using the **AND** logical operator.
    * 
    * @param request - ListTagResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9220,15 +9226,15 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the tags associated with Cloud Enterprise Network (CEN) instances.
+   * Queries the tags attached to Cloud Enterprise Network (CEN) instances.
    * 
    * @remarks
    * When you call the ListTagResources operation, you must specify at least one of the **ResourceId.N** and **Tag.N.Key** request parameters:
-   * - If you specify only **ResourceId.N**, the system queries the tags associated with the specified CEN instances.
-   * - If you specify only **Tag.N.Key**, the system queries all CEN instances associated with the specified tag key.
-   * - If you specify both **ResourceId.N** and **Tag.N.Key**, the system queries the specified tags associated with the specified CEN instances.
+   * - If you specify only **ResourceId.N**, the system queries the tags attached to the specified resources.
+   * - If you specify only **Tag.N.Key**, the system queries all resources to which the specified tag key is attached.
+   * - If you specify both **ResourceId.N** and **Tag.N.Key**, the system queries the specified tags attached to the specified resources.
    *     - Make sure that the values of **ResourceId.N** and **Tag.N.Key** correspond to each other. Otherwise, an empty result is returned.
-   *     - If you specify multiple tag keys, the logical **AND** relation is applied to the tag keys.
+   *     - If you specify multiple tag keys, the tag keys are evaluated by using the **AND** logical operator.
    * 
    * @param request - ListTagResourcesRequest
    * @returns ListTagResourcesResponse
@@ -9239,13 +9245,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries details about traffic marking policies, such as the status and priority of the traffic marking policies.
+   * Queries the details of traffic marking policies, such as the status and priority.
    * 
    * @remarks
    * When you call the **ListTrafficMarkingPolicies** operation:
    * - You must specify at least one of the **TransitRouterId** and **TrafficMarkingPolicyId** parameters.
-   * - If you do not specify a traffic marking policy ID (that is, you do not specify a value for the **TrafficMarkingPolicyId** parameter), the operation returns only the traffic marking policy information based on the values of the **TransitRouterId**, **TrafficMarkingPolicyName**, and **TrafficMarkingPolicyDescription** parameters. The traffic classification rule information under the traffic marking policy is not returned (that is, the response does not contain the **TrafficMatchRules** field).
-   * - If you specify a traffic marking policy ID (that is, you specify a value for the **TrafficMarkingPolicyId** parameter), the operation returns the traffic marking policy information and the traffic classification rule information under the traffic marking policy (that is, the response contains the **TrafficMatchRules** field).
+   * - If you do not specify the traffic marking policy ID (the **TrafficMarkingPolicyId** parameter), the operation returns only the information about the traffic marking policies based on the **TransitRouterId**, **TrafficMarkingPolicyName**, and **TrafficMarkingPolicyDescription** parameters. The information about the traffic classification rules under the traffic marking policies (the **TrafficMatchRules** field) is not returned.
+   * - If you specify the traffic marking policy ID (the **TrafficMarkingPolicyId** parameter), the operation returns the information about the specified traffic marking policy and the traffic classification rules under the policy (the **TrafficMatchRules** field).
    * If the **TrafficMatchRules** field is an empty array, no traffic classification rules exist under the current traffic marking policy.
    * 
    * @param request - ListTrafficMarkingPoliciesRequest
@@ -9313,13 +9319,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries details about traffic marking policies, such as the status and priority of the traffic marking policies.
+   * Queries the details of traffic marking policies, such as the status and priority.
    * 
    * @remarks
    * When you call the **ListTrafficMarkingPolicies** operation:
    * - You must specify at least one of the **TransitRouterId** and **TrafficMarkingPolicyId** parameters.
-   * - If you do not specify a traffic marking policy ID (that is, you do not specify a value for the **TrafficMarkingPolicyId** parameter), the operation returns only the traffic marking policy information based on the values of the **TransitRouterId**, **TrafficMarkingPolicyName**, and **TrafficMarkingPolicyDescription** parameters. The traffic classification rule information under the traffic marking policy is not returned (that is, the response does not contain the **TrafficMatchRules** field).
-   * - If you specify a traffic marking policy ID (that is, you specify a value for the **TrafficMarkingPolicyId** parameter), the operation returns the traffic marking policy information and the traffic classification rule information under the traffic marking policy (that is, the response contains the **TrafficMatchRules** field).
+   * - If you do not specify the traffic marking policy ID (the **TrafficMarkingPolicyId** parameter), the operation returns only the information about the traffic marking policies based on the **TransitRouterId**, **TrafficMarkingPolicyName**, and **TrafficMarkingPolicyDescription** parameters. The information about the traffic classification rules under the traffic marking policies (the **TrafficMatchRules** field) is not returned.
+   * - If you specify the traffic marking policy ID (the **TrafficMarkingPolicyId** parameter), the operation returns the information about the specified traffic marking policy and the traffic classification rules under the policy (the **TrafficMatchRules** field).
    * If the **TrafficMatchRules** field is an empty array, no traffic classification rules exist under the current traffic marking policy.
    * 
    * @param request - ListTrafficMarkingPoliciesRequest
@@ -10077,8 +10083,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * You can query the information about inter-region connections under an Enterprise Edition transit router in the following two ways:
-   * - Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Enterprise Edition transit router.
-   * - Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the Enterprise Edition transit router.
+   * - Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the transit router.
+   * - Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the transit router.
    * 
    * @param request - ListTransitRouterPeerAttachmentsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10153,8 +10159,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * You can query the information about inter-region connections under an Enterprise Edition transit router in the following two ways:
-   * - Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Enterprise Edition transit router.
-   * - Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the Enterprise Edition transit router.
+   * - Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the transit router.
+   * - Query the information about all inter-region connections under the Enterprise Edition transit router by using instance ID of the Cloud Enterprise Network (CEN) instance and the region ID of the transit router.
    * 
    * @param request - ListTransitRouterPeerAttachmentsRequest
    * @returns ListTransitRouterPeerAttachmentsResponse
@@ -10263,7 +10269,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the route entry in the routing table of an Enterprise Edition forwarding router.
+   * Queries the details of route entries in the route table of an Enterprise Edition transit router.
    * 
    * @param request - ListTransitRouterRouteEntriesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10370,7 +10376,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the route entry in the routing table of an Enterprise Edition forwarding router.
+   * Queries the details of route entries in the route table of an Enterprise Edition transit router.
    * 
    * @param request - ListTransitRouterRouteEntriesRequest
    * @returns ListTransitRouterRouteEntriesResponse
@@ -10565,7 +10571,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the route tables of an Enterprise Edition transit router.
+   * Queries the details of route tables of an Enterprise Edition transit router.
    * 
    * @param request - ListTransitRouterRouteTablesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10644,7 +10650,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the route tables of an Enterprise Edition transit router.
+   * Queries the details of route tables of an Enterprise Edition transit router.
    * 
    * @param request - ListTransitRouterRouteTablesRequest
    * @returns ListTransitRouterRouteTablesResponse
@@ -10655,13 +10661,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the connection information of virtual border routers (VBRs) under an Enterprise Edition transit router, including the total number of entries, connection status, connection IDs, and payers of network instances.
+   * Queries the connection information of virtual border router (VBR) connections under an Enterprise Edition transit router, including the total number of entries, connection status, connection ID, and payer of the network instance.
    * 
    * @remarks
-   * You can query information about virtual border router (VBR) connections on an Enterprise Edition transit router in the following ways:
-   * - Query information about all VBR connections on an Enterprise Edition transit router by specifying the transit router instance ID.
-   * - Query information about all VBR connections on an Enterprise Edition transit router by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router instance.
-   * - Query information about a VBR connection by specifying only the TransitRouterAttachmentId parameter.
+   * You can query the forward and routing information about VBR connections under an Enterprise Edition transit router in the following three ways:
+   * - Query the information about all VBR connections under the instance by using the Enterprise Edition transit router instance ID.
+   * - Query the information about all VBR connections under the instance by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.
+   * - You can perform a parameter query by using only the TransitRouterAttachmentId to query VBR connection information.
    * 
    * @param request - ListTransitRouterVbrAttachmentsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10732,13 +10738,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the connection information of virtual border routers (VBRs) under an Enterprise Edition transit router, including the total number of entries, connection status, connection IDs, and payers of network instances.
+   * Queries the connection information of virtual border router (VBR) connections under an Enterprise Edition transit router, including the total number of entries, connection status, connection ID, and payer of the network instance.
    * 
    * @remarks
-   * You can query information about virtual border router (VBR) connections on an Enterprise Edition transit router in the following ways:
-   * - Query information about all VBR connections on an Enterprise Edition transit router by specifying the transit router instance ID.
-   * - Query information about all VBR connections on an Enterprise Edition transit router by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router instance.
-   * - Query information about a VBR connection by specifying only the TransitRouterAttachmentId parameter.
+   * You can query the forward and routing information about VBR connections under an Enterprise Edition transit router in the following three ways:
+   * - Query the information about all VBR connections under the instance by using the Enterprise Edition transit router instance ID.
+   * - Query the information about all VBR connections under the instance by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.
+   * - You can perform a parameter query by using only the TransitRouterAttachmentId to query VBR connection information.
    * 
    * @param request - ListTransitRouterVbrAttachmentsRequest
    * @returns ListTransitRouterVbrAttachmentsResponse
@@ -10749,13 +10755,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about Virtual Private Cloud (VPC) connections under an Enterprise Edition transit router, including the status, billing type, zone information, and associated vSwitch and network interface controller (NIC) details of VPC connections that are active for forwarding and routing traffic.
+   * Invokes the ListTransitRouterVpcAttachments operation to query the status, billing method, and active zone information of virtual private cloud (VPC) connections under an Enterprise Edition transit router (forward routing), as well as the vSwitches and elastic network interfaces (ENIs) (network interface controller (NIC)) associated with the VPC-connected instances.
    * 
    * @remarks
-   * You can query information about VPC connections under an Enterprise Edition transit router in the following three ways:
-   * - Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the transit router instance ID.
-   * - Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.
-   * - Query information about all VPC connections in a region by specifying the region ID of the Enterprise Edition transit router instance.
+   * You can query VPC connections under an Enterprise Edition transit router in the following three ways:
+   * - Query all VPC connections under the Enterprise Edition transit router by using the transit router instance ID.
+   * - Query all VPC connections under the Enterprise Edition transit router by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router.
+   * - Query all VPC connections in a region by using the region ID of the transit router.
    * 
    * @param request - ListTransitRouterVpcAttachmentsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10838,13 +10844,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries information about Virtual Private Cloud (VPC) connections under an Enterprise Edition transit router, including the status, billing type, zone information, and associated vSwitch and network interface controller (NIC) details of VPC connections that are active for forwarding and routing traffic.
+   * Invokes the ListTransitRouterVpcAttachments operation to query the status, billing method, and active zone information of virtual private cloud (VPC) connections under an Enterprise Edition transit router (forward routing), as well as the vSwitches and elastic network interfaces (ENIs) (network interface controller (NIC)) associated with the VPC-connected instances.
    * 
    * @remarks
-   * You can query information about VPC connections under an Enterprise Edition transit router in the following three ways:
-   * - Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the transit router instance ID.
-   * - Query information about all VPC connections under an Enterprise Edition transit router instance by specifying the Cloud Enterprise Network (CEN) instance ID and the region ID of the Enterprise Edition transit router instance.
-   * - Query information about all VPC connections in a region by specifying the region ID of the Enterprise Edition transit router instance.
+   * You can query VPC connections under an Enterprise Edition transit router in the following three ways:
+   * - Query all VPC connections under the Enterprise Edition transit router by using the transit router instance ID.
+   * - Query all VPC connections under the Enterprise Edition transit router by using the Cloud Enterprise Network (CEN) instance ID and the region ID of the transit router.
+   * - Query all VPC connections in a region by using the region ID of the transit router.
    * 
    * @param request - ListTransitRouterVpcAttachmentsRequest
    * @returns ListTransitRouterVpcAttachmentsResponse
@@ -10855,7 +10861,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询转发路由器下vpn连接的详情
+   * Queries the status, IPsec connection ID, billing method, and other information about VPN connections.
+   * 
+   * @remarks
+   * When you call the ListTransitRouterVpnAttachments operation, the following three query methods are supported:
+   * - If you specify only **TransitRouterAttachmentId**, the information about the specified VPN connection is queried.
+   * - If you specify only **TransitRouterId**, the information about all VPN connections associated with the transit router is queried.
+   * - If you specify **CenId** and **RegionId**, the information about VPN connections in the specified region of the Cloud Enterprise Network (CEN) instance is queried.
+   * Make sure that the parameter values you specify are valid when you call the **ListTransitRouterVpnAttachments** operation. If you specify invalid parameter values, the operation still returns information such as **RequestId**, but the information about the target VPN connections is not returned.
    * 
    * @param request - ListTransitRouterVpnAttachmentsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10926,7 +10939,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 查询转发路由器下vpn连接的详情
+   * Queries the status, IPsec connection ID, billing method, and other information about VPN connections.
+   * 
+   * @remarks
+   * When you call the ListTransitRouterVpnAttachments operation, the following three query methods are supported:
+   * - If you specify only **TransitRouterAttachmentId**, the information about the specified VPN connection is queried.
+   * - If you specify only **TransitRouterId**, the information about all VPN connections associated with the transit router is queried.
+   * - If you specify **CenId** and **RegionId**, the information about VPN connections in the specified region of the Cloud Enterprise Network (CEN) instance is queried.
+   * Make sure that the parameter values you specify are valid when you call the **ListTransitRouterVpnAttachments** operation. If you specify invalid parameter values, the operation still returns information such as **RequestId**, but the information about the target VPN connections is not returned.
    * 
    * @param request - ListTransitRouterVpnAttachmentsRequest
    * @returns ListTransitRouterVpnAttachmentsResponse
@@ -11043,6 +11063,96 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the transit router connections of a specified VPC to view the transit routers to which the VPC is connected, along with the ID and status of each connection.
+   * 
+   * @remarks
+   * Invoke this operation to query the details of transit router connections associated with a specified VPC. Transit routers forward routing traffic between networks. When making a request, you must specify the region ID (RegionId) of the transit router and the VPC instance ID (ResourceId). You can use Status and TrInstanceId to filter connections.
+   * This operation supports paging. In a paged query, MaxResults specifies the maximum number of entries to return per page. For the first query, you can omit NextToken or pass an empty character string. If NextToken in the response is not empty, pass it as is in the next request. An empty character string indicates that the query is complete.
+   * 
+   * @param request - ListVpcRelatedTransitRouterAttachmentsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListVpcRelatedTransitRouterAttachmentsResponse
+   */
+  async listVpcRelatedTransitRouterAttachmentsWithOptions(request: $_model.ListVpcRelatedTransitRouterAttachmentsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListVpcRelatedTransitRouterAttachmentsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.ownerAccount)) {
+      query["OwnerAccount"] = request.ownerAccount;
+    }
+
+    if (!$dara.isNull(request.ownerId)) {
+      query["OwnerId"] = request.ownerId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceId)) {
+      query["ResourceId"] = request.resourceId;
+    }
+
+    if (!$dara.isNull(request.resourceOwnerAccount)) {
+      query["ResourceOwnerAccount"] = request.resourceOwnerAccount;
+    }
+
+    if (!$dara.isNull(request.resourceOwnerId)) {
+      query["ResourceOwnerId"] = request.resourceOwnerId;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["Status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.trInstanceId)) {
+      query["TrInstanceId"] = request.trInstanceId;
+    }
+
+    if (!$dara.isNull(request.transitRouterAttachmentId)) {
+      query["TransitRouterAttachmentId"] = request.transitRouterAttachmentId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListVpcRelatedTransitRouterAttachments",
+      version: "2017-09-12",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListVpcRelatedTransitRouterAttachmentsResponse>(await this.callApi(params, req, runtime), new $_model.ListVpcRelatedTransitRouterAttachmentsResponse({}));
+  }
+
+  /**
+   * Queries the transit router connections of a specified VPC to view the transit routers to which the VPC is connected, along with the ID and status of each connection.
+   * 
+   * @remarks
+   * Invoke this operation to query the details of transit router connections associated with a specified VPC. Transit routers forward routing traffic between networks. When making a request, you must specify the region ID (RegionId) of the transit router and the VPC instance ID (ResourceId). You can use Status and TrInstanceId to filter connections.
+   * This operation supports paging. In a paged query, MaxResults specifies the maximum number of entries to return per page. For the first query, you can omit NextToken or pass an empty character string. If NextToken in the response is not empty, pass it as is in the next request. An empty character string indicates that the query is complete.
+   * 
+   * @param request - ListVpcRelatedTransitRouterAttachmentsRequest
+   * @returns ListVpcRelatedTransitRouterAttachmentsResponse
+   */
+  async listVpcRelatedTransitRouterAttachments(request: $_model.ListVpcRelatedTransitRouterAttachmentsRequest): Promise<$_model.ListVpcRelatedTransitRouterAttachmentsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listVpcRelatedTransitRouterAttachmentsWithOptions(request, runtime);
+  }
+
+  /**
    * Modifies the name and description of a Cloud Enterprise Network (CEN) instance.
    * 
    * @remarks
@@ -11123,7 +11233,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the name and description of a bandwidth plan instance by calling the ModifyCenBandwidthPackageAttribute operation.
+   * Modifies the name and description of a bandwidth plan instance.
    * 
    * @param request - ModifyCenBandwidthPackageAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11178,7 +11288,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the name and description of a bandwidth plan instance by calling the ModifyCenBandwidthPackageAttribute operation.
+   * Modifies the name and description of a bandwidth plan instance.
    * 
    * @param request - ModifyCenBandwidthPackageAttributeRequest
    * @returns ModifyCenBandwidthPackageAttributeResponse
@@ -11251,12 +11361,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a routing policy by calling the ModifyCenRouteMap operation.
+   * Modifies a route map.
    * 
    * @remarks
-   * The `ModifyCenRouteMap` operation is asynchronous. After you send a request, the system returns a **RequestId** but the routing policy has not been modified yet. The modification task runs in the background. You can call the `DescribeCenRouteMaps` operation to query the status of the routing policy.
-   * - If the routing policy is in the **Modifying** state, the routing policy is being modified. In this state, you can only perform query operations.
-   * - If the routing policy is in the **Active** state, the routing policy has been modified.
+   * The `ModifyCenRouteMap` operation is asynchronous. The system returns a **RequestId**, but the route map is not immediately modified. The modification task continues to run in the background. You can call the `DescribeCenRouteMaps` operation to query the status of the route map.
+   * - If the route map is in the **Modifying** state, the route map is being modified. In this state, you can only perform query operations.
+   * - If the route map is in the **Active** state, the route map is modified.
    * 
    * @param request - ModifyCenRouteMapRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11415,12 +11525,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a routing policy by calling the ModifyCenRouteMap operation.
+   * Modifies a route map.
    * 
    * @remarks
-   * The `ModifyCenRouteMap` operation is asynchronous. After you send a request, the system returns a **RequestId** but the routing policy has not been modified yet. The modification task runs in the background. You can call the `DescribeCenRouteMaps` operation to query the status of the routing policy.
-   * - If the routing policy is in the **Modifying** state, the routing policy is being modified. In this state, you can only perform query operations.
-   * - If the routing policy is in the **Active** state, the routing policy has been modified.
+   * The `ModifyCenRouteMap` operation is asynchronous. The system returns a **RequestId**, but the route map is not immediately modified. The modification task continues to run in the background. You can call the `DescribeCenRouteMaps` operation to query the status of the route map.
+   * - If the route map is in the **Modifying** state, the route map is being modified. In this state, you can only perform query operations.
+   * - If the route map is in the **Active** state, the route map is modified.
    * 
    * @param request - ModifyCenRouteMapRequest
    * @returns ModifyCenRouteMapResponse
@@ -11434,9 +11544,9 @@ export default class Client extends OpenApi {
    * Modifies the name, description, and capture window duration of a flow log.
    * 
    * @remarks
-   * The `ModifyFlowLogAttribute` operation is asynchronous. After you call this operation, the system returns a **RequestId**, but the modification has not been completed. The modification continues in the background. You can call the `DescribeFlowlogs` operation to query the status of the flow log.
-   * - If the flow log is in the **Modifying** state, the flow log is being modified. In this state, you can only perform query operations.
-   * - If the flow log is in the **Active** state, the flow log has been modified.
+   * The ModifyFlowLogAttribute operation is asynchronous. The system returns a **RequestId**, but the modification is not complete and continues in the background. You can call the DescribeFlowlogs operation to query the status of the flow log.
+   * - When the flow log is in the **Modifying** state, it is being modified. In this state, you can only perform query operations.
+   * - When the flow log is in the **Active** state, the modification is complete.
    * 
    * @param request - ModifyFlowLogAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11510,9 +11620,9 @@ export default class Client extends OpenApi {
    * Modifies the name, description, and capture window duration of a flow log.
    * 
    * @remarks
-   * The `ModifyFlowLogAttribute` operation is asynchronous. After you call this operation, the system returns a **RequestId**, but the modification has not been completed. The modification continues in the background. You can call the `DescribeFlowlogs` operation to query the status of the flow log.
-   * - If the flow log is in the **Modifying** state, the flow log is being modified. In this state, you can only perform query operations.
-   * - If the flow log is in the **Active** state, the flow log has been modified.
+   * The ModifyFlowLogAttribute operation is asynchronous. The system returns a **RequestId**, but the modification is not complete and continues in the background. You can call the DescribeFlowlogs operation to query the status of the flow log.
+   * - When the flow log is in the **Modifying** state, it is being modified. In this state, you can only perform query operations.
+   * - When the flow log is in the **Active** state, the modification is complete.
    * 
    * @param request - ModifyFlowLogAttributeRequest
    * @returns ModifyFlowLogAttributeResponse
@@ -12731,10 +12841,10 @@ export default class Client extends OpenApi {
    * Replaces the transit router route table associated with a network instance connection.
    * 
    * @remarks
-   * - Only network instance connections under an Enterprise Edition transit router support changing the associated transit router route table.
-   * - **ReplaceTransitRouterRouteTableAssociation** is an asynchronous operation. After you send a request, the system returns a **RequestId**, but the transit router route table associated with the network instance connection has not been replaced yet. The replacement task is still running in the background. You can call **ListTransitRouterRouteTableAssociations** to query the association forwarding status between the network instance connection and the new transit router route table.
-   *     - If the association forwarding status is **Replacing**, the network instance connection is changing the associated transit router route table. In this state, you can only query the association forwarding relationship between the network instance connection and the transit router route table. You cannot perform other operations.
-   *     - If the association forwarding status is **Active**, the network instance connection has successfully changed the associated transit router route table.
+   * - Only network instance connections on Enterprise Edition transit routers support changing the associated transit router route table.
+   * - The **ReplaceTransitRouterRouteTableAssociation** operation is asynchronous. After you call the operation, the system returns a **RequestId**, but the transit router route table associated with the network instance connection is not immediately changed. The system runs a background task to change the association. You can call the **ListTransitRouterRouteTableAssociations** operation to query the association status between the network instance connection and the new transit router route table.
+   *     - If the association status is **Replacing**, the transit router route table associated with the network instance connection is being changed. In this state, you can only query the association between the network instance connection and the transit router route table. You cannot perform other operations.
+   *     - If the association status is **Active**, the transit router route table associated with the network instance connection is successfully changed.
    * 
    * @param request - ReplaceTransitRouterRouteTableAssociationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12796,10 +12906,10 @@ export default class Client extends OpenApi {
    * Replaces the transit router route table associated with a network instance connection.
    * 
    * @remarks
-   * - Only network instance connections under an Enterprise Edition transit router support changing the associated transit router route table.
-   * - **ReplaceTransitRouterRouteTableAssociation** is an asynchronous operation. After you send a request, the system returns a **RequestId**, but the transit router route table associated with the network instance connection has not been replaced yet. The replacement task is still running in the background. You can call **ListTransitRouterRouteTableAssociations** to query the association forwarding status between the network instance connection and the new transit router route table.
-   *     - If the association forwarding status is **Replacing**, the network instance connection is changing the associated transit router route table. In this state, you can only query the association forwarding relationship between the network instance connection and the transit router route table. You cannot perform other operations.
-   *     - If the association forwarding status is **Active**, the network instance connection has successfully changed the associated transit router route table.
+   * - Only network instance connections on Enterprise Edition transit routers support changing the associated transit router route table.
+   * - The **ReplaceTransitRouterRouteTableAssociation** operation is asynchronous. After you call the operation, the system returns a **RequestId**, but the transit router route table associated with the network instance connection is not immediately changed. The system runs a background task to change the association. You can call the **ListTransitRouterRouteTableAssociations** operation to query the association status between the network instance connection and the new transit router route table.
+   *     - If the association status is **Replacing**, the transit router route table associated with the network instance connection is being changed. In this state, you can only query the association between the network instance connection and the transit router route table. You cannot perform other operations.
+   *     - If the association status is **Active**, the transit router route table associated with the network instance connection is successfully changed.
    * 
    * @param request - ReplaceTransitRouterRouteTableAssociationRequest
    * @returns ReplaceTransitRouterRouteTableAssociationResponse
@@ -12810,20 +12920,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures a cloud service and adds configurations for an on-premises network to access the cloud service by calling the ResolveAndRouteServiceInCen operation.
+   * Configures a cloud service to add access configurations for an on-premises network.
    * 
    * @remarks
-   * Cloud services refer to Alibaba Cloud products that provide services by using the cloud service CIDR block 100.64.0.0/10, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access cloud services, you must load the virtual border router (VBR) instance that handles routing or the Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance. You must also load a VPC-connected instance in the region where the cloud services are deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region where the cloud services are deployed through the CEN instance, and then access the cloud services through the VPC-connected instance.
-   * - Limits: This operation is applicable only to Basic Edition transit routers that forward traffic. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
-   *     For example, if the cloud services are deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud services.
-   * - The **ResolveAndRouteServiceInCen** operation is asynchronous. After you invoke this operation, the system returns a **RequestId**, but the cloud service configurations are not completely added. The addition task is still running in the background. You can invoke the **DescribeRouteServicesInCen** operation to query the status of the cloud services. 
-   *     - If the cloud services are in the **Creating** state, the cloud service configurations are being added. In this state, you can only execute query operations on the cloud service configurations and cannot execute other operations.
-   *     - If the cloud services are in the **Active** state, the cloud service configurations are added.
-   *     - If the cloud services are in the **Failed** state, the cloud service configurations fail to be added.
+   * Cloud services refer to Alibaba Cloud services that use the 100.64.0.0/10 CIDR block, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access a cloud service, you must load the virtual border routing device (VBR) instance or Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance, and load a VPC-connected instance in the region where the cloud service is deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region of the cloud service through the CEN instance, and then access the cloud service through the VPC-connected instance.
+   * - Limits: This operation is applicable only to Basic Edition transit routers. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
+   *     For example, if the cloud service is deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud service.
+   * - The **ResolveAndRouteServiceInCen** operation is asynchronous. After you invoke this operation, the system returns a **RequestId**, but the cloud service configuration is not yet added. The system continues to process the addition node in the background. You can invoke the **DescribeRouteServicesInCen** operation to query the status of the cloud service. 
+   *     - If the cloud service is in the **Creating** state, the cloud service configuration is being added. In this state, you can only execute query operations on the cloud service configuration and cannot execute other operations.
+   *     - If the cloud service is in the **Active** state, the cloud service configuration is added.
+   *     - If the cloud service is in the **Failed** state, the cloud service configuration fails to be added.
    * ### Before you begin
    * Before you invoke the ResolveAndRouteServiceInCen operation, make sure that the following conditions are met:
-   * - The VBR or CCN instance that has network connectivity to your on-premises network is loaded to the CEN instance.
-   * - A VPC-connected instance in the region where the cloud services are deployed is loaded to the CEN instance. For more information, see [AttachCenChildInstance](https://help.aliyun.com/document_detail/65902.html).
+   * - The VBR or CCN instance with network connectivity to your on-premises network is loaded to the CEN instance.
+   * - A VPC-connected instance in the region where the cloud service is deployed is loaded to the CEN instance. For more information, see [AttachCenChildInstance](https://help.aliyun.com/document_detail/65902.html).
    * 
    * @param request - ResolveAndRouteServiceInCenRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12894,20 +13004,20 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures a cloud service and adds configurations for an on-premises network to access the cloud service by calling the ResolveAndRouteServiceInCen operation.
+   * Configures a cloud service to add access configurations for an on-premises network.
    * 
    * @remarks
-   * Cloud services refer to Alibaba Cloud products that provide services by using the cloud service CIDR block 100.64.0.0/10, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access cloud services, you must load the virtual border router (VBR) instance that handles routing or the Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance. You must also load a VPC-connected instance in the region where the cloud services are deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region where the cloud services are deployed through the CEN instance, and then access the cloud services through the VPC-connected instance.
-   * - Limits: This operation is applicable only to Basic Edition transit routers that forward traffic. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
-   *     For example, if the cloud services are deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud services.
-   * - The **ResolveAndRouteServiceInCen** operation is asynchronous. After you invoke this operation, the system returns a **RequestId**, but the cloud service configurations are not completely added. The addition task is still running in the background. You can invoke the **DescribeRouteServicesInCen** operation to query the status of the cloud services. 
-   *     - If the cloud services are in the **Creating** state, the cloud service configurations are being added. In this state, you can only execute query operations on the cloud service configurations and cannot execute other operations.
-   *     - If the cloud services are in the **Active** state, the cloud service configurations are added.
-   *     - If the cloud services are in the **Failed** state, the cloud service configurations fail to be added.
+   * Cloud services refer to Alibaba Cloud services that use the 100.64.0.0/10 CIDR block, such as Object Storage Service (OSS), Simple Log Service (SLS), and Data Transmission Service (DTS). If your on-premises network needs to access a cloud service, you must load the virtual border routing device (VBR) instance or Cloud Connect Network (CCN) instance associated with the on-premises network to a Cloud Enterprise Network (CEN) instance, and load a VPC-connected instance in the region where the cloud service is deployed to the CEN instance. After the instances are loaded, your on-premises network can access the VPC-connected instance in the region of the cloud service through the CEN instance, and then access the cloud service through the VPC-connected instance.
+   * - Limits: This operation is applicable only to Basic Edition transit routers. An on-premises network associated with a VBR instance can access only cloud services in the same region through the CEN instance.
+   *     For example, if the cloud service is deployed in the China (Beijing) region, only the on-premises networks associated with VBR instances in the China (Beijing) region can access the cloud service.
+   * - The **ResolveAndRouteServiceInCen** operation is asynchronous. After you invoke this operation, the system returns a **RequestId**, but the cloud service configuration is not yet added. The system continues to process the addition node in the background. You can invoke the **DescribeRouteServicesInCen** operation to query the status of the cloud service. 
+   *     - If the cloud service is in the **Creating** state, the cloud service configuration is being added. In this state, you can only execute query operations on the cloud service configuration and cannot execute other operations.
+   *     - If the cloud service is in the **Active** state, the cloud service configuration is added.
+   *     - If the cloud service is in the **Failed** state, the cloud service configuration fails to be added.
    * ### Before you begin
    * Before you invoke the ResolveAndRouteServiceInCen operation, make sure that the following conditions are met:
-   * - The VBR or CCN instance that has network connectivity to your on-premises network is loaded to the CEN instance.
-   * - A VPC-connected instance in the region where the cloud services are deployed is loaded to the CEN instance. For more information, see [AttachCenChildInstance](https://help.aliyun.com/document_detail/65902.html).
+   * - The VBR or CCN instance with network connectivity to your on-premises network is loaded to the CEN instance.
+   * - A VPC-connected instance in the region where the cloud service is deployed is loaded to the CEN instance. For more information, see [AttachCenChildInstance](https://help.aliyun.com/document_detail/65902.html).
    * 
    * @param request - ResolveAndRouteServiceInCenRequest
    * @returns ResolveAndRouteServiceInCenResponse
@@ -12918,18 +13028,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes the permissions that allow a transit router to connect to a cross-account network instance.
+   * Revokes the permissions for a transit router to connect to a cross-account network instance.
    * 
    * @remarks
-   * The `RevokeInstanceFromTransitRouter` operation only supports revoking the permissions that allow a transit router to connect to cross-account Virtual Private Cloud (VPC) instances, Virtual Border Router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
-   * To revoke the permissions that allow a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the [RevokeInstanceFromCbn](https://help.aliyun.com/document_detail/126142.html) operation.
+   * The `RevokeInstanceFromTransitRouter` operation only supports revoking the permissions for a transit router to connect to cross-account virtual private cloud (VPC) instances, virtual border router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
+   * To revoke the permissions for a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the [RevokeInstanceFromCbn](https://help.aliyun.com/document_detail/126142.html) operation.
    * ### Before you begin
-   * Before you call the `RevokeInstanceFromTransitRouter` operation, make sure that the connection between the transit router and the VPC-connected instance is deleted.
-   * - To delete the connection between an Enterprise Edition transit router and a VPC instance, see [DeleteTransitRouterVpcAttachment](https://help.aliyun.com/document_detail/261220.html).
-   * - To delete the connection between an Enterprise Edition transit router and a VBR instance, see [DeleteTransitRouterVbrAttachment](https://help.aliyun.com/document_detail/261223.html).
-   * - To delete the connection between an Enterprise Edition transit router and an IPsec connection, see [DeleteTransitRouterVpnAttachment](https://help.aliyun.com/document_detail/443992.html).
-   * - To delete the connection between an Enterprise Edition transit router and an ECR instance, see [DeleteTransitRouterEcrAttachment](https://help.aliyun.com/document_detail/443992.html).
-   * - To delete the connection between a Basic Edition transit router and a VPC-connected instance, see [DetachCenChildInstance](https://help.aliyun.com/document_detail/65915.html).
+   * Before you call the `RevokeInstanceFromTransitRouter` operation, make sure that the VPC-connected instance is detached from the transit router.
+   * - To detach a VPC instance from an Enterprise Edition transit router, see [DeleteTransitRouterVpcAttachment](https://help.aliyun.com/document_detail/261220.html).
+   * - To detach a VBR instance from an Enterprise Edition transit router, see [DeleteTransitRouterVbrAttachment](https://help.aliyun.com/document_detail/261223.html).
+   * - To detach an IPsec connection from an Enterprise Edition transit router, see [DeleteTransitRouterVpnAttachment](https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment).
+   * - To detach an ECR instance from an Enterprise Edition transit router, see [DeleteTransitRouterEcrAttachment](https://help.aliyun.com/document_detail/2715447.html).
+   * - To detach a VPC-connected instance from a Basic Edition transit router, see [DetachCenChildInstance](https://help.aliyun.com/document_detail/65915.html).
    * 
    * @param request - RevokeInstanceFromTransitRouterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12992,18 +13102,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Revokes the permissions that allow a transit router to connect to a cross-account network instance.
+   * Revokes the permissions for a transit router to connect to a cross-account network instance.
    * 
    * @remarks
-   * The `RevokeInstanceFromTransitRouter` operation only supports revoking the permissions that allow a transit router to connect to cross-account Virtual Private Cloud (VPC) instances, Virtual Border Router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
-   * To revoke the permissions that allow a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the [RevokeInstanceFromCbn](https://help.aliyun.com/document_detail/126142.html) operation.
+   * The `RevokeInstanceFromTransitRouter` operation only supports revoking the permissions for a transit router to connect to cross-account virtual private cloud (VPC) instances, virtual border router (VBR) instances, IPsec connections, and Express Connect Router (ECR) instances.
+   * To revoke the permissions for a transit router to connect to a cross-account Cloud Connect Network (CCN) instance, call the [RevokeInstanceFromCbn](https://help.aliyun.com/document_detail/126142.html) operation.
    * ### Before you begin
-   * Before you call the `RevokeInstanceFromTransitRouter` operation, make sure that the connection between the transit router and the VPC-connected instance is deleted.
-   * - To delete the connection between an Enterprise Edition transit router and a VPC instance, see [DeleteTransitRouterVpcAttachment](https://help.aliyun.com/document_detail/261220.html).
-   * - To delete the connection between an Enterprise Edition transit router and a VBR instance, see [DeleteTransitRouterVbrAttachment](https://help.aliyun.com/document_detail/261223.html).
-   * - To delete the connection between an Enterprise Edition transit router and an IPsec connection, see [DeleteTransitRouterVpnAttachment](https://help.aliyun.com/document_detail/443992.html).
-   * - To delete the connection between an Enterprise Edition transit router and an ECR instance, see [DeleteTransitRouterEcrAttachment](https://help.aliyun.com/document_detail/443992.html).
-   * - To delete the connection between a Basic Edition transit router and a VPC-connected instance, see [DetachCenChildInstance](https://help.aliyun.com/document_detail/65915.html).
+   * Before you call the `RevokeInstanceFromTransitRouter` operation, make sure that the VPC-connected instance is detached from the transit router.
+   * - To detach a VPC instance from an Enterprise Edition transit router, see [DeleteTransitRouterVpcAttachment](https://help.aliyun.com/document_detail/261220.html).
+   * - To detach a VBR instance from an Enterprise Edition transit router, see [DeleteTransitRouterVbrAttachment](https://help.aliyun.com/document_detail/261223.html).
+   * - To detach an IPsec connection from an Enterprise Edition transit router, see [DeleteTransitRouterVpnAttachment](https://api.aliyun.com/document/Cbn/2017-09-12/DeleteTransitRouterVpnAttachment).
+   * - To detach an ECR instance from an Enterprise Edition transit router, see [DeleteTransitRouterEcrAttachment](https://help.aliyun.com/document_detail/2715447.html).
+   * - To detach a VPC-connected instance from a Basic Edition transit router, see [DetachCenChildInstance](https://help.aliyun.com/document_detail/65915.html).
    * 
    * @param request - RevokeInstanceFromTransitRouterRequest
    * @returns RevokeInstanceFromTransitRouterResponse
@@ -13518,7 +13628,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes tags from one or more resources.
+   * Removes tags from resources.
    * 
    * @param request - UntagResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13581,7 +13691,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Removes tags from one or more resources.
+   * Removes tags from resources.
    * 
    * @param request - UntagResourcesRequest
    * @returns UntagResourcesResponse
@@ -13755,7 +13865,7 @@ export default class Client extends OpenApi {
    * Updates the attributes of an existing route map.
    * 
    * @remarks
-   * The `UpdateRouteMap` operation is asynchronous. After you call this operation, the system returns a **RequestId**, but the route map is not immediately updated. The update task continues to run in the background. You can call the `ListRouteMaps` operation to query the status of the route map.
+   * The `UpdateRouteMap` operation is asynchronous. After you call this operation, the system returns a **RequestId**, but the route map is not immediately updated. The update task runs in the background. You can call the `ListRouteMaps` operation to query the status of the route map.
    * - If the route map is in the **Updating** state, the route map is being updated. In this state, you can only perform query operations.
    * - If the route map is in the **Active** state, the route map is updated.
    * 
@@ -13811,7 +13921,7 @@ export default class Client extends OpenApi {
    * Updates the attributes of an existing route map.
    * 
    * @remarks
-   * The `UpdateRouteMap` operation is asynchronous. After you call this operation, the system returns a **RequestId**, but the route map is not immediately updated. The update task continues to run in the background. You can call the `ListRouteMaps` operation to query the status of the route map.
+   * The `UpdateRouteMap` operation is asynchronous. After you call this operation, the system returns a **RequestId**, but the route map is not immediately updated. The update task runs in the background. You can call the `ListRouteMaps` operation to query the status of the route map.
    * - If the route map is in the **Updating** state, the route map is being updated. In this state, you can only perform query operations.
    * - If the route map is in the **Active** state, the route map is updated.
    * 
@@ -13828,10 +13938,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - `RouteMapRuleId` specifies the route map rule to be updated.
-   * - `Name`, `Description`, and `Priority` are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.
-   * - `MatchConditions` is used to update the match conditions of the rule, and `SetActions` is used to update the actions to be executed after a route meets the match conditions.
-   * - `DryRun` is an optional parameter used to precheck the request without actually updating the route map rule.
+   * - RouteMapRuleId specifies the route map rule to update.
+   * - Name, Description, and Priority are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.
+   * - MatchConditions is used to update the match conditions of the rule, and SetActions is used to update the actions to perform when a route meets the match conditions.
+   * - DryRun is an optional parameter used to precheck the request without actually updating the route map rule.
    * 
    * @param tmpReq - UpdateRouteMapRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13904,10 +14014,10 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * - `RouteMapRuleId` specifies the route map rule to be updated.
-   * - `Name`, `Description`, and `Priority` are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.
-   * - `MatchConditions` is used to update the match conditions of the rule, and `SetActions` is used to update the actions to be executed after a route meets the match conditions.
-   * - `DryRun` is an optional parameter used to precheck the request without actually updating the route map rule.
+   * - RouteMapRuleId specifies the route map rule to update.
+   * - Name, Description, and Priority are used to update the name, description, and priority of the rule. Rule priorities under the same route map must be unique.
+   * - MatchConditions is used to update the match conditions of the rule, and SetActions is used to update the actions to perform when a route meets the match conditions.
+   * - DryRun is an optional parameter used to precheck the request without actually updating the route map rule.
    * 
    * @param request - UpdateRouteMapRuleRequest
    * @returns UpdateRouteMapRuleResponse
@@ -14280,7 +14390,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the name and description of a policy-based route rule in the policy-based route table of an Enterprise Edition transit router.
+   * Modifies the name and description of a policy-based routing rule in the route table of an Enterprise Edition transit router.
    * 
    * @param request - UpdateTransitRouterPolicyBasedRouteRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14327,7 +14437,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the name and description of a policy-based route rule in the policy-based route table of an Enterprise Edition transit router.
+   * Modifies the name and description of a policy-based routing rule in the route table of an Enterprise Edition transit router.
    * 
    * @param request - UpdateTransitRouterPolicyBasedRouteRequest
    * @returns UpdateTransitRouterPolicyBasedRouteResponse

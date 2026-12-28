@@ -7,9 +7,9 @@ export class ModifyTransitRouterCapacityReservationsShrinkRequest extends $dara.
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
-   * You can generate the token on your client to ensure that the token is unique across different requests. The client token only supports ASCII characters.
+   * You can generate the token value on your client and ensure that the value is unique across different requests. The client token can contain only ASCII characters.
    * 
-   * > If you do not specify this parameter, the system automatically uses the request ID of the API request as the client token. The request ID may be different for each API request.
+   * > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
    * 
    * @example
    * 02fb3da4-130e-11e9-8e44-001****
@@ -17,22 +17,22 @@ export class ModifyTransitRouterCapacityReservationsShrinkRequest extends $dara.
   clientToken?: string;
   /**
    * @remarks
-   * The deployment set information for the capacity reservation.
+   * The deployment sets specified for the capacity reservation.
    */
   deploymentSetsShrink?: string;
   /**
    * @remarks
-   * The reserved capacity for each zone in the capacity reservation.
+   * The reserved capacity information for each zone.
    */
   minimumTransitRouterCapacitiesShrink?: string;
   /**
    * @remarks
-   * Cancels capacity reservations.
+   * The capacity reservations to be canceled.
    */
   resetCapacityReservationsShrink?: string;
   /**
    * @remarks
-   * The ID of the transit router instance for forward routing.
+   * The transit router instance ID.
    * 
    * This parameter is required.
    * 

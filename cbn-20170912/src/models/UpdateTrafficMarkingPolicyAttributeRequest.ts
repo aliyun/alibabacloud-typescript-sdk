@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateTrafficMarkingPolicyAttributeRequestAddTrafficMatchRules extends $dara.Model {
   /**
    * @remarks
-   * The address family. Valid values: IPv4 and IPv6. You can also leave this parameter empty.
+   * The address family. Valid values: IPv4, IPv6, or empty.
    * 
    * @example
    * IPv4
@@ -27,12 +27,12 @@ export class UpdateTrafficMarkingPolicyAttributeRequestAddTrafficMatchRules exte
    * @remarks
    * The destination port of the traffic packet. Valid values: **-1** and **1** to **65535**.
    * 
-   * The traffic classification rule matches traffic whose destination port number falls within the destination port range. If you do not specify this parameter, the traffic classification rule matches traffic with any destination port number.
+   * The traffic classification rule matches traffic whose destination port falls within the destination port range. If you do not specify this parameter, the traffic classification rule matches traffic with any destination port.
    * 
    * You can enter up to two port numbers for this parameter. The input format is described as follows:
    * 
    * - If you enter only one port number, such as 1, the system matches traffic whose destination port is 1 by default. If you enter -1, the system matches traffic with any destination port.
-   * - If you enter two port numbers, such as 1 and 200, the system matches traffic whose destination port falls within the range of 1 to 200 by default.
+   * - If you enter two port numbers, such as 1 and 200, the system matches traffic whose destination port is in the range of 1 to 200 by default.
    * - If you enter two port numbers and one of them is -1, the other port number must also be -1, which indicates that the system matches traffic with any destination port.
    * 
    * You can create up to 50 traffic classification rules at a time. Each traffic classification rule can specify one destination port range.
@@ -44,9 +44,9 @@ export class UpdateTrafficMarkingPolicyAttributeRequestAddTrafficMatchRules exte
    * 
    * The traffic classification rule matches traffic that contains the specified DSCP value. If you do not specify this parameter, the traffic classification rule matches traffic with any DSCP value.
    * 
-   * > The DSCP value refers to the DSCP value carried by the traffic packet before it enters the cross-region connection.
+   * > The DSCP value refers to the DSCP value carried by the traffic packet before it enters the inter-region connection.
    * 
-   * You can create up to 50 traffic classification rules at a time. Each traffic classification rule can specify one DSCP value to match.
+   * You can create up to 50 traffic classification rules at a time. Each traffic classification rule can match one DSCP value.
    * 
    * @example
    * 1
@@ -60,22 +60,22 @@ export class UpdateTrafficMarkingPolicyAttributeRequestAddTrafficMatchRules exte
    * <details>
    * <summary>Some protocols have fixed ports. Click to view port details.</summary>
    * 
-   * - If the protocol type is **ICMP**, the destination port number must be set to **-1**.
-   * - If the protocol type is **GRE**, the destination port number must be set to **-1**.
-   * - If the protocol type is **SSH**, the destination port number must be set to **22**.
-   * - If the protocol type is **Telnet**, the destination port number must be set to **23**.
-   * - If the protocol type is **HTTP**, the destination port number must be set to **80**.
-   * - If the protocol type is **HTTPS**, the destination port number must be set to **443**.
-   * - If the protocol type is **MS SQL**, the destination port number must be set to **1443**.
-   * - If the protocol type is **Oracle**, the destination port number must be set to **1521**.
-   * - If the protocol type is **Mysql**, the destination port number must be set to **3306**.
-   * - If the protocol type is **RDP**, the destination port number must be set to **3389**.
-   * - If the protocol type is **Postgre SQL**, the destination port number must be set to **5432**.
-   * - If the protocol type is **Redis**, the destination port number must be set to **6379**.
+   * - If the protocol type is **ICMP**, set the destination port to **-1**.
+   * - If the protocol type is **GRE**, set the destination port to **-1**.
+   * - If the protocol type is **SSH**, set the destination port to **22**.
+   * - If the protocol type is **Telnet**, set the destination port to **23**.
+   * - If the protocol type is **HTTP**, set the destination port to **80**.
+   * - If the protocol type is **HTTPS**, set the destination port to **443**.
+   * - If the protocol type is **MS SQL**, set the destination port to **1443**.
+   * - If the protocol type is **Oracle**, set the destination port to **1521**.
+   * - If the protocol type is **Mysql**, set the destination port to **3306**.
+   * - If the protocol type is **RDP**, set the destination port to **3389**.
+   * - If the protocol type is **Postgre SQL**, set the destination port to **5432**.
+   * - If the protocol type is **Redis**, set the destination port to **6379**.
    * 
    * </details>
    * 
-   * You can create up to 50 traffic classification rules at a time. Each traffic classification rule can specify one protocol type to match.
+   * You can create up to 50 traffic classification rules at a time. Each traffic classification rule can match one protocol type.
    * 
    * @example
    * UDP
@@ -87,7 +87,7 @@ export class UpdateTrafficMarkingPolicyAttributeRequestAddTrafficMatchRules exte
    * 
    * The traffic classification rule matches traffic whose source IP address falls within the source CIDR block. If you do not specify this parameter, the traffic classification rule matches traffic with any source IP address.
    * 
-   * You can create up to 50 traffic classification rules at a time. Each traffic classification rule can specify one source CIDR block to match.
+   * You can create up to 50 traffic classification rules at a time. Each traffic classification rule can match one source CIDR block.
    * 
    * @example
    * 10.128.32.0/19
@@ -97,12 +97,12 @@ export class UpdateTrafficMarkingPolicyAttributeRequestAddTrafficMatchRules exte
    * @remarks
    * The source port of the traffic packet. Valid values: **-1** and **1** to **65535**.
    * 
-   * The traffic classification rule matches traffic whose source port number falls within the source port range. If you do not specify this parameter, the traffic classification rule matches traffic with any source port.
+   * The traffic classification rule matches traffic whose source port falls within the source port range. If you do not specify this parameter, the traffic classification rule matches traffic with any source port.
    * 
    * You can enter up to two port numbers for this parameter. The input format is described as follows:
    * 
    * - If you enter only one port number, such as 1, the system matches traffic whose source port is 1 by default. If you enter -1, the system matches traffic with any source port.
-   * - If you enter two port numbers, such as 1 and 200, the system matches traffic whose source port falls within the range of 1 to 200 by default.
+   * - If you enter two port numbers, such as 1 and 200, the system matches traffic whose source port is in the range of 1 to 200 by default.
    * - If you enter two port numbers and one of them is -1, the other port number must also be -1, which indicates that the system matches traffic with any source port.
    * 
    * You can create up to 50 traffic classification rules at a time. Each traffic classification rule can specify one source port range.
@@ -178,7 +178,7 @@ export class UpdateTrafficMarkingPolicyAttributeRequestAddTrafficMatchRules exte
 export class UpdateTrafficMarkingPolicyAttributeRequestDeleteTrafficMatchRules extends $dara.Model {
   /**
    * @remarks
-   * The address family. Valid values: IPv4 and IPv6. You can also leave this parameter empty.
+   * The address family. Valid values: IPv4, IPv6, or empty.
    * 
    * @example
    * IPv6
@@ -235,7 +235,7 @@ export class UpdateTrafficMarkingPolicyAttributeRequestDeleteTrafficMatchRules e
    * The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.
    * 
    * @example
-   * Hangzhou-Qingdao CAT
+   * Hangzhou region connected to Qingdao region CAT
    */
   trafficMatchRuleDescription?: string;
   /**
@@ -301,7 +301,7 @@ export class UpdateTrafficMarkingPolicyAttributeRequest extends $dara.Model {
   addTrafficMatchRules?: UpdateTrafficMarkingPolicyAttributeRequestAddTrafficMatchRules[];
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can generate the token by using the client. Make sure that the token is unique among different requests. The token can be up to 64 ASCII characters in length.
+   * The client token that is used to ensure the idempotence of the request. The token is generated by the client and must be unique among different requests. The token can be up to 64 ASCII characters in length.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426****
@@ -310,15 +310,15 @@ export class UpdateTrafficMarkingPolicyAttributeRequest extends $dara.Model {
   /**
    * @remarks
    * The list of traffic classification rules to be deleted.
-   * > Provide complete information about the traffic classification rules, such as the source CIDR block, destination CIDR block, source port, destination port, and DSCP value. Otherwise, the system may fail to locate the traffic classification rules to be deleted, and the target traffic classification rules will not be deleted.
+   * > Add as much complete information about the traffic classification rules as possible, such as the source CIDR block, destination CIDR block, source port, destination port, and DSCP value. Otherwise, the system may fail to locate the traffic classification rules to be deleted, and the target traffic classification rules will not be deleted.
    */
   deleteTrafficMatchRules?: UpdateTrafficMarkingPolicyAttributeRequestDeleteTrafficMatchRules[];
   /**
    * @remarks
-   * Specifies whether to perform only a dry run. Valid values:
+   * Specifies whether to perform a dry run on the request. Valid values:
    * 
-   * - **true**: performs a dry run. The system checks the request without modifying the name, description, or traffic classification rules of the traffic marking policy. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
-   * - **false** (default): performs a dry run and then sends the request. If the request passes the dry run, the system modifies the name, description, and traffic classification rules of the traffic marking policy.
+   * - **true**: performs a dry run. The system checks the request without modifying the name, description, or traffic classification rules of the traffic marking policy. The system checks items such as whether required parameters are specified, the request format, and service limits. If the request fails the dry run, the system returns an error. If the request passes the dry run, the system returns the `DryRunOperation` error code.
+   * - **false** (default): performs a normal request. After the request passes the dry run, the system modifies the name, description, and traffic classification rules of the traffic marking policy.
    * 
    * @example
    * false

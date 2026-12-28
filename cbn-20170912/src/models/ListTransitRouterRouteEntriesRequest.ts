@@ -7,10 +7,10 @@ export class ListTransitRouterRouteEntriesRequestRouteFilter extends $dara.Model
    * @remarks
    * The filter condition. Valid values:
    * 
-   * - **PrefixExactMatchCidrs**: exact match.
-   * - **LongestPrefixMatchCidrs**: longest prefix match. Both IP addresses and CIDR blocks are supported.
-   * - **SubnetOfMatchCidrs**: subnet match. Matches the subnets of the specified CIDR block, including the specified CIDR block.
-   * - **SupernetOfMatchCidrs**: supernet match. Matches the supernets of the specified CIDR block, including the specified CIDR block.
+   * - **PrefixExactMatchCidrs**: Exact match.
+   * - **LongestPrefixMatchCidrs**: Longest prefix match. Both IP addresses and CIDR blocks are supported.
+   * - **SubnetOfMatchCidrs**: Subnet match. Matches the subnets of the specified CIDR block, including the specified CIDR block.
+   * - **SupernetOfMatchCidrs**: Supernet match. Matches the supernets of the specified CIDR block, including the specified CIDR block.
    * 
    * Multiple filter conditions are connected by the **AND** logical operator by default. A route entry must meet all filter conditions to be considered a match. You cannot specify duplicate filter conditions.
    * 
@@ -52,7 +52,7 @@ export class ListTransitRouterRouteEntriesRequestRouteFilter extends $dara.Model
 export class ListTransitRouterRouteEntriesRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of entries to return per page. Valid values: **1** to **100**. Default value: **20**.
+   * The number of entries to return on each page. Valid values: **1** to **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -62,8 +62,8 @@ export class ListTransitRouterRouteEntriesRequest extends $dara.Model {
    * @remarks
    * The token for the next query. Valid values:
    * 
-   * - If this is your first query or no next query is to be sent, ignore this parameter.
-   * - If a next query is to be sent, set the value to the **NextToken** value returned from the last API call.
+   * - If this is the first query or no next query is required, you do not need to specify this parameter.
+   * - If a next query is required, set the value to the **NextToken** value returned by the previous API call.
    * 
    * @example
    * fce19****
@@ -83,12 +83,12 @@ export class ListTransitRouterRouteEntriesRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The filter conditions for the CIDR blocks of the route entry in the routing table.
+   * The condition information for filtering the CIDR blocks of route entries.
    */
   routeFilter?: ListTransitRouterRouteEntriesRequestRouteFilter[];
   /**
    * @remarks
-   * The destination CIDR block of the route entry (**This parameter is deprecated. Use the RouteFilter parameter instead**).
+   * The destination CIDR block of the route entry. (**This parameter is deprecated. Use the RouteFilter parameter instead.**)
    * 
    * @example
    * 192.168.0.0/24
@@ -98,18 +98,18 @@ export class ListTransitRouterRouteEntriesRequest extends $dara.Model {
   transitRouterRouteEntryDestinationCidrBlock?: string;
   /**
    * @remarks
-   * The IDs of the route entry in the routing table.
+   * The IDs of the route entries.
    * 
    * @example
-   * rte-oklkgwmj97z6dn****
+   * ["rte-oklkgwmj97z6dn****"]
    */
   transitRouterRouteEntryIds?: string[];
   /**
    * @remarks
-   * The names of the route entry in the routing table.
+   * The names of the route entries.
    * 
    * @example
-   * testname
+   * ["testname"]
    */
   transitRouterRouteEntryNames?: string[];
   /**
@@ -122,7 +122,7 @@ export class ListTransitRouterRouteEntriesRequest extends $dara.Model {
   transitRouterRouteEntryNextHopId?: string;
   /**
    * @remarks
-   * The next hop instance ID of the route entry in the routing table.
+   * The ID of the next hop instance of the route entry.
    * 
    * @example
    * vpc-m5ent6du8deaq5*****
@@ -130,12 +130,12 @@ export class ListTransitRouterRouteEntriesRequest extends $dara.Model {
   transitRouterRouteEntryNextHopResourceId?: string;
   /**
    * @remarks
-   * The next hop instance type of the route entry. Valid values:
+   * The type of the next hop instance of the route entry. Valid values:
    * 
-   * - **VPC**: VPC.
-   * - **VBR**: VBR.
-   * - **TR**: transit router.
-   * - **VPN**: IPsec connection.
+   * - **VPC**: Virtual Private Cloud (VPC) instance.
+   * - **VBR**: Virtual Border Router (VBR) instance.
+   * - **TR**: Transit router instance.
+   * - **VPN**: IPsec connection instance.
    * 
    * @example
    * VPC
@@ -145,8 +145,8 @@ export class ListTransitRouterRouteEntriesRequest extends $dara.Model {
    * @remarks
    * The next hop type. Valid values:
    * 
-   * - **BlackHole**: specifies that the route entry is a blackhole route.
-   * - **Attachment**: specifies that the next hop of the route entry is a network instance connection.
+   * - **BlackHole**: The route entry is a blackhole route.
+   * - **Attachment**: The next hop of the route entry is a network instance connection.
    * 
    * @example
    * Attachment
@@ -154,7 +154,7 @@ export class ListTransitRouterRouteEntriesRequest extends $dara.Model {
   transitRouterRouteEntryNextHopType?: string;
   /**
    * @remarks
-   * The origin instance ID of the route entry in the routing table.
+   * The ID of the origin instance of the route entry.
    * 
    * @example
    * vpc-m5ent6du8deaq5*****
@@ -162,12 +162,12 @@ export class ListTransitRouterRouteEntriesRequest extends $dara.Model {
   transitRouterRouteEntryOriginResourceId?: string;
   /**
    * @remarks
-   * The origin instance type of the route entry. Valid values:
+   * The type of the origin instance of the route entry. Valid values:
    * 
-   * - **VPC**: VPC.
-   * - **VBR**: VBR.
-   * - **TR**: transit router.
-   * - **VPN**: IPsec connection.
+   * - **VPC**: Virtual Private Cloud (VPC) instance.
+   * - **VBR**: Virtual Border Router (VBR) instance.
+   * - **TR**: Transit router instance.
+   * - **VPN**: IPsec connection instance.
    * 
    * @example
    * VPC
@@ -177,12 +177,12 @@ export class ListTransitRouterRouteEntriesRequest extends $dara.Model {
    * @remarks
    * The status of the route entry. Valid values:
    * 
-   * - **All**: queries route entries in all states.
-   * - **Active** (default): queries only active route entries.
-   * - **Rejected**: queries only route entries that are rejected due to route conflicts.
-   * - **Prohibited**: queries only route entries that are prohibited by route maps.
-   * - **Standby**: queries only standby route entries.
-   * - **Candidate**: queries only candidate route entries.
+   * - **All**: Queries route entries in all states.
+   * - **Active**: Queries only active route entries. This is the default value.
+   * - **Rejected**: Queries only route entries that are rejected due to route conflicts.
+   * - **Prohibited**: Queries only route entries that are prohibited by route maps.
+   * - **Standby**: Queries only standby route entries.
+   * - **Candidate**: Queries only candidate route entries.
    * 
    * If you do not specify this parameter, the system queries only active route entries by default.
    * 
@@ -192,10 +192,10 @@ export class ListTransitRouterRouteEntriesRequest extends $dara.Model {
   transitRouterRouteEntryStatus?: string;
   /**
    * @remarks
-   * The destination type of the route entry. Valid values:
+   * The type of the route entry. Valid values:
    * 
-   * - **Propagated**: generated by automatic learning of the current routing table.
-   * - **Static**: statically configured in the current routing table.
+   * - **Propagated**: Generated by automatic learning in the current route table.
+   * - **Static**: Statically configured in the current route table.
    * 
    * @example
    * Propagated

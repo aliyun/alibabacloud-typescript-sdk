@@ -16,9 +16,7 @@ export class CreateTransitRouterPolicyBasedRouteRequest extends $dara.Model {
   addressFamily?: string;
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request.
-   * 
-   * You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
+   * The client token that is used to ensure the idempotence of the request. You can generate the token value in your client. Make sure that the token value is unique across different requests. The client token can contain only ASCII characters.
    * 
    * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request may be different.
    * 
@@ -28,7 +26,7 @@ export class CreateTransitRouterPolicyBasedRouteRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The description of the policy-based routing rule.
+   * The description of the policy-based route entry.
    * 
    * @example
    * desctest
@@ -38,7 +36,7 @@ export class CreateTransitRouterPolicyBasedRouteRequest extends $dara.Model {
    * @remarks
    * The destination port. Valid values: **-1** or **1** to **65535**.
    * 
-   * Matches traffic whose port number falls within the destination port range. If this parameter is not specified, traffic to any destination port is matched.
+   * This parameter matches traffic whose destination port falls within the specified range. If you do not specify this parameter, traffic to any destination port is matched.
    * 
    * The port range is specified in the following formats:
    * 
@@ -61,10 +59,10 @@ export class CreateTransitRouterPolicyBasedRouteRequest extends $dara.Model {
   destinationCidr?: string;
   /**
    * @remarks
-   * Specifies whether to perform a dry run on the request. Valid values:
+   * Specifies whether to only precheck the request. Valid values:
    * 
-   * - **true**: performs a dry run and does not create the routing rule entry in the policy route table. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-   * - **false** (default): performs a dry run and creates the routing rule entry in the policy route table if the request passes the dry run.
+   * - **true**: prechecks the request without creating the route entry in the policy-based route table. The system checks whether the required parameters are specified, the request format is valid, and the service limits are met. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+   * - **false** (default): sends the request. If the request passes the precheck, the route entry is created in the policy-based route table.
    * 
    * @example
    * false
@@ -72,9 +70,9 @@ export class CreateTransitRouterPolicyBasedRouteRequest extends $dara.Model {
   dryRun?: boolean;
   /**
    * @remarks
-   * The Differentiated Services Code Point (DSCP) value of the traffic packet to be matched. Valid values: **0** to **63**.
+   * The Differentiated Services Code Point (DSCP) value of the traffic packets to match. Valid values: **0** to **63**.
    * 
-   * The DSCP value range is specified in the following formats:
+   * The DSCP value is specified in the following formats:
    * 
    * - 1: matches traffic with a DSCP value of 1.
    * - 1/10: matches traffic with a DSCP value from 1 to 10.
@@ -86,7 +84,7 @@ export class CreateTransitRouterPolicyBasedRouteRequest extends $dara.Model {
   dscp?: string;
   /**
    * @remarks
-   * The name of the policy-based routing rule.
+   * The name of the policy-based route entry.
    * 
    * @example
    * nametest
@@ -104,9 +102,9 @@ export class CreateTransitRouterPolicyBasedRouteRequest extends $dara.Model {
   policyTableId?: string;
   /**
    * @remarks
-   * The priority of the policy-based routing rule. Valid values: **1** to **100**.
+   * The priority of the policy-based route entry. Valid values: **1** to **100**.
    * 
-   * The priority of each policy-based routing rule in a policy route table of a transit router must be unique. A smaller value indicates a higher priority.
+   * The priority of each policy-based route entry in a policy-based route table of a transit router must be unique. A smaller value indicates a higher priority.
    * 
    * This parameter is required.
    * 
@@ -116,7 +114,7 @@ export class CreateTransitRouterPolicyBasedRouteRequest extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The protocol type of the traffic packet.
+   * The protocol type of the traffic packets.
    * 
    * Traffic classification rules support matching traffic of various protocol types, such as **HTTP**, **HTTPS**, **TCP**, **UDP**, **SSH**, and **Telnet**. For more protocol types, log on to the [Cloud Enterprise Network (CEN) console](https://cen.console.aliyun.com/cen/list).
    * 
@@ -136,7 +134,7 @@ export class CreateTransitRouterPolicyBasedRouteRequest extends $dara.Model {
    * @remarks
    * The source port. Valid values: **-1** or **1** to **65535**.
    * 
-   * Matches traffic whose port number falls within the source port range. If this parameter is not specified, traffic from any source port is matched.
+   * This parameter matches traffic whose source port falls within the specified range. If you do not specify this parameter, traffic from any source port is matched.
    * 
    * The port range is specified in the following formats:
    * 

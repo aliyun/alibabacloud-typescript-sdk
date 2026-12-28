@@ -185,6 +185,7 @@ export { ListTransitRoutersRequestTag } from './ListTransitRoutersRequest';
 export { ListTransitRoutersResponseBodyTransitRoutersTags } from './ListTransitRoutersResponseBody';
 export { ListTransitRoutersResponseBodyTransitRoutersTransitRouterCidrList } from './ListTransitRoutersResponseBody';
 export { ListTransitRoutersResponseBodyTransitRouters } from './ListTransitRoutersResponseBody';
+export { ListVpcRelatedTransitRouterAttachmentsResponseBodyRelatedTransitRouterAttachments } from './ListVpcRelatedTransitRouterAttachmentsResponseBody';
 export { ModifyTransitRouterCapacityReservationsRequestDeploymentSets } from './ModifyTransitRouterCapacityReservationsRequest';
 export { ModifyTransitRouterCapacityReservationsRequestMinimumTransitRouterCapacitiesDataProcessGbps } from './ModifyTransitRouterCapacityReservationsRequest';
 export { ModifyTransitRouterCapacityReservationsRequestMinimumTransitRouterCapacities } from './ModifyTransitRouterCapacityReservationsRequest';
@@ -578,6 +579,9 @@ export { ListTransitRouterVpnAttachmentsResponse } from './ListTransitRouterVpnA
 export { ListTransitRoutersRequest } from './ListTransitRoutersRequest';
 export { ListTransitRoutersResponseBody } from './ListTransitRoutersResponseBody';
 export { ListTransitRoutersResponse } from './ListTransitRoutersResponse';
+export { ListVpcRelatedTransitRouterAttachmentsRequest } from './ListVpcRelatedTransitRouterAttachmentsRequest';
+export { ListVpcRelatedTransitRouterAttachmentsResponseBody } from './ListVpcRelatedTransitRouterAttachmentsResponseBody';
+export { ListVpcRelatedTransitRouterAttachmentsResponse } from './ListVpcRelatedTransitRouterAttachmentsResponse';
 export { ModifyCenAttributeRequest } from './ModifyCenAttributeRequest';
 export { ModifyCenAttributeResponseBody } from './ModifyCenAttributeResponseBody';
 export { ModifyCenAttributeResponse } from './ModifyCenAttributeResponse';

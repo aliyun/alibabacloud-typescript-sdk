@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRules extends $dara.Model {
   /**
    * @remarks
-   * The address type. Valid values: IPv4, IPv6, or empty.
+   * The address family. Valid values: IPv4, IPv6, or empty.
    * 
    * @example
    * IPv4
@@ -13,7 +13,7 @@ export class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTraffic
   addressFamily?: string;
   /**
    * @remarks
-   * The destination CIDR block of the traffic packet. IPv4 and IPv6 addresses are supported.
+   * The destination CIDR block of the traffic packet. Both IPv4 and IPv6 addresses are supported.
    * 
    * @example
    * 192.168.120.0/24
@@ -28,7 +28,7 @@ export class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTraffic
    * @remarks
    * The DSCP value of the traffic packet.
    * 
-   * >If the **MatchDscp** value is -1, any DSCP value is matched.
+   * > If the value of **MatchDscp** is -1, it indicates that any DSCP value is matched.
    * 
    * @example
    * 6
@@ -38,7 +38,7 @@ export class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTraffic
    * @remarks
    * The protocol type of the traffic packet.
    * 
-   * > The traffic marking policy supports matching multiple protocol types. For details about each protocol type, refer to the relevant documentation.
+   * > A traffic marking policy supports matching multiple protocol types. For details about each protocol type, refer to the relevant documentation.
    * 
    * @example
    * HTTP
@@ -46,7 +46,7 @@ export class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTraffic
   protocol?: string;
   /**
    * @remarks
-   * The source CIDR block of the traffic packet. IPv4 and IPv6 addresses are supported.
+   * The source CIDR block of the traffic packet. Both IPv4 and IPv6 addresses are supported.
    * 
    * @example
    * 192.168.10.0/24
@@ -83,11 +83,10 @@ export class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTraffic
   trafficMatchRuleName?: string;
   /**
    * @remarks
-   * The status of the traffic classification rule.
-   * 
-   * - **Creating**: The rule is being created.
-   * - **Active**: The rule is active.
-   * - **Deleting**: The rule is being deleted.
+   * The status of the traffic classification rule. Valid values:
+   * - **Creating**: The traffic classification rule is being created.
+   * - **Active**: The traffic classification rule is available.
+   * - **Deleting**: The traffic classification rule is being deleted.
    * 
    * @example
    * Creating
@@ -185,12 +184,11 @@ export class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPolicies extend
   trafficMarkingPolicyName?: string;
   /**
    * @remarks
-   * The status of the traffic marking policy.
-   * 
-   * - **Creating**: The policy is being created.
-   * - **Active**: The policy is active.
-   * - **Modifying**: The policy is being modified.
-   * - **Deleting**: The policy is being deleted.
+   * The status of the traffic marking policy. Valid values:
+   * - **Creating**: The traffic marking policy is being created.
+   * - **Active**: The traffic marking policy is available.
+   * - **Modifying**: The traffic marking policy is being modified.
+   * - **Deleting**: The traffic marking policy is being deleted.
    * 
    * @example
    * Creating
@@ -203,7 +201,7 @@ export class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPolicies extend
   trafficMatchRules?: ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPoliciesTrafficMatchRules[];
   /**
    * @remarks
-   * The ID of the transit router instance.
+   * The ID of the transit router instance, which is used to forward traffic and handle routing.
    * 
    * @example
    * tr-ccni***
@@ -250,7 +248,7 @@ export class ListTrafficMarkingPoliciesResponseBodyTrafficMarkingPolicies extend
 export class ListTrafficMarkingPoliciesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries per page for a paged query.
+   * The number of entries returned on each page.
    * 
    * @example
    * 20
@@ -258,10 +256,10 @@ export class ListTrafficMarkingPoliciesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token.
+   * The pagination token that is used to start the next query.
    * 
-   * - If **NextToken** is empty, no subsequent query exists.
-   * - If **NextToken** is returned, the value indicates the token for the next query.
+   * - If **NextToken** is empty, no next query is available.
+   * - If **NextToken** is returned, the value is the token that is used to start the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -269,7 +267,7 @@ export class ListTrafficMarkingPoliciesResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 699989E4-64A0-5F78-8B93-CDB32D98971F
@@ -277,7 +275,7 @@ export class ListTrafficMarkingPoliciesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1

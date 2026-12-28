@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCenInterRegionTrafficQosQueuesRequestEffectiveBandwidthFilter extends $dara.Model {
   /**
    * @remarks
-   * The actual effective bandwidth is greater than or equal to the specified bandwidth value.
+   * The minimum actual effective bandwidth.
    * 
    * @example
    * 50
@@ -13,7 +13,7 @@ export class ListCenInterRegionTrafficQosQueuesRequestEffectiveBandwidthFilter e
   gte?: number;
   /**
    * @remarks
-   * The actual effective bandwidth is less than or equal to the specified bandwidth value.
+   * The maximum actual effective bandwidth.
    * 
    * @example
    * 20
@@ -45,12 +45,12 @@ export class ListCenInterRegionTrafficQosQueuesRequestEffectiveBandwidthFilter e
 export class ListCenInterRegionTrafficQosQueuesRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters results by the actual effective bandwidth value. Only positive integers are allowed. Unit: Mbit/s.
+   * Filters results by the actual effective bandwidth. Only positive integers are allowed. Unit: Mbit/s.
    */
   effectiveBandwidthFilter?: ListCenInterRegionTrafficQosQueuesRequestEffectiveBandwidthFilter;
   /**
    * @remarks
-   * The number of entries per page for a paged query. Valid values: 1 to 100. Default value: 20.
+   * The number of entries to return on each page. Valid values: 1 to 100. Default value: 20.
    * 
    * @example
    * 20
@@ -58,10 +58,10 @@ export class ListCenInterRegionTrafficQosQueuesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that determines the start point of the next query. Valid values:
+   * The token for the next query.
    * 
-   * - If **NextToken** is empty, no next query exists.
-   * - If a value is returned for **NextToken**, the value indicates the token that is used for the next query.
+   * - If **NextToken** is empty, no next query is available.
+   * - If **NextToken** returns a value, the value is the token used for the next query.
    * 
    * @example
    * 2ca1ed1573cb****
@@ -83,7 +83,7 @@ export class ListCenInterRegionTrafficQosQueuesRequest extends $dara.Model {
    * @remarks
    * The description of the traffic scheduling policy queue.
    * 
-   * The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.
+   * The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.
    * 
    * @example
    * qosQueueDescription
@@ -101,7 +101,7 @@ export class ListCenInterRegionTrafficQosQueuesRequest extends $dara.Model {
    * @remarks
    * The name of the traffic scheduling policy queue.
    * 
-   * The name can be empty or 1 to 128 characters in length and cannot start with http:// or https://.
+   * The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
    * 
    * @example
    * qosQueueName
@@ -117,7 +117,7 @@ export class ListCenInterRegionTrafficQosQueuesRequest extends $dara.Model {
   transitRouterAttachmentId?: string;
   /**
    * @remarks
-   * The ID of the transit router instance.
+   * The ID of the transit router instance used for forward routing.
    * 
    * @example
    * tr-bp1rmwxnk221e3fas****

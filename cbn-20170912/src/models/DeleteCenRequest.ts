@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteCenRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the CEN instance.
+   * The CEN instance ID.
    * 
    * This parameter is required.
    * 

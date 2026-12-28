@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPoliciesTrafficQosQueues extends $dara.Model {
   /**
    * @remarks
-   * The inter-region bandwidth allocated to the current queue when the bandwidth guarantee type is set to the absolute value mode.
+   * The inter-region bandwidth allocated to the current queue when the bandwidth guarantee mode is set to the absolute value mode.
    * 
    * @example
    * 1
@@ -18,7 +18,7 @@ export class ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPoliciesT
   dscps?: number[];
   /**
    * @remarks
-   * The actual effective bandwidth of the current queue.
+   * The effective bandwidth of the current queue.
    * 
    * @example
    * 1.35
@@ -50,7 +50,7 @@ export class ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPoliciesT
   qosQueueName?: string;
   /**
    * @remarks
-   * The percentage of inter-region bandwidth occupied by the current queue when the bandwidth guarantee type is set to the percentage mode.
+   * The percentage of the inter-region bandwidth allocated to the current queue when the bandwidth guarantee mode is set to the percentage mode.
    * 
    * @example
    * 1
@@ -95,9 +95,9 @@ export class ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPoliciesT
 export class ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPolicies extends $dara.Model {
   /**
    * @remarks
-   * The bandwidth guarantee type. Valid values:
-   * - **byBandwidth**: configures QoS queues by absolute bandwidth value.
-   * - **byBandwidthPercent**: configures QoS queues by bandwidth percentage.
+   * The bandwidth guarantee mode.
+   * - **byBandwidth**: Configures QoS queues based on the absolute bandwidth value.
+   * - **byBandwidthPercent**: Configures QoS queues based on the bandwidth percentage.
    * 
    * @example
    * byBandwidthPercent
@@ -131,10 +131,10 @@ export class ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPolicies 
    * @remarks
    * The status of the traffic scheduling policy.
    * 
-   * - **Creating**: being created.
-   * - **Active**: active.
-   * - **Modifying**: being modified.
-   * - **Deleting**: being deleted.
+   * - **Creating**: The policy is being created.
+   * - **Active**: The policy is available.
+   * - **Modifying**: The policy is being modified.
+   * - **Deleting**: The policy is being deleted.
    * 
    * @example
    * Creating
@@ -155,7 +155,7 @@ export class ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPolicies 
   transitRouterAttachmentId?: string;
   /**
    * @remarks
-   * The transit router instance ID.
+   * The ID of the transit router instance, which is used to forward routing traffic.
    * 
    * @example
    * tr-2ze4ta4v32umj0rb***
@@ -202,7 +202,7 @@ export class ListCenInterRegionTrafficQosPoliciesResponseBodyTrafficQosPolicies 
 export class ListCenInterRegionTrafficQosPoliciesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The number of entries per page for a paged query.
+   * The number of entries returned on each page.
    * 
    * @example
    * 20
@@ -210,10 +210,10 @@ export class ListCenInterRegionTrafficQosPoliciesResponseBody extends $dara.Mode
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results.
+   * The token used to start the next query.
    * 
-   * - If **NextToken** is empty, no next query exists.
-   * - If **NextToken** is returned, the value indicates the token for the next query.
+   * - If **NextToken** is empty, no subsequent query is available.
+   * - If **NextToken** has a return value, the value indicates the token used to start the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -221,7 +221,7 @@ export class ListCenInterRegionTrafficQosPoliciesResponseBody extends $dara.Mode
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 113BFD47-63DF-5D9D-972C-033FB9C360CD
@@ -229,7 +229,7 @@ export class ListCenInterRegionTrafficQosPoliciesResponseBody extends $dara.Mode
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1

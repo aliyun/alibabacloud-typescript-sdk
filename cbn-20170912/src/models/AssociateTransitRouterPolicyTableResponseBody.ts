@@ -13,7 +13,7 @@ export class AssociateTransitRouterPolicyTableResponseBody extends $dara.Model {
   associationId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * ADD98358-D265-4060-87CB-A2427F5A8944

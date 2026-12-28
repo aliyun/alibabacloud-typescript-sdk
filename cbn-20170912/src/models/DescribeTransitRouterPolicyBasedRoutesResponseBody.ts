@@ -30,10 +30,10 @@ export class DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes
    * 
    * The port range format is described as follows:
    * 
-   * - 80: specifies port 80.
-   * - 80/80: specifies port 80.
-   * - 1/200: specifies ports 1 to 200.
-   * - -1/-1: specifies all ports.
+   * - 80: indicates port 80.
+   * - 80/80: indicates port 80.
+   * - 1/200: indicates ports 1 to 200.
+   * - -1/-1: indicates all ports.
    * 
    * @example
    * 80/80
@@ -49,7 +49,7 @@ export class DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes
   destinationCidr?: string;
   /**
    * @remarks
-   * The Differentiated Services Code Point (DSCP) value of the traffic packets to match. Valid values: **0** to **63**.
+   * The Differentiated Services Code Point (DSCP) value of the traffic packet to match. Valid values: **0** to **63**.
    * 
    * The input format is described as follows:
    * 
@@ -81,7 +81,7 @@ export class DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes
   policyBasedRouteId?: string;
   /**
    * @remarks
-   * The instance ID of the policy routing table.
+   * The instance ID of the policy-based routing table.
    * 
    * @example
    * ptbl-123adsfzc
@@ -99,7 +99,7 @@ export class DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes
   priority?: number;
   /**
    * @remarks
-   * The protocol type of the traffic packets.
+   * The protocol type of the traffic packet.
    * 
    * Traffic classification rules support matching traffic of various protocol types, such as **HTTP**, **HTTPS**, **TCP**, **UDP**, **SSH**, and **Telnet**. For more protocol types, log on to the [Cloud Enterprise Network (CEN) console](https://cen.console.aliyun.com/cen/list).
    * 
@@ -123,10 +123,10 @@ export class DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes
    * 
    * The port range format is described as follows:
    * 
-   * - 80: specifies port 80.
-   * - 80/80: specifies port 80.
-   * - 1/200: specifies ports 1 to 200.
-   * - -1/-1: specifies all ports.
+   * - 80: indicates port 80.
+   * - 80/80: indicates port 80.
+   * - 1/200: indicates ports 1 to 200.
+   * - -1/-1: indicates all ports.
    * 
    * @example
    * 80/80
@@ -136,9 +136,9 @@ export class DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes
    * @remarks
    * The status of the policy-based route. Valid values:
    * 
-   * - **Creating**: creating
-   * - **Active**: available
-   * - **Deleting**: deleting
+   * - **Creating**: The route is being created.
+   * - **Active**: The route is available.
+   * - **Deleting**: The route is being deleted.
    * 
    * @example
    * Active
@@ -210,9 +210,9 @@ export class DescribeTransitRouterPolicyBasedRoutesResponseBody extends $dara.Mo
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to retrieve the next page of results. Valid values:
+   * The token for the next query. Valid values:
    * 
-   * - If **NextToken** is empty, no more results are available.
+   * - If **NextToken** is empty, no next query is available.
    * - If **NextToken** returns a value, the value is the token used to start the next query.
    * 
    * @example
@@ -221,12 +221,12 @@ export class DescribeTransitRouterPolicyBasedRoutesResponseBody extends $dara.Mo
   nextToken?: string;
   /**
    * @remarks
-   * The policy-based route rules.
+   * The list of policy-based route rules.
    */
   policyBasedRoutes?: DescribeTransitRouterPolicyBasedRoutesResponseBodyPolicyBasedRoutes[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * F7DDDC17-FA06-4AC2-8F35-59D2470FCFC1

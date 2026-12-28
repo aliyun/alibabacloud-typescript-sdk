@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCenInterRegionTrafficQosPoliciesRequest extends $dara.Model {
   /**
    * @remarks
-   * The number of entries per page for a paged query. Valid values: **1** to **100**. Default value: **20**.
+   * The number of entries to return on each page. Valid values: **1** to **100**. Default value: **20**.
    * 
    * @example
    * 20
@@ -13,9 +13,9 @@ export class ListCenInterRegionTrafficQosPoliciesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token that is used in the next request to retrieve a new page of results. Valid values:
-   * - You do not need to specify this parameter for the first request or if no next query exists.
-   * - If a next query exists, set the value to the **NextToken** value returned in the previous API call.
+   * The token used to start the next query. Valid values:
+   * - For the first query or when no subsequent query is required, leave this parameter empty.
+   * - If a subsequent query is required, set this parameter to the **NextToken** value returned from the previous API call.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -29,7 +29,7 @@ export class ListCenInterRegionTrafficQosPoliciesRequest extends $dara.Model {
    * @remarks
    * The description of the traffic scheduling policy.
    * 
-   * The description can be empty or 1 to 256 characters in length and cannot start with http:// or https://.
+   * The description can be empty or 1 to 256 characters in length. It cannot start with http:// or https://.
    * 
    * @example
    * desctest
@@ -47,7 +47,7 @@ export class ListCenInterRegionTrafficQosPoliciesRequest extends $dara.Model {
    * @remarks
    * The name of the traffic scheduling policy.
    * 
-   * The name can be empty or 1 to 128 characters in length and cannot start with http:// or https://.
+   * The name can be empty or 1 to 128 characters in length. It cannot start with http:// or https://.
    * 
    * @example
    * nametest
@@ -63,7 +63,7 @@ export class ListCenInterRegionTrafficQosPoliciesRequest extends $dara.Model {
   transitRouterAttachmentId?: string;
   /**
    * @remarks
-   * The transit router instance ID.
+   * The ID of the transit router instance, which is used to forward routing traffic.
    * 
    * @example
    * tr-bp1rmwxnk221e3fas****

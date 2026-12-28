@@ -13,7 +13,7 @@ export class CreateTransitRouterPeerAttachmentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the inter-region connection.
+   * The ID of the cross-region connection.
    * 
    * @example
    * tr-attach-nwkiqfvw22qesz****

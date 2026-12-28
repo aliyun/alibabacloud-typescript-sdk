@@ -47,8 +47,8 @@ export class ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachment
    * @remarks
    * Specifies whether the Enterprise Edition transit router automatically advertises routes of the inter-region connection to the peer region. Valid values:
    * 
-   * - **false** (default): no.
-   * - **true**: yes.
+   * - **false** (default): No.
+   * - **true**: Yes.
    * 
    * @example
    * false
@@ -58,7 +58,8 @@ export class ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachment
    * @remarks
    * The bandwidth of the inter-region connection. Unit: Mbit/s.
    * 
-   * - If **BandwidthType** is set to **BandwidthPackage**, this parameter indicates the bandwidth available for the inter-region connection.
+   * 
+   * - If **BandwidthType** is set to **BandwidthPackage**, this parameter indicates the bandwidth that is available for the inter-region connection.
    * - If **BandwidthType** is set to **DataTransfer**, this parameter indicates the bandwidth limit of the inter-region connection.
    * 
    * @example
@@ -71,7 +72,7 @@ export class ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachment
    * 
    * - **BandwidthPackage**: Bandwidth is allocated from a bandwidth plan.
    * 
-   * - **DataTransfer**: No bandwidth is allocated to the inter-region connection. You are charged based on the data transfer.
+   * - **DataTransfer**: No bandwidth is allocated to the inter-region connection, and you are charged based on the data transfer.
    * 
    * @example
    * BandwidthPackage
@@ -87,7 +88,7 @@ export class ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachment
   cenBandwidthPackageId?: string;
   /**
    * @remarks
-   * The Cloud Enterprise Network (CEN) instance ID.
+   * The CEN instance ID.
    * 
    * @example
    * cen-j3jzhw1zpau2km****
@@ -107,8 +108,8 @@ export class ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachment
    * @remarks
    * The default link type. Valid values:
    * 
-   * - **Gold** (default): gold.
-   * - **Platinum**: platinum.
+   * - **Gold** (default): Gold.
+   * - **Platinum**: Platinum.
    * 
    * @example
    * Gold
@@ -124,7 +125,7 @@ export class ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachment
   geographicSpanId?: string;
   /**
    * @remarks
-   * The instance ID of the peer transit router, which is used to forward traffic and manage routing.
+   * The peer transit router instance ID. The transit router is used to forward routing traffic.
    * 
    * @example
    * tr-m5eq27g6bndum7e88****
@@ -158,10 +159,10 @@ export class ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachment
    * @remarks
    * The type of the resource that is associated with the connection. Valid values:
    * 
-   * - **VPC**: virtual private cloud (VPC).
+   * - **VPC**: Virtual private cloud (VPC).
    * - **CCN**: Cloud Connect Network (CCN).
-   * - **VBR**: virtual border router (VBR).
-   * - **TR**: transit router.
+   * - **VBR**: Virtual border router (VBR).
+   * - **TR**: Transit router.
    * 
    * @example
    * TR
@@ -211,7 +212,7 @@ export class ListTransitRouterPeerAttachmentsResponseBodyTransitRouterAttachment
   transitRouterAttachmentName?: string;
   /**
    * @remarks
-   * The instance ID of the Enterprise Edition transit router, which is used to forward traffic and manage routing.
+   * The Enterprise Edition transit router instance ID. The transit router is used to forward routing traffic.
    * 
    * @example
    * tr-bp1su1ytdxtataupl****

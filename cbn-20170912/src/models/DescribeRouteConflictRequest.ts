@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeRouteConflictRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance ID of the network instance to query.
+   * The ID of the network instance to query.
    * 
    * This parameter is required.
    * 
@@ -27,7 +27,7 @@ export class DescribeRouteConflictRequest extends $dara.Model {
   childInstanceRegionId?: string;
   /**
    * @remarks
-   * The route table ID of the network instance to query.
+   * The ID of the route table of the network instance to query.
    * 
    * This parameter is required.
    * 
@@ -39,11 +39,11 @@ export class DescribeRouteConflictRequest extends $dara.Model {
    * @remarks
    * The type of the network instance. Valid values:
    * 
-   * - **VPC**: VPC.
+   * - **VPC**: virtual private cloud (VPC).
    * 
-   * - **VBR**: VBR.
+   * - **VBR**: virtual border router (VBR).
    * 
-   * - **CCN**: Cloud Connect Network.
+   * - **CCN**: Cloud Connect Network (CCN).
    * 
    * This parameter is required.
    * 
@@ -71,7 +71,7 @@ export class DescribeRouteConflictRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return per page in a paged query. This parameter is used for paging. Default value: **10**. Valid values: **1** to **50**.
+   * The number of entries to return on each page. Default value: **10**. Valid values: **1** to **50**.
    * 
    * @example
    * 10

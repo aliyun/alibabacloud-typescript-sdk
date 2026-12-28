@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeChildInstanceRegionsRequest extends $dara.Model {
   /**
    * @remarks
-   * The supported language. Valid values: Chinese: zh-CN (default) English: en-US Japanese: ja.
+   * The supported language. Valid values: zh-CN (Chinese, default), en-US (English), and ja (Japanese).
    * 
    * @example
    * zh-CN
@@ -17,7 +17,7 @@ export class DescribeChildInstanceRegionsRequest extends $dara.Model {
    * @remarks
    * The type of the network instance. Valid values:
    * 
-   * - **VPC**: virtual private cloud (VPC) instance.
+   * - **VPC**: VPC-connected instance.
    * 
    * - **VBR**: virtual border router (VBR) instance.
    * 

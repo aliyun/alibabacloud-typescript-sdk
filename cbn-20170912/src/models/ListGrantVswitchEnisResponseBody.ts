@@ -32,7 +32,7 @@ export class ListGrantVSwitchEnisResponseBodyGrantVSwitchEnis extends $dara.Mode
    * The primary private IP IPv4 address of the elastic network interfaces (ENIs). This is the network interface controller (NIC) primary private IP address.
    * 
    * @example
-   * ``192.168.**.**``
+   * `192.168.**.**`
    */
   primaryIpAddress?: string;
   /**

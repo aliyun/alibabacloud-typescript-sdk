@@ -45,10 +45,10 @@ export class ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments
 export class ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the Enterprise Edition forward routing automatically publishes route entries to the VBR instance. Valid values:
+   * Specifies whether the Enterprise Edition transit router used for forward and routing will automatically publish route entry to the VBR instance. Valid values:
    * 
-   * - **false**: The Enterprise Edition forward routing does not automatically publish route entries to the VBR instance.
-   * - **true**: The Enterprise Edition forward routing automatically publishes route entries to the VBR instance.
+   * - **false**: No.
+   * - **true**: Yes.
    * 
    * @example
    * false
@@ -56,7 +56,7 @@ export class ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments
   autoPublishRouteEnabled?: boolean;
   /**
    * @remarks
-   * The CEN instance ID.
+   * The Cloud Enterprise Network (CEN) instance ID.
    * 
    * @example
    * cen-j3jzhw1zpau2km****
@@ -66,7 +66,7 @@ export class ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments
    * @remarks
    * The time when the VBR connection was created.
    * 
-   * The time is displayed in the ISO 8601 standard in UTC. Format: YYYY-MM-DDThh:mmZ.
+   * The time follows the ISO 8601 standard in the YYYY-MM-DDThh:mmZ format. The time is displayed in UTC.
    * 
    * @example
    * 2021-06-15T15:20Z
@@ -74,15 +74,18 @@ export class ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments
   creationTime?: string;
   /**
    * @remarks
-   * The cloud service that manages the VBR connection. This parameter is returned only when the VBR connection is managed by a cloud service. The standard code of the cloud service is returned. If the VBR connection is managed by you, this parameter is not returned.
+   * The cloud service that manages the VBR connection. This parameter is returned and set to the standard code of the cloud service only when the VBR connection is managed by a cloud service. If you manage the VBR connection yourself, this parameter is not returned.
+   * 
+   * @example
+   * tr
    */
   managedService?: string;
   /**
    * @remarks
    * The payer of the network instance. Valid values:
    * 
-   * - **PayByCenOwner**: The connection fee and data processing fee of the VBR instance are paid by the account to which the transit router instance belongs.
-   * - **PayByResourceOwner**: The connection fee and data processing fee of the VBR instance are paid by the account to which the VBR instance belongs.
+   * - **PayByCenOwner**: The connection fee and data transfer fee of the VBR instance are paid by the account to which the transit router instance belongs.
+   * - **PayByResourceOwner**: The connection fee and data transfer fee of the VBR instance are paid by the account to which the VBR instance belongs.
    * 
    * @example
    * PayByCenOwner
@@ -90,9 +93,7 @@ export class ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments
   orderType?: string;
   /**
    * @remarks
-   * The type of resource to which the connection belongs.
-   * 
-   * The value is **VBR**, which indicates a virtual border router instance.
+   * The resource type of the connection. Only **VBR** is returned, which indicates a virtual border router instance.
    * 
    * @example
    * VBR
@@ -102,9 +103,9 @@ export class ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments
    * @remarks
    * The status of the VBR connection. Valid values:
    * 
-   * - **Attached**: The VBR connection is attached.
-   * - **Attaching**: The VBR connection is being attached.
-   * - **Detaching**: The VBR connection is being detached.
+   * - **Attached**: The VBR is attached.
+   * - **Attaching**: The VBR is being attached.
+   * - **Detaching**: The VBR is being detached.
    * 
    * @example
    * Attached
@@ -141,7 +142,7 @@ export class ListTransitRouterVbrAttachmentsResponseBodyTransitRouterAttachments
   transitRouterAttachmentName?: string;
   /**
    * @remarks
-   * The Enterprise Edition forward routing instance ID.
+   * The Enterprise Edition transit router instance ID used for forward and routing.
    * 
    * @example
    * tr-bp1su1ytdxtataupl****
@@ -234,10 +235,10 @@ export class ListTransitRouterVbrAttachmentsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that determines the start point of the query. Valid values:
+   * The token that is used to retrieve the next page of results. Valid values:
    * 
-   * - If this is the first query or no subsequent query is to be sent, you do not need to specify this parameter.
-   * - If a subsequent query is to be sent, set the value to the NextToken value returned by the previous API call.
+   * - If this is your first request or no subsequent request is required, you do not need to specify this parameter.
+   * - If a subsequent request is required, set the value to the NextToken value returned from the previous API call.
    * 
    * @example
    * dd20****
@@ -253,7 +254,7 @@ export class ListTransitRouterVbrAttachmentsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 1

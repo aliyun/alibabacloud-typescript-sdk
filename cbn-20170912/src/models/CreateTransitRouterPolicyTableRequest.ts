@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class CreateTransitRouterPolicyTableRequestTag extends $dara.Model {
   /**
+   * @remarks
+   * The tag key.
+   * 
    * @example
    * tagtest
    */
   key?: string;
   /**
+   * @remarks
+   * The tag value.
+   * 
    * @example
    * tagtest
    */
@@ -41,9 +47,9 @@ export class CreateTransitRouterPolicyTableRequest extends $dara.Model {
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
-   * You can generate the parameter value on your client to ensure that the value is unique among different requests. The client token can contain only ASCII characters.
+   * You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
    * 
-   * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
+   * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is different.
    * 
    * @example
    * 02fb3da4-130e-11e9-8e44-001****
@@ -59,10 +65,10 @@ export class CreateTransitRouterPolicyTableRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to perform a dry run on the creation request, including permission and instance status checks. Valid values:
+   * Specifies whether to perform a dry run on the creation request. The dry run includes permission and instance status checks. Valid values:
    * 
-   * - **false** (default): sends a normal request. The system performs a check and creates the policy route table if the check passes.
-   * - **true**: sends a dry run request. The system only performs a check and does not create the policy route table. Check items include whether required parameters are specified and whether the request format is valid. If the check fails, the corresponding error is returned. If the check passes, the corresponding request ID is returned.
+   * - **false** (default): sends a regular request and performs only a check. If the request passes the check, the policy route table is created.
+   * - **true**: sends a dry run request and performs only a check without creating the policy route table. The system checks whether required parameters are specified and validates the request format. If the request fails the check, an error is returned. If the request passes the check, the request ID is returned.
    * 
    * @example
    * false
@@ -78,7 +84,7 @@ export class CreateTransitRouterPolicyTableRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The list of tags bound to the policy route table.
+   * The list of tags that are added to the policy route table.
    */
   tag?: CreateTransitRouterPolicyTableRequestTag[];
   /**

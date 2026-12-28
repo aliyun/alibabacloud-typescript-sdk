@@ -10,7 +10,7 @@ export class DescribeCensRequestFilter extends $dara.Model {
    * - **CenId**: the instance ID of the CEN.
    * - **Name**: the name of the CEN instance.
    * 
-   * By default, multiple filter conditions have an **AND** relationship. A CEN instance is matched only when it meets all the filter conditions.
+   * By default, multiple filter conditions are connected by the **AND** operator. A CEN instance is matched only when it meets all the filter conditions.
    * 
    * You can specify up to 5 filter conditions at a time.
    * 
@@ -22,12 +22,12 @@ export class DescribeCensRequestFilter extends $dara.Model {
    * @remarks
    * The value of the filter condition.
    * 
-   * Specify the filter value based on the **Key**. You can specify multiple filter values for a single **Key**. Multiple filter values have an **OR** relationship. A CEN instance is matched if it meets any of the filter values.
+   * Specify the filter value based on the **Key**. You can specify multiple filter values for a single **Key**. Multiple filter values are connected by the **OR** operator. A CEN instance is matched when it meets any of the filter values.
    * 
-   * You can specify up to 5 filter values for a single filter condition.
+   * You can specify up to 5 filter values for each filter condition.
    * 
    * @example
-   * cen-0xyeagctz5sfg9****
+   * ["cen-44m0p68spvlrqq****"]
    */
   value?: string[];
   static names(): { [key: string]: string } {
@@ -73,7 +73,7 @@ export class DescribeCensRequestTag extends $dara.Model {
    * @remarks
    * The tag value of the resource.
    * 
-   * The tag value can be an empty string or a string up to 128 characters in length. It cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+   * The tag value can be an empty string or a string of up to 128 characters. It cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
    * 
@@ -116,7 +116,7 @@ export class DescribeCensRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The number of the page to return. Default value: **1**.
+   * The page number. Default value: **1**.
    * 
    * @example
    * 1
@@ -124,7 +124,7 @@ export class DescribeCensRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries to return per page during paging in a paged query. Valid values: **1** to **50**. Default value: **10**.
+   * The number of entries to return on each page in a paging query. Valid values: **1** to **50**. Default value: **10**.
    * 
    * @example
    * 10

@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class CreateTransitRouterVpnAttachmentRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the resource.
+   * The tag key.
    * 
-   * Once specified, the tag key cannot be an empty string. The tag key can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+   * The tag key cannot be an empty string. It can be up to 64 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
    * You can specify up to 20 tag keys at a time.
    * 
@@ -17,11 +17,11 @@ export class CreateTransitRouterVpnAttachmentRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value of the resource.
+   * The tag value.
    * 
-   * Once specified, the tag value cannot be empty. The tag value can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
+   * The tag value cannot be empty. It can be up to 128 characters in length, and cannot start with aliyun or acs:. It cannot contain http:// or https://.
    * 
-   * Each tag key corresponds to one tag value. You can specify up to 20 tag values at a time.
+   * Each tag key corresponds to a tag value. You can specify up to 20 tag values at a time.
    * 
    * @example
    * TagValue
@@ -85,10 +85,10 @@ export class CreateTransitRouterVpnAttachmentRequestZone extends $dara.Model {
 export class CreateTransitRouterVpnAttachmentRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to allow the transit router instance to automatically publish route entries to the IPsec connection. Valid values:
+   * Specifies whether to allow the transit router instance to automatically publish a route entry to the IPsec connection. The transit router is used to forward traffic and perform routing. Valid values:
    * 
-   * - **true** (default): allowed.
-   * - **false**: not allowed.
+   * - **true** (default): yes.
+   * - **false**: no.
    * 
    * @example
    * true
@@ -106,7 +106,7 @@ export class CreateTransitRouterVpnAttachmentRequest extends $dara.Model {
    * @remarks
    * The billing method.
    * 
-   * Set the value to **POSTPAY** (default), which specifies the pay-as-you-go billable method based on usage.
+   * Valid value: **POSTPAY** (default), which indicates that you are charged based on usage.
    * 
    * @example
    * POSTPAY
@@ -116,9 +116,9 @@ export class CreateTransitRouterVpnAttachmentRequest extends $dara.Model {
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
-   * You can use the client to generate the token, but you must make sure that the token is unique among different requests. The client token can contain only ASCII characters.
+   * You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
    * 
-   * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** may be different for each API request.
+   * > If you do not specify this parameter, the system automatically uses the **RequestId** of the API request as the **ClientToken**. The **RequestId** of each API request is unique.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-42665544****
@@ -126,9 +126,9 @@ export class CreateTransitRouterVpnAttachmentRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform a dry run. Valid values:
-   * - **true**: performs a dry run. The system checks the required parameters, request syntax, and limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the `DryRunOperation` error code is returned.
-   * - **false** (default): performs a dry run and sends the request. If the request passes the dry run, the VPN connection is created.
+   * Specifies whether to only precheck the request. Valid values:
+   * - **true**: prechecks the request without creating the VPN connection. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the `DryRunOperation` error code is returned.
+   * - **false** (default): sends the request. If the request passes the precheck, the VPN connection is created.
    * 
    * @example
    * false
@@ -138,7 +138,7 @@ export class CreateTransitRouterVpnAttachmentRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID of the transit router instance.
+   * The region ID of the transit router.
    * 
    * You can call the [DescribeChildInstanceRegions](https://help.aliyun.com/document_detail/132080.html) operation to query region IDs.
    * 
@@ -150,7 +150,7 @@ export class CreateTransitRouterVpnAttachmentRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The tag information list.
+   * The tags.
    * 
    * You can specify up to 20 tags at a time.
    */
@@ -159,7 +159,7 @@ export class CreateTransitRouterVpnAttachmentRequest extends $dara.Model {
    * @remarks
    * The description of the VPN connection.
    * 
-   * The description can be empty or 1 to 256 characters in length, and cannot start with http:// or https://.
+   * The description must be 1 to 256 characters in length, and cannot start with http:// or https://. It can be left empty.
    * 
    * @example
    * desctest
@@ -169,7 +169,7 @@ export class CreateTransitRouterVpnAttachmentRequest extends $dara.Model {
    * @remarks
    * The name of the VPN connection.
    * 
-   * The name can be empty or 1 to 128 characters in length, and cannot start with http:// or https://.
+   * The name must be 1 to 128 characters in length, and cannot start with http:// or https://. It can be left empty.
    * 
    * @example
    * nametest
@@ -177,7 +177,7 @@ export class CreateTransitRouterVpnAttachmentRequest extends $dara.Model {
   transitRouterAttachmentName?: string;
   /**
    * @remarks
-   * The transit router instance ID.
+   * The ID of the transit router instance. The transit router is used to forward traffic and perform routing.
    * 
    * @example
    * tr-p0wm740vjnbaprv0m****
@@ -195,10 +195,10 @@ export class CreateTransitRouterVpnAttachmentRequest extends $dara.Model {
   vpnId?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the Alibaba Cloud account to which the IPsec connection belongs.
+   * The ID of the Alibaba Cloud account to which the IPsec connection belongs.
    * 
-   * - If you do not specify this parameter, the Alibaba Cloud account ID of the current logon account is used by default.
-   * - This parameter is required if you want to connect to an IPsec connection that belongs to a different account.
+   * - If you do not specify this parameter, the current logon Alibaba Cloud account ID is used by default.
+   * - This parameter is required if you want to connect to an IPsec connection that belongs to a different Alibaba Cloud account.
    * 
    * @example
    * 1210123456123456
@@ -206,11 +206,11 @@ export class CreateTransitRouterVpnAttachmentRequest extends $dara.Model {
   vpnOwnerId?: number;
   /**
    * @remarks
-   * The zone ID in the current region.
+   * The zone ID of the current region.
    * 
-   * The system creates resources in the zone that you specify.
+   * The system creates resources in the specified zone.
    * 
-   * > If the bindeded IPsec connection uses the dual-tunnel mode, leave this parameter empty.
+   * > If the associated IPsec connection uses the dual-tunnel mode, leave this parameter empty.
    */
   zone?: CreateTransitRouterVpnAttachmentRequestZone[];
   static names(): { [key: string]: string } {

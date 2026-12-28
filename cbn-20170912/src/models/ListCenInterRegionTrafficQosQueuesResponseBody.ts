@@ -7,7 +7,7 @@ export class ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues exte
    * @remarks
    * The inter-region bandwidth allocated to the current queue when the bandwidth guarantee type is set to absolute value mode.
    * 
-   * For example, a value of **1** indicates that traffic packets matching the current queue can use up to 1 Mbit/s of inter-region bandwidth.
+   * For example, **1** indicates that traffic packets that match the current queue can use at most 1 Mbit/s of the inter-region bandwidth.
    * 
    * @example
    * 1
@@ -20,7 +20,7 @@ export class ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues exte
   dscps?: number[];
   /**
    * @remarks
-   * The actual effective bandwidth value of the current queue.
+   * The actual effective bandwidth of the current queue.
    * 
    * @example
    * 1.35
@@ -28,9 +28,9 @@ export class ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues exte
   effectiveBandwidth?: string;
   /**
    * @remarks
-   * The percentage of inter-region bandwidth that the current queue can use when the bandwidth guarantee type is set to percentage mode.
+   * The percentage of the inter-region bandwidth that can be used by the current queue when the bandwidth guarantee type is set to percentage mode.
    * 
-   * For example, a value of **1** indicates that traffic packets matching the current queue can use up to 1% of the inter-region bandwidth.
+   * For example, **1** indicates that traffic packets that match the current queue can use at most 1% of the inter-region bandwidth.
    * 
    * @example
    * 1
@@ -90,7 +90,7 @@ export class ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues exte
   transitRouterAttachmentId?: string;
   /**
    * @remarks
-   * The ID of the transit router instance.
+   * The ID of the transit router instance used for forward routing.
    * 
    * @example
    * tr-p0wwagjv6fvxt4b7y****
@@ -143,10 +143,10 @@ export class ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues exte
 export class ListCenInterRegionTrafficQosQueuesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The token that determines the start point of the next query. Valid values:
+   * The token for the next query. Valid values:
    * 
-   * - If **NextToken** is empty, no next query exists.
-   * - If a value is returned for **NextToken**, the value indicates the token that is used for the next query.
+   * - If **NextToken** is empty, no next query is available.
+   * - If **NextToken** returns a value, the value is the token used for the next query.
    * 
    * @example
    * 0151fa6aa1ed****
@@ -154,7 +154,7 @@ export class ListCenInterRegionTrafficQosQueuesResponseBody extends $dara.Model 
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 1D1E15D2-416D-54F3-BDD9-BC27DE4C6352
@@ -162,7 +162,7 @@ export class ListCenInterRegionTrafficQosQueuesResponseBody extends $dara.Model 
   requestId?: string;
   /**
    * @remarks
-   * The queue information of the traffic scheduling policy.
+   * The queues of the traffic scheduling policy.
    */
   trafficQosQueues?: ListCenInterRegionTrafficQosQueuesResponseBodyTrafficQosQueues[];
   static names(): { [key: string]: string } {

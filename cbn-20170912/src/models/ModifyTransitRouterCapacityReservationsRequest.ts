@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyTransitRouterCapacityReservationsRequestDeploymentSets extends $dara.Model {
   /**
    * @remarks
-   * The ID of the deployment set instance used.
+   * The deployment set instance ID used.
    * 
    * @example
    * ds-badxcs*****
@@ -15,7 +15,7 @@ export class ModifyTransitRouterCapacityReservationsRequestDeploymentSets extend
    * @remarks
    * The zone for which to modify the deployment set of the capacity reservation.
    * 
-   * - To cancel the deployment set, specify the zone and leave the deployment set ID empty.
+   * - To remove the deployment set, specify the zone and leave the deployment set ID empty.
    * 
    * @example
    * cn-shanghai-b
@@ -77,12 +77,12 @@ export class ModifyTransitRouterCapacityReservationsRequestMinimumTransitRouterC
 export class ModifyTransitRouterCapacityReservationsRequestMinimumTransitRouterCapacities extends $dara.Model {
   /**
    * @remarks
-   * The reserved capacity for the specified zone.
+   * The reserved capacity information for the specified zone.
    */
   dataProcessGbps?: ModifyTransitRouterCapacityReservationsRequestMinimumTransitRouterCapacitiesDataProcessGbps;
   /**
    * @remarks
-   * The ID of the zone.
+   * The zone ID for the capacity reservation.
    * 
    * @example
    * cn-shanghai-l
@@ -149,9 +149,9 @@ export class ModifyTransitRouterCapacityReservationsRequest extends $dara.Model 
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
-   * You can generate the token on your client to ensure that the token is unique across different requests. The client token only supports ASCII characters.
+   * You can generate the token value on your client and ensure that the value is unique across different requests. The client token can contain only ASCII characters.
    * 
-   * > If you do not specify this parameter, the system automatically uses the request ID of the API request as the client token. The request ID may be different for each API request.
+   * > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request may be different.
    * 
    * @example
    * 02fb3da4-130e-11e9-8e44-001****
@@ -159,22 +159,22 @@ export class ModifyTransitRouterCapacityReservationsRequest extends $dara.Model 
   clientToken?: string;
   /**
    * @remarks
-   * The deployment set information for the capacity reservation.
+   * The deployment sets specified for the capacity reservation.
    */
   deploymentSets?: ModifyTransitRouterCapacityReservationsRequestDeploymentSets[];
   /**
    * @remarks
-   * The reserved capacity for each zone in the capacity reservation.
+   * The reserved capacity information for each zone.
    */
   minimumTransitRouterCapacities?: ModifyTransitRouterCapacityReservationsRequestMinimumTransitRouterCapacities[];
   /**
    * @remarks
-   * Cancels capacity reservations.
+   * The capacity reservations to be canceled.
    */
   resetCapacityReservations?: ModifyTransitRouterCapacityReservationsRequestResetCapacityReservations[];
   /**
    * @remarks
-   * The ID of the transit router instance for forward routing.
+   * The transit router instance ID.
    * 
    * This parameter is required.
    * 

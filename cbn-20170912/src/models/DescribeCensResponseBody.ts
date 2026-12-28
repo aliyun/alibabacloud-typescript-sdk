@@ -166,7 +166,7 @@ export class DescribeCensResponseBody extends $dara.Model {
   cens?: DescribeCensResponseBodyCens;
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number.
    * 
    * @example
    * 1
@@ -174,7 +174,7 @@ export class DescribeCensResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page during paging in a paged query.
+   * The number of entries returned per page in a paging query.
    * 
    * @example
    * 10

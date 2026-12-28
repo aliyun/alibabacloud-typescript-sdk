@@ -56,7 +56,7 @@ export class ListGrantVSwitchEnisRequest extends $dara.Model {
    * The primary private IP IPv4 address of the elastic network interfaces (ENIs). You can use this parameter to filter network interface controllers (NICs) by primary private IP address.
    * 
    * @example
-   * ``192.168.**.**``
+   * `192.168.**.**`
    */
   primaryIpAddress?: string;
   resourceOwnerAccount?: string;

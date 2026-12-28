@@ -5,7 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class TagResourcesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The tag key. You can specify multiple tag keys. Valid values of **N**: **1** to **20**. The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * The tag key.
+   * 
+   * You can specify multiple tag keys. Valid values of **N**: **1** to **20**.
+   * 
+   * The tag key can be up to 64 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * TagKey
@@ -13,7 +17,11 @@ export class TagResourcesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. Each tag key corresponds to a tag value. Valid values of **N**: **1** to **20**. The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * The tag value.
+   * 
+   * Each tag key corresponds to a tag value. Valid values of **N**: **1** to **20**.
+   * 
+   * The tag value can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * TagValue
@@ -47,7 +55,9 @@ export class TagResourcesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID of the resource. This parameter is not required when the resource type is Cen or BandwidthPackage, but is required for other resource types.
+   * The region ID of the resource.
+   * 
+   * This parameter is not required when the resource type is Cen or BandwidthPackage. It is required for all other resource types.
    * 
    * @example
    * cn-hangzhou
@@ -60,7 +70,7 @@ export class TagResourcesRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * cen-7qthudw0ll6jmc****
+   * ["cen-pfa6ugf3xl0qsd****"]
    */
   resourceId?: string[];
   resourceOwnerAccount?: string;
@@ -69,25 +79,25 @@ export class TagResourcesRequest extends $dara.Model {
    * @remarks
    * The resource type. Valid values:
    * 
-   * **Cen**: CEN instance.
+   * **Cen**: CEN instance
    * 
-   * **BandwidthPackage**: bandwidth plan instance.
+   * **BandwidthPackage**: bandwidth plan instance
    * 
-   * **TransitRouter**: transit router instance.
+   * **TransitRouter**: transit router instance
    * 
-   * **TransitRouterVpcAttachment**: VPC connection instance.
+   * **TransitRouterVpcAttachment**: VPC connection instance
    * 
-   * **TransitRouterVbrAttachment**: VBR connection instance.
+   * **TransitRouterVbrAttachment**: VBR connection instance
    * 
-   * **TransitRouterPeerAttachment**: cross-region connection instance.
+   * **TransitRouterPeerAttachment**: inter-region connection instance
    * 
-   * **TransitRouterVpnAttachment**: VPN connection instance.
+   * **TransitRouterVpnAttachment**: VPN connection instance
    * 
-   * **TransitRouterRouteTable**: route table instance.
+   * **TransitRouterRouteTable**: route table instance
    * 
-   * **Flowlog**: flow log instance.
+   * **Flowlog**: flow log instance
    * 
-   * **TransitRouterMulticastDomain**: multicast domain instance.
+   * **TransitRouterMulticastDomain**: multicast domain instance
    * 
    * This parameter is required.
    * 

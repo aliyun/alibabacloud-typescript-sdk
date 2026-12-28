@@ -21,7 +21,7 @@ export class DescribeTransitRouterPolicyTableAssociationsResponseBodyAssociation
   attachmentId?: string;
   /**
    * @remarks
-   * The policy routing table instance ID.
+   * The instance ID of the policy route table.
    * 
    * @example
    * ptbl-123adfzcx
@@ -69,12 +69,12 @@ export class DescribeTransitRouterPolicyTableAssociationsResponseBodyAssociation
 export class DescribeTransitRouterPolicyTableAssociationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The associate relationships between the policy routing table and network connectivity instances.
+   * The associate relationships between the policy route table and network connectivity instances.
    */
   associations?: DescribeTransitRouterPolicyTableAssociationsResponseBodyAssociations[];
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries returned per page in a paged query.
    * 
    * @example
    * 20
@@ -82,7 +82,7 @@ export class DescribeTransitRouterPolicyTableAssociationsResponseBody extends $d
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query.
+   * The token for the next query in a paged query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****

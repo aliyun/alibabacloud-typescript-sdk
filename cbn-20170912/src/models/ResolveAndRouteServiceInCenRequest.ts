@@ -10,12 +10,12 @@ export class ResolveAndRouteServiceInCenRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * cn-hangzhou
+   * ["cn-hangzhou"]
    */
   accessRegionIds?: string[];
   /**
    * @remarks
-   * The instance ID of the CEN.
+   * The instance ID of the Cloud Enterprise Network (CEN).
    * 
    * This parameter is required.
    * 
