@@ -2,8 +2,6 @@
 import * as $dara from '@darabonba/typescript';
 
 
-/**
- */
 export class CreateCommandRequestToolExamples extends $dara.Model {
   parameters?: { [key: string]: string };
   /**

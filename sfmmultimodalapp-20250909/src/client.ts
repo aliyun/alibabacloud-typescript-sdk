@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import GatewayClient from '@alicloud/gateway-pop';
 import OpenApi from '@alicloud/openapi-core';
 import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 
@@ -11,6 +12,9 @@ export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    this._productId = "SfmMultiModalApp";
+    let gatewayClient = new GatewayClient();
+    this._spi = gatewayClient;
     this._endpointRule = "";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("sfmmultimodalapp", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
@@ -27,6 +31,66 @@ export default class Client extends OpenApi {
     }
 
     return OpenApiUtil.getEndpointRules(productId, regionId, endpointRule, network, suffix);
+  }
+
+  /**
+   * 创建端到端应用
+   * 
+   * @param tmpReq - CreateAudioAppRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateAudioAppResponse
+   */
+  async createAudioAppWithOptions(tmpReq: $_model.CreateAudioAppRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAudioAppResponse> {
+    tmpReq.validate();
+    let request = new $_model.CreateAudioAppShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.modelConfig)) {
+      request.modelConfigShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.modelConfig, "ModelConfig", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.appName)) {
+      query["AppName"] = request.appName;
+    }
+
+    if (!$dara.isNull(request.modelConfigShrink)) {
+      query["ModelConfig"] = request.modelConfigShrink;
+    }
+
+    if (!$dara.isNull(request.prompt)) {
+      query["Prompt"] = request.prompt;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["WorkspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateAudioApp",
+      version: "2025-09-09",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateAudioAppResponse>(await this.callApi(params, req, runtime), new $_model.CreateAudioAppResponse({}));
+  }
+
+  /**
+   * 创建端到端应用
+   * 
+   * @param request - CreateAudioAppRequest
+   * @returns CreateAudioAppResponse
+   */
+  async createAudioApp(request: $_model.CreateAudioAppRequest): Promise<$_model.CreateAudioAppResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.createAudioAppWithOptions(request, runtime);
   }
 
   /**
@@ -669,6 +733,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["WorkspaceId"] = request.workspaceId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -1621,6 +1689,70 @@ export default class Client extends OpenApi {
   async queryUserProfile(request: $_model.QueryUserProfileRequest): Promise<$_model.QueryUserProfileResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.queryUserProfileWithOptions(request, runtime);
+  }
+
+  /**
+   * 更新端到端应用和绑定信息
+   * 
+   * @param tmpReq - UpdateAudioAppAndBindingRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateAudioAppAndBindingResponse
+   */
+  async updateAudioAppAndBindingWithOptions(tmpReq: $_model.UpdateAudioAppAndBindingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAudioAppAndBindingResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateAudioAppAndBindingShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.modelConfig)) {
+      request.modelConfigShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.modelConfig, "ModelConfig", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.appId)) {
+      query["AppId"] = request.appId;
+    }
+
+    if (!$dara.isNull(request.appName)) {
+      query["AppName"] = request.appName;
+    }
+
+    if (!$dara.isNull(request.modelConfigShrink)) {
+      query["ModelConfig"] = request.modelConfigShrink;
+    }
+
+    if (!$dara.isNull(request.prompt)) {
+      query["Prompt"] = request.prompt;
+    }
+
+    if (!$dara.isNull(request.workspaceId)) {
+      query["WorkspaceId"] = request.workspaceId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateAudioAppAndBinding",
+      version: "2025-09-09",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateAudioAppAndBindingResponse>(await this.callApi(params, req, runtime), new $_model.UpdateAudioAppAndBindingResponse({}));
+  }
+
+  /**
+   * 更新端到端应用和绑定信息
+   * 
+   * @param request - UpdateAudioAppAndBindingRequest
+   * @returns UpdateAudioAppAndBindingResponse
+   */
+  async updateAudioAppAndBinding(request: $_model.UpdateAudioAppAndBindingRequest): Promise<$_model.UpdateAudioAppAndBindingResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateAudioAppAndBindingWithOptions(request, runtime);
   }
 
   /**

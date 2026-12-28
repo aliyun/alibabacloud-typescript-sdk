@@ -1,5 +1,6 @@
 // This file is auto-generated, don't edit it
 import * as $dara from '@darabonba/typescript';
+import { ModelConfigFunctionCallingFunctionParametersPropertiesValue } from "./ModelConfigFunctionCallingFunctionParametersPropertiesValue";
 
 
 export class DescribeMmAppResponseBodyAppConfig extends $dara.Model {
@@ -236,45 +237,297 @@ export class DescribeMmAppResponseBodyConversationConfig extends $dara.Model {
   }
 }
 
-export class DescribeMmAppResponseBodyModelConfig extends $dara.Model {
-  /**
-   * @example
-   * 5
-   */
-  historyLimit?: number;
-  /**
-   * @example
-   * MMH
-   */
-  modelType?: string;
-  openMemory?: boolean;
-  openWebSearch?: boolean;
-  /**
-   * @example
-   * xxxx
-   */
-  textModal?: string;
+export class DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters extends $dara.Model {
+  properties?: { [key: string]: ModelConfigFunctionCallingFunctionParametersPropertiesValue };
+  required?: string[];
+  type?: string;
   static names(): { [key: string]: string } {
     return {
-      historyLimit: 'HistoryLimit',
-      modelType: 'ModelType',
-      openMemory: 'OpenMemory',
-      openWebSearch: 'OpenWebSearch',
-      textModal: 'TextModal',
+      properties: 'Properties',
+      required: 'Required',
+      type: 'Type',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
-      historyLimit: 'number',
-      modelType: 'string',
-      openMemory: 'boolean',
-      openWebSearch: 'boolean',
-      textModal: 'string',
+      properties: { 'type': 'map', 'keyType': 'string', 'valueType': ModelConfigFunctionCallingFunctionParametersPropertiesValue },
+      required: { 'type': 'array', 'itemType': 'string' },
+      type: 'string',
     };
   }
 
   validate() {
+    if(this.properties) {
+      $dara.Model.validateMap(this.properties);
+    }
+    if(Array.isArray(this.required)) {
+      $dara.Model.validateArray(this.required);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeMmAppResponseBodyModelConfigFunctionCallingFunction extends $dara.Model {
+  description?: string;
+  name?: string;
+  parameters?: DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters;
+  static names(): { [key: string]: string } {
+    return {
+      description: 'Description',
+      name: 'Name',
+      parameters: 'Parameters',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      description: 'string',
+      name: 'string',
+      parameters: DescribeMmAppResponseBodyModelConfigFunctionCallingFunctionParameters,
+    };
+  }
+
+  validate() {
+    if(this.parameters && typeof (this.parameters as any).validate === 'function') {
+      (this.parameters as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeMmAppResponseBodyModelConfigFunctionCalling extends $dara.Model {
+  function?: DescribeMmAppResponseBodyModelConfigFunctionCallingFunction;
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      function: 'Function',
+      type: 'Type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      function: DescribeMmAppResponseBodyModelConfigFunctionCallingFunction,
+      type: 'string',
+    };
+  }
+
+  validate() {
+    if(this.function && typeof (this.function as any).validate === 'function') {
+      (this.function as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeMmAppResponseBodyModelConfigMcpServers extends $dara.Model {
+  allowedTools?: string[];
+  authorization?: string;
+  headers?: { [key: string]: string };
+  serverLabel?: string;
+  serverUrl?: string;
+  static names(): { [key: string]: string } {
+    return {
+      allowedTools: 'AllowedTools',
+      authorization: 'Authorization',
+      headers: 'Headers',
+      serverLabel: 'ServerLabel',
+      serverUrl: 'ServerUrl',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      allowedTools: { 'type': 'array', 'itemType': 'string' },
+      authorization: 'string',
+      headers: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      serverLabel: 'string',
+      serverUrl: 'string',
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.allowedTools)) {
+      $dara.Model.validateArray(this.allowedTools);
+    }
+    if(this.headers) {
+      $dara.Model.validateMap(this.headers);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeMmAppResponseBodyModelConfigUserPromptParams extends $dara.Model {
+  defaultValue?: string;
+  description?: string;
+  name?: string;
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      defaultValue: 'DefaultValue',
+      description: 'Description',
+      name: 'Name',
+      type: 'Type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      defaultValue: 'string',
+      description: 'string',
+      name: 'string',
+      type: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeMmAppResponseBodyModelConfigUserQueryParams extends $dara.Model {
+  defaultValue?: string;
+  description?: string;
+  name?: string;
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      defaultValue: 'DefaultValue',
+      description: 'Description',
+      name: 'Name',
+      type: 'Type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      defaultValue: 'string',
+      description: 'string',
+      name: 'string',
+      type: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeMmAppResponseBodyModelConfig extends $dara.Model {
+  audioModel?: string;
+  enableIntentRecognize?: boolean;
+  enableTransition?: boolean;
+  functionCalling?: DescribeMmAppResponseBodyModelConfigFunctionCalling[];
+  /**
+   * @example
+   * 5
+   */
+  historyLimit?: number;
+  intentOnlySwitch?: boolean;
+  language?: string;
+  mcpServers?: DescribeMmAppResponseBodyModelConfigMcpServers[];
+  /**
+   * @example
+   * MMH
+   */
+  modelType?: string;
+  openFunctionCalling?: boolean;
+  openMcp?: boolean;
+  openMemory?: boolean;
+  openWebSearch?: boolean;
+  searchModel?: string;
+  searchStrategy?: string;
+  /**
+   * @example
+   * xxxx
+   */
+  textModal?: string;
+  userPromptParams?: DescribeMmAppResponseBodyModelConfigUserPromptParams[];
+  userQueryParams?: DescribeMmAppResponseBodyModelConfigUserQueryParams[];
+  static names(): { [key: string]: string } {
+    return {
+      audioModel: 'AudioModel',
+      enableIntentRecognize: 'EnableIntentRecognize',
+      enableTransition: 'EnableTransition',
+      functionCalling: 'FunctionCalling',
+      historyLimit: 'HistoryLimit',
+      intentOnlySwitch: 'IntentOnlySwitch',
+      language: 'Language',
+      mcpServers: 'McpServers',
+      modelType: 'ModelType',
+      openFunctionCalling: 'OpenFunctionCalling',
+      openMcp: 'OpenMcp',
+      openMemory: 'OpenMemory',
+      openWebSearch: 'OpenWebSearch',
+      searchModel: 'SearchModel',
+      searchStrategy: 'SearchStrategy',
+      textModal: 'TextModal',
+      userPromptParams: 'UserPromptParams',
+      userQueryParams: 'UserQueryParams',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      audioModel: 'string',
+      enableIntentRecognize: 'boolean',
+      enableTransition: 'boolean',
+      functionCalling: { 'type': 'array', 'itemType': DescribeMmAppResponseBodyModelConfigFunctionCalling },
+      historyLimit: 'number',
+      intentOnlySwitch: 'boolean',
+      language: 'string',
+      mcpServers: { 'type': 'array', 'itemType': DescribeMmAppResponseBodyModelConfigMcpServers },
+      modelType: 'string',
+      openFunctionCalling: 'boolean',
+      openMcp: 'boolean',
+      openMemory: 'boolean',
+      openWebSearch: 'boolean',
+      searchModel: 'string',
+      searchStrategy: 'string',
+      textModal: 'string',
+      userPromptParams: { 'type': 'array', 'itemType': DescribeMmAppResponseBodyModelConfigUserPromptParams },
+      userQueryParams: { 'type': 'array', 'itemType': DescribeMmAppResponseBodyModelConfigUserQueryParams },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.functionCalling)) {
+      $dara.Model.validateArray(this.functionCalling);
+    }
+    if(Array.isArray(this.mcpServers)) {
+      $dara.Model.validateArray(this.mcpServers);
+    }
+    if(Array.isArray(this.userPromptParams)) {
+      $dara.Model.validateArray(this.userPromptParams);
+    }
+    if(Array.isArray(this.userQueryParams)) {
+      $dara.Model.validateArray(this.userQueryParams);
+    }
     super.validate();
   }
 

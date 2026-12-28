@@ -7,12 +7,18 @@ export class DevicePageRequest extends $dara.Model {
   deviceName?: string;
   pageNumber?: number;
   pageSize?: number;
+  /**
+   * @example
+   * llm-xxxx
+   */
+  workspaceId?: string;
   static names(): { [key: string]: string } {
     return {
       appId: 'AppId',
       deviceName: 'DeviceName',
       pageNumber: 'PageNumber',
       pageSize: 'PageSize',
+      workspaceId: 'WorkspaceId',
     };
   }
 
@@ -22,6 +28,7 @@ export class DevicePageRequest extends $dara.Model {
       deviceName: 'string',
       pageNumber: 'number',
       pageSize: 'number',
+      workspaceId: 'string',
     };
   }
 
