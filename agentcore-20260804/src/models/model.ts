@@ -198,6 +198,7 @@ export { CreateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules } from 
 export { CreateKnowledgeBaseRequestBodyChunkConfiguration } from './CreateKnowledgeBaseRequest';
 export { CreateKnowledgeBaseRequestBodyEncryption } from './CreateKnowledgeBaseRequest';
 export { CreateKnowledgeBaseRequestBodyMetadataSchema } from './CreateKnowledgeBaseRequest';
+export { CreateKnowledgeBaseRequestBodyMultimodalAudio } from './CreateKnowledgeBaseRequest';
 export { CreateKnowledgeBaseRequestBodyMultimodalImage } from './CreateKnowledgeBaseRequest';
 export { CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules } from './CreateKnowledgeBaseRequest';
 export { CreateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration } from './CreateKnowledgeBaseRequest';
@@ -211,6 +212,7 @@ export { CreateKnowledgeBaseResponseBodyDataChunkConfiguration } from './CreateK
 export { CreateKnowledgeBaseResponseBodyDataEncryption } from './CreateKnowledgeBaseResponseBody';
 export { CreateKnowledgeBaseResponseBodyDataLastError } from './CreateKnowledgeBaseResponseBody';
 export { CreateKnowledgeBaseResponseBodyDataMetadataSchema } from './CreateKnowledgeBaseResponseBody';
+export { CreateKnowledgeBaseResponseBodyDataMultimodalAudio } from './CreateKnowledgeBaseResponseBody';
 export { CreateKnowledgeBaseResponseBodyDataMultimodalImage } from './CreateKnowledgeBaseResponseBody';
 export { CreateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules } from './CreateKnowledgeBaseResponseBody';
 export { CreateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration } from './CreateKnowledgeBaseResponseBody';
@@ -316,6 +318,7 @@ export { CreateMcpRequestBodyDeploymentConfigParameterTransformConfiguration } f
 export { CreateMcpRequestBodyDeploymentConfigProxyConfiguration } from './CreateMcpRequest';
 export { CreateMcpRequestBodyDeploymentConfigRuntimeConfiguration } from './CreateMcpRequest';
 export { CreateMcpRequestBodyDeploymentConfig } from './CreateMcpRequest';
+export { CreateMcpRequestBodyHeaderPassthrough } from './CreateMcpRequest';
 export { CreateMcpRequestBodyVirtualConfigSourcesTools } from './CreateMcpRequest';
 export { CreateMcpRequestBodyVirtualConfigSources } from './CreateMcpRequest';
 export { CreateMcpRequestBodyVirtualConfig } from './CreateMcpRequest';
@@ -348,6 +351,7 @@ export { CreateMcpResponseBodyDataDeploymentConfigParameterTransformConfiguratio
 export { CreateMcpResponseBodyDataDeploymentConfigProxyConfiguration } from './CreateMcpResponseBody';
 export { CreateMcpResponseBodyDataDeploymentConfigRuntimeConfiguration } from './CreateMcpResponseBody';
 export { CreateMcpResponseBodyDataDeploymentConfig } from './CreateMcpResponseBody';
+export { CreateMcpResponseBodyDataHeaderPassthrough } from './CreateMcpResponseBody';
 export { CreateMcpResponseBodyDataMarketSource } from './CreateMcpResponseBody';
 export { CreateMcpResponseBodyDataOperationError } from './CreateMcpResponseBody';
 export { CreateMcpResponseBodyDataOperation } from './CreateMcpResponseBody';
@@ -437,6 +441,7 @@ export { DeleteAssetResponseBodyDataChunkConfiguration } from './DeleteAssetResp
 export { DeleteAssetResponseBodyDataLastError } from './DeleteAssetResponseBody';
 export { DeleteAssetResponseBodyDataMetadata } from './DeleteAssetResponseBody';
 export { DeleteAssetResponseBodyData } from './DeleteAssetResponseBody';
+export { DeleteCredentialResponseBodyDataResourceRefs } from './DeleteCredentialResponseBody';
 export { DeleteCredentialResponseBodyData } from './DeleteCredentialResponseBody';
 export { DeleteCustomAgentResponseBodyData } from './DeleteCustomAgentResponseBody';
 export { DeleteEventsRequestBodyScope } from './DeleteEventsRequest';
@@ -576,6 +581,7 @@ export { GetKnowledgeBaseResponseBodyDataChunkConfiguration } from './GetKnowled
 export { GetKnowledgeBaseResponseBodyDataEncryption } from './GetKnowledgeBaseResponseBody';
 export { GetKnowledgeBaseResponseBodyDataLastError } from './GetKnowledgeBaseResponseBody';
 export { GetKnowledgeBaseResponseBodyDataMetadataSchema } from './GetKnowledgeBaseResponseBody';
+export { GetKnowledgeBaseResponseBodyDataMultimodalAudio } from './GetKnowledgeBaseResponseBody';
 export { GetKnowledgeBaseResponseBodyDataMultimodalImage } from './GetKnowledgeBaseResponseBody';
 export { GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules } from './GetKnowledgeBaseResponseBody';
 export { GetKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration } from './GetKnowledgeBaseResponseBody';
@@ -648,6 +654,7 @@ export { GetMcpResponseBodyDataDeploymentConfigParameterTransformConfiguration }
 export { GetMcpResponseBodyDataDeploymentConfigProxyConfiguration } from './GetMcpResponseBody';
 export { GetMcpResponseBodyDataDeploymentConfigRuntimeConfiguration } from './GetMcpResponseBody';
 export { GetMcpResponseBodyDataDeploymentConfig } from './GetMcpResponseBody';
+export { GetMcpResponseBodyDataHeaderPassthrough } from './GetMcpResponseBody';
 export { GetMcpResponseBodyDataLastValidationItemsSourcesToolsCurrentDefinition } from './GetMcpResponseBody';
 export { GetMcpResponseBodyDataLastValidationItemsSourcesTools } from './GetMcpResponseBody';
 export { GetMcpResponseBodyDataLastValidationItemsSources } from './GetMcpResponseBody';
@@ -845,6 +852,7 @@ export { ListKnowledgeBasesResponseBodyItemsChunkConfiguration } from './ListKno
 export { ListKnowledgeBasesResponseBodyItemsEncryption } from './ListKnowledgeBasesResponseBody';
 export { ListKnowledgeBasesResponseBodyItemsLastError } from './ListKnowledgeBasesResponseBody';
 export { ListKnowledgeBasesResponseBodyItemsMetadataSchema } from './ListKnowledgeBasesResponseBody';
+export { ListKnowledgeBasesResponseBodyItemsMultimodalAudio } from './ListKnowledgeBasesResponseBody';
 export { ListKnowledgeBasesResponseBodyItemsMultimodalImage } from './ListKnowledgeBasesResponseBody';
 export { ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfigurationPreprocessRules } from './ListKnowledgeBasesResponseBody';
 export { ListKnowledgeBasesResponseBodyItemsMultimodalTextChunkConfiguration } from './ListKnowledgeBasesResponseBody';
@@ -887,6 +895,7 @@ export { ListMcpsResponseBodyItemsDeploymentConfigParameterTransformConfiguratio
 export { ListMcpsResponseBodyItemsDeploymentConfigProxyConfiguration } from './ListMcpsResponseBody';
 export { ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration } from './ListMcpsResponseBody';
 export { ListMcpsResponseBodyItemsDeploymentConfig } from './ListMcpsResponseBody';
+export { ListMcpsResponseBodyItemsHeaderPassthrough } from './ListMcpsResponseBody';
 export { ListMcpsResponseBodyItemsMarketSource } from './ListMcpsResponseBody';
 export { ListMcpsResponseBodyItemsOperationError } from './ListMcpsResponseBody';
 export { ListMcpsResponseBodyItemsOperation } from './ListMcpsResponseBody';
@@ -1134,6 +1143,7 @@ export { UpdateIdentityProviderSCIMResponseBodyDataSaml } from './UpdateIdentity
 export { UpdateIdentityProviderSCIMResponseBodyData } from './UpdateIdentityProviderScimresponseBody';
 export { UpdateKnowledgeBaseRequestBodyChunkConfigurationPreprocessRules } from './UpdateKnowledgeBaseRequest';
 export { UpdateKnowledgeBaseRequestBodyChunkConfiguration } from './UpdateKnowledgeBaseRequest';
+export { UpdateKnowledgeBaseRequestBodyMultimodalAudio } from './UpdateKnowledgeBaseRequest';
 export { UpdateKnowledgeBaseRequestBodyMultimodalImage } from './UpdateKnowledgeBaseRequest';
 export { UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfigurationPreprocessRules } from './UpdateKnowledgeBaseRequest';
 export { UpdateKnowledgeBaseRequestBodyMultimodalTextChunkConfiguration } from './UpdateKnowledgeBaseRequest';
@@ -1147,6 +1157,7 @@ export { UpdateKnowledgeBaseResponseBodyDataChunkConfiguration } from './UpdateK
 export { UpdateKnowledgeBaseResponseBodyDataEncryption } from './UpdateKnowledgeBaseResponseBody';
 export { UpdateKnowledgeBaseResponseBodyDataLastError } from './UpdateKnowledgeBaseResponseBody';
 export { UpdateKnowledgeBaseResponseBodyDataMetadataSchema } from './UpdateKnowledgeBaseResponseBody';
+export { UpdateKnowledgeBaseResponseBodyDataMultimodalAudio } from './UpdateKnowledgeBaseResponseBody';
 export { UpdateKnowledgeBaseResponseBodyDataMultimodalImage } from './UpdateKnowledgeBaseResponseBody';
 export { UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfigurationPreprocessRules } from './UpdateKnowledgeBaseResponseBody';
 export { UpdateKnowledgeBaseResponseBodyDataMultimodalTextChunkConfiguration } from './UpdateKnowledgeBaseResponseBody';
@@ -1248,6 +1259,7 @@ export { UpdateMcpRequestBodyDeploymentConfigParameterTransformConfiguration } f
 export { UpdateMcpRequestBodyDeploymentConfigProxyConfiguration } from './UpdateMcpRequest';
 export { UpdateMcpRequestBodyDeploymentConfigRuntimeConfiguration } from './UpdateMcpRequest';
 export { UpdateMcpRequestBodyDeploymentConfig } from './UpdateMcpRequest';
+export { UpdateMcpRequestBodyHeaderPassthrough } from './UpdateMcpRequest';
 export { UpdateMcpRequestBodyVirtualConfigSourcesTools } from './UpdateMcpRequest';
 export { UpdateMcpRequestBodyVirtualConfigSources } from './UpdateMcpRequest';
 export { UpdateMcpRequestBodyVirtualConfig } from './UpdateMcpRequest';

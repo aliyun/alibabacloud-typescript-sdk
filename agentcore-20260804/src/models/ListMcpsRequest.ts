@@ -13,7 +13,7 @@ export class ListMcpsRequest extends $dara.Model {
   customTag?: string;
   /**
    * @remarks
-   * Specifies whether to return the full configuration of the virtual MCP. Default value: false. If this parameter is set to false, only the revision number, status, source, and number of tools are returned. To obtain the full configuration, call GetMcp or explicitly set this parameter to true.
+   * Specifies whether to return the full configuration of the virtual MCP.
    * 
    * @example
    * false
@@ -61,7 +61,7 @@ export class ListMcpsRequest extends $dara.Model {
   searchType?: string;
   /**
    * @remarks
-   * Filters the results by MCP type. If this parameter is not specified, all types are returned.
+   * Filters the results by MCP type. If omitted, all types are returned.
    * 
    * @example
    * VIRTUAL
@@ -69,7 +69,7 @@ export class ListMcpsRequest extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * Specifies whether the service is still subject to the official template usage constraints.
+   * Specifies whether the service is still constrained by the official template usage.
    */
   usageActive?: boolean;
   static names(): { [key: string]: string } {

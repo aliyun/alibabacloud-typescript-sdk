@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.UpdateMcpRequest = exports.UpdateMcpRequestBody = exports.UpdateMcpRequestBodyVirtualConfig = exports.UpdateMcpRequestBodyVirtualConfigSources = exports.UpdateMcpRequestBodyVirtualConfigSourcesTools = exports.UpdateMcpRequestBodyDeploymentConfig = exports.UpdateMcpRequestBodyDeploymentConfigRuntimeConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigProxyConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigParameterTransformConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigOssMountConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigOssMountConfigurationMountPoints = exports.UpdateMcpRequestBodyDeploymentConfigNetworkConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigNasConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigNasConfigurationMountPoints = exports.UpdateMcpRequestBodyDeploymentConfigMcpConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigLogConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigHookConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigHookConfigurationHooks = exports.UpdateMcpRequestBodyDeploymentConfigContainerConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig = exports.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig = exports.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig = exports.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig = exports.UpdateMcpRequestBodyDeploymentConfigCodeConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigAgentIdentityConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigAccessControl = exports.UpdateMcpRequestBodyAuth = exports.UpdateMcpRequestBodyAuthHttpToMcp = exports.UpdateMcpRequestBodyAuthDirectProxy = exports.UpdateMcpRequestBodyAuthCodePackage = void 0;
+exports.UpdateMcpRequest = exports.UpdateMcpRequestBody = exports.UpdateMcpRequestBodyVirtualConfig = exports.UpdateMcpRequestBodyVirtualConfigSources = exports.UpdateMcpRequestBodyVirtualConfigSourcesTools = exports.UpdateMcpRequestBodyHeaderPassthrough = exports.UpdateMcpRequestBodyDeploymentConfig = exports.UpdateMcpRequestBodyDeploymentConfigRuntimeConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigProxyConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigParameterTransformConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigOssMountConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigOssMountConfigurationMountPoints = exports.UpdateMcpRequestBodyDeploymentConfigNetworkConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigNasConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigNasConfigurationMountPoints = exports.UpdateMcpRequestBodyDeploymentConfigMcpConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigLogConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigHookConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigHookConfigurationHooks = exports.UpdateMcpRequestBodyDeploymentConfigContainerConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig = exports.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig = exports.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig = exports.UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig = exports.UpdateMcpRequestBodyDeploymentConfigCodeConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigAgentIdentityConfiguration = exports.UpdateMcpRequestBodyDeploymentConfigAccessControl = exports.UpdateMcpRequestBodyAuth = exports.UpdateMcpRequestBodyAuthHttpToMcp = exports.UpdateMcpRequestBodyAuthDirectProxy = exports.UpdateMcpRequestBodyAuthCodePackage = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class UpdateMcpRequestBodyAuthCodePackage extends $dara.Model {
@@ -98,18 +98,22 @@ exports.UpdateMcpRequestBodyAuthHttpToMcp = UpdateMcpRequestBodyAuthHttpToMcp;
 class UpdateMcpRequestBodyAuth extends $dara.Model {
     static names() {
         return {
+            authenticationType: 'authenticationType',
             codePackage: 'codePackage',
             directProxy: 'directProxy',
             enabled: 'enabled',
             httpToMcp: 'httpToMcp',
+            oauth2CredentialId: 'oauth2CredentialId',
         };
     }
     static types() {
         return {
+            authenticationType: 'string',
             codePackage: UpdateMcpRequestBodyAuthCodePackage,
             directProxy: UpdateMcpRequestBodyAuthDirectProxy,
             enabled: 'boolean',
             httpToMcp: { 'type': 'array', 'itemType': UpdateMcpRequestBodyAuthHttpToMcp },
+            oauth2CredentialId: 'string',
         };
     }
     validate() {
@@ -744,6 +748,30 @@ class UpdateMcpRequestBodyDeploymentConfig extends $dara.Model {
     }
 }
 exports.UpdateMcpRequestBodyDeploymentConfig = UpdateMcpRequestBodyDeploymentConfig;
+class UpdateMcpRequestBodyHeaderPassthrough extends $dara.Model {
+    static names() {
+        return {
+            enabled: 'enabled',
+            headerNames: 'headerNames',
+        };
+    }
+    static types() {
+        return {
+            enabled: 'boolean',
+            headerNames: { 'type': 'array', 'itemType': 'string' },
+        };
+    }
+    validate() {
+        if (Array.isArray(this.headerNames)) {
+            $dara.Model.validateArray(this.headerNames);
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.UpdateMcpRequestBodyHeaderPassthrough = UpdateMcpRequestBodyHeaderPassthrough;
 class UpdateMcpRequestBodyVirtualConfigSourcesTools extends $dara.Model {
     static names() {
         return {
@@ -821,6 +849,7 @@ class UpdateMcpRequestBody extends $dara.Model {
             deploymentConfig: 'deploymentConfig',
             description: 'description',
             expectedRevision: 'expectedRevision',
+            headerPassthrough: 'headerPassthrough',
             originProtocolVersion: 'originProtocolVersion',
             permissionMode: 'permissionMode',
             protocol: 'protocol',
@@ -837,6 +866,7 @@ class UpdateMcpRequestBody extends $dara.Model {
             deploymentConfig: UpdateMcpRequestBodyDeploymentConfig,
             description: 'string',
             expectedRevision: 'number',
+            headerPassthrough: UpdateMcpRequestBodyHeaderPassthrough,
             originProtocolVersion: 'string',
             permissionMode: 'string',
             protocol: 'string',
@@ -856,6 +886,9 @@ class UpdateMcpRequestBody extends $dara.Model {
         }
         if (this.deploymentConfig && typeof this.deploymentConfig.validate === 'function') {
             this.deploymentConfig.validate();
+        }
+        if (this.headerPassthrough && typeof this.headerPassthrough.validate === 'function') {
+            this.headerPassthrough.validate();
         }
         if (this.virtualConfig && typeof this.virtualConfig.validate === 'function') {
             this.virtualConfig.validate();

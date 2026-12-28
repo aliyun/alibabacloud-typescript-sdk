@@ -63,7 +63,7 @@ export class UpdateCredentialRequestBody extends $dara.Model {
   credentialMetadata?: string;
   /**
    * @remarks
-   * The new description of the credential. The description can be up to 256 characters in length. If omitted, the original description is retained. You can update the description independently of the credential content or application scope.
+   * The new credential description. The description can be up to 256 characters in length. If omitted, the original description is retained. You can update the description independently of the credential content or application scope.
    * 
    * @example
    * API key used to call the model service in the production environment

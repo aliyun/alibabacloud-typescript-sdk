@@ -63,7 +63,7 @@ export class GetChunkMediaUrlResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The media download information returned when the request is successful, including the signed download URL, URL expiration time, and MIME type of the media file.
+   * The media download information returned when the request is successful, including the signed download URL, the expiration time of the URL, and the MIME type of the media file.
    */
   data?: GetChunkMediaUrlResponseBodyData;
   /**
@@ -92,7 +92,7 @@ export class GetChunkMediaUrlResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the download URL is successfully obtained. A value of true indicates success, and a value of false indicates failure.
+   * Indicates whether the download URL is successfully obtained. true indicates success, and false indicates failure.
    * 
    * @example
    * true

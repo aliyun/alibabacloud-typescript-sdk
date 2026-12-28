@@ -46,7 +46,7 @@ export declare class ListCredentialsResponseBodyItems extends $dara.Model {
     boundAgentsCounts?: number;
     /**
      * @remarks
-     * The creation time. The time is in UTC and follows the RFC 3339 format.
+     * The creation time in UTC format based on RFC 3339.
      *
      * @example
      * 2026-08-12T03:04:05Z
@@ -62,7 +62,7 @@ export declare class ListCredentialsResponseBodyItems extends $dara.Model {
     credentialId?: string;
     /**
      * @remarks
-     * The desensitized credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
+     * The desensitized result of the credential content. For the apiKey type, a key mask is returned. For the mcpHeader type, only the header name is returned, and the value is not returned.
      *
      * @example
      * {"apiKey":"****************"}
@@ -81,7 +81,7 @@ export declare class ListCredentialsResponseBodyItems extends $dara.Model {
      * The credential description. The description can be up to 256 characters in length.
      *
      * @example
-     * API key used to call model services in the production environment
+     * API key used to call the model service in the production environment
      */
     description?: string;
     /**
@@ -107,7 +107,7 @@ export declare class ListCredentialsResponseBodyItems extends $dara.Model {
     resourceRefs?: ListCredentialsResponseBodyItemsResourceRefs[];
     /**
      * @remarks
-     * The applicable scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.
+     * The application scope of the credential. A value of ALL indicates all scopes, and a value of SPECIFIED indicates specified MCP services.
      *
      * @example
      * ALL
@@ -115,7 +115,7 @@ export declare class ListCredentialsResponseBodyItems extends $dara.Model {
     resourceScope?: string;
     /**
      * @remarks
-     * The time of the last modification. The time is in UTC and follows the RFC 3339 format.
+     * The time of the last modification in UTC format based on RFC 3339.
      *
      * @example
      * 2026-08-12T03:04:05Z

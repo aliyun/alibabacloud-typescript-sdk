@@ -34,6 +34,7 @@ class ListCredentialsRequest extends $dara.Model {
             name: 'name',
             nameLike: 'nameLike',
             nextToken: 'nextToken',
+            skip: 'skip',
         };
     }
     static types() {
@@ -43,6 +44,7 @@ class ListCredentialsRequest extends $dara.Model {
             name: 'string',
             nameLike: 'string',
             nextToken: 'string',
+            skip: 'number',
         };
     }
     validate() {

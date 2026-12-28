@@ -124,7 +124,7 @@ export class GetCredentialResponseBodyData extends $dara.Model {
   credentialMetadata?: string;
   /**
    * @remarks
-   * The credential type. Valid values: apiKey (API key) and mcpHeader (MCP request header).
+   * The credential type. Supported values are apiKey (API key) and mcpHeader (MCP request header).
    * 
    * @example
    * apiKey
@@ -132,7 +132,7 @@ export class GetCredentialResponseBodyData extends $dara.Model {
   credentialType?: string;
   /**
    * @remarks
-   * The credential description. The length cannot exceed 256 characters.
+   * The credential description. The description can be up to 256 characters in length.
    * 
    * @example
    * API key used to call the model service in the production environment
@@ -161,7 +161,7 @@ export class GetCredentialResponseBodyData extends $dara.Model {
   resourceRefs?: GetCredentialResponseBodyDataResourceRefs[];
   /**
    * @remarks
-   * The applicable scope of the credential. ALL indicates the entire scope, and SPECIFIED indicates specified MCP services.
+   * The applicable scope of the credential. ALL indicates all scopes, and SPECIFIED indicates specified MCP services.
    * 
    * @example
    * ALL
@@ -169,7 +169,7 @@ export class GetCredentialResponseBodyData extends $dara.Model {
   resourceScope?: string;
   /**
    * @remarks
-   * The time of the last modification. The time is in UTC and follows the RFC 3339 format.
+   * The last update time. The time is in UTC and follows the RFC 3339 format.
    * 
    * @example
    * 2026-08-12T03:04:05Z

@@ -29,7 +29,7 @@ export class ListCredentialsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The fuzzy match condition for filtering credentials by name.
+   * The filter condition for fuzzy matching by credential name.
    * 
    * @example
    * model
@@ -37,12 +37,20 @@ export class ListCredentialsRequest extends $dara.Model {
   nameLike?: string;
   /**
    * @remarks
-   * The cursor for querying the next page. Do not specify this parameter for the first call. For subsequent calls, specify the nextToken value returned in the previous response.
+   * The cursor for querying the next page. Do not specify this parameter in the first call. In subsequent calls, specify the nextToken value returned in the previous response.
    * 
    * @example
    * 10
    */
   nextToken?: string;
+  /**
+   * @remarks
+   * The number of records to skip during a paging query. For example, a value of 10 indicates that the first 10 records are skipped and the response starts from the 11th record.
+   * 
+   * @example
+   * 10
+   */
+  skip?: number;
   static names(): { [key: string]: string } {
     return {
       credentialType: 'credentialType',
@@ -50,6 +58,7 @@ export class ListCredentialsRequest extends $dara.Model {
       name: 'name',
       nameLike: 'nameLike',
       nextToken: 'nextToken',
+      skip: 'skip',
     };
   }
 
@@ -60,6 +69,7 @@ export class ListCredentialsRequest extends $dara.Model {
       name: 'string',
       nameLike: 'string',
       nextToken: 'string',
+      skip: 'number',
     };
   }
 

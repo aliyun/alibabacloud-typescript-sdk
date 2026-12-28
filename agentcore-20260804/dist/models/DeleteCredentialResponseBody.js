@@ -23,25 +23,67 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.DeleteCredentialResponseBody = exports.DeleteCredentialResponseBodyData = void 0;
+exports.DeleteCredentialResponseBody = exports.DeleteCredentialResponseBodyData = exports.DeleteCredentialResponseBodyDataResourceRefs = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
+class DeleteCredentialResponseBodyDataResourceRefs extends $dara.Model {
+    static names() {
+        return {
+            resourceId: 'resourceId',
+            resourceName: 'resourceName',
+            resourceType: 'resourceType',
+        };
+    }
+    static types() {
+        return {
+            resourceId: 'string',
+            resourceName: 'string',
+            resourceType: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.DeleteCredentialResponseBodyDataResourceRefs = DeleteCredentialResponseBodyDataResourceRefs;
 class DeleteCredentialResponseBodyData extends $dara.Model {
     static names() {
         return {
+            createdAt: 'createdAt',
             credentialId: 'credentialId',
+            credentialMetadata: 'credentialMetadata',
+            credentialType: 'credentialType',
+            description: 'description',
             name: 'name',
+            regionId: 'regionId',
+            resourceRefs: 'resourceRefs',
+            resourceScope: 'resourceScope',
+            updatedAt: 'updatedAt',
             workspaceId: 'workspaceId',
         };
     }
     static types() {
         return {
+            createdAt: 'string',
             credentialId: 'string',
+            credentialMetadata: 'string',
+            credentialType: 'string',
+            description: 'string',
             name: 'string',
+            regionId: 'string',
+            resourceRefs: { 'type': 'array', 'itemType': DeleteCredentialResponseBodyDataResourceRefs },
+            resourceScope: 'string',
+            updatedAt: 'string',
             workspaceId: 'string',
         };
     }
     validate() {
+        if (Array.isArray(this.resourceRefs)) {
+            $dara.Model.validateArray(this.resourceRefs);
+        }
         super.validate();
     }
     constructor(map) {

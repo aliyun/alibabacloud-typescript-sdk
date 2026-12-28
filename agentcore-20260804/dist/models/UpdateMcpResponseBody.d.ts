@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateMcpResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The currently applied revision number of the virtual MCP.
+     * The applied revision.
      *
      * @example
      * 1
@@ -10,7 +10,7 @@ export declare class UpdateMcpResponseBodyData extends $dara.Model {
     appliedRevision?: number;
     /**
      * @remarks
-     * The ID of the MCP service updated in this request.
+     * The MCP service ID.
      *
      * @example
      * mcp-server-virtual-1
@@ -18,7 +18,7 @@ export declare class UpdateMcpResponseBodyData extends $dara.Model {
     mcpServerId?: string;
     /**
      * @remarks
-     * The ID of the most recent publish task for the virtual MCP.
+     * The publish task ID.
      *
      * @example
      * task-1234567890
@@ -26,7 +26,7 @@ export declare class UpdateMcpResponseBodyData extends $dara.Model {
     operationTaskId?: string;
     /**
      * @remarks
-     * The target revision number of the virtual MCP.
+     * The target revision.
      *
      * @example
      * 2
@@ -34,7 +34,7 @@ export declare class UpdateMcpResponseBodyData extends $dara.Model {
     revision?: number;
     /**
      * @remarks
-     * The resource status after the update is accepted. The UPDATING status does not indicate that the update has taken effect.
+     * The resource status.
      *
      * @example
      * UPDATING
@@ -62,7 +62,7 @@ export declare class UpdateMcpResponseBody extends $dara.Model {
     code?: string;
     /**
      * @remarks
-     * For the VIRTUAL type, the update status, revision number, and publish task ID are returned. For a standard MCP, the original empty data response is retained.
+     * The update result.
      */
     data?: UpdateMcpResponseBodyData;
     /**

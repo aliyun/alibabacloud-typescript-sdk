@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetMcpResponseBody = exports.GetMcpResponseBodyData = exports.GetMcpResponseBodyDataVirtualConfig = exports.GetMcpResponseBodyDataVirtualConfigSources = exports.GetMcpResponseBodyDataVirtualConfigSourcesTools = exports.GetMcpResponseBodyDataTemplate = exports.GetMcpResponseBodyDataOriginProbe = exports.GetMcpResponseBodyDataOriginProbeLastResult = exports.GetMcpResponseBodyDataOriginProbeLastResultError = exports.GetMcpResponseBodyDataOriginProbeLastResultActualConfiguration = exports.GetMcpResponseBodyDataOperation = exports.GetMcpResponseBodyDataOperationError = exports.GetMcpResponseBodyDataMarketSource = exports.GetMcpResponseBodyDataLastValidation = exports.GetMcpResponseBodyDataLastValidationItems = exports.GetMcpResponseBodyDataLastValidationItemsSources = exports.GetMcpResponseBodyDataLastValidationItemsSourcesTools = exports.GetMcpResponseBodyDataLastValidationItemsSourcesToolsCurrentDefinition = exports.GetMcpResponseBodyDataDeploymentConfig = exports.GetMcpResponseBodyDataDeploymentConfigRuntimeConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigProxyConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigParameterTransformConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigOssMountConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigOssMountConfigurationMountPoints = exports.GetMcpResponseBodyDataDeploymentConfigNetworkConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigNasConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigNasConfigurationMountPoints = exports.GetMcpResponseBodyDataDeploymentConfigMcpConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigLogConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigHookConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigHookConfigurationHooks = exports.GetMcpResponseBodyDataDeploymentConfigContainerConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig = exports.GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig = exports.GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig = exports.GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig = exports.GetMcpResponseBodyDataDeploymentConfigCodeConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigAgentIdentityConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigAccessControl = exports.GetMcpResponseBodyDataAuth = exports.GetMcpResponseBodyDataAuthHttpToMcp = exports.GetMcpResponseBodyDataAuthDirectProxy = exports.GetMcpResponseBodyDataAuthCodePackage = exports.GetMcpResponseBodyDataAppliedVirtualConfig = exports.GetMcpResponseBodyDataAppliedVirtualConfigSources = exports.GetMcpResponseBodyDataAppliedVirtualConfigSourcesTools = void 0;
+exports.GetMcpResponseBody = exports.GetMcpResponseBodyData = exports.GetMcpResponseBodyDataVirtualConfig = exports.GetMcpResponseBodyDataVirtualConfigSources = exports.GetMcpResponseBodyDataVirtualConfigSourcesTools = exports.GetMcpResponseBodyDataTemplate = exports.GetMcpResponseBodyDataOriginProbe = exports.GetMcpResponseBodyDataOriginProbeLastResult = exports.GetMcpResponseBodyDataOriginProbeLastResultError = exports.GetMcpResponseBodyDataOriginProbeLastResultActualConfiguration = exports.GetMcpResponseBodyDataOperation = exports.GetMcpResponseBodyDataOperationError = exports.GetMcpResponseBodyDataMarketSource = exports.GetMcpResponseBodyDataLastValidation = exports.GetMcpResponseBodyDataLastValidationItems = exports.GetMcpResponseBodyDataLastValidationItemsSources = exports.GetMcpResponseBodyDataLastValidationItemsSourcesTools = exports.GetMcpResponseBodyDataLastValidationItemsSourcesToolsCurrentDefinition = exports.GetMcpResponseBodyDataHeaderPassthrough = exports.GetMcpResponseBodyDataDeploymentConfig = exports.GetMcpResponseBodyDataDeploymentConfigRuntimeConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigProxyConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigParameterTransformConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigOssMountConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigOssMountConfigurationMountPoints = exports.GetMcpResponseBodyDataDeploymentConfigNetworkConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigNasConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigNasConfigurationMountPoints = exports.GetMcpResponseBodyDataDeploymentConfigMcpConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigLogConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigHookConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigHookConfigurationHooks = exports.GetMcpResponseBodyDataDeploymentConfigContainerConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfig = exports.GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig = exports.GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigCertConfig = exports.GetMcpResponseBodyDataDeploymentConfigContainerConfigurationRegistryConfigAuthConfig = exports.GetMcpResponseBodyDataDeploymentConfigCodeConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigAgentIdentityConfiguration = exports.GetMcpResponseBodyDataDeploymentConfigAccessControl = exports.GetMcpResponseBodyDataAuth = exports.GetMcpResponseBodyDataAuthHttpToMcp = exports.GetMcpResponseBodyDataAuthDirectProxy = exports.GetMcpResponseBodyDataAuthCodePackage = exports.GetMcpResponseBodyDataAppliedVirtualConfig = exports.GetMcpResponseBodyDataAppliedVirtualConfigSources = exports.GetMcpResponseBodyDataAppliedVirtualConfigSourcesTools = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class GetMcpResponseBodyDataAppliedVirtualConfigSourcesTools extends $dara.Model {
@@ -165,18 +165,22 @@ exports.GetMcpResponseBodyDataAuthHttpToMcp = GetMcpResponseBodyDataAuthHttpToMc
 class GetMcpResponseBodyDataAuth extends $dara.Model {
     static names() {
         return {
+            authenticationType: 'authenticationType',
             codePackage: 'codePackage',
             directProxy: 'directProxy',
             enabled: 'enabled',
             httpToMcp: 'httpToMcp',
+            oauth2CredentialId: 'oauth2CredentialId',
         };
     }
     static types() {
         return {
+            authenticationType: 'string',
             codePackage: GetMcpResponseBodyDataAuthCodePackage,
             directProxy: GetMcpResponseBodyDataAuthDirectProxy,
             enabled: 'boolean',
             httpToMcp: { 'type': 'array', 'itemType': GetMcpResponseBodyDataAuthHttpToMcp },
+            oauth2CredentialId: 'string',
         };
     }
     validate() {
@@ -811,6 +815,30 @@ class GetMcpResponseBodyDataDeploymentConfig extends $dara.Model {
     }
 }
 exports.GetMcpResponseBodyDataDeploymentConfig = GetMcpResponseBodyDataDeploymentConfig;
+class GetMcpResponseBodyDataHeaderPassthrough extends $dara.Model {
+    static names() {
+        return {
+            enabled: 'enabled',
+            headerNames: 'headerNames',
+        };
+    }
+    static types() {
+        return {
+            enabled: 'boolean',
+            headerNames: { 'type': 'array', 'itemType': 'string' },
+        };
+    }
+    validate() {
+        if (Array.isArray(this.headerNames)) {
+            $dara.Model.validateArray(this.headerNames);
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.GetMcpResponseBodyDataHeaderPassthrough = GetMcpResponseBodyDataHeaderPassthrough;
 class GetMcpResponseBodyDataLastValidationItemsSourcesToolsCurrentDefinition extends $dara.Model {
     static names() {
         return {
@@ -1254,6 +1282,7 @@ class GetMcpResponseBodyData extends $dara.Model {
             description: 'description',
             endpoint: 'endpoint',
             functionName: 'functionName',
+            headerPassthrough: 'headerPassthrough',
             lastValidation: 'lastValidation',
             lastValidationId: 'lastValidationId',
             marketSource: 'marketSource',
@@ -1296,6 +1325,7 @@ class GetMcpResponseBodyData extends $dara.Model {
             description: 'string',
             endpoint: 'string',
             functionName: 'string',
+            headerPassthrough: GetMcpResponseBodyDataHeaderPassthrough,
             lastValidation: GetMcpResponseBodyDataLastValidation,
             lastValidationId: 'string',
             marketSource: GetMcpResponseBodyDataMarketSource,
@@ -1340,6 +1370,9 @@ class GetMcpResponseBodyData extends $dara.Model {
         }
         if (this.deploymentConfig && typeof this.deploymentConfig.validate === 'function') {
             this.deploymentConfig.validate();
+        }
+        if (this.headerPassthrough && typeof this.headerPassthrough.validate === 'function') {
+            this.headerPassthrough.validate();
         }
         if (this.lastValidation && typeof this.lastValidation.validate === 'function') {
             this.lastValidation.validate();

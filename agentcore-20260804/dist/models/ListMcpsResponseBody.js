@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ListMcpsResponseBody = exports.ListMcpsResponseBodyItems = exports.ListMcpsResponseBodyItemsVirtualConfig = exports.ListMcpsResponseBodyItemsVirtualConfigSources = exports.ListMcpsResponseBodyItemsVirtualConfigSourcesTools = exports.ListMcpsResponseBodyItemsOriginProbe = exports.ListMcpsResponseBodyItemsOriginProbeLastResult = exports.ListMcpsResponseBodyItemsOriginProbeLastResultError = exports.ListMcpsResponseBodyItemsOriginProbeLastResultActualConfiguration = exports.ListMcpsResponseBodyItemsOperation = exports.ListMcpsResponseBodyItemsOperationError = exports.ListMcpsResponseBodyItemsMarketSource = exports.ListMcpsResponseBodyItemsDeploymentConfig = exports.ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigProxyConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigParameterTransformConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigOssMountConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigOssMountConfigurationMountPoints = exports.ListMcpsResponseBodyItemsDeploymentConfigNetworkConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigNasConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigNasConfigurationMountPoints = exports.ListMcpsResponseBodyItemsDeploymentConfigMcpConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigLogConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigHookConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks = exports.ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig = exports.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig = exports.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig = exports.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig = exports.ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigAgentIdentityConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigAccessControl = exports.ListMcpsResponseBodyItemsAuth = exports.ListMcpsResponseBodyItemsAuthHttpToMcp = exports.ListMcpsResponseBodyItemsAuthDirectProxy = exports.ListMcpsResponseBodyItemsAuthCodePackage = exports.ListMcpsResponseBodyItemsAppliedVirtualConfig = exports.ListMcpsResponseBodyItemsAppliedVirtualConfigSources = exports.ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools = void 0;
+exports.ListMcpsResponseBody = exports.ListMcpsResponseBodyItems = exports.ListMcpsResponseBodyItemsVirtualConfig = exports.ListMcpsResponseBodyItemsVirtualConfigSources = exports.ListMcpsResponseBodyItemsVirtualConfigSourcesTools = exports.ListMcpsResponseBodyItemsOriginProbe = exports.ListMcpsResponseBodyItemsOriginProbeLastResult = exports.ListMcpsResponseBodyItemsOriginProbeLastResultError = exports.ListMcpsResponseBodyItemsOriginProbeLastResultActualConfiguration = exports.ListMcpsResponseBodyItemsOperation = exports.ListMcpsResponseBodyItemsOperationError = exports.ListMcpsResponseBodyItemsMarketSource = exports.ListMcpsResponseBodyItemsHeaderPassthrough = exports.ListMcpsResponseBodyItemsDeploymentConfig = exports.ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigProxyConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigParameterTransformConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigOssMountConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigOssMountConfigurationMountPoints = exports.ListMcpsResponseBodyItemsDeploymentConfigNetworkConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigNasConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigNasConfigurationMountPoints = exports.ListMcpsResponseBodyItemsDeploymentConfigMcpConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigLogConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigHookConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks = exports.ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig = exports.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig = exports.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig = exports.ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig = exports.ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigAgentIdentityConfiguration = exports.ListMcpsResponseBodyItemsDeploymentConfigAccessControl = exports.ListMcpsResponseBodyItemsAuth = exports.ListMcpsResponseBodyItemsAuthHttpToMcp = exports.ListMcpsResponseBodyItemsAuthDirectProxy = exports.ListMcpsResponseBodyItemsAuthCodePackage = exports.ListMcpsResponseBodyItemsAppliedVirtualConfig = exports.ListMcpsResponseBodyItemsAppliedVirtualConfigSources = exports.ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools extends $dara.Model {
@@ -165,18 +165,22 @@ exports.ListMcpsResponseBodyItemsAuthHttpToMcp = ListMcpsResponseBodyItemsAuthHt
 class ListMcpsResponseBodyItemsAuth extends $dara.Model {
     static names() {
         return {
+            authenticationType: 'authenticationType',
             codePackage: 'codePackage',
             directProxy: 'directProxy',
             enabled: 'enabled',
             httpToMcp: 'httpToMcp',
+            oauth2CredentialId: 'oauth2CredentialId',
         };
     }
     static types() {
         return {
+            authenticationType: 'string',
             codePackage: ListMcpsResponseBodyItemsAuthCodePackage,
             directProxy: ListMcpsResponseBodyItemsAuthDirectProxy,
             enabled: 'boolean',
             httpToMcp: { 'type': 'array', 'itemType': ListMcpsResponseBodyItemsAuthHttpToMcp },
+            oauth2CredentialId: 'string',
         };
     }
     validate() {
@@ -811,6 +815,30 @@ class ListMcpsResponseBodyItemsDeploymentConfig extends $dara.Model {
     }
 }
 exports.ListMcpsResponseBodyItemsDeploymentConfig = ListMcpsResponseBodyItemsDeploymentConfig;
+class ListMcpsResponseBodyItemsHeaderPassthrough extends $dara.Model {
+    static names() {
+        return {
+            enabled: 'enabled',
+            headerNames: 'headerNames',
+        };
+    }
+    static types() {
+        return {
+            enabled: 'boolean',
+            headerNames: { 'type': 'array', 'itemType': 'string' },
+        };
+    }
+    validate() {
+        if (Array.isArray(this.headerNames)) {
+            $dara.Model.validateArray(this.headerNames);
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.ListMcpsResponseBodyItemsHeaderPassthrough = ListMcpsResponseBodyItemsHeaderPassthrough;
 class ListMcpsResponseBodyItemsMarketSource extends $dara.Model {
     static names() {
         return {
@@ -1077,6 +1105,7 @@ class ListMcpsResponseBodyItems extends $dara.Model {
             description: 'description',
             endpoint: 'endpoint',
             functionName: 'functionName',
+            headerPassthrough: 'headerPassthrough',
             lastValidationId: 'lastValidationId',
             lastValidationStatus: 'lastValidationStatus',
             marketSource: 'marketSource',
@@ -1116,6 +1145,7 @@ class ListMcpsResponseBodyItems extends $dara.Model {
             description: 'string',
             endpoint: 'string',
             functionName: 'string',
+            headerPassthrough: ListMcpsResponseBodyItemsHeaderPassthrough,
             lastValidationId: 'string',
             lastValidationStatus: 'string',
             marketSource: ListMcpsResponseBodyItemsMarketSource,
@@ -1157,6 +1187,9 @@ class ListMcpsResponseBodyItems extends $dara.Model {
         }
         if (this.deploymentConfig && typeof this.deploymentConfig.validate === 'function') {
             this.deploymentConfig.validate();
+        }
+        if (this.headerPassthrough && typeof this.headerPassthrough.validate === 'function') {
+            this.headerPassthrough.validate();
         }
         if (this.marketSource && typeof this.marketSource.validate === 'function') {
             this.marketSource.validate();

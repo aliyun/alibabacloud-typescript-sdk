@@ -38,7 +38,7 @@ export declare class UpdateCredentialResponseBodyDataResourceRefs extends $dara.
 export declare class UpdateCredentialResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The creation time, in UTC format compliant with RFC 3339.
+     * The creation time in UTC format based on RFC 3339.
      *
      * @example
      * 2026-08-12T03:04:05Z
@@ -78,7 +78,7 @@ export declare class UpdateCredentialResponseBodyData extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The credential name. It must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
+     * The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
      *
      * @example
      * model-api-key
@@ -94,7 +94,7 @@ export declare class UpdateCredentialResponseBodyData extends $dara.Model {
     regionId?: string;
     /**
      * @remarks
-     * The list of MCP services to which the credential applies.
+     * The list of MCP services applicable to the credential.
      */
     resourceRefs?: UpdateCredentialResponseBodyDataResourceRefs[];
     /**
@@ -107,7 +107,7 @@ export declare class UpdateCredentialResponseBodyData extends $dara.Model {
     resourceScope?: string;
     /**
      * @remarks
-     * The time of the last modification, in UTC format compliant with RFC 3339.
+     * The time of the last modification in UTC format based on RFC 3339.
      *
      * @example
      * 2026-08-12T03:04:05Z

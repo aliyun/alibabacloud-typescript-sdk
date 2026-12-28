@@ -21,7 +21,7 @@ export class CreateCredentialResponseBodyDataResourceRefs extends $dara.Model {
   resourceName?: string;
   /**
    * @remarks
-   * The resource type. Currently, only mcpServer is supported, which indicates an MCP service.
+   * The resource type. Set this parameter to mcpServer, which indicates an MCP service.
    * 
    * @example
    * mcpServer
@@ -95,7 +95,7 @@ export class CreateCredentialResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names are not allowed.
+   * The credential name. The name must be unique within the workspace, contain only letters, digits, periods, underscores, and hyphens, and be 3 to 99 characters in length. Runtime reserved names cannot be used.
    * 
    * @example
    * model-api-key
@@ -193,7 +193,7 @@ export class CreateCredentialResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The information about the created credential.
+   * The created credential information.
    */
   data?: CreateCredentialResponseBodyData;
   /**

@@ -523,10 +523,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.
+   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership. It requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch. The server then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. The system uses the metadata and chunking configuration saved during acceptance to enter the pending state through a compare-and-swap (CAS) operation. This operation includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status. It does not increment the generation or create a new task. If the scheduling acceptance result is unknown, the system resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict. It must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.
    * 
    * @remarks
-   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.
+   * After a PUT upload succeeds, use the assetId and uploadId returned by BeginAssetUpload to confirm the upload. The system verifies the file size and content type, and then processes the file asynchronously. The maximum size for document originals in a standard platform library is 150 MiB (157,286,400 bytes). Documents with images are counted as documents. The maximum size for standalone image, audio, and video originals is 1 GiB (1,073,741,824 bytes). Repeatedly confirming the current session returns the existing status and does not trigger duplicate processing. After a session is replaced, confirming with the original uploadId returns a status conflict. If processing fails, upload the file again.
    * 
    * @param tmpReq - CompleteAssetUploadRequest
    * @param headers - map
@@ -565,10 +565,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.
+   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership. It requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch. The server then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. The system uses the metadata and chunking configuration saved during acceptance to enter the pending state through a compare-and-swap (CAS) operation. This operation includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status. It does not increment the generation or create a new task. If the scheduling acceptance result is unknown, the system resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict. It must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.
    * 
    * @remarks
-   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership, requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch, and then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. Using the metadata and chunking configuration saved upon acceptance, it enters the pending state through a CAS operation that includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status without incrementing the generation or creating a new task. If the scheduling acceptance result is unknown, it resubmits using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict and must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain FAILED and are not requeued by Complete.
+   * After a PUT upload succeeds, use the assetId and uploadId returned by BeginAssetUpload to confirm the upload. The system verifies the file size and content type, and then processes the file asynchronously. The maximum size for document originals in a standard platform library is 150 MiB (157,286,400 bytes). Documents with images are counted as documents. The maximum size for standalone image, audio, and video originals is 1 GiB (1,073,741,824 bytes). Repeatedly confirming the current session returns the existing status and does not trigger duplicate processing. After a session is replaced, confirming with the original uploadId returns a status conflict. If processing fails, upload the file again.
    * 
    * @param request - CompleteAssetUploadRequest
    * @returns CompleteAssetUploadResponse
@@ -1137,19 +1137,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an apiKey or mcpHeader credential in a workspace for agents or MCP to access external services. The credential content is submitted as a JSON string, and masked results are returned when queried.
+   * Creates an apiKey or mcpHeader credential in a workspace to allow agents or MCP to access external services. The credential content is submitted as a JSON string, and masked results are returned upon query.
    * 
    * @remarks
-   * Creates an apiKey or mcpHeader credential in a workspace for agents or MCP to access external services.
+   * Creates an apiKey or mcpHeader credential in a workspace to allow agents or MCP to access external services.
    * ### Credential types
-   * - `apiKey`: `credentialMetadata` is a JSON string that contains only a non-empty `apiKey`. Do not submit `resourceScope` and `resourceRefs`.
-   * - `mcpHeader`: `credentialMetadata` is a JSON string that contains a non-empty `headers` array. Each item contains a non-empty `name` and `value`, which are used to configure MCP request headers.
+   * - apiKey: credentialMetadata is a JSON string that contains only a non-empty apiKey. Do not submit resourceScope and resourceRefs.
+   * - mcpHeader: credentialMetadata is a JSON string that contains a non-empty headers array. Each item contains a non-empty name and value, which are used to configure MCP request headers.
    * ### MCP header scope
-   * You must specify `resourceScope` when creating an `mcpHeader` credential:
-   * - `ALL`: Applies to all MCP services. Omit `resourceRefs`.
-   * - `SPECIFIED`: Applies to specified MCP services. `resourceRefs` must be a non-empty array. For each item, set `resourceType=mcpServer` and specify `resourceId`.
+   * You must specify resourceScope when creating an mcpHeader credential:
+   * - ALL: Applies to all MCP services. Omit resourceRefs.
+   * - SPECIFIED: Applies to specified MCP services. resourceRefs must be a non-empty array. For each item, set resourceType=mcpServer and specify the resourceId.
    * ### Subsequent queries
-   * Use [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential) or [ListCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials) to query credentials. For `apiKey`, a masked value is returned. For `mcpHeader`, only the header names are returned, and the header values are not returned.
+   * Use [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential) or [ListCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials) to query credentials. For apiKey, a masked value is returned. For mcpHeader, only the header names are returned, and the header values are not returned.
    * 
    * @param tmpReq - CreateCredentialRequest
    * @param headers - map
@@ -1194,19 +1194,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an apiKey or mcpHeader credential in a workspace for agents or MCP to access external services. The credential content is submitted as a JSON string, and masked results are returned when queried.
+   * Creates an apiKey or mcpHeader credential in a workspace to allow agents or MCP to access external services. The credential content is submitted as a JSON string, and masked results are returned upon query.
    * 
    * @remarks
-   * Creates an apiKey or mcpHeader credential in a workspace for agents or MCP to access external services.
+   * Creates an apiKey or mcpHeader credential in a workspace to allow agents or MCP to access external services.
    * ### Credential types
-   * - `apiKey`: `credentialMetadata` is a JSON string that contains only a non-empty `apiKey`. Do not submit `resourceScope` and `resourceRefs`.
-   * - `mcpHeader`: `credentialMetadata` is a JSON string that contains a non-empty `headers` array. Each item contains a non-empty `name` and `value`, which are used to configure MCP request headers.
+   * - apiKey: credentialMetadata is a JSON string that contains only a non-empty apiKey. Do not submit resourceScope and resourceRefs.
+   * - mcpHeader: credentialMetadata is a JSON string that contains a non-empty headers array. Each item contains a non-empty name and value, which are used to configure MCP request headers.
    * ### MCP header scope
-   * You must specify `resourceScope` when creating an `mcpHeader` credential:
-   * - `ALL`: Applies to all MCP services. Omit `resourceRefs`.
-   * - `SPECIFIED`: Applies to specified MCP services. `resourceRefs` must be a non-empty array. For each item, set `resourceType=mcpServer` and specify `resourceId`.
+   * You must specify resourceScope when creating an mcpHeader credential:
+   * - ALL: Applies to all MCP services. Omit resourceRefs.
+   * - SPECIFIED: Applies to specified MCP services. resourceRefs must be a non-empty array. For each item, set resourceType=mcpServer and specify the resourceId.
    * ### Subsequent queries
-   * Use [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential) or [ListCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials) to query credentials. For `apiKey`, a masked value is returned. For `mcpHeader`, only the header names are returned, and the header values are not returned.
+   * Use [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential) or [ListCredentials](https://api.aliyun.com/document/AgentCore/2026-08-04/ListCredentials) to query credentials. For apiKey, a masked value is returned. For mcpHeader, only the header names are returned, and the header values are not returned.
    * 
    * @param request - CreateCredentialRequest
    * @returns CreateCredentialResponse
@@ -1985,10 +1985,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+   * Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenant ID and workspace ID. The creation process is asynchronous and the response returns the resource status. Query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
    * 
    * @remarks
-   * Creates a knowledge base in a specified workspace. Multimodal capabilities are enabled by default for standard platform libraries. The creation process is asynchronous. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+   * Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use independent media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
    * 
    * @param tmpReq - CreateKnowledgeBaseRequest
    * @param headers - map
@@ -2033,10 +2033,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a knowledge base in a specified workspace of the current tenant, and persistently binds the trusted tenantId and workspaceId. The creation process is asynchronous, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+   * Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenant ID and workspace ID. The creation process is asynchronous and the response returns the resource status. Query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
    * 
    * @remarks
-   * Creates a knowledge base in a specified workspace. Multimodal capabilities are enabled by default for standard platform libraries. The creation process is asynchronous. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+   * Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use independent media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
    * 
    * @param request - CreateKnowledgeBaseRequest
    * @returns CreateKnowledgeBaseResponse
@@ -2048,40 +2048,40 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.
+   * Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.
    * 
    * @remarks
-   * Creates an agent by using a platform-managed runtime framework. This corresponds to the Managed Harness creation method in the console, where you can configure models, instructions, and skills.
+   * Creates an agent by using a platform-managed runtime framework. This corresponds to the "Managed Harness" creation method in the console, where you can configure models, instructions, and skills.
    * ### Required configurations
-   * Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform. You do not need to provide a code package or container image.
+   * Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.
    * ### Harness and models
    * | Harness | Model and connector configurations |
    * | --- | --- |
    * | `qwenpaw` | This type is used by default if `harness` is omitted during creation. Set `model.modelConnectionId` to the workspace model connection ID, and set `model.modelName` to the name of a model created under this connection. |
    * | `qodercli` | The qodercli connector must be enabled in the workspace. Set `model.modelConnectionId` to the model identifier returned by `ListConnectorModels`. `model.modelName` can be omitted. |
-   * `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This field can be omitted if there is only one key record, but it must be specified if there are multiple records. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
+   * `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
    * The harness type cannot be changed after creation.
    * ### Instructions, templates, and skills
-   * `skills` uses the skill names in the workspace AI Registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files included in the package are used, and no version selector is provided.
+   * `skills` uses the skill names in the workspace AI registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a label name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files bundled with the package are used, and no version selector is provided.
    * For `template.aiRegistry`, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, `instruction`, `promptVariables`, and `subAgents` are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using `configuredSkills` and `skills`.
-   * If no template is used, you can set instructions by using `instruction`, declare variables by using `promptVariables`, and configure up to 20 sub-agents by using `subAgents`. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use `tools[].type=MCP`.
+   * If no template is used, you can set instructions by using `instruction`, declare variables by using `promptVariables`, and configure up to 20 sub-agents by using `subAgents`. The name and instruction of a sub-agent cannot be empty, and each sub-agent name must be unique. Tools currently use `tools[].type=MCP`.
    * ### Runtime configurations and mounts
-   * Fields omitted in `runtime.hpa` use the following default values:
-   * | Field | Default value | Valid values and description |
+   * Omitted fields in `runtime.hpa` use the following default values:
+   * | Field | Default value | Valid values and descriptions |
    * | --- | --- | --- |
    * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
    * | `minSandboxCount` | `1` | The minimum number of instances. Valid values: 0 to 100. |
    * | `maxSandboxCount` | `10` | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
    * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 100. |
    * | `sessionTtlSeconds` | `600` | The maximum idle time for a session, in seconds. Valid values: 20 to 86400. |
-   * If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must provide `headerName`. Do not specify this field for other policies.
+   * If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must provide `headerName`. Do not specify this parameter for other policies.
    * If `network` is provided, you must specify both `accessInternet.enabled` and `accessVpc.enabled`. Actual access is restricted by the workspace network configurations.
-   * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. It cannot conflict with platform-reserved directories, and it cannot be duplicated or form parent-child directory overwrites.
-   * File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete access point authorization by using `GetWorkspaceAgenticFsMountRamAuthorizeUrl`.
+   * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.
+   * File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first call `GetWorkspaceAgenticFsMountRamAuthorizeUrl` to complete access point authorization.
    * The `path` for an OSS mount must be a non-empty directory prefix in a bucket. The `server` for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The `path` is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If `readOnly` is omitted, the default value is `false`.
    * `environment.variables` configures environment variables, and `environment.credentialReferences` references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.
    * ### Query deployment results
-   * A successful response indicates that the request is accepted. Save the `agentId` and use `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and currently does not provide idempotency guarantees.
+   * A successful response indicates that the request is accepted. Save the `agentId` and call `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and does not provide idempotency guarantees.
    * 
    * @param tmpReq - CreateManagedAgentRequest
    * @param headers - map
@@ -2126,40 +2126,40 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys it asynchronously.
+   * Creates a managed Harness agent in a specified workspace, configures the harness, model, skills, and runtime resources, and deploys the agent asynchronously.
    * 
    * @remarks
-   * Creates an agent by using a platform-managed runtime framework. This corresponds to the Managed Harness creation method in the console, where you can configure models, instructions, and skills.
+   * Creates an agent by using a platform-managed runtime framework. This corresponds to the "Managed Harness" creation method in the console, where you can configure models, instructions, and skills.
    * ### Required configurations
-   * Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform. You do not need to provide a code package or container image.
+   * Submit `name`, `model`, and `runtime`. The `runtime` parameter must include both `compute` and `sessionPolicy`. The agent is deployed and run by the platform, so you do not need to provide a code package or container image.
    * ### Harness and models
    * | Harness | Model and connector configurations |
    * | --- | --- |
    * | `qwenpaw` | This type is used by default if `harness` is omitted during creation. Set `model.modelConnectionId` to the workspace model connection ID, and set `model.modelName` to the name of a model created under this connection. |
    * | `qodercli` | The qodercli connector must be enabled in the workspace. Set `model.modelConnectionId` to the model identifier returned by `ListConnectorModels`. `model.modelName` can be omitted. |
-   * `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This field can be omitted if there is only one key record, but it must be specified if there are multiple records. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
+   * `harness` is an object, such as `{"type":"qwenpaw"}`. For qodercli, set `harness.configuration.connectorServiceAccountKey` to the account key record ID returned by `ListConnectors`, not the original service account key. This parameter can be omitted if there is only one key record, but must be specified if there are multiple records. `connectorServiceAccountName` is the account name. Do not specify these two binding fields for qwenpaw.
    * The harness type cannot be changed after creation.
    * ### Instructions, templates, and skills
-   * `skills` uses the skill names in the workspace AI Registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a tag name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files included in the package are used, and no version selector is provided.
+   * `skills` uses the skill names in the workspace AI registry. If `sourceType=REFERENCE`, versions are referenced by `versionSelector`: use `LABEL` with a label name, or `VERSION` with a specific version number. If the selector is omitted, `LABEL/latest` is used. If `sourceType=STATIC`, static files bundled with the package are used, and no version selector is provided.
    * For `template.aiRegistry`, specify the agent template name and an optional version. If the version is omitted during creation, the published version is resolved and fixed. When a template is used, `instruction`, `promptVariables`, and `subAgents` are derived from the template, and the corresponding fields in the current request do not take effect. Explicit skills and template skills are recorded separately. You can query the target and effective versions by using `configuredSkills` and `skills`.
-   * If no template is used, you can set instructions by using `instruction`, declare variables by using `promptVariables`, and configure up to 20 sub-agents by using `subAgents`. The name and instruction of each sub-agent cannot be empty, and the name of each sub-agent must be unique. Tools currently use `tools[].type=MCP`.
+   * If no template is used, you can set instructions by using `instruction`, declare variables by using `promptVariables`, and configure up to 20 sub-agents by using `subAgents`. The name and instruction of a sub-agent cannot be empty, and each sub-agent name must be unique. Tools currently use `tools[].type=MCP`.
    * ### Runtime configurations and mounts
-   * Fields omitted in `runtime.hpa` use the following default values:
-   * | Field | Default value | Valid values and description |
+   * Omitted fields in `runtime.hpa` use the following default values:
+   * | Field | Default value | Valid values and descriptions |
    * | --- | --- | --- |
    * | `enabled` | `false` | Specifies whether to enable elastic scaling. |
    * | `minSandboxCount` | `1` | The minimum number of instances. Valid values: 0 to 100. |
    * | `maxSandboxCount` | `10` | The maximum number of instances. Valid values: 0 to 100. The value cannot be less than the minimum number. |
    * | `maxConcurrentSessionsPerSandbox` | `20` | The maximum number of concurrent sessions per instance. Valid values: 1 to 100. |
    * | `sessionTtlSeconds` | `600` | The maximum idle time for a session, in seconds. Valid values: 20 to 86400. |
-   * If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must provide `headerName`. Do not specify this field for other policies.
+   * If `sessionPolicy.type=ISOLATED_HEADER_FIELD`, you must provide `headerName`. Do not specify this parameter for other policies.
    * If `network` is provided, you must specify both `accessInternet.enabled` and `accessVpc.enabled`. Actual access is restricted by the workspace network configurations.
-   * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. It cannot conflict with platform-reserved directories, and it cannot be duplicated or form parent-child directory overwrites.
-   * File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first complete access point authorization by using `GetWorkspaceAgenticFsMountRamAuthorizeUrl`.
+   * The total number of `ossMounts` and `agenticFsMounts` cannot exceed 10. The mount target `mountPath` uses an absolute path in the container, such as `/data/train`. It cannot conflict with platform-reserved directories, and cannot be duplicated or form parent-child directory overwrites.
+   * File mounts are used to allow the agent to access persistent data. When you use AgenticFS, you can first call `GetWorkspaceAgenticFsMountRamAuthorizeUrl` to complete access point authorization.
    * The `path` for an OSS mount must be a non-empty directory prefix in a bucket. The `server` for an AgenticFS mount is the access point domain name, without a protocol, port, or path. The `path` is an existing non-empty relative directory in the access point. You cannot mount the root directory of the access point. If `readOnly` is omitted, the default value is `false`.
    * `environment.variables` configures environment variables, and `environment.credentialReferences` references workspace credentials. Environment variable names must be non-empty and unique, and values must be strings.
    * ### Query deployment results
-   * A successful response indicates that the request is accepted. Save the `agentId` and use `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and currently does not provide idempotency guarantees.
+   * A successful response indicates that the request is accepted. Save the `agentId` and call `GetManagedAgent` to query `latestVersionStatus`, `status`, and `sandboxPhaseCounts` to confirm the configuration processing and instance status. `clientToken` is a reserved query parameter and does not provide idempotency guarantees.
    * 
    * @param request - CreateManagedAgentRequest
    * @returns CreateManagedAgentResponse
@@ -2171,13 +2171,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or use the query API to confirm whether the service is ready.
+   * Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or call the query API to confirm whether the service is ready.
    * 
    * @remarks
    * Creates an MCP service in a workspace for agents to use the tools provided by the service.
    * The creation process is executed asynchronously. After submission, call [GetMcp](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp) to check whether the service is ready.
    * When deploying with a local code package, first call [GetMcpCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcpCodePackageUploadUrl) to obtain the URL and upload the file, and then fill the returned code package token into the deployment configuration.
-   * The clientToken parameter does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to create a new one.
+   * The clientToken parameter does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to recreate.
    * 
    * @param tmpReq - CreateMcpRequest
    * @param headers - map
@@ -2222,13 +2222,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or use the query API to confirm whether the service is ready.
+   * Creates an MCP service in a specified workspace. The creation process is asynchronous. You can check the returned status or call the query API to confirm whether the service is ready.
    * 
    * @remarks
    * Creates an MCP service in a workspace for agents to use the tools provided by the service.
    * The creation process is executed asynchronously. After submission, call [GetMcp](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp) to check whether the service is ready.
    * When deploying with a local code package, first call [GetMcpCodePackageUploadUrl](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcpCodePackageUploadUrl) to obtain the URL and upload the file, and then fill the returned code package token into the deployment configuration.
-   * The clientToken parameter does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to create a new one.
+   * The clientToken parameter does not provide idempotency guarantees. If the request result is not confirmed, query existing services before deciding whether to recreate.
    * 
    * @param request - CreateMcpRequest
    * @returns CreateMcpResponse
@@ -3340,11 +3340,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a credential in a specified workspace and the ciphertext hosted in the credential service. After the credential is deleted, agents bound to the credential can no longer access its content.
+   * Deletes a credential in a specified workspace and deletes the ciphertext hosted in the credential service. After deletion, agents bound to the credential can no longer obtain the credential content.
    * 
    * @remarks
-   * Deletes an access credential that is no longer used in a workspace.
-   * If the credential is still bound to an MCP service, dissociate it before deletion.
+   * Deletes access credentials that are no longer used in a workspace.
+   * If the credential is still bound to an MCP service, you must unbind it before deletion.
    * 
    * @param request - DeleteCredentialRequest
    * @param headers - map
@@ -3377,11 +3377,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a credential in a specified workspace and the ciphertext hosted in the credential service. After the credential is deleted, agents bound to the credential can no longer access its content.
+   * Deletes a credential in a specified workspace and deletes the ciphertext hosted in the credential service. After deletion, agents bound to the credential can no longer obtain the credential content.
    * 
    * @remarks
-   * Deletes an access credential that is no longer used in a workspace.
-   * If the credential is still bound to an MCP service, dissociate it before deletion.
+   * Deletes access credentials that are no longer used in a workspace.
+   * If the credential is still bound to an MCP service, you must unbind it before deletion.
    * 
    * @param request - DeleteCredentialRequest
    * @returns DeleteCredentialResponse
@@ -5646,10 +5646,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.
+   * Queries the asset management properties and current processing status. After uploading, rebuilding, or editing chunk content, you can poll the status parameter of this API until it returns COMPLETED or FAILED. For the cause of failure, refer to lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept the clientToken parameter and does not return receipts for chunk updates or historical modifications. If a deletion request is accepted, querying the asset returns a resource not found error.
    * 
    * @remarks
-   * Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.
+   * Queries asset information and processing status. After uploading, re-chunking, or editing content, you can poll the status parameter until it reaches COMPLETED or FAILED. For the cause of failure, refer to lastError. To check whether the published result is available, refer to publishedResultAvailable. After a deletion request is accepted, the asset can no longer be queried.
    * 
    * @param request - GetAssetRequest
    * @param headers - map
@@ -5676,10 +5676,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.
+   * Queries the asset management properties and current processing status. After uploading, rebuilding, or editing chunk content, you can poll the status parameter of this API until it returns COMPLETED or FAILED. For the cause of failure, refer to lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept the clientToken parameter and does not return receipts for chunk updates or historical modifications. If a deletion request is accepted, querying the asset returns a resource not found error.
    * 
    * @remarks
-   * Queries the asset management properties and current processing status. Poll the status parameter of this operation until it returns COMPLETED or FAILED for upload, rebuild, and chunk content editing operations. Refer to lastError for failure causes. The publishedResultAvailable parameter indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. A resource not found error is returned after a deletion request is accepted.
+   * Queries asset information and processing status. After uploading, re-chunking, or editing content, you can poll the status parameter until it reaches COMPLETED or FAILED. For the cause of failure, refer to lastError. To check whether the published result is available, refer to publishedResultAvailable. After a deletion request is accepted, the asset can no longer be queried.
    * 
    * @param request - GetAssetRequest
    * @returns GetAssetResponse
@@ -5785,17 +5785,17 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Procedure
-   * 1. Obtain the `mediaToken` of the target chunk from `data.chunks[]` in `SearchKnowledgeBase`, `data` in `GetChunk`, or `items[]` in `ListChunks`. This token is not returned for text chunks.
-   * 2. Call this operation in the original workspace and knowledge base, and pass `mediaToken` as a query parameter. If `mediaVariant` is omitted, image chunks return images, and audio and video chunks return their corresponding clips. To obtain a representative frame image of a video clip, set `mediaVariant` to `FRAME`.
-   * 3. Send an HTTPS GET request to `data.mediaUrl` to download the media before the time specified by `data.expiresAt`. To download the original asset, call `GetAssetDownloadUrl`.
+   * 1. Obtain the mediaToken of the target chunk from data.chunks[] of SearchKnowledgeBase, data of GetChunk, or items[] of ListChunks. This token is not returned for text chunks.
+   * 2. Call this operation in the original workspace and knowledge base, and pass mediaToken as a query parameter. If mediaVariant is omitted, image chunks return images, and audio and video chunks return the corresponding clips. To obtain a representative frame image of a video clip, set mediaVariant to FRAME.
+   * 3. Before the time specified by data.expiresAt, send an HTTPS GET request to data.mediaUrl to download the media. To download the original asset, call GetAssetDownloadUrl.
    * ## Permissions and validity period
-   * - Both Alibaba Cloud accounts and RAM users can call this operation. RAM users must have the `agentcore:GetChunkMediaUrl` permission on the target knowledge base. If you only have search permissions, you can set `mediaReturnMode=URL` when calling `SearchKnowledgeBase` to directly obtain the download URLs of media in the search results.
-   * - A `mediaToken` is valid for 15 minutes from the time it is signed. The download URL has an independent timer starting from its generation and is valid for up to 15 minutes, subject to `data.expiresAt`.
+   * - Both Alibaba Cloud accounts and RAM users can call this operation. RAM users must have the agentcore:GetChunkMediaUrl permission on the target knowledge base. If you only have search permissions, you can set mediaReturnMode=URL when calling SearchKnowledgeBase to directly obtain the download URLs of the media in the search results.
+   * - A mediaToken is valid for 15 minutes from the time it is signed. The download URL has an independent timer starting from its generation and is valid for up to 15 minutes, subject to data.expiresAt.
    * - After a new version is released, tokens of the old version become invalid. If an asset or chunk is disabled or deleted, you can no longer obtain its download URL, although previously issued URLs may remain available until they expire. Do not log tokens, full request URLs, or download URLs.
    * ## FAQ
-   * - `400 InvalidParameter` indicates an invalid parameter. Check whether `mediaToken` is empty or exceeds 512 characters, whether query parameters are duplicated, and the value and case of `mediaVariant`.
-   * - `403 Forbidden.AccessDenied` or `403 NoPermission` indicates that the system will deny access. Check whether the caller has the permission to invoke the `agentcore:GetChunkMediaUrl` operation on the target knowledge base.
-   * - If you receive `404 Resource.NotFound`, verify the workspace and knowledge base, re-query published and enabled chunks, and use a new token. If the request failed only when `FRAME` is requested, confirm that the video has a representative frame, or use `CLIP` to obtain the video clip.
+   * - 400 InvalidParameter indicates an invalid parameter. Check whether mediaToken is empty or exceeds 512 characters, whether query parameters are duplicated, and the value and case of mediaVariant.
+   * - 403 Forbidden.AccessDenied or 403 NoPermission indicates an access deny. Check whether the invoker has the agentcore:GetChunkMediaUrl permission on the target knowledge base.
+   * - If you receive 404 Resource.NotFound, verify the workspace and knowledge base, re-query the published and enabled chunks, and use a new token. If the request failed only when FRAME is requested, confirm that the video has a representative frame, or use CLIP to obtain the video clip.
    * 
    * @param request - GetChunkMediaUrlRequest
    * @param headers - map
@@ -5836,17 +5836,17 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Procedure
-   * 1. Obtain the `mediaToken` of the target chunk from `data.chunks[]` in `SearchKnowledgeBase`, `data` in `GetChunk`, or `items[]` in `ListChunks`. This token is not returned for text chunks.
-   * 2. Call this operation in the original workspace and knowledge base, and pass `mediaToken` as a query parameter. If `mediaVariant` is omitted, image chunks return images, and audio and video chunks return their corresponding clips. To obtain a representative frame image of a video clip, set `mediaVariant` to `FRAME`.
-   * 3. Send an HTTPS GET request to `data.mediaUrl` to download the media before the time specified by `data.expiresAt`. To download the original asset, call `GetAssetDownloadUrl`.
+   * 1. Obtain the mediaToken of the target chunk from data.chunks[] of SearchKnowledgeBase, data of GetChunk, or items[] of ListChunks. This token is not returned for text chunks.
+   * 2. Call this operation in the original workspace and knowledge base, and pass mediaToken as a query parameter. If mediaVariant is omitted, image chunks return images, and audio and video chunks return the corresponding clips. To obtain a representative frame image of a video clip, set mediaVariant to FRAME.
+   * 3. Before the time specified by data.expiresAt, send an HTTPS GET request to data.mediaUrl to download the media. To download the original asset, call GetAssetDownloadUrl.
    * ## Permissions and validity period
-   * - Both Alibaba Cloud accounts and RAM users can call this operation. RAM users must have the `agentcore:GetChunkMediaUrl` permission on the target knowledge base. If you only have search permissions, you can set `mediaReturnMode=URL` when calling `SearchKnowledgeBase` to directly obtain the download URLs of media in the search results.
-   * - A `mediaToken` is valid for 15 minutes from the time it is signed. The download URL has an independent timer starting from its generation and is valid for up to 15 minutes, subject to `data.expiresAt`.
+   * - Both Alibaba Cloud accounts and RAM users can call this operation. RAM users must have the agentcore:GetChunkMediaUrl permission on the target knowledge base. If you only have search permissions, you can set mediaReturnMode=URL when calling SearchKnowledgeBase to directly obtain the download URLs of the media in the search results.
+   * - A mediaToken is valid for 15 minutes from the time it is signed. The download URL has an independent timer starting from its generation and is valid for up to 15 minutes, subject to data.expiresAt.
    * - After a new version is released, tokens of the old version become invalid. If an asset or chunk is disabled or deleted, you can no longer obtain its download URL, although previously issued URLs may remain available until they expire. Do not log tokens, full request URLs, or download URLs.
    * ## FAQ
-   * - `400 InvalidParameter` indicates an invalid parameter. Check whether `mediaToken` is empty or exceeds 512 characters, whether query parameters are duplicated, and the value and case of `mediaVariant`.
-   * - `403 Forbidden.AccessDenied` or `403 NoPermission` indicates that the system will deny access. Check whether the caller has the permission to invoke the `agentcore:GetChunkMediaUrl` operation on the target knowledge base.
-   * - If you receive `404 Resource.NotFound`, verify the workspace and knowledge base, re-query published and enabled chunks, and use a new token. If the request failed only when `FRAME` is requested, confirm that the video has a representative frame, or use `CLIP` to obtain the video clip.
+   * - 400 InvalidParameter indicates an invalid parameter. Check whether mediaToken is empty or exceeds 512 characters, whether query parameters are duplicated, and the value and case of mediaVariant.
+   * - 403 Forbidden.AccessDenied or 403 NoPermission indicates an access deny. Check whether the invoker has the agentcore:GetChunkMediaUrl permission on the target knowledge base.
+   * - If you receive 404 Resource.NotFound, verify the workspace and knowledge base, re-query the published and enabled chunks, and use a new token. If the request failed only when FRAME is requested, confirm that the video has a representative frame, or use CLIP to obtain the video clip.
    * 
    * @param request - GetChunkMediaUrlRequest
    * @returns GetChunkMediaUrlResponse
@@ -5863,7 +5863,7 @@ export default class Client extends OpenApi {
    * @remarks
    * Queries the details of a specified credential and returns the list of agents bound to the credential.
    * ### Response content
-   * Queries the credential type, description, scope of application, and binding information. The `apiKey` and `mcpHeader` types are supported.
+   * Queries the credential type, description, applicable scope, and binding information. The `apiKey` and `mcpHeader` types are supported.
    * - `apiKey`: The key value is returned in a masked format.
    * - `mcpHeader`: The configured header name is returned, but the header value is not returned. The `resourceType` of the applicable resource is `mcpServer`.
    * To modify the configuration, call [UpdateCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCredential).
@@ -5898,7 +5898,7 @@ export default class Client extends OpenApi {
    * @remarks
    * Queries the details of a specified credential and returns the list of agents bound to the credential.
    * ### Response content
-   * Queries the credential type, description, scope of application, and binding information. The `apiKey` and `mcpHeader` types are supported.
+   * Queries the credential type, description, applicable scope, and binding information. The `apiKey` and `mcpHeader` types are supported.
    * - `apiKey`: The key value is returned in a masked format.
    * - `mcpHeader`: The configured header name is returned, but the header value is not returned. The `resourceType` of the applicable resource is `mcpServer`.
    * To modify the configuration, call [UpdateCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateCredential).
@@ -6620,7 +6620,7 @@ export default class Client extends OpenApi {
    * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
    * 
    * @remarks
-   * Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and refer to the lastError field for why it failed. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.
+   * Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and the lastError field to identify the causes of failed operations. Specific model, vector dimensions, and chunking configurations are not returned in the intelligent pattern.
    * 
    * @param request - GetKnowledgeBaseRequest
    * @param headers - map
@@ -6650,7 +6650,7 @@ export default class Client extends OpenApi {
    * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
    * 
    * @remarks
-   * Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and refer to the lastError field for why it failed. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.
+   * Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and the lastError field to identify the causes of failed operations. Specific model, vector dimensions, and chunking configurations are not returned in the intelligent pattern.
    * 
    * @param request - GetKnowledgeBaseRequest
    * @returns GetKnowledgeBaseResponse
@@ -6733,10 +6733,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a specified MCP service, such as the address, type, status, authentication configuration, and protocol.
+   * Queries the details of a specified MCP service, including the address, type, status, authentication configuration, and protocol.
    * 
    * @remarks
-   * Queries the details of a specified MCP service, such as the address, type, status, authentication configuration, and protocol.
+   * Queries the details of a specified MCP service, including the address, type, status, authentication configuration, and protocol.
    * 
    * @param request - GetMcpRequest
    * @param headers - map
@@ -6763,10 +6763,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a specified MCP service, such as the address, type, status, authentication configuration, and protocol.
+   * Queries the details of a specified MCP service, including the address, type, status, authentication configuration, and protocol.
    * 
    * @remarks
-   * Queries the details of a specified MCP service, such as the address, type, status, authentication configuration, and protocol.
+   * Queries the details of a specified MCP service, including the address, type, status, authentication configuration, and protocol.
    * 
    * @param request - GetMcpRequest
    * @returns GetMcpResponse
@@ -8607,13 +8607,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for credentials in a specified workspace. Filters credentials by type using credentialType and by name using fuzzy match with nameLike. Specifies the maximum number of records per page using maxResults and retrieves the next page using nextToken. If maxResults is not specified, the server returns 10 records by default.
+   * Performs a paging query for credentials in a specified workspace. Filters by type using credentialType, performs fuzzy filtering by credential name using nameLike, specifies the maximum number of records per page using maxResults, and retrieves the next page using nextToken. If maxResults is not specified, the server returns 10 records by default.
    * 
    * @remarks
-   * Performs a paged query for credentials in a specified workspace.
+   * Performs a paging query for credentials in a specified workspace.
    * ### Query and paging
-   * Filters by `apiKey` or `mcpHeader` type using `credentialType`, and performs fuzzy filtering by name using `nameLike`.
-   * Uses `maxResults` to specify the number of records per page and uses `nextToken` in the response to retrieve the next page. The returned credential content is desensitized. To query the details of a single credential, call [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential).
+   * Filter by apiKey or mcpHeader type using credentialType, and perform fuzzy filtering by name using nameLike.
+   * Use maxResults to specify the number of records per page, and use nextToken in the response to retrieve the next page. The returned credential content is desensitized. For details about a single credential, call [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential).
    * 
    * @param request - ListCredentialsRequest
    * @param headers - map
@@ -8643,6 +8643,10 @@ export default class Client extends OpenApi {
       query["nextToken"] = request.nextToken;
     }
 
+    if (!$dara.isNull(request.skip)) {
+      query["skip"] = request.skip;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       headers: headers,
       query: OpenApiUtil.query(query),
@@ -8662,13 +8666,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query for credentials in a specified workspace. Filters credentials by type using credentialType and by name using fuzzy match with nameLike. Specifies the maximum number of records per page using maxResults and retrieves the next page using nextToken. If maxResults is not specified, the server returns 10 records by default.
+   * Performs a paging query for credentials in a specified workspace. Filters by type using credentialType, performs fuzzy filtering by credential name using nameLike, specifies the maximum number of records per page using maxResults, and retrieves the next page using nextToken. If maxResults is not specified, the server returns 10 records by default.
    * 
    * @remarks
-   * Performs a paged query for credentials in a specified workspace.
+   * Performs a paging query for credentials in a specified workspace.
    * ### Query and paging
-   * Filters by `apiKey` or `mcpHeader` type using `credentialType`, and performs fuzzy filtering by name using `nameLike`.
-   * Uses `maxResults` to specify the number of records per page and uses `nextToken` in the response to retrieve the next page. The returned credential content is desensitized. To query the details of a single credential, call [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential).
+   * Filter by apiKey or mcpHeader type using credentialType, and perform fuzzy filtering by name using nameLike.
+   * Use maxResults to specify the number of records per page, and use nextToken in the response to retrieve the next page. The returned credential content is desensitized. For details about a single credential, call [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential).
    * 
    * @param request - ListCredentialsRequest
    * @returns ListCredentialsResponse
@@ -9241,10 +9245,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query of knowledge bases in a specified workspace of the current tenant. Each returned item includes the status and lastError fields, which can be used to query the progress of knowledge base creation and deletion, and the cause of any failures.
+   * Performs a paging query on knowledge bases in a specified workspace of the current tenant. Each item returns the status and lastError fields, which can be used to query the progress of knowledge base creation and deletion and the reasons for failures.
    * 
    * @remarks
-   * Performs a paging query of knowledge bases in a specified workspace. You can use the status field to check the creation progress and the lastError field to identify the cause of a failed operation. In intelligent mode, specific models, vector dimensions, and chunking configurations are not returned.
+   * Performs a paging query on knowledge bases in a specified workspace. Use the status field to check the creation progress, and refer to lastError for the reasons for failed operations. The intelligent mode does not return specific models, vector dimensions, or chunking configurations.
    * 
    * @param request - ListKnowledgeBasesRequest
    * @param headers - map
@@ -9281,10 +9285,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query of knowledge bases in a specified workspace of the current tenant. Each returned item includes the status and lastError fields, which can be used to query the progress of knowledge base creation and deletion, and the cause of any failures.
+   * Performs a paging query on knowledge bases in a specified workspace of the current tenant. Each item returns the status and lastError fields, which can be used to query the progress of knowledge base creation and deletion and the reasons for failures.
    * 
    * @remarks
-   * Performs a paging query of knowledge bases in a specified workspace. You can use the status field to check the creation progress and the lastError field to identify the cause of a failed operation. In intelligent mode, specific models, vector dimensions, and chunking configurations are not returned.
+   * Performs a paging query on knowledge bases in a specified workspace. Use the status field to check the creation progress, and refer to lastError for the reasons for failed operations. The intelligent mode does not return specific models, vector dimensions, or chunking configurations.
    * 
    * @param request - ListKnowledgeBasesRequest
    * @returns ListKnowledgeBasesResponse
@@ -9536,10 +9540,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
+   * Performs a paged query of MCP services and their configurations and statuses in a specified workspace by using paging.
    * 
    * @remarks
-   * Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
+   * Performs a paged query of MCP services and their configurations and statuses in a specified workspace by using paging.
    * 
    * @param request - ListMcpsRequest
    * @param headers - map
@@ -9604,10 +9608,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
+   * Performs a paged query of MCP services and their configurations and statuses in a specified workspace by using paging.
    * 
    * @remarks
-   * Performs a paged query to retrieve the MCP services and their configurations and status in a specified workspace with paging.
+   * Performs a paged query of MCP services and their configurations and statuses in a specified workspace by using paging.
    * 
    * @param request - ListMcpsRequest
    * @returns ListMcpsResponse
@@ -11889,10 +11893,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+   * Performs keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. The initial search phase provides eventual consistency. Newly published results are searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
    * 
    * @remarks
-   * Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+   * Performs keyword, vector, or hybrid search in a knowledge base. Returns only published and accessible results. The actual number of results may be less than the topK value. You may need to wait briefly before newly published results are searchable. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Try again later. If a 409 VersionConflict error is returned, retry the request.
    * 
    * @param tmpReq - SearchKnowledgeBaseRequest
    * @param headers - map
@@ -11931,10 +11935,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+   * Performs keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. The initial search phase provides eventual consistency. Newly published results are searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
    * 
    * @remarks
-   * Executes keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. Phase I search provides eventual consistency. Newly published results can be searched after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+   * Performs keyword, vector, or hybrid search in a knowledge base. Returns only published and accessible results. The actual number of results may be less than the topK value. You may need to wait briefly before newly published results are searchable. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Try again later. If a 409 VersionConflict error is returned, retry the request.
    * 
    * @param request - SearchKnowledgeBaseRequest
    * @returns SearchKnowledgeBaseResponse
@@ -12420,10 +12424,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+   * Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query. When only the enabled status is modified, the system synchronously writes to the underlying storage after reading the currently published results, validating the token, and locking the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute. New results published during this process are not followed, rolled back, or appended, and no version conflicts occur after additional writes. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete results. You can call the GetAsset operation to query the current status, lastError, and publishedResultAvailable of the document. Content editing with the same clientToken idempotently replays the original result. If the token expires at the beginning of the request, Chunk.VersionConflict is returned. Execution generations are managed only on the backend.
    * 
    * @remarks
-   * Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+   * Updates the content or enabled status of a single chunk. You must pass back the latest chunkToken. If Chunk.VersionConflict occurs, query the chunk again. Modifying only the enabled status takes effect synchronously, but retrieval may experience a brief delay. Modifying the content is only allowed for assets in the COMPLETED state. Content editing is processed asynchronously and can be retried with the same clientToken and parameters.
    * 
    * @param tmpReq - UpdateChunkRequest
    * @param headers - map
@@ -12468,10 +12472,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+   * Updates the content or enabled status of a chunk by its logical sequence number. You must pass back the opaque chunkToken returned by the query. When only the enabled status is modified, the system synchronously writes to the underlying storage after reading the currently published results, validating the token, and locking the target at the beginning of the request. Enabling or disabling is allowed when published results exist and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute. New results published during this process are not followed, rolled back, or appended, and no version conflicts occur after additional writes. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, which may cause a brief delay in retrieval. Modifying the content is only allowed when the status is COMPLETED. The system asynchronously computes the target vectors and publishes the complete results. You can call the GetAsset operation to query the current status, lastError, and publishedResultAvailable of the document. Content editing with the same clientToken idempotently replays the original result. If the token expires at the beginning of the request, Chunk.VersionConflict is returned. Execution generations are managed only on the backend.
    * 
    * @remarks
-   * Updates the content or enabled status of a chunk by its logical sequence number. The opaque chunkToken returned by the query must be passed back. When only the enabled status is modified, Magic synchronously writes to OTS after reading the current published result, verifying the token, and fixing the target at the beginning of the request. Enabling or disabling is allowed when a published result exists and is not deleted, including the PENDING, PROCESSING, and FAILED states, without waiting for FC. New results published during this period are not followed, rolled back, or appended to avoid version conflicts after writing. New results are not guaranteed to inherit concurrent enable or disable operations. Indexes are synchronized asynchronously, and retrieval may experience brief delays. Modifying the content is only allowed in the COMPLETED state. Target vectors are calculated asynchronously and the complete result is published. You can query the current status, lastError, and publishedResultAvailable of the document by calling GetAsset. Content editing with the same clientToken idempotently replays the original result. An expired token at the beginning of the request returns Chunk.VersionConflict. Execution generations are managed only on the backend.
+   * Updates the content or enabled status of a single chunk. You must pass back the latest chunkToken. If Chunk.VersionConflict occurs, query the chunk again. Modifying only the enabled status takes effect synchronously, but retrieval may experience a brief delay. Modifying the content is only allowed for assets in the COMPLETED state. Content editing is processed asynchronously and can be retried with the same clientToken and parameters.
    * 
    * @param request - UpdateChunkRequest
    * @returns UpdateChunkResponse
@@ -12483,10 +12487,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Synchronously enables or disables 1 to 100 chunks within the same asset. Each item requires chunkSeq, chunkToken, and enabled. Sequence numbers must be unique, and the request body is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled if they have published results and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.
+   * Synchronously enables or disables 1 to 100 chunks within the same asset. chunkSeq, chunkToken, and enabled are required for each item. Sequence numbers must be unique, and body content is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled as long as published results exist and are not deleted, including those in PENDING, PROCESSING, or FAILED states, without waiting for Function Compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.
    * 
    * @remarks
-   * Synchronously enables or disables 1 to 100 chunks within the same asset. Each item requires chunkSeq, chunkToken, and enabled. Sequence numbers must be unique, and the request body is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled if they have published results and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.
+   * Enables or disables 1 to 100 chunks within the same asset in batches. Body text, images, and audio or video clips are supported. Only the enabled field can be modified. To edit body text, use UpdateChunk. If a token expires, the entire batch returns Chunk.VersionConflict. Query the chunks again. Partial success is allowed for writes. Check results and failedCount. Retrieval may experience brief delays.
    * 
    * @param tmpReq - UpdateChunksRequest
    * @param headers - map
@@ -12525,10 +12529,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Synchronously enables or disables 1 to 100 chunks within the same asset. Each item requires chunkSeq, chunkToken, and enabled. Sequence numbers must be unique, and the request body is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled if they have published results and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.
+   * Synchronously enables or disables 1 to 100 chunks within the same asset. chunkSeq, chunkToken, and enabled are required for each item. Sequence numbers must be unique, and body content is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled as long as published results exist and are not deleted, including those in PENDING, PROCESSING, or FAILED states, without waiting for Function Compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.
    * 
    * @remarks
-   * Synchronously enables or disables 1 to 100 chunks within the same asset. Each item requires chunkSeq, chunkToken, and enabled. Sequence numbers must be unique, and the request body is not supported. The request reads the currently published results at the start, validates all tokens, and fixes the targets. If any token has expired, the entire request returns Chunk.VersionConflict. Chunks can be enabled or disabled if they have published results and are not deleted, including those in the PENDING, PROCESSING, or FAILED state, without waiting for function compute (FC). New results published during this process are not followed, rolled back, or appended with post-write version conflicts. New results are not guaranteed to inherit concurrent enablement or disablement. Partial success is allowed for writes. Check results and failedCount. Indexes are synchronized asynchronously, and retrieval may experience brief delays. FC is not called, and clientToken or polling is not required.
+   * Enables or disables 1 to 100 chunks within the same asset in batches. Body text, images, and audio or video clips are supported. Only the enabled field can be modified. To edit body text, use UpdateChunk. If a token expires, the entire batch returns Chunk.VersionConflict. Query the chunks again. Partial success is allowed for writes. Check results and failedCount. Retrieval may experience brief delays.
    * 
    * @param request - UpdateChunksRequest
    * @returns UpdateChunksResponse
@@ -12604,16 +12608,16 @@ export default class Client extends OpenApi {
    * @remarks
    * Updates the content, description, or MCP header application scope of a specified credential.
    * ### Update rules
-   * You must modify at least one of the following: credential content, description, or application scope. If you only modify the application scope, you do not need to submit `credentialMetadata` or `description`.
-   * - Omit `credentialMetadata`: The original credential content is retained. If provided, submit a JSON string based on the original credential type.
-   * - Omit `description`: The original description is retained.
-   * - The credential name and `credentialType` cannot be modified.
+   * You must modify at least one of the following: credential content, description, or application scope. If you only modify the application scope, you do not need to submit credentialMetadata or description.
+   * - Omit credentialMetadata: The original credential content is retained. If provided, submit a JSON string based on the original credential type.
+   * - Omit description: The original description is retained.
+   * - The credential name and credentialType cannot be modified.
    * ### MCP header application scope
-   * Only `mcpHeader` supports updating the application scope. Do not submit `resourceScope` or `resourceRefs` for `apiKey`.
+   * Only mcpHeader supports updating the application scope. For apiKey, do not submit resourceScope or resourceRefs.
    * - Omit both the scope and the resource list: The original configuration is retained.
-   * - Submit `resourceRefs`: You must also submit `resourceScope`.
-   * - `resourceScope=ALL`: Omit `resourceRefs`.
-   * - `resourceScope=SPECIFIED`: Submit `resourceRefs`. An empty array `[]` is allowed during updates. For each item, specify `resourceType=mcpServer` and `resourceId`.
+   * - Submit resourceRefs: You must also submit resourceScope.
+   * - resourceScope=ALL: Omit resourceRefs.
+   * - resourceScope=SPECIFIED: Submit resourceRefs. An empty array [] is allowed during updates. For each item, specify resourceType=mcpServer and resourceId.
    * ### Query results
    * After the update, call [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential) to query the current configuration and the masked credential content.
    * 
@@ -12665,16 +12669,16 @@ export default class Client extends OpenApi {
    * @remarks
    * Updates the content, description, or MCP header application scope of a specified credential.
    * ### Update rules
-   * You must modify at least one of the following: credential content, description, or application scope. If you only modify the application scope, you do not need to submit `credentialMetadata` or `description`.
-   * - Omit `credentialMetadata`: The original credential content is retained. If provided, submit a JSON string based on the original credential type.
-   * - Omit `description`: The original description is retained.
-   * - The credential name and `credentialType` cannot be modified.
+   * You must modify at least one of the following: credential content, description, or application scope. If you only modify the application scope, you do not need to submit credentialMetadata or description.
+   * - Omit credentialMetadata: The original credential content is retained. If provided, submit a JSON string based on the original credential type.
+   * - Omit description: The original description is retained.
+   * - The credential name and credentialType cannot be modified.
    * ### MCP header application scope
-   * Only `mcpHeader` supports updating the application scope. Do not submit `resourceScope` or `resourceRefs` for `apiKey`.
+   * Only mcpHeader supports updating the application scope. For apiKey, do not submit resourceScope or resourceRefs.
    * - Omit both the scope and the resource list: The original configuration is retained.
-   * - Submit `resourceRefs`: You must also submit `resourceScope`.
-   * - `resourceScope=ALL`: Omit `resourceRefs`.
-   * - `resourceScope=SPECIFIED`: Submit `resourceRefs`. An empty array `[]` is allowed during updates. For each item, specify `resourceType=mcpServer` and `resourceId`.
+   * - Submit resourceRefs: You must also submit resourceScope.
+   * - resourceScope=ALL: Omit resourceRefs.
+   * - resourceScope=SPECIFIED: Submit resourceRefs. An empty array [] is allowed during updates. For each item, specify resourceType=mcpServer and resourceId.
    * ### Query results
    * After the update, call [GetCredential](https://api.aliyun.com/document/AgentCore/2026-08-04/GetCredential) to query the current configuration and the masked credential content.
    * 
@@ -13224,10 +13228,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+   * Updates the name, description, chunking, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. Chunking configurations apply only to subsequently uploaded assets and do not implicitly rebuild existing assets.
    * 
    * @remarks
-   * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), upload type, metadata definition, embedding model, and embedding dimensions cannot be modified after creation. Modifying the chunking configuration is not supported in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.
+   * Updates the name, description, chunking, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, embedding model, and dimensions cannot be modified after creation. Chunking configuration modifications are not supported in intelligent mode. In custom mode, new chunking configurations apply only to subsequently uploaded or reprocessed assets and do not automatically reprocess existing assets.
    * 
    * @param tmpReq - UpdateKnowledgeBaseRequest
    * @param headers - map
@@ -13272,10 +13276,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
+   * Updates the name, description, chunking, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. Chunking configurations apply only to subsequently uploaded assets and do not implicitly rebuild existing assets.
    * 
    * @remarks
-   * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), upload type, metadata definition, embedding model, and embedding dimensions cannot be modified after creation. Modifying the chunking configuration is not supported in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.
+   * Updates the name, description, chunking, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, embedding model, and dimensions cannot be modified after creation. Chunking configuration modifications are not supported in intelligent mode. In custom mode, new chunking configurations apply only to subsequently uploaded or reprocessed assets and do not automatically reprocess existing assets.
    * 
    * @param request - UpdateKnowledgeBaseRequest
    * @returns UpdateKnowledgeBaseResponse
@@ -13426,7 +13430,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Updates the address, description, authentication, or Swagger configuration of an MCP service. The service type and protocol cannot be modified after creation.
-   * The update process is executed asynchronously. After submission, call [GetMcp](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp) to query the processing result. The clientToken parameter does not currently provide idempotency guarantees. If the request result is not confirmed, query the current configuration and status first.
+   * The update process is executed asynchronously. After submission, call GetMcp to query the processing result. The clientToken parameter does not currently provide idempotency guarantees. If the request result is not confirmed, query the current configuration and status first.
+   * [GetMcp](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp)
    * 
    * @param tmpReq - UpdateMcpRequest
    * @param headers - map
@@ -13475,7 +13480,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Updates the address, description, authentication, or Swagger configuration of an MCP service. The service type and protocol cannot be modified after creation.
-   * The update process is executed asynchronously. After submission, call [GetMcp](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp) to query the processing result. The clientToken parameter does not currently provide idempotency guarantees. If the request result is not confirmed, query the current configuration and status first.
+   * The update process is executed asynchronously. After submission, call GetMcp to query the processing result. The clientToken parameter does not currently provide idempotency guarantees. If the request result is not confirmed, query the current configuration and status first.
+   * [GetMcp](https://api.aliyun.com/document/AgentCore/2026-08-04/GetMcp)
    * 
    * @param request - UpdateMcpRequest
    * @returns UpdateMcpResponse

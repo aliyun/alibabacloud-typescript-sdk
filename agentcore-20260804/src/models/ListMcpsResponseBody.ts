@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools extends $dara.Model {
   /**
    * @remarks
-   * The definition digest obtained from the ListMcpTools operation or validation results of the source MCP. This field is required for virtual MCPs. The client must pass this value back as is without calculating it. It is used only to manually update the validation baseline and does not freeze the runtime schema.
+   * The expected SHA-256 definition digest returned by the ListMcpTools operation or the validation result. This parameter is required for a virtual MCP.
    * 
    * @example
    * e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -13,7 +13,7 @@ export class ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools extends $
   expectedDigest?: string;
   /**
    * @remarks
-   * The name of the source tool. This field is required for virtual MCPs.
+   * The name of the source tool. This parameter is required for a virtual MCP.
    * 
    * @example
    * get-current-time
@@ -45,7 +45,7 @@ export class ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools extends $
 export class ListMcpsResponseBodyItemsAppliedVirtualConfigSources extends $dara.Model {
   /**
    * @remarks
-   * The source MCP ID in the current workspace. This field is required for virtual MCPs.
+   * The source MCP ID in the current workspace. This parameter is required for a virtual MCP.
    * 
    * @example
    * mcp-server-source-1
@@ -53,7 +53,7 @@ export class ListMcpsResponseBodyItemsAppliedVirtualConfigSources extends $dara.
   mcpServerId?: string;
   /**
    * @remarks
-   * The manually selected tools. This field is required for virtual MCPs. Specify at least one tool per source and up to 100 tools across all sources.
+   * The manually selected tools. This parameter is required for a virtual MCP. You must select at least one tool per source, and the total number of tools across all sources cannot exceed 100.
    */
   tools?: ListMcpsResponseBodyItemsAppliedVirtualConfigSourcesTools[];
   static names(): { [key: string]: string } {
@@ -85,7 +85,7 @@ export class ListMcpsResponseBodyItemsAppliedVirtualConfigSources extends $dara.
 export class ListMcpsResponseBodyItemsAppliedVirtualConfig extends $dara.Model {
   /**
    * @remarks
-   * The source MCPs selected for the virtual MCP. This field is required for virtual MCPs. Specify 1 to 10 different source MCPs.
+   * The source MCPs selected by the virtual MCP.
    */
   sources?: ListMcpsResponseBodyItemsAppliedVirtualConfigSources[];
   static names(): { [key: string]: string } {
@@ -115,7 +115,7 @@ export class ListMcpsResponseBodyItemsAppliedVirtualConfig extends $dara.Model {
 export class ListMcpsResponseBodyItemsAuthCodePackage extends $dara.Model {
   /**
    * @remarks
-   * The API Key used to verify MCP callers.
+   * The API key used to verify the MCP caller.
    * 
    * @example
    * example-api-key
@@ -123,7 +123,7 @@ export class ListMcpsResponseBodyItemsAuthCodePackage extends $dara.Model {
   apiKey?: string;
   /**
    * @remarks
-   * The name of the request header that carries the API Key.
+   * The name of the request header that carries the API key.
    * 
    * @example
    * X-API-Key
@@ -265,12 +265,20 @@ export class ListMcpsResponseBodyItemsAuthHttpToMcp extends $dara.Model {
 export class ListMcpsResponseBodyItemsAuth extends $dara.Model {
   /**
    * @remarks
-   * The API Key authentication configuration for callers of code-deployed MCP.
+   * The direct authentication method.
+   * 
+   * @example
+   * OAUTH2
+   */
+  authenticationType?: string;
+  /**
+   * @remarks
+   * The caller API key authentication configuration for code-deployed MCP.
    */
   codePackage?: ListMcpsResponseBodyItemsAuthCodePackage;
   /**
    * @remarks
-   * The direct proxy authentication configuration.
+   * The authentication configuration for the direct proxy.
    */
   directProxy?: ListMcpsResponseBodyItemsAuthDirectProxy;
   /**
@@ -283,21 +291,33 @@ export class ListMcpsResponseBodyItemsAuth extends $dara.Model {
    * The list of HTTP_TO_MCP authentication configurations.
    */
   httpToMcp?: ListMcpsResponseBodyItemsAuthHttpToMcp[];
+  /**
+   * @remarks
+   * The OAuth2 credential ID.
+   * 
+   * @example
+   * cred-123456789d3c4efbbc7db5677856744a
+   */
+  oauth2CredentialId?: string;
   static names(): { [key: string]: string } {
     return {
+      authenticationType: 'authenticationType',
       codePackage: 'codePackage',
       directProxy: 'directProxy',
       enabled: 'enabled',
       httpToMcp: 'httpToMcp',
+      oauth2CredentialId: 'oauth2CredentialId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      authenticationType: 'string',
       codePackage: ListMcpsResponseBodyItemsAuthCodePackage,
       directProxy: ListMcpsResponseBodyItemsAuthDirectProxy,
       enabled: 'boolean',
       httpToMcp: { 'type': 'array', 'itemType': ListMcpsResponseBodyItemsAuthHttpToMcp },
+      oauth2CredentialId: 'string',
     };
   }
 
@@ -322,7 +342,7 @@ export class ListMcpsResponseBodyItemsAuth extends $dara.Model {
 export class ListMcpsResponseBodyItemsDeploymentConfigAccessControl extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AgentCore credential that is referenced when mode is set to CREDENTIAL.
+   * References an AgentCore credential when the mode is set to CREDENTIAL.
    * 
    * @example
    * credential-id
@@ -332,14 +352,14 @@ export class ListMcpsResponseBodyItemsDeploymentConfigAccessControl extends $dar
   credentialId?: string;
   /**
    * @remarks
-   * Specifies whether to enable entry access control.
+   * Specifies whether to enable ingress access control.
    * 
    * @deprecated
    */
   enabled?: boolean;
   /**
    * @remarks
-   * The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates the use of AgentCore access credentials.
+   * ANONYMOUS indicates anonymous access. CREDENTIAL indicates that AgentCore access credentials are used.
    * 
    * @example
    * CREDENTIAL
@@ -375,7 +395,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigAccessControl extends $dar
 export class ListMcpsResponseBodyItemsDeploymentConfigAgentIdentityConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether authorization is enabled.
+   * Specifies whether to enable authorization.
    */
   authorizationEnabled?: boolean;
   /**
@@ -388,7 +408,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigAgentIdentityConfiguration
   credentialProviderArn?: string;
   /**
    * @remarks
-   * The credential provider type.
+   * The type of the credential provider.
    * 
    * @example
    * oauth2
@@ -396,7 +416,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigAgentIdentityConfiguration
   credentialProviderType?: string;
   /**
    * @remarks
-   * Specifies whether Agent Identity is enabled.
+   * Specifies whether to enable Agent Identity.
    */
   enabled?: boolean;
   static names(): { [key: string]: string } {
@@ -429,7 +449,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigAgentIdentityConfiguration
 export class ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after a presigned upload is completed.
+   * The temporary code package token returned by GetMcpCodePackageUploadUrl. It is used to create or update a code deployment after the presigned upload is complete.
    * 
    * @example
    * upload-token
@@ -442,7 +462,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration extends 
   command?: string[];
   /**
    * @remarks
-   * The code package runtime. Valid values: python3.13, nodejs22, and java17.
+   * The code package runtime, such as python3.13, nodejs22, or java17.
    * 
    * @example
    * python3.13
@@ -450,7 +470,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration extends 
   language?: string;
   /**
    * @remarks
-   * The name of the OSS bucket that belongs to the current Alibaba Cloud account, resides in the same region as the workspace, and starts with agentcore-. This prefix matches the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore. You must provide this parameter together with ossObjectName. This parameter is mutually exclusive with codePackageToken. Explicitly specifying this parameter during an update triggers a new deployment generation. The original value is returned as-is in queries, and the platform does not retain a copy.
+   * The name of the customer\"s OSS bucket.
    * 
    * @example
    * agentcore-my-bucket-hz
@@ -458,7 +478,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration extends 
   ossBucketName?: string;
   /**
    * @remarks
-   * The relative object key of the ZIP code package in the customer-owned OSS bucket in the same region. The key must end with .zip and cannot start with a forward slash (/) or a backslash (\). You must provide this parameter together with ossBucketName. Explicitly specifying this parameter during an update triggers a new deployment generation. The original value is returned as-is in queries.
+   * The object key of the code package in the customer\"s OSS bucket.
    * 
    * @example
    * mcp/releases/server-v1.zip
@@ -499,7 +519,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigCodeConfiguration extends 
 export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig extends $dara.Model {
   /**
    * @remarks
-   * The image registry password. The password is encrypted and stored on the server, and is not returned during queries. Omit this field during updates to retain the existing password.
+   * The password for the image registry.
    * 
    * @example
    * example-password
@@ -507,7 +527,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegi
   password?: string;
   /**
    * @remarks
-   * The image registry username.
+   * The username for the image registry.
    * 
    * @example
    * puller
@@ -539,7 +559,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegi
 export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to skip the verification of the image registry TLS certificate. A value of true indicates that the verification is skipped. Default value: false.
+   * Specifies whether to skip certificate verification.
    * 
    * @example
    * false
@@ -547,7 +567,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegi
   insecure?: boolean;
   /**
    * @remarks
-   * The Base64-encoded root CA certificate of the image registry, used to verify self-signed certificates.
+   * The root certificate.
    * 
    * @example
    * LS0tLS1CRUdJTi...
@@ -579,7 +599,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegi
 export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig extends $dara.Model {
   /**
    * @remarks
-   * The ID of the security group used to pull images.
+   * The security group ID.
    * 
    * @example
    * sg-example
@@ -587,7 +607,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegi
   securityGroupId?: string;
   /**
    * @remarks
-   * The ID of the vSwitch used to pull images.
+   * The vSwitch ID.
    * 
    * @example
    * vsw-example
@@ -595,7 +615,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegi
   vSwitchId?: string;
   /**
    * @remarks
-   * The ID of the VPC where the image repository resides.
+   * VPC ID
    * 
    * @example
    * vpc-example
@@ -629,17 +649,17 @@ export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegi
 export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig extends $dara.Model {
   /**
    * @remarks
-   * The image registry authentication configuration. Specify this field when the image registry requires username and password authentication.
+   * The authentication configuration for the image registry.
    */
   authConfig?: ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigAuthConfig;
   /**
    * @remarks
-   * The TLS certificate verification configuration for the image registry.
+   * The certificate configuration for the image registry.
    */
   certConfig?: ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigCertConfig;
   /**
    * @remarks
-   * The network configuration for pulling images. Specify this field only when the image registry is accessible only within a VPC. Function Compute (FC) pulls images through this network.
+   * The network configuration for pulling images.
    */
   networkConfig?: ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig;
   static names(): { [key: string]: string } {
@@ -679,7 +699,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegi
 export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The ACR instance ID.
+   * The ID of the ACR instance.
    * 
    * @example
    * cri-example
@@ -697,7 +717,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration ext
   entrypoint?: string[];
   /**
    * @remarks
-   * The container image address.
+   * The address of the container image.
    * 
    * @example
    * registry.cn-hangzhou.aliyuncs.com/example/mcp:1.0.0
@@ -713,7 +733,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration ext
   imageRegistryType?: string;
   /**
    * @remarks
-   * The MCP runtime mode. Custom containers currently need to expose the standard MCP themselves. The value is SELF_HOSTED.
+   * The MCP runtime mode. Custom containers must currently expose the standard MCP themselves. The value is SELF_HOSTED.
    * 
    * @example
    * SELF_HOSTED
@@ -721,12 +741,12 @@ export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration ext
   mcpRuntimeMode?: string;
   /**
    * @remarks
-   * The custom image registry configuration. This configuration takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and private network pull settings.
+   * The custom image registry configuration.
    */
   registryConfig?: ListMcpsResponseBodyItemsDeploymentConfigContainerConfigurationRegistryConfig;
   /**
    * @remarks
-   * The container source type. Currently fixed to CONTAINER_IMAGE.
+   * The container source type. Currently, this is fixed to CONTAINER_IMAGE.
    * 
    * @example
    * CONTAINER_IMAGE
@@ -779,7 +799,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigContainerConfiguration ext
 export class ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks extends $dara.Model {
   /**
    * @remarks
-   * The hook API version.
+   * The API version of the hook.
    * 
    * @example
    * 1.0
@@ -787,7 +807,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks ext
   apiVersion?: string;
   /**
    * @remarks
-   * The hook description.
+   * The description of the hook.
    * 
    * @example
    * Record MCP tool invocation
@@ -795,7 +815,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks ext
   description?: string;
   /**
    * @remarks
-   * Specifies whether the hook is enabled.
+   * Specifies whether to enable the hook.
    */
   enabled?: boolean;
   /**
@@ -808,12 +828,12 @@ export class ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks ext
   event?: string;
   /**
    * @remarks
-   * The hook request headers.
+   * The request headers of the hook.
    */
   headers?: { [key: string]: string };
   /**
    * @remarks
-   * The hook timeout. The unit is milliseconds.
+   * The timeout period in milliseconds.
    * 
    * @example
    * 3000
@@ -821,7 +841,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks ext
   timeout?: number;
   /**
    * @remarks
-   * The hook callback URL.
+   * The callback URL of the hook.
    * 
    * @example
    * https://example.com/mcp-hook
@@ -866,7 +886,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks ext
 export class ListMcpsResponseBodyItemsDeploymentConfigHookConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The ordered hook list. Executes PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the array order.
+   * Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order of the array.
    */
   hooks?: ListMcpsResponseBodyItemsDeploymentConfigHookConfigurationHooks[];
   static names(): { [key: string]: string } {
@@ -906,7 +926,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigLogConfiguration extends $
   enableRequestMetrics?: boolean;
   /**
    * @remarks
-   * The start rule for splitting Function Compute logs.
+   * The start rule for splitting FC logs.
    * 
    * @example
    * DefaultRegex
@@ -968,7 +988,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigMcpConfiguration extends $
   endpointPath?: string;
   /**
    * @remarks
-   * Currently fixed at 1.
+   * The maximum number of concurrent sessions per instance. Currently, this value is fixed to 1.
    * 
    * @example
    * 1
@@ -976,7 +996,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigMcpConfiguration extends $
   sessionConcurrencyPerInstance?: number;
   /**
    * @remarks
-   * The session idle timeout period, in seconds. Default value: 1800.
+   * The session idle timeout, in seconds. Default value: 1800.
    * 
    * @example
    * 1800
@@ -992,7 +1012,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigMcpConfiguration extends $
   sessionMaxLifetimeSeconds?: number;
   /**
    * @remarks
-   * Applicable only to StreamableHTTP. Default value for creation: STATEFUL. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity, and the stdio gateway does not enable stateful mode. Native HTTP services must support stateless MCP.
+   * The session mode.
    * 
    * @example
    * STATEFUL
@@ -1043,7 +1063,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigNasConfigurationMountPoint
   mountDir?: string;
   /**
    * @remarks
-   * The NAS server address.
+   * The address of the NAS service.
    * 
    * @example
    * example.cn-hangzhou.nas.aliyuncs.com
@@ -1077,7 +1097,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigNasConfigurationMountPoint
 export class ListMcpsResponseBodyItemsDeploymentConfigNasConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The user group ID.
+   * The ID of the user group that runs the process.
    * 
    * @example
    * 1000
@@ -1085,7 +1105,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigNasConfiguration extends $
   groupId?: number;
   /**
    * @remarks
-   * The list of NAS mount targets.
+   * The list of NAS mount points.
    */
   mountPoints?: ListMcpsResponseBodyItemsDeploymentConfigNasConfigurationMountPoints[];
   /**
@@ -1135,7 +1155,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigNetworkConfiguration exten
   networkMode?: string;
   /**
    * @remarks
-   * The ID of the security group.
+   * The security group ID.
    * 
    * @example
    * sg-example
@@ -1143,12 +1163,12 @@ export class ListMcpsResponseBodyItemsDeploymentConfigNetworkConfiguration exten
   securityGroupId?: string;
   /**
    * @remarks
-   * The list of vSwitch IDs.
+   * The vSwitch IDs.
    */
   vSwitchIds?: string[];
   /**
    * @remarks
-   * The ID of the VPC.
+   * The VPC ID.
    * 
    * @example
    * vpc-example
@@ -1187,7 +1207,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigNetworkConfiguration exten
 export class ListMcpsResponseBodyItemsDeploymentConfigOssMountConfigurationMountPoints extends $dara.Model {
   /**
    * @remarks
-   * The OSS bucket name.
+   * The name of the OSS bucket.
    * 
    * @example
    * example-bucket
@@ -1195,7 +1215,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigOssMountConfigurationMount
   bucketName?: string;
   /**
    * @remarks
-   * The OSS bucket path.
+   * The path in the OSS bucket.
    * 
    * @example
    * /data
@@ -1203,7 +1223,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigOssMountConfigurationMount
   bucketPath?: string;
   /**
    * @remarks
-   * The OSS service access endpoint.
+   * The endpoint used to access the OSS service.
    * 
    * @example
    * https://oss-cn-hangzhou.aliyuncs.com
@@ -1254,7 +1274,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigOssMountConfigurationMount
 export class ListMcpsResponseBodyItemsDeploymentConfigOssMountConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The OSS mount points list.
+   * The list of OSS mount points.
    */
   mountPoints?: ListMcpsResponseBodyItemsDeploymentConfigOssMountConfigurationMountPoints[];
   static names(): { [key: string]: string } {
@@ -1284,7 +1304,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigOssMountConfiguration exte
 export class ListMcpsResponseBodyItemsDeploymentConfigParameterTransformConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether parameter transformation and result enhancement are enabled.
+   * Specifies whether to enable parameter transformation and result enhancement.
    */
   enabled?: boolean;
   /**
@@ -1297,7 +1317,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigParameterTransformConfigur
   ruleSetId?: string;
   /**
    * @remarks
-   * The transformation rule version.
+   * The version of the transformation rule.
    * 
    * @example
    * 1.0
@@ -1331,7 +1351,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigParameterTransformConfigur
 export class ListMcpsResponseBodyItemsDeploymentConfigProxyConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the MCP proxy is enabled.
+   * Specifies whether to enable the MCP proxy.
    */
   enabled?: boolean;
   static names(): { [key: string]: string } {
@@ -1366,7 +1386,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration exten
   cpu?: number;
   /**
    * @remarks
-   * The size of the ephemeral disk, in MB. Valid values: 512 and 10240.
+   * The ephemeral disk size, in MB. Valid values: 512 and 10240.
    * 
    * @example
    * 512
@@ -1387,7 +1407,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration exten
   executionRoleArn?: string;
   /**
    * @remarks
-   * Default value: 200.
+   * The maximum number of concurrent requests per instance. Default value: 200.
    * 
    * @example
    * 200
@@ -1403,7 +1423,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration exten
   memory?: number;
   /**
    * @remarks
-   * Default value: 9000.
+   * The service port. Default value: 9000.
    * 
    * @example
    * 9000
@@ -1411,7 +1431,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration exten
   port?: number;
   /**
    * @remarks
-   * The timeout period, in seconds. Default value: 300.
+   * The function timeout period, in seconds. Default value: 300.
    * 
    * @example
    * 300
@@ -1458,7 +1478,7 @@ export class ListMcpsResponseBodyItemsDeploymentConfigRuntimeConfiguration exten
 export class ListMcpsResponseBodyItemsDeploymentConfig extends $dara.Model {
   /**
    * @remarks
-   * The MCP entry access control.
+   * The MCP ingress access control.
    * 
    * @deprecated
    */
@@ -1617,6 +1637,43 @@ export class ListMcpsResponseBodyItemsDeploymentConfig extends $dara.Model {
   }
 }
 
+export class ListMcpsResponseBodyItemsHeaderPassthrough extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to enable request header passthrough for a direct MCP. A value of true indicates that the request headers specified in headerNames are passed through. A value of false indicates that passthrough is disabled. This switch is independent of the backend authentication switch.
+   */
+  enabled?: boolean;
+  /**
+   * @remarks
+   * The names of the headers to be passed through.
+   */
+  headerNames?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      enabled: 'enabled',
+      headerNames: 'headerNames',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      enabled: 'boolean',
+      headerNames: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.headerNames)) {
+      $dara.Model.validateArray(this.headerNames);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListMcpsResponseBodyItemsMarketSource extends $dara.Model {
   /**
    * @remarks
@@ -1650,7 +1707,7 @@ export class ListMcpsResponseBodyItemsMarketSource extends $dara.Model {
 export class ListMcpsResponseBodyItemsOperationError extends $dara.Model {
   /**
    * @remarks
-   * Returns only bounded diagnostic codes and does not return the original error body from the origin.
+   * The diagnostic error code.
    * 
    * @example
    * PROBE_TIMEOUT
@@ -1658,7 +1715,7 @@ export class ListMcpsResponseBodyItemsOperationError extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The necessary diagnostics that are trimmed and desensitized, excluding credentials or original responses.
+   * The diagnostic message.
    * 
    * @example
    * The probe deadline was exceeded.
@@ -1666,12 +1723,12 @@ export class ListMcpsResponseBodyItemsOperationError extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Indicates whether it is suitable to retry according to a restricted policy. It does not trigger automatic retries.
+   * Specifies whether the operation is retryable.
    */
   retryable?: boolean;
   /**
    * @remarks
-   * MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. It is determined only based on actual evidence.
+   * The source of the error.
    * 
    * @example
    * UNKNOWN
@@ -1679,7 +1736,7 @@ export class ListMcpsResponseBodyItemsOperationError extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The detection or release stage where the error occurred.
+   * The stage of the error.
    * 
    * @example
    * INITIALIZE
@@ -1717,12 +1774,12 @@ export class ListMcpsResponseBodyItemsOperationError extends $dara.Model {
 export class ListMcpsResponseBodyItemsOperation extends $dara.Model {
   /**
    * @remarks
-   * The desensitized error of the current publish operation. This field indicates gateway or production link failures that occur after the origin server validation passes.
+   * The publish error.
    */
   error?: ListMcpsResponseBodyItemsOperationError;
   /**
    * @remarks
-   * The identifier of the current or most recent release operation.
+   * The publish operation ID.
    * 
    * @example
    * 3541f1af-87cc-45d1-a28e-94ec5633b931
@@ -1730,7 +1787,7 @@ export class ListMcpsResponseBodyItemsOperation extends $dara.Model {
   operationId?: string;
   /**
    * @remarks
-   * Compute deployment, origin verification, summary saving, gateway release, ingress credential synchronization, formal link verification, or deployment submission. Old tasks retain their original stage semantics.
+   * The publish stage.
    * 
    * @example
    * VALIDATE_ORIGIN
@@ -1738,7 +1795,7 @@ export class ListMcpsResponseBodyItemsOperation extends $dara.Model {
   stage?: string;
   /**
    * @remarks
-   * PENDING, RUNNING, SUCCEEDED, or FAILED.
+   * The operation status.
    * 
    * @example
    * RUNNING
@@ -1746,7 +1803,7 @@ export class ListMcpsResponseBodyItemsOperation extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * Currently PUBLISH.
+   * The operation type.
    * 
    * @example
    * PUBLISH
@@ -1754,7 +1811,7 @@ export class ListMcpsResponseBodyItemsOperation extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The time in ISO 8601 UTC format.
+   * The operation update time.
    * 
    * @example
    * 2026-11-19T08:30:00Z
@@ -1797,7 +1854,7 @@ export class ListMcpsResponseBodyItemsOperation extends $dara.Model {
 export class ListMcpsResponseBodyItemsOriginProbeLastResultActualConfiguration extends $dara.Model {
   /**
    * @remarks
-   * The verified legacy or modern policy. It is empty when not confirmed.
+   * The actual backend MCP protocol strategy.
    * 
    * @example
    * modern
@@ -1805,7 +1862,7 @@ export class ListMcpsResponseBodyItemsOriginProbeLastResultActualConfiguration e
   backendMcpProtocol?: string;
   /**
    * @remarks
-   * The verified SSE or StreamableHTTP. It is empty when not confirmed.
+   * The actual MCP transport.
    * 
    * @example
    * StreamableHTTP
@@ -1813,7 +1870,7 @@ export class ListMcpsResponseBodyItemsOriginProbeLastResultActualConfiguration e
   protocol?: string;
   /**
    * @remarks
-   * The actual negotiated or selected and verified date version. It is empty when not confirmed.
+   * The actual MCP protocol version.
    * 
    * @example
    * 2025-03-26
@@ -1821,7 +1878,7 @@ export class ListMcpsResponseBodyItemsOriginProbeLastResultActualConfiguration e
   protocolVersion?: string;
   /**
    * @remarks
-   * STATEFUL, STATELESS, or NOT_APPLICABLE. It is empty when not confirmed.
+   * The actual session mode.
    * 
    * @example
    * STATELESS
@@ -1857,7 +1914,7 @@ export class ListMcpsResponseBodyItemsOriginProbeLastResultActualConfiguration e
 export class ListMcpsResponseBodyItemsOriginProbeLastResultError extends $dara.Model {
   /**
    * @remarks
-   * Returns only bounded diagnostic codes and does not return the original error body from the origin.
+   * The diagnostic error code.
    * 
    * @example
    * PROBE_TIMEOUT
@@ -1865,7 +1922,7 @@ export class ListMcpsResponseBodyItemsOriginProbeLastResultError extends $dara.M
   code?: string;
   /**
    * @remarks
-   * The necessary diagnostics that are trimmed and desensitized, excluding credentials or original responses.
+   * The diagnostic message.
    * 
    * @example
    * The probe deadline was exceeded.
@@ -1873,12 +1930,12 @@ export class ListMcpsResponseBodyItemsOriginProbeLastResultError extends $dara.M
   message?: string;
   /**
    * @remarks
-   * Indicates whether it is suitable to retry according to a restricted policy. It does not trigger automatic retries.
+   * Specifies whether the operation is retryable.
    */
   retryable?: boolean;
   /**
    * @remarks
-   * MAGIC, ROUTER, NETWORK, ORIGIN, or UNKNOWN. It is determined only based on actual evidence.
+   * The source of the error.
    * 
    * @example
    * UNKNOWN
@@ -1886,7 +1943,7 @@ export class ListMcpsResponseBodyItemsOriginProbeLastResultError extends $dara.M
   source?: string;
   /**
    * @remarks
-   * The detection or release stage where the error occurred.
+   * The stage of the error.
    * 
    * @example
    * INITIALIZE
@@ -1924,17 +1981,17 @@ export class ListMcpsResponseBodyItemsOriginProbeLastResultError extends $dara.M
 export class ListMcpsResponseBodyItemsOriginProbeLastResult extends $dara.Model {
   /**
    * @remarks
-   * The actual configuration confirmed by evidence in this verification. It is empty when no confirmed information is available and is not inferred from the expected configuration.
+   * The actual protocol combination.
    */
   actualConfiguration?: ListMcpsResponseBodyItemsOriginProbeLastResultActualConfiguration;
   /**
    * @remarks
-   * Empty upon success. It only saves the desensitized diagnostics required for this verification.
+   * The probe error.
    */
   error?: ListMcpsResponseBodyItemsOriginProbeLastResultError;
   /**
    * @remarks
-   * The time of this origin verification in ISO 8601 UTC format.
+   * The time of the probe.
    * 
    * @example
    * 2026-11-19T08:30:00Z
@@ -1942,7 +1999,7 @@ export class ListMcpsResponseBodyItemsOriginProbeLastResult extends $dara.Model 
   probedAt?: string;
   /**
    * @remarks
-   * CONNECT, DISCOVER, INITIALIZE, SESSION_CHECK, CLEANUP, or COMPLETE.
+   * The stage of the probe.
    * 
    * @example
    * COMPLETE
@@ -1950,7 +2007,7 @@ export class ListMcpsResponseBodyItemsOriginProbeLastResult extends $dara.Model 
   stage?: string;
   /**
    * @remarks
-   * SUCCESS or FAILED. It is SUCCESS if the protocol and applicable session checks pass. Not declaring any capabilities does not affect the pass status.
+   * The result of the probe.
    * 
    * @example
    * SUCCESS
@@ -1994,7 +2051,7 @@ export class ListMcpsResponseBodyItemsOriginProbeLastResult extends $dara.Model 
 export class ListMcpsResponseBodyItemsOriginProbe extends $dara.Model {
   /**
    * @remarks
-   * Returned only for CODE_PACKAGE. It is cleared when a new task starts and is empty if no verification has been performed or if the old task did not perform verification. If a subsequent release fails, this summary is retained, which does not indicate real-time health or the active version status.
+   * The latest origin probe summary.
    */
   lastResult?: ListMcpsResponseBodyItemsOriginProbeLastResult;
   static names(): { [key: string]: string } {
@@ -2024,7 +2081,7 @@ export class ListMcpsResponseBodyItemsOriginProbe extends $dara.Model {
 export class ListMcpsResponseBodyItemsVirtualConfigSourcesTools extends $dara.Model {
   /**
    * @remarks
-   * The definition digest obtained from the ListMcpTools operation or validation results of the source MCP. This field is required for virtual MCPs. The client must pass this value back as is without calculating it. It is used only to manually update the validation baseline and does not freeze the runtime schema.
+   * The expected SHA-256 definition digest returned by the ListMcpTools operation or the validation result. This parameter is required for a virtual MCP.
    * 
    * @example
    * e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -2032,7 +2089,7 @@ export class ListMcpsResponseBodyItemsVirtualConfigSourcesTools extends $dara.Mo
   expectedDigest?: string;
   /**
    * @remarks
-   * The name of the source tool. This field is required for virtual MCPs.
+   * The name of the source tool. This parameter is required for a virtual MCP.
    * 
    * @example
    * get-current-time
@@ -2064,7 +2121,7 @@ export class ListMcpsResponseBodyItemsVirtualConfigSourcesTools extends $dara.Mo
 export class ListMcpsResponseBodyItemsVirtualConfigSources extends $dara.Model {
   /**
    * @remarks
-   * The source MCP ID in the current workspace. This field is required for virtual MCPs.
+   * The source MCP ID in the current workspace. This parameter is required for a virtual MCP.
    * 
    * @example
    * mcp-server-source-1
@@ -2072,7 +2129,7 @@ export class ListMcpsResponseBodyItemsVirtualConfigSources extends $dara.Model {
   mcpServerId?: string;
   /**
    * @remarks
-   * The manually selected tools. This field is required for virtual MCPs. Specify at least one tool per source and up to 100 tools across all sources.
+   * The manually selected tools. This parameter is required for a virtual MCP. You must select at least one tool per source, and the total number of tools across all sources cannot exceed 100.
    */
   tools?: ListMcpsResponseBodyItemsVirtualConfigSourcesTools[];
   static names(): { [key: string]: string } {
@@ -2104,7 +2161,7 @@ export class ListMcpsResponseBodyItemsVirtualConfigSources extends $dara.Model {
 export class ListMcpsResponseBodyItemsVirtualConfig extends $dara.Model {
   /**
    * @remarks
-   * The source MCPs selected for the virtual MCP. This field is required for virtual MCPs. Specify 1 to 10 different source MCPs.
+   * The source MCPs selected by the virtual MCP.
    */
   sources?: ListMcpsResponseBodyItemsVirtualConfigSources[];
   static names(): { [key: string]: string } {
@@ -2134,7 +2191,7 @@ export class ListMcpsResponseBodyItemsVirtualConfig extends $dara.Model {
 export class ListMcpsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The list of MCP service addresses.
+   * The list of MCP server addresses.
    */
   addresses?: string[];
   /**
@@ -2147,17 +2204,17 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
   appliedRevision?: number;
   /**
    * @remarks
-   * The applied sources and tool selection. This field is returned only when includeVirtualConfig is set to true.
+   * The applied source and tool selection.
    */
   appliedVirtualConfig?: ListMcpsResponseBodyItemsAppliedVirtualConfig;
   /**
    * @remarks
-   * The backend authentication configuration. The enabled field specifies whether the configuration is enabled. The directProxy field specifies custom authentication headers for the direct proxy. The httpToMcp field specifies the list of OpenAPI credentials for HTTP_TO_MCP.
+   * The backend authentication configuration. The enabled field specifies whether it is enabled. directProxy is the custom authentication header for the direct proxy. httpToMcp is the list of OpenAPI credentials for HTTP_TO_MCP.
    */
   auth?: ListMcpsResponseBodyItemsAuth;
   /**
    * @remarks
-   * The saved legacy or modern backend policy, which is separate from the transport indicated by protocol and does not indicate verification. This field is not saved for newly created CODE_PACKAGE. For historical CODE_PACKAGE, the existing value does not control Function Compute session affinity or gateway protocol. For the actual protocol, refer to OriginProbe.LastResult.ActualConfiguration.BackendMcpProtocol. Returns null for historically unspecified values and HTTP_TO_MCP.
+   * The backend MCP protocol strategy.
    * 
    * @example
    * modern
@@ -2178,7 +2235,7 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
   customTags?: string[];
   /**
    * @remarks
-   * The deployment configuration for code-deployed MCP.
+   * The deployment configuration for the code-deployed MCP.
    */
   deploymentConfig?: ListMcpsResponseBodyItemsDeploymentConfig;
   /**
@@ -2186,12 +2243,12 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
    * The description.
    * 
    * @example
-   * A sample description that illustrates the purpose of the resource
+   * Sample description to illustrate the purpose of the resource
    */
   description?: string;
   /**
    * @remarks
-   * The MCP endpoint that can be invoked by users or agents. This field is empty before the deployment is completed.
+   * The MCP endpoint that can be called by users or agents. This field is empty before the deployment is complete.
    * 
    * @example
    * https://example.com/mcp
@@ -2207,7 +2264,12 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
   functionName?: string;
   /**
    * @remarks
-   * The ID of the most recent tool validation for the current target assembly.
+   * The header passthrough configuration for a direct MCP.
+   */
+  headerPassthrough?: ListMcpsResponseBodyItemsHeaderPassthrough;
+  /**
+   * @remarks
+   * The ID of the last tool validation.
    * 
    * @example
    * val-1234567890
@@ -2215,7 +2277,7 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
   lastValidationId?: string;
   /**
    * @remarks
-   * The validation status of the current target assembly. Valid values: PENDING, RUNNING, PAUSED, COMPLETED, PARTIAL_FAILED, FAILED, and CANCELED. After a batch task is completed, the status is determined as COMPLETED or PARTIAL_FAILED based on the result of the current MCP. To view details, call the GetMcp operation.
+   * The status of the last tool validation.
    * 
    * @example
    * COMPLETED
@@ -2228,7 +2290,7 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
   marketSource?: ListMcpsResponseBodyItemsMarketSource;
   /**
    * @remarks
-   * The MCP service ID.
+   * The MCP server ID.
    * 
    * @example
    * mcp-1234567890abcdef
@@ -2244,7 +2306,7 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The official usage tag, which is managed by the server.
+   * The official usage tag managed by the server.
    * 
    * @example
    * KNOWLEDGE_BASE
@@ -2252,12 +2314,12 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
   officialTag?: string;
   /**
    * @remarks
-   * Reuses the read-only progress of existing release tasks. It does not change the primary status of the resource and is empty when there is no historical operation information.
+   * The progress of the publish operation.
    */
   operation?: ListMcpsResponseBodyItemsOperation;
   /**
    * @remarks
-   * The ID of the most recent virtual MCP publish task. You can use this ID to query and locate asynchronous publish results.
+   * The ID of the publishing task.
    * 
    * @example
    * task-1234567890
@@ -2265,12 +2327,12 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
   operationTaskId?: string;
   /**
    * @remarks
-   * Returns the minimal origin verification summary of the most recent task only for code deployment. It is empty for direct proxy and HTTP-to-MCP. Queries do not trigger probing.
+   * The origin probe summary.
    */
   originProbe?: ListMcpsResponseBodyItemsOriginProbe;
   /**
    * @remarks
-   * The optional saved origin MCP protocol date display metadata in YYYY-MM-DD format. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. It is only used for saving and displaying information. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, and does not indicate that real-time verification has passed. Returns null if omitted during creation and not updated, historically missing, or HTTP_TO_MCP. No default value.
+   * The date version of the origin MCP protocol.
    * 
    * @example
    * 2025-03-26
@@ -2278,7 +2340,7 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
   originProtocolVersion?: string;
   /**
    * @remarks
-   * The access permission mode. PUBLIC indicates public access. CONTROLLED indicates access controlled by permission rules.
+   * The access permission mode. PUBLIC indicates public access, and CONTROLLED indicates that access is controlled based on permission rules.
    * 
    * @example
    * CONTROLLED
@@ -2294,7 +2356,7 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
   protocol?: string;
   /**
    * @remarks
-   * Read-only. Records the image address and digest read from Function Compute (FC) for the current active deployment. The deployment still uses the tag in deploymentConfig.containerConfiguration.image. This field is not used as a deployment input parameter. This field is empty when the deployment is not yet active or the image digest is not obtained.
+   * The immutable address of the current active image.
    * 
    * @example
    * registry.example.com/mcp@sha256:0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
@@ -2329,12 +2391,12 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
    * The reason for the status.
    * 
    * @example
-   * Resource processing is complete
+   * Resource processing completed
    */
   statusReason?: string;
   /**
    * @remarks
-   * The security reason code for the virtual MCP publish failure.
+   * The reason code for the publishing failure.
    * 
    * @example
    * PublishFailed
@@ -2379,7 +2441,7 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
   usageActive?: boolean;
   /**
    * @remarks
-   * The target sources and tool selection. This field is returned only when includeVirtualConfig is set to true.
+   * The target source and tool selection.
    */
   virtualConfig?: ListMcpsResponseBodyItemsVirtualConfig;
   static names(): { [key: string]: string } {
@@ -2395,6 +2457,7 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
       description: 'description',
       endpoint: 'endpoint',
       functionName: 'functionName',
+      headerPassthrough: 'headerPassthrough',
       lastValidationId: 'lastValidationId',
       lastValidationStatus: 'lastValidationStatus',
       marketSource: 'marketSource',
@@ -2435,6 +2498,7 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
       description: 'string',
       endpoint: 'string',
       functionName: 'string',
+      headerPassthrough: ListMcpsResponseBodyItemsHeaderPassthrough,
       lastValidationId: 'string',
       lastValidationStatus: 'string',
       marketSource: ListMcpsResponseBodyItemsMarketSource,
@@ -2477,6 +2541,9 @@ export class ListMcpsResponseBodyItems extends $dara.Model {
     }
     if(this.deploymentConfig && typeof (this.deploymentConfig as any).validate === 'function') {
       (this.deploymentConfig as any).validate();
+    }
+    if(this.headerPassthrough && typeof (this.headerPassthrough as any).validate === 'function') {
+      (this.headerPassthrough as any).validate();
     }
     if(this.marketSource && typeof (this.marketSource as any).validate === 'function') {
       (this.marketSource as any).validate();

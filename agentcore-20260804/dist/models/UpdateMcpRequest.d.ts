@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateMcpRequestBodyAuthCodePackage extends $dara.Model {
     /**
      * @remarks
-     * The API key used to validate the MCP caller.
+     * The API key used to verify MCP callers.
      *
      * @example
      * example-api-key
@@ -10,7 +10,7 @@ export declare class UpdateMcpRequestBodyAuthCodePackage extends $dara.Model {
     apiKey?: string;
     /**
      * @remarks
-     * The name of the header that carries the API key.
+     * The name of the request header that carries the API key.
      *
      * @example
      * X-API-Key
@@ -82,7 +82,7 @@ export declare class UpdateMcpRequestBodyAuthHttpToMcp extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The position of the credential.
+     * The location of the credential.
      *
      * @example
      * header
@@ -110,6 +110,14 @@ export declare class UpdateMcpRequestBodyAuthHttpToMcp extends $dara.Model {
 export declare class UpdateMcpRequestBodyAuth extends $dara.Model {
     /**
      * @remarks
+     * The direct authentication method.
+     *
+     * @example
+     * OAUTH2
+     */
+    authenticationType?: string;
+    /**
+     * @remarks
      * The caller API key authentication configuration for a code-deployed MCP.
      */
     codePackage?: UpdateMcpRequestBodyAuthCodePackage;
@@ -128,6 +136,14 @@ export declare class UpdateMcpRequestBodyAuth extends $dara.Model {
      * The list of HTTP_TO_MCP authentication configurations.
      */
     httpToMcp?: UpdateMcpRequestBodyAuthHttpToMcp[];
+    /**
+     * @remarks
+     * The OAuth2 credential ID.
+     *
+     * @example
+     * cred-123456789d3c4efbbc7db5677856744a
+     */
+    oauth2CredentialId?: string;
     static names(): {
         [key: string]: string;
     };
@@ -142,7 +158,7 @@ export declare class UpdateMcpRequestBodyAuth extends $dara.Model {
 export declare class UpdateMcpRequestBodyDeploymentConfigAccessControl extends $dara.Model {
     /**
      * @remarks
-     * References an AgentCore credential when mode is set to CREDENTIAL.
+     * The AgentCore credential referenced when the mode is CREDENTIAL.
      *
      * @example
      * credential-id
@@ -152,14 +168,14 @@ export declare class UpdateMcpRequestBodyDeploymentConfigAccessControl extends $
     credentialId?: string;
     /**
      * @remarks
-     * Specifies whether to enable entry access control.
+     * Specifies whether to enable ingress access control.
      *
      * @deprecated
      */
     enabled?: boolean;
     /**
      * @remarks
-     * ANONYMOUS indicates anonymous access. CREDENTIAL indicates the use of AgentCore access credentials.
+     * The access control mode. ANONYMOUS indicates anonymous access, and CREDENTIAL indicates access using AgentCore credentials.
      *
      * @example
      * CREDENTIAL
@@ -186,7 +202,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigAgentIdentityConfigurat
     authorizationEnabled?: boolean;
     /**
      * @remarks
-     * The credential provider ARN.
+     * The ARN of the credential provider.
      *
      * @example
      * acs:agentidentity:cn-hangzhou:1234567890123456:provider/example
@@ -194,7 +210,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigAgentIdentityConfigurat
     credentialProviderArn?: string;
     /**
      * @remarks
-     * The credential provider type.
+     * The type of the credential provider.
      *
      * @example
      * oauth2
@@ -232,7 +248,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigCodeConfiguration exten
     command?: string[];
     /**
      * @remarks
-     * The code package runtime. Valid values: python3.13, nodejs22, and java17.
+     * The runtime environment for the code package, such as python3.13, nodejs22, or java17.
      *
      * @example
      * python3.13
@@ -240,7 +256,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigCodeConfiguration exten
     language?: string;
     /**
      * @remarks
-     * The name of the OSS bucket that belongs to the current Alibaba Cloud account, is in the same region as the workspace, and starts with agentcore- (matching the default oss:GetObject authorization scope of AliyunServiceRoleForAgentCore). This parameter must be provided in pairs with ossObjectName and is mutually exclusive with codePackageToken. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries, and the platform does not retain a copy.
+     * The name of the customer-owned OSS bucket.
      *
      * @example
      * agentcore-my-bucket-hz
@@ -248,7 +264,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigCodeConfiguration exten
     ossBucketName?: string;
     /**
      * @remarks
-     * The relative object key of the ZIP code package in the customer\"s OSS bucket in the same region. The key must end with .zip and cannot start with / or \. This parameter must be provided in pairs with ossBucketName. Explicitly passing this parameter during an update triggers a new deployment generation. The value is returned as-is during queries.
+     * The object key of the code package in the customer-owned OSS bucket.
      *
      * @example
      * mcp/releases/server-v1.zip
@@ -268,7 +284,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigCodeConfiguration exten
 export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig extends $dara.Model {
     /**
      * @remarks
-     * The image registry password. It is encrypted and stored by the server, and is not returned in queries. Omit this field during updates to retain the existing password.
+     * The password for the image registry.
      *
      * @example
      * example-password
@@ -276,7 +292,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationR
     password?: string;
     /**
      * @remarks
-     * The image registry username.
+     * The username for the image registry.
      *
      * @example
      * puller
@@ -296,7 +312,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationR
 export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig extends $dara.Model {
     /**
      * @remarks
-     * Specifies whether to skip the verification of the image registry TLS certificate. Default value: false.
+     * Specifies whether to skip certificate verification.
      *
      * @example
      * false
@@ -304,7 +320,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationR
     insecure?: boolean;
     /**
      * @remarks
-     * The Base64-encoded root CA certificate of the image registry, used to verify self-signed certificates.
+     * The root certificate.
      *
      * @example
      * LS0tLS1CRUdJTi...
@@ -324,7 +340,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationR
 export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig extends $dara.Model {
     /**
      * @remarks
-     * The ID of the security group used to pull images.
+     * The ID of the security group.
      *
      * @example
      * sg-example
@@ -332,7 +348,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationR
     securityGroupId?: string;
     /**
      * @remarks
-     * The ID of the vSwitch used to pull images.
+     * The ID of the vSwitch.
      *
      * @example
      * vsw-example
@@ -340,7 +356,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationR
     vSwitchId?: string;
     /**
      * @remarks
-     * The ID of the VPC where the image registry is located.
+     * VPC ID
      *
      * @example
      * vpc-example
@@ -360,17 +376,17 @@ export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationR
 export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig extends $dara.Model {
     /**
      * @remarks
-     * The image registry authentication configuration. Specify this when the image registry requires username and password authentication.
+     * The authentication configuration for the image registry.
      */
     authConfig?: UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigAuthConfig;
     /**
      * @remarks
-     * The image registry TLS certificate verification configuration.
+     * The certificate configuration for the image registry.
      */
     certConfig?: UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigCertConfig;
     /**
      * @remarks
-     * The image pull network configuration. Specify this when the image registry is accessible only within a VPC. Function Compute (FC) pulls images through this network.
+     * The network configuration for pulling images.
      */
     networkConfig?: UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfigNetworkConfig;
     static names(): {
@@ -387,7 +403,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfigurationR
 export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The ACR instance ID.
+     * The ID of the ACR instance.
      *
      * @example
      * cri-example
@@ -400,12 +416,12 @@ export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfiguration 
     command?: string[];
     /**
      * @remarks
-     * The container entrypoint parameters.
+     * The entrypoint parameters for the container.
      */
     entrypoint?: string[];
     /**
      * @remarks
-     * The container image address.
+     * The address of the container image.
      *
      * @example
      * registry.cn-hangzhou.aliyuncs.com/example/mcp:1.0.0
@@ -413,7 +429,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfiguration 
     image?: string;
     /**
      * @remarks
-     * The image registry type.
+     * The type of the image registry.
      *
      * @example
      * ACR
@@ -429,7 +445,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfiguration 
     mcpRuntimeMode?: string;
     /**
      * @remarks
-     * The custom image registry configuration. This takes effect only when ImageRegistryType is set to CUSTOM. It is used to configure image pull authentication, TLS certificate verification, and the private network for image pulling.
+     * The configuration of the custom image registry.
      */
     registryConfig?: UpdateMcpRequestBodyDeploymentConfigContainerConfigurationRegistryConfig;
     /**
@@ -454,7 +470,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigContainerConfiguration 
 export declare class UpdateMcpRequestBodyDeploymentConfigHookConfigurationHooks extends $dara.Model {
     /**
      * @remarks
-     * The hook API version.
+     * The API version of the hook.
      *
      * @example
      * 1.0
@@ -462,10 +478,10 @@ export declare class UpdateMcpRequestBodyDeploymentConfigHookConfigurationHooks 
     apiVersion?: string;
     /**
      * @remarks
-     * The hook description.
+     * The description of the hook.
      *
      * @example
-     * Log MCP tool invoke
+     * Record MCP tool invocation
      */
     description?: string;
     /**
@@ -483,14 +499,14 @@ export declare class UpdateMcpRequestBodyDeploymentConfigHookConfigurationHooks 
     event?: string;
     /**
      * @remarks
-     * The hook request headers.
+     * The request headers of the hook.
      */
     headers?: {
         [key: string]: string;
     };
     /**
      * @remarks
-     * The timeout period in milliseconds.
+     * The timeout period of the hook, in milliseconds.
      *
      * @example
      * 3000
@@ -498,7 +514,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigHookConfigurationHooks 
     timeout?: number;
     /**
      * @remarks
-     * The hook callback URL.
+     * The callback URL of the hook.
      *
      * @example
      * https://example.com/mcp-hook
@@ -518,7 +534,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigHookConfigurationHooks 
 export declare class UpdateMcpRequestBodyDeploymentConfigHookConfiguration extends $dara.Model {
     /**
      * @remarks
-     * Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the array order.
+     * Executes the PRE_LIST_TOOLS, PRE_CALL_TOOL, POST_LIST_TOOLS, and POST_CALL_TOOL hooks in the order they appear in the array.
      */
     hooks?: UpdateMcpRequestBodyDeploymentConfigHookConfigurationHooks[];
     static names(): {
@@ -545,7 +561,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigLogConfiguration extend
     enableRequestMetrics?: boolean;
     /**
      * @remarks
-     * The start rule for Function Compute log segmentation.
+     * The start rule for Function Compute log splitting.
      *
      * @example
      * DefaultRegex
@@ -581,7 +597,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigLogConfiguration extend
 export declare class UpdateMcpRequestBodyDeploymentConfigMcpConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The MCP endpoint path, such as /mcp or /sse.
+     * Example: /mcp or /sse.
      *
      * @example
      * /mcp
@@ -589,7 +605,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigMcpConfiguration extend
     endpointPath?: string;
     /**
      * @remarks
-     * The session concurrency per instance. This value is currently fixed at 1.
+     * The value is currently fixed at 1.
      *
      * @example
      * 1
@@ -597,7 +613,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigMcpConfiguration extend
     sessionConcurrencyPerInstance?: number;
     /**
      * @remarks
-     * The session idle timeout in seconds. Default value: 1800.
+     * Unit: seconds. Default value: 1800.
      *
      * @example
      * 1800
@@ -605,7 +621,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigMcpConfiguration extend
     sessionIdleTimeoutSeconds?: number;
     /**
      * @remarks
-     * The maximum session lifetime in seconds. Default value: 21600.
+     * Unit: seconds. Default value: 21600.
      *
      * @example
      * 21600
@@ -613,7 +629,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigMcpConfiguration extend
     sessionMaxLifetimeSeconds?: number;
     /**
      * @remarks
-     * Applies only to StreamableHTTP. Defaults to STATEFUL upon creation. If omitted during an update, the original value is retained. STATELESS disables Function Compute session affinity and prevents the stdio gateway from enabling stateful mode. Native HTTP services must natively support stateless MCP.
+     * The session mode.
      *
      * @example
      * STATEFUL
@@ -646,7 +662,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigNasConfigurationMountPo
     mountDir?: string;
     /**
      * @remarks
-     * The NAS server address.
+     * The NAS service address.
      *
      * @example
      * example.cn-hangzhou.nas.aliyuncs.com
@@ -720,7 +736,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigNetworkConfiguration ex
     vSwitchIds?: string[];
     /**
      * @remarks
-     * The ID of the virtual private cloud (VPC).
+     * The VPC ID.
      *
      * @example
      * vpc-example
@@ -748,7 +764,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigOssMountConfigurationMo
     bucketName?: string;
     /**
      * @remarks
-     * The path of the OSS bucket.
+     * The path in the OSS bucket.
      *
      * @example
      * /data
@@ -756,7 +772,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigOssMountConfigurationMo
     bucketPath?: string;
     /**
      * @remarks
-     * The OSS endpoint.
+     * The OSS service endpoint.
      *
      * @example
      * https://oss-cn-hangzhou.aliyuncs.com
@@ -811,7 +827,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigParameterTransformConfi
     enabled?: boolean;
     /**
      * @remarks
-     * The reserved reference to the parameter transformation and result enhancement rule set.
+     * The reserved parameter transformation and result enhancement rule set reference.
      *
      * @example
      * rules-1
@@ -819,7 +835,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigParameterTransformConfi
     ruleSetId?: string;
     /**
      * @remarks
-     * The transformation rule version.
+     * The version of the transformation rule.
      *
      * @example
      * 1.0
@@ -856,7 +872,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigProxyConfiguration exte
 export declare class UpdateMcpRequestBodyDeploymentConfigRuntimeConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The CPU specification, in cores. Default value: 0.25.
+     * The CPU specifications, in cores. Default value: 0.25.
      *
      * @example
      * 0.25
@@ -864,7 +880,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigRuntimeConfiguration ex
     cpu?: number;
     /**
      * @remarks
-     * The temporary disk size, in MB. Valid values: 512 and 10240.
+     * The size of the temporary disk, in MB. Valid values: 512 and 10240.
      *
      * @example
      * 512
@@ -895,7 +911,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigRuntimeConfiguration ex
     instanceConcurrency?: number;
     /**
      * @remarks
-     * The memory specification, in MB. Default value: 512.
+     * The memory specifications, in MB. Default value: 512.
      *
      * @example
      * 512
@@ -903,7 +919,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigRuntimeConfiguration ex
     memory?: number;
     /**
      * @remarks
-     * The service port. Default value: 9000.
+     * Default value: 9000.
      *
      * @example
      * 9000
@@ -911,7 +927,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigRuntimeConfiguration ex
     port?: number;
     /**
      * @remarks
-     * The function timeout period, in seconds. Default value: 300.
+     * The timeout period for the function, in seconds. Default value: 300.
      *
      * @example
      * 300
@@ -931,7 +947,7 @@ export declare class UpdateMcpRequestBodyDeploymentConfigRuntimeConfiguration ex
 export declare class UpdateMcpRequestBodyDeploymentConfig extends $dara.Model {
     /**
      * @remarks
-     * The MCP entry access control.
+     * The MCP ingress access control.
      *
      * @deprecated
      */
@@ -1015,10 +1031,32 @@ export declare class UpdateMcpRequestBodyDeploymentConfig extends $dara.Model {
         [key: string]: any;
     });
 }
+export declare class UpdateMcpRequestBodyHeaderPassthrough extends $dara.Model {
+    /**
+     * @remarks
+     * Specifies whether to enable request header passthrough for direct MCP. A value of true indicates that the request headers specified in headerNames are passed through. A value of false indicates that passthrough is disabled. This switch is independent of the backend authentication switch. When modifying only the passthrough configuration, omit body.auth to retain the original authentication configuration.
+     */
+    enabled?: boolean;
+    /**
+     * @remarks
+     * The names of the headers to pass through.
+     */
+    headerNames?: string[];
+    static names(): {
+        [key: string]: string;
+    };
+    static types(): {
+        [key: string]: any;
+    };
+    validate(): void;
+    constructor(map?: {
+        [key: string]: any;
+    });
+}
 export declare class UpdateMcpRequestBodyVirtualConfigSourcesTools extends $dara.Model {
     /**
      * @remarks
-     * Required for virtual MCP. The definition digest obtained from the ListMcpTools operation or validation result of the source MCP. The client passes it back as-is without calculating it. It is used only as a validation baseline for manual updates and does not freeze the runtime schema.
+     * Required for virtual MCP. The SHA-256 definition digest returned by ListMcpTools or the validation result.
      *
      * @example
      * e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855
@@ -1054,7 +1092,7 @@ export declare class UpdateMcpRequestBodyVirtualConfigSources extends $dara.Mode
     mcpServerId?: string;
     /**
      * @remarks
-     * Required for virtual MCP. The manually selected tools. Specify at least one tool for each source, and up to 100 tools in total across all sources.
+     * Required for virtual MCP. The manually selected tools. You must select at least one tool per source, and the total number of tools across all sources cannot exceed 100.
      */
     tools?: UpdateMcpRequestBodyVirtualConfigSourcesTools[];
     static names(): {
@@ -1071,7 +1109,7 @@ export declare class UpdateMcpRequestBodyVirtualConfigSources extends $dara.Mode
 export declare class UpdateMcpRequestBodyVirtualConfig extends $dara.Model {
     /**
      * @remarks
-     * Required for virtual MCP. Specify 1 to 10 different source MCPs.
+     * The source MCPs selected for the virtual MCP.
      */
     sources?: UpdateMcpRequestBodyVirtualConfigSources[];
     static names(): {
@@ -1093,12 +1131,12 @@ export declare class UpdateMcpRequestBody extends $dara.Model {
     addresses?: string[];
     /**
      * @remarks
-     * The backend authentication configuration. When enabled is set to true: for DIRECT_PROXY, specify directProxy (name and value); for HTTP_TO_MCP, specify the httpToMcp array (each item includes id, type, and credential; apiKey also requires position and name). Multiple authentication objects are supported, and the first one is the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of Swagger.
+     * The backend authentication configuration. When enabled is set to true, specify directProxy (name and value) for DIRECT_PROXY. For HTTP_TO_MCP, specify the httpToMcp array. Each item requires id, type, and credential, and apiKey also requires position and name. Multiple authentication objects are supported, and the first one is used as the default upstream credential. HTTP_TO_MCP credentials are merged into the securitySchemes of Swagger.
      */
     auth?: UpdateMcpRequestBodyAuth;
     /**
      * @remarks
-     * Optional. Valid values: legacy and modern. This is used only for DIRECT_PROXY. If omitted for direct connection, the current value is retained and validated against the existing protocol of the resource. modern is incompatible with SSE. The update is rejected if it breaks existing client access contracts. For CODE_PACKAGE, this parameter is not required. Valid inputs are ignored, existing field values are not changed, and no publication or change to Function Compute (FC) session affinity is triggered. FC session affinity is configured only based on protocol and DeploymentConfig.McpConfiguration.SessionMode. The gateway protocol is determined by the result of successful probing after FC deployment. For HTTP_TO_MCP, valid values are ignored and not saved.
+     * The backend MCP protocol policy.
      *
      * @example
      * modern
@@ -1106,12 +1144,12 @@ export declare class UpdateMcpRequestBody extends $dara.Model {
     backendMcpProtocol?: string;
     /**
      * @remarks
-     * The custom tags. Multiple tags are supported. Pass an empty list to clear the tags.
+     * The custom tags. You can specify multiple tags. Pass an empty list to clear the tags.
      */
     customTags?: string[];
     /**
      * @remarks
-     * The deployment configuration patch for CODE_PACKAGE MCP. Object fields are merged hierarchically. To retain the current code package, omit CodeConfiguration.CodePackageToken, and the server reuses the currently deployed code package. To replace the code package, pass a new non-empty token. CodePackageUrl is only supported in CreateMcp and is not supported during updates.
+     * The deployment configuration patch for CODE_PACKAGE MCP, where object fields are merged hierarchically. If you do not replace the code package, omit CodeConfiguration.CodePackageToken, and the server reuses the currently deployed code package. If you replace the code package, pass a new non-empty token. CodePackageUrl is only supported in CreateMcp and is not supported during updates.
      */
     deploymentConfig?: UpdateMcpRequestBodyDeploymentConfig;
     /**
@@ -1124,7 +1162,7 @@ export declare class UpdateMcpRequestBody extends $dara.Model {
     description?: string;
     /**
      * @remarks
-     * The current revision that must be passed when updating virtualConfig. If it does not match, a conflict is returned. Modifying the source or tool selection is not allowed during the CREATING or UPDATING state, and McpServer.Publish.InProgress is returned. However, you can still modify only the description and tags.
+     * The current revision that must be passed when updating virtualConfig. A conflict is returned if the revision does not match.
      *
      * @example
      * 1
@@ -1132,7 +1170,12 @@ export declare class UpdateMcpRequestBody extends $dara.Model {
     expectedRevision?: number;
     /**
      * @remarks
-     * Optional. The format is YYYY-MM-DD. It can be specified during creation and modified during updates. If omitted during an update, the current value is retained. It only saves and displays the origin protocol date metadata. It is not a software version, does not restrict the external gateway protocol, does not control backend requests, does not indicate that real-time validation has passed, and does not trigger deployment. No default value is set, and the date is not restricted by legacy or modern. For HTTP_TO_MCP, valid dates are ignored and not saved.
+     * The header passthrough configuration for direct MCP.
+     */
+    headerPassthrough?: UpdateMcpRequestBodyHeaderPassthrough;
+    /**
+     * @remarks
+     * The date version of the origin MCP protocol.
      *
      * @example
      * 2025-03-26
@@ -1148,7 +1191,7 @@ export declare class UpdateMcpRequestBody extends $dara.Model {
     permissionMode?: string;
     /**
      * @remarks
-     * Optional. Valid values: SSE and StreamableHTTP. If omitted or set to the current value, the original protocol is retained. Actual modification is allowed only when the initial origin probing for CODE_PACKAGE fails and the status is CREATE_PROBE_FAILED. After the server verifies that there are no successfully published versions, no gateway publications, and no pending tasks, a new compute deployment and origin probing are initiated, and the status returns to CREATING. Protocol modification is not allowed for update failures after a successful publication.
+     * The MCP protocol.
      *
      * @example
      * StreamableHTTP
@@ -1164,7 +1207,7 @@ export declare class UpdateMcpRequestBody extends $dara.Model {
     swaggerConfig?: string;
     /**
      * @remarks
-     * The source and tool selection for a virtual MCP. This is used only for VIRTUAL type, and the tool list is updated only manually.
+     * The source and tool selection for a virtual MCP. This is used only for the VIRTUAL type, and the tool list is updated manually.
      */
     virtualConfig?: UpdateMcpRequestBodyVirtualConfig;
     static names(): {
@@ -1186,7 +1229,7 @@ export declare class UpdateMcpRequest extends $dara.Model {
     body?: UpdateMcpRequestBody;
     /**
      * @remarks
-     * The reserved query request identifier. The current console backend does not read this parameter and does not provide idempotency guarantees for deduplication or restoring the original acceptance result based on this identifier.
+     * The reserved query request identifier. The console backend does not read this parameter and does not provide idempotency guarantees, such as deduplication or result recovery, based on this identifier.
      *
      * @example
      * 123e4567-e89b-12d3-a456-426614174000
