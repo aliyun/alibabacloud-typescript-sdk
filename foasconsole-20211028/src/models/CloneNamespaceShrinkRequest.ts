@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CloneNamespaceShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to clone stream jobs with their state.
+   * Specifies whether to clone stream jobs with state.
    * 
    * @example
    * true
@@ -68,7 +68,7 @@ export class CloneNamespaceShrinkRequest extends $dara.Model {
   runningStreamDeploymentCloneMode?: string;
   /**
    * @remarks
-   * The list of resource types to clone.
+   * The list of resource types selected for cloning.
    */
   selectedCloneTypesShrink?: string;
   /**

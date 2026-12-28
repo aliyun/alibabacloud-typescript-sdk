@@ -5,7 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether deletion protection is enabled.
+   * The billing method. Valid values:
+   * 
+   *  * POSTPAID: Pay-as-you-go by token.
+   * 
+   *  * POSTPAID_CREDIT: Pay-as-you-go by credit.
+   * 
+   * @example
+   * POSTPAID_CREDIT
+   */
+  billingMode?: string;
+  /**
+   * @remarks
+   * Indicates whether release protection is enabled.
    * 
    * @example
    * true
@@ -15,7 +27,7 @@ export class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO extends $dara.Model 
    * @remarks
    * The status of the Flink AI instance. Valid values:
    * - CLOSED: Closed or not activated.
-   * - WAITING: Waiting for activation after successful payment.
+   * - WAITING: Waiting (waiting for activation after successful payment).
    * - OPENING: Activating.
    * - RUNNING: Activated.
    * - CLOSING: Closing.
@@ -43,7 +55,7 @@ export class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO extends $dara.Model 
   region?: string;
   /**
    * @remarks
-   * The activation time of the AI service. The value is a UNIX timestamp in milliseconds.
+   * The activation time of the AI service, in timestamp format (milliseconds).
    * 
    * @example
    * 1786934292
@@ -51,6 +63,7 @@ export class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO extends $dara.Model 
   resourceCreateTime?: number;
   static names(): { [key: string]: string } {
     return {
+      billingMode: 'BillingMode',
       deletionProtection: 'DeletionProtection',
       flinkAiInstanceStatus: 'FlinkAiInstanceStatus',
       mainInstanceId: 'MainInstanceId',
@@ -61,6 +74,7 @@ export class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO extends $dara.Model 
 
   static types(): { [key: string]: any } {
     return {
+      billingMode: 'string',
       deletionProtection: 'boolean',
       flinkAiInstanceStatus: 'string',
       mainInstanceId: 'string',
@@ -81,7 +95,7 @@ export class GetFlinkAiServiceResponseBodyFlinkAiServiceDTO extends $dara.Model 
 export class GetFlinkAiServiceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data transfer object of the Flink AI service.
+   * The data transfer object for the Flink AI service.
    */
   flinkAiServiceDTO?: GetFlinkAiServiceResponseBodyFlinkAiServiceDTO;
   /**

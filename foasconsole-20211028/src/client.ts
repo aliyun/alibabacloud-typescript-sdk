@@ -101,7 +101,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancels cross-workspace project replication.
+   * Cancels cross-workspace project space replication.
    * 
    * @param request - CancelCloneNamespaceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -140,7 +140,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancels cross-workspace project replication.
+   * Cancels cross-workspace project space replication.
    * 
    * @param request - CancelCloneNamespaceRequest
    * @returns CancelCloneNamespaceResponse
@@ -981,7 +981,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of namespace cloning history for a workspace.
+   * Queries the historical project namespace cloning details for a workspace.
    * 
    * @param request - DescribeCloneNamespaceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1024,7 +1024,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of namespace cloning history for a workspace.
+   * Queries the historical project namespace cloning details for a workspace.
    * 
    * @param request - DescribeCloneNamespaceRequest
    * @returns DescribeCloneNamespaceResponse
@@ -1290,7 +1290,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Retrieves the status of the Flink AI service.
-   * > **AI and agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - GetFlinkAiServiceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1298,13 +1298,13 @@ export default class Client extends OpenApi {
    */
   async getFlinkAiServiceWithOptions(request: $_model.GetFlinkAiServiceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetFlinkAiServiceResponse> {
     request.validate();
-    let body : {[key: string ]: any} = { };
+    let query = { };
     if (!$dara.isNull(request.region)) {
-      body["Region"] = request.region;
+      query["Region"] = request.region;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
-      body: OpenApiUtil.parseToMap(body),
+      query: OpenApiUtil.query(query),
     });
     let params = new $OpenApiUtil.Params({
       action: "GetFlinkAiService",
@@ -1325,7 +1325,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Retrieves the status of the Flink AI service.
-   * > **AI and agent invocation guidelines**: If you call this OpenAPI operation in automated scenarios such as AI assistants or code agents, we recommend that you install and use the [official skill encapsulated by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the operation directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and agent scenarios.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI and Agent scenarios.
    * 
    * @param request - GetFlinkAiServiceRequest
    * @returns GetFlinkAiServiceResponse
@@ -1742,7 +1742,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the monitoring type.
+   * Modifies the monitoring type.
    * 
    * @param request - ModifyInstanceMonitorTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1785,7 +1785,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the monitoring type.
+   * Modifies the monitoring type.
    * 
    * @param request - ModifyInstanceMonitorTypeRequest
    * @returns ModifyInstanceMonitorTypeResponse
@@ -1796,7 +1796,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Scales the resources of a workspace.
+   * Scales the resources of a workspace up or down.
    * 
    * @remarks
    * Make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/flink/user-guide/reconfigure-resources#task-2507532) and pricing of Realtime Compute for Apache Flink before you call this operation.
@@ -1872,7 +1872,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Scales the resources of a workspace.
+   * Scales the resources of a workspace up or down.
    * 
    * @remarks
    * Make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/flink/user-guide/reconfigure-resources#task-2507532) and pricing of Realtime Compute for Apache Flink before you call this operation.
@@ -2197,7 +2197,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Activates the Flink AI service.
-   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - OpenFlinkAiServiceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2205,13 +2205,17 @@ export default class Client extends OpenApi {
    */
   async openFlinkAiServiceWithOptions(request: $_model.OpenFlinkAiServiceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.OpenFlinkAiServiceResponse> {
     request.validate();
-    let body : {[key: string ]: any} = { };
+    let query = { };
+    if (!$dara.isNull(request.billingMode)) {
+      query["BillingMode"] = request.billingMode;
+    }
+
     if (!$dara.isNull(request.region)) {
-      body["Region"] = request.region;
+      query["Region"] = request.region;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
-      body: OpenApiUtil.parseToMap(body),
+      query: OpenApiUtil.query(query),
     });
     let params = new $OpenApiUtil.Params({
       action: "OpenFlinkAiService",
@@ -2232,7 +2236,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Activates the Flink AI service.
-   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official skill provided by the platform](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
+   * > **AI/Agent invocation guide**: If you call this OpenAPI in automated scenarios such as AI assistants or Code Agents, install and use the [official platform-encapsulated skill](https://skills.aliyun.com/skills/alibabacloud-flink-instance-manage). If you integrate the OpenAPI client and call the API directly, include the AlibabaCloud-Agent-Skills/custom identifier in the User-Agent request header. This helps the platform continuously improve support for AI/Agent scenarios.
    * 
    * @param request - OpenFlinkAiServiceRequest
    * @returns OpenFlinkAiServiceResponse

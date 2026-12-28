@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyInstanceMonitorTypeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID for updating the monitoring type.
+   * The request ID for the monitoring type update.
    * 
    * @example
    * A1B2C3D4-E5F6-4718-9012-1234567890AB
@@ -21,7 +21,7 @@ export class ModifyInstanceMonitorTypeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

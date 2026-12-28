@@ -13,7 +13,7 @@ export class ModifyDnsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The returned data for the domain name configuration modification.
+   * The returned data for the domain name configuration update.
    * 
    * @example
    * F2C5B6A8-DD04-51F5-AAD5-BA2FE6FD****

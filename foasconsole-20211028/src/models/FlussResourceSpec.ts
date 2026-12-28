@@ -13,7 +13,7 @@ export class FlussResourceSpec extends $dara.Model {
   diskSizeInGB?: number;
   /**
    * @remarks
-   * The node specifications of the TabletServer.
+   * The TabletServer node specifications.
    * 
    * @example
    * 4 RCU
@@ -29,7 +29,7 @@ export class FlussResourceSpec extends $dara.Model {
   slaveNum?: number;
   /**
    * @remarks
-   * The maximum number of elastic compute resources for the lake-stream synchronization service, in CUs.
+   * The maximum amount of elastic compute resources for the lake-streaming synchronization service, in CUs.
    * 
    * @example
    * 100
@@ -37,7 +37,7 @@ export class FlussResourceSpec extends $dara.Model {
   tieringPostCu?: number;
   /**
    * @remarks
-   * The baseline resource count of the lake-stream synchronization service, in CUs.
+   * The baseline compute resource count for the lake-streaming synchronization service, in CUs.
    * 
    * @example
    * 0

@@ -13,7 +13,7 @@ export class BuyLxCommodityRequestBuyLxCommodityRequest extends $dara.Model {
   commodityName?: string;
   /**
    * @remarks
-   * The order quantity.
+   * The purchase quantity.
    * 
    * This parameter is required.
    * 
@@ -47,7 +47,7 @@ export class BuyLxCommodityRequestBuyLxCommodityRequest extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The subscription cycle.
+   * The billing cycle.
    * 
    * @example
    * Month
@@ -87,7 +87,7 @@ export class BuyLxCommodityRequestBuyLxCommodityRequest extends $dara.Model {
 export class BuyLxCommodityRequest extends $dara.Model {
   /**
    * @remarks
-   * The parameters for ordering Lingxiao resources.
+   * The request parameters for purchasing Lingxiao resources.
    */
   buyLxCommodityRequest?: BuyLxCommodityRequestBuyLxCommodityRequest;
   static names(): { [key: string]: string } {

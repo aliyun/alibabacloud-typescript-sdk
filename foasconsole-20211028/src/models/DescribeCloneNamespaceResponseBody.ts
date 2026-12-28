@@ -86,7 +86,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneConf
 export class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContextDeploymentsWithState extends $dara.Model {
   /**
    * @remarks
-   * The ID of the job in the target namespace.
+   * The ID of the job in the target project namespace.
    * 
    * @example
    * 58718c99-3b29-4c5e-93bb-c9fc4ec7****
@@ -94,7 +94,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneCont
   targetId?: string;
   /**
    * @remarks
-   * The name of the job in the target namespace.
+   * The name of the job in the target project namespace.
    * 
    * @example
    * flink-stateful-job
@@ -126,7 +126,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneCont
 export class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContextStateCloneContextDeploymentsWithoutState extends $dara.Model {
   /**
    * @remarks
-   * The ID of the job in the target namespace.
+   * The ID of the job in the target project namespace.
    * 
    * @example
    * 58718c99-3b29-4c5e-93bb-c9fc4ec6****
@@ -134,7 +134,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneCont
   targetId?: string;
   /**
    * @remarks
-   * The name of the job in the target namespace.
+   * The name of the job in the target project namespace.
    * 
    * @example
    * flink-stateless-job
@@ -209,7 +209,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneCont
    * The metadata renaming records.
    * 
    * @example
-   * CATALOG
+   * {"CATALOG":[{"OriginalName":"example-catalog","NewName":"example-catalog-copy"}]}
    */
   renamedMetaData?: { [key: string]: CloneNamespacesNamespaceCloneContextRenamedMetaDataValue[] };
   /**
@@ -260,7 +260,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneProg
    * The details of cloning failures.
    * 
    * @example
-   * catalog-1
+   * {"catalog-1":"Unexpected error"}
    */
   failures?: { [key: string]: string };
   /**
@@ -273,7 +273,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneProg
   success?: number;
   /**
    * @remarks
-   * The total number of cloned resources for the resource kind.
+   * The total number of resources for the resource kind.
    * 
    * @example
    * 4
@@ -355,12 +355,12 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespaces extends $dara.Mod
    * The reason for the cloning failure.
    * 
    * @example
-   * Failed to create a snapshot for the streaming job
+   * Unexpected error
    */
   failure?: string;
   /**
    * @remarks
-   * The namespace cloning configuration.
+   * The project namespace cloning configuration.
    */
   namespaceCloneConf?: DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneConf;
   /**
@@ -370,7 +370,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespaces extends $dara.Mod
   namespaceCloneContext?: DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneContext;
   /**
    * @remarks
-   * The ID of the namespace cloning record.
+   * The ID of the project namespace cloning record.
    * 
    * @example
    * 5b95dc6a-4090-40c2-924f-32528197ec8b
@@ -383,7 +383,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespaces extends $dara.Mod
   namespaceCloneProgress?: DescribeCloneNamespaceResponseBodyCloneNamespacesNamespaceCloneProgress[];
   /**
    * @remarks
-   * The ID of the source workspace instance.
+   * The instance ID of the source workspace.
    * 
    * @example
    * f-cn-wwo36qj****
@@ -399,7 +399,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespaces extends $dara.Mod
   sourceInstanceName?: string;
   /**
    * @remarks
-   * The name of the source namespace.
+   * The name of the source project namespace.
    * 
    * @example
    * di-59084344584****
@@ -431,7 +431,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespaces extends $dara.Mod
   status?: string;
   /**
    * @remarks
-   * The ID of the target workspace instance.
+   * The instance ID of the target workspace.
    * 
    * @example
    * f-cn-wwo36qk****
@@ -447,7 +447,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespaces extends $dara.Mod
   targetInstanceName?: string;
   /**
    * @remarks
-   * The name of the target namespace.
+   * The name of the target project namespace.
    * 
    * @example
    * di-59084344585****
@@ -522,7 +522,7 @@ export class DescribeCloneNamespaceResponseBodyCloneNamespaces extends $dara.Mod
 export class DescribeCloneNamespaceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of namespace cloning records.
+   * The list of project namespace cloning records.
    */
   cloneNamespaces?: DescribeCloneNamespaceResponseBodyCloneNamespaces[];
   /**

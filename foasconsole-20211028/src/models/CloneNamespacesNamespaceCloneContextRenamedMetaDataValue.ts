@@ -13,7 +13,7 @@ export class CloneNamespacesNamespaceCloneContextRenamedMetaDataValue extends $d
   originalName?: string;
   /**
    * @remarks
-   * The new name of the metadata object in the target namespace.
+   * The new name of the metadata object in the target project namespace.
    * 
    * @example
    * example-catalog-copy

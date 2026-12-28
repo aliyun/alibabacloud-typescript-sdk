@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCloneNamespaceRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the target workspace.
+   * The ID of the target workspace for which to query the cloning history.
    * 
    * This parameter is required.
    * 

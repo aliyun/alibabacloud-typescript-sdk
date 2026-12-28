@@ -29,7 +29,7 @@ export class CancelCloneNamespaceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request to stop the cloning task was successfully submitted.
+   * Indicates whether the request to stop cloning was successfully submitted.
    */
   result?: boolean;
   static names(): { [key: string]: string } {

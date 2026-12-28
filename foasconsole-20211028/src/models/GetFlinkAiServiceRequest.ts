@@ -10,7 +10,7 @@ export class GetFlinkAiServiceRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * cn-hangzhou
+   * cn-beijing
    */
   region?: string;
   static names(): { [key: string]: string } {

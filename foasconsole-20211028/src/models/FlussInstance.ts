@@ -7,7 +7,7 @@ import { FlussVswitch } from "./FlussVswitch";
 export class FlussInstance extends $dara.Model {
   /**
    * @remarks
-   * The running state information of the cluster.
+   * The running status information of the cluster.
    */
   clusterState?: ClusterState;
   /**
@@ -20,7 +20,7 @@ export class FlussInstance extends $dara.Model {
   clusterStatus?: string;
   /**
    * @remarks
-   * The console access URL of the Fluss instance.
+   * The console URL of the Fluss instance.
    * 
    * @example
    * https://fluss.console.aliyun.com
@@ -28,7 +28,7 @@ export class FlussInstance extends $dara.Model {
   consoleUrl?: string;
   /**
    * @remarks
-   * The disk size of a single TabletServer node, in GiB.
+   * The disk capacity of a single TabletServer node, in GiB.
    * 
    * @example
    * 900
@@ -65,7 +65,7 @@ export class FlussInstance extends $dara.Model {
   orderState?: string;
   /**
    * @remarks
-   * The ID of the region where the instance resides.
+   * The region ID of the instance.
    * 
    * @example
    * cn-beijing
@@ -73,7 +73,7 @@ export class FlussInstance extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The creation time of the instance, represented as a UNIX timestamp in milliseconds.
+   * The time when the instance was created. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1629879567394
@@ -81,7 +81,7 @@ export class FlussInstance extends $dara.Model {
   resourceCreateTime?: number;
   /**
    * @remarks
-   * The time when the instance expires, represented as a UNIX timestamp in milliseconds.
+   * The time when the instance expires. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1637337600000
@@ -89,7 +89,7 @@ export class FlussInstance extends $dara.Model {
   resourceExpiredTime?: number;
   /**
    * @remarks
-   * The TabletServer node specifications.
+   * The node specifications of the TabletServer.
    * 
    * @example
    * 4 RCU
@@ -113,7 +113,7 @@ export class FlussInstance extends $dara.Model {
   tabletServerType?: string;
   /**
    * @remarks
-   * The upper limit of elastic compute resources for the lake-stream synchronization service, in CUs.
+   * The maximum number of elastic compute resources for the tiering service, in CUs.
    * 
    * @example
    * 100
@@ -121,7 +121,7 @@ export class FlussInstance extends $dara.Model {
   tieringPostCu?: number;
   /**
    * @remarks
-   * The base compute resource count for the lake-stream synchronization service, in CUs.
+   * The baseline compute resource count for the lake-stream synchronization service, in CUs.
    * 
    * @example
    * 0

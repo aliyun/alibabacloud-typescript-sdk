@@ -92,7 +92,7 @@ export class ModifyInstanceSpecRequestResourceSpec extends $dara.Model {
 export class ModifyInstanceSpecRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the workspace has cross-zone high-availability resources.
+   * Specifies whether the workspace has zone-disaster recovery resources.
    * 
    * @example
    * true
@@ -100,12 +100,12 @@ export class ModifyInstanceSpecRequest extends $dara.Model {
   ha?: boolean;
   /**
    * @remarks
-   * The description of the cross-zone high-availability resources.
+   * The description of zone-disaster recovery resources.
    */
   haResourceSpec?: ModifyInstanceSpecRequestHaResourceSpec;
   /**
    * @remarks
-   * The vSwitch group in the secondary zone for cross-zone high availability.
+   * The vSwitch group in the secondary zone for zone-disaster recovery.
    */
   haVSwitchIds?: string[];
   /**
@@ -119,6 +119,9 @@ export class ModifyInstanceSpecRequest extends $dara.Model {
    */
   instanceId?: string;
   /**
+   * @remarks
+   * The coupon code used for this workspace specification change.
+   * 
    * @example
    * mock-promotion-code
    */
@@ -141,6 +144,11 @@ export class ModifyInstanceSpecRequest extends $dara.Model {
    */
   resourceSpec?: ModifyInstanceSpecRequestResourceSpec;
   /**
+   * @remarks
+   * Specifies whether to use a coupon for this workspace specification change. Valid values:
+   * - true: Uses a coupon.
+   * - false: Does not use a coupon.
+   * 
    * @example
    * true
    */
