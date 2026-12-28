@@ -2,7 +2,93 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The version number of the graphics adapter driver.
+   * 
+   * @example
+   * 32.0.15.6603
+   */
+  driverVersion?: string;
+  /**
+   * @remarks
+   * The GPU memory capacity or memory sharing mode of the graphics adapter. For example, 8 GB indicates a GPU memory capacity of 8 GB, shared indicates shared memory, and unified indicates unified memory.
+   * 
+   * @example
+   * 8 GB
+   */
+  memory?: string;
+  /**
+   * @remarks
+   * The model of the graphics adapter.
+   * 
+   * @example
+   * NVIDIA GeForce RTX 4060 Laptop GPU
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The type of the graphics adapter. Valid values:
+   * - **integrated**: Integrated graphics.
+   * - **discrete**: Discrete graphics.
+   * 
+   * @example
+   * discrete
+   */
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      driverVersion: 'DriverVersion',
+      memory: 'Memory',
+      name: 'Name',
+      type: 'Type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      driverVersion: 'string',
+      memory: 'string',
+      name: 'string',
+      type: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListUserDevicesResponseBodyDevicesNetInterfaceInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The IPv4 address of the NIC.
+   * 
+   * @example
+   * 192.168.XX.XX
+   */
+  IP?: string;
+  /**
+   * @remarks
+   * The alias of the network interface in Windows.
+   * 
+   * @example
+   * Ethernet
+   */
+  interfaceName?: string;
+  /**
+   * @remarks
+   * Indicates whether the NIC is the primary NIC. A value of true indicates yes, and a value of false indicates no. If this field is not returned, it cannot be determined whether the NIC is the primary NIC.
+   * 
+   * @example
+   * true
+   */
+  isPrimary?: boolean;
   /**
    * @remarks
    * The MAC address of the NIC.
@@ -13,23 +99,64 @@ export class ListUserDevicesResponseBodyDevicesNetInterfaceInfo extends $dara.Mo
   mac?: string;
   /**
    * @remarks
+   * The model of the NIC in macOS or Linux.
+   * 
+   * @example
+   * Intel Ethernet Controller I225-V
+   */
+  model?: string;
+  /**
+   * @remarks
    * The name of the NIC. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.
    * 
    * @example
    * eth0
    */
   name?: string;
+  /**
+   * @remarks
+   * The connection status of the NIC. Valid values:
+   * - **connected**: connected
+   * - **disconnected**: disconnected
+   * 
+   * @example
+   * connected
+   */
+  status?: string;
+  /**
+   * @remarks
+   * The type of the NIC. Valid values:
+   * - **wired**: wired NIC
+   * - **wifi**: wireless NIC
+   * - **virtual**: virtual NIC
+   * 
+   * @example
+   * wired
+   */
+  type?: string;
   static names(): { [key: string]: string } {
     return {
+      IP: 'IP',
+      interfaceName: 'InterfaceName',
+      isPrimary: 'IsPrimary',
       mac: 'Mac',
+      model: 'Model',
       name: 'Name',
+      status: 'Status',
+      type: 'Type',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      IP: 'string',
+      interfaceName: 'string',
+      isPrimary: 'boolean',
       mac: 'string',
+      model: 'string',
       name: 'string',
+      status: 'string',
+      type: 'string',
     };
   }
 
@@ -63,7 +190,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   appVersion?: string;
   /**
    * @remarks
-   * The auto-login status of the client.
+   * The automatic logon status of the client.
    * 
    * @example
    * Enabled
@@ -167,9 +294,9 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   department?: string;
   /**
    * @remarks
-   * The ownership of the endpoint device. Valid values:
+   * The ownership of the terminal device. Valid values:
    * - **Personal**: Personal device.
-   * - **Company**: Corporate device.
+   * - **Company**: Company device.
    * 
    * @example
    * Company
@@ -186,12 +313,12 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   /**
    * @remarks
    * The status of the endpoint device. Valid values:
-   * - **Online**: Online.
-   * - **Offline**: Offline.
-   * - **LongTermOffline**: Long-term offline.
-   * - **Locked**: Locked.
-   * - **Lost**: Reported as lost.
-   * - **Unbound**: Unbound.
+   * - **Online**: online
+   * - **Offline**: offline
+   * - **LongTermOffline**: long-term offline
+   * - **Locked**: locked
+   * - **Lost**: lost
+   * - **Unbound**: unbound
    * 
    * @example
    * Online
@@ -207,7 +334,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   deviceTag?: string;
   /**
    * @remarks
-   * The operating system type of the endpoint device. Valid values:
+   * The operating system type of the terminal device. Valid values:
    * - **Windows**: Windows.
    * - **macOS**: macOS.
    * - **Linux**: Linux.
@@ -237,7 +364,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   disk?: string;
   /**
    * @remarks
-   * The disk encryption status of the user endpoint device. Valid values: Unsupported (not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
+   * The disk encryption status of the user terminal device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, is null, or is unknown, Unencrypted is returned.
    * 
    * @example
    * Unsupported
@@ -245,7 +372,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   diskEncryptStatus?: string;
   /**
    * @remarks
-   * The reason why disk encryption failed or is not supported on the user endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
+   * The reason why disk encryption failed or is not supported on the user terminal device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
    * 
    * @example
    * The current operating system version does not support BitLocker
@@ -266,8 +393,8 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   /**
    * @remarks
    * The anti-intrusion status. Valid values:
-   * - **Enabled**: Enabled.
-   * - **Disabled**: Disabled.
+   * - **Enabled**: enabled
+   * - **Disabled**: disabled
    * 
    * @example
    * Enabled
@@ -278,6 +405,11 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
    * The list of full department paths.
    */
   fullDepartment?: string[];
+  /**
+   * @remarks
+   * The list of graphics adapters on the endpoint device. Each element represents a graphics adapter. This field may not be returned if graphics adapter information is not reported.
+   */
+  graphicsAdapterInfo?: ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo[];
   /**
    * @remarks
    * The name of the endpoint device.
@@ -299,7 +431,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   iaStatus?: string;
   /**
    * @remarks
-   * The internal IP address of the endpoint device.
+   * The internal IP address of the terminal device.
    * 
    * @example
    * 192.168.XX.XX
@@ -307,7 +439,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   innerIP?: string;
   /**
    * @remarks
-   * Indicates whether the device is added to an Active Directory (AD) domain.
+   * Specifies whether the device is joined to an Active Directory (AD) domain.
    * 
    * @example
    * true
@@ -315,7 +447,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   joinAdDomain?: boolean;
   /**
    * @remarks
-   * The MAC address of the endpoint device.
+   * The MAC address of the terminal device.
    * 
    * @example
    * 00:16:XX:XX:7c:46
@@ -347,7 +479,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   nacStatus?: string;
   /**
    * @remarks
-   * The list of network interface cards (NICs) on the endpoint.
+   * The list of NICs on the endpoint device.
    */
   netInterfaceInfo?: ListUserDevicesResponseBodyDevicesNetInterfaceInfo[];
   /**
@@ -396,8 +528,8 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   /**
    * @remarks
    * Specifies whether sharing is enabled for the device. Valid values:
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: Sharing is enabled.
+   * - **false**: Sharing is disabled.
    * 
    * @example
    * true
@@ -421,7 +553,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   snBios?: string;
   /**
    * @remarks
-   * The serial number of the disk drive.
+   * The serial number of the hard disk.
    * 
    * @example
    * WD-WXR1A99A****
@@ -445,7 +577,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   snSystem?: string;
   /**
    * @remarks
-   * The logon IP address of the endpoint.
+   * The logon IP address of the endpoint device.
    * 
    * @example
    * 11.49.XX.XX
@@ -453,7 +585,25 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   srcIP?: string;
   /**
    * @remarks
-   * The last time the endpoint was online, in the YYYY-MM-DD HH:mm:ss format.
+   * The expiration time for temporarily disabling network access control, in UNIX timestamp format and measured in seconds. If temporary disablement is not configured, is enabled in advance, or has expired, 0 is returned.
+   * 
+   * @example
+   * 0
+   */
+  tunnelDisabledUntil?: number;
+  /**
+   * @remarks
+   * The network access control configuration status of the user terminal device. This field only reflects the configuration and cannot be used to determine the actual connection status of the client. Network access control applies only to Windows, macOS, and Linux clients, and does not affect mobile devices. Valid values:
+   * - **Enabled**: Enabled. The terminal connects according to the original policy.
+   * - **Disabled**: Temporarily disabled. It will be automatically enabled upon expiration.
+   * 
+   * @example
+   * Enabled
+   */
+  tunnelStatus?: string;
+  /**
+   * @remarks
+   * The last online time of the endpoint device. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-08-24 19:04:42
@@ -469,10 +619,10 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   username?: string;
   /**
    * @remarks
-   * The name of the office zone.
+   * The name of the workspace.
    * 
    * @example
-   * Test Office Zone
+   * Test workspace
    */
   workshop?: string;
   static names(): { [key: string]: string } {
@@ -504,6 +654,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
       dlpStatus: 'DlpStatus',
       edrStatus: 'EdrStatus',
       fullDepartment: 'FullDepartment',
+      graphicsAdapterInfo: 'GraphicsAdapterInfo',
       hostname: 'Hostname',
       iaStatus: 'IaStatus',
       innerIP: 'InnerIP',
@@ -525,6 +676,8 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
       snProcessor: 'SnProcessor',
       snSystem: 'SnSystem',
       srcIP: 'SrcIP',
+      tunnelDisabledUntil: 'TunnelDisabledUntil',
+      tunnelStatus: 'TunnelStatus',
       updateTime: 'UpdateTime',
       username: 'Username',
       workshop: 'Workshop',
@@ -560,6 +713,7 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
       dlpStatus: 'string',
       edrStatus: 'string',
       fullDepartment: { 'type': 'array', 'itemType': 'string' },
+      graphicsAdapterInfo: { 'type': 'array', 'itemType': ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo },
       hostname: 'string',
       iaStatus: 'string',
       innerIP: 'string',
@@ -581,6 +735,8 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
       snProcessor: 'string',
       snSystem: 'string',
       srcIP: 'string',
+      tunnelDisabledUntil: 'number',
+      tunnelStatus: 'string',
       updateTime: 'string',
       username: 'string',
       workshop: 'string',
@@ -590,6 +746,9 @@ export class ListUserDevicesResponseBodyDevices extends $dara.Model {
   validate() {
     if(Array.isArray(this.fullDepartment)) {
       $dara.Model.validateArray(this.fullDepartment);
+    }
+    if(Array.isArray(this.graphicsAdapterInfo)) {
+      $dara.Model.validateArray(this.graphicsAdapterInfo);
     }
     if(Array.isArray(this.matchDeviceGroupIds)) {
       $dara.Model.validateArray(this.matchDeviceGroupIds);
@@ -621,7 +780,7 @@ export class ListUserDevicesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of endpoints.
+   * The total number of endpoint devices.
    * 
    * @example
    * 1

@@ -2,6 +2,68 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The version number of the graphics adapter driver.
+   * 
+   * @example
+   * 32.0.15.6603
+   */
+  driverVersion?: string;
+  /**
+   * @remarks
+   * The video memory capacity or memory sharing method of the graphics adapter. For example, 8 GB indicates a video memory capacity of 8 GB, shared indicates shared memory, and unified indicates unified memory.
+   * 
+   * @example
+   * 8 GB
+   */
+  memory?: string;
+  /**
+   * @remarks
+   * The model of the graphics adapter.
+   * 
+   * @example
+   * NVIDIA GeForce RTX 4060 Laptop GPU
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The type of the graphics adapter. Valid values:
+   * - **integrated**: Integrated graphics.
+   * - **discrete**: Discrete graphics.
+   * 
+   * @example
+   * discrete
+   */
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      driverVersion: 'DriverVersion',
+      memory: 'Memory',
+      name: 'Name',
+      type: 'Type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      driverVersion: 'string',
+      memory: 'string',
+      name: 'string',
+      type: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetUserDeviceResponseBodyDeviceHistoryUsers extends $dara.Model {
   /**
    * @remarks
@@ -45,6 +107,30 @@ export class GetUserDeviceResponseBodyDeviceHistoryUsers extends $dara.Model {
 export class GetUserDeviceResponseBodyDeviceNetInterfaceInfo extends $dara.Model {
   /**
    * @remarks
+   * The IPv4 address of the network interface.
+   * 
+   * @example
+   * 192.168.XX.XX
+   */
+  IP?: string;
+  /**
+   * @remarks
+   * The alias of the network interface in Windows.
+   * 
+   * @example
+   * Ethernet
+   */
+  interfaceName?: string;
+  /**
+   * @remarks
+   * Indicates whether the network adapter is the primary network adapter. A value of true indicates that the network adapter is the primary network adapter, and a value of false indicates that it is not. If this field is not returned, you cannot determine whether the network adapter is the primary network adapter.
+   * 
+   * @example
+   * true
+   */
+  isPrimary?: boolean;
+  /**
+   * @remarks
    * The MAC address of the network interface.
    * 
    * @example
@@ -53,23 +139,64 @@ export class GetUserDeviceResponseBodyDeviceNetInterfaceInfo extends $dara.Model
   mac?: string;
   /**
    * @remarks
-   * The name of the network interface. Windows returns the device description of the network interface, while macOS and Linux return the network interface name.
+   * The model of the NIC in macOS or Linux.
+   * 
+   * @example
+   * Intel Ethernet Controller I225-V
+   */
+  model?: string;
+  /**
+   * @remarks
+   * The name of the network interface. Windows returns the device description of the NIC, while macOS and Linux return the network interface name.
    * 
    * @example
    * eth0
    */
   name?: string;
+  /**
+   * @remarks
+   * The connection status of the network adapter. Valid values:
+   * - **connected**: Connected.
+   * - **disconnected**: Disconnected.
+   * 
+   * @example
+   * connected
+   */
+  status?: string;
+  /**
+   * @remarks
+   * The type of the network interface. Valid values:
+   * - **wired**: Wired NIC.
+   * - **wifi**: Wireless NIC.
+   * - **virtual**: Virtual NIC.
+   * 
+   * @example
+   * wired
+   */
+  type?: string;
   static names(): { [key: string]: string } {
     return {
+      IP: 'IP',
+      interfaceName: 'InterfaceName',
+      isPrimary: 'IsPrimary',
       mac: 'Mac',
+      model: 'Model',
       name: 'Name',
+      status: 'Status',
+      type: 'Type',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      IP: 'string',
+      interfaceName: 'string',
+      isPrimary: 'boolean',
       mac: 'string',
+      model: 'string',
       name: 'string',
+      status: 'string',
+      type: 'string',
     };
   }
 
@@ -101,7 +228,7 @@ export class GetUserDeviceResponseBodyDeviceProcesses extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The memory usage of the process. Unit: MB.
+   * The memory usage of the process, in MB.
    * 
    * @example
    * 233
@@ -145,7 +272,7 @@ export class GetUserDeviceResponseBodyDeviceProcesses extends $dara.Model {
 export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   /**
    * @remarks
-   * The client status. Valid values:
+   * The status of the client. Valid values:
    * - **Online**: Online.
    * - **Offline**: Offline.
    * 
@@ -164,9 +291,9 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   /**
    * @remarks
    * The passwordless logon status of the device. Valid values:
-   * - Enabled: Active.
-   * - Disabled: Inactive.
-   * - Unprovisioned: Not enabled.
+   * - **Enabled**: Enabled.
+   * - **Disabled**: Disabled.
+   * - **Unprovisioned**: Unprovisioned.
    * 
    * @example
    * Enabled
@@ -281,7 +408,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
    * The department to which the user belongs.
    * 
    * @example
-   * Test Department
+   * Testing Department
    */
   department?: string;
   /**
@@ -309,7 +436,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
    * - **Offline**: Offline.
    * - **LongTermOffline**: Long-term offline.
    * - **Locked**: Locked.
-   * - **Lost**: Reported as lost.
+   * - **Lost**: Lost.
    * - **Unbound**: Unbound.
    * 
    * @example
@@ -356,7 +483,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   disk?: string;
   /**
    * @remarks
-   * The available disk space. Unit: GB.
+   * The available disk space, in GB.
    * 
    * @example
    * 200
@@ -364,7 +491,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   diskAvailable?: number;
   /**
    * @remarks
-   * The disk encryption status of the endpoint device. Valid values: Unsupported (encryption not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). If the status is not reported, null, or unknown, Unencrypted is returned.
+   * The disk encryption status of the endpoint device. Valid values: Unsupported (encryption is not supported), Unencrypted (not encrypted), Encrypting (encrypting), Encrypted (encrypted), and EncryptFailed (encryption failed). Unreported, null, and unknown statuses are uniformly returned as Unencrypted.
    * 
    * @example
    * Unsupported
@@ -372,7 +499,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   diskEncryptStatus?: string;
   /**
    * @remarks
-   * The reason why disk encryption failed or is not supported on the endpoint device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. For other statuses, an empty string is returned. Maximum length: 512 characters.
+   * The reason why disk encryption failed or is not supported on the user terminal device. This reason is returned only when DiskEncryptStatus is Unsupported or EncryptFailed. An empty string is returned for other statuses. Maximum length: 512 characters.
    * 
    * @example
    * The current operating system version does not support BitLocker
@@ -380,7 +507,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   diskEncryptStatusReason?: string;
   /**
    * @remarks
-   * The used disk space. Unit: GB.
+   * The used disk space, in GB.
    * 
    * @example
    * 103
@@ -390,9 +517,9 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
    * @remarks
    * The office data protection status. Valid values:
    * - **Enabled**: Enabled.
-   * - **Disabled**: Shutdown.
+   * - **Disabled**: Disabled.
    * - **Unprovisioned**: Unprovisioned.
-   * - **Unauthorized**: No authorization.
+   * - **Unauthorized**: Unauthorized.
    * 
    * @example
    * Unauthorized
@@ -410,12 +537,17 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   edrStatus?: string;
   /**
    * @remarks
+   * The list of graphics adapters for the user terminal device. Each element represents a graphics adapter. This field may not be returned if graphics adapter information is not reported.
+   */
+  graphicsAdapterInfo?: GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo[];
+  /**
+   * @remarks
    * The collection of historical users of the endpoint device.
    */
   historyUsers?: GetUserDeviceResponseBodyDeviceHistoryUsers[];
   /**
    * @remarks
-   * The hostname of the endpoint device.
+   * The name of the endpoint device.
    * 
    * @example
    * win10-64bit
@@ -442,7 +574,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   innerIP?: string;
   /**
    * @remarks
-   * Specifies whether the endpoint is joined to an Active Directory (AD) domain.
+   * Indicates whether the terminal is joined to an Active Directory (AD) domain.
    * 
    * @example
    * true
@@ -458,12 +590,12 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   mac?: string;
   /**
    * @remarks
-   * The collection of matched device group IDs.
+   * The IDs of the matched device groups.
    */
   matchDeviceGroupIds?: string[];
   /**
    * @remarks
-   * The memory capacity of the endpoint. Unit: GB.
+   * The memory capacity of the endpoint device. Unit: GB.
    * 
    * @example
    * 16
@@ -482,7 +614,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   nacStatus?: string;
   /**
    * @remarks
-   * The list of network interfaces on the endpoint.
+   * The list of network interfaces of the endpoint device.
    */
   netInterfaceInfo?: GetUserDeviceResponseBodyDeviceNetInterfaceInfo[];
   /**
@@ -498,7 +630,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   paStatus?: string;
   /**
    * @remarks
-   * The list of running processes on the endpoint.
+   * The list of processes running on the terminal.
    */
   processes?: GetUserDeviceResponseBodyDeviceProcesses[];
   /**
@@ -535,9 +667,9 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   saseUserId?: string;
   /**
    * @remarks
-   * Specifies whether sharing is enabled for the device. Valid values:
-   * - **true**: Sharing is enabled.
-   * - **false**: Sharing is disabled.
+   * Indicates whether sharing is enabled for the device. Valid values:
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -561,7 +693,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   snBios?: string;
   /**
    * @remarks
-   * The serial number of the disk drive.
+   * The serial number of the hard disk.
    * 
    * @example
    * WD-WXR1A99A****
@@ -585,7 +717,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   snSystem?: string;
   /**
    * @remarks
-   * The logon IP address of the endpoint.
+   * The logon IP address of the endpoint device.
    * 
    * @example
    * 106.14.XX.XX
@@ -593,7 +725,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   srcIP?: string;
   /**
    * @remarks
-   * The timestamp when the endpoint process information was collected.
+   * The timestamp when the terminal process information was collected.
    * 
    * @example
    * 1775096714
@@ -601,7 +733,25 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   terminalInfoCollectTime?: number;
   /**
    * @remarks
-   * The last online time of the endpoint. Format: YYYY-MM-DD HH:mm:ss.
+   * The expiration time for temporarily disabling network access control, represented as a UNIX timestamp in seconds. A value of 0 is returned if temporary disablement is not configured, is enabled in advance, or has expired.
+   * 
+   * @example
+   * 0
+   */
+  tunnelDisabledUntil?: number;
+  /**
+   * @remarks
+   * The network access control configuration status of the user terminal device. This field only reflects the configuration and cannot be used to determine the actual connection status of the client. Network access control applies only to Windows, macOS, and Linux clients, and does not affect mobile devices. Valid values:
+   * - **Enabled**: Enabled. The terminal connects according to the original policy.
+   * - **Disabled**: Temporarily disabled. It will be automatically enabled after expiration.
+   * 
+   * @example
+   * Enabled
+   */
+  tunnelStatus?: string;
+  /**
+   * @remarks
+   * The last online time of the endpoint device. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-08-24 19:04:42
@@ -655,6 +805,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
       diskUsed: 'DiskUsed',
       dlpStatus: 'DlpStatus',
       edrStatus: 'EdrStatus',
+      graphicsAdapterInfo: 'GraphicsAdapterInfo',
       historyUsers: 'HistoryUsers',
       hostname: 'Hostname',
       iaStatus: 'IaStatus',
@@ -679,6 +830,8 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
       snSystem: 'SnSystem',
       srcIP: 'SrcIP',
       terminalInfoCollectTime: 'TerminalInfoCollectTime',
+      tunnelDisabledUntil: 'TunnelDisabledUntil',
+      tunnelStatus: 'TunnelStatus',
       updateTime: 'UpdateTime',
       username: 'Username',
       workshop: 'Workshop',
@@ -717,6 +870,7 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
       diskUsed: 'number',
       dlpStatus: 'string',
       edrStatus: 'string',
+      graphicsAdapterInfo: { 'type': 'array', 'itemType': GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo },
       historyUsers: { 'type': 'array', 'itemType': GetUserDeviceResponseBodyDeviceHistoryUsers },
       hostname: 'string',
       iaStatus: 'string',
@@ -741,6 +895,8 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
       snSystem: 'string',
       srcIP: 'string',
       terminalInfoCollectTime: 'number',
+      tunnelDisabledUntil: 'number',
+      tunnelStatus: 'string',
       updateTime: 'string',
       username: 'string',
       workshop: 'string',
@@ -748,6 +904,9 @@ export class GetUserDeviceResponseBodyDevice extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.graphicsAdapterInfo)) {
+      $dara.Model.validateArray(this.graphicsAdapterInfo);
+    }
     if(Array.isArray(this.historyUsers)) {
       $dara.Model.validateArray(this.historyUsers);
     }

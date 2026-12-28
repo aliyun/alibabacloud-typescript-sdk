@@ -186,6 +186,7 @@ export { GetProhibitedSoftwareResponseBodySoftware } from './GetProhibitedSoftwa
 export { GetRegistrationPolicyResponseBodyLimitDetailLimitCount } from './GetRegistrationPolicyResponseBody';
 export { GetRegistrationPolicyResponseBodyLimitDetail } from './GetRegistrationPolicyResponseBody';
 export { GetSaseUserTagResponseBodySaseUserTag } from './GetSaseUserTagResponseBody';
+export { GetUserDeviceResponseBodyDeviceGraphicsAdapterInfo } from './GetUserDeviceResponseBody';
 export { GetUserDeviceResponseBodyDeviceHistoryUsers } from './GetUserDeviceResponseBody';
 export { GetUserDeviceResponseBodyDeviceNetInterfaceInfo } from './GetUserDeviceResponseBody';
 export { GetUserDeviceResponseBodyDeviceProcesses } from './GetUserDeviceResponseBody';
@@ -318,6 +319,7 @@ export { ListTagsForPrivateAccessPolicyResponseBodyPolices } from './ListTagsFor
 export { ListUninstallApplicationsResponseBodyApplications } from './ListUninstallApplicationsResponseBody';
 export { ListUserApplicationsResponseBodyApplicationsPortRanges } from './ListUserApplicationsResponseBody';
 export { ListUserApplicationsResponseBodyApplications } from './ListUserApplicationsResponseBody';
+export { ListUserDevicesResponseBodyDevicesGraphicsAdapterInfo } from './ListUserDevicesResponseBody';
 export { ListUserDevicesResponseBodyDevicesNetInterfaceInfo } from './ListUserDevicesResponseBody';
 export { ListUserDevicesResponseBodyDevices } from './ListUserDevicesResponseBody';
 export { ListUserGroupsResponseBodyUserGroupsAttributes } from './ListUserGroupsResponseBody';

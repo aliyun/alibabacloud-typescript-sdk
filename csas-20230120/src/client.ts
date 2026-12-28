@@ -5616,7 +5616,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of user terminal devices under the current Alibaba Cloud account.
+   * Queries the details of user terminal devices in the current Alibaba Cloud account.
    * 
    * @param request - GetUserDeviceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5643,7 +5643,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of user terminal devices under the current Alibaba Cloud account.
+   * Queries the details of user terminal devices in the current Alibaba Cloud account.
    * 
    * @param request - GetUserDeviceRequest
    * @returns GetUserDeviceResponse
@@ -8562,7 +8562,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of user endpoint devices under the current Alibaba Cloud account.
+   * Queries the user terminal devices within the current Alibaba Cloud account.
    * 
    * @param request - ListUserDevicesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8667,6 +8667,10 @@ export default class Client extends OpenApi {
       query["SortBy"] = request.sortBy;
     }
 
+    if (!$dara.isNull(request.tunnelStatuses)) {
+      query["TunnelStatuses"] = request.tunnelStatuses;
+    }
+
     if (!$dara.isNull(request.username)) {
       query["Username"] = request.username;
     }
@@ -8693,7 +8697,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of user endpoint devices under the current Alibaba Cloud account.
+   * Queries the user terminal devices within the current Alibaba Cloud account.
    * 
    * @param request - ListUserDevicesRequest
    * @returns ListUserDevicesResponse
