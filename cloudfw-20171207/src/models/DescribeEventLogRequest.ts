@@ -11,16 +11,16 @@ export class DescribeEventLogRequest extends $dara.Model {
    * - **3**: Brute-force attack.
    * - **4**: Scan.
    * - **5**: Other.
-   * - **6**: Information leak.
+   * - **6**: Information leakage.
    * - **7**: DoS attack.
    * - **8**: Overflow attack.
    * - **9**: Web attack.
    * - **10**: Trojan backdoor.
-   * - **11**: Virus and worm.
+   * - **11**: Virus or worm.
    * - **12**: Mining behavior.
    * - **13**: Reverse shell.
    * 
-   * > If you do not specify this parameter, events of all attack types are queried.
+   * > If you do not specify this parameter, all attack types are queried.
    * 
    * @example
    * 13
@@ -28,7 +28,7 @@ export class DescribeEventLogRequest extends $dara.Model {
   attackType?: number;
   /**
    * @remarks
-   * The page number.
+   * The page number for a paged query.
    * 
    * @example
    * 1
@@ -36,7 +36,7 @@ export class DescribeEventLogRequest extends $dara.Model {
   currentPage?: string;
   /**
    * @remarks
-   * The destination IP address to query. If you specify this parameter, the intrusion prevention events that involve this destination IP address are queried.
+   * The destination IP address to query. If you specify this parameter, the system queries intrusion prevention events that involve this destination IP address.
    * 
    * @example
    * 10.0.XX.XX
@@ -56,7 +56,7 @@ export class DescribeEventLogRequest extends $dara.Model {
    * @remarks
    * The type of Cloud Firewall. Valid values:
    * - **VpcFirewall**: VPC firewall.
-   * - **InternetFirewall** (default): Internet border firewall.
+   * - **InternetFirewall** (default): Internet firewall.
    * 
    * @example
    * [
@@ -66,6 +66,14 @@ export class DescribeEventLogRequest extends $dara.Model {
    * ]
    */
   firewallType?: string;
+  /**
+   * @remarks
+   * Filters logs precisely by TLS handshake result. This parameter takes effect only when LogType is set to tls and is ignored for other types. Valid values: bypass, alert, and failed. If you do not specify this parameter, records of the bypass, alert, and failed types are returned. Normal traffic with a successful handshake (success) is not returned.
+   * 
+   * @example
+   * pass
+   */
+  handleRes?: string;
   /**
    * @remarks
    * The language in which you want to receive messages.
@@ -84,7 +92,7 @@ export class DescribeEventLogRequest extends $dara.Model {
   logType?: string;
   /**
    * @remarks
-   * The number of entries to return on each page.
+   * The number of entries to return per page.
    * 
    * Default value: **6**, which indicates that 6 entries are returned on each page. Maximum value: **10**.
    * 
@@ -106,7 +114,7 @@ export class DescribeEventLogRequest extends $dara.Model {
    * - **1**: Alert.
    * - **2**: Block.
    * 
-   * > If you do not specify this parameter, events in all defense statuses are queried.
+   * > If you do not specify this parameter, all defense statuses are queried.
    * 
    * @example
    * 0
@@ -132,7 +140,7 @@ export class DescribeEventLogRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The source IP address to query. If you specify this parameter, the intrusion prevention events that involve this source IP address are queried.
+   * The source IP address to query. If you specify this parameter, the system queries intrusion prevention events that involve this source IP address.
    * 
    * @example
    * 47.92.x.x
@@ -163,6 +171,7 @@ export class DescribeEventLogRequest extends $dara.Model {
       dstIP: 'DstIP',
       endTime: 'EndTime',
       firewallType: 'FirewallType',
+      handleRes: 'HandleRes',
       lang: 'Lang',
       logType: 'LogType',
       pageSize: 'PageSize',
@@ -183,6 +192,7 @@ export class DescribeEventLogRequest extends $dara.Model {
       dstIP: 'string',
       endTime: 'string',
       firewallType: 'string',
+      handleRes: 'string',
       lang: 'string',
       logType: 'string',
       pageSize: 'string',

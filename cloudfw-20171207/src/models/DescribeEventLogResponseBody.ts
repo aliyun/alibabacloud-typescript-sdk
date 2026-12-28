@@ -20,7 +20,7 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
    * - **SSH**
    * - **SSL**
    * - **VNC**
-   * - **ANY** (all application types)
+   * - **ANY**: All application types.
    * 
    * @example
    * ANY
@@ -42,12 +42,12 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
    * - **3**: Brute-force attack.
    * - **4**: Scan.
    * - **5**: Other.
-   * - **6**: Information leak.
+   * - **6**: Information leakage.
    * - **7**: DoS attack.
    * - **8**: Overflow attack.
    * - **9**: Web attack.
    * - **10**: Trojan backdoor.
-   * - **11**: Virus and worm.
+   * - **11**: Virus or worm.
    * - **12**: Mining behavior.
    * - **13**: Reverse shell.
    * 
@@ -83,7 +83,31 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
   dstPort?: number;
   /**
    * @remarks
-   * The matched content.
+   * The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.
+   * 
+   * @example
+   * failed
+   */
+  handleMsg?: string;
+  /**
+   * @remarks
+   * The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.
+   * 
+   * @example
+   * failed
+   */
+  handleRes?: string;
+  /**
+   * @remarks
+   * The TLS handshake result. This parameter is returned only when LogType is set to tls. Valid values: bypass, alert, and failed.
+   * 
+   * @example
+   * failed
+   */
+  handshakeMsg?: string;
+  /**
+   * @remarks
+   * The hit content.
    * 
    * @example
    * www.example.com
@@ -91,7 +115,7 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
   hitContent?: string;
   /**
    * @remarks
-   * The match type.
+   * The hit type.
    * 
    * @example
    * domain
@@ -152,7 +176,7 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
   ruleSource?: number;
   /**
    * @remarks
-   * The Server Name Indication (SNI) used when the TLS connection is established.
+   * The SNI used when the TLS connection is established.
    * 
    * @example
    * www.example.com
@@ -200,7 +224,7 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
   sslErrorMsg?: string;
   /**
    * @remarks
-   * The TLS handshake result. For example, success indicates that the handshake is successful.
+   * The TLS handshake result. For example, success indicates a successful handshake.
    * 
    * @example
    * success
@@ -232,10 +256,10 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
   url?: string;
   /**
    * @remarks
-   * The severity level of the intrusion prevention event. Valid values:
-   * - **1**: Low.
-   * - **2**: Medium.
-   * - **3**: High.
+   * The security level of the intrusion prevention event. Valid values:
+   * - **1**: Low risk.
+   * - **2**: Medium risk.
+   * - **3**: High risk.
    * 
    * @example
    * 0
@@ -249,6 +273,9 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
       direction: 'Direction',
       dstIP: 'DstIP',
       dstPort: 'DstPort',
+      handleMsg: 'HandleMsg',
+      handleRes: 'HandleRes',
+      handshakeMsg: 'HandshakeMsg',
       hitContent: 'HitContent',
       hitType: 'HitType',
       ipProtocol: 'IpProtocol',
@@ -279,6 +306,9 @@ export class DescribeEventLogResponseBodyDataList extends $dara.Model {
       direction: 'string',
       dstIP: 'string',
       dstPort: 'number',
+      handleMsg: 'string',
+      handleRes: 'string',
+      handshakeMsg: 'string',
       hitContent: 'string',
       hitType: 'string',
       ipProtocol: 'string',

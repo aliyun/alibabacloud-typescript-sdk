@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateTlsInspectRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 0DC783F1-B3A7-578D-8A63-*****

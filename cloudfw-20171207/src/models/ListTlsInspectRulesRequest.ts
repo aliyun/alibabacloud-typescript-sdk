@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTlsInspectRulesRequest extends $dara.Model {
   /**
    * @remarks
-   * The firewall association status of the TLS inspection policy. Valid values:
+   * The association status of the firewall for the TLS inspection policy. Valid values:
    * - **associated**: Associated.
    * - **unassociated**: Unassociated.
    * 
@@ -15,7 +15,7 @@ export class ListTlsInspectRulesRequest extends $dara.Model {
   associationStatus?: string;
   /**
    * @remarks
-   * The page number for paging during a paged query. Default value: 1.
+   * The page number for the paging query. Default value: 1.
    * 
    * @example
    * 1
@@ -23,7 +23,19 @@ export class ListTlsInspectRulesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The Settings for paging in a paged query, specifying the number of entries to return on each page. Default value: 20, which indicates 20 entries per page. Maximum value: 50.
+   * The TLS inspection mode. Valid values:
+   * - **offload**: TLS offload decryption inspection (default).
+   * - **certOnly**: Certificate inspection only. Service traffic is not decrypted.
+   * 
+   * @example
+   * offload
+   */
+  inspectMode?: string;
+  /**
+   * @remarks
+   * The settings for the number of entries to return per page in a paging query.
+   * 
+   * Default value: 20, which indicates 20 entries per page. Maximum value: 50.
    * 
    * @example
    * 10
@@ -83,6 +95,7 @@ export class ListTlsInspectRulesRequest extends $dara.Model {
     return {
       associationStatus: 'AssociationStatus',
       currentPage: 'CurrentPage',
+      inspectMode: 'InspectMode',
       pageSize: 'PageSize',
       source: 'Source',
       tlsInspectRuleDescription: 'TlsInspectRuleDescription',
@@ -97,6 +110,7 @@ export class ListTlsInspectRulesRequest extends $dara.Model {
     return {
       associationStatus: 'string',
       currentPage: 'number',
+      inspectMode: 'string',
       pageSize: 'number',
       source: 'string',
       tlsInspectRuleDescription: 'string',

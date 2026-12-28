@@ -75,7 +75,7 @@ export class ListTlsInspectRulesResponseBodyTlsInspectRules extends $dara.Model 
   certVerifyMode?: string;
   /**
    * @remarks
-   * The matching mode for the custom domain name list. Valid values: exclusion (excludes the domain names in the list and performs TLS decryption only for the remaining domain names) and inclusion (performs TLS decryption only for the domain names in the list). An empty list does not exclude any custom domain names in exclusion mode, and does not decrypt any domain names in inclusion mode.
+   * The matching mode for the custom domain name list. Valid values: exclusion (excludes the domain names in the list and performs TLS offloading only for the remaining domain names) and inclusion (performs TLS offloading only for the domain names in the list). An empty list does not exclude any custom domain names in exclusion mode, and does not offload any domain names in inclusion mode.
    * 
    * @example
    * exclusion
@@ -83,12 +83,26 @@ export class ListTlsInspectRulesResponseBodyTlsInspectRules extends $dara.Model 
   domainMatchMode?: string;
   /**
    * @remarks
-   * The list of custom domain names configured for the policy, which are included or excluded based on DomainMatchMode. A maximum of 1,000 domain names can be configured. An empty list indicates that no custom domain names are configured.
+   * The list of custom domain names configured for the policy. The domain names are included or excluded based on DomainMatchMode. A maximum of 1,000 domain names can be configured. An empty list indicates that no custom domain names are configured.
    */
   domains?: string[];
   /**
    * @remarks
-   * Specifies whether to add built-in domain names to the TLS decryption exclusion list. Valid values: true (excludes built-in domain names) and false (does not automatically exclude built-in domain names). This parameter takes effect only when DomainMatchMode is set to exclusion.
+   * The handling method of the policy for TLS connections that use Encrypted Client Hello (ECH). Valid values:
+   * - **block**: Blocks the connection.
+   * - **bypass**: Allows the connection and skips TLS inspection.
+   * When InspectMode is set to offload, only block is supported.
+   * 
+   * @example
+   * block
+   */
+  echAction?: string;
+  /**
+   * @remarks
+   * Specifies whether to add built-in domain names to the TLS offloading exclusion list. Valid values:
+   * - **true**: Excludes built-in domain names.
+   * - **false**: Does not automatically exclude built-in domain names.
+   * This parameter takes effect only when DomainMatchMode is set to exclusion.
    */
   excludeBuiltInDomains?: boolean;
   /**
@@ -101,12 +115,22 @@ export class ListTlsInspectRulesResponseBodyTlsInspectRules extends $dara.Model 
   handshakeFailBypassTtl?: number;
   /**
    * @remarks
-   * The handling method for TLS handshake failures of the policy. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and does not perform TLS decryption for subsequent requests within the bypass validity period).
+   * The handling method for TLS handshake failures of the policy. Valid values: securityFirst (prioritizes security and disconnects the session) and businessFirst (prioritizes business and skips TLS offloading for subsequent requests within the bypass validity period).
    * 
    * @example
    * businessFirst
    */
   handshakeFailPolicy?: string;
+  /**
+   * @remarks
+   * The TLS inspection mode. Valid values:
+   * - **offload**: TLS offload decryption inspection.
+   * - **certOnly**: Certificate inspection only. Service traffic is not decrypted.
+   * 
+   * @example
+   * offload
+   */
+  inspectMode?: string;
   /**
    * @remarks
    * The timestamp when the policy was modified.
@@ -117,7 +141,7 @@ export class ListTlsInspectRulesResponseBodyTlsInspectRules extends $dara.Model 
   modifyTime?: number;
   /**
    * @remarks
-   * The firewall product to which the TLS inspection policy belongs. Valid values: cfw (Cloud Firewall) and afw (Agent firewall).
+   * The firewall product to which the TLS inspection policy belongs. Valid values: cfw (Cloud Firewall) and afw (Agent Firewall).
    * 
    * @example
    * cfw
@@ -125,7 +149,7 @@ export class ListTlsInspectRulesResponseBodyTlsInspectRules extends $dara.Model 
   product?: string;
   /**
    * @remarks
-   * The verification mode for the consistency between the SNI and the server certificate of the policy. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when they are inconsistent), and strict (disconnects the session when they are inconsistent). The strict mode requires CertVerifyMode to be set to enable.
+   * The verification mode for the consistency between the SNI and the server certificate of the policy. Valid values: disable (disables verification), enable (returns the SAN information in the certificate to the client when inconsistent), and strict (disconnects the session when inconsistent). The strict mode requires CertVerifyMode to be set to enable.
    * 
    * @example
    * strict
@@ -138,7 +162,7 @@ export class ListTlsInspectRulesResponseBodyTlsInspectRules extends $dara.Model 
   source?: string[];
   /**
    * @remarks
-   * The number of TLS inspection policy quotas consumed by the current policy, which is the sum of the quotas consumed by each scope in the policy. The number of quotas consumed by a single scope = Number of source addresses (IP addresses) × Number of destination addresses (CIDR blocks) × Number of source port ranges × Number of destination port ranges.
+   * The number of TLS inspection policy specifications consumed by the current policy. This value is the sum of the specifications consumed by each scope in the policy. The number of specifications consumed by a single scope = Number of source addresses (IP addresses) × Number of destination addresses (CIDR blocks) × Number of source port ranges × Number of destination port ranges.
    * 
    * @example
    * 1
@@ -171,7 +195,6 @@ export class ListTlsInspectRulesResponseBodyTlsInspectRules extends $dara.Model 
   /**
    * @remarks
    * The status of the policy. Valid values:
-   * 
    * - **enabled**: Enabled.
    * - **disabled**: Disabled.
    * 
@@ -187,9 +210,11 @@ export class ListTlsInspectRulesResponseBodyTlsInspectRules extends $dara.Model 
       certVerifyMode: 'CertVerifyMode',
       domainMatchMode: 'DomainMatchMode',
       domains: 'Domains',
+      echAction: 'EchAction',
       excludeBuiltInDomains: 'ExcludeBuiltInDomains',
       handshakeFailBypassTtl: 'HandshakeFailBypassTtl',
       handshakeFailPolicy: 'HandshakeFailPolicy',
+      inspectMode: 'InspectMode',
       modifyTime: 'ModifyTime',
       product: 'Product',
       sniVerifyMode: 'SniVerifyMode',
@@ -210,9 +235,11 @@ export class ListTlsInspectRulesResponseBodyTlsInspectRules extends $dara.Model 
       certVerifyMode: 'string',
       domainMatchMode: 'string',
       domains: { 'type': 'array', 'itemType': 'string' },
+      echAction: 'string',
       excludeBuiltInDomains: 'boolean',
       handshakeFailBypassTtl: 'number',
       handshakeFailPolicy: 'string',
+      inspectMode: 'string',
       modifyTime: 'number',
       product: 'string',
       sniVerifyMode: 'string',

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAddressBookResponseBodyAclsAckLabels extends $dara.Model {
   /**
    * @remarks
-   * The key of the pod label in the ACK cluster.
+   * The key of the ACK cluster pod label.
    * 
    * @example
    * app
@@ -13,7 +13,7 @@ export class DescribeAddressBookResponseBodyAclsAckLabels extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the pod label in the ACK cluster.
+   * The value of the ACK cluster pod label.
    * 
    * @example
    * storage-operator
@@ -45,7 +45,7 @@ export class DescribeAddressBookResponseBodyAclsAckLabels extends $dara.Model {
 export class DescribeAddressBookResponseBodyAclsAddresses extends $dara.Model {
   /**
    * @remarks
-   * The address information of the address book.
+   * The address information in the address book.
    * 
    * @example
    * 192.168.0.1/32
@@ -53,7 +53,7 @@ export class DescribeAddressBookResponseBodyAclsAddresses extends $dara.Model {
   address?: string;
   /**
    * @remarks
-   * The description of the individual address.
+   * The single address description.
    * 
    * @example
    * Single Address Description
@@ -85,7 +85,7 @@ export class DescribeAddressBookResponseBodyAclsAddresses extends $dara.Model {
 export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceTypeIpv4 extends $dara.Model {
   /**
    * @remarks
-   * The asset type: AIGatewayEIP.
+   * The AIGatewayEIP asset type.
    * 
    * @example
    * false
@@ -93,7 +93,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   aiGatewayEIP?: boolean;
   /**
    * @remarks
-   * The asset type: AlbEIP.
+   * The AlbEIP asset type.
    * 
    * @example
    * false
@@ -101,7 +101,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   albEIP?: boolean;
   /**
    * @remarks
-   * The asset type: ApigEIP.
+   * The ApigEIP asset type.
    * 
    * @example
    * false
@@ -109,7 +109,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   apiGatewayEIP?: boolean;
   /**
    * @remarks
-   * The asset type: BastionHostEgressIP.
+   * The BastionHostEgressIP asset type.
    * 
    * @example
    * false
@@ -117,7 +117,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   bastionHostEgressIP?: boolean;
   /**
    * @remarks
-   * The asset type: BastionHostIP.
+   * The BastionHostIP asset type.
    * 
    * @example
    * false
@@ -125,7 +125,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   bastionHostIP?: boolean;
   /**
    * @remarks
-   * The asset type: BastionHostIngressIP.
+   * The BastionHostIngressIP asset type.
    * 
    * @example
    * false
@@ -133,7 +133,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   bastionHostIngressIP?: boolean;
   /**
    * @remarks
-   * The asset type: EIP.
+   * The EIP asset type.
    * 
    * @example
    * false
@@ -141,7 +141,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   EIP?: boolean;
   /**
    * @remarks
-   * The asset type: EcsEIP.
+   * The EcsEIP asset type.
    * 
    * @example
    * false
@@ -149,7 +149,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   ecsEIP?: boolean;
   /**
    * @remarks
-   * The asset type: EcsPublicIP.
+   * The EcsPublicIP asset type.
    * 
    * @example
    * false
@@ -157,7 +157,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   ecsPublicIP?: boolean;
   /**
    * @remarks
-   * The asset type: EniEIP.
+   * The EniEIP asset type.
    * 
    * @example
    * false
@@ -165,7 +165,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   eniEIP?: boolean;
   /**
    * @remarks
-   * The asset type: GaEIP.
+   * The GaEIP asset type.
    * 
    * @example
    * false
@@ -173,7 +173,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   gaEIP?: boolean;
   /**
    * @remarks
-   * The asset type: HAVIP.
+   * The HAVIP asset type.
    * 
    * @example
    * false
@@ -181,7 +181,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   HAVIP?: boolean;
   /**
    * @remarks
-   * The asset type: NatEIP.
+   * The NatEIP asset type.
    * 
    * @example
    * false
@@ -189,7 +189,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   natEIP?: boolean;
   /**
    * @remarks
-   * The asset type: NatPublicIP.
+   * The NatPublicIP asset type.
    * 
    * @example
    * false
@@ -197,7 +197,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   natPublicIP?: boolean;
   /**
    * @remarks
-   * The asset type: NlbEIP.
+   * The NlbEIP asset type.
    * 
    * @example
    * false
@@ -205,7 +205,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   nlbEIP?: boolean;
   /**
    * @remarks
-   * The asset type: SlbEIP.
+   * The SlbEIP asset type.
    * 
    * @example
    * true
@@ -213,7 +213,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   slbEIP?: boolean;
   /**
    * @remarks
-   * The asset type: SlbPublicIP.
+   * The SlbPublicIP asset type.
    * 
    * @example
    * false
@@ -275,7 +275,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
 export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResourceTypeIpv6 extends $dara.Model {
   /**
    * @remarks
-   * The asset type: AIGatewayEIPv6.
+   * The AIGatewayEIPv6 asset type.
    * 
    * @example
    * false
@@ -283,7 +283,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   aiGatewayEIPv6?: boolean;
   /**
    * @remarks
-   * The asset type: AlbIPv6.
+   * The AlbIPv6 asset type.
    * 
    * @example
    * false
@@ -291,7 +291,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   albIPv6?: boolean;
   /**
    * @remarks
-   * The asset type: ApigEIPv6.
+   * The ApigEIPv6 asset type.
    * 
    * @example
    * false
@@ -299,7 +299,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   apiGatewayEIPv6?: boolean;
   /**
    * @remarks
-   * The asset type: EcsIPv6.
+   * The EcsIPv6 asset type.
    * 
    * @example
    * false
@@ -307,7 +307,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   ecsIPv6?: boolean;
   /**
    * @remarks
-   * The asset type: EniEIPv6.
+   * The EniEIPv6 asset type.
    * 
    * @example
    * false
@@ -315,7 +315,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   eniEIPv6?: boolean;
   /**
    * @remarks
-   * The asset type: GaEIPv6.
+   * The GaEIPv6 asset type.
    * 
    * @example
    * false
@@ -323,7 +323,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   gaEIPv6?: boolean;
   /**
    * @remarks
-   * The asset type: NlbIPv6.
+   * The NlbIPv6 asset type.
    * 
    * @example
    * false
@@ -331,7 +331,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
   nlbIPv6?: boolean;
   /**
    * @remarks
-   * The asset type: SlbIPv6.
+   * The SlbIPv6 asset type.
    * 
    * @example
    * false
@@ -415,7 +415,7 @@ export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypesResource
 export class DescribeAddressBookResponseBodyAclsAssetRegionResourceTypes extends $dara.Model {
   /**
    * @remarks
-   * The region ID of the asset.
+   * The ID of the asset region.
    * 
    * @example
    * all
@@ -511,17 +511,32 @@ export class DescribeAddressBookResponseBodyAcls extends $dara.Model {
   ackClusterConnectorName?: string;
   /**
    * @remarks
-   * The list of pod labels in the ACK cluster.
+   * The list of ACK cluster pod labels.
    */
   ackLabels?: DescribeAddressBookResponseBodyAclsAckLabels[];
   /**
    * @remarks
-   * The list of pod namespaces in the ACK cluster.
+   * The list of ACK cluster pod namespaces.
    */
   ackNamespaces?: string[];
   /**
    * @remarks
-   * The address list of the address book.
+   * The list of addresses in the address book.
+   * 
+   * When GroupType is `port`:
+   * 
+   * - Elements are uniformly formatted as `start port/end port`. A single port is returned as an identical range. For example, if you enter `443`, `443/443` is returned. If you enter `80`, `80/80` is returned, regardless of whether a range format was used during input.
+   * - Elements are returned in ascending order of start ports. **The order is not guaranteed to match the input order**. Multiple ranges with the same start port are returned adjacently, and their relative order is not guaranteed by the API.
+   * - Equivalent formats (such as `80` and `80/80`) are deduplicated, and only one entry is returned.
+   * 
+   * Input and readback comparison examples:
+   * 
+   * | Input AddressList | Returned AddressList |
+   * | --- | --- |
+   * | `443,8100/8110` | `["443/443","8100/8110"]` |
+   * | `8100/8110,443,9,1000,80,80/80,80/90` | `["9/9","80/80","80/90","443/443","1000/1000","8100/8110"]` |
+   * 
+   * When comparing port sets, callers must use set semantics (ignore element order and normalize single ports to the `start/end` format before comparison). Do not rely on element order or original formats. Otherwise, differences may be detected even when the content remains unchanged.
    */
   addressList?: string[];
   /**
@@ -534,12 +549,12 @@ export class DescribeAddressBookResponseBodyAcls extends $dara.Model {
   addressListCount?: number;
   /**
    * @remarks
-   * The address list of the address book that includes descriptions for individual addresses.
+   * The list of addresses with single address descriptions in the address book.
    */
   addresses?: DescribeAddressBookResponseBodyAclsAddresses[];
   /**
    * @remarks
-   * The list of member accounts for the asset address book.
+   * The list of member accounts in the asset address book.
    */
   assetMemberUids?: number[];
   /**
@@ -549,9 +564,7 @@ export class DescribeAddressBookResponseBodyAcls extends $dara.Model {
   assetRegionResourceTypes?: DescribeAddressBookResponseBodyAclsAssetRegionResourceTypes[];
   /**
    * @remarks
-   * Indicates whether the public IP addresses of ECS instances that match new tags are automatically added to the address book. Valid values:
-   * - **0**: The public IP addresses are not automatically added.
-   * - **1**: The public IP addresses are automatically added.
+   * Specifies whether to automatically add the public IP addresses of ECS instances that match new tags to the address book. This includes newly purchased ECS instances with tags configured and ECS instances with modified tags.
    * 
    * @example
    * 1
@@ -599,7 +612,7 @@ export class DescribeAddressBookResponseBodyAcls extends $dara.Model {
   referenceCount?: number;
   /**
    * @remarks
-   * The region of the ACK cluster connector to which the address book belongs when GroupType is an ACK address book.
+   * The region of the ACK cluster connector to which the address book belongs when GroupType is set to an ACK address book.
    * 
    * @example
    * cn-beijing
@@ -612,9 +625,7 @@ export class DescribeAddressBookResponseBodyAcls extends $dara.Model {
   tagList?: DescribeAddressBookResponseBodyAclsTagList[];
   /**
    * @remarks
-   * The relationship between multiple ECS tags. Valid values:
-   * - **or**: The relationship between multiple tags is OR. The public IP address of an ECS instance that matches any tag is added to the address book.
-   * - **and**: The relationship between multiple tags is AND. The public IP address of an ECS instance that matches all tags is added to the address book.
+   * The relationship between multiple ECS tags.
    * 
    * @example
    * and
@@ -699,7 +710,7 @@ export class DescribeAddressBookResponseBodyAcls extends $dara.Model {
 export class DescribeAddressBookResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of address books.
+   * The address books.
    */
   acls?: DescribeAddressBookResponseBodyAcls[];
   /**

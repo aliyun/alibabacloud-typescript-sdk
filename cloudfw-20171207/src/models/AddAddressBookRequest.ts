@@ -237,7 +237,7 @@ export class AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv4 exten
 export class AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6 extends $dara.Model {
   /**
    * @remarks
-   * The AIGatewayEIPv6 asset type.
+   * The asset type: AIGatewayEIPv6.
    * 
    * @example
    * false
@@ -245,7 +245,7 @@ export class AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6 exten
   aiGatewayEIPv6?: boolean;
   /**
    * @remarks
-   * The AlbIPv6 asset type.
+   * The asset type: AlbIPv6.
    * 
    * @example
    * false
@@ -253,7 +253,7 @@ export class AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6 exten
   albIPv6?: boolean;
   /**
    * @remarks
-   * The ApigEIPv6 asset type.
+   * The asset type: ApigEIPv6.
    * 
    * @example
    * false
@@ -261,7 +261,7 @@ export class AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6 exten
   apiGatewayEIPv6?: boolean;
   /**
    * @remarks
-   * The EcsIPv6 asset type.
+   * The asset type: EcsIPv6.
    * 
    * @example
    * false
@@ -269,7 +269,7 @@ export class AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6 exten
   ecsIPv6?: boolean;
   /**
    * @remarks
-   * The EniEIPv6 asset type.
+   * The asset type: EniEIPv6.
    * 
    * @example
    * false
@@ -277,7 +277,7 @@ export class AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6 exten
   eniEIPv6?: boolean;
   /**
    * @remarks
-   * The GaEIPv6 asset type.
+   * The asset type: GaEIPv6.
    * 
    * @example
    * false
@@ -285,7 +285,7 @@ export class AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6 exten
   gaEIPv6?: boolean;
   /**
    * @remarks
-   * The NlbIPv6 asset type.
+   * The asset type: NlbIPv6.
    * 
    * @example
    * false
@@ -293,7 +293,7 @@ export class AddAddressBookRequestAssetRegionResourceTypesResourceTypeIpv6 exten
   nlbIPv6?: boolean;
   /**
    * @remarks
-   * The SlbIPv6 asset type.
+   * The asset type: SlbIPv6.
    * 
    * @example
    * false
@@ -457,8 +457,8 @@ export class AddAddressBookRequestTagList extends $dara.Model {
 export class AddAddressBookRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ACK cluster connector. You can obtain the value from the following operation:
-   * - [DescribeAckClusterConnectors](~~DescribeAckClusterConnectors~~): Queries the list of ACK cluster connectors.
+   * The ID of the ACK cluster connector. You can obtain the value from the following API operation:
+   * - [DescribeAckClusterConnectors](~~DescribeAckClusterConnectors~~): Lists ACK cluster connectors.
    * 
    * @example
    * ac-7c1bad6c3cc84c33baab1
@@ -468,26 +468,28 @@ export class AddAddressBookRequest extends $dara.Model {
    * @remarks
    * The list of ACK cluster pod labels.
    * 
-   * > A maximum of 10 labels are supported.
+   * > A maximum of 10 labels can be specified.
    */
   ackLabels?: AddAddressBookRequestAckLabels[];
   /**
    * @remarks
    * The list of ACK cluster pod namespaces.
-   * > A maximum of 10 namespaces are supported.
+   * > A maximum of 10 namespaces can be specified.
    */
   ackNamespaces?: string[];
   /**
    * @remarks
-   * The list of addresses in the address book. Separate multiple addresses with commas (,). For each address element, separate the address and the description with a space.
+   * The list of addresses in the address book. Separate multiple addresses with commas (,). In each address element, separate the address and the description with a space.
    * 
    * > This parameter is required when GroupType is set to `ip`, `port`, or `domain`.
    * 
-   * - When GroupType is set to `ip`, enter IP addresses in the address list. Example: 192.0.XX.XX/32 Development CIDR block,10.0.0.X/24,192.0.XX.XX/24 Test CIDR block.
+   * - When GroupType is set to `ip`, enter IP addresses in the address list. Example: 192.0.XX.XX/32 Development CIDR block, 10.0.0.X/24, 192.0.XX.XX/24 Test CIDR block.
    * 
-   * - When GroupType is set to `port`, enter ports or port ranges in the address list. Example: 80 HTTP port,100/200,3306 Database port.
+   * - When GroupType is set to `port`, enter ports or port ranges in the address list. Example: 80 HTTP port, 100/200, 3306 Database port.
    * 
-   * - When GroupType is set to `domain`, enter domain names in the address list. Example: example.com Test domain name,aliyundoc.com,www.aliyun.com Alibaba Cloud official website.
+   *   A single port is equivalent to a port range with the same start and end ports. For example, `80` and `80/80` represent the same port. Duplicate or equivalent formats in the same request are deduplicated, and only one is retained. Ports are stored in the `Start port/End port` format. When you query a single port, a range with the same start and end ports is returned. For example, if you enter `80`, DescribeAddressBook returns `80/80`.
+   * 
+   * - When GroupType is set to `domain`, enter domain names in the address list. Example: example.com Test domain name, aliyundoc.com, www.aliyun.com Alibaba Cloud official website.
    * 
    * @example
    * 192.0.XX.XX/32 ,192.0.XX.XX/24
@@ -505,7 +507,7 @@ export class AddAddressBookRequest extends $dara.Model {
   assetRegionResourceTypes?: AddAddressBookRequestAssetRegionResourceTypes[];
   /**
    * @remarks
-   * Specifies whether the address book is automatically updated to include the public IP addresses of Elastic Compute Service (ECS) instances that match new labels.
+   * Specifies whether it is set to automatically add the public IP addresses of Elastic Compute Service (ECS) instances that match a new label to the address book.
    * 
    * @example
    * 1
@@ -566,7 +568,7 @@ export class AddAddressBookRequest extends $dara.Model {
   tagList?: AddAddressBookRequestTagList[];
   /**
    * @remarks
-   * The relationship between multiple ECS tags to be matched.
+   * The relationship among multiple ECS tags to be matched.
    * 
    * @example
    * and
