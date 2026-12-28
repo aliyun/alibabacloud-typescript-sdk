@@ -15,7 +15,7 @@ export class SddpGetTaskRequest extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The ID of the OSS region to which the bucket belongs. Specify this region when you call the operation.
+   * The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class SddpGetTaskRequest extends $dara.Model {
   bucketRegionId?: string;
   /**
    * @remarks
-   * The ID of the recognition task. If specified, it must match the task in the specified region and bucket.
+   * The ID of the recognition task. If specified, the ID must match the task in the specified region and bucket.
    * 
    * @example
    * 452801

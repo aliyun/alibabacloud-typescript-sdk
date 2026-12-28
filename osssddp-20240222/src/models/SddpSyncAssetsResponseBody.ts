@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class SddpSyncAssetsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the asset synchronization request is accepted. A value of true indicates that the synchronization request has been sent and the assets will be updated subsequently.
+   * Indicates whether the asset synchronization request is accepted. A value of true indicates that the synchronization request is sent and the assets are subsequently updated.
    */
   accepted?: boolean;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used to query call records.
+   * The unique identifier of the request.
    * 
    * @example
    * 7C1D2A98-8B6C-4213-9139-861EDF84EE39

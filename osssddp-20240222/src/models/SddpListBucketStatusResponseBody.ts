@@ -5,7 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class SddpListBucketStatusResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The Data Security Center authorization status of the bucket. A value of `1` indicates that a recognition task is created, and the authorization is retained even if the task is paused. A value of `0` indicates that no recognition task is created.
+   * The Data Security Center authorization status of the bucket. Valid values:
+   * - 1: An identification task is created. The authorization is retained even if the task is paused.
+   * - 0: No identification task is created.
    * 
    * @example
    * 1
@@ -21,7 +23,7 @@ export class SddpListBucketStatusResponseBodyItems extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The ID of the OSS region.
+   * The OSS region ID.
    * 
    * @example
    * cn-hangzhou
@@ -29,7 +31,7 @@ export class SddpListBucketStatusResponseBodyItems extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The capacity of the synchronized bucket, in bytes. This parameter is empty if the capacity has not been synchronized.
+   * The capacity of the synchronized bucket, in bytes. This parameter is empty if the capacity is not synchronized.
    * 
    * @example
    * 1048576
@@ -65,7 +67,7 @@ export class SddpListBucketStatusResponseBodyItems extends $dara.Model {
 export class SddpListBucketStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The current page number returned.
+   * The current page number.
    * 
    * @example
    * 1
@@ -78,7 +80,7 @@ export class SddpListBucketStatusResponseBody extends $dara.Model {
   items?: SddpListBucketStatusResponseBodyItems[];
   /**
    * @remarks
-   * The number of records per page used for the current pagination.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -86,7 +88,7 @@ export class SddpListBucketStatusResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The unique identifier of the request, which can be used to query call records.
+   * The unique ID of the request. You can use the ID to query call records.
    * 
    * @example
    * 7C1D2A98-8B6C-4213-9139-861EDF84EE39
@@ -94,7 +96,7 @@ export class SddpListBucketStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of records that meet the current query conditions.
+   * The total number of entries that meet the query conditions.
    * 
    * @example
    * 12

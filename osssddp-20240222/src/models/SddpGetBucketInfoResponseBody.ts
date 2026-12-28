@@ -21,7 +21,7 @@ export class SddpGetBucketInfoResponseBody extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID to query call records.
+   * The unique identifier of the request, which can be used to query call records.
    * 
    * @example
    * 7C1D2A98-8B6C-4213-9139-861EDF84EE39

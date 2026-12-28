@@ -5,7 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class SddpGetDataDashboardRequest extends $dara.Model {
   /**
    * @remarks
-   * A compatibility parameter. The region-level dashboard queries the entire region by default. Passing this value does not filter the results by bucket.
+   * Specifies whether to query asynchronously. The default value is synchronous query. If you set this parameter to true and the SyncStatus is Processing, poll the API with the same parameters.
+   */
+  asyncQuery?: boolean;
+  /**
+   * @remarks
+   * A compatibility parameter. The region-level dashboard queries the entire region by default. Passing this value does not filter results by bucket.
    * 
    * @example
    * example-archive
@@ -23,7 +28,7 @@ export class SddpGetDataDashboardRequest extends $dara.Model {
   bucketRegionId?: string;
   /**
    * @remarks
-   * The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
+   * The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
    * 
    * @example
    * zh_cn
@@ -31,6 +36,7 @@ export class SddpGetDataDashboardRequest extends $dara.Model {
   lang?: string;
   static names(): { [key: string]: string } {
     return {
+      asyncQuery: 'AsyncQuery',
       bucketName: 'BucketName',
       bucketRegionId: 'BucketRegionId',
       lang: 'Lang',
@@ -39,6 +45,7 @@ export class SddpGetDataDashboardRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      asyncQuery: 'boolean',
       bucketName: 'string',
       bucketRegionId: 'string',
       lang: 'string',

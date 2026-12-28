@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetSddpVersionRequest extends $dara.Model {
   /**
    * @remarks
-   * The idempotency parameter. **[Deprecated]**
+   * The idempotence parameter. **[Deprecated]**
    * 
    * @example
    * -

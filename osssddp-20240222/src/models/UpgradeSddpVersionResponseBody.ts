@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpgradeSddpVersionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The Sensitive Data Discovery and Protection version number.
+   * The version number of Sensitive Data Protection.
    * 
    * @example
    * 1

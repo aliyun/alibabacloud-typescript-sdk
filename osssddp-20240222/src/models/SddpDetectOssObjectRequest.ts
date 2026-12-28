@@ -15,7 +15,7 @@ export class SddpDetectOssObjectRequest extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The ID of the region where the OSS bucket resides. Specify this region when you call this operation.
+   * The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.
    * 
    * This parameter is required.
    * 
@@ -43,7 +43,7 @@ export class SddpDetectOssObjectRequest extends $dara.Model {
   objectKey?: string;
   /**
    * @remarks
-   * Omit this parameter when you submit a task for the first time. Specify the ResultId returned by the submit operation when you query the results.
+   * Omit this parameter when you submit a task for the first time. When you query the results, specify the ResultId returned by the submit operation.
    * 
    * @example
    * 6ba7b811-9dad-41d1-80b4-00c04fd430c8

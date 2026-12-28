@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class SddpCheckServiceLinkedRoleRequest extends $dara.Model {
   /**
+   * @remarks
+   * The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
+   * 
    * @example
    * zh_cn
    */

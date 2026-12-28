@@ -4,13 +4,19 @@ import * as $dara from '@darabonba/typescript';
 
 export class SddpListFileCategoriesResponseBodyFileCategoryList extends $dara.Model {
   /**
+   * @remarks
+   * The file category code. You can obtain it by calling SddpListFileCategories.
+   * 
    * @example
    * 3
    */
   code?: number;
   /**
+   * @remarks
+   * The name of the file category.
+   * 
    * @example
-   * 文档
+   * Document
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -37,8 +43,15 @@ export class SddpListFileCategoriesResponseBodyFileCategoryList extends $dara.Mo
 }
 
 export class SddpListFileCategoriesResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The list of file categories.
+   */
   fileCategoryList?: SddpListFileCategoriesResponseBodyFileCategoryList[];
   /**
+   * @remarks
+   * The unique identifier of the request. You can use it to query call records.
+   * 
    * @example
    * 7C1D2A98-8B6C-4213-9139-861EDF84EE39
    */

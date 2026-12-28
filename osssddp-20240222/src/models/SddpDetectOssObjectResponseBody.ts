@@ -34,7 +34,7 @@ export class SddpDetectOssObjectResponseBodyResultSensitiveData extends $dara.Mo
   description?: string;
   /**
    * @remarks
-   * The ID of the identification rule associated with the hit entry.
+   * The ID of the recognition rule associated with the hit entry.
    * 
    * @example
    * 2601
@@ -93,7 +93,7 @@ export class SddpDetectOssObjectResponseBodyResult extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The file format ID determined by the identification engine.
+   * The file format ID determined by the recognition engine.
    * 
    * @example
    * 1
@@ -101,7 +101,7 @@ export class SddpDetectOssObjectResponseBodyResult extends $dara.Model {
   category?: number;
   /**
    * @remarks
-   * The file category code. You can call SddpListFileCategories to obtain this code.
+   * The file category code. You can obtain this code by calling the SddpListFileCategories operation.
    * 
    * @example
    * 3
@@ -117,7 +117,7 @@ export class SddpDetectOssObjectResponseBodyResult extends $dara.Model {
   fileMd5?: string;
   /**
    * @remarks
-   * Specifies whether sensitive data is identified. A value of true indicates that sensitive data is identified.
+   * Indicates whether sensitive data is recognized. A value of true indicates that sensitive data is recognized.
    */
   isSensitive?: boolean;
   /**
@@ -146,7 +146,7 @@ export class SddpDetectOssObjectResponseBodyResult extends $dara.Model {
   riskLevelId?: number;
   /**
    * @remarks
-   * The number of identification rules hit by the object.
+   * The number of recognition rules hit by the object.
    * 
    * @example
    * 3
@@ -162,12 +162,12 @@ export class SddpDetectOssObjectResponseBodyResult extends $dara.Model {
   sensitiveCount?: number;
   /**
    * @remarks
-   * The hit sensitive data entries, including the identification rules and hit information.
+   * The sensitive data entries that are hit, including the recognition rules and hit information.
    */
   sensitiveData?: SddpDetectOssObjectResponseBodyResultSensitiveData[];
   /**
    * @remarks
-   * The size of the object. Unit: bytes.
+   * The size of the object, in bytes.
    * 
    * @example
    * 1048576
@@ -175,7 +175,7 @@ export class SddpDetectOssObjectResponseBodyResult extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The ID of the identification template used for OSS.
+   * The ID of the recognition template used by OSS.
    * 
    * @example
    * 99
@@ -232,7 +232,7 @@ export class SddpDetectOssObjectResponseBodyResult extends $dara.Model {
 export class SddpDetectOssObjectResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The cause returned when the identification task fails.
+   * The cause returned when the recognition task fails.
    * 
    * @example
    * The file scan timed out. Please submit a new scan.
@@ -240,7 +240,7 @@ export class SddpDetectOssObjectResponseBody extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The unique identifier of the request. You can use the ID to query call records.
+   * The unique identifier of the request. You can use this ID to query call records.
    * 
    * @example
    * 7C1D2A98-8B6C-4213-9139-861EDF84EE39
@@ -248,12 +248,12 @@ export class SddpDetectOssObjectResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The single-file identification results. This parameter is returned only when State is SUCCESS.
+   * The single-file recognition results. This parameter is returned only when State is SUCCESS.
    */
   result?: SddpDetectOssObjectResponseBodyResult;
   /**
    * @remarks
-   * The result ID of the identification task. Pass this ID back as the ResultId request parameter when you query the results.
+   * The result ID of the recognition task. Pass this value back as the ResultId request parameter when you query the results.
    * 
    * @example
    * 6ba7b811-9dad-41d1-80b4-00c04fd430c8
@@ -261,10 +261,10 @@ export class SddpDetectOssObjectResponseBody extends $dara.Model {
   resultId?: string;
   /**
    * @remarks
-   * The asynchronous status of the single-file identification task. This status determines whether to continue querying the results. Valid values:
+   * The asynchronous status of the single-file recognition task. This parameter determines whether to continue querying the results. Valid values:
    * - `PROCESSING`: The task is submitted or being processed. Retain the ResultId and continue to query the results by using the same region, bucket, and object name.
-   * - `SUCCESS`: The identification task is complete. Read Result to obtain the hit data and risk level.
-   * - `FAILED`: The identification task failed. Read ErrorMessage and check object access or file format, or resubmit the task based on the cause.
+   * - `SUCCESS`: The recognition task is complete. Read Result to obtain the hit data and risk level.
+   * - `FAILED`: The recognition task failed. Read ErrorMessage to check object access and file format, or resubmit the task based on the cause.
    * 
    * @example
    * PROCESSING

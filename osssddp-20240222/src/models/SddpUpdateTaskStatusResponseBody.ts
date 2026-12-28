@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SddpUpdateTaskStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the request. You can use the ID to query call records.
+   * The unique ID of the request. You can use the ID to query call records.
    * 
    * @example
    * 7C1D2A98-8B6C-4213-9139-861EDF84EE39
@@ -13,7 +13,7 @@ export class SddpUpdateTaskStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the task status has been updated. A value of true indicates that the request was successfully processed.
+   * Indicates whether the task status is updated. A value of true indicates that the request is successfully processed.
    */
   updated?: boolean;
   static names(): { [key: string]: string } {

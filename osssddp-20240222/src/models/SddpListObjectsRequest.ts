@@ -15,7 +15,7 @@ export class SddpListObjectsRequest extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.
+   * The ID of the OSS region where the bucket resides. Specify this region when you call this operation.
    * 
    * This parameter is required.
    * 
@@ -41,7 +41,7 @@ export class SddpListObjectsRequest extends $dara.Model {
   fileCategoryCode?: number;
   /**
    * @remarks
-   * The language of the localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
+   * The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
    * 
    * @example
    * zh_cn
@@ -49,7 +49,7 @@ export class SddpListObjectsRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * Filters objects by matching a substring in the object name. The maximum length is 4,096 characters.
+   * Filters results by performing a contains match on the object name. The value can be up to 4,096 characters in length.
    * 
    * @example
    * reports/
@@ -57,7 +57,7 @@ export class SddpListObjectsRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The sorting format consists of a field name, a space, and a direction. asc indicates ascending order, and desc indicates descending order. Sorting by Size is used to view larger objects, sorting by SensitiveCount is used to view objects with more sensitive data, and sorting by RuleCount is used to view objects with more rule hits. Objects with the same value are sorted in ascending order of object name.
+   * The sorting format consists of a field name, a space, and a direction. asc indicates ascending order, and desc indicates descending order. Sort by Size to view larger objects, by SensitiveCount to view objects that contain more sensitive data, and by RuleCount to view objects with more rule hits. If multiple objects hit the same value, they are sorted in ascending order by object name.
    * 
    * @example
    * Size desc
@@ -65,7 +65,7 @@ export class SddpListObjectsRequest extends $dara.Model {
   orderBy?: string;
   /**
    * @remarks
-   * The maximum number of records to return per page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10
@@ -73,7 +73,7 @@ export class SddpListObjectsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * Filters objects by risk level ID. ID 1 corresponds to S0, and IDs 2 to 11 correspond to S1 to S10 in sequence. Separate multiple IDs with commas (,). For example, 3,4 queries objects with a risk level of S2 or S3. If this parameter is not specified, risk levels are not limited.
+   * Filters results by the risk level ID of the object. ID 1 corresponds to S0, and IDs 2 to 11 correspond to S1 to S10 in sequence. Separate multiple IDs with commas (,). For example, you can set this parameter to 3,4 to query objects at the S2 or S3 risk level. If this parameter is not specified, no risk level filter is applied.
    * 
    * @example
    * 2,3
@@ -81,7 +81,7 @@ export class SddpListObjectsRequest extends $dara.Model {
   riskLevels?: string;
   /**
    * @remarks
-   * Filters objects by the IDs of the hit recognition rules. Separate multiple numeric IDs with commas (,). Objects that hit any of the specified rules are selected.
+   * Filters results by the IDs of the matched recognition rules. Separate multiple numeric IDs with commas (,). Objects that match any of the specified rules are returned.
    * 
    * @example
    * 2601,2602

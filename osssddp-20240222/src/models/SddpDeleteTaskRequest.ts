@@ -15,7 +15,7 @@ export class SddpDeleteTaskRequest extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The ID of the region where the OSS bucket resides. Select this region when you call the operation.
+   * The ID of the region where the OSS bucket resides. Specify this region when you call the API operation.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class SddpDeleteTaskRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The language of the localized text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
+   * The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
    * 
    * @example
    * zh_cn

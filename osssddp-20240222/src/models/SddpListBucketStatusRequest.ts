@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class SddpListBucketStatusRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters buckets by the Data Security Center authorization status. A value of `1` queries buckets for which recognition tasks are created, which is suitable for verifying covered assets. A value of `0` queries buckets for which no recognition tasks are created, which is suitable for identifying coverage gaps. If omitted, all statuses are queried.
+   * Filters buckets by Data Security Center authorization status. Valid values:
+   * - 1: Queries buckets for which an identification task is created. This is suitable for verifying covered assets.
+   * - 0: Queries buckets for which no identification task is created. This is suitable for identifying coverage gaps.
+   * If this parameter is not specified, all statuses are queried.
    * 
    * @example
    * 1
@@ -13,7 +16,7 @@ export class SddpListBucketStatusRequest extends $dara.Model {
   authStatus?: number;
   /**
    * @remarks
-   * Filters buckets by inclusion matching on the bucket name. If left empty, all status records in the region are queried.
+   * Filters buckets by name using partial match. If this parameter is left empty, all status records in the region are queried.
    * 
    * @example
    * example
@@ -21,7 +24,7 @@ export class SddpListBucketStatusRequest extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The ID of the OSS region to which the bucket belongs. Select this region when you call the operation.
+   * The OSS region ID of the bucket. Select this region when you call the operation.
    * 
    * This parameter is required.
    * 
@@ -39,7 +42,7 @@ export class SddpListBucketStatusRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The language of the localized text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
+   * The language of the localized text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
    * 
    * @example
    * zh_cn
@@ -47,7 +50,7 @@ export class SddpListBucketStatusRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The maximum number of records to return per page. Valid values: 1 to 100. Default value: 20.
+   * The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 20.
    * 
    * @example
    * 20

@@ -5,6 +5,11 @@ import * as $dara from '@darabonba/typescript';
 export class SddpGetBucketStatisticsRequest extends $dara.Model {
   /**
    * @remarks
+   * Specifies whether to query asynchronously. The default value is synchronous query. If you set this parameter to true and the SyncStatus is Processing, poll the operation with the same parameters.
+   */
+  asyncQuery?: boolean;
+  /**
+   * @remarks
    * The name of the OSS bucket.
    * 
    * This parameter is required.
@@ -33,6 +38,7 @@ export class SddpGetBucketStatisticsRequest extends $dara.Model {
   lang?: string;
   static names(): { [key: string]: string } {
     return {
+      asyncQuery: 'AsyncQuery',
       bucketName: 'BucketName',
       bucketRegionId: 'BucketRegionId',
       lang: 'Lang',
@@ -41,6 +47,7 @@ export class SddpGetBucketStatisticsRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      asyncQuery: 'boolean',
       bucketName: 'string',
       bucketRegionId: 'string',
       lang: 'string',

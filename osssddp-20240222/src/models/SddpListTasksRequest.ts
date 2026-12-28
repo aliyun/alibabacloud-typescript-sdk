@@ -23,7 +23,7 @@ export class SddpListTasksRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The language of the localizable text in the response. Common values include zh_cn for Simplified Chinese and en_us for English.
+   * The language of the localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
    * 
    * @example
    * zh_cn
@@ -31,7 +31,7 @@ export class SddpListTasksRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The task name used for fuzzy match. The task name typically corresponds to the bucket name.
+   * The keyword used to filter tasks by fuzzy match on the task name. The task name usually corresponds to the bucket name.
    * 
    * @example
    * example
@@ -39,7 +39,7 @@ export class SddpListTasksRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The number of entries to return per page. Valid values: 1 to 100. Default value: 10.
+   * The maximum number of entries to return per page. Valid values: 1 to 100. Default value: 10.
    * 
    * @example
    * 10

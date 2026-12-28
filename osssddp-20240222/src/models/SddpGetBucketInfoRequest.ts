@@ -15,7 +15,7 @@ export class SddpGetBucketInfoRequest extends $dara.Model {
   bucketName?: string;
   /**
    * @remarks
-   * The region hint used to query bucket metadata. If you omit this parameter, the region where the service is deployed is used.
+   * The region hint used to query bucket metadata. If omitted, the region where the service is deployed is used.
    * 
    * @example
    * cn-hangzhou
@@ -23,7 +23,7 @@ export class SddpGetBucketInfoRequest extends $dara.Model {
   bucketRegionId?: string;
   /**
    * @remarks
-   * The language for localizable text in the response. Common values are zh_cn (Simplified Chinese) and en_us (English).
+   * The language for localizable text in the response. Common values are zh_cn for Simplified Chinese and en_us for English.
    * 
    * @example
    * zh_cn
