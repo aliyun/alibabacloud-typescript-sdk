@@ -752,6 +752,7 @@ export { DescribeSnapshotMonitorDataResponseBodyMonitorDataDataPoint } from './D
 export { DescribeSnapshotMonitorDataResponseBodyMonitorData } from './DescribeSnapshotMonitorDataResponseBody';
 export { DescribeSnapshotPackageResponseBodySnapshotPackagesSnapshotPackage } from './DescribeSnapshotPackageResponseBody';
 export { DescribeSnapshotPackageResponseBodySnapshotPackages } from './DescribeSnapshotPackageResponseBody';
+export { DescribeSnapshotWarmupsResponseBodySnapshotWarmups } from './DescribeSnapshotWarmupsResponseBody';
 export { DescribeSnapshotsRequestFilter } from './DescribeSnapshotsRequest';
 export { DescribeSnapshotsRequestTag } from './DescribeSnapshotsRequest';
 export { DescribeSnapshotsResponseBodySnapshotsSnapshotTagsTag } from './DescribeSnapshotsResponseBody';
@@ -1593,6 +1594,9 @@ export { DescribeSnapshotMonitorDataResponse } from './DescribeSnapshotMonitorDa
 export { DescribeSnapshotPackageRequest } from './DescribeSnapshotPackageRequest';
 export { DescribeSnapshotPackageResponseBody } from './DescribeSnapshotPackageResponseBody';
 export { DescribeSnapshotPackageResponse } from './DescribeSnapshotPackageResponse';
+export { DescribeSnapshotWarmupsRequest } from './DescribeSnapshotWarmupsRequest';
+export { DescribeSnapshotWarmupsResponseBody } from './DescribeSnapshotWarmupsResponseBody';
+export { DescribeSnapshotWarmupsResponse } from './DescribeSnapshotWarmupsResponse';
 export { DescribeSnapshotsRequest } from './DescribeSnapshotsRequest';
 export { DescribeSnapshotsResponseBody } from './DescribeSnapshotsResponseBody';
 export { DescribeSnapshotsResponse } from './DescribeSnapshotsResponse';
@@ -1677,6 +1681,9 @@ export { DisableDiskEncryptionByDefaultResponse } from './DisableDiskEncryptionB
 export { DisableNetworkInterfaceQoSRequest } from './DisableNetworkInterfaceQoSrequest';
 export { DisableNetworkInterfaceQoSResponseBody } from './DisableNetworkInterfaceQoSresponseBody';
 export { DisableNetworkInterfaceQoSResponse } from './DisableNetworkInterfaceQoSresponse';
+export { DisableSnapshotWarmupRequest } from './DisableSnapshotWarmupRequest';
+export { DisableSnapshotWarmupResponseBody } from './DisableSnapshotWarmupResponseBody';
+export { DisableSnapshotWarmupResponse } from './DisableSnapshotWarmupResponse';
 export { EnableDiskEncryptionByDefaultRequest } from './EnableDiskEncryptionByDefaultRequest';
 export { EnableDiskEncryptionByDefaultResponseBody } from './EnableDiskEncryptionByDefaultResponseBody';
 export { EnableDiskEncryptionByDefaultResponse } from './EnableDiskEncryptionByDefaultResponse';
@@ -1686,6 +1693,9 @@ export { EnableNetworkInterfaceQoSResponse } from './EnableNetworkInterfaceQoSre
 export { EnablePhysicalConnectionRequest } from './EnablePhysicalConnectionRequest';
 export { EnablePhysicalConnectionResponseBody } from './EnablePhysicalConnectionResponseBody';
 export { EnablePhysicalConnectionResponse } from './EnablePhysicalConnectionResponse';
+export { EnableSnapshotWarmupRequest } from './EnableSnapshotWarmupRequest';
+export { EnableSnapshotWarmupResponseBody } from './EnableSnapshotWarmupResponseBody';
+export { EnableSnapshotWarmupResponse } from './EnableSnapshotWarmupResponse';
 export { EndTerminalSessionRequest } from './EndTerminalSessionRequest';
 export { EndTerminalSessionResponseBody } from './EndTerminalSessionResponseBody';
 export { EndTerminalSessionResponse } from './EndTerminalSessionResponse';

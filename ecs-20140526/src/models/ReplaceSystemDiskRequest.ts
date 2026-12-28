@@ -5,20 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class ReplaceSystemDiskRequestSystemDisk extends $dara.Model {
   /**
    * @remarks
-   * The new capacity of the system disk. Unit: GiB. Valid values:
+   * The new size of the system disk. Unit: GiB. Valid values:
    * 
-   * - basic disk: Max{20, size of the image specified by the ImageId parameter} to 500.
-   * - ESSD:
+   * - Basic disks: Max{20, size of the image specified by the ImageId parameter} to 500.
+   * - Enterprise SSDs:
    *   - PL0: Max{1, size of the image specified by the ImageId parameter} to 2048.
    *   - PL1: Max{20, size of the image specified by the ImageId parameter} to 2048.
    *   - PL2: Max{461, size of the image specified by the ImageId parameter} to 2048.
    *   - PL3: Max{1261, size of the image specified by the ImageId parameter} to 2048.
-   * - ESSD AutoPL disk: Max{1, size of the image specified by the ImageId parameter} to 2048.
+   * - ESSD AutoPL disks: Max{1, size of the image specified by the ImageId parameter} to 2048.
    * - Other disks: Max{20, size of the image specified by the ImageId parameter} to 2048.
    * 
    * Default value: Max{40, size of the image specified by the ImageId parameter}.
    * 
-   * > You are charged extra for the disk capacity that exceeds `Max{20, Capacity of the system disk before replacement}`.
+   * > You are charged extra for the disk capacity that exceeds `Max{20, capacity of the system disk before replacement}`.
    * 
    * @example
    * 80
@@ -112,7 +112,7 @@ export class ReplaceSystemDiskRequest extends $dara.Model {
   arn?: ReplaceSystemDiskRequestArn[];
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the token, but you must make sure that the token is unique among different requests. The **ClientToken** parameter supports only ASCII characters and cannot exceed 64 characters in length. For more information, see [Ensure idempotence](https://help.aliyun.com/document_detail/25693.html).
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426655440000
@@ -120,7 +120,7 @@ export class ReplaceSystemDiskRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * > **[Deprecated]** This parameter is deprecated. To improve compatibility, we recommend that you use `ImageId`.
+   * > **[Deprecated]** To improve compatibility, we recommend that you use `ImageId`.
    * 
    * @example
    * d-bp67acfmxazb4ph****
@@ -136,16 +136,15 @@ export class ReplaceSystemDiskRequest extends $dara.Model {
   encryptAlgorithm?: string;
   /**
    * @remarks
-   * Specifies whether to encrypt the cloud disk. Valid values:
+   * Specifies whether to encrypt the disk. Valid values:
    * 
-   * - true: Yes.
+   * - true: Encrypts the disk.
    * 
-   * - false: No.
-   * 
+   * - false: Does not encrypt the disk.
    * 
    * Default value: false.
    * 
-   * >Notice: When you use a shared encrypted image to create a cloud disk based on an encrypted snapshot, you must set the Encrypted request parameter of the cloud disk to true. This ensures that the created cloud disk uses the key of the account that shares the image.
+   * >Notice: When you use a shared encrypted image to create a disk based on an encrypted snapshot, you must set the Encrypted request parameter of the disk to true. This ensures that the created disk uses the key of the account that shares the image.
    * 
    * @example
    * false
@@ -161,9 +160,9 @@ export class ReplaceSystemDiskRequest extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The ID of the instance.
+   * The ID of the target instance.
    * 
-   * > Before you initiate the request, make sure that the instance status of the target instance is `Stopped`.
+   * > Before you initiate the request, make sure that the target instance is in the `Stopped` state.
    * 
    * This parameter is required.
    * 
@@ -181,9 +180,9 @@ export class ReplaceSystemDiskRequest extends $dara.Model {
   KMSKeyId?: string;
   /**
    * @remarks
-   * The name of the SSH key pair. 
+   * The name of the key pair. 
    * 
-   * > This parameter is applicable only to Linux ECS instances. You can bind an SSH key pair to the ECS instance as a logon credential. After you bind an SSH key pair, the username and password logon method is disabled.
+   * > This parameter takes effect only on Linux ECS instances. You can bind an SSH key pair to the ECS instance as the logon credential. After you use an SSH key pair, the username and password logon method is disabled.
    * 
    * @example
    * testKeyPairName
@@ -193,7 +192,7 @@ export class ReplaceSystemDiskRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * Specifies whether to reset the logon password of the ECS instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Valid special characters include:
+   * The password used to reset the logon credentials of the ECS instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. The following special characters are supported:
    * 
    * ```
    * ()`~!@#$%^&*-_+=|{}[]:;\"<>,.?/
@@ -201,9 +200,9 @@ export class ReplaceSystemDiskRequest extends $dara.Model {
    * 
    * For Windows instances, the password cannot start with a forward slash (/).
    * 
-   * Default value: The password remains unchanged.
+   * Default value: The original password is retained.
    * 
-   * > If you specify the `Password` parameter, use HTTPS to send the request to prevent password leaks.
+   * > If you specify the Password parameter, send the request over HTTPS to prevent password leaks.
    * 
    * @example
    * EcsV587!
@@ -215,7 +214,7 @@ export class ReplaceSystemDiskRequest extends $dara.Model {
    * 
    * Default value: false.
    * 
-   * > When you use this parameter, the Password parameter must be empty. You must also ensure that the image you use has a preset password.
+   * > If you specify this parameter, you must leave the Password parameter empty. You must also ensure that the specified image has a preset password.
    * 
    * @example
    * false
@@ -235,9 +234,9 @@ export class ReplaceSystemDiskRequest extends $dara.Model {
    * @remarks
    * Specifies whether to use Security Center for free after the system disk is replaced. Valid values: 
    * 
-   * - Active: Uses Security Center. This value is applicable only to public images.
+   * - Active: Uses Security Center. This value is supported only for public images.
    * 
-   * - Deactive: Does not use Security Center. This value is applicable to all images.
+   * - Deactive: Does not use Security Center. This value is supported for all images.
    * 
    * Default value: Deactive.
    * 
