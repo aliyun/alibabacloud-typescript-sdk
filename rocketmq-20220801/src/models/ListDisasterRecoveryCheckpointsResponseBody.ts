@@ -51,9 +51,9 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress e
   instanceId?: string;
   /**
    * @remarks
-   * The instance type.
-   *   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
-   *   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
+   * The instance type. Valid values:
+   * - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+   * - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
    * 
    * @example
    * ALIYUN_ROCKETMQ
@@ -173,9 +173,9 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress e
   instanceId?: string;
   /**
    * @remarks
-   * The instance type.
-   *   - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
-   *   - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
+   * The instance type. Valid values:
+   * - ALIYUN_ROCKETMQ: Alibaba Cloud instance.
+   * - EXTERNAL_ROCKETMQ: External instance, open-source instance, or open-source cluster.
    * 
    * @example
    * ALIYUN_ROCKETMQ
@@ -257,6 +257,14 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataList extends $dara.M
   checkpointId?: number;
   /**
    * @remarks
+   * The creation timestamp.
+   * 
+   * @example
+   * 1797324922000
+   */
+  createTimestamp?: number;
+  /**
+   * @remarks
    * The ID of the backup mapping.
    * 
    * @example
@@ -289,25 +297,37 @@ export class ListDisasterRecoveryCheckpointsResponseBodyDataList extends $dara.M
    * The target consumer offset.
    */
   targetProgress?: ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress;
+  /**
+   * @remarks
+   * The update timestamp.
+   * 
+   * @example
+   * 1797324955000
+   */
+  updateTimestamp?: number;
   static names(): { [key: string]: string } {
     return {
       checkpointId: 'checkpointId',
+      createTimestamp: 'createTimestamp',
       itemId: 'itemId',
       lastSyncTime: 'lastSyncTime',
       planId: 'planId',
       sourceProgress: 'sourceProgress',
       targetProgress: 'targetProgress',
+      updateTimestamp: 'updateTimestamp',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       checkpointId: 'number',
+      createTimestamp: 'number',
       itemId: 'number',
       lastSyncTime: 'number',
       planId: 'number',
       sourceProgress: ListDisasterRecoveryCheckpointsResponseBodyDataListSourceProgress,
       targetProgress: ListDisasterRecoveryCheckpointsResponseBodyDataListTargetProgress,
+      updateTimestamp: 'number',
     };
   }
 
@@ -442,7 +462,7 @@ export class ListDisasterRecoveryCheckpointsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

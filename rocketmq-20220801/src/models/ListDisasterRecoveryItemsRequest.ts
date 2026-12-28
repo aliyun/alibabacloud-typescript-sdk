@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDisasterRecoveryItemsRequest extends $dara.Model {
   /**
    * @remarks
-   * The filter condition. Filters by topicName.
+   * The filter condition used to filter results by topic name.
    * 
    * @example
    * topic_test
@@ -13,7 +13,7 @@ export class ListDisasterRecoveryItemsRequest extends $dara.Model {
   filter?: string;
   /**
    * @remarks
-   * The page number of the results to return.
+   * The page number of the returned results.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListDisasterRecoveryItemsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of results to return per page.
+   * The number of entries to return per page.
    * 
    * @example
    * 10
@@ -29,7 +29,7 @@ export class ListDisasterRecoveryItemsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The topic name.
+   * The name of the topic.
    * 
    * @example
    * topic-test284

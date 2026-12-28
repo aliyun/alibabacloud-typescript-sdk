@@ -21,7 +21,7 @@ export class GetMessageDetailResponseBodyData extends $dara.Model {
   bodySize?: number;
   /**
    * @remarks
-   * The host from which the message originated.
+   * The host where the message was generated.
    * 
    * @example
    * xxx.xx.xxx.xx
@@ -29,12 +29,22 @@ export class GetMessageDetailResponseBodyData extends $dara.Model {
   bornHost?: string;
   /**
    * @remarks
-   * The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the message was generated, in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2023-03-22 12:17:08
+   * 
+   * @deprecated
    */
   bornTime?: string;
+  /**
+   * @remarks
+   * The timestamp when the message was generated.
+   * 
+   * @example
+   * 1794461882000
+   */
+  bornTimestamp?: number;
   /**
    * @remarks
    * The instance ID.
@@ -53,10 +63,10 @@ export class GetMessageDetailResponseBodyData extends $dara.Model {
   liteTopicName?: string;
   /**
    * @remarks
-   * The former sharding key. This field applies only to ordered messages.
+   * The previous sharding key, which is unique to ordered messages.
    * 
    * @example
-   * xx
+   * demo-group
    */
   messageGroup?: string;
   /**
@@ -69,15 +79,15 @@ export class GetMessageDetailResponseBodyData extends $dara.Model {
   messageId?: string;
   /**
    * @remarks
-   * The message key.
+   * The message keys.
    */
   messageKeys?: string[];
   /**
    * @remarks
-   * The tag list.
+   * The message tag.
    * 
    * @example
-   * xx
+   * demo-tag
    */
   messageTag?: string;
   /**
@@ -106,7 +116,7 @@ export class GetMessageDetailResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The log broker host where the message is stored.
+   * The host of the log broker.
    * 
    * @example
    * xxx.xx.xxx.xx
@@ -114,12 +124,22 @@ export class GetMessageDetailResponseBodyData extends $dara.Model {
   storeHost?: string;
   /**
    * @remarks
-   * The time when the message was stored in the log broker, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the message is stored in the log broker, in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2023-03-22 12:17:08
+   * 
+   * @deprecated
    */
   storeTime?: string;
+  /**
+   * @remarks
+   * The timestamp when the message is stored in the log broker.
+   * 
+   * @example
+   * 1794461882000
+   */
+  storeTimestamp?: number;
   /**
    * @remarks
    * The default system properties.
@@ -144,6 +164,7 @@ export class GetMessageDetailResponseBodyData extends $dara.Model {
       bodySize: 'bodySize',
       bornHost: 'bornHost',
       bornTime: 'bornTime',
+      bornTimestamp: 'bornTimestamp',
       instanceId: 'instanceId',
       liteTopicName: 'liteTopicName',
       messageGroup: 'messageGroup',
@@ -155,6 +176,7 @@ export class GetMessageDetailResponseBodyData extends $dara.Model {
       regionId: 'regionId',
       storeHost: 'storeHost',
       storeTime: 'storeTime',
+      storeTimestamp: 'storeTimestamp',
       systemProperties: 'systemProperties',
       topicName: 'topicName',
       userProperties: 'userProperties',
@@ -167,6 +189,7 @@ export class GetMessageDetailResponseBodyData extends $dara.Model {
       bodySize: 'number',
       bornHost: 'string',
       bornTime: 'string',
+      bornTimestamp: 'number',
       instanceId: 'string',
       liteTopicName: 'string',
       messageGroup: 'string',
@@ -178,6 +201,7 @@ export class GetMessageDetailResponseBodyData extends $dara.Model {
       regionId: 'string',
       storeHost: 'string',
       storeTime: 'string',
+      storeTimestamp: 'number',
       systemProperties: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       topicName: 'string',
       userProperties: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
@@ -258,7 +282,7 @@ export class GetMessageDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

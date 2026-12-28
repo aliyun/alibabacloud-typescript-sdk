@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTracesRequest extends $dara.Model {
   /**
    * @remarks
-   * The end time in YYYY-MM-DD HH:mm:ss format.
+   * The end time. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListTracesRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The lightweight topic name.
+   * The lite topic name.
    * 
    * @example
    * abc
@@ -25,7 +25,7 @@ export class ListTracesRequest extends $dara.Model {
    * @remarks
    * The message ID.
    * 
-   * Required if queryType is set to MESSAGE_ID.
+   * This parameter is required when queryType is set to MESSAGE_ID.
    * 
    * @example
    * 0100163E0EC1F1965C04C7906700000000
@@ -35,7 +35,7 @@ export class ListTracesRequest extends $dara.Model {
    * @remarks
    * The message key.
    * 
-   * Required if queryType is set to MESSAGE_KEY.
+   * This parameter is required when queryType is set to MESSAGE_KEY.
    * 
    * @example
    * order_ceating
@@ -53,7 +53,7 @@ export class ListTracesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of results to display per page.
+   * The number of entries to return on each page.
    * 
    * This parameter is required.
    * 
@@ -73,7 +73,7 @@ export class ListTracesRequest extends $dara.Model {
   queryType?: string;
   /**
    * @remarks
-   * The start time in YYYY-MM-DD HH:mm:ss format.
+   * The start time. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * This parameter is required.
    * 

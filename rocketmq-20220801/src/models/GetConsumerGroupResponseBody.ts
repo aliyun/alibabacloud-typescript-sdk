@@ -7,7 +7,7 @@ export class GetConsumerGroupResponseBodyDataConsumeRetryPolicy extends $dara.Mo
    * @remarks
    * The dead-letter topic.
    * 
-   * If a consumer fails to consume a message due to an exception and the message still cannot be consumed after retries, the message is delivered to the dead-letter topic for subsequent business recovery or review. For more information, see [Consumption retry and dead-letter messages](https://help.aliyun.com/document_detail/440356.html).
+   * If a consumer fails to consume a message due to an exception and the message still fails after retries, the message is delivered to the dead-letter topic for subsequent business recovery or tracing. For more information, see [Consumption retries and dead-letter messages](https://help.aliyun.com/document_detail/440356.html).
    * 
    * @example
    * DLQ_mqtest
@@ -15,9 +15,9 @@ export class GetConsumerGroupResponseBodyDataConsumeRetryPolicy extends $dara.Mo
   deadLetterTargetTopic?: string;
   /**
    * @remarks
-   * The fixed retry interval. Unit: seconds.
-   *  - Concurrently (concurrent delivery): 10-1800
-   *  - Orderly (ordered delivery): 1-600
+   * The fixed retry interval. Unit: seconds. Valid values:
+   *  - Concurrently (concurrent delivery): 10 to 1800.
+   *  - Orderly (ordered delivery): 1 to 600.
    * 
    * @example
    * 20
@@ -25,7 +25,7 @@ export class GetConsumerGroupResponseBodyDataConsumeRetryPolicy extends $dara.Mo
   fixedIntervalRetryTime?: number;
   /**
    * @remarks
-   * The maximum number of retry attempts.
+   * The maximum number of retries.
    * 
    * @example
    * 16
@@ -33,7 +33,7 @@ export class GetConsumerGroupResponseBodyDataConsumeRetryPolicy extends $dara.Mo
   maxRetryTimes?: number;
   /**
    * @remarks
-   * The retry policy type.
+   * The type of the retry policy.
    * 
    * @example
    * DefaultRetryPolicy
@@ -69,7 +69,8 @@ export class GetConsumerGroupResponseBodyDataConsumeRetryPolicy extends $dara.Mo
 export class GetConsumerGroupResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The consumption retry policy of the consumer group. For more information, see [Consumption retry](https://help.aliyun.com/document_detail/440356.html).
+   * The consumption retry policy of the consumer group. For more information, see
+   * [Consumption retries](https://help.aliyun.com/document_detail/440356.html).
    */
   consumeRetryPolicy?: GetConsumerGroupResponseBodyDataConsumeRetryPolicy;
   /**
@@ -82,15 +83,25 @@ export class GetConsumerGroupResponseBodyData extends $dara.Model {
   consumerGroupId?: string;
   /**
    * @remarks
-   * The time when the consumer group was created, in the format of YYYY-MM-DD HH:mm:ss.
+   * The time when the consumer group was created. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   createTime?: string;
   /**
    * @remarks
-   * The delivery order of the consumer group.
+   * The creation time.
+   * 
+   * @example
+   * 1794463760005
+   */
+  createTimestamp?: number;
+  /**
+   * @remarks
+   * The message delivery order of the consumer group.
    * 
    * @example
    * Concurrently
@@ -98,7 +109,7 @@ export class GetConsumerGroupResponseBodyData extends $dara.Model {
   deliveryOrderType?: string;
   /**
    * @remarks
-   * Indicates whether exclusive consumption is enabled.
+   * Specifies whether exclusive consumption is enabled.
    * 
    * @example
    * false
@@ -114,7 +125,7 @@ export class GetConsumerGroupResponseBodyData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The maximum TPS for consuming messages.
+   * The maximum transactions per second (TPS) for message consumption.
    * 
    * @example
    * 2000
@@ -122,8 +133,8 @@ export class GetConsumerGroupResponseBodyData extends $dara.Model {
   maxReceiveTps?: number;
   /**
    * @remarks
-   * The consumption pattern. Valid values:
-   *  - CLUSTERING: clustering consumption.
+   * The consumption mode. Valid values:
+   *  - CLUSTERING: Clustering consumption. 
    *  - LITE_SELECTIVE: LITE_SELECTIVE.
    * 
    * @example
@@ -132,7 +143,7 @@ export class GetConsumerGroupResponseBodyData extends $dara.Model {
   messageModel?: string;
   /**
    * @remarks
-   * The region ID of the instance.
+   * The ID of the region to which the instance belongs.
    * 
    * @example
    * cn-hangzhou
@@ -140,7 +151,7 @@ export class GetConsumerGroupResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The remarks of the consumer group.
+   * The remark of the consumer group.
    * 
    * @example
    * This is the remark for test.
@@ -156,7 +167,7 @@ export class GetConsumerGroupResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The topic name for the lite type.
+   * The topic name of the LITE type.
    * 
    * @example
    * test1
@@ -164,17 +175,28 @@ export class GetConsumerGroupResponseBodyData extends $dara.Model {
   topicName?: string;
   /**
    * @remarks
-   * The time when the consumer group was last updated, in the format of YYYY-MM-DD HH:mm:ss.
+   * The time when the consumer group was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   updateTime?: string;
+  /**
+   * @remarks
+   * The update time.
+   * 
+   * @example
+   * 1794463760005
+   */
+  updateTimestamp?: number;
   static names(): { [key: string]: string } {
     return {
       consumeRetryPolicy: 'consumeRetryPolicy',
       consumerGroupId: 'consumerGroupId',
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       deliveryOrderType: 'deliveryOrderType',
       exclusive: 'exclusive',
       instanceId: 'instanceId',
@@ -185,6 +207,7 @@ export class GetConsumerGroupResponseBodyData extends $dara.Model {
       status: 'status',
       topicName: 'topicName',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
     };
   }
 
@@ -193,6 +216,7 @@ export class GetConsumerGroupResponseBodyData extends $dara.Model {
       consumeRetryPolicy: GetConsumerGroupResponseBodyDataConsumeRetryPolicy,
       consumerGroupId: 'string',
       createTime: 'string',
+      createTimestamp: 'number',
       deliveryOrderType: 'string',
       exclusive: 'boolean',
       instanceId: 'string',
@@ -203,6 +227,7 @@ export class GetConsumerGroupResponseBodyData extends $dara.Model {
       status: 'string',
       topicName: 'string',
       updateTime: 'string',
+      updateTimestamp: 'number',
     };
   }
 
@@ -221,7 +246,7 @@ export class GetConsumerGroupResponseBodyData extends $dara.Model {
 export class GetConsumerGroupResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The fault code.
+   * The error code.
    * 
    * @example
    * InvalidConsumerGroupId
@@ -229,12 +254,12 @@ export class GetConsumerGroupResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned result.
+   * The response data.
    */
   data?: GetConsumerGroupResponseBodyData;
   /**
    * @remarks
-   * The dynamic fault code.
+   * The dynamic error code.
    * 
    * @example
    * ConsumerGroupId
@@ -242,7 +267,7 @@ export class GetConsumerGroupResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic fault message.
+   * The dynamic error message.
    * 
    * @example
    * consumerGroupId
@@ -258,7 +283,7 @@ export class GetConsumerGroupResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The fault message.
+   * The error message.
    * 
    * @example
    * Parameter consumerGroupId is invalid.
@@ -266,7 +291,7 @@ export class GetConsumerGroupResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. Each request has a unique ID, which can be used to troubleshoot and locate faults.
+   * The ID of the request. Each request ID is unique and can be used for troubleshooting.
    * 
    * @example
    * C7F94090-3358-506A-97DC-34BC803C****
@@ -274,7 +299,7 @@ export class GetConsumerGroupResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the execute operation was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

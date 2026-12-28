@@ -8,7 +8,7 @@ export class ListRegionsResponseBodyDataTags extends $dara.Model {
    * The tag code.
    * 
    * @example
-   * xx
+   * SUPPORT_ROCKETMQ_V5
    */
   tagCode?: string;
   /**
@@ -45,12 +45,22 @@ export class ListRegionsResponseBodyDataTags extends $dara.Model {
 export class ListRegionsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The creation time, in the format of YYYY-MM-DD HH:mm:ss.
+   * The creation time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   createTime?: string;
+  /**
+   * @remarks
+   * The creation timestamp.
+   * 
+   * @example
+   * 1794468399909
+   */
+  createTimestamp?: number;
   /**
    * @remarks
    * The region ID, such as cn-hangzhou.
@@ -61,7 +71,7 @@ export class ListRegionsResponseBodyData extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The Chinese name of the region, such as Hangzhou.
+   * The region name in Chinese, such as Hangzhou.
    * 
    * @example
    * 杭州
@@ -69,7 +79,7 @@ export class ListRegionsResponseBodyData extends $dara.Model {
   regionName?: string;
   /**
    * @remarks
-   * Indicates whether RocketMQ V4 is activated.
+   * Indicates whether Message Queue for Apache RocketMQ version 4.0 is supported.
    * 
    * @example
    * true
@@ -77,7 +87,7 @@ export class ListRegionsResponseBodyData extends $dara.Model {
   supportRocketmqV4?: boolean;
   /**
    * @remarks
-   * Indicates whether RocketMQ V5 is activated.
+   * Indicates whether Message Queue for Apache RocketMQ version 5.0 is supported.
    * 
    * @example
    * true
@@ -90,33 +100,47 @@ export class ListRegionsResponseBodyData extends $dara.Model {
   tags?: ListRegionsResponseBodyDataTags[];
   /**
    * @remarks
-   * The update time, in the format of YYYY-MM-DD HH:mm:ss.
+   * The update time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   updateTime?: string;
+  /**
+   * @remarks
+   * The creation timestamp.
+   * 
+   * @example
+   * 1794468399909
+   */
+  updateTimestamp?: number;
   static names(): { [key: string]: string } {
     return {
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       regionId: 'regionId',
       regionName: 'regionName',
       supportRocketmqV4: 'supportRocketmqV4',
       supportRocketmqV5: 'supportRocketmqV5',
       tags: 'tags',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       createTime: 'string',
+      createTimestamp: 'number',
       regionId: 'string',
       regionName: 'string',
       supportRocketmqV4: 'boolean',
       supportRocketmqV5: 'boolean',
       tags: { 'type': 'array', 'itemType': ListRegionsResponseBodyDataTags },
       updateTime: 'string',
+      updateTimestamp: 'number',
     };
   }
 
@@ -143,7 +167,7 @@ export class ListRegionsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: ListRegionsResponseBodyData[];
   /**

@@ -83,8 +83,18 @@ export class ExecuteMigrationOperationResponseBodyData extends $dara.Model {
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   createTime?: string;
+  /**
+   * @remarks
+   * The creation time.
+   * 
+   * @example
+   * 1794465899918
+   */
+  createTimestamp?: number;
   /**
    * @remarks
    * The migration ID.
@@ -149,12 +159,23 @@ export class ExecuteMigrationOperationResponseBodyData extends $dara.Model {
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   updateTime?: string;
+  /**
+   * @remarks
+   * The creation time.
+   * 
+   * @example
+   * 1794465899918
+   */
+  updateTimestamp?: number;
   static names(): { [key: string]: string } {
     return {
       businessStatus: 'businessStatus',
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       migrationId: 'migrationId',
       operationId: 'operationId',
       operationKey: 'operationKey',
@@ -164,6 +185,7 @@ export class ExecuteMigrationOperationResponseBodyData extends $dara.Model {
       operationType: 'operationType',
       stageType: 'stageType',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
     };
   }
 
@@ -171,6 +193,7 @@ export class ExecuteMigrationOperationResponseBodyData extends $dara.Model {
     return {
       businessStatus: 'string',
       createTime: 'string',
+      createTimestamp: 'number',
       migrationId: 'number',
       operationId: 'number',
       operationKey: 'string',
@@ -180,6 +203,7 @@ export class ExecuteMigrationOperationResponseBodyData extends $dara.Model {
       operationType: 'string',
       stageType: 'string',
       updateTime: 'string',
+      updateTimestamp: 'number',
     };
   }
 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListConsumerGroupsResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The consumer group ID.
+   * The ID of the consumer group.
    * 
    * @example
    * GID-TEST
@@ -13,12 +13,22 @@ export class ListConsumerGroupsResponseBodyDataList extends $dara.Model {
   consumerGroupId?: string;
   /**
    * @remarks
-   * The creation time of the consumer group, in the format of YYYY-MM-DD HH:mm:ss.
+   * The time when the consumer group was created. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   createTime?: string;
+  /**
+   * @remarks
+   * The creation timestamp.
+   * 
+   * @example
+   * 1794464141954
+   */
+  createTimestamp?: number;
   /**
    * @remarks
    * The instance ID.
@@ -29,7 +39,7 @@ export class ListConsumerGroupsResponseBodyDataList extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The maximum TPS for consuming messages.
+   * The maximum transactions per second (TPS) for message consumption.
    * 
    * @example
    * 1000
@@ -37,7 +47,7 @@ export class ListConsumerGroupsResponseBodyDataList extends $dara.Model {
   maxReceiveTps?: number;
   /**
    * @remarks
-   * The consumption pattern.
+   * The consumption mode.
    * 
    * @example
    * LITE_SELECTIVE
@@ -53,7 +63,7 @@ export class ListConsumerGroupsResponseBodyDataList extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The remarks of the consumer group.
+   * The remarks for the consumer group.
    * 
    * @example
    * This is the remark for test.
@@ -69,7 +79,7 @@ export class ListConsumerGroupsResponseBodyDataList extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The topic name for the lite type.
+   * The topic name of the lite type.
    * 
    * @example
    * test1
@@ -77,16 +87,27 @@ export class ListConsumerGroupsResponseBodyDataList extends $dara.Model {
   topicName?: string;
   /**
    * @remarks
-   * The last update time of the consumer group, in the format of YYYY-MM-DD HH:mm:ss.
+   * The time when the consumer group was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   updateTime?: string;
+  /**
+   * @remarks
+   * The update timestamp.
+   * 
+   * @example
+   * 1794464141954
+   */
+  updateTimestamp?: number;
   static names(): { [key: string]: string } {
     return {
       consumerGroupId: 'consumerGroupId',
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       instanceId: 'instanceId',
       maxReceiveTps: 'maxReceiveTps',
       messageModel: 'messageModel',
@@ -95,6 +116,7 @@ export class ListConsumerGroupsResponseBodyDataList extends $dara.Model {
       status: 'status',
       topicName: 'topicName',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
     };
   }
 
@@ -102,6 +124,7 @@ export class ListConsumerGroupsResponseBodyDataList extends $dara.Model {
     return {
       consumerGroupId: 'string',
       createTime: 'string',
+      createTimestamp: 'number',
       instanceId: 'string',
       maxReceiveTps: 'number',
       messageModel: 'string',
@@ -110,6 +133,7 @@ export class ListConsumerGroupsResponseBodyDataList extends $dara.Model {
       status: 'string',
       topicName: 'string',
       updateTime: 'string',
+      updateTimestamp: 'number',
     };
   }
 
@@ -125,7 +149,7 @@ export class ListConsumerGroupsResponseBodyDataList extends $dara.Model {
 export class ListConsumerGroupsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The paging data.
+   * The paginated data.
    */
   list?: ListConsumerGroupsResponseBodyDataList[];
   /**
@@ -138,7 +162,7 @@ export class ListConsumerGroupsResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The paging size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -146,7 +170,7 @@ export class ListConsumerGroupsResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of returned results.
+   * The total number of returned entries.
    * 
    * @example
    * 1
@@ -185,7 +209,7 @@ export class ListConsumerGroupsResponseBodyData extends $dara.Model {
 export class ListConsumerGroupsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The fault code.
+   * The error code.
    * 
    * @example
    * MissingInstanceId
@@ -193,12 +217,12 @@ export class ListConsumerGroupsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: ListConsumerGroupsResponseBodyData;
   /**
    * @remarks
-   * The dynamic fault code.
+   * The dynamic error code.
    * 
    * @example
    * InstanceId
@@ -206,7 +230,7 @@ export class ListConsumerGroupsResponseBody extends $dara.Model {
   dynamicCode?: string;
   /**
    * @remarks
-   * The dynamic fault message.
+   * The dynamic error message.
    * 
    * @example
    * instanceId
@@ -222,7 +246,7 @@ export class ListConsumerGroupsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The fault message.
+   * The error message.
    * 
    * @example
    * Parameter InstanceId is mandatory for this action .
@@ -230,7 +254,7 @@ export class ListConsumerGroupsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. Each request has a unique ID, which is active for troubleshooting and locating issues.
+   * The ID of the request. Each request ID is unique and can be used for troubleshooting.
    * 
    * @example
    * 5503A460-98ED-5543-92CF-4853DE28****
@@ -238,7 +262,7 @@ export class ListConsumerGroupsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation is execute successfully.
+   * Indicates whether the request was successful.
    * 
    * @example
    * true

@@ -14,9 +14,9 @@ export class ListMigrationsResponseBodyDataListCurrentStage extends $dara.Model 
   /**
    * @remarks
    * The stage status. Valid values:
-   *  - INIT: not started
-   *  - DOING: in progress
-   *  - DONE: completed
+   * - INIT: Not started.
+   * - DOING: In progress.
+   * - DONE: Completed.
    * 
    * @example
    * DOING
@@ -25,10 +25,10 @@ export class ListMigrationsResponseBodyDataListCurrentStage extends $dara.Model 
   /**
    * @remarks
    * The stage type. Valid values:
-   *  - CONNECT_NETWORK: network connection
-   *  - MIGRATE_METADATA: metadata migration
-   *  - REPLACE_ENDPOINT: endpoint replacement
-   *  - MIGRATE_MESSAGE: message migration
+   * - CONNECT_NETWORK: Network connectivity is established.
+   * - MIGRATE_METADATA: Metadata is migrated.
+   * - REPLACE_ENDPOINT: The endpoint is replaced.
+   * - MIGRATE_MESSAGE: Messages are migrated.
    * 
    * @example
    * MIGRATE_METADATA
@@ -62,7 +62,7 @@ export class ListMigrationsResponseBodyDataListCurrentStage extends $dara.Model 
 export class ListMigrationsResponseBodyDataListMigrationSource extends $dara.Model {
   /**
    * @remarks
-   * The source data.
+   * The migration source data.
    * 
    * @example
    * {
@@ -76,9 +76,9 @@ export class ListMigrationsResponseBodyDataListMigrationSource extends $dara.Mod
   sourceData?: any;
   /**
    * @remarks
-   * The source type. Valid values:
-   *  - EXTERNAL_INSTANCE: external instance
-   *  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
+   * The migration source type. Valid values:
+   * - EXTERNAL_INSTANCE: External instance.
+   * - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
    * 
    * @example
    * EXTERNAL_INSTANCE
@@ -110,7 +110,7 @@ export class ListMigrationsResponseBodyDataListMigrationSource extends $dara.Mod
 export class ListMigrationsResponseBodyDataListMigrationTarget extends $dara.Model {
   /**
    * @remarks
-   * The target data.
+   * The migration target data.
    * 
    * @example
    * {
@@ -122,8 +122,8 @@ export class ListMigrationsResponseBodyDataListMigrationTarget extends $dara.Mod
   targetData?: any;
   /**
    * @remarks
-   * The target type. Valid values:
-   *  - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance
+   * The migration target type. Valid values:
+   * - INTERNAL_INSTANCE: Alibaba Cloud 5.0 instance.
    * 
    * @example
    * INTERNAL_INSTANCE
@@ -159,8 +159,18 @@ export class ListMigrationsResponseBodyDataList extends $dara.Model {
    * 
    * @example
    * 2022-08-01 00:00:00
+   * 
+   * @deprecated
    */
   createTime?: string;
+  /**
+   * @remarks
+   * The start time.
+   * 
+   * @example
+   * 1794465702938
+   */
+  createTimestamp?: number;
   /**
    * @remarks
    * The current migration stage.
@@ -190,10 +200,10 @@ export class ListMigrationsResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
    * The migration status. Valid values:
-   *  - CREATED: created
-   *  - MIGRATING: migrating
-   *  - COMPLETED: completed
-   *  - CANCELLED: canceled
+   * - CREATED: The migration task is created.
+   * - MIGRATING: The migration task is in progress.
+   * - COMPLETED: The migration task is completed.
+   * - CANCELLED: The migration task is canceled.
    * 
    * @example
    * MIGRATING
@@ -219,8 +229,18 @@ export class ListMigrationsResponseBodyDataList extends $dara.Model {
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   updateTime?: string;
+  /**
+   * @remarks
+   * The update time.
+   * 
+   * @example
+   * 1794465702938
+   */
+  updateTimestamp?: number;
   /**
    * @remarks
    * The user ID.
@@ -232,6 +252,7 @@ export class ListMigrationsResponseBodyDataList extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       currentStage: 'currentStage',
       migrationId: 'migrationId',
       migrationName: 'migrationName',
@@ -240,6 +261,7 @@ export class ListMigrationsResponseBodyDataList extends $dara.Model {
       migrationTarget: 'migrationTarget',
       migrationType: 'migrationType',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
       userId: 'userId',
     };
   }
@@ -247,6 +269,7 @@ export class ListMigrationsResponseBodyDataList extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       createTime: 'string',
+      createTimestamp: 'number',
       currentStage: ListMigrationsResponseBodyDataListCurrentStage,
       migrationId: 'number',
       migrationName: 'string',
@@ -255,6 +278,7 @@ export class ListMigrationsResponseBodyDataList extends $dara.Model {
       migrationTarget: ListMigrationsResponseBodyDataListMigrationTarget,
       migrationType: 'string',
       updateTime: 'string',
+      updateTimestamp: 'number',
       userId: 'string',
     };
   }
@@ -301,7 +325,7 @@ export class ListMigrationsResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 1

@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListDisasterRecoveryPlansRequest extends $dara.Model {
   /**
    * @remarks
-   * The filter condition. Filters backup plans by backup name or backup description.
+   * The filter conditions used to filter backup plans by backup name or backup description.
    * 
    * @example
-   * xxx
+   * demo-plan
    */
   filter?: string;
   /**
@@ -21,7 +21,7 @@ export class ListDisasterRecoveryPlansRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The page number of the page to return.
+   * The page number.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class ListDisasterRecoveryPlansRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page.
+   * The number of entries to return on each page.
    * 
    * @example
    * 10

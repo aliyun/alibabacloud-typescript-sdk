@@ -93,7 +93,7 @@ export class GetDisasterRecoveryPlanResponseBodyDataInstances extends $dara.Mode
   instanceType?: string;
   /**
    * @remarks
-   * The message filtering property.
+   * The message filtering properties.
    */
   messageProperty?: GetDisasterRecoveryPlanResponseBodyDataInstancesMessageProperty;
   /**
@@ -207,7 +207,7 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
    * @remarks
    * Specifies whether automatic synchronization of consumer offsets is enabled.
    * 
-   * > This parameter takes effect only when consumer offset synchronization is enabled. That is, the `syncCheckpointEnabled` field is set to true.
+   * > This parameter takes effect only when consumer offset synchronization is enabled, which means the `syncCheckpointEnabled` field is set to true.
    * 
    * @example
    * true
@@ -215,12 +215,22 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
   autoSyncCheckpoint?: boolean;
   /**
    * @remarks
-   * The creation time. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The creation time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   createTime?: string;
+  /**
+   * @remarks
+   * The creation timestamp.
+   * 
+   * @example
+   * 1794467522889
+   */
+  createTimestamp?: number;
   /**
    * @remarks
    * The extended information.
@@ -258,9 +268,9 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The status of the plan. Valid values:
-   * - CREATED: Created.
-   * - RUNNING: Running.
-   * - DELETED: Deleted.
+   * - CREATED: created.
+   * - RUNNING: running.
+   * - DELETED: deleted.
    * 
    * @example
    * RUNNING
@@ -269,8 +279,8 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The type of the plan. Valid values:
-   * - ACTIVE_PASSIVE: One-way backup.
-   * - ACTIVE_ACTIVE: Two-way backup.
+   * - ACTIVE_PASSIVE: one-way backup.
+   * - ACTIVE_ACTIVE: two-way backup.
    * 
    * @example
    * ACTIVE_PASSIVE
@@ -286,16 +296,27 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
   syncCheckpointEnabled?: boolean;
   /**
    * @remarks
-   * The update time. The time is in the YYYY-MM-DD HH:mm:ss format.
+   * The update time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   updateTime?: string;
+  /**
+   * @remarks
+   * The update timestamp.
+   * 
+   * @example
+   * 1794467522889
+   */
+  updateTimestamp?: number;
   static names(): { [key: string]: string } {
     return {
       autoSyncCheckpoint: 'autoSyncCheckpoint',
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       extInfo: 'extInfo',
       instances: 'instances',
       planDesc: 'planDesc',
@@ -305,6 +326,7 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
       planType: 'planType',
       syncCheckpointEnabled: 'syncCheckpointEnabled',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
     };
   }
 
@@ -312,6 +334,7 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
     return {
       autoSyncCheckpoint: 'boolean',
       createTime: 'string',
+      createTimestamp: 'number',
       extInfo: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       instances: { 'type': 'array', 'itemType': GetDisasterRecoveryPlanResponseBodyDataInstances },
       planDesc: 'string',
@@ -321,6 +344,7 @@ export class GetDisasterRecoveryPlanResponseBodyData extends $dara.Model {
       planType: 'string',
       syncCheckpointEnabled: 'boolean',
       updateTime: 'string',
+      updateTimestamp: 'number',
     };
   }
 

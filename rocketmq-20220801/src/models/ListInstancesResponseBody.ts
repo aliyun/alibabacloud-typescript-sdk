@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstancesResponseBodyDataListProductInfo extends $dara.Model {
   /**
    * @remarks
-   * The capacity mode. Valid values:
-   * - provisioned: reserved capacity with elastic scaling.
-   * - ondemand: pay-as-you-go.
+   * The capacity pattern. Valid values:
+   * - provisioned: Provisioned and elastic.
+   * - ondemand: Pay-as-you-go.
    * 
    * @example
    * provisioned
@@ -15,14 +15,14 @@ export class ListInstancesResponseBodyDataListProductInfo extends $dara.Model {
   capacityType?: string;
   /**
    * @remarks
-   * Specifies whether the message trace feature is enabled.
+   * Specifies whether the message trace feature is enabled. Valid values:
    * - true: The message trace feature is enabled.
    * - false: The message trace feature is disabled.
    * 
-   * <props="intl">This parameter does not take effect. Regardless of whether this parameter is enabled, the instance supports the message trace feature by default.
-   * <props="china">This parameter takes effect only for Serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see [Serverless billing description](https://help.aliyun.com/document_detail/2586280.html).
+   * <props="intl">This parameter does not take effect. The instance supports the message trace feature by default regardless of the parameter value.
+   * <props="china">This parameter takes effect only for serverless instances. If the message trace feature is enabled, message trace fees are incurred. For more information about billing, see [Serverless billing](https://help.aliyun.com/document_detail/2586280.html).
    * 
-   * <props="china">For pay-as-you-go and subscription instances, this parameter does not take effect. Regardless of whether this parameter is enabled, the message trace feature is supported by default.
+   * <props="china">This parameter does not take effect for pay-as-you-go and subscription instances. These instances support the message trace feature by default regardless of the parameter value.
    * 
    * @example
    * true
@@ -94,7 +94,7 @@ export class ListInstancesResponseBodyDataListTags extends $dara.Model {
 export class ListInstancesResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The commodity code of the ApsaraMQ for RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
+   * The commodity code of the MSMQ queue RocketMQ 5.x series instance, such as ons_rmqsub_public_cn.
    * 
    * @example
    * ons_rmqsub_public_cn
@@ -102,20 +102,56 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
   commodityCode?: string;
   /**
    * @remarks
-   * The time when the instance version was last updated, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the instance version was updated. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 00:00:00
+   * 
+   * @deprecated
    */
   createTime?: string;
   /**
    * @remarks
-   * The time when the instance expires, in YYYY-MM-DD HH:mm:ss format.
+   * The creation timestamp.
+   * 
+   * @example
+   * 1794463060974
+   */
+  createTimestamp?: number;
+  /**
+   * @remarks
+   * The time when the instance expires. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-09-01 00:00:00
+   * 
+   * @deprecated
    */
   expireTime?: string;
+  /**
+   * @remarks
+   * The time when the instance expires.
+   * 
+   * @example
+   * 1794463060974
+   */
+  expireTimestamp?: number;
+  /**
+   * @remarks
+   * The version end timestamp.
+   * 
+   * @example
+   * 1797411322000
+   */
+  gmtEndTimestamp?: number;
+  /**
+   * @remarks
+   * The version start timestamp.
+   * 
+   * @example
+   * 1797324922000
+   */
+  gmtStartTimestamp?: number;
   /**
    * @remarks
    * The number of consumer groups created in the instance.
@@ -143,8 +179,8 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
    * The billing method of the instance. Valid values:
-   * - PayAsYouGo: pay-as-you-go (postpaid).
-   * - Subscription: subscription (prepaid).
+   * - PayAsYouGo: Pay-as-you-go.
+   * - Subscription: Subscription.
    * 
    * @example
    * Subscription
@@ -165,15 +201,25 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The time when the instance was released, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the instance is released. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-09-07 00:00:00
+   * 
+   * @deprecated
    */
   releaseTime?: string;
   /**
    * @remarks
-   * The remarks for the instance.
+   * The instance release time.
+   * 
+   * @example
+   * 1794463060974
+   */
+  releaseTimestamp?: number;
+  /**
+   * @remarks
+   * The remarks of the instance.
    * 
    * @example
    * This is remark for instance.
@@ -194,7 +240,7 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
    * - ultimate: Platinum Edition.
    * - professional: Professional Edition.
    * - shared: Shared Edition.
-   * - dedicated: Dedicated Edition.
+   * - dedicated: Exclusive Edition.
    * 
    * @example
    * standard
@@ -202,7 +248,7 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
   seriesCode?: string;
   /**
    * @remarks
-   * The service code of the instance. The service code for ApsaraMQ for RocketMQ is rmq.
+   * The service encoding of the instance. The service encoding for MSMQ queue RocketMQ is rmq.
    * 
    * @example
    * rmq
@@ -210,12 +256,22 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
   serviceCode?: string;
   /**
    * @remarks
-   * The time when the instance was created, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the instance was created. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 00:00:00
+   * 
+   * @deprecated
    */
   startTime?: string;
+  /**
+   * @remarks
+   * The instance start time.
+   * 
+   * @example
+   * 1794463060974
+   */
+  startTimestamp?: number;
   /**
    * @remarks
    * The instance status. Valid values:
@@ -232,9 +288,9 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
    * The sub-series code of the instance. Valid values:
-   * - cluster_ha: cluster high-availability edition.
-   * - single_node: single-node edition.
-   * - serverless: serverless edition.
+   * - cluster_ha: Cluster High-availability Edition.
+   * - single_node: Single-node Edition.
+   * - serverless: Serverless Edition.
    * 
    * @example
    * cluster_ha
@@ -242,7 +298,7 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
   subSeriesCode?: string;
   /**
    * @remarks
-   * The resource tag list.
+   * The list of resource tags.
    */
   tags?: ListInstancesResponseBodyDataListTags[];
   /**
@@ -255,15 +311,25 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
   topicCount?: number;
   /**
    * @remarks
-   * The time when the instance was last modified, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the instance was last modified. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-02 00:00:00
+   * 
+   * @deprecated
    */
   updateTime?: string;
   /**
    * @remarks
-   * The ID of the user to whom the instance belongs.
+   * The modification timestamp.
+   * 
+   * @example
+   * 1794463060974
+   */
+  updateTimestamp?: number;
+  /**
+   * @remarks
+   * The ID of the user who owns the instance.
    * 
    * @example
    * 6W0xz2uPfiwp****
@@ -273,7 +339,11 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
     return {
       commodityCode: 'commodityCode',
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       expireTime: 'expireTime',
+      expireTimestamp: 'expireTimestamp',
+      gmtEndTimestamp: 'gmtEndTimestamp',
+      gmtStartTimestamp: 'gmtStartTimestamp',
       groupCount: 'groupCount',
       instanceId: 'instanceId',
       instanceName: 'instanceName',
@@ -281,16 +351,19 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
       productInfo: 'productInfo',
       regionId: 'regionId',
       releaseTime: 'releaseTime',
+      releaseTimestamp: 'releaseTimestamp',
       remark: 'remark',
       resourceGroupId: 'resourceGroupId',
       seriesCode: 'seriesCode',
       serviceCode: 'serviceCode',
       startTime: 'startTime',
+      startTimestamp: 'startTimestamp',
       status: 'status',
       subSeriesCode: 'subSeriesCode',
       tags: 'tags',
       topicCount: 'topicCount',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
       userId: 'userId',
     };
   }
@@ -299,7 +372,11 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
     return {
       commodityCode: 'string',
       createTime: 'string',
+      createTimestamp: 'number',
       expireTime: 'string',
+      expireTimestamp: 'number',
+      gmtEndTimestamp: 'number',
+      gmtStartTimestamp: 'number',
       groupCount: 'number',
       instanceId: 'string',
       instanceName: 'string',
@@ -307,16 +384,19 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
       productInfo: ListInstancesResponseBodyDataListProductInfo,
       regionId: 'string',
       releaseTime: 'string',
+      releaseTimestamp: 'number',
       remark: 'string',
       resourceGroupId: 'string',
       seriesCode: 'string',
       serviceCode: 'string',
       startTime: 'string',
+      startTimestamp: 'number',
       status: 'string',
       subSeriesCode: 'string',
       tags: { 'type': 'array', 'itemType': ListInstancesResponseBodyDataListTags },
       topicCount: 'number',
       updateTime: 'string',
+      updateTimestamp: 'number',
       userId: 'string',
     };
   }
@@ -339,7 +419,7 @@ export class ListInstancesResponseBodyDataList extends $dara.Model {
 export class ListInstancesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The paged data.
+   * The paginated data.
    */
   list?: ListInstancesResponseBodyDataList[];
   /**
@@ -407,7 +487,7 @@ export class ListInstancesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response result.
+   * The response data.
    */
   data?: ListInstancesResponseBodyData;
   /**
@@ -444,7 +524,7 @@ export class ListInstancesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. Each request has a unique ID that you can use to troubleshoot and locate issues.
+   * The request ID. Each request ID is unique and can be used for troubleshooting and issue resolution.
    * 
    * @example
    * 84445A20-2B50-5306-A3C0-AF99FC1833C6
@@ -452,7 +532,7 @@ export class ListInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful.
+   * Indicates whether the operation is successful.
    * 
    * @example
    * true

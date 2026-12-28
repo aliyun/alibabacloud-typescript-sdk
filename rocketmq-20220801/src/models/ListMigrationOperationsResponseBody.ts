@@ -86,11 +86,21 @@ export class ListMigrationOperationsResponseBodyDataList extends $dara.Model {
    * 
    * @example
    * 2022-08-01 00:00:00
+   * 
+   * @deprecated
    */
   createTime?: string;
   /**
    * @remarks
-   * The migration ID.
+   * The creation time.
+   * 
+   * @example
+   * 1794465989911
+   */
+  createTimestamp?: number;
+  /**
+   * @remarks
+   * The ID of the migration.
    * 
    * @example
    * 1
@@ -98,7 +108,7 @@ export class ListMigrationOperationsResponseBodyDataList extends $dara.Model {
   migrationId?: number;
   /**
    * @remarks
-   * The migration operation ID.
+   * The ID of the migration operation.
    * 
    * @example
    * 183
@@ -144,7 +154,7 @@ export class ListMigrationOperationsResponseBodyDataList extends $dara.Model {
   operationType?: string;
   /**
    * @remarks
-   * The migration stage type.
+   * The type of the migration stage.
    * 
    * @example
    * MIGRATE_MESSAGE
@@ -156,12 +166,23 @@ export class ListMigrationOperationsResponseBodyDataList extends $dara.Model {
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   updateTime?: string;
+  /**
+   * @remarks
+   * The creation time.
+   * 
+   * @example
+   * 1794465989911
+   */
+  updateTimestamp?: number;
   static names(): { [key: string]: string } {
     return {
       businessStatus: 'businessStatus',
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       migrationId: 'migrationId',
       operationId: 'operationId',
       operationKey: 'operationKey',
@@ -171,6 +192,7 @@ export class ListMigrationOperationsResponseBodyDataList extends $dara.Model {
       operationType: 'operationType',
       stageType: 'stageType',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
     };
   }
 
@@ -178,6 +200,7 @@ export class ListMigrationOperationsResponseBodyDataList extends $dara.Model {
     return {
       businessStatus: 'string',
       createTime: 'string',
+      createTimestamp: 'number',
       migrationId: 'number',
       operationId: 'number',
       operationKey: 'string',
@@ -187,6 +210,7 @@ export class ListMigrationOperationsResponseBodyDataList extends $dara.Model {
       operationType: 'string',
       stageType: 'string',
       updateTime: 'string',
+      updateTimestamp: 'number',
     };
   }
 
@@ -221,7 +245,7 @@ export class ListMigrationOperationsResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -276,7 +300,7 @@ export class ListMigrationOperationsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: ListMigrationOperationsResponseBodyData;
   /**

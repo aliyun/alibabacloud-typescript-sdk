@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListMigrationOperationsRequest extends $dara.Model {
   /**
    * @remarks
-   * The business status of the operation.
+   * The operation business status.
    */
   businessStatus?: string[];
   /**
@@ -13,10 +13,10 @@ export class ListMigrationOperationsRequest extends $dara.Model {
    * The filter conditions for the query.
    * 
    * >
-   * > - Supports filtering based on the operationKey, which is the topic name.
+   * > - Supports filtering by operationKey, which is the topic name.
    * 
    * @example
-   * xx
+   * normal-topic-1
    */
   filter?: string;
   /**
@@ -44,7 +44,7 @@ export class ListMigrationOperationsRequest extends $dara.Model {
   operationType?: string;
   /**
    * @remarks
-   * The page number.
+   * The page number of the returned results.
    * 
    * This parameter is required.
    * 
@@ -54,7 +54,7 @@ export class ListMigrationOperationsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of entries to return per page.
    * 
    * This parameter is required.
    * 

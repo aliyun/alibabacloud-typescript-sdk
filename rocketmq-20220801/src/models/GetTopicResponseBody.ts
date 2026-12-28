@@ -5,12 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class GetTopicResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The time when the topic was created, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the topic was created. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   createTime?: string;
+  /**
+   * @remarks
+   * The time when the topic was created.
+   * 
+   * @example
+   * 1794464884946
+   */
+  createTimestamp?: number;
   /**
    * @remarks
    * The ID of the instance to which the topic belongs.
@@ -29,7 +39,7 @@ export class GetTopicResponseBodyData extends $dara.Model {
   liteTopicExpiration?: number;
   /**
    * @remarks
-   * The maximum TPS for sending messages.
+   * The maximum transactions per second (TPS) for sending messages.
    * 
    * @example
    * 1000
@@ -37,12 +47,7 @@ export class GetTopicResponseBodyData extends $dara.Model {
   maxSendTps?: number;
   /**
    * @remarks
-   * The message type of the topic. Valid values:
-   * - TRANSACTION: transactional message
-   * - FIFO: ordered message
-   * - DELAY: scheduled message or delayed message
-   * - LITE: lightweight topic message
-   * - NORMAL: normal message
+   * The message type of the topic.
    * 
    * @example
    * NORMAL
@@ -50,7 +55,7 @@ export class GetTopicResponseBodyData extends $dara.Model {
   messageType?: string;
   /**
    * @remarks
-   * The maximum message priority allowed for the topic. Valid values: 0 to 9. A higher value indicates a higher priority.
+   * The maximum message priority allowed for the topic. Valid values: 0 to 9. A larger value indicates a higher priority.
    * 
    * @example
    * 9
@@ -75,8 +80,8 @@ export class GetTopicResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The status of the topic. Valid values:
-   * - RUNNING: running
-   * - CREATING: creating
+   * - RUNNING: The topic is running.
+   * - CREATING: The topic is being created.
    * 
    * @example
    * RUNNING
@@ -84,7 +89,7 @@ export class GetTopicResponseBodyData extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The topic name.
+   * The name of the topic.
    * 
    * @example
    * topic_test
@@ -92,15 +97,26 @@ export class GetTopicResponseBodyData extends $dara.Model {
   topicName?: string;
   /**
    * @remarks
-   * The last time the topic was modified, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the topic was last updated. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   updateTime?: string;
+  /**
+   * @remarks
+   * The time when the topic was last updated.
+   * 
+   * @example
+   * 1794464884946
+   */
+  updateTimestamp?: number;
   static names(): { [key: string]: string } {
     return {
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       instanceId: 'instanceId',
       liteTopicExpiration: 'liteTopicExpiration',
       maxSendTps: 'maxSendTps',
@@ -111,12 +127,14 @@ export class GetTopicResponseBodyData extends $dara.Model {
       status: 'status',
       topicName: 'topicName',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       createTime: 'string',
+      createTimestamp: 'number',
       instanceId: 'string',
       liteTopicExpiration: 'number',
       maxSendTps: 'number',
@@ -127,6 +145,7 @@ export class GetTopicResponseBodyData extends $dara.Model {
       status: 'string',
       topicName: 'string',
       updateTime: 'string',
+      updateTimestamp: 'number',
     };
   }
 
@@ -187,7 +206,7 @@ export class GetTopicResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. Each request has a unique ID that you can use to troubleshoot and locate issues.
+   * The request ID. Each request ID is unique and can be used for troubleshooting.
    * 
    * @example
    * AF9A8B10-C426-530F-A0DD-96320B39****
@@ -195,7 +214,7 @@ export class GetTopicResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

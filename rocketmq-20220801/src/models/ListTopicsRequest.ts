@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTopicsRequest extends $dara.Model {
   /**
    * @remarks
-   * The filter condition for the query. If not specified, all topics in the instance are returned.
+   * The filter condition for the query. If this parameter is not specified, all topics of the instance are queried.
    * 
    * @example
    * topic_test
@@ -13,12 +13,12 @@ export class ListTopicsRequest extends $dara.Model {
   filter?: string;
   /**
    * @remarks
-   * The message type of the topic.
+   * The message types of the topics.
    */
   messageTypes?: string[];
   /**
    * @remarks
-   * The page number of the results to return.
+   * The page number of the returned results.
    * 
    * @example
    * 1
@@ -26,10 +26,10 @@ export class ListTopicsRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The maximum number of results to display per page.
+   * The number of entries to return on each page.
    * 
    * @example
-   * 3
+   * 10
    */
   pageSize?: number;
   static names(): { [key: string]: string } {

@@ -5,12 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class ListTopicsResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The creation time in YYYY-MM-DD HH:mm:ss format.
+   * The creation time of the topic. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   createTime?: string;
+  /**
+   * @remarks
+   * The creation timestamp.
+   * 
+   * @example
+   * 1794464955947
+   */
+  createTimestamp?: number;
   /**
    * @remarks
    * The instance ID.
@@ -21,7 +31,7 @@ export class ListTopicsResponseBodyDataList extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The expiration time of a lite topic, in minutes.
+   * The expiration time of the lite topic. Unit: minutes.
    * 
    * @example
    * 20
@@ -29,7 +39,7 @@ export class ListTopicsResponseBodyDataList extends $dara.Model {
   liteTopicExpiration?: number;
   /**
    * @remarks
-   * The maximum TPS for sending messages.
+   * The maximum transactions per second (TPS) for sending messages.
    * 
    * @example
    * 1000
@@ -37,7 +47,7 @@ export class ListTopicsResponseBodyDataList extends $dara.Model {
   maxSendTps?: number;
   /**
    * @remarks
-   * The message type of the topic.
+   * The message types of the topics.
    * 
    * @example
    * NORMAL
@@ -45,7 +55,7 @@ export class ListTopicsResponseBodyDataList extends $dara.Model {
   messageType?: string;
   /**
    * @remarks
-   * The ID of the region to which the instance belongs.
+   * The region ID of the instance.
    * 
    * @example
    * cn-hangzhou
@@ -53,7 +63,7 @@ export class ListTopicsResponseBodyDataList extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The remarks for the topic.
+   * The remark of the topic.
    * 
    * @example
    * This is the remark for test.
@@ -69,7 +79,7 @@ export class ListTopicsResponseBodyDataList extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The topic name.
+   * The name of the topic.
    * 
    * @example
    * topic_test
@@ -77,15 +87,26 @@ export class ListTopicsResponseBodyDataList extends $dara.Model {
   topicName?: string;
   /**
    * @remarks
-   * The last modification time of the topic in YYYY-MM-DD HH:mm:ss format.
+   * The last update time of the topic. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   updateTime?: string;
+  /**
+   * @remarks
+   * The update timestamp.
+   * 
+   * @example
+   * 1794464955947
+   */
+  updateTimestamp?: number;
   static names(): { [key: string]: string } {
     return {
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       instanceId: 'instanceId',
       liteTopicExpiration: 'liteTopicExpiration',
       maxSendTps: 'maxSendTps',
@@ -95,12 +116,14 @@ export class ListTopicsResponseBodyDataList extends $dara.Model {
       status: 'status',
       topicName: 'topicName',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       createTime: 'string',
+      createTimestamp: 'number',
       instanceId: 'string',
       liteTopicExpiration: 'number',
       maxSendTps: 'number',
@@ -110,6 +133,7 @@ export class ListTopicsResponseBodyDataList extends $dara.Model {
       status: 'string',
       topicName: 'string',
       updateTime: 'string',
+      updateTimestamp: 'number',
     };
   }
 
@@ -193,7 +217,7 @@ export class ListTopicsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The return result.
+   * The returned results.
    */
   data?: ListTopicsResponseBodyData;
   /**
@@ -230,7 +254,7 @@ export class ListTopicsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. Each request has a unique ID that can be used to troubleshoot and locate issues.
+   * The request ID. Each request has a unique ID, which can be used for troubleshooting.
    * 
    * @example
    * AF9A8B10-C426-530F-A0DD-96320B39****
@@ -238,7 +262,7 @@ export class ListTopicsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the operation was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

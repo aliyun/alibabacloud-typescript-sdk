@@ -5,20 +5,40 @@ import * as $dara from '@darabonba/typescript';
 export class ListAvailableZonesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The creation time, in the YYYY-MM-DD HH:mm:ss format.
+   * The creation time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   createTime?: string;
   /**
    * @remarks
-   * The update time, in the YYYY-MM-DD HH:mm:ss format.
+   * The creation timestamp.
+   * 
+   * @example
+   * 1794468483908
+   */
+  createTimestamp?: number;
+  /**
+   * @remarks
+   * The update time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   updateTime?: string;
+  /**
+   * @remarks
+   * The update timestamp.
+   * 
+   * @example
+   * 1794468483908
+   */
+  updateTimestamp?: number;
   /**
    * @remarks
    * The zone ID.
@@ -38,7 +58,9 @@ export class ListAvailableZonesResponseBodyData extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
       zoneId: 'zoneId',
       zoneName: 'zoneName',
     };
@@ -47,7 +69,9 @@ export class ListAvailableZonesResponseBodyData extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       createTime: 'string',
+      createTimestamp: 'number',
       updateTime: 'string',
+      updateTimestamp: 'number',
       zoneId: 'string',
       zoneName: 'string',
     };
@@ -73,7 +97,7 @@ export class ListAvailableZonesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The returned results.
    */
   data?: ListAvailableZonesResponseBodyData[];
   /**
@@ -118,7 +142,7 @@ export class ListAvailableZonesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

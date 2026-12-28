@@ -8,7 +8,7 @@ export class ListMigrationsRequest extends $dara.Model {
    * The filter conditions for the query.
    * 
    * @example
-   * xx
+   * demo-migration
    */
   filter?: string;
   /**

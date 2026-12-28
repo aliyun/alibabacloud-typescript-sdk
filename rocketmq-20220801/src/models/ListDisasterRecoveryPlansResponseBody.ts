@@ -53,7 +53,7 @@ export class ListDisasterRecoveryPlansResponseBodyDataListInstances extends $dar
   authType?: string;
   /**
    * @remarks
-   * The consumer group ID, used to pull messages from the source instance.
+   * The consumer group ID, which is used to pull messages from the source instance.
    * 
    * @example
    * GID_xxx
@@ -61,10 +61,10 @@ export class ListDisasterRecoveryPlansResponseBodyDataListInstances extends $dar
   consumerGroupId?: string;
   /**
    * @remarks
-   * The endpoint address.
+   * The endpoint URL.
    * 
    * @example
-   * xxx
+   * rmq-cn-20p36ja4m0y-vpc.cn-hangzhou.rmq.aliyuncs.com:8080
    */
   endpointUrl?: string;
   /**
@@ -93,7 +93,7 @@ export class ListDisasterRecoveryPlansResponseBodyDataListInstances extends $dar
   instanceType?: string;
   /**
    * @remarks
-   * The message properties.
+   * The message property.
    */
   messageProperty?: ListDisasterRecoveryPlansResponseBodyDataListInstancesMessageProperty;
   /**
@@ -106,15 +106,15 @@ export class ListDisasterRecoveryPlansResponseBodyDataListInstances extends $dar
   networkType?: string;
   /**
    * @remarks
-   * The authentication password.
+   * The password for authentication.
    * 
    * @example
-   * xxx
+   * Demo@123456
    */
   password?: string;
   /**
    * @remarks
-   * The region where the instance resides.
+   * The region ID of the instance.
    * 
    * @example
    * cn-hangzhou
@@ -130,10 +130,10 @@ export class ListDisasterRecoveryPlansResponseBodyDataListInstances extends $dar
   securityGroupId?: string;
   /**
    * @remarks
-   * The authentication username.
+   * The username for authentication.
    * 
    * @example
-   * xxx
+   * demouser
    */
   username?: string;
   /**
@@ -205,7 +205,7 @@ export class ListDisasterRecoveryPlansResponseBodyDataListInstances extends $dar
 export class ListDisasterRecoveryPlansResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether automatic synchronization of the consumer offset is enabled.
+   * Indicates whether automatic synchronization of consumer offsets is enabled.
    * 
    * @example
    * true
@@ -213,12 +213,22 @@ export class ListDisasterRecoveryPlansResponseBodyDataList extends $dara.Model {
   autoSyncCheckpoint?: boolean;
   /**
    * @remarks
-   * The creation time, in YYYY-MM-DD HH:mm:ss format.
+   * The creation time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   createTime?: string;
+  /**
+   * @remarks
+   * The creation timestamp.
+   * 
+   * @example
+   * 1794467620888
+   */
+  createTimestamp?: number;
   /**
    * @remarks
    * The extended information.
@@ -226,7 +236,7 @@ export class ListDisasterRecoveryPlansResponseBodyDataList extends $dara.Model {
   extInfo?: { [key: string]: string };
   /**
    * @remarks
-   * The instances participating in the backup plan.
+   * The instances involved in the backup plan.
    */
   instances?: ListDisasterRecoveryPlansResponseBodyDataListInstances[];
   /**
@@ -234,7 +244,7 @@ export class ListDisasterRecoveryPlansResponseBodyDataList extends $dara.Model {
    * The plan description.
    * 
    * @example
-   * xxx
+   * This is a sample plan
    */
   planDesc?: string;
   /**
@@ -250,15 +260,15 @@ export class ListDisasterRecoveryPlansResponseBodyDataList extends $dara.Model {
    * The plan name.
    * 
    * @example
-   * xxx
+   * demo-plan
    */
   planName?: string;
   /**
    * @remarks
    * The plan status. Valid values:
-   *   - CREATED: created.
-   *   - RUNNING: running.
-   *   - DELETED: deleted.
+   *   - CREATED: Created.
+   *   - RUNNING: Running.
+   *   - DELETED: Deleted.
    * 
    * @example
    * RUNNING
@@ -267,8 +277,8 @@ export class ListDisasterRecoveryPlansResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
    * The plan type. Valid values:
-   *   - ACTIVE_PASSIVE: one-way backup.
-   *   - ACTIVE_ACTIVE: two-way backup.
+   *   - ACTIVE_PASSIVE: One-way backup.
+   *   - ACTIVE_ACTIVE: Two-way backup.
    * 
    * @example
    * ACTIVE_PASSIVE
@@ -284,16 +294,27 @@ export class ListDisasterRecoveryPlansResponseBodyDataList extends $dara.Model {
   syncCheckpointEnabled?: boolean;
   /**
    * @remarks
-   * The modification time, in YYYY-MM-DD HH:mm:ss format.
+   * The update time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2022-08-01 20:05:50
+   * 
+   * @deprecated
    */
   updateTime?: string;
+  /**
+   * @remarks
+   * The update timestamp.
+   * 
+   * @example
+   * 1794467620888
+   */
+  updateTimestamp?: number;
   static names(): { [key: string]: string } {
     return {
       autoSyncCheckpoint: 'autoSyncCheckpoint',
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       extInfo: 'extInfo',
       instances: 'instances',
       planDesc: 'planDesc',
@@ -303,6 +324,7 @@ export class ListDisasterRecoveryPlansResponseBodyDataList extends $dara.Model {
       planType: 'planType',
       syncCheckpointEnabled: 'syncCheckpointEnabled',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
     };
   }
 
@@ -310,6 +332,7 @@ export class ListDisasterRecoveryPlansResponseBodyDataList extends $dara.Model {
     return {
       autoSyncCheckpoint: 'boolean',
       createTime: 'string',
+      createTimestamp: 'number',
       extInfo: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       instances: { 'type': 'array', 'itemType': ListDisasterRecoveryPlansResponseBodyDataListInstances },
       planDesc: 'string',
@@ -319,6 +342,7 @@ export class ListDisasterRecoveryPlansResponseBodyDataList extends $dara.Model {
       planType: 'string',
       syncCheckpointEnabled: 'boolean',
       updateTime: 'string',
+      updateTimestamp: 'number',
     };
   }
 
@@ -340,7 +364,7 @@ export class ListDisasterRecoveryPlansResponseBodyDataList extends $dara.Model {
 export class ListDisasterRecoveryPlansResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The paged data.
+   * The paginated data.
    */
   list?: ListDisasterRecoveryPlansResponseBodyDataList[];
   /**
@@ -361,7 +385,7 @@ export class ListDisasterRecoveryPlansResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The scroll ID for the request. The system generates this value automatically. You must include this value in subsequent paginated requests to continue pagination.
+   * The scroll ID for the request. This ID is automatically generated by the system. You must include this ID in subsequent pagination requests to continue pagination.
    * 
    * @example
    * B13D0B07-F24B-4790-88D8-D47A38063D00
@@ -369,7 +393,7 @@ export class ListDisasterRecoveryPlansResponseBodyData extends $dara.Model {
   scrollId?: string;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 28
@@ -410,10 +434,10 @@ export class ListDisasterRecoveryPlansResponseBodyData extends $dara.Model {
 export class ListDisasterRecoveryPlansResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The access denied details. This field is returned only when access is denied due to insufficient RAM permissions.
+   * The access denial details, returned only when user access is denied due to insufficient RAM permissions.
    * 
    * @example
-   * xxx
+   * {"AuthAction":"rocketmq:ListDisasterRecoveryPlans","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}
    */
   accessDeniedDetail?: string;
   /**
@@ -458,7 +482,7 @@ export class ListDisasterRecoveryPlansResponseBody extends $dara.Model {
    * The error message.
    * 
    * @example
-   * xxx
+   * Sample error: Access denied
    */
   message?: string;
   /**
@@ -471,7 +495,7 @@ export class ListDisasterRecoveryPlansResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

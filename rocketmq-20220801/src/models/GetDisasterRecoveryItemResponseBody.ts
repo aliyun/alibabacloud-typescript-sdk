@@ -15,7 +15,7 @@ export class GetDisasterRecoveryItemResponseBodyDataTopics extends $dara.Model {
   consumerGroupId?: string;
   /**
    * @remarks
-   * The order in which messages are delivered to the target instance. Valid values for this parameter:
+   * The order in which messages are delivered to the target instance. Valid values of the parameter:
    * - Concurrently: Concurrent delivery.
    * - Orderly: Ordered delivery.
    * 
@@ -93,8 +93,18 @@ export class GetDisasterRecoveryItemResponseBodyData extends $dara.Model {
    * 
    * @example
    * 2024-06-24 02:57:31
+   * 
+   * @deprecated
    */
   createTime?: string;
+  /**
+   * @remarks
+   * The creation time.
+   * 
+   * @example
+   * 1794467698888
+   */
+  createTimestamp?: number;
   /**
    * @remarks
    * The extended information.
@@ -102,7 +112,7 @@ export class GetDisasterRecoveryItemResponseBodyData extends $dara.Model {
   extInfo?: { [key: string]: string };
   /**
    * @remarks
-   * The ID of the backup plan.
+   * The backup plan ID.
    * 
    * @example
    * 100070284
@@ -111,11 +121,11 @@ export class GetDisasterRecoveryItemResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The backup mapping status. Valid values:
-   * - CREATING: The mapping is being created.
-   * - CHANGING: The mapping is being changed.
-   * - RUNNING: The mapping is running.
-   * - MANUAL_STOPPED: The mapping is manually stopped.
-   * - OVERDUE_STOPPED: The mapping is stopped due to an overdue payment.
+   * - CREATING: Creating.
+   * - CHANGING: Changing.
+   * - RUNNING: Running.
+   * - MANUAL_STOPPED: Manually stopped.
+   * - OVERDUE_STOPPED: Stopped due to overdue payment.
    * 
    * @example
    * RUNNING
@@ -140,29 +150,43 @@ export class GetDisasterRecoveryItemResponseBodyData extends $dara.Model {
    * 
    * @example
    * 2024-09-26 02:13:10
+   * 
+   * @deprecated
    */
   updateTime?: string;
+  /**
+   * @remarks
+   * The creation time.
+   * 
+   * @example
+   * 1794467698888
+   */
+  updateTimestamp?: number;
   static names(): { [key: string]: string } {
     return {
       createTime: 'createTime',
+      createTimestamp: 'createTimestamp',
       extInfo: 'extInfo',
       itemId: 'itemId',
       itemStatus: 'itemStatus',
       planId: 'planId',
       topics: 'topics',
       updateTime: 'updateTime',
+      updateTimestamp: 'updateTimestamp',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       createTime: 'string',
+      createTimestamp: 'number',
       extInfo: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
       itemId: 'number',
       itemStatus: 'string',
       planId: 'number',
       topics: { 'type': 'array', 'itemType': GetDisasterRecoveryItemResponseBodyDataTopics },
       updateTime: 'string',
+      updateTimestamp: 'number',
     };
   }
 
@@ -184,7 +208,7 @@ export class GetDisasterRecoveryItemResponseBodyData extends $dara.Model {
 export class GetDisasterRecoveryItemResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the access denial. This parameter is returned only when the user is denied access due to lack of RAM permissions.
+   * The details of the access denial. This parameter is returned only when user access is denied because the RAM user does not have the required permissions.
    * 
    * @example
    * {"AuthAction":"rocketmq:GetDisasterRecoveryItem","AuthPrincipalType":"SubUser","NoPermissionType":"ImplicitDeny","PolicyType":"AccountLevelIdentityBasedPolicy"}

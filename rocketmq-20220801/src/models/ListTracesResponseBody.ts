@@ -5,12 +5,22 @@ import * as $dara from '@darabonba/typescript';
 export class ListTracesResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The time when the message was generated, in YYYY-MM-DD HH:mm:ss format.
+   * The time when the message was generated. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2023-03-22 12:17:08
+   * 
+   * @deprecated
    */
   bornTime?: string;
+  /**
+   * @remarks
+   * The time when the message was generated.
+   * 
+   * @example
+   * 1794462191973
+   */
+  bornTimestamp?: number;
   /**
    * @remarks
    * The instance ID.
@@ -29,7 +39,7 @@ export class ListTracesResponseBodyDataList extends $dara.Model {
   messageId?: string;
   /**
    * @remarks
-   * The message key.
+   * The message keys.
    */
   messageKeys?: string[];
   /**
@@ -37,7 +47,7 @@ export class ListTracesResponseBodyDataList extends $dara.Model {
    * The list of tags.
    * 
    * @example
-   * xx
+   * demo-tag
    */
   messageTag?: string;
   /**
@@ -59,6 +69,7 @@ export class ListTracesResponseBodyDataList extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       bornTime: 'bornTime',
+      bornTimestamp: 'bornTimestamp',
       instanceId: 'instanceId',
       messageId: 'messageId',
       messageKeys: 'messageKeys',
@@ -71,6 +82,7 @@ export class ListTracesResponseBodyDataList extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       bornTime: 'string',
+      bornTimestamp: 'number',
       instanceId: 'string',
       messageId: 'string',
       messageKeys: { 'type': 'array', 'itemType': 'string' },
@@ -108,7 +120,7 @@ export class ListTracesResponseBodyData extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The page size.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -208,7 +220,7 @@ export class ListTracesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true
