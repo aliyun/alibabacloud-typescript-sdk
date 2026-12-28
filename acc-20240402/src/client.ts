@@ -329,4 +329,54 @@ export default class Client extends OpenApi {
     return await this.listImageCachesWithOptions(request, runtime);
   }
 
+  /**
+   * Queries available image caches that match the specified conditions.
+   * 
+   * @param request - MatchImageCacheRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns MatchImageCacheResponse
+   */
+  async matchImageCacheWithOptions(request: $_model.MatchImageCacheRequest, runtime: $dara.RuntimeOptions): Promise<$_model.MatchImageCacheResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.image)) {
+      query["Image"] = request.image;
+    }
+
+    if (!$dara.isNull(request.platform)) {
+      query["Platform"] = request.platform;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "MatchImageCache",
+      version: "2024-04-02",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.MatchImageCacheResponse>(await this.callApi(params, req, runtime), new $_model.MatchImageCacheResponse({}));
+  }
+
+  /**
+   * Queries available image caches that match the specified conditions.
+   * 
+   * @param request - MatchImageCacheRequest
+   * @returns MatchImageCacheResponse
+   */
+  async matchImageCache(request: $_model.MatchImageCacheRequest): Promise<$_model.MatchImageCacheResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.matchImageCacheWithOptions(request, runtime);
+  }
+
 }

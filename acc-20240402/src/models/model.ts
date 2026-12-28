@@ -26,3 +26,6 @@ export { GetImageCacheResponse } from './GetImageCacheResponse';
 export { ListImageCachesRequest } from './ListImageCachesRequest';
 export { ListImageCachesResponseBody } from './ListImageCachesResponseBody';
 export { ListImageCachesResponse } from './ListImageCachesResponse';
+export { MatchImageCacheRequest } from './MatchImageCacheRequest';
+export { MatchImageCacheResponseBody } from './MatchImageCacheResponseBody';
+export { MatchImageCacheResponse } from './MatchImageCacheResponse';
