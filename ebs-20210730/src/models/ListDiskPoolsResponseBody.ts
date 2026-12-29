@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDiskPoolsResponseBodyDiskPools extends $dara.Model {
   /**
    * @remarks
-   * The Alibaba Cloud account ID.
+   * The user ID.
    * 
    * @example
    * 1295858888******
@@ -21,7 +21,7 @@ export class ListDiskPoolsResponseBodyDiskPools extends $dara.Model {
   autoResizePolicy?: string;
   /**
    * @remarks
-   * The performance density, which is the throughput provisioned per GiB.
+   * The performance density, which indicates the throughput provisioned per GiB.
    * 
    * @example
    * 0.1
@@ -69,7 +69,7 @@ export class ListDiskPoolsResponseBodyDiskPools extends $dara.Model {
   deviceCreatedSizeGb?: number;
   /**
    * @remarks
-   * Currently unused.
+   * The currently unused capacity.
    * 
    * @example
    * 0
@@ -247,7 +247,7 @@ export class ListDiskPoolsResponseBody extends $dara.Model {
   diskPools?: ListDiskPoolsResponseBodyDiskPools[];
   /**
    * @remarks
-   * The maximum number of results returned for the current request.
+   * The maximum number of results returned for this request.
    * 
    * @example
    * 10
@@ -255,7 +255,7 @@ export class ListDiskPoolsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The query token. The value is the NextToken value returned by the previous API call.
+   * The query token. The value is the NextToken value returned from the previous API call.
    * 
    * @example
    * NextToken

@@ -53,15 +53,15 @@ export class GetDiskPoolResponseBodyDiskPool extends $dara.Model {
   aliUid?: string;
   /**
    * @remarks
-   * The automatic scaling policy.
+   * The automatic expansion policy.
    * 
    * @example
-   * {}
+   * {"enableAutoExpand":true,"enableAutoShrink":false,"expandTargetThreshold":0.1,"expandTriggerFreeThreshold":0.2}
    */
   autoResizePolicy?: string;
   /**
    * @remarks
-   * The performance density, which indicates the throughput delivered per GiB.
+   * The performance density, which is the throughput delivered per GiB.
    * 
    * @example
    * 0.1
@@ -109,9 +109,9 @@ export class GetDiskPoolResponseBodyDiskPool extends $dara.Model {
   deviceCreatedSizeGb?: number;
   /**
    * @remarks
-   * The cloud disk type. Valid values:
+   * The cloud disk category. Valid values:
    * 
-   * - cloud_agentic_disk: Agentic disk.
+   * - cloud_agentic_disk: Agentic Disk.
    * 
    * @example
    * cloud_agentic_disk
@@ -135,7 +135,7 @@ export class GetDiskPoolResponseBodyDiskPool extends $dara.Model {
   diskPoolName?: string;
   /**
    * @remarks
-   * Specifies whether automatic capacity expansion is enabled. Default value: true.
+   * Specifies whether automatic capacity expansion is enabled. Default value: false.
    * 
    * @example
    * true
@@ -143,7 +143,7 @@ export class GetDiskPoolResponseBodyDiskPool extends $dara.Model {
   enableAutoExpand?: boolean;
   /**
    * @remarks
-   * Specifies whether automatic capacity scale-in is enabled for the cluster. Default value: false. This value cannot be modified.
+   * Specifies whether automatic scale-in is enabled for the cluster. Default value: false. This parameter cannot be modified.
    * 
    * @example
    * false
@@ -151,7 +151,7 @@ export class GetDiskPoolResponseBodyDiskPool extends $dara.Model {
   enableAutoShrink?: boolean;
   /**
    * @remarks
-   * The target capacity for automatic expansion, which is calculated by multiplying the total capacity of the disk pool by the expansion step. The expansion step ranges from 10% to 100%. The value is an integer from 10 to 100. Default value: 10.
+   * The automatic expansion capacity is calculated by multiplying the total capacity of the disk pool by the expansion step. Valid values for the expansion step range from 0.1 to 1, which corresponds to 10% to 100%. Default value: 0.1. This field is currently returned in the AutoResizePolicy field and is not returned separately.
    * 
    * @example
    * 20
@@ -159,7 +159,7 @@ export class GetDiskPoolResponseBodyDiskPool extends $dara.Model {
   expandTargetThreshold?: number;
   /**
    * @remarks
-   * The remaining capacity percentage of the disk pool that triggers expansion. When the remaining capacity percentage of the disk pool is less than or equal to this threshold, automatic expansion is triggered. The threshold ranges from 10% to 50%. The value is an integer from 10 to 50. Default value: 20.
+   * The percentage of remaining capacity in the disk pool that triggers expansion. Automatic expansion is triggered when the percentage of remaining capacity in the disk pool is less than or equal to this threshold. Valid values range from 0.1 to 0.5, which corresponds to 10% to 50%. Default value: 0.4. This field is currently returned in the AutoResizePolicy field and is not returned separately.
    * 
    * @example
    * 10
@@ -183,7 +183,7 @@ export class GetDiskPoolResponseBodyDiskPool extends $dara.Model {
   modifyAt?: number;
   /**
    * @remarks
-   * The billing method. Only pay-as-you-go is supported. Default value: POSTPAY.
+   * The billing method. Only pay-as-you-go is currently supported. Default value: POSTPAY. This field is currently not returned.
    * 
    * @example
    * POSTPAY
@@ -191,7 +191,7 @@ export class GetDiskPoolResponseBodyDiskPool extends $dara.Model {
   paymentType?: string;
   /**
    * @remarks
-   * The region.
+   * The region ID.
    * 
    * @example
    * cn-hangzhou
@@ -233,7 +233,7 @@ export class GetDiskPoolResponseBodyDiskPool extends $dara.Model {
   type?: string;
   /**
    * @remarks
-   * The timestamp of the last type change.
+   * The timestamp of the type change.
    * 
    * @example
    * 1797584227
@@ -241,7 +241,7 @@ export class GetDiskPoolResponseBodyDiskPool extends $dara.Model {
   typeChangedAt?: number;
   /**
    * @remarks
-   * The zone.
+   * The zone ID.
    * 
    * @example
    * cn-hangzhou-k

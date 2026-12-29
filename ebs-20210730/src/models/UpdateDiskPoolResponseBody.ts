@@ -13,7 +13,7 @@ export class UpdateDiskPoolResponseBody extends $dara.Model {
   orderId?: number;
   /**
    * @remarks
-   * The request ID. This ID is returned regardless of whether the API call is successful.
+   * The request ID. A request ID is returned regardless of whether the API call is successful.
    * 
    * @example
    * C123F94F-4E38-19AE-942A-A8D6F44F****

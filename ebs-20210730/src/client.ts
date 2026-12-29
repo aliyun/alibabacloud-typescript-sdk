@@ -2821,7 +2821,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a disk pool.
+   * Retrieves the information of a disk pool.
    * 
    * @param request - GetDiskPoolRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2862,7 +2862,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a disk pool.
+   * Retrieves the information of a disk pool.
    * 
    * @param request - GetDiskPoolRequest
    * @returns GetDiskPoolResponse
@@ -2929,7 +2929,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of DiskPool instances.
+   * Queries a list of DiskPool instances.
    * 
    * @param request - ListDiskPoolsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2998,7 +2998,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of DiskPool instances.
+   * Queries a list of DiskPool instances.
    * 
    * @param request - ListDiskPoolsRequest
    * @returns ListDiskPoolsResponse
@@ -3342,6 +3342,74 @@ export default class Client extends OpenApi {
   async modifyDedicatedBlockStorageClusterAttribute(request: $_model.ModifyDedicatedBlockStorageClusterAttributeRequest): Promise<$_model.ModifyDedicatedBlockStorageClusterAttributeResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyDedicatedBlockStorageClusterAttributeWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the configuration of a disk pool.
+   * 
+   * @param request - ModifyDiskPoolAttributeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyDiskPoolAttributeResponse
+   */
+  async modifyDiskPoolAttributeWithOptions(request: $_model.ModifyDiskPoolAttributeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyDiskPoolAttributeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.diskPoolId)) {
+      body["DiskPoolId"] = request.diskPoolId;
+    }
+
+    if (!$dara.isNull(request.diskPoolName)) {
+      body["DiskPoolName"] = request.diskPoolName;
+    }
+
+    if (!$dara.isNull(request.enableAutoExpand)) {
+      body["EnableAutoExpand"] = request.enableAutoExpand;
+    }
+
+    if (!$dara.isNull(request.expandTargetThreshold)) {
+      body["ExpandTargetThreshold"] = request.expandTargetThreshold;
+    }
+
+    if (!$dara.isNull(request.expandTriggerFreeThreshold)) {
+      body["ExpandTriggerFreeThreshold"] = request.expandTriggerFreeThreshold;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      body["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyDiskPoolAttribute",
+      version: "2021-07-30",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyDiskPoolAttributeResponse>(await this.callApi(params, req, runtime), new $_model.ModifyDiskPoolAttributeResponse({}));
+  }
+
+  /**
+   * Modifies the configuration of a disk pool.
+   * 
+   * @param request - ModifyDiskPoolAttributeRequest
+   * @returns ModifyDiskPoolAttributeResponse
+   */
+  async modifyDiskPoolAttribute(request: $_model.ModifyDiskPoolAttributeRequest): Promise<$_model.ModifyDiskPoolAttributeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyDiskPoolAttributeWithOptions(request, runtime);
   }
 
   /**

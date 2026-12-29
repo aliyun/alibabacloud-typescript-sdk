@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDiskPoolResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the disk pool.
+   * The ID of the disk pool instance.
    * 
    * @example
    * dp-xdsssafsda
@@ -21,7 +21,7 @@ export class CreateDiskPoolResponseBody extends $dara.Model {
   orderId?: number;
   /**
    * @remarks
-   * The request ID. This ID is returned regardless of whether the API call is successful.
+   * The request ID. This parameter is returned regardless of whether the call is successful.
    * 
    * @example
    * 17EE62D8-064E-5404-8B0D-72122478****
