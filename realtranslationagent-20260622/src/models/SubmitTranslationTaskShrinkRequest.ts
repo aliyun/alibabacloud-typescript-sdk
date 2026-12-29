@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitTranslationTaskShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.
+   * The API key that represents the identity of member accounts. You can obtain the API key from the Machine Translation console.
    * 
    * @example
    * sk-0123456789ab****0123456789abcdef
@@ -13,8 +13,8 @@ export class SubmitTranslationTaskShrinkRequest extends $dara.Model {
   APIKey?: string;
   /**
    * @remarks
-   * The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.
-   * - Specify either this parameter or TaskId.
+   * The ID of a previously submitted translation task. Pass this parameter when you resubmit a translation task.
+   * - You must specify either this parameter or TaskId.
    * 
    * @example
    * f9c35b0453b
@@ -47,13 +47,17 @@ export class SubmitTranslationTaskShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The translation task ID.
-   * - The task ID obtained from UploadTranslationFile.
-   * - Specify either this parameter or BaseTaskId.
+   * - The task ID obtained from the UploadTranslationFile operation.
+   * - You must specify either this parameter or BaseTaskId.
    * 
    * @example
    * f9c35b0453b
    */
   taskId?: string;
+  /**
+   * @remarks
+   * Specifies whether to use the new commercial billing. If you set this parameter to true, members without bound seats are allowed to submit translations, and billing occurs when the download link for the translated text is obtained for the first time. If you set this parameter to false or do not pass this parameter, the legacy billing method is used.
+   */
   useNewCommercialFlow?: boolean;
   static names(): { [key: string]: string } {
     return {

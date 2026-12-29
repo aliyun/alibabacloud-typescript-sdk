@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTranslationTasksRequest extends $dara.Model {
   /**
    * @remarks
-   * The API key that identifies the identity of member accounts. You can obtain it from the RuiYiBao console.
+   * The API key that serves as the identity for member accounts. You can obtain the API key from the Ruiyibao console.
    * 
    * @example
    * sk-1***s
@@ -13,8 +13,7 @@ export class ListTranslationTasksRequest extends $dara.Model {
   APIKey?: string;
   /**
    * @remarks
-   * The end time of the task.
-   * - Format: YYYY-MM-dd HH:mm:ss.
+   * The end time of the task. Format: YYYY-MM-dd HH:mm:ss.
    * 
    * @example
    * 2026-06-27 00:00:00
@@ -22,7 +21,7 @@ export class ListTranslationTasksRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The maximum number of results to return per request when using the NextToken-based pagination.
+   * The maximum number of results to return per query when you use the NextToken parameter for pagination.
    * 
    * Valid values: 1 to 100.
    * 
@@ -58,8 +57,7 @@ export class ListTranslationTasksRequest extends $dara.Model {
   sourceLanguage?: string;
   /**
    * @remarks
-   * The start time of the task.
-   * - Format: YYYY-MM-dd HH:mm:ss.
+   * The start time of the task. Format: YYYY-MM-dd HH:mm:ss.
    * 
    * @example
    * 2026-06-26 00:00:00
@@ -67,13 +65,13 @@ export class ListTranslationTasksRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The task status. Valid values:
-   * - CANCELLED: Cancelled.
-   * - COMPLETED: Completed.
-   * - FAILED: Failed.
-   * - PROCESSING: Processing.
-   * - PENDING: Pending.
-   * - ANALYZED: Analyzed.
+   * The status of the task. Valid values:
+   * - CANCELLED: The task is canceled.
+   * - COMPLETED: The task is completed.
+   * - FAILED: The task failed.
+   * - PROCESSING: The task is being processed.
+   * - PENDING: The task is pending.
+   * - ANALYZED: The task is analyzed.
    * 
    * @example
    * PROCESSING
@@ -89,12 +87,19 @@ export class ListTranslationTasksRequest extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * The translation task ID, which is the TaskId obtained from UploadTranslationFile.
+   * The ID of the translation task, which is obtained from the TaskId returned by UploadTranslationFile.
    * 
    * @example
    * f9c35b0453b
    */
   taskId?: string;
+  /**
+   * @remarks
+   * Specifies whether to use the new commercial flow. If you set this parameter to true, the seat tier of the current member and the concurrent usage of each task type are returned. If you set this parameter to false or leave it empty, the original list query is used.
+   * 
+   * @example
+   * true
+   */
   useNewCommercialFlow?: boolean;
   static names(): { [key: string]: string } {
     return {

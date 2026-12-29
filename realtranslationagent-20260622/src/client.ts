@@ -325,7 +325,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries translation tasks by paging.
+   * Performs a paging query of translation tasks.
    * 
    * @param request - ListTranslationTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -396,7 +396,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries translation tasks by paging.
+   * Performs a paging query of translation tasks.
    * 
    * @param request - ListTranslationTasksRequest
    * @returns ListTranslationTasksResponse
@@ -407,18 +407,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.
+   * Submits a translation task. You can pass TaskId to submit a new translation task, or pass BaseTaskId to resubmit a historical task for translation. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.
    * 
    * @remarks
    * *Billing**
-   * This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call `UploadTranslationFile`, you can check the `CreditsAvailable` field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the `CreditBreakdown` field.
+   * This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call `UploadTranslationFile`, you can check the `CreditsAvailable` field in the response to confirm whether the current balance meets the requirements of the translation task. For billing details, refer to the `CreditBreakdown` field.
    * **Task submission**
-   * - To submit a new translation task, specify the `TaskId` returned by the `UploadTranslationFile` operation.
-   * - To resubmit a historical task, specify the ID of a previously submitted translation task, which is `BaseTaskId`.
-   * - You must specify either `TaskId` or `BaseTaskId`, but not both.
+   * - To submit a new translation task, pass the `TaskId` returned by the `UploadTranslationFile` operation.
+   * - To resubmit a historical task for translation, pass the ID of a previously submitted translation task, which is `BaseTaskId`.
+   * - You must pass either `TaskId` or `BaseTaskId`. You cannot pass both at the same time.
    * **Precautions**
-   * - The `Style` parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.
-   * - For a new task, you can obtain the list of available fonts from the `Fonts` field in the response of `UploadTranslationFile`. For a resubmitted historical task, you can obtain the list of available fonts by calling the `GetTranslationTask` operation.
+   * - The `Style` parameter takes effect only when the file to be translated is a PPT file. This parameter does not take effect for files in other formats.
+   * - For a new task, you can obtain the list of available fonts from the `Fonts` field in the response of `UploadTranslationFile`. For a historical task that is resubmitted for translation, you can obtain the list of available fonts by calling the `GetTranslationTask` operation.
    * 
    * @param tmpReq - SubmitTranslationTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -481,18 +481,18 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits a translation task. You can submit a new translation task by specifying TaskId, or resubmit a historical task by specifying BaseTaskId. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.
+   * Submits a translation task. You can pass TaskId to submit a new translation task, or pass BaseTaskId to resubmit a historical task for translation. After a successful submission, the translation task ID and the current task status are returned. You can use the task ID to call subsequent operations to query the translation progress and results.
    * 
    * @remarks
    * *Billing**
-   * This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call `UploadTranslationFile`, you can check the `CreditsAvailable` field in the response to confirm whether the current balance meets the requirements of the translation task. For specific billing details, refer to the `CreditBreakdown` field.
+   * This operation consumes credits. Before you submit a translation task, make sure that your account has a sufficient credit balance. After you call `UploadTranslationFile`, you can check the `CreditsAvailable` field in the response to confirm whether the current balance meets the requirements of the translation task. For billing details, refer to the `CreditBreakdown` field.
    * **Task submission**
-   * - To submit a new translation task, specify the `TaskId` returned by the `UploadTranslationFile` operation.
-   * - To resubmit a historical task, specify the ID of a previously submitted translation task, which is `BaseTaskId`.
-   * - You must specify either `TaskId` or `BaseTaskId`, but not both.
+   * - To submit a new translation task, pass the `TaskId` returned by the `UploadTranslationFile` operation.
+   * - To resubmit a historical task for translation, pass the ID of a previously submitted translation task, which is `BaseTaskId`.
+   * - You must pass either `TaskId` or `BaseTaskId`. You cannot pass both at the same time.
    * **Precautions**
-   * - The `Style` parameter takes effect only when the file to be translated is a PPT file. Specifying this parameter for files in other formats has no effect.
-   * - For a new task, you can obtain the list of available fonts from the `Fonts` field in the response of `UploadTranslationFile`. For a resubmitted historical task, you can obtain the list of available fonts by calling the `GetTranslationTask` operation.
+   * - The `Style` parameter takes effect only when the file to be translated is a PPT file. This parameter does not take effect for files in other formats.
+   * - For a new task, you can obtain the list of available fonts from the `Fonts` field in the response of `UploadTranslationFile`. For a historical task that is resubmitted for translation, you can obtain the list of available fonts by calling the `GetTranslationTask` operation.
    * 
    * @param request - SubmitTranslationTaskRequest
    * @returns SubmitTranslationTaskResponse

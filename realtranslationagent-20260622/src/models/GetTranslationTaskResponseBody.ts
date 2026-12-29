@@ -2,6 +2,98 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetTranslationTaskResponseBodyDataConfigVideoOutput extends $dara.Model {
+  /**
+   * @remarks
+   * The number of custom subtitle cues. This parameter is returned only when custom subtitles are enabled.
+   * 
+   * @example
+   * 20
+   */
+  customSubtitleCueCount?: number;
+  /**
+   * @remarks
+   * Specifies whether custom subtitles are used.
+   */
+  customSubtitleEnabled?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to generate dubbing in the target language.
+   */
+  dubbingEnabled?: boolean;
+  /**
+   * @remarks
+   * Specifies whether lip sync is enabled for the current task.
+   */
+  lipSyncEnabled?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to erase the original subtitles in the video.
+   */
+  sourceSubtitleErased?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to display only the translated text or bilingual subtitles.
+   * 
+   * @example
+   * TARGET
+   */
+  subtitleContent?: string;
+  /**
+   * @remarks
+   * Specifies whether to display subtitles on the screen.
+   */
+  subtitleEnabled?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to deliver additional SRT and ASS subtitle files.
+   */
+  subtitleFileEnabled?: boolean;
+  /**
+   * @remarks
+   * The position of the subtitles.
+   * 
+   * @example
+   * BOTTOM
+   */
+  subtitlePosition?: string;
+  static names(): { [key: string]: string } {
+    return {
+      customSubtitleCueCount: 'CustomSubtitleCueCount',
+      customSubtitleEnabled: 'CustomSubtitleEnabled',
+      dubbingEnabled: 'DubbingEnabled',
+      lipSyncEnabled: 'LipSyncEnabled',
+      sourceSubtitleErased: 'SourceSubtitleErased',
+      subtitleContent: 'SubtitleContent',
+      subtitleEnabled: 'SubtitleEnabled',
+      subtitleFileEnabled: 'SubtitleFileEnabled',
+      subtitlePosition: 'SubtitlePosition',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      customSubtitleCueCount: 'number',
+      customSubtitleEnabled: 'boolean',
+      dubbingEnabled: 'boolean',
+      lipSyncEnabled: 'boolean',
+      sourceSubtitleErased: 'boolean',
+      subtitleContent: 'string',
+      subtitleEnabled: 'boolean',
+      subtitleFileEnabled: 'boolean',
+      subtitlePosition: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetTranslationTaskResponseBodyDataConfig extends $dara.Model {
   /**
    * @remarks
@@ -22,9 +114,9 @@ export class GetTranslationTaskResponseBodyDataConfig extends $dara.Model {
   sourceLanguage?: string;
   /**
    * @remarks
-   * The translation style. This setting takes effect only when the translated file is a PPT file. Valid values:
-   * - normal: Standard. Complete original information is preserved.
-   * - minimal: Minimalist. Information is more concise and the layout is more visually appealing.
+   * The translation style. This parameter takes effect only when the translated file is a PPT file. Valid values:
+   * - normal: Standard. The original information is fully preserved.
+   * - minimal: Concise. The information is more concise and the layout is more visually appealing.
    * 
    * @example
    * minimal
@@ -47,6 +139,11 @@ export class GetTranslationTaskResponseBodyDataConfig extends $dara.Model {
    * common
    */
   template?: string;
+  /**
+   * @remarks
+   * The video subtitle and dubbing options. This parameter takes effect only for video tasks.
+   */
+  videoOutput?: GetTranslationTaskResponseBodyDataConfigVideoOutput;
   static names(): { [key: string]: string } {
     return {
       securityLevel: 'SecurityLevel',
@@ -54,6 +151,7 @@ export class GetTranslationTaskResponseBodyDataConfig extends $dara.Model {
       style: 'Style',
       targetLanguage: 'TargetLanguage',
       template: 'Template',
+      videoOutput: 'VideoOutput',
     };
   }
 
@@ -64,10 +162,14 @@ export class GetTranslationTaskResponseBodyDataConfig extends $dara.Model {
       style: 'string',
       targetLanguage: 'string',
       template: 'string',
+      videoOutput: GetTranslationTaskResponseBodyDataConfigVideoOutput,
     };
   }
 
   validate() {
+    if(this.videoOutput && typeof (this.videoOutput as any).validate === 'function') {
+      (this.videoOutput as any).validate();
+    }
     super.validate();
   }
 
@@ -82,7 +184,7 @@ export class GetTranslationTaskResponseBodyDataExtractedTerms extends $dara.Mode
    * The source term.
    * 
    * @example
-   * puppy
+   * Puppy
    */
   sourceTerm?: string;
   /**
@@ -119,7 +221,7 @@ export class GetTranslationTaskResponseBodyDataExtractedTerms extends $dara.Mode
 export class GetTranslationTaskResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The request ID of the agent platform for document body translation. This field is empty if the ID is not obtained. This ID is different from the RequestId of the current query.
+   * The request ID of the agent platform for document body translation. This value is empty if not obtained. It is different from the RequestId of the current query.
    * 
    * @example
    * mq-408cc8807278e81cdfab3940af825d03ecc33aa2d9d35d95f57bac406587
@@ -127,7 +229,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   agentRequestId?: string;
   /**
    * @remarks
-   * The session ID of the agent used for document body translation. This field is empty if the ID is not obtained.
+   * The session ID of the agent used for document body translation. This value is empty if not obtained.
    * 
    * @example
    * word-62199-1797410206185
@@ -135,7 +237,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   agentSessionId?: string;
   /**
    * @remarks
-   * The trace ID of the agent platform for document body translation. This field is empty if the ID is not obtained.
+   * The trace ID of the agent platform for document body translation. This value is empty if not obtained.
    * 
    * @example
    * cc8e9885-a08c-393a-b9cf-eea9a37a0f74
@@ -143,7 +245,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   agentTraceId?: string;
   /**
    * @remarks
-   * The ID of the original translation task. This field is returned when a translation task is resubmitted.
+   * The ID of the previously submitted translation task. This parameter is passed when a translation task is resubmitted.
    * 
    * @example
    * f9c35b0453b
@@ -156,7 +258,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   config?: GetTranslationTaskResponseBodyDataConfig;
   /**
    * @remarks
-   * The number of credits consumed by the task.
+   * The number of credits consumed by the current task.
    * 
    * @example
    * 2.5510
@@ -164,16 +266,20 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   costCredits?: number;
   /**
    * @remarks
-   * The time consumed, in milliseconds.
+   * The time consumed in milliseconds.
    * 
    * @example
    * 43
    */
   costTime?: number;
+  /**
+   * @remarks
+   * Specifies whether the credits for the task have been confirmed and deducted.
+   */
   creditsDeducted?: boolean;
   /**
    * @remarks
-   * The error message returned when the task fails.
+   * The error message when the task fails.
    * 
    * @example
    * error
@@ -189,7 +295,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   estimatedCostCredits?: number;
   /**
    * @remarks
-   * The estimated translation time, in **seconds**.
+   * The estimated translation time in **seconds**.
    * 
    * @example
    * 40000
@@ -197,9 +303,17 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   estimatedTime?: number;
   /**
    * @remarks
-   * The terms used in the task.
+   * The terms used in the current task.
    */
   extractedTerms?: GetTranslationTaskResponseBodyDataExtractedTerms[];
+  /**
+   * @remarks
+   * The failure code. This parameter has a value only when the task is blocked due to no human voice detected. The value is VIDEO_NO_SPEECH.
+   * 
+   * @example
+   * VIDEO_NO_SPEECH
+   */
+  failureCode?: string;
   /**
    * @remarks
    * The parsed file format.
@@ -210,7 +324,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   fileFormat?: string;
   /**
    * @remarks
-   * The name of the file.
+   * The file name.
    * 
    * @example
    * translated_a_file.pptx
@@ -218,7 +332,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The time when the task was completed. The value is a 13-digit timestamp.
+   * The task completion time. The value is a 13-digit timestamp.
    * 
    * @example
    * 1774147442
@@ -226,7 +340,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   finishedAt?: string;
   /**
    * @remarks
-   * The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently, the supported languages are English, French, Indonesian, and Japanese.
+   * The languages that support font modification and their corresponding font lists. The key of the map indicates the language. Currently supported languages include English, French, Indonesian, and Japanese.
    * 
    * @example
    * {
@@ -258,10 +372,14 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
    * }
    */
   fonts?: { [key: string]: string[] };
+  /**
+   * @remarks
+   * Specifies whether a full preview of the translated text is allowed. In scenarios such as free retranslation, a full preview is allowed even if no fees have been deducted.
+   */
   fullPreviewAllowed?: boolean;
   /**
    * @remarks
-   * The ID of the organization to which the task belongs.
+   * The ID of the organization.
    * 
    * @example
    * org_e5b74*****9c94209
@@ -269,7 +387,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   orgId?: string;
   /**
    * @remarks
-   * The URL of the source file.
+   * The source file URL.
    * 
    * @example
    * translated_a_file.pptx
@@ -285,7 +403,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   pageCount?: number;
   /**
    * @remarks
-   * The progress of the task, represented as a percentage.
+   * The progress percentage.
    * 
    * @example
    * 90
@@ -293,7 +411,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   progress?: number;
   /**
    * @remarks
-   * The status of the task.
+   * The task status.
    * 
    * @example
    * PROCESSING
@@ -309,7 +427,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The type of the task. Valid values:
+   * The task type. Valid values:
    * - DOCUMENT: Document.
    * 
    * @example
@@ -326,7 +444,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
   wordCount?: number;
   /**
    * @remarks
-   * The ID of the workspace to which the task belongs.
+   * The ID of the workspace.
    * 
    * @example
    * c2b898f******c985c
@@ -346,6 +464,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
       estimatedCostCredits: 'EstimatedCostCredits',
       estimatedTime: 'EstimatedTime',
       extractedTerms: 'ExtractedTerms',
+      failureCode: 'FailureCode',
       fileFormat: 'FileFormat',
       fileName: 'FileName',
       finishedAt: 'FinishedAt',
@@ -377,6 +496,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
       estimatedCostCredits: 'number',
       estimatedTime: 'number',
       extractedTerms: { 'type': 'array', 'itemType': GetTranslationTaskResponseBodyDataExtractedTerms },
+      failureCode: 'string',
       fileFormat: 'string',
       fileName: 'string',
       finishedAt: 'string',
@@ -415,7 +535,7 @@ export class GetTranslationTaskResponseBodyData extends $dara.Model {
 export class GetTranslationTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code.
+   * The response code.
    * 
    * @example
    * success
@@ -428,7 +548,7 @@ export class GetTranslationTaskResponseBody extends $dara.Model {
   data?: GetTranslationTaskResponseBodyData;
   /**
    * @remarks
-   * The return message.
+   * The response message.
    * 
    * @example
    * successful

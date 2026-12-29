@@ -2,11 +2,100 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class SubmitTranslationTaskRequestConfigVideoOutput extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to use custom subtitles.
+   */
+  customSubtitleEnabled?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to generate dubbing for the translated text.
+   */
+  dubbingEnabled?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to enable lip sync.
+   */
+  lipSyncEnabled?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to erase the subtitles in the original video.
+   */
+  sourceSubtitleErased?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to display only the translated text or bilingual subtitles.
+   * 
+   * @example
+   * TARGET
+   */
+  subtitleContent?: string;
+  /**
+   * @remarks
+   * Specifies whether to display subtitles on the screen.
+   */
+  subtitleEnabled?: boolean;
+  /**
+   * @remarks
+   * Specifies whether to deliver additional SRT and ASS subtitle files.
+   */
+  subtitleFileEnabled?: boolean;
+  /**
+   * @remarks
+   * The position of the subtitles.
+   * 
+   * @example
+   * BOTTOM
+   */
+  subtitlePosition?: string;
+  static names(): { [key: string]: string } {
+    return {
+      customSubtitleEnabled: 'CustomSubtitleEnabled',
+      dubbingEnabled: 'DubbingEnabled',
+      lipSyncEnabled: 'LipSyncEnabled',
+      sourceSubtitleErased: 'SourceSubtitleErased',
+      subtitleContent: 'SubtitleContent',
+      subtitleEnabled: 'SubtitleEnabled',
+      subtitleFileEnabled: 'SubtitleFileEnabled',
+      subtitlePosition: 'SubtitlePosition',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      customSubtitleEnabled: 'boolean',
+      dubbingEnabled: 'boolean',
+      lipSyncEnabled: 'boolean',
+      sourceSubtitleErased: 'boolean',
+      subtitleContent: 'string',
+      subtitleEnabled: 'boolean',
+      subtitleFileEnabled: 'boolean',
+      subtitlePosition: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class SubmitTranslationTaskRequestConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The agent ID explicitly passed to the Agent Console platform.
+   * 
+   * @example
+   * app-11111111
+   */
   agent?: string;
   /**
    * @remarks
-   * The agent ID of the Agent Console platform.
+   * The agent ID explicitly passed to the Agent Console platform.
    * 
    * @example
    * app-11111111
@@ -15,8 +104,8 @@ export class SubmitTranslationTaskRequestConfig extends $dara.Model {
   /**
    * @remarks
    * The font.
-   * - For a new task, obtain the font from UploadTranslationFile.
-   * - For a resubmitted historical task, obtain the font from GetTranslationTask.
+   * - For a new task, obtain the font from the UploadTranslationFile operation.
+   * - For a historical task that is resubmitted for translation, obtain the font from the GetTranslationTask operation.
    * 
    * @example
    * Arial
@@ -50,6 +139,11 @@ export class SubmitTranslationTaskRequestConfig extends $dara.Model {
    * en
    */
   targetLanguage?: string;
+  /**
+   * @remarks
+   * The video subtitle and dubbing options. This parameter takes effect only for video tasks.
+   */
+  videoOutput?: SubmitTranslationTaskRequestConfigVideoOutput;
   static names(): { [key: string]: string } {
     return {
       agent: 'Agent',
@@ -58,6 +152,7 @@ export class SubmitTranslationTaskRequestConfig extends $dara.Model {
       sourceLanguage: 'SourceLanguage',
       style: 'Style',
       targetLanguage: 'TargetLanguage',
+      videoOutput: 'VideoOutput',
     };
   }
 
@@ -69,10 +164,14 @@ export class SubmitTranslationTaskRequestConfig extends $dara.Model {
       sourceLanguage: 'string',
       style: 'string',
       targetLanguage: 'string',
+      videoOutput: SubmitTranslationTaskRequestConfigVideoOutput,
     };
   }
 
   validate() {
+    if(this.videoOutput && typeof (this.videoOutput as any).validate === 'function') {
+      (this.videoOutput as any).validate();
+    }
     super.validate();
   }
 
@@ -124,7 +223,7 @@ export class SubmitTranslationTaskRequestCustomTerms extends $dara.Model {
 export class SubmitTranslationTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The API key for the identity of member accounts. You can obtain the API key from the Ruiyibao console.
+   * The API key that represents the identity of member accounts. You can obtain the API key from the Machine Translation console.
    * 
    * @example
    * sk-0123456789ab****0123456789abcdef
@@ -132,8 +231,8 @@ export class SubmitTranslationTaskRequest extends $dara.Model {
   APIKey?: string;
   /**
    * @remarks
-   * The ID of a previously submitted translation task. Specify this parameter when you resubmit a translation task.
-   * - Specify either this parameter or TaskId.
+   * The ID of a previously submitted translation task. Pass this parameter when you resubmit a translation task.
+   * - You must specify either this parameter or TaskId.
    * 
    * @example
    * f9c35b0453b
@@ -166,13 +265,17 @@ export class SubmitTranslationTaskRequest extends $dara.Model {
   /**
    * @remarks
    * The translation task ID.
-   * - The task ID obtained from UploadTranslationFile.
-   * - Specify either this parameter or BaseTaskId.
+   * - The task ID obtained from the UploadTranslationFile operation.
+   * - You must specify either this parameter or BaseTaskId.
    * 
    * @example
    * f9c35b0453b
    */
   taskId?: string;
+  /**
+   * @remarks
+   * Specifies whether to use the new commercial billing. If you set this parameter to true, members without bound seats are allowed to submit translations, and billing occurs when the download link for the translated text is obtained for the first time. If you set this parameter to false or do not pass this parameter, the legacy billing method is used.
+   */
   useNewCommercialFlow?: boolean;
   static names(): { [key: string]: string } {
     return {

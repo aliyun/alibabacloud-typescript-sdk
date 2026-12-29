@@ -4,16 +4,25 @@ import * as $dara from '@darabonba/typescript';
 
 export class ListTranslationTasksResponseBodyDataConcurrencyCategories extends $dara.Model {
   /**
+   * @remarks
+   * The concurrency limit for the current member in this category.
+   * 
    * @example
    * 1
    */
   limit?: number;
   /**
+   * @remarks
+   * The number of tasks being processed in this category. Each simultaneous interpretation session is counted as one task.
+   * 
    * @example
    * 1
    */
   processingTaskCount?: number;
   /**
+   * @remarks
+   * The task category. Valid values: OFFICE, PDF_IMAGE, VIDEO, and REALTIME.
+   * 
    * @example
    * OFFICE
    */
@@ -44,8 +53,18 @@ export class ListTranslationTasksResponseBodyDataConcurrencyCategories extends $
 }
 
 export class ListTranslationTasksResponseBodyDataConcurrency extends $dara.Model {
+  /**
+   * @remarks
+   * The concurrency limit and actual usage of translation tasks in each category for the current member.
+   * 
+   * @example
+   * [{"Type":"OFFICE","Limit":1,"ProcessingTaskCount":1},{"Type":"PDF_IMAGE","Limit":1,"ProcessingTaskCount":0},{"Type":"VIDEO","Limit":1,"ProcessingTaskCount":0},{"Type":"REALTIME","Limit":1,"ProcessingTaskCount":0}]
+   */
   categories?: ListTranslationTasksResponseBodyDataConcurrencyCategories[];
   /**
+   * @remarks
+   * The seat tier. Valid values: FREE, PRO, and MAX.
+   * 
    * @example
    * FREE
    */
@@ -79,7 +98,7 @@ export class ListTranslationTasksResponseBodyDataConcurrency extends $dara.Model
 export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   /**
    * @remarks
-   * The task completion time, in 13-digit timestamp format.
+   * The time when the task was completed. The value is a 13-digit timestamp.
    * 
    * @example
    * 1782459562000
@@ -87,7 +106,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   completeTime?: string;
   /**
    * @remarks
-   * The credits consumed by this task.
+   * The number of credits consumed by the task.
    * 
    * @example
    * 81.2992
@@ -95,7 +114,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   costCredits?: number;
   /**
    * @remarks
-   * The time consumed, in milliseconds.
+   * The time consumed by the task, in milliseconds.
    * 
    * @example
    * 196
@@ -103,7 +122,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   costTime?: number;
   /**
    * @remarks
-   * The creator ID.
+   * The ID of the creator.
    * 
    * @example
    * acc_93****c936
@@ -111,7 +130,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * The creator name.
+   * The name of the creator.
    * 
    * @example
    * tes_account@test.com
@@ -119,12 +138,20 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   creatorName?: string;
   /**
    * @remarks
-   * The error message when the task fails.
+   * The error message returned when the task fails.
    * 
    * @example
    * device offline
    */
   errorMessage?: string;
+  /**
+   * @remarks
+   * The failure code. This parameter has a value only when the task is blocked because no human voice is detected. Valid value: VIDEO_NO_SPEECH.
+   * 
+   * @example
+   * VIDEO_NO_SPEECH
+   */
+  failureCode?: string;
   /**
    * @remarks
    * The parsed file format.
@@ -135,7 +162,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   fileFormat?: string;
   /**
    * @remarks
-   * The file name.
+   * The name of the file.
    * 
    * @example
    * translated_a_file.pptx
@@ -143,7 +170,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The task creation time, in 13-digit timestamp format.
+   * The time when the task was created. The value is a 13-digit timestamp.
    * 
    * @example
    * 1782459562000
@@ -151,7 +178,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   gmtCreate?: string;
   /**
    * @remarks
-   * The organization ID.
+   * The ID of the organization.
    * 
    * @example
    * org_c6******cdc2ce7
@@ -159,7 +186,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   orgId?: string;
   /**
    * @remarks
-   * The source file address.
+   * The address of the source file.
    * 
    * @example
    * translated_a_file.pptx
@@ -175,7 +202,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   pageCount?: number;
   /**
    * @remarks
-   * The task progress.
+   * The progress of the task.
    * 
    * @example
    * 61
@@ -191,7 +218,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   sourceLanguage?: string;
   /**
    * @remarks
-   * The task start time, in 13-digit timestamp format.
+   * The start time of the task. The value is a 13-digit timestamp.
    * 
    * @example
    * 1782459562000
@@ -199,13 +226,13 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The task status. Valid values:
-   * - CANCELLED: Cancelled.
-   * - COMPLETED: Completed.
-   * - FAILED: Failed.
-   * - PROCESSING: Processing.
-   * - PENDING: Pending.
-   * - ANALYZED: Analyzed.
+   * The status of the task. Valid values:
+   * - CANCELLED: The task is canceled.
+   * - COMPLETED: The task is completed.
+   * - FAILED: The task failed.
+   * - PROCESSING: The task is being processed.
+   * - PENDING: The task is pending.
+   * - ANALYZED: The task is analyzed.
    * 
    * @example
    * CANCELLED
@@ -221,7 +248,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   targetLanguage?: string;
   /**
    * @remarks
-   * The translation task ID.
+   * The ID of the translation task.
    * 
    * @example
    * f9c35b0453b
@@ -229,9 +256,9 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The task type. Valid values:
+   * The type of the task. Valid values:
    * 
-   * - DOCUMENT: document type.
+   * - DOCUMENT: Document.
    * 
    * @example
    * DOCUMENT
@@ -256,7 +283,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
   wordCount?: number;
   /**
    * @remarks
-   * The workspace ID.
+   * The ID of the workspace.
    * 
    * @example
    * 6458351*****0cc5
@@ -270,6 +297,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
       creator: 'Creator',
       creatorName: 'CreatorName',
       errorMessage: 'ErrorMessage',
+      failureCode: 'FailureCode',
       fileFormat: 'FileFormat',
       fileName: 'FileName',
       gmtCreate: 'GmtCreate',
@@ -297,6 +325,7 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
       creator: 'string',
       creatorName: 'string',
       errorMessage: 'string',
+      failureCode: 'string',
       fileFormat: 'string',
       fileName: 'string',
       gmtCreate: 'string',
@@ -326,6 +355,13 @@ export class ListTranslationTasksResponseBodyDataList extends $dara.Model {
 }
 
 export class ListTranslationTasksResponseBodyData extends $dara.Model {
+  /**
+   * @remarks
+   * The concurrent usage of the current member. This parameter is returned only when UseNewCommercialFlow is set to true.
+   * 
+   * @example
+   * {"SeatTier":"FREE","Categories":[{"Type":"OFFICE","Limit":1,"ProcessingTaskCount":1}]}
+   */
   concurrency?: ListTranslationTasksResponseBodyDataConcurrency;
   /**
    * @remarks
@@ -334,7 +370,7 @@ export class ListTranslationTasksResponseBodyData extends $dara.Model {
   list?: ListTranslationTasksResponseBodyDataList[];
   /**
    * @remarks
-   * The maximum number of results returned per request when using the NextToken-based pagination.
+   * The maximum number of results to return per query when you use the NextToken parameter for pagination.
    * 
    * @example
    * 20
@@ -342,9 +378,9 @@ export class ListTranslationTasksResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * Indicates whether a token exists for the next query. Valid values:
-   * - If **NextToken** is empty, no next query exists.
-   * - If **NextToken** has a value, the value is the token for the next query.
+   * The token for the next query. Valid values:
+   * - If **NextToken** is empty, no next query is available.
+   * - If **NextToken** returns a value, the value is the token for the next query.
    * 
    * @example
    * AAAAAVpfrV4aVmra0dxbtRB74lmSGzegoejeIqxIET/WdX50
@@ -396,7 +432,7 @@ export class ListTranslationTasksResponseBodyData extends $dara.Model {
 export class ListTranslationTasksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The return code.
+   * The response code.
    * 
    * @example
    * success
@@ -409,7 +445,7 @@ export class ListTranslationTasksResponseBody extends $dara.Model {
   data?: ListTranslationTasksResponseBodyData;
   /**
    * @remarks
-   * The return message.
+   * The response message.
    * 
    * @example
    * success
@@ -425,7 +461,7 @@ export class ListTranslationTasksResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

@@ -1,6 +1,7 @@
 export { CancelTranslationTaskResponseBodyData } from './CancelTranslationTaskResponseBody';
 export { GetOriginalFileUrlResponseBodyData } from './GetOriginalFileUrlResponseBody';
 export { GetTranslatedFileUrlResponseBodyData } from './GetTranslatedFileUrlResponseBody';
+export { GetTranslationTaskResponseBodyDataConfigVideoOutput } from './GetTranslationTaskResponseBody';
 export { GetTranslationTaskResponseBodyDataConfig } from './GetTranslationTaskResponseBody';
 export { GetTranslationTaskResponseBodyDataExtractedTerms } from './GetTranslationTaskResponseBody';
 export { GetTranslationTaskResponseBodyData } from './GetTranslationTaskResponseBody';
@@ -8,6 +9,7 @@ export { ListTranslationTasksResponseBodyDataConcurrencyCategories } from './Lis
 export { ListTranslationTasksResponseBodyDataConcurrency } from './ListTranslationTasksResponseBody';
 export { ListTranslationTasksResponseBodyDataList } from './ListTranslationTasksResponseBody';
 export { ListTranslationTasksResponseBodyData } from './ListTranslationTasksResponseBody';
+export { SubmitTranslationTaskRequestConfigVideoOutput } from './SubmitTranslationTaskRequest';
 export { SubmitTranslationTaskRequestConfig } from './SubmitTranslationTaskRequest';
 export { SubmitTranslationTaskRequestCustomTerms } from './SubmitTranslationTaskRequest';
 export { SubmitTranslationTaskResponseBodyData } from './SubmitTranslationTaskResponseBody';
