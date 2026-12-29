@@ -29,7 +29,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListAudioStreamInfoList extend
   channels?: string;
   /**
    * @remarks
-   * The long name of the codec.
+   * The long name of the codec format.
    * 
    * @example
    * AAC (Advanced Audio Coding)
@@ -37,7 +37,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListAudioStreamInfoList extend
   codecLongName?: string;
   /**
    * @remarks
-   * The short name of the codec.
+   * The short name of the codec format.
    * 
    * @example
    * aac
@@ -285,7 +285,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo extends $dar
   height?: string;
   /**
    * @remarks
-   * The time when the file was modified.
+   * The time when the file was last modified.
    * 
    * @example
    * 2020-12-26T04:11:10Z
@@ -355,7 +355,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo extends $dar
 export class GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList extends $dara.Model {
   /**
    * @remarks
-   * The long name of the codec.
+   * The long name of the codec format.
    * 
    * @example
    * SubRip Text
@@ -363,7 +363,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList ext
   codecLongName?: string;
   /**
    * @remarks
-   * The short name of the codec.
+   * The short name of the codec format.
    * 
    * @example
    * srt
@@ -491,7 +491,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList extend
   bitrate?: string;
   /**
    * @remarks
-   * The long name of the codec.
+   * The long name of the codec format.
    * 
    * @example
    * H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10
@@ -499,7 +499,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList extend
   codecLongName?: string;
   /**
    * @remarks
-   * The short name of the codec.
+   * The short name of the codec format.
    * 
    * @example
    * h264
@@ -571,7 +571,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoListVideoStreamInfoList extend
   height?: string;
   /**
    * @remarks
-   * The video stream index.
+   * The index of the video stream.
    * 
    * @example
    * 0
@@ -745,7 +745,7 @@ export class GetMediaResponseBodyMediaInfoFileInfoList extends $dara.Model {
   fileBasicInfo?: GetMediaResponseBodyMediaInfoFileInfoListFileBasicInfo;
   /**
    * @remarks
-   * The subtitle stream information. A media asset may have multiple subtitle streams.
+   * The subtitle stream information. A media asset may contain multiple subtitle streams.
    */
   subtitleStreamInfoList?: GetMediaResponseBodyMediaInfoFileInfoListSubtitleStreamInfoList[];
   /**
@@ -819,7 +819,7 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
   categoryName?: string;
   /**
    * @remarks
-   * The cover URL. This is a URL with an authenticated access address.
+   * The cover URL, which includes the authentication access address.
    * 
    * @example
    * https://dtlive-vip.oss-cn-shanghai.aliyuncs.com/cover/4e88a055-75fc-4ff5-8b8a-f32224917514_open_live_cover.jpg
@@ -835,7 +835,7 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The description. This corresponds to the request parameter value of the media asset registration API.
+   * The description, which is the request parameter value for registering a media asset.
    * 
    * @example
    * description
@@ -851,7 +851,7 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
   entityId?: string;
   /**
    * @remarks
-   * The publicly accessible HTTP URL, which is the request parameter value for the media asset registration API.
+   * The publicly accessible HTTP URL, which is the request parameter value for registering a media asset.
    * 
    * @example
    * https://example-bucket.oss-cn-shanghai.aliyuncs.com/example.mp4
@@ -867,7 +867,7 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
   mediaId?: string;
   /**
    * @remarks
-   * The tags. Separate multiple tags with commas. This corresponds to the request parameter value of the media asset registration API.
+   * The tags, separated by commas. This is the request parameter value for registering a media asset.
    * 
    * @example
    * pitaya,prd-wuxi,248
@@ -875,7 +875,7 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
   mediaTags?: string;
   /**
    * @remarks
-   * The media type of the media asset. Valid values: image, audio, and video.
+   * The media type of the media asset, such as image, audio, or video.
    * 
    * @example
    * image
@@ -883,12 +883,20 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
   mediaType?: string;
   /**
    * @remarks
-   * The time when the media asset was modified.
+   * The time when the media asset was last modified.
    * 
    * @example
    * 2020-12-26T04:11:08Z
    */
   modifiedTime?: string;
+  /**
+   * @remarks
+   * The custom unique identifier.
+   * 
+   * @example
+   * md435****36754
+   */
+  referenceId?: string;
   /**
    * @remarks
    * The snapshots.
@@ -923,7 +931,7 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The title. This corresponds to the request parameter value of the media asset registration API.
+   * The title, which is the request parameter value for registering a media asset.
    * 
    * @example
    * T32
@@ -939,7 +947,7 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
   uploadSource?: string;
   /**
    * @remarks
-   * The custom user data. This corresponds to the request parameter value of the media asset registration API.
+   * The custom user data, which is the request parameter value for registering a media asset.
    * 
    * @example
    * {}
@@ -959,6 +967,7 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
       mediaTags: 'MediaTags',
       mediaType: 'MediaType',
       modifiedTime: 'ModifiedTime',
+      referenceId: 'ReferenceId',
       snapshots: 'Snapshots',
       source: 'Source',
       spriteImages: 'SpriteImages',
@@ -983,6 +992,7 @@ export class GetMediaResponseBodyMediaInfoMediaBasicInfo extends $dara.Model {
       mediaTags: 'string',
       mediaType: 'string',
       modifiedTime: 'string',
+      referenceId: 'string',
       snapshots: 'string',
       source: 'string',
       spriteImages: 'string',
@@ -1021,7 +1031,7 @@ export class GetMediaResponseBodyMediaInfoMediaDynamicInfoDynamicMetaData extend
   entityId?: string;
   /**
    * @remarks
-   * The type. This parameter is currently unavailable.
+   * The type. This field is currently unused.
    * 
    * @example
    * 1

@@ -13,7 +13,7 @@ export class GetImageGenerationJobResponseBodyImageGenerationJob extends $dara.M
   aspectRatio?: string;
   /**
    * @remarks
-   * The error message. The value is a string. This field is returned when the job status is Failed.
+   * The error message. The value is a string and is returned when the job status is Failed.
    * 
    * @example
    * Input file not found.
@@ -21,10 +21,18 @@ export class GetImageGenerationJobResponseBodyImageGenerationJob extends $dara.M
   errorMessage?: string;
   /**
    * @remarks
+   * The extended response fields.
+   * 
+   * @example
+   * {\"ErrorCode\":\"InvalidParameter\",\"ErrorMessage\":\"media[1]: model error \"
+   */
+  extendData?: string;
+  /**
+   * @remarks
    * The job input.
    * 
    * @example
-   * {"Prompt":"Image 1 is on the basketball court, performing a slam dunk using Image 2"}
+   * {"Prompt":"Image 1 is on the basketball court, performing a slam dunk with Image 2"}
    */
   input?: string;
   /**
@@ -37,7 +45,7 @@ export class GetImageGenerationJobResponseBodyImageGenerationJob extends $dara.M
   jobId?: string;
   /**
    * @remarks
-   * The job feature configurations. No configuration is required at this time.
+   * The job feature configurations. No configuration is required.
    * 
    * @example
    * {}
@@ -98,8 +106,8 @@ export class GetImageGenerationJobResponseBodyImageGenerationJob extends $dara.M
    * @remarks
    * The job status. Valid values:
    * - Created: The job is created.
-   * - Queuing: The job is queuing.
-   * - Executing: The job is executing.
+   * - Queuing: The job is queued.
+   * - Executing: The job is being executed.
    * - Finished: The job succeeded.
    * - Failed: The job failed.
    * 
@@ -119,6 +127,7 @@ export class GetImageGenerationJobResponseBodyImageGenerationJob extends $dara.M
     return {
       aspectRatio: 'AspectRatio',
       errorMessage: 'ErrorMessage',
+      extendData: 'ExtendData',
       input: 'Input',
       jobId: 'JobId',
       jobParameters: 'JobParameters',
@@ -137,6 +146,7 @@ export class GetImageGenerationJobResponseBodyImageGenerationJob extends $dara.M
     return {
       aspectRatio: 'string',
       errorMessage: 'string',
+      extendData: 'string',
       input: 'string',
       jobId: 'string',
       jobParameters: 'string',

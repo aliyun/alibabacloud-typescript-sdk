@@ -53,7 +53,7 @@ export class ImportMediaRequest extends $dara.Model {
   entityId?: string;
   /**
    * @remarks
-   * The source of the media asset. Set this parameter to url.
+   * The source of the media asset. Set the value to url.
    * 
    * @example
    * url
@@ -101,6 +101,14 @@ export class ImportMediaRequest extends $dara.Model {
   projectId?: string;
   /**
    * @remarks
+   * The user-defined unique identifier.
+   * 
+   * @example
+   * md435****36754
+   */
+  referenceId?: string;
+  /**
+   * @remarks
    * The configuration for registering the media asset.
    * 
    * @example
@@ -145,6 +153,7 @@ export class ImportMediaRequest extends $dara.Model {
       mediaType: 'MediaType',
       overwrite: 'Overwrite',
       projectId: 'ProjectId',
+      referenceId: 'ReferenceId',
       registerConfig: 'RegisterConfig',
       title: 'Title',
       userData: 'UserData',
@@ -166,6 +175,7 @@ export class ImportMediaRequest extends $dara.Model {
       mediaType: 'string',
       overwrite: 'boolean',
       projectId: 'string',
+      referenceId: 'string',
       registerConfig: 'string',
       title: 'string',
       userData: 'string',

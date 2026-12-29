@@ -15,6 +15,8 @@ export { BatchGetVideoCharacterReplaceJobsResponseBodyJobList } from './BatchGet
 export { CreateAssetCategoryResponseBodyCategory } from './CreateAssetCategoryResponseBody';
 export { CreateOssUploadResponseBodyUploadCredentials } from './CreateOssUploadResponseBody';
 export { CreateUploadMediaResponseBodyUploadCredentials } from './CreateUploadMediaResponseBody';
+export { GetAIAppJobResponseBodyAIAppJobNodeRunsArtifacts } from './GetAiappJobResponseBody';
+export { GetAIAppJobResponseBodyAIAppJobNodeRuns } from './GetAiappJobResponseBody';
 export { GetAIAppJobResponseBodyAIAppJob } from './GetAiappJobResponseBody';
 export { GetAIAppJobResponseBodyArtifacts } from './GetAiappJobResponseBody';
 export { GetAgentJobResponseBodyJob } from './GetAgentJobResponseBody';
@@ -33,6 +35,7 @@ export { GetMediaResponseBodyMediaInfoMediaDynamicInfo } from './GetMediaRespons
 export { GetMediaResponseBodyMediaInfo } from './GetMediaResponseBody';
 export { GetMediaComprehensionJobResponseBodyJob } from './GetMediaComprehensionJobResponseBody';
 export { GetMediaComprehensionJobResponseBodyMediaComprehensionJob } from './GetMediaComprehensionJobResponseBody';
+export { GetMontageJobResponseBodyMontageJob } from './GetMontageJobResponseBody';
 export { GetProjectResponseBodyProject } from './GetProjectResponseBody';
 export { GetStoryboardTaskStatusResponseBodyArtifacts } from './GetStoryboardTaskStatusResponseBody';
 export { GetStoryboardTaskStatusResponseBodyTasks } from './GetStoryboardTaskStatusResponseBody';
@@ -138,6 +141,9 @@ export { GetMediaResponse } from './GetMediaResponse';
 export { GetMediaComprehensionJobRequest } from './GetMediaComprehensionJobRequest';
 export { GetMediaComprehensionJobResponseBody } from './GetMediaComprehensionJobResponseBody';
 export { GetMediaComprehensionJobResponse } from './GetMediaComprehensionJobResponse';
+export { GetMontageJobRequest } from './GetMontageJobRequest';
+export { GetMontageJobResponseBody } from './GetMontageJobResponseBody';
+export { GetMontageJobResponse } from './GetMontageJobResponse';
 export { GetProjectRequest } from './GetProjectRequest';
 export { GetProjectResponseBody } from './GetProjectResponseBody';
 export { GetProjectResponse } from './GetProjectResponse';
@@ -210,6 +216,9 @@ export { SubmitImageGenerationJobResponse } from './SubmitImageGenerationJobResp
 export { SubmitMediaComprehensionJobRequest } from './SubmitMediaComprehensionJobRequest';
 export { SubmitMediaComprehensionJobResponseBody } from './SubmitMediaComprehensionJobResponseBody';
 export { SubmitMediaComprehensionJobResponse } from './SubmitMediaComprehensionJobResponse';
+export { SubmitMontageJobRequest } from './SubmitMontageJobRequest';
+export { SubmitMontageJobResponseBody } from './SubmitMontageJobResponseBody';
+export { SubmitMontageJobResponse } from './SubmitMontageJobResponse';
 export { SubmitStoryboardComposeRequest } from './SubmitStoryboardComposeRequest';
 export { SubmitStoryboardComposeResponseBody } from './SubmitStoryboardComposeResponseBody';
 export { SubmitStoryboardComposeResponse } from './SubmitStoryboardComposeResponse';

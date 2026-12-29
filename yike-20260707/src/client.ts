@@ -107,8 +107,20 @@ export default class Client extends OpenApi {
       query["BizConfig"] = request.bizConfig;
     }
 
+    if (!$dara.isNull(request.isPublicAsset)) {
+      query["IsPublicAsset"] = request.isPublicAsset;
+    }
+
     if (!$dara.isNull(request.mediaIds)) {
       query["MediaIds"] = request.mediaIds;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.referenceIds)) {
+      query["ReferenceIds"] = request.referenceIds;
     }
 
     if (!$dara.isNull(request.returnDynamicMeta)) {
@@ -560,14 +572,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates or overwrites a media asset for upload and obtains upload credentials.
+   * Creates or overwrites a media asset for upload and retrieves upload credentials.
    * 
    * @remarks
    * ## Request description
    * - This operation supports two modes: creating a new media asset and overwriting an existing one.
-   * - When creating a new media asset, the `FileInfo` and `MediaMetaData` parameters are required.
-   * - When overwriting an existing media asset, you must set `Overwrite` to true and provide `MediaId`.
-   * - You can specify the credential type by using `CredentialType`. The default value is STS_TOKEN.
+   * - When creating a new media asset, the FileInfo and MediaMetaData parameters are required.
+   * - When overwriting an existing media asset, set Overwrite to true and provide MediaId.
+   * - You can specify the credential type by using CredentialType. The default value is STS_TOKEN.
    * 
    * @param request - CreateUploadMediaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -576,6 +588,10 @@ export default class Client extends OpenApi {
   async createUploadMediaWithOptions(request: $_model.CreateUploadMediaRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateUploadMediaResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.bizConfig)) {
+      query["BizConfig"] = request.bizConfig;
+    }
+
     if (!$dara.isNull(request.credentialType)) {
       query["CredentialType"] = request.credentialType;
     }
@@ -630,14 +646,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates or overwrites a media asset for upload and obtains upload credentials.
+   * Creates or overwrites a media asset for upload and retrieves upload credentials.
    * 
    * @remarks
    * ## Request description
    * - This operation supports two modes: creating a new media asset and overwriting an existing one.
-   * - When creating a new media asset, the `FileInfo` and `MediaMetaData` parameters are required.
-   * - When overwriting an existing media asset, you must set `Overwrite` to true and provide `MediaId`.
-   * - You can specify the credential type by using `CredentialType`. The default value is STS_TOKEN.
+   * - When creating a new media asset, the FileInfo and MediaMetaData parameters are required.
+   * - When overwriting an existing media asset, set Overwrite to true and provide MediaId.
+   * - You can specify the credential type by using CredentialType. The default value is STS_TOKEN.
    * 
    * @param request - CreateUploadMediaRequest
    * @returns CreateUploadMediaResponse
@@ -1225,8 +1241,20 @@ export default class Client extends OpenApi {
       query["InputURL"] = request.inputURL;
     }
 
+    if (!$dara.isNull(request.isPublicAsset)) {
+      query["IsPublicAsset"] = request.isPublicAsset;
+    }
+
     if (!$dara.isNull(request.mediaId)) {
       query["MediaId"] = request.mediaId;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    if (!$dara.isNull(request.referenceId)) {
+      query["ReferenceId"] = request.referenceId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -1312,6 +1340,70 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries an intelligent video montage task.
+   * 
+   * @remarks
+   * The IDs in the examples are masked. When querying, use the complete JobId returned when the task is submitted. Do not pass example values that contain `****`. Pass the JobId returned by SubmitMontageJob to query the task progress and delivery results. Query the task every 5 to 10 seconds until the task succeeds or fails.
+   * ### Determine task status
+   * - When MontageJob.Status is Queued or Running, the task is queued or running. You can check the current stage through MontageJob.Stage. ShotsScript indicates generating the shot script, MaterialSupplement indicates supplementing materials, EditAssemble indicates assembling the timeline and rendering based on the configuration, and Completed indicates completion.
+   * - When Status is Succeeded, you can obtain the results. When Status is Failed, stop polling. When troubleshooting a failed task, keep the JobId, RequestId, and Stage.
+   * ### Obtain results
+   * The following fields show examples of two delivery modes. The actual return depends on the configuration during submission.
+   * - By default, a final video is generated. Parse MontageJob.ResultUrls from a JSON string into an array, and read the Url of each item to obtain the final video. MediaId indicates the media asset ID of the final video, and Duration indicates the duration of the final video in seconds.
+   * - If you set Config.Assemble.RenderEnabled to false during submission, only the timeline is output. Parse MontageJob.Timelines from a JSON string into an array, and read TimelineId and DownloadURL.
+   * If the download URL expires, you can use the same JobId to query again.
+   * 
+   * @param request - GetMontageJobRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetMontageJobResponse
+   */
+  async getMontageJobWithOptions(request: $_model.GetMontageJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetMontageJobResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.jobId)) {
+      query["JobId"] = request.jobId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetMontageJob",
+      version: "2026-07-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetMontageJobResponse>(await this.callApi(params, req, runtime), new $_model.GetMontageJobResponse({}));
+  }
+
+  /**
+   * Queries an intelligent video montage task.
+   * 
+   * @remarks
+   * The IDs in the examples are masked. When querying, use the complete JobId returned when the task is submitted. Do not pass example values that contain `****`. Pass the JobId returned by SubmitMontageJob to query the task progress and delivery results. Query the task every 5 to 10 seconds until the task succeeds or fails.
+   * ### Determine task status
+   * - When MontageJob.Status is Queued or Running, the task is queued or running. You can check the current stage through MontageJob.Stage. ShotsScript indicates generating the shot script, MaterialSupplement indicates supplementing materials, EditAssemble indicates assembling the timeline and rendering based on the configuration, and Completed indicates completion.
+   * - When Status is Succeeded, you can obtain the results. When Status is Failed, stop polling. When troubleshooting a failed task, keep the JobId, RequestId, and Stage.
+   * ### Obtain results
+   * The following fields show examples of two delivery modes. The actual return depends on the configuration during submission.
+   * - By default, a final video is generated. Parse MontageJob.ResultUrls from a JSON string into an array, and read the Url of each item to obtain the final video. MediaId indicates the media asset ID of the final video, and Duration indicates the duration of the final video in seconds.
+   * - If you set Config.Assemble.RenderEnabled to false during submission, only the timeline is output. Parse MontageJob.Timelines from a JSON string into an array, and read TimelineId and DownloadURL.
+   * If the download URL expires, you can use the same JobId to query again.
+   * 
+   * @param request - GetMontageJobRequest
+   * @returns GetMontageJobResponse
+   */
+  async getMontageJob(request: $_model.GetMontageJobRequest): Promise<$_model.GetMontageJobResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getMontageJobWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the details of a project.
    * 
    * @remarks
@@ -1360,7 +1452,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.
+   * Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, as well as the exact echo of the UserData provided during creation.
    * 
    * @param request - GetStoryboardRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1391,7 +1483,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, and returns the UserData exactly as provided during creation.
+   * Queries the complete JSON of a storyboard, including the latest generation status (init, generating, completed, or failed) of each node such as materials, shots, final video composition, and script generation, as well as the exact echo of the UserData provided during creation.
    * 
    * @param request - GetStoryboardRequest
    * @returns GetStoryboardResponse
@@ -1626,7 +1718,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a video generation task.
+   * Queries a video generation job.
    * 
    * @param request - GetVideoGenerationJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1661,7 +1753,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a video generation task.
+   * Queries a video generation job.
    * 
    * @param request - GetVideoGenerationJobRequest
    * @returns GetVideoGenerationJobResponse
@@ -1849,7 +1941,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API queries media content understanding jobs.
+   * This operation queries media content understanding jobs.
    * 
    * @param request - ImportMediaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1906,6 +1998,10 @@ export default class Client extends OpenApi {
       query["ProjectId"] = request.projectId;
     }
 
+    if (!$dara.isNull(request.referenceId)) {
+      query["ReferenceId"] = request.referenceId;
+    }
+
     if (!$dara.isNull(request.registerConfig)) {
       query["RegisterConfig"] = request.registerConfig;
     }
@@ -1944,7 +2040,7 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * ## Request description
-   * This API queries media content understanding jobs.
+   * This operation queries media content understanding jobs.
    * 
    * @param request - ImportMediaRequest
    * @returns ImportMediaResponse
@@ -2314,6 +2410,10 @@ export default class Client extends OpenApi {
       query["CategoryId"] = request.categoryId;
     }
 
+    if (!$dara.isNull(request.isPublicAsset)) {
+      query["IsPublicAsset"] = request.isPublicAsset;
+    }
+
     if (!$dara.isNull(request.match)) {
       query["Match"] = request.match;
     }
@@ -2629,7 +2729,707 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits a video composition task.
+   * Submits an intelligent video montage job.
+   * 
+   * @remarks
+   * Submit a single request to generate storyboards, supplement media, and complete editing. The job runs asynchronously and generates a vertical video with voiceover and no automatic subtitles by default.
+   * **The IDs in the examples are masked.** When making a call, replace values containing **** with actual IDs that you have permission to use. When using the default voice, omit VoiceId.
+   * **Quick configuration guide**
+   * - To provide only media and requirements, fill in Input.Media and Input.Prompt, and set Config to {}.
+   * - To fix the voiceover script and duration, fill in Input.CreativeScript and Config.DurationTarget. For deduplication across multiple plans, refer to Config.Shots.
+   * - To select a voice or adjust the synthesis speed, refer to Config.Voiceover and Config.Supplement.Voiceover respectively.
+   * - To retrieve only the timeline, adjust the pacing, or add background music, refer to Config.Assemble. To borrow the style of a reference video, refer to the reference editing section at the end.
+   * ### First invocation
+   * 1. Prepare 1 to 50 videos or images that you have permission to use. Replace the media IDs and URLs in the examples with your own values.
+   * 2. Paste the corresponding JSON into the **Input** and **Config** input boxes in the OpenAPI Explorer. You can leave ProjectId empty for the first creation. When using an SDK, convert each object into a sequence once and pass them to the string parameters with the same names.
+   * 3. After a successful commit, save the returned JobId and ProjectId. Use the JobId to invoke [GetMontageJob](https://api.aliyun.com/api/Yike/2026-07-07/GetMontageJob). Query the status every 5 to 10 seconds. Queued and Running indicate that the job is still being processed. When the status is Succeeded, parse the JSON array string in MontageJob.ResultUrls to obtain the final video. When the status is Failed, stop polling. For troubleshooting, keep the RequestId, JobId, and MontageJob.Stage.
+   * **Simplest request**
+   * Fill in the media and editing requirements in Input.
+   * ```json
+   * {
+   *   "Media": [
+   *     {
+   *       "MediaId": "4a5f****e297"
+   *     }
+   *   ],
+   *   "Prompt": "Edit a hoodie showcase video, highlight fabric details, and add a Chinese voiceover."
+   * }
+   * ```
+   * Config is required. To use the default configurations, set it to {}.
+   * ### Example 1: Generate a 10-second vertical video with voiceover based on the original script
+   * **Input**: The following example uses a mix of media IDs and video URLs. Place the original voiceover script in CreativeScript and the shot requirements in Prompt.
+   * ```json
+   * {
+   *   "Media": [
+   *     {
+   *       "MediaId": "4a5f****e297",
+   *       "Type": "video",
+   *       "Description": "Full-body shot of the hoodie"
+   *     },
+   *     {
+   *       "MediaUrl": "https://example-bucket.oss-cn-shanghai.aliyuncs.com/sleeve.mp4",
+   *       "Type": "video",
+   *       "Description": "Close-up of cuffs and fabric"
+   *     }
+   *   ],
+   *   "Prompt": "Edit according to the original voiceover script. First show the full-body effect, then cut to close-ups of the fabric and cuffs. Use only the provided footage.",
+   *   "CreativeScript": "This hoodie has a loose fit, allowing you to raise your arms freely. The fabric is soft and skin-friendly, and the cuffs are gently gathered, making it simple and comfortable for daily wear."
+   * }
+   * ```
+   * **Config**: Outputs a 1080 × 1920 video at 30 frames per second. Disabling automatic subtitles preserves the existing text in the original media.
+   * ```json
+   * {
+   *   "DurationTarget": 10,
+   *   "AspectRatio": "9:16",
+   *   "Voiceover": {
+   *     "VoiceId": "long****yue"
+   *   },
+   *   "SubtitleEnabled": false,
+   *   "OutputMediaConfig": {
+   *     "Width": 1080,
+   *     "Height": 1920,
+   *     "Fps": 30
+   *   }
+   * }
+   * ```
+   * ### Example 2: Preserve the original audio and retrieve only the editing timeline
+   * Provide videos with audio in Input.Media, set Input.Prompt to "Preserve the original on-site audio and edit the complete operation process", and omit CreativeScript. Fill the following object into Config. After the job succeeds, parse MontageJob.Timelines. You do not need to wait for the final video URL.
+   * ```json
+   * {
+   *   "Voiceover": {
+   *     "Enabled": false
+   *   },
+   *   "PreserveOriginalAudio": true,
+   *   "Assemble": {
+   *     "RenderEnabled": false
+   *   }
+   * }
+   * ```
+   * ### Request parameter quick reference
+   * The following tables list subfields by object. A dot indicates a nested level. For example, Voiceover.Enabled is written as {"Voiceover":{"Enabled":false}}. Field names and enum values are case-sensitive. Omit optional fields that are not used, and do not pass null. Write Boolean values as true or false, and do not enclose numbers in quotes.
+   * | Field | Type | Required | Purpose and method |
+   * | --- | --- | --- | --- |
+   * | Input | String | Yes | The JSON string for media and creation requirements. It must include Media and Prompt. |
+   * | Config | String | Yes | The JSON string for editing configuration. Set it to {} for the default configurations. Do not leave it empty. |
+   * | ProjectId | String | No | The ID of an existing editing project. It must be 1 to 64 characters in length. If omitted, automatic creation is performed. Use JobId to query the node. |
+   * ### Input: Media and creation requirements
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Media | Object[] | Yes | 1 to 50 videos or images. You can use a mix of both. Do not pass the same media repeatedly. |
+   * | Media[].MediaId | String | Mutually exclusive with MediaUrl | The registered media ID that you have permission to use. It must be 1 to 128 characters in length. |
+   * | Media[].MediaUrl | String | Mutually exclusive with MediaId | A readable HTTP or HTTPS direct link to the media. It can be up to 4,096 characters in length. MediaURL is also supported, but the two spellings cannot be used at the same time. HTTPS is recommended. The service imports the media before editing. |
+   * | Media[].Type | String | Required when MediaUrl is passed | Set to video for videos and image for images. It can be omitted when MediaId is used. |
+   * | Media[].Description | String | No | Describes the footage. It can be up to 2,000 characters in length. For example, "Model raises arm, close-up of cuffs". |
+   * | Prompt | String | Yes | 1 to 20,000 characters. Specifies the purpose, shot sequence, and pacing. The storyboard, media supplementation, and editing stages all receive this requirement. |
+   * | CreativeScript | String | No | Specifies the original voiceover script. It must be 1 to 20,000 characters in length. If omitted, the voiceover can be planned based on the Prompt. When a script is provided, Prompt is still required, and ScriptCount can only be 1. |
+   * | StructureDescription | String | No | 1 to 20,000 characters. For example, "First demonstrate the pain point, then show the operation, and finally summarize the effect". |
+   * | Products | Object[] | No | Product information. Up to 1 item. For example, [{"Title":"Hooded sweatshirt","SellingPoints":["Soft","Loose fit"]}]. |
+   * | Products[].Title | String | Required when product is provided | The product name. It must be 1 to 100 characters in length. |
+   * | Products[].SellingPoints | String[] | No | A list of selling points. Up to 20 items, each 1 to 200 characters in length. |
+   * | ReferenceMedia | Object | No | The reference video and sampling range. For details, see the "Reference editing" section below. |
+   * **When using media URLs**, make sure that the URL import capability is enabled in the current region. Use direct links that include the domain name and file path, without ports, fragment identifiers, or encoded path separators. Private media must have read permissions, and temporary URLs must remain valid during the import period. Use registered MediaIds whenever possible.
+   * ### Config: Duration, audio, and output specifications
+   * Default values are used when the fields in the following table are not specified. Advanced configurations for storyboards, media supplementation, and editing are placed in the Shots, Supplement, and Assemble objects respectively.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | DurationTarget | Number | No | The target duration in seconds. Valid values: 1.5 to 600. Decimals are supported. When set, the system plans for a fixed duration by default. If omitted, the duration is planned based on the Prompt and media. |
+   * | AspectRatio | String | No | The aspect ratio of the final video. Valid values: 9:16 for vertical (default), 16:9 for horizontal, and 1:1 for square. |
+   * | Voiceover.Enabled | Boolean | No | Specifies whether to arrange a voiceover. Default value: true. Set to false if no voiceover is needed, and omit VoiceId at the same time. |
+   * | Voiceover.VoiceId | String | No | The ID of an available voice. It must be 1 to 160 characters in length. During automatic voiceover, if no voice, model, or intelligent voice selection is specified, the system uses the default voice. |
+   * | SubtitleEnabled | Boolean | No | Specifies whether to add voiceover subtitles. Default value: false. Set to true if subtitles are needed. |
+   * | PreserveOriginalAudio | Boolean | No | Specifies whether to preserve the original audio of the media. Default value: false. When using only the original audio, disable Voiceover.Enabled at the same time. |
+   * | OutputMediaConfig.Width | Integer | Required when Height is specified | The output width in pixels. It must be an even number from 2 to 4,096. |
+   * | OutputMediaConfig.Height | Integer | Required when Width is specified | The output height in pixels. It must be an even number from 2 to 4,096. The aspect ratio must match AspectRatio. |
+   * | OutputMediaConfig.Fps | Integer | No | The frames per second. Valid values: 1 to 60. Default value: 30. |
+   * When width and height are not specified, the resolution is 720 × 1280 for vertical, 1280 × 720 for horizontal, and 720 × 720 for square.
+   * ### Config.AutoRepair: Automatic repair
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Enabled | Boolean | No | Specifies whether to attempt to repair recoverable issues. Default value: true. |
+   * | MaxRounds | Integer | No | The maximum number of repair rounds. Valid values: 0 to 5. Default value: 2. |
+   * | AllowReplaceVisual | Boolean | No | Specifies whether to allow reselecting footage. Default value: true. |
+   * | AllowRewriteNarration | Boolean | No | Specifies whether to allow rewriting the voiceover. Default value: false. Keep it disabled when the original script must be preserved. |
+   * | AllowRegenerateVoiceover | Boolean | No | Specifies whether to allow regenerating the voiceover. Default value: false. When explicitly specifying a synthesis model and enabling regeneration, you must specify a matching VoiceId. |
+   * **When specifying both duration and original script**, keep the default repair strategy and provide more available shots than the target duration requires. The job may still fail if the voiceover is too long, the footage is insufficient, or the speed adjustment exceeds the allowed range.
+   * ### Config.Shots: Storyboard planning
+   * You can omit the entire Shots object when you only need to specify the duration, aspect ratio, and voice. The availability of the following advanced configurations depends on the current region and enabled capabilities.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | ScriptCount | Integer | No | The number of storyboard plans to generate. Valid values: 1 to 10. Default value: 1. It can only be 1 when CreativeScript is provided. |
+   * | OutputLanguage | String | No | The output language. Valid values: zh for Chinese (default) and en for English. |
+   * | Industry | String | No | The industry name. Default value: "General". For example, "Apparel". |
+   * | CustomPrompt | String | No | Supplementary requirements used only for the storyboard. It must be 1 to 20,000 characters in length. Place full-process requirements in Input.Prompt. |
+   * | Structure | String[] | No | Lists content segments in order. At least 1 item is required, and no duplicates are allowed. For example, ["Show finished product","Operation process","Effect comparison"]. |
+   * | DurationPolicy.Mode | String | No | fixed sets a fixed target. Do not fill in Min or Max. flexible allows adjustment within a range. Fill in DurationTarget at the same time. |
+   * | DurationPolicy.Min | Number | Required when flexible is used | The minimum duration in seconds. When setting a range, ensure 1.5 ≤ Min ≤ DurationTarget ≤ Max ≤ 600. |
+   * | DurationPolicy.Max | Number | Required when flexible is used | The maximum duration in seconds. For example, if the target is 30 seconds, allow 28 to 32 seconds. |
+   * | Voiceover.Speed | String | No | The estimated voiceover speed for the storyboard. Valid values: Slow, Normal (default), and Fast. |
+   * | Voiceover.SpeechRate | Number | No | The estimated speech rate multiplier. Valid values: 0.5 to 2. It takes precedence over Speed. To adjust the actual synthesis speed, use Supplement.Voiceover.Speed. |
+   * | PlanningStrategy | String | No | Valid values: auto (default), material_first, creative_first, and hybrid. |
+   * | CreativeFreedom | String | No | The degree of creative freedom. Valid values: conservative, balanced (default), and exploratory. |
+   * | MaterialPolicy.AllowSupplement | Boolean | No | Specifies whether to allow the storyboard to request additional footage. Default value: false. Voiceovers can still be generated when this is disabled. |
+   * | MaterialPolicy.AllowedSources | String[] | No | Must include provided for your own media. You can add search for retrieval and generate for generation. By default, only your own media is used. When supplementation is enabled, retrieval is allowed by default. You must also configure the corresponding Supplement strategy. |
+   * | Background.MediaId | String | Required when Background is set | The media ID of the full-video background image. It cannot be used together with Assemble.BackgroundTemplate. |
+   * | Background.Scope | String | No | The scope of the background application. Only FullTimeline is supported. |
+   * | Background.FitMode | String | No | Valid values: Contain to display fully (default) and Cover to fill and crop. |
+   * | EditorialPreset | String | No | Set to Promo to use the promotional preset. If omitted, no preset is specified. EditorialPreset is set separately for each stage. |
+   * **Deduplication rules for batch generation** are placed in Config.Shots.DiversityPolicy. It measures the overlap within the same job based on the time intervals of the source media.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Enabled | Boolean | No | Specifies whether to enable deduplication. Default value: false. |
+   * | Scope | String | No | The effective scope. Only job is supported. |
+   * | MaxPairwiseOverlapRatio | Number | No | The maximum allowed overlap ratio between any two plans. Valid values: 0 to 1. Default value: 0.2. |
+   * | MaxSourceIntervalUses | Integer | No | The maximum number of times the same source interval can be used. Valid values: 1 to 10. Default value: 2. |
+   * | ExemptRequiredSegments | Boolean | No | Specifies whether to exempt required segments. Default value: true. |
+   * | OnInsufficient | String | No | When media is insufficient, partial_failure allows some plans to fail (default), and best_effort tries to minimize overlap. |
+   * **Candidate shot evaluation** is placed in Config.Shots.EditorialPolicy. All quantities and durations are integers.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Enabled | Boolean | No | Specifies whether to evaluate the editing suitability of candidate clips. Default value: true. |
+   * | MaxCandidates | Integer | No | The maximum number of candidates to evaluate. Valid values: 1 to 32. Default value: 12. |
+   * | InitialCandidates | Integer | No | The number of candidates to evaluate in the first round. Valid values: 1 to 16. Default value: 6. It cannot exceed MaxCandidates. |
+   * | MaxReviewSeconds | Integer | No | The maximum total duration of media to evaluate. Valid values: 1 to 600 seconds. Default value: 180. |
+   * | MaxClipSeconds | Integer | No | The maximum evaluation duration for a single candidate. Valid values: 1 to 60 seconds. Default value: 30. |
+   * | SamplingFps | Integer | No | The number of frames extracted per second during evaluation. Valid values: 2 to 10. Default value: 4. |
+   * ### Config.Supplement: Media supplementation and synthesized voiceover
+   * By default, the system retrieves footage from the input media, reuses existing image overlays and music, and does not automatically generate new videos or images. To use a specified voice for the voiceover, simply fill in Config.Voiceover.VoiceId.
+   * #### Voiceover: Actual voiceover
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Mode | String | No | Auto synthesizes on demand (default). ReuseOnly only reuses existing voiceovers. When reusing, pass only Mode and omit Config.Voiceover.VoiceId. You can omit the entire Supplement.Voiceover when voiceover is disabled. |
+   * | Preset | String | No | Adaptive automatically selects a voiceover scheme. It is only used for Auto. You cannot specify VoiceId, Model, Speed, Volume, or SampleRate at the same time. |
+   * | Model | String | Required when manually adjusting synthesis parameters | Select Wonder-TTS-2.0 or Wonder-TTS-3.0. It is only used for Auto. If a voice is specified, it must match the model. |
+   * | Speed | Number | No | The synthesis speed multiplier. Valid values: 0.5 to 2. Default value: 1 when a model is specified. A value greater than 1 speeds up the voiceover. |
+   * | Volume | Number | No | The synthesis volume multiplier. Valid values: 0.5 to 2. Default value: 1 when a model is specified. |
+   * | SampleRate | Integer | No | The sampling rate in Hz. Valid values: 8000, 16000, 22050, 24000, 32000, 44100, or 48000. Default value: 24000 when a model is specified. |
+   * For example, the following Config estimates the voiceover duration at a 1.1× speech rate and synthesizes the voiceover. The first parameter is used for shot selection, and the second parameter affects the synthesized audio. The final video will also be adapted to the duration according to DurationFit.
+   * ```json
+   * {
+   *   "Shots": {
+   *     "Voiceover": {
+   *       "SpeechRate": 1.1
+   *     }
+   *   },
+   *   "Supplement": {
+   *     "Voiceover": {
+   *       "Mode": "Auto",
+   *       "Model": "Wonder-TTS-3.0",
+   *       "Speed": 1.1
+   *     }
+   *   }
+   * }
+   * ```
+   * #### Visual, ImageOverlay, and Music: Media supplementation strategies
+   * Visual controls the main footage. The default is SearchOnly, with 3 candidates. ImageOverlay controls image overlays, and Music controls the background music in the storyboard. The default for both is ReuseOnly, with 1 candidate. The fields in the following table are written into the corresponding objects, such as Config.Supplement.Visual.Strategy.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Strategy | String | No | ReuseOnly reuses only, SearchOnly searches only, SearchThenGenerate searches first and then generates, and GenerateOnly generates only. Music only supports the first two. |
+   * | CandidateCount | Integer | No | The number of candidates. Valid values: 1 to 10. |
+   * | Search.Sources | String[] | No | Can be filled for search-only strategies. InputMedia uses input media (default), and SearchLibrary uses the media library. Both can be specified at the same time, but no duplicates are allowed. |
+   * | Search.SearchLibraryIds | String[] | Required when SearchLibrary is selected | 1 to 20 media library IDs that you have permission to search. No duplicates are allowed. Omit if no media library is selected. |
+   * | Generation.AllowedMediaTypes | String[] | Required for generation strategies | Specifies the types that can be generated. For Visual, you can fill in ["video","image"] or one of them. For ImageOverlay, you can only fill in ["image"]. |
+   * | Generation.ReferenceMediaIds | String[] | No | Can be filled for generation-only strategies. Up to 20 unique generation reference media IDs. Do not use the IDs from Input.ReferenceMedia. |
+   * #### GenerationBudget: Generation quota
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | MaxVideoSeconds | Number | No | The total number of seconds of video that can be generated. Must be non-negative. Default value: 0. |
+   * | MaxImages | Integer | No | The total number of images that can be generated. Must be non-negative. Default value: 0. |
+   * | MaxAttemptsPerSlot | Integer | No | The maximum number of attempts per media slot. Valid values: 1 to 3. Default value: 2. |
+   * When using a generation strategy, set a positive quota for at least one allowed media type. When no generation strategy is used, the video and image quotas must be 0 or omitted. Generation quotas do not apply to repair rounds.
+   * For example, the following Config allows searching the input media when your own media is insufficient, and generates up to two images if footage is still lacking. If only original footage is allowed, omit this configuration.
+   * ```json
+   * {
+   *   "Shots": {
+   *     "MaterialPolicy": {
+   *       "AllowSupplement": true,
+   *       "AllowedSources": [
+   *         "provided",
+   *         "search",
+   *         "generate"
+   *       ]
+   *     }
+   *   },
+   *   "Supplement": {
+   *     "Visual": {
+   *       "Strategy": "SearchThenGenerate",
+   *       "Search": {
+   *         "Sources": [
+   *           "InputMedia"
+   *         ]
+   *       },
+   *       "Generation": {
+   *         "AllowedMediaTypes": [
+   *           "image"
+   *         ]
+   *       }
+   *     },
+   *     "GenerationBudget": {
+   *       "MaxImages": 2
+   *     }
+   *   }
+   * }
+   * ```
+   * ### Config.Assemble: Editing and output
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | SelectionMode | String | No | QualityFirst prioritizes candidates with better quality (default). PreferDiversity prioritizes diversity. |
+   * | DurationFit | String | No | GlobalSpeed assembles first and then adjusts the overall time (default). Speed allows clip speed changes to fit the duration. Constraints edits according to existing duration constraints. When using a fixed duration and preserving the original script, use the default value first. |
+   * | RenderEnabled | Boolean | No | Default value: true, which renders the final video. Set to false to generate only the timeline. This field is placed in Assemble, while the subtitle switch is placed under Config. |
+   * | QualityFailurePolicy | String | No | When quality does not meet the standards, DeliverPreview returns a preview if deliverable (default), and Fail marks the job as failed. Errors such as the inability to assemble a timeline may still cause failure. |
+   * | PacingPolicy.Style | String | No | The editing pacing. Natural (default) or Fast, which allows denser shot transitions. |
+   * | KenBurnsEnabled | Boolean | No | Specifies whether to apply slow zoom or pan effects to static images. |
+   * | BackgroundTemplate | String | No | wanjingyike-v1 is a built-in background. It only supports horizontal and vertical formats. It cannot be used together with the full-video background in the storyboard. |
+   * | SourceFraming | Object[] | No | Specifies the framing range for original video intervals. Up to 100 items. Each item must fill in all fields listed below. |
+   * | CreativeEditing | Object | No | Configures visual packaging such as titles and transitions, as well as sound effects. |
+   * | BackgroundMusic | Object | No | Specifies or generates background music for the entire video. Do not set this repeatedly if the storyboard has already arranged background music. |
+   * | SoundEffects | Object | No | Generates foley sounds for on-screen actions. |
+   * | EditingKnowledge | Object | No | Retrieves editing methods based on specified conditions. |
+   * **Framing example**: In SourceFraming, each item uses MediaId to specify the original video. Start and End are the start and end seconds of the source video, satisfying 0 ≤ Start < End. Intervals for the same media cannot overlap. X and Y are the coordinates of the upper-left corner, ranging from 0 to 1. Width and Height are the width and height ratios, ranging from 0.01 to 1. The rectangle must not exceed the frame. The following object crops the middle 80% width from the 2nd to the 6th second.
+   * ```json
+   * {"MediaId":"4a5f****e297","Start":2,"End":6,"X":0.1,"Y":0,"Width":0.8,"Height":1}
+   * ```
+   * #### CreativeEditing: Creative packaging
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Enabled | Boolean | No | Set to true to enable autonomous packaging. If this object is passed but Enabled is omitted in non-reference editing, the default is false. Reference editing enables this by default. |
+   * | Brief | String | No | Packaging requirements. Up to 2,000 characters. For example, "Display a concise title only at the beginning". |
+   * | AllowedEffects | String[] | No | Allowed effect categories. No duplicates. Select from the list below when only some effects are needed. |
+   * | RequiredEffects | String[] | No | Required categories. Default is empty. Packaging must be enabled, and the selected items must be within the allowed range. |
+   * | AllowVisualTransitions | Boolean | No | Specifies whether to allow visual transitions. Default is false for normal packaging. It must be enabled when Transition or GraphicTransition is required. |
+   * | RequireApplied | Boolean | No | Specifies whether to require the actual application of effects. Default value: false. When enabled, packaging must be enabled and at least one category of effects must be allowed. |
+   * | PreferredEffectIds | String[] | No | Preferred effect IDs. Up to 20 unique valid catalog IDs. |
+   * Supported effect categories include Title, Motion, Music, SoundEffect, Transition, Sticker, TextMotion, Inset, GraphicTransition, Accent, Layout, LayerComposition, VFX, Filter, and Bubble.
+   * #### BackgroundMusic and SoundEffects: Background music and foley
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Mode | String | Required when this object is specified | Background music supports Reuse or Generate. Foley only supports Generate. |
+   * | MediaId | String | Required when reusing music | The media ID of the music you have permission to use. When reusing, omit Model, Brief, and MaxGenerationJobs. |
+   * | Model | String | No | Used only for generation. Supports Wonder-Audio-1.5. If omitted, this model is used. |
+   * | MaxGenerationJobs | Integer | Required for generation | The maximum number of jobs for each audio type. The minimum is Shots.ScriptCount, and the maximum is 10. RenderEnabled must be enabled during generation, and MediaId cannot be passed. |
+   * | Required | Boolean | No | Specifies whether this type of audio must be delivered. Default value: true for background music and false for foley. |
+   * | Brief | String | No | Can be filled only when generating background music. Up to 1,000 characters. Describes the style of the background music. |
+   * | AllowLoop | Boolean | No | Can be filled only for background music. Specifies whether to allow looping. Default value: false. |
+   * | DuckUnderSpeech | Boolean | No | Can be filled only for background music. Specifies whether to automatically lower the music volume during voiceovers. Default value: true. |
+   * When autonomous packaging is enabled at the same time, the allowed effects must include the corresponding Music or SoundEffect. Use Required to control whether it is mandatory, and do not repeat the requirement in RequiredEffects.
+   * #### EditingKnowledge: Editing method retrieval
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Enabled | Boolean | No | Specifies whether to enable this feature. Default value: false. |
+   * | Query | String | No | The search query. Up to 2,000 characters. |
+   * | MethodIds | String[] | No | Limits the editing methods. Up to 20 unique method IDs. |
+   * | Limit | Integer | No | The number of returned items. Valid values: 1 to 10. Default value: 5. |
+   * ### Shared options for media supplementation and editing
+   * The following fields are filled into Config.Supplement or Config.Assemble respectively, and only take effect in the respective stage.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | ValidationMode | String | No | Deferred defers some checks (default). Strict performs strict validation. |
+   * | ReviewMode | String | No | Draft performs draft-level evaluation (default). Full performs full evaluation. It does not exempt media authorization and necessary format validation. |
+   * | EditorialPreset | String | No | Promo for the promotional preset. The storyboard also supports specifying it separately under Config.Shots. |
+   * ### Reference editing
+   * When you need to borrow the style of another video, specify the reference video in Input.ReferenceMedia. Do not use the reference video as production media, background, background music, or generation reference image. Keep creative packaging enabled, and do not enable AllowRewriteNarration.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | ReferenceMedia.MediaId | String | Required when a reference video is provided | The ID of an independent reference video. It must be 1 to 128 characters in length and contain only letters, numbers, underscores, or hyphens. URLs are not supported. |
+   * | ReferenceMedia.StartTime | Number | No | The sampling start time in seconds. Must be non-negative. Default value: 0. |
+   * | ReferenceMedia.EndTime | Number | No | The sampling end time in seconds. Must be greater than StartTime. |
+   * | ReferenceMedia.Crop | Number[] | No | Fill in the relative frame ratios as [x,y,width,height]. Each value ranges from 0 to 1. Width and height must be greater than 0, and the area must not exceed the boundaries. |
+   * Config.ReferenceEditing is only available when a reference video is provided. When this object is omitted, the system adaptively references all dimensions.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Mode | String | No | Only Adaptive is supported for adaptive referencing. |
+   * | PreserveNarration | Boolean | No | Preserves the original voiceover script. Only true is supported. |
+   * | Dimensions | Object | No | Controls each dimension with a Boolean value. When the entire object is omitted, all dimensions are enabled. After filling it in, only dimensions explicitly set to true are enabled. At least 1 item must be selected. |
+   * | Priority | String[] | No | The dimensions to prioritize. You can only fill in enabled names, and no duplicates are allowed. |
+   * Optional dimensions include Typography, VisualEffects, Transitions, Layout, ColorStyle, ShotRhythm, and CameraMotion.
+   * For example, to borrow only the pacing and transitions, add {"ReferenceMedia":{"MediaId":"reference_video_ID"}} to Input, and add the following fields to Config.
+   * ```json
+   * {
+   *   "ReferenceEditing": {
+   *     "Dimensions": {
+   *       "ShotRhythm": true,
+   *       "Transitions": true
+   *     },
+   *     "Priority": [
+   *       "ShotRhythm"
+   *     ]
+   *   }
+   * }
+   * ```
+   * 
+   * @param request - SubmitMontageJobRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitMontageJobResponse
+   */
+  async submitMontageJobWithOptions(request: $_model.SubmitMontageJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitMontageJobResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.config)) {
+      query["Config"] = request.config;
+    }
+
+    if (!$dara.isNull(request.input)) {
+      query["Input"] = request.input;
+    }
+
+    if (!$dara.isNull(request.projectId)) {
+      query["ProjectId"] = request.projectId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitMontageJob",
+      version: "2026-07-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitMontageJobResponse>(await this.callApi(params, req, runtime), new $_model.SubmitMontageJobResponse({}));
+  }
+
+  /**
+   * Submits an intelligent video montage job.
+   * 
+   * @remarks
+   * Submit a single request to generate storyboards, supplement media, and complete editing. The job runs asynchronously and generates a vertical video with voiceover and no automatic subtitles by default.
+   * **The IDs in the examples are masked.** When making a call, replace values containing **** with actual IDs that you have permission to use. When using the default voice, omit VoiceId.
+   * **Quick configuration guide**
+   * - To provide only media and requirements, fill in Input.Media and Input.Prompt, and set Config to {}.
+   * - To fix the voiceover script and duration, fill in Input.CreativeScript and Config.DurationTarget. For deduplication across multiple plans, refer to Config.Shots.
+   * - To select a voice or adjust the synthesis speed, refer to Config.Voiceover and Config.Supplement.Voiceover respectively.
+   * - To retrieve only the timeline, adjust the pacing, or add background music, refer to Config.Assemble. To borrow the style of a reference video, refer to the reference editing section at the end.
+   * ### First invocation
+   * 1. Prepare 1 to 50 videos or images that you have permission to use. Replace the media IDs and URLs in the examples with your own values.
+   * 2. Paste the corresponding JSON into the **Input** and **Config** input boxes in the OpenAPI Explorer. You can leave ProjectId empty for the first creation. When using an SDK, convert each object into a sequence once and pass them to the string parameters with the same names.
+   * 3. After a successful commit, save the returned JobId and ProjectId. Use the JobId to invoke [GetMontageJob](https://api.aliyun.com/api/Yike/2026-07-07/GetMontageJob). Query the status every 5 to 10 seconds. Queued and Running indicate that the job is still being processed. When the status is Succeeded, parse the JSON array string in MontageJob.ResultUrls to obtain the final video. When the status is Failed, stop polling. For troubleshooting, keep the RequestId, JobId, and MontageJob.Stage.
+   * **Simplest request**
+   * Fill in the media and editing requirements in Input.
+   * ```json
+   * {
+   *   "Media": [
+   *     {
+   *       "MediaId": "4a5f****e297"
+   *     }
+   *   ],
+   *   "Prompt": "Edit a hoodie showcase video, highlight fabric details, and add a Chinese voiceover."
+   * }
+   * ```
+   * Config is required. To use the default configurations, set it to {}.
+   * ### Example 1: Generate a 10-second vertical video with voiceover based on the original script
+   * **Input**: The following example uses a mix of media IDs and video URLs. Place the original voiceover script in CreativeScript and the shot requirements in Prompt.
+   * ```json
+   * {
+   *   "Media": [
+   *     {
+   *       "MediaId": "4a5f****e297",
+   *       "Type": "video",
+   *       "Description": "Full-body shot of the hoodie"
+   *     },
+   *     {
+   *       "MediaUrl": "https://example-bucket.oss-cn-shanghai.aliyuncs.com/sleeve.mp4",
+   *       "Type": "video",
+   *       "Description": "Close-up of cuffs and fabric"
+   *     }
+   *   ],
+   *   "Prompt": "Edit according to the original voiceover script. First show the full-body effect, then cut to close-ups of the fabric and cuffs. Use only the provided footage.",
+   *   "CreativeScript": "This hoodie has a loose fit, allowing you to raise your arms freely. The fabric is soft and skin-friendly, and the cuffs are gently gathered, making it simple and comfortable for daily wear."
+   * }
+   * ```
+   * **Config**: Outputs a 1080 × 1920 video at 30 frames per second. Disabling automatic subtitles preserves the existing text in the original media.
+   * ```json
+   * {
+   *   "DurationTarget": 10,
+   *   "AspectRatio": "9:16",
+   *   "Voiceover": {
+   *     "VoiceId": "long****yue"
+   *   },
+   *   "SubtitleEnabled": false,
+   *   "OutputMediaConfig": {
+   *     "Width": 1080,
+   *     "Height": 1920,
+   *     "Fps": 30
+   *   }
+   * }
+   * ```
+   * ### Example 2: Preserve the original audio and retrieve only the editing timeline
+   * Provide videos with audio in Input.Media, set Input.Prompt to "Preserve the original on-site audio and edit the complete operation process", and omit CreativeScript. Fill the following object into Config. After the job succeeds, parse MontageJob.Timelines. You do not need to wait for the final video URL.
+   * ```json
+   * {
+   *   "Voiceover": {
+   *     "Enabled": false
+   *   },
+   *   "PreserveOriginalAudio": true,
+   *   "Assemble": {
+   *     "RenderEnabled": false
+   *   }
+   * }
+   * ```
+   * ### Request parameter quick reference
+   * The following tables list subfields by object. A dot indicates a nested level. For example, Voiceover.Enabled is written as {"Voiceover":{"Enabled":false}}. Field names and enum values are case-sensitive. Omit optional fields that are not used, and do not pass null. Write Boolean values as true or false, and do not enclose numbers in quotes.
+   * | Field | Type | Required | Purpose and method |
+   * | --- | --- | --- | --- |
+   * | Input | String | Yes | The JSON string for media and creation requirements. It must include Media and Prompt. |
+   * | Config | String | Yes | The JSON string for editing configuration. Set it to {} for the default configurations. Do not leave it empty. |
+   * | ProjectId | String | No | The ID of an existing editing project. It must be 1 to 64 characters in length. If omitted, automatic creation is performed. Use JobId to query the node. |
+   * ### Input: Media and creation requirements
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Media | Object[] | Yes | 1 to 50 videos or images. You can use a mix of both. Do not pass the same media repeatedly. |
+   * | Media[].MediaId | String | Mutually exclusive with MediaUrl | The registered media ID that you have permission to use. It must be 1 to 128 characters in length. |
+   * | Media[].MediaUrl | String | Mutually exclusive with MediaId | A readable HTTP or HTTPS direct link to the media. It can be up to 4,096 characters in length. MediaURL is also supported, but the two spellings cannot be used at the same time. HTTPS is recommended. The service imports the media before editing. |
+   * | Media[].Type | String | Required when MediaUrl is passed | Set to video for videos and image for images. It can be omitted when MediaId is used. |
+   * | Media[].Description | String | No | Describes the footage. It can be up to 2,000 characters in length. For example, "Model raises arm, close-up of cuffs". |
+   * | Prompt | String | Yes | 1 to 20,000 characters. Specifies the purpose, shot sequence, and pacing. The storyboard, media supplementation, and editing stages all receive this requirement. |
+   * | CreativeScript | String | No | Specifies the original voiceover script. It must be 1 to 20,000 characters in length. If omitted, the voiceover can be planned based on the Prompt. When a script is provided, Prompt is still required, and ScriptCount can only be 1. |
+   * | StructureDescription | String | No | 1 to 20,000 characters. For example, "First demonstrate the pain point, then show the operation, and finally summarize the effect". |
+   * | Products | Object[] | No | Product information. Up to 1 item. For example, [{"Title":"Hooded sweatshirt","SellingPoints":["Soft","Loose fit"]}]. |
+   * | Products[].Title | String | Required when product is provided | The product name. It must be 1 to 100 characters in length. |
+   * | Products[].SellingPoints | String[] | No | A list of selling points. Up to 20 items, each 1 to 200 characters in length. |
+   * | ReferenceMedia | Object | No | The reference video and sampling range. For details, see the "Reference editing" section below. |
+   * **When using media URLs**, make sure that the URL import capability is enabled in the current region. Use direct links that include the domain name and file path, without ports, fragment identifiers, or encoded path separators. Private media must have read permissions, and temporary URLs must remain valid during the import period. Use registered MediaIds whenever possible.
+   * ### Config: Duration, audio, and output specifications
+   * Default values are used when the fields in the following table are not specified. Advanced configurations for storyboards, media supplementation, and editing are placed in the Shots, Supplement, and Assemble objects respectively.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | DurationTarget | Number | No | The target duration in seconds. Valid values: 1.5 to 600. Decimals are supported. When set, the system plans for a fixed duration by default. If omitted, the duration is planned based on the Prompt and media. |
+   * | AspectRatio | String | No | The aspect ratio of the final video. Valid values: 9:16 for vertical (default), 16:9 for horizontal, and 1:1 for square. |
+   * | Voiceover.Enabled | Boolean | No | Specifies whether to arrange a voiceover. Default value: true. Set to false if no voiceover is needed, and omit VoiceId at the same time. |
+   * | Voiceover.VoiceId | String | No | The ID of an available voice. It must be 1 to 160 characters in length. During automatic voiceover, if no voice, model, or intelligent voice selection is specified, the system uses the default voice. |
+   * | SubtitleEnabled | Boolean | No | Specifies whether to add voiceover subtitles. Default value: false. Set to true if subtitles are needed. |
+   * | PreserveOriginalAudio | Boolean | No | Specifies whether to preserve the original audio of the media. Default value: false. When using only the original audio, disable Voiceover.Enabled at the same time. |
+   * | OutputMediaConfig.Width | Integer | Required when Height is specified | The output width in pixels. It must be an even number from 2 to 4,096. |
+   * | OutputMediaConfig.Height | Integer | Required when Width is specified | The output height in pixels. It must be an even number from 2 to 4,096. The aspect ratio must match AspectRatio. |
+   * | OutputMediaConfig.Fps | Integer | No | The frames per second. Valid values: 1 to 60. Default value: 30. |
+   * When width and height are not specified, the resolution is 720 × 1280 for vertical, 1280 × 720 for horizontal, and 720 × 720 for square.
+   * ### Config.AutoRepair: Automatic repair
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Enabled | Boolean | No | Specifies whether to attempt to repair recoverable issues. Default value: true. |
+   * | MaxRounds | Integer | No | The maximum number of repair rounds. Valid values: 0 to 5. Default value: 2. |
+   * | AllowReplaceVisual | Boolean | No | Specifies whether to allow reselecting footage. Default value: true. |
+   * | AllowRewriteNarration | Boolean | No | Specifies whether to allow rewriting the voiceover. Default value: false. Keep it disabled when the original script must be preserved. |
+   * | AllowRegenerateVoiceover | Boolean | No | Specifies whether to allow regenerating the voiceover. Default value: false. When explicitly specifying a synthesis model and enabling regeneration, you must specify a matching VoiceId. |
+   * **When specifying both duration and original script**, keep the default repair strategy and provide more available shots than the target duration requires. The job may still fail if the voiceover is too long, the footage is insufficient, or the speed adjustment exceeds the allowed range.
+   * ### Config.Shots: Storyboard planning
+   * You can omit the entire Shots object when you only need to specify the duration, aspect ratio, and voice. The availability of the following advanced configurations depends on the current region and enabled capabilities.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | ScriptCount | Integer | No | The number of storyboard plans to generate. Valid values: 1 to 10. Default value: 1. It can only be 1 when CreativeScript is provided. |
+   * | OutputLanguage | String | No | The output language. Valid values: zh for Chinese (default) and en for English. |
+   * | Industry | String | No | The industry name. Default value: "General". For example, "Apparel". |
+   * | CustomPrompt | String | No | Supplementary requirements used only for the storyboard. It must be 1 to 20,000 characters in length. Place full-process requirements in Input.Prompt. |
+   * | Structure | String[] | No | Lists content segments in order. At least 1 item is required, and no duplicates are allowed. For example, ["Show finished product","Operation process","Effect comparison"]. |
+   * | DurationPolicy.Mode | String | No | fixed sets a fixed target. Do not fill in Min or Max. flexible allows adjustment within a range. Fill in DurationTarget at the same time. |
+   * | DurationPolicy.Min | Number | Required when flexible is used | The minimum duration in seconds. When setting a range, ensure 1.5 ≤ Min ≤ DurationTarget ≤ Max ≤ 600. |
+   * | DurationPolicy.Max | Number | Required when flexible is used | The maximum duration in seconds. For example, if the target is 30 seconds, allow 28 to 32 seconds. |
+   * | Voiceover.Speed | String | No | The estimated voiceover speed for the storyboard. Valid values: Slow, Normal (default), and Fast. |
+   * | Voiceover.SpeechRate | Number | No | The estimated speech rate multiplier. Valid values: 0.5 to 2. It takes precedence over Speed. To adjust the actual synthesis speed, use Supplement.Voiceover.Speed. |
+   * | PlanningStrategy | String | No | Valid values: auto (default), material_first, creative_first, and hybrid. |
+   * | CreativeFreedom | String | No | The degree of creative freedom. Valid values: conservative, balanced (default), and exploratory. |
+   * | MaterialPolicy.AllowSupplement | Boolean | No | Specifies whether to allow the storyboard to request additional footage. Default value: false. Voiceovers can still be generated when this is disabled. |
+   * | MaterialPolicy.AllowedSources | String[] | No | Must include provided for your own media. You can add search for retrieval and generate for generation. By default, only your own media is used. When supplementation is enabled, retrieval is allowed by default. You must also configure the corresponding Supplement strategy. |
+   * | Background.MediaId | String | Required when Background is set | The media ID of the full-video background image. It cannot be used together with Assemble.BackgroundTemplate. |
+   * | Background.Scope | String | No | The scope of the background application. Only FullTimeline is supported. |
+   * | Background.FitMode | String | No | Valid values: Contain to display fully (default) and Cover to fill and crop. |
+   * | EditorialPreset | String | No | Set to Promo to use the promotional preset. If omitted, no preset is specified. EditorialPreset is set separately for each stage. |
+   * **Deduplication rules for batch generation** are placed in Config.Shots.DiversityPolicy. It measures the overlap within the same job based on the time intervals of the source media.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Enabled | Boolean | No | Specifies whether to enable deduplication. Default value: false. |
+   * | Scope | String | No | The effective scope. Only job is supported. |
+   * | MaxPairwiseOverlapRatio | Number | No | The maximum allowed overlap ratio between any two plans. Valid values: 0 to 1. Default value: 0.2. |
+   * | MaxSourceIntervalUses | Integer | No | The maximum number of times the same source interval can be used. Valid values: 1 to 10. Default value: 2. |
+   * | ExemptRequiredSegments | Boolean | No | Specifies whether to exempt required segments. Default value: true. |
+   * | OnInsufficient | String | No | When media is insufficient, partial_failure allows some plans to fail (default), and best_effort tries to minimize overlap. |
+   * **Candidate shot evaluation** is placed in Config.Shots.EditorialPolicy. All quantities and durations are integers.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Enabled | Boolean | No | Specifies whether to evaluate the editing suitability of candidate clips. Default value: true. |
+   * | MaxCandidates | Integer | No | The maximum number of candidates to evaluate. Valid values: 1 to 32. Default value: 12. |
+   * | InitialCandidates | Integer | No | The number of candidates to evaluate in the first round. Valid values: 1 to 16. Default value: 6. It cannot exceed MaxCandidates. |
+   * | MaxReviewSeconds | Integer | No | The maximum total duration of media to evaluate. Valid values: 1 to 600 seconds. Default value: 180. |
+   * | MaxClipSeconds | Integer | No | The maximum evaluation duration for a single candidate. Valid values: 1 to 60 seconds. Default value: 30. |
+   * | SamplingFps | Integer | No | The number of frames extracted per second during evaluation. Valid values: 2 to 10. Default value: 4. |
+   * ### Config.Supplement: Media supplementation and synthesized voiceover
+   * By default, the system retrieves footage from the input media, reuses existing image overlays and music, and does not automatically generate new videos or images. To use a specified voice for the voiceover, simply fill in Config.Voiceover.VoiceId.
+   * #### Voiceover: Actual voiceover
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Mode | String | No | Auto synthesizes on demand (default). ReuseOnly only reuses existing voiceovers. When reusing, pass only Mode and omit Config.Voiceover.VoiceId. You can omit the entire Supplement.Voiceover when voiceover is disabled. |
+   * | Preset | String | No | Adaptive automatically selects a voiceover scheme. It is only used for Auto. You cannot specify VoiceId, Model, Speed, Volume, or SampleRate at the same time. |
+   * | Model | String | Required when manually adjusting synthesis parameters | Select Wonder-TTS-2.0 or Wonder-TTS-3.0. It is only used for Auto. If a voice is specified, it must match the model. |
+   * | Speed | Number | No | The synthesis speed multiplier. Valid values: 0.5 to 2. Default value: 1 when a model is specified. A value greater than 1 speeds up the voiceover. |
+   * | Volume | Number | No | The synthesis volume multiplier. Valid values: 0.5 to 2. Default value: 1 when a model is specified. |
+   * | SampleRate | Integer | No | The sampling rate in Hz. Valid values: 8000, 16000, 22050, 24000, 32000, 44100, or 48000. Default value: 24000 when a model is specified. |
+   * For example, the following Config estimates the voiceover duration at a 1.1× speech rate and synthesizes the voiceover. The first parameter is used for shot selection, and the second parameter affects the synthesized audio. The final video will also be adapted to the duration according to DurationFit.
+   * ```json
+   * {
+   *   "Shots": {
+   *     "Voiceover": {
+   *       "SpeechRate": 1.1
+   *     }
+   *   },
+   *   "Supplement": {
+   *     "Voiceover": {
+   *       "Mode": "Auto",
+   *       "Model": "Wonder-TTS-3.0",
+   *       "Speed": 1.1
+   *     }
+   *   }
+   * }
+   * ```
+   * #### Visual, ImageOverlay, and Music: Media supplementation strategies
+   * Visual controls the main footage. The default is SearchOnly, with 3 candidates. ImageOverlay controls image overlays, and Music controls the background music in the storyboard. The default for both is ReuseOnly, with 1 candidate. The fields in the following table are written into the corresponding objects, such as Config.Supplement.Visual.Strategy.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Strategy | String | No | ReuseOnly reuses only, SearchOnly searches only, SearchThenGenerate searches first and then generates, and GenerateOnly generates only. Music only supports the first two. |
+   * | CandidateCount | Integer | No | The number of candidates. Valid values: 1 to 10. |
+   * | Search.Sources | String[] | No | Can be filled for search-only strategies. InputMedia uses input media (default), and SearchLibrary uses the media library. Both can be specified at the same time, but no duplicates are allowed. |
+   * | Search.SearchLibraryIds | String[] | Required when SearchLibrary is selected | 1 to 20 media library IDs that you have permission to search. No duplicates are allowed. Omit if no media library is selected. |
+   * | Generation.AllowedMediaTypes | String[] | Required for generation strategies | Specifies the types that can be generated. For Visual, you can fill in ["video","image"] or one of them. For ImageOverlay, you can only fill in ["image"]. |
+   * | Generation.ReferenceMediaIds | String[] | No | Can be filled for generation-only strategies. Up to 20 unique generation reference media IDs. Do not use the IDs from Input.ReferenceMedia. |
+   * #### GenerationBudget: Generation quota
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | MaxVideoSeconds | Number | No | The total number of seconds of video that can be generated. Must be non-negative. Default value: 0. |
+   * | MaxImages | Integer | No | The total number of images that can be generated. Must be non-negative. Default value: 0. |
+   * | MaxAttemptsPerSlot | Integer | No | The maximum number of attempts per media slot. Valid values: 1 to 3. Default value: 2. |
+   * When using a generation strategy, set a positive quota for at least one allowed media type. When no generation strategy is used, the video and image quotas must be 0 or omitted. Generation quotas do not apply to repair rounds.
+   * For example, the following Config allows searching the input media when your own media is insufficient, and generates up to two images if footage is still lacking. If only original footage is allowed, omit this configuration.
+   * ```json
+   * {
+   *   "Shots": {
+   *     "MaterialPolicy": {
+   *       "AllowSupplement": true,
+   *       "AllowedSources": [
+   *         "provided",
+   *         "search",
+   *         "generate"
+   *       ]
+   *     }
+   *   },
+   *   "Supplement": {
+   *     "Visual": {
+   *       "Strategy": "SearchThenGenerate",
+   *       "Search": {
+   *         "Sources": [
+   *           "InputMedia"
+   *         ]
+   *       },
+   *       "Generation": {
+   *         "AllowedMediaTypes": [
+   *           "image"
+   *         ]
+   *       }
+   *     },
+   *     "GenerationBudget": {
+   *       "MaxImages": 2
+   *     }
+   *   }
+   * }
+   * ```
+   * ### Config.Assemble: Editing and output
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | SelectionMode | String | No | QualityFirst prioritizes candidates with better quality (default). PreferDiversity prioritizes diversity. |
+   * | DurationFit | String | No | GlobalSpeed assembles first and then adjusts the overall time (default). Speed allows clip speed changes to fit the duration. Constraints edits according to existing duration constraints. When using a fixed duration and preserving the original script, use the default value first. |
+   * | RenderEnabled | Boolean | No | Default value: true, which renders the final video. Set to false to generate only the timeline. This field is placed in Assemble, while the subtitle switch is placed under Config. |
+   * | QualityFailurePolicy | String | No | When quality does not meet the standards, DeliverPreview returns a preview if deliverable (default), and Fail marks the job as failed. Errors such as the inability to assemble a timeline may still cause failure. |
+   * | PacingPolicy.Style | String | No | The editing pacing. Natural (default) or Fast, which allows denser shot transitions. |
+   * | KenBurnsEnabled | Boolean | No | Specifies whether to apply slow zoom or pan effects to static images. |
+   * | BackgroundTemplate | String | No | wanjingyike-v1 is a built-in background. It only supports horizontal and vertical formats. It cannot be used together with the full-video background in the storyboard. |
+   * | SourceFraming | Object[] | No | Specifies the framing range for original video intervals. Up to 100 items. Each item must fill in all fields listed below. |
+   * | CreativeEditing | Object | No | Configures visual packaging such as titles and transitions, as well as sound effects. |
+   * | BackgroundMusic | Object | No | Specifies or generates background music for the entire video. Do not set this repeatedly if the storyboard has already arranged background music. |
+   * | SoundEffects | Object | No | Generates foley sounds for on-screen actions. |
+   * | EditingKnowledge | Object | No | Retrieves editing methods based on specified conditions. |
+   * **Framing example**: In SourceFraming, each item uses MediaId to specify the original video. Start and End are the start and end seconds of the source video, satisfying 0 ≤ Start < End. Intervals for the same media cannot overlap. X and Y are the coordinates of the upper-left corner, ranging from 0 to 1. Width and Height are the width and height ratios, ranging from 0.01 to 1. The rectangle must not exceed the frame. The following object crops the middle 80% width from the 2nd to the 6th second.
+   * ```json
+   * {"MediaId":"4a5f****e297","Start":2,"End":6,"X":0.1,"Y":0,"Width":0.8,"Height":1}
+   * ```
+   * #### CreativeEditing: Creative packaging
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Enabled | Boolean | No | Set to true to enable autonomous packaging. If this object is passed but Enabled is omitted in non-reference editing, the default is false. Reference editing enables this by default. |
+   * | Brief | String | No | Packaging requirements. Up to 2,000 characters. For example, "Display a concise title only at the beginning". |
+   * | AllowedEffects | String[] | No | Allowed effect categories. No duplicates. Select from the list below when only some effects are needed. |
+   * | RequiredEffects | String[] | No | Required categories. Default is empty. Packaging must be enabled, and the selected items must be within the allowed range. |
+   * | AllowVisualTransitions | Boolean | No | Specifies whether to allow visual transitions. Default is false for normal packaging. It must be enabled when Transition or GraphicTransition is required. |
+   * | RequireApplied | Boolean | No | Specifies whether to require the actual application of effects. Default value: false. When enabled, packaging must be enabled and at least one category of effects must be allowed. |
+   * | PreferredEffectIds | String[] | No | Preferred effect IDs. Up to 20 unique valid catalog IDs. |
+   * Supported effect categories include Title, Motion, Music, SoundEffect, Transition, Sticker, TextMotion, Inset, GraphicTransition, Accent, Layout, LayerComposition, VFX, Filter, and Bubble.
+   * #### BackgroundMusic and SoundEffects: Background music and foley
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Mode | String | Required when this object is specified | Background music supports Reuse or Generate. Foley only supports Generate. |
+   * | MediaId | String | Required when reusing music | The media ID of the music you have permission to use. When reusing, omit Model, Brief, and MaxGenerationJobs. |
+   * | Model | String | No | Used only for generation. Supports Wonder-Audio-1.5. If omitted, this model is used. |
+   * | MaxGenerationJobs | Integer | Required for generation | The maximum number of jobs for each audio type. The minimum is Shots.ScriptCount, and the maximum is 10. RenderEnabled must be enabled during generation, and MediaId cannot be passed. |
+   * | Required | Boolean | No | Specifies whether this type of audio must be delivered. Default value: true for background music and false for foley. |
+   * | Brief | String | No | Can be filled only when generating background music. Up to 1,000 characters. Describes the style of the background music. |
+   * | AllowLoop | Boolean | No | Can be filled only for background music. Specifies whether to allow looping. Default value: false. |
+   * | DuckUnderSpeech | Boolean | No | Can be filled only for background music. Specifies whether to automatically lower the music volume during voiceovers. Default value: true. |
+   * When autonomous packaging is enabled at the same time, the allowed effects must include the corresponding Music or SoundEffect. Use Required to control whether it is mandatory, and do not repeat the requirement in RequiredEffects.
+   * #### EditingKnowledge: Editing method retrieval
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Enabled | Boolean | No | Specifies whether to enable this feature. Default value: false. |
+   * | Query | String | No | The search query. Up to 2,000 characters. |
+   * | MethodIds | String[] | No | Limits the editing methods. Up to 20 unique method IDs. |
+   * | Limit | Integer | No | The number of returned items. Valid values: 1 to 10. Default value: 5. |
+   * ### Shared options for media supplementation and editing
+   * The following fields are filled into Config.Supplement or Config.Assemble respectively, and only take effect in the respective stage.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | ValidationMode | String | No | Deferred defers some checks (default). Strict performs strict validation. |
+   * | ReviewMode | String | No | Draft performs draft-level evaluation (default). Full performs full evaluation. It does not exempt media authorization and necessary format validation. |
+   * | EditorialPreset | String | No | Promo for the promotional preset. The storyboard also supports specifying it separately under Config.Shots. |
+   * ### Reference editing
+   * When you need to borrow the style of another video, specify the reference video in Input.ReferenceMedia. Do not use the reference video as production media, background, background music, or generation reference image. Keep creative packaging enabled, and do not enable AllowRewriteNarration.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | ReferenceMedia.MediaId | String | Required when a reference video is provided | The ID of an independent reference video. It must be 1 to 128 characters in length and contain only letters, numbers, underscores, or hyphens. URLs are not supported. |
+   * | ReferenceMedia.StartTime | Number | No | The sampling start time in seconds. Must be non-negative. Default value: 0. |
+   * | ReferenceMedia.EndTime | Number | No | The sampling end time in seconds. Must be greater than StartTime. |
+   * | ReferenceMedia.Crop | Number[] | No | Fill in the relative frame ratios as [x,y,width,height]. Each value ranges from 0 to 1. Width and height must be greater than 0, and the area must not exceed the boundaries. |
+   * Config.ReferenceEditing is only available when a reference video is provided. When this object is omitted, the system adaptively references all dimensions.
+   * | Field | Type | Required | Purpose and usage |
+   * | --- | --- | --- | --- |
+   * | Mode | String | No | Only Adaptive is supported for adaptive referencing. |
+   * | PreserveNarration | Boolean | No | Preserves the original voiceover script. Only true is supported. |
+   * | Dimensions | Object | No | Controls each dimension with a Boolean value. When the entire object is omitted, all dimensions are enabled. After filling it in, only dimensions explicitly set to true are enabled. At least 1 item must be selected. |
+   * | Priority | String[] | No | The dimensions to prioritize. You can only fill in enabled names, and no duplicates are allowed. |
+   * Optional dimensions include Typography, VisualEffects, Transitions, Layout, ColorStyle, ShotRhythm, and CameraMotion.
+   * For example, to borrow only the pacing and transitions, add {"ReferenceMedia":{"MediaId":"reference_video_ID"}} to Input, and add the following fields to Config.
+   * ```json
+   * {
+   *   "ReferenceEditing": {
+   *     "Dimensions": {
+   *       "ShotRhythm": true,
+   *       "Transitions": true
+   *     },
+   *     "Priority": [
+   *       "ShotRhythm"
+   *     ]
+   *   }
+   * }
+   * ```
+   * 
+   * @param request - SubmitMontageJobRequest
+   * @returns SubmitMontageJobResponse
+   */
+  async submitMontageJob(request: $_model.SubmitMontageJobRequest): Promise<$_model.SubmitMontageJobResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitMontageJobWithOptions(request, runtime);
+  }
+
+  /**
+   * Submits a final video composition task.
    * 
    * @param request - SubmitStoryboardComposeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2664,7 +3464,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits a video composition task.
+   * Submits a final video composition task.
    * 
    * @param request - SubmitStoryboardComposeRequest
    * @returns SubmitStoryboardComposeResponse
@@ -2803,7 +3603,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits batch storyboard generation.
+   * Submits batch shot generation.
    * 
    * @param request - SubmitStoryboardShotGenerateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2846,7 +3646,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Submits batch storyboard generation.
+   * Submits batch shot generation.
    * 
    * @param request - SubmitStoryboardShotGenerateRequest
    * @returns SubmitStoryboardShotGenerateResponse
@@ -3613,7 +4413,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies materials.
+   * Updates the material.
    * 
    * @param request - UpdateStoryboardMaterialRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3648,7 +4448,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies materials.
+   * Updates the material.
    * 
    * @param request - UpdateStoryboardMaterialRequest
    * @returns UpdateStoryboardMaterialResponse

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateUploadMediaResponseBodyUploadCredentials extends $dara.Model {
   /**
    * @remarks
-   * The temporary STS AccessKey ID. This field is returned when `STS_TOKEN` is used.
+   * The temporary STS AccessKey ID. This field is returned when STS_TOKEN is used.
    * 
    * @example
    * STS.NUgYrLnoC63mLqWeRtYuIoPaSdF
@@ -13,7 +13,7 @@ export class CreateUploadMediaResponseBodyUploadCredentials extends $dara.Model 
   accessKeyId?: string;
   /**
    * @remarks
-   * The temporary STS AccessKey secret. This field is returned when `STS_TOKEN` is used.
+   * The temporary STS AccessKey secret. This field is returned when STS_TOKEN is used.
    * 
    * @example
    * CVwjCkNzTMupZ8nRtYeXwQaBcDfGhIjK
@@ -21,7 +21,7 @@ export class CreateUploadMediaResponseBodyUploadCredentials extends $dara.Model 
   accessKeySecret?: string;
   /**
    * @remarks
-   * The OSS bucket. This field is returned when `STS_TOKEN`, `POST_POLICY`, or `PRESIGNED_URL` is used.
+   * The OSS bucket. This field is returned when STS_TOKEN, POST_POLICY, or PRESIGNED_URL is used.
    * 
    * @example
    * yike-shared-ap-southeast-1-1
@@ -37,7 +37,7 @@ export class CreateUploadMediaResponseBodyUploadCredentials extends $dara.Model 
   expiration?: string;
   /**
    * @remarks
-   * The Base64-encoded PostObject policy. This field is returned when `POST_POLICY` is used.
+   * The Base64-encoded PostObject policy. This field is returned when POST_POLICY is used.
    * 
    * @example
    * eyJleHBpcmF0aW9uIjoiMjAyNi0xMS0xOFQxMjowMDowMFoiLCJjb25kaXRpb25zIjpbXX0=
@@ -45,15 +45,15 @@ export class CreateUploadMediaResponseBodyUploadCredentials extends $dara.Model 
   policy?: string;
   /**
    * @remarks
-   * The AccessKey ID used for the signature. This field is returned when `POST_POLICY` is used.
+   * The AccessKey ID used for the signature. This field is returned when POST_POLICY is used.
    * 
    * @example
-   * LTAI5tG8XkQmP2vR9wYzAbCd
+   * LTAI5tG8Xk****vR9wYzAbCd
    */
   postAccessKeyId?: string;
   /**
    * @remarks
-   * The destination endpoint for the POST request. This field is returned when `POST_POLICY` is used.
+   * The target endpoint for the POST request. This field is returned when POST_POLICY is used.
    * 
    * @example
    * https://yike-shared-ap-southeast-1-1.oss-ap-southeast-1.aliyuncs.com
@@ -69,7 +69,7 @@ export class CreateUploadMediaResponseBodyUploadCredentials extends $dara.Model 
   region?: string;
   /**
    * @remarks
-   * The STS security token. This field is returned when `STS_TOKEN` is used.
+   * The STS security token. This field is returned when STS_TOKEN is used.
    * 
    * @example
    * CAISjgJ1q6Ft5B2yfSjIr5DDEOTM2pZ6g7oIExampleToken
@@ -77,7 +77,7 @@ export class CreateUploadMediaResponseBodyUploadCredentials extends $dara.Model 
   securityToken?: string;
   /**
    * @remarks
-   * The PostObject signature. This field is returned when `POST_POLICY` is used.
+   * The PostObject signature. This field is returned when POST_POLICY is used.
    * 
    * @example
    * vXkQ9dRt2mLpN8sYwZaBcDfEgHj=
@@ -85,7 +85,7 @@ export class CreateUploadMediaResponseBodyUploadCredentials extends $dara.Model 
   signature?: string;
   /**
    * @remarks
-   * The pre-signed PUT URL. This field is returned when `PRESIGNED_URL` is used.
+   * The pre-signed PUT URL. This field is returned when PRESIGNED_URL is used.
    * 
    * @example
    * https://yike-shared-ap-southeast-1-1.oss-ap-southeast-1.aliyuncs.com/yike-v1/.../demo.mp4?Expires=1763467200&OSSAccessKeyId=STS.xxx&Signature=xxx
@@ -135,7 +135,7 @@ export class CreateUploadMediaResponseBodyUploadCredentials extends $dara.Model 
 export class CreateUploadMediaResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unsigned OSS URL of the file in the `oss://bucket/objectKey` format.
+   * The unsigned OSS URL of the file in the oss://bucket/objectKey format.
    * 
    * @example
    * oss://yike-shared-ap-southeast-1-1/yike-v1/gi3dkn-gi3dkn/2026-11-18/08/video/b7e94fc0e1bf71f1bfa2f6e7c5486601aB3xYz01.mp4
@@ -151,7 +151,7 @@ export class CreateUploadMediaResponseBody extends $dara.Model {
   mediaId?: string;
   /**
    * @remarks
-   * The OSS object key in the `yike-v1/uid segment-ws segment/date/hour/type/mediaId+random string+source suffix.file name extension` format.
+   * The OSS object key in the yike-v1/uid segment-ws segment/date/hour/type/mediaId+random string+source suffix.file name extension format.
    * 
    * @example
    * yike-v1/gi3dkn-gi3dkn/2026-11-18/08/video/b7e94fc0e1bf71f1bfa2f6e7c5486601aB3xYz01.mp4
@@ -167,7 +167,7 @@ export class CreateUploadMediaResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The storage location identifier in the `bucket.endpoint` format.
+   * The storage location identifier in the bucket.endpoint format.
    * 
    * @example
    * yike-shared-ap-southeast-1-1.oss-ap-southeast-1.aliyuncs.com
@@ -175,7 +175,7 @@ export class CreateUploadMediaResponseBody extends $dara.Model {
   storageLocation?: string;
   /**
    * @remarks
-   * The expiration time of the ticket in UTC and ISO 8601 format. This field is returned when `UPLOAD_TICKET` is used.
+   * The expiration time of the ticket in UTC and ISO 8601 format. This field is returned when UPLOAD_TICKET is used.
    * 
    * @example
    * 2026-11-18T12:00:00Z
@@ -183,12 +183,12 @@ export class CreateUploadMediaResponseBody extends $dara.Model {
   ticketExpiration?: string;
   /**
    * @remarks
-   * The upload credentials. Some fields may be empty depending on the `CredentialType`.
+   * The upload credentials. Some fields may be empty depending on CredentialType.
    */
   uploadCredentials?: CreateUploadMediaResponseBodyUploadCredentials;
   /**
    * @remarks
-   * The upload ticket. This field is returned when `UPLOAD_TICKET` is used. It is a 27-character string in the UT1+region code+random string+check digit format. A real credential is issued based on this ticket during a ticket exchange.
+   * The upload ticket. This field is returned when UPLOAD_TICKET is used. It is a 27-character string in the UT1+region code+random string+check digit format. The actual credential is issued based on this ticket during ticket exchange.
    * 
    * @example
    * UT1SGK7M2QX9R4T6V8W0Y3Z5ABC

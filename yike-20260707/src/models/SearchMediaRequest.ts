@@ -24,6 +24,14 @@ export class SearchMediaRequest extends $dara.Model {
   categoryId?: number;
   /**
    * @remarks
+   * Specifies whether to query public media assets.
+   * 
+   * @example
+   * false
+   */
+  isPublicAsset?: boolean;
+  /**
+   * @remarks
    * The filter conditions. For syntax rules, see [Media asset search protocol](https://www.alibabacloud.com/help/en/ims/developer-reference/media-asset-search-filter-description).
    * 
    * @example
@@ -74,6 +82,7 @@ export class SearchMediaRequest extends $dara.Model {
     return {
       bizConfig: 'BizConfig',
       categoryId: 'CategoryId',
+      isPublicAsset: 'IsPublicAsset',
       match: 'Match',
       pageNo: 'PageNo',
       pageSize: 'PageSize',
@@ -87,6 +96,7 @@ export class SearchMediaRequest extends $dara.Model {
     return {
       bizConfig: 'string',
       categoryId: 'number',
+      isPublicAsset: 'boolean',
       match: 'string',
       pageNo: 'number',
       pageSize: 'number',

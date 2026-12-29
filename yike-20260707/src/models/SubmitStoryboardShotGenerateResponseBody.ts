@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitStoryboardShotGenerateResponseBodyArtifacts extends $dara.Model {
   /**
    * @remarks
-   * The asset ID. This is the media asset ID obtained after registration.
+   * The asset ID, which is the media asset ID obtained after registration.
    * 
    * @example
    * xxxx77i16crgqtn96ip914bmixxxx
@@ -13,7 +13,7 @@ export class SubmitStoryboardShotGenerateResponseBodyArtifacts extends $dara.Mod
   assetId?: string;
   /**
    * @remarks
-   * The asset name. The name must remain consistent for the same asset across calls.
+   * The asset name. The name of the same asset must remain consistent across consecutive calls.
    * 
    * @example
    * test_00x

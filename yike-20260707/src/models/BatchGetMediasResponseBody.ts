@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList extends $dara.Model {
   /**
    * @remarks
-   * The bitrate.
+   * The bitrate of the file.
    * 
    * @example
    * 48236800
@@ -71,7 +71,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList
   codecTimeBase?: string;
   /**
    * @remarks
-   * The duration.
+   * The duration of the file.
    * 
    * @example
    * 15
@@ -143,7 +143,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList
   startTime?: string;
   /**
    * @remarks
-   * The timebase.
+   * The time base.
    * 
    * @example
    * 1/48000
@@ -207,7 +207,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList
 export class BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo extends $dara.Model {
   /**
    * @remarks
-   * The bitrate.
+   * The bitrate of the file.
    * 
    * @example
    * 30
@@ -215,7 +215,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo exten
   bitrate?: string;
   /**
    * @remarks
-   * The duration.
+   * The duration of the file.
    * 
    * @example
    * 200
@@ -231,7 +231,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo exten
   fileName?: string;
   /**
    * @remarks
-   * The size of the file, in bytes.
+   * The size of the file in bytes.
    * 
    * @example
    * 191
@@ -263,7 +263,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo exten
   fileUrl?: string;
   /**
    * @remarks
-   * The container format.
+   * The container format of the file.
    * 
    * @example
    * jpg
@@ -271,7 +271,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo exten
   formatName?: string;
   /**
    * @remarks
-   * The height.
+   * The height of the video.
    * 
    * @example
    * 416
@@ -287,7 +287,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo exten
   region?: string;
   /**
    * @remarks
-   * The width.
+   * The width of the video.
    * 
    * @example
    * 640
@@ -377,7 +377,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListSubtitleStreamInfoL
   codecTimeBase?: string;
   /**
    * @remarks
-   * The duration.
+   * The duration of the file.
    * 
    * @example
    * 6
@@ -409,7 +409,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListSubtitleStreamInfoL
   startTime?: string;
   /**
    * @remarks
-   * The timebase.
+   * The time base.
    * 
    * @example
    * 1/1000000
@@ -465,7 +465,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList
   avgFPS?: string;
   /**
    * @remarks
-   * The bitrate.
+   * The bitrate of the file.
    * 
    * @example
    * 23736607
@@ -521,7 +521,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList
   dar?: string;
   /**
    * @remarks
-   * The duration.
+   * The duration of the file.
    * 
    * @example
    * 6
@@ -537,7 +537,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList
   fps?: string;
   /**
    * @remarks
-   * Indicates whether the video stream contains B-frames.
+   * Specifies whether B-frames are present.
    * 
    * @example
    * 2
@@ -545,7 +545,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList
   hasBFrames?: string;
   /**
    * @remarks
-   * The height.
+   * The height of the video.
    * 
    * @example
    * 0
@@ -553,7 +553,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList
   height?: string;
   /**
    * @remarks
-   * The index of the video stream.
+   * The video stream index.
    * 
    * @example
    * 1
@@ -633,7 +633,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList
   startTime?: string;
   /**
    * @remarks
-   * The timebase.
+   * The time base.
    * 
    * @example
    * 1/10240
@@ -641,7 +641,7 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList
   timebase?: string;
   /**
    * @remarks
-   * The width.
+   * The width of the video.
    * 
    * @example
    * 720
@@ -717,12 +717,12 @@ export class BatchGetMediasResponseBodyMediaInfosFileInfoListVideoStreamInfoList
 export class BatchGetMediasResponseBodyMediaInfosFileInfoList extends $dara.Model {
   /**
    * @remarks
-   * The audio stream information. A media asset may contain multiple audio streams.
+   * The information about the audio streams. A media asset may contain multiple audio streams.
    */
   audioStreamInfoList?: BatchGetMediasResponseBodyMediaInfosFileInfoListAudioStreamInfoList[];
   /**
    * @remarks
-   * The basic information about the file, including the duration and size.
+   * The basic information of the file, including duration and size.
    */
   fileBasicInfo?: BatchGetMediasResponseBodyMediaInfosFileInfoListFileBasicInfo;
   /**
@@ -809,7 +809,7 @@ export class BatchGetMediasResponseBodyMediaInfosMediaBasicInfo extends $dara.Mo
   createTime?: string;
   /**
    * @remarks
-   * The description.
+   * The description of the media asset.
    * 
    * @example
    * sample_description
@@ -833,7 +833,7 @@ export class BatchGetMediasResponseBodyMediaInfosMediaBasicInfo extends $dara.Mo
   mediaId?: string;
   /**
    * @remarks
-   * The tags.
+   * The tags of the media asset.
    * 
    * @example
    * tag1，tag2
@@ -849,12 +849,20 @@ export class BatchGetMediasResponseBodyMediaInfosMediaBasicInfo extends $dara.Mo
   mediaType?: string;
   /**
    * @remarks
-   * The time when the media asset was modified.
+   * The time when the media asset was last modified.
    * 
    * @example
    * 2021-01-08T16:52:04Z
    */
   modifiedTime?: string;
+  /**
+   * @remarks
+   * The custom unique identifiers defined by the customer.
+   * 
+   * @example
+   * md435****36754
+   */
+  referenceId?: string;
   /**
    * @remarks
    * The snapshots.
@@ -865,7 +873,7 @@ export class BatchGetMediasResponseBodyMediaInfosMediaBasicInfo extends $dara.Mo
   snapshots?: string;
   /**
    * @remarks
-   * The source.
+   * The source of the media asset.
    * 
    * @example
    * oss
@@ -881,7 +889,7 @@ export class BatchGetMediasResponseBodyMediaInfosMediaBasicInfo extends $dara.Mo
   spriteImages?: string;
   /**
    * @remarks
-   * The status of the resource.
+   * The status of the media asset.
    * 
    * @example
    * Normal
@@ -889,7 +897,7 @@ export class BatchGetMediasResponseBodyMediaInfosMediaBasicInfo extends $dara.Mo
   status?: string;
   /**
    * @remarks
-   * The title.
+   * The title of the media asset.
    * 
    * @example
    * title
@@ -915,6 +923,7 @@ export class BatchGetMediasResponseBodyMediaInfosMediaBasicInfo extends $dara.Mo
       mediaTags: 'MediaTags',
       mediaType: 'MediaType',
       modifiedTime: 'ModifiedTime',
+      referenceId: 'ReferenceId',
       snapshots: 'Snapshots',
       source: 'Source',
       spriteImages: 'SpriteImages',
@@ -936,6 +945,7 @@ export class BatchGetMediasResponseBodyMediaInfosMediaBasicInfo extends $dara.Mo
       mediaTags: 'string',
       mediaType: 'string',
       modifiedTime: 'string',
+      referenceId: 'string',
       snapshots: 'string',
       source: 'string',
       spriteImages: 'string',
@@ -1022,7 +1032,7 @@ export class BatchGetMediasResponseBodyMediaInfos extends $dara.Model {
   fileInfoList?: BatchGetMediasResponseBodyMediaInfosFileInfoList[];
   /**
    * @remarks
-   * The basic information about the media asset.
+   * The basic information of the media asset.
    */
   mediaBasicInfo?: BatchGetMediasResponseBodyMediaInfosMediaBasicInfo;
   /**
@@ -1092,7 +1102,7 @@ export class BatchGetMediasResponseBody extends $dara.Model {
   ignoredList?: string[];
   /**
    * @remarks
-   * The collection of media assets that meet the requirements.
+   * The collection of matching media assets.
    */
   mediaInfos?: BatchGetMediasResponseBodyMediaInfos[];
   /**

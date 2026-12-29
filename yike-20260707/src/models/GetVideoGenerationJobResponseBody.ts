@@ -13,7 +13,7 @@ export class GetVideoGenerationJobResponseBodyVideoGenerationJob extends $dara.M
   aspectRatio?: string;
   /**
    * @remarks
-   * The video duration. Unit: seconds.
+   * The video duration, in seconds.
    * 
    * @example
    * 5
@@ -21,7 +21,7 @@ export class GetVideoGenerationJobResponseBodyVideoGenerationJob extends $dara.M
   duration?: string;
   /**
    * @remarks
-   * The error message. The value is a string and is returned when the task status is Failed.
+   * The error message. This field is of the String type and is returned when the job status is Failed.
    * 
    * @example
    * Input file not found.
@@ -29,10 +29,18 @@ export class GetVideoGenerationJobResponseBodyVideoGenerationJob extends $dara.M
   errorMessage?: string;
   /**
    * @remarks
-   * The task input.
+   * The extended response fields.
    * 
    * @example
-   * {"Prompt":"Image 1 is on the basketball court, performing a slam dunk using Image 2","Medias":[{"Type":"image","Url":"https://xxx/xxx.jpg"},{"Type":"image","Url":"https://xxx/xxx.jpg"}]}
+   * {\"ErrorCode\":\"InvalidParameter\",\"ErrorMessage\":\"media[1]: Audio duration must be 2 to 45 seconds\"
+   */
+  extendData?: string;
+  /**
+   * @remarks
+   * The job input.
+   * 
+   * @example
+   * {"Prompt":"Image 1 is on the basketball court, performing a slam dunk with Image 2","Medias":[{"Type":"image","Url":"https://xxx/xxx.jpg"},{"Type":"image","Url":"https://xxx/xxx.jpg"}]}
    */
   input?: string;
   /**
@@ -45,7 +53,7 @@ export class GetVideoGenerationJobResponseBodyVideoGenerationJob extends $dara.M
   jobId?: string;
   /**
    * @remarks
-   * The task feature configuration. Currently, no configuration is required.
+   * The job feature configuration. No configuration is required at this time.
    * 
    * @example
    * {}
@@ -77,8 +85,9 @@ export class GetVideoGenerationJobResponseBodyVideoGenerationJob extends $dara.M
   n?: number;
   /**
    * @remarks
-   * The generation result. The value is a JSON string that contains the following fields:
-   * Medias: the list of media information (Media objects). The Media object includes the following fields:
+   * The generation result in JSON string format. It contains the following fields:
+   * 
+   * Medias: the list of media information (Media objects). The fields of a Media object include:
    * MediaId: String. The media asset ID.
    * OutputUrl: String. The media URL, including the authentication string.
    * 
@@ -104,12 +113,12 @@ export class GetVideoGenerationJobResponseBodyVideoGenerationJob extends $dara.M
   scene?: string;
   /**
    * @remarks
-   * The task status. Valid values:
-   * - Created: The task is created.
-   * - Queuing: The task is queuing.
-   * - Executing: The task is executing.
-   * - Finished: The task ran successfully.
-   * - Failed: The task failed.
+   * The job status. Valid values:
+   * - Created: The job is created.
+   * - Queuing: The job is in the queue.
+   * - Executing: The job is being executed.
+   * - Finished: The job succeeded.
+   * - Failed: The job failed.
    * 
    * @example
    * Executing
@@ -117,7 +126,7 @@ export class GetVideoGenerationJobResponseBodyVideoGenerationJob extends $dara.M
   status?: string;
   /**
    * @remarks
-   * The user business information.
+   * The user business data.
    * 
    * @example
    * {}
@@ -128,6 +137,7 @@ export class GetVideoGenerationJobResponseBodyVideoGenerationJob extends $dara.M
       aspectRatio: 'AspectRatio',
       duration: 'Duration',
       errorMessage: 'ErrorMessage',
+      extendData: 'ExtendData',
       input: 'Input',
       jobId: 'JobId',
       jobParameters: 'JobParameters',
@@ -147,6 +157,7 @@ export class GetVideoGenerationJobResponseBodyVideoGenerationJob extends $dara.M
       aspectRatio: 'string',
       duration: 'string',
       errorMessage: 'string',
+      extendData: 'string',
       input: 'string',
       jobId: 'string',
       jobParameters: 'string',
@@ -181,7 +192,7 @@ export class GetVideoGenerationJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The video generation task.
+   * The video generation job.
    */
   videoGenerationJob?: GetVideoGenerationJobResponseBodyVideoGenerationJob;
   static names(): { [key: string]: string } {

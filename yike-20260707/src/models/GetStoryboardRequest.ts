@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetStoryboardRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the storyboard. This ID is returned by the CreateStoryboard operation and serves as the unique identifier for the storyboard.
+   * The ID of the storyboard. This ID is returned by CreateStoryboard and serves as the unique identifier for the storyboard.
    * 
    * @example
    * xxx134xxx

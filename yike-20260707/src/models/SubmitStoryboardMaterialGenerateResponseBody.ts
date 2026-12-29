@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitStoryboardMaterialGenerateResponseBodyArtifacts extends $dara.Model {
   /**
    * @remarks
-   * The asset ID, which is the media asset ID obtained after registration.
+   * The artifact ID, which is the media asset ID obtained after registration.
    * 
    * @example
    * xxxx77i16crgqtn96ip914bmixxxx
@@ -13,7 +13,7 @@ export class SubmitStoryboardMaterialGenerateResponseBodyArtifacts extends $dara
   assetId?: string;
   /**
    * @remarks
-   * The asset name. The name of the same asset must remain consistent across calls.
+   * The artifact name. The name of the same artifact must remain consistent across consecutive calls.
    * 
    * @example
    * test_00x
@@ -21,7 +21,7 @@ export class SubmitStoryboardMaterialGenerateResponseBodyArtifacts extends $dara
   name?: string;
   /**
    * @remarks
-   * The asset status. Valid values: generating, completed, and failed.
+   * The artifact status. Valid values: generating, completed, failed.
    * 
    * @example
    * generating
@@ -29,7 +29,7 @@ export class SubmitStoryboardMaterialGenerateResponseBodyArtifacts extends $dara
   status?: string;
   /**
    * @remarks
-   * The asset type. Valid values: image, audio, video, document, mainBody, and editing.
+   * The asset type. Valid values: image, audio, video, document, mainBody, editing.
    * 
    * @example
    * image
@@ -65,7 +65,7 @@ export class SubmitStoryboardMaterialGenerateResponseBodyArtifacts extends $dara
 export class SubmitStoryboardMaterialGenerateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of assets.
+   * The list of artifacts.
    * 
    * @example
    * [{
