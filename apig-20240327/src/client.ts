@@ -762,7 +762,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription period is fixed at one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order is accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance slot is reserved until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+   * Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription is fixed for one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order has been accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance lock is retained until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+   * 
+   * @remarks
+   * Converts a specified pay-as-you-go gateway to a subscription gateway in place. The conversion is fixed for one month and auto-renewal is disabled. A successful response only indicates that the order has been accepted. Payment and fulfillment are completed asynchronously.
    * 
    * @param request - ChangeGatewayChargeTypeRequest
    * @param headers - map
@@ -795,7 +798,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription period is fixed at one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order is accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance slot is reserved until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+   * Converts a specified pay-as-you-go gateway to a subscription gateway in place. The subscription is fixed for one month and auto-renewal is disabled. You can view the expiration time by using the ExpireTimestamp parameter in the GetGateway operation. The gateway must belong to the current caller and be in the Running state. Serverless and MultiTenantServerless gateways do not support this conversion. A successful response only indicates that the conversion order has been accepted and submitted. Payment and fulfillment are completed asynchronously. Duplicate orders for the same gateway and target billing method are not placed within the acceptance window. If the order result is unknown, the acceptance lock is retained until the validity period expires before you can retry. If the target billing method is the same as the current billing method, the Conflict.GatewayChargeTypeUnchanged error is returned.
+   * 
+   * @remarks
+   * Converts a specified pay-as-you-go gateway to a subscription gateway in place. The conversion is fixed for one month and auto-renewal is disabled. A successful response only indicates that the order has been accepted. Payment and fulfillment are completed asynchronously.
    * 
    * @param request - ChangeGatewayChargeTypeRequest
    * @returns ChangeGatewayChargeTypeResponse
@@ -6306,8 +6312,7 @@ export default class Client extends OpenApi {
    * Queries the usage details of a subject under a gateway quota throttling rule, including the used quota, total quota, whether the limit is exceeded, usage details, and consumption records.
    * 
    * @remarks
-   * This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19.
-   * Before you begin: Make sure that the target gateway has enabled the Simple Log Service (SLS) log delivery feature by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
+   * This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before calling this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
    * 
    * @param request - GetGatewayQuotaRuleSubjectUsageRequest
    * @param headers - map
@@ -6359,8 +6364,7 @@ export default class Client extends OpenApi {
    * Queries the usage details of a subject under a gateway quota throttling rule, including the used quota, total quota, whether the limit is exceeded, usage details, and consumption records.
    * 
    * @remarks
-   * This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19.
-   * Before you begin: Make sure that the target gateway has enabled the Simple Log Service (SLS) log delivery feature by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
+   * This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before calling this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
    * 
    * @param request - GetGatewayQuotaRuleSubjectUsageRequest
    * @returns GetGatewayQuotaRuleSubjectUsageResponse
@@ -6605,7 +6609,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves HTTP API information.
+   * Retrieves the HTTP API information.
    * 
    * @remarks
    * Retrieves the details of a specified HTTP API, including basic information and configurations.
@@ -6641,7 +6645,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves HTTP API information.
+   * Retrieves the HTTP API information.
    * 
    * @remarks
    * Retrieves the details of a specified HTTP API, including basic information and configurations.
@@ -9645,6 +9649,61 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries all operation records of the current add-on package under a gateway quota rule.
+   * 
+   * @remarks
+   * Paginates results in descending order of operation time and record ID. The current add-on package retains all original operations when the cycle is reset. Original package records are not returned after a natural cycle transition or rebinding. An empty page is returned if no package currently exists.
+   * 
+   * @param request - ListGatewayQuotaRuleSubjectPackageOperationsRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListGatewayQuotaRuleSubjectPackageOperationsResponse
+   */
+  async listGatewayQuotaRuleSubjectPackageOperationsWithOptions(gatewayId: string, ruleId: string, subjectId: string, request: $_model.ListGatewayQuotaRuleSubjectPackageOperationsRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListGatewayQuotaRuleSubjectPackageOperationsResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListGatewayQuotaRuleSubjectPackageOperations",
+      version: "2024-03-27",
+      protocol: "HTTPS",
+      pathname: `/v1/gateways/${$dara.URL.percentEncode(gatewayId)}/quota-rules/${$dara.URL.percentEncode(ruleId)}/subjects/${$dara.URL.percentEncode(subjectId)}/package-operations`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListGatewayQuotaRuleSubjectPackageOperationsResponse>(await this.callApi(params, req, runtime), new $_model.ListGatewayQuotaRuleSubjectPackageOperationsResponse({}));
+  }
+
+  /**
+   * Queries all operation records of the current add-on package under a gateway quota rule.
+   * 
+   * @remarks
+   * Paginates results in descending order of operation time and record ID. The current add-on package retains all original operations when the cycle is reset. Original package records are not returned after a natural cycle transition or rebinding. An empty page is returned if no package currently exists.
+   * 
+   * @param request - ListGatewayQuotaRuleSubjectPackageOperationsRequest
+   * @returns ListGatewayQuotaRuleSubjectPackageOperationsResponse
+   */
+  async listGatewayQuotaRuleSubjectPackageOperations(gatewayId: string, ruleId: string, subjectId: string, request: $_model.ListGatewayQuotaRuleSubjectPackageOperationsRequest): Promise<$_model.ListGatewayQuotaRuleSubjectPackageOperationsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listGatewayQuotaRuleSubjectPackageOperationsWithOptions(gatewayId, ruleId, subjectId, request, headers, runtime);
+  }
+
+  /**
    * Queries the FinOps quota rules associated with a gateway.
    * 
    * @remarks
@@ -10112,7 +10171,7 @@ export default class Client extends OpenApi {
    * Retrieves a list of API operations.
    * 
    * @remarks
-   * Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+   * Queries the API operations of a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
    * 
    * @param request - ListHttpApiOperationsRequest
    * @param headers - map
@@ -10196,7 +10255,7 @@ export default class Client extends OpenApi {
    * Retrieves a list of API operations.
    * 
    * @remarks
-   * Queries the list of API operations for a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
+   * Queries the API operations of a specified HTTP API. Supports filtering by request method, path prefix, and API operation name, and returns pagination information.
    * 
    * @param request - ListHttpApiOperationsRequest
    * @returns ListHttpApiOperationsResponse
@@ -10309,7 +10368,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of HTTP APIs.
+   * Retrieves the list of HTTP APIs.
    * 
    * @param request - ListHttpApisRequest
    * @param headers - map
@@ -10406,7 +10465,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves a list of HTTP APIs.
+   * Retrieves the list of HTTP APIs.
    * 
    * @param request - ListHttpApisRequest
    * @returns ListHttpApisResponse
@@ -10805,7 +10864,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
+   * Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier.
+   * 
+   * @remarks
+   * Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each model card. Supports filtering by model provider and gateway.
    * 
    * @param request - ListModelCardsRequest
    * @param headers - map
@@ -10842,7 +10904,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of model cards and returns the model name, model provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier provider.
+   * Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier.
+   * 
+   * @remarks
+   * Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each model card. Supports filtering by model provider and gateway.
    * 
    * @param request - ListModelCardsRequest
    * @returns ListModelCardsResponse
@@ -12808,6 +12873,69 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Recharges a supplemental package for a consumer or consumer group under a gateway quota rule.
+   * 
+   * @remarks
+   * Adds quota only to the currently valid credit binding. Direct recharge example: {"amount":"20","clientToken":"recharge-uuid-001"}. Example for binding and period restriction during query: {"amount":"20","clientToken":"recharge-uuid-002","rechargeContext":"opaque-window-context"}. Replace the example validation values with actual query values. If no validation value is provided and the period has expired or the binding has changed upon initial acceptance, the quota is added to the valid target at the time of acceptance. If a timeout occurs, retry with the original parameters and the original clientToken. A single accepted recharge increases the quota only once.
+   * 
+   * @param request - RechargeGatewayQuotaRuleSubjectPackageRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns RechargeGatewayQuotaRuleSubjectPackageResponse
+   */
+  async rechargeGatewayQuotaRuleSubjectPackageWithOptions(gatewayId: string, ruleId: string, subjectId: string, request: $_model.RechargeGatewayQuotaRuleSubjectPackageRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.RechargeGatewayQuotaRuleSubjectPackageResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.amount)) {
+      body["amount"] = request.amount;
+    }
+
+    if (!$dara.isNull(request.clientToken)) {
+      body["clientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.rechargeContext)) {
+      body["rechargeContext"] = request.rechargeContext;
+    }
+
+    if (!$dara.isNull(request.remark)) {
+      body["remark"] = request.remark;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "RechargeGatewayQuotaRuleSubjectPackage",
+      version: "2024-03-27",
+      protocol: "HTTPS",
+      pathname: `/v1/gateways/${$dara.URL.percentEncode(gatewayId)}/quota-rules/${$dara.URL.percentEncode(ruleId)}/subjects/${$dara.URL.percentEncode(subjectId)}/package-recharges`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.RechargeGatewayQuotaRuleSubjectPackageResponse>(await this.callApi(params, req, runtime), new $_model.RechargeGatewayQuotaRuleSubjectPackageResponse({}));
+  }
+
+  /**
+   * Recharges a supplemental package for a consumer or consumer group under a gateway quota rule.
+   * 
+   * @remarks
+   * Adds quota only to the currently valid credit binding. Direct recharge example: {"amount":"20","clientToken":"recharge-uuid-001"}. Example for binding and period restriction during query: {"amount":"20","clientToken":"recharge-uuid-002","rechargeContext":"opaque-window-context"}. Replace the example validation values with actual query values. If no validation value is provided and the period has expired or the binding has changed upon initial acceptance, the quota is added to the valid target at the time of acceptance. If a timeout occurs, retry with the original parameters and the original clientToken. A single accepted recharge increases the quota only once.
+   * 
+   * @param request - RechargeGatewayQuotaRuleSubjectPackageRequest
+   * @returns RechargeGatewayQuotaRuleSubjectPackageResponse
+   */
+  async rechargeGatewayQuotaRuleSubjectPackage(gatewayId: string, ruleId: string, subjectId: string, request: $_model.RechargeGatewayQuotaRuleSubjectPackageRequest): Promise<$_model.RechargeGatewayQuotaRuleSubjectPackageResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.rechargeGatewayQuotaRuleSubjectPackageWithOptions(gatewayId, ruleId, subjectId, request, headers, runtime);
+  }
+
+  /**
    * Refreshes the OAuth code for the plugin hosted repository.
    * 
    * @param request - RefreshPluginOAuthCodeRequest
@@ -14464,6 +14592,9 @@ export default class Client extends OpenApi {
   /**
    * Updates the feature parameters of a gateway.
    * 
+   * @remarks
+   * Updates the feature parameters of a specified gateway. You can specify the feature parameter to modify by its name and set its value.
+   * 
    * @param request - UpdateGatewayFeatureRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14496,6 +14627,9 @@ export default class Client extends OpenApi {
 
   /**
    * Updates the feature parameters of a gateway.
+   * 
+   * @remarks
+   * Updates the feature parameters of a specified gateway. You can specify the feature parameter to modify by its name and set its value.
    * 
    * @param request - UpdateGatewayFeatureRequest
    * @returns UpdateGatewayFeatureResponse

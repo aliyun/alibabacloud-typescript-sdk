@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ChangeGatewayChargeTypeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The response code. Ok is returned if the request is successful.
    * 
    * @example
    * Ok
@@ -13,7 +13,7 @@ export class ChangeGatewayChargeTypeResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message.
+   * The response message, which describes the request processing result.
    * 
    * @example
    * success
@@ -21,7 +21,7 @@ export class ChangeGatewayChargeTypeResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Id of the request
+   * The request ID.
    * 
    * @example
    * DC7A7D5B-13A7-5D71-95B5-75C2F8C4B5E5

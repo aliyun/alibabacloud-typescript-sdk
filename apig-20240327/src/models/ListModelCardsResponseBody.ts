@@ -6,7 +6,7 @@ import { DataPricingPerMillionTokensValue } from "./DataPricingPerMillionTokensV
 export class ListModelCardsResponseBodyDataAvailablePaths extends $dara.Model {
   /**
    * @remarks
-   * Specifies /v1/chat/completions only when converting new Messages.
+   * Specify /v1/chat/completions only when converting to the new Messages format.
    * 
    * @example
    * /v1/chat/completions
@@ -22,10 +22,10 @@ export class ListModelCardsResponseBodyDataAvailablePaths extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The type identifier of the available paths record. The set of valid values is not declared in the API definition.
+   * The type identifier of the available path record. The set of valid values is not declared in the API definition.
    * 
    * @example
-   * type-xxxxxxxx
+   * OpenAICompatible
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -59,7 +59,7 @@ export class ListModelCardsResponseBodyDataMeta extends $dara.Model {
    * The description text of the model card.
    * 
    * @example
-   * The sample description text of the model card
+   * Sample description text for the model card
    */
   description?: string;
   static names(): { [key: string]: string } {
@@ -86,12 +86,12 @@ export class ListModelCardsResponseBodyDataMeta extends $dara.Model {
 export class ListModelCardsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for availability.
+   * The list of available paths for the model card. Each element consists of the path and type members. The API definition does not specify the criteria for determining availability.
    */
   availablePaths?: ListModelCardsResponseBodyDataAvailablePaths[];
   /**
    * @remarks
-   * The endpoint declaration version. The default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
+   * The endpoint declaration version. A default value or 1 follows the original rules, and 2 uses the confirmed invocation method.
    * 
    * @example
    * 2
@@ -112,7 +112,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
   meta?: ListModelCardsResponseBodyDataMeta;
   /**
    * @remarks
-   * The model name.
+   * The model name, such as qwen-plus.
    * 
    * @example
    * qwen-plus
@@ -138,12 +138,12 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
    * The model provider identifier corresponding to the model card.
    * 
    * @example
-   * provider-xxxxxxxx
+   * qwen
    */
   provider?: string;
   /**
    * @remarks
-   * The list of snapshots for the model card. The array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
+   * The list of snapshots for the model card. Array items are mapping structures with undeclared members. The API definition does not specify the snapshot content and generation rules.
    */
   snapshots?: { [key: string]: any }[];
   /**
@@ -151,7 +151,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
    * The source identifier of the model card. The set of valid values is not declared in the API definition.
    * 
    * @example
-   * source-xxxxxxxx
+   * user
    */
   source?: string;
   static names(): { [key: string]: string } {
@@ -214,7 +214,7 @@ export class ListModelCardsResponseBodyData extends $dara.Model {
 export class ListModelCardsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code.
+   * The response status code. Returns OK when the request is successful.
    * 
    * @example
    * Ok
@@ -222,12 +222,12 @@ export class ListModelCardsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response data.
+   * The response data, which contains the list of model cards.
    */
   data?: ListModelCardsResponseBodyData[];
   /**
    * @remarks
-   * The response message.
+   * The response message that describes the request processing result.
    * 
    * @example
    * success
@@ -235,7 +235,7 @@ export class ListModelCardsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request ID used to track the call.
    * 
    * @example
    * 393E2630-DBE7-5221-AB35-9E740675491A

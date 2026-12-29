@@ -27,7 +27,7 @@ export class ListHttpApiOperationsResponseBodyData extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of API operations that meet the conditions.
+   * The total number of API operations that meet the filter conditions.
    * 
    * @example
    * 10
@@ -66,7 +66,7 @@ export class ListHttpApiOperationsResponseBodyData extends $dara.Model {
 export class ListHttpApiOperationsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code. Ok indicates a successful request.
+   * The response status code. A value of Ok indicates that the request is successful.
    * 
    * @example
    * Ok
@@ -74,12 +74,12 @@ export class ListHttpApiOperationsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The API operation list data, including pagination information and API operation entries.
+   * The list of API operations, including pagination information and API operation entries.
    */
   data?: ListHttpApiOperationsResponseBodyData;
   /**
    * @remarks
-   * The response message that describes the request processing result.
+   * The response message that describes the result of the request.
    * 
    * @example
    * success
@@ -87,7 +87,7 @@ export class ListHttpApiOperationsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID used to track the call.
+   * The request ID used to track the API call.
    * 
    * @example
    * 585657D2-1C20-5B8A-AF17-D727C6490BE4

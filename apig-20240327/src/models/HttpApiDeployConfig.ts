@@ -4,6 +4,7 @@ import { GatewayInfo } from "./GatewayInfo";
 import { HttpApiMockContract } from "./HttpApiMockContract";
 import { HttpApiPolicyConfigs } from "./HttpApiPolicyConfigs";
 import { Backend } from "./Backend";
+import { TaskDifficultyRouting } from "./TaskDifficultyRouting";
 import { TaskScenarioRouting } from "./TaskScenarioRouting";
 import { HttpApiBackendMatchConditions } from "./HttpApiBackendMatchConditions";
 
@@ -61,7 +62,7 @@ export class HttpApiDeployConfigCustomDomainInfos extends $dara.Model {
 export class HttpApiDeployConfigDfpConfig extends $dara.Model {
   /**
    * @remarks
-   * The imported ExtProc gRPC service ID. Required when creating a REST operation or ModelAPI. Must match the service currently bound to the resource during updates.
+   * The imported ExtProc gRPC service ID. This is required when creating a REST operation or ModelAPI. During an update, it must match the service currently bound to the resource.
    * 
    * @example
    * svc-cr8k0udlhtgt80sh7png
@@ -191,7 +192,7 @@ export class HttpApiDeployConfigServiceConfigsObservabilityRouteConfig extends $
 export class HttpApiDeployConfigServiceConfigs extends $dara.Model {
   /**
    * @remarks
-   * The capability tier for intelligent routing candidates. Specify only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.
+   * The capability tier for intelligent routing candidates. Specify this only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium.
    * 
    * @example
    * standard
@@ -422,7 +423,7 @@ export class HttpApiDeployConfig extends $dara.Model {
   aiAutoRouterSubtype?: string;
   /**
    * @remarks
-   * Specifies whether to automatically deploy.
+   * Specifies whether to deploy automatically.
    * 
    * @example
    * true
@@ -448,12 +449,12 @@ export class HttpApiDeployConfig extends $dara.Model {
   customDomainIds?: string[];
   /**
    * @remarks
-   * The list of custom domain information.
+   * The list of custom domain content.
    */
   customDomainInfos?: HttpApiDeployConfigCustomDomainInfos[];
   /**
    * @remarks
-   * The fixed dynamic forwarding and ExtProc combination. For REST APIs, submit in the deployConfigs of the operation. For ModelAPIs, submit in the deployConfigs of the API. When creating either, you must submit both gatewayId and dfpConfig.serviceId in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the current gateway-bound plugin. This field is not supported for API-level configurations of standard HTTP APIs.
+   * The combination of fixed dynamic forwarding and ExtProc. For REST APIs, this is submitted in the deployConfigs of the operation. For ModelAPIs, this is submitted in the deployConfigs of the API. When creating either, both gatewayId and dfpConfig.serviceId must be submitted in the same configuration item. The server verifies that the gateway and service belong to the same entity and determines the default environment and backend. GetHttpApiOperation, ListHttpApiOperations, GetHttpApi, and ListHttpApis return the entire object only when the corresponding resource is precisely mounted with the plugin bound to the current gateway. API-level configurations for standard HTTP APIs do not support this field.
    */
   dfpConfig?: HttpApiDeployConfigDfpConfig;
   /**
@@ -523,7 +524,7 @@ export class HttpApiDeployConfig extends $dara.Model {
   policyConfigs?: HttpApiPolicyConfigs[];
   /**
    * @remarks
-   * The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates a single prefix route for the API. This field is not returned for non-REST APIs.
+   * The current online routing mode for REST APIs. ordinary indicates operation-by-operation routing, and compressed indicates single-prefix routing for the API. This field is not returned for non-REST APIs.
    * 
    * @example
    * ordinary
@@ -549,7 +550,7 @@ export class HttpApiDeployConfig extends $dara.Model {
   subDomains?: HttpApiDeployConfigSubDomains[];
   /**
    * @remarks
-   * The explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.
+   * The collection of explicitly enabled gateway system model capability tiers. This takes effect only when the publish scenario is AiAutoRouter. Valid values: economy, standard, and premium. An explicitly empty array indicates that no system models are enabled.
    * 
    * @example
    * ["economy","standard","premium"]
@@ -557,7 +558,12 @@ export class HttpApiDeployConfig extends $dara.Model {
   systemModelTiers?: string[];
   /**
    * @remarks
-   * The task scenario routing configuration. Includes up to 10 customer categories and one required fallback model.
+   * The three-tier target configuration by task difficulty. This applies only to dedicated instances that support this capability and have only Chat enabled. If the entire item is omitted during an update, the original configuration is retained.
+   */
+  taskDifficultyRouting?: TaskDifficultyRouting;
+  /**
+   * @remarks
+   * The routing configuration by task scenario. This includes up to 10 customer categories and one required fallback model.
    */
   taskScenarioRouting?: TaskScenarioRouting;
   static names(): { [key: string]: string } {
@@ -583,6 +589,7 @@ export class HttpApiDeployConfig extends $dara.Model {
       serviceConfigs: 'serviceConfigs',
       subDomains: 'subDomains',
       systemModelTiers: 'systemModelTiers',
+      taskDifficultyRouting: 'taskDifficultyRouting',
       taskScenarioRouting: 'taskScenarioRouting',
     };
   }
@@ -610,6 +617,7 @@ export class HttpApiDeployConfig extends $dara.Model {
       serviceConfigs: { 'type': 'array', 'itemType': HttpApiDeployConfigServiceConfigs },
       subDomains: { 'type': 'array', 'itemType': HttpApiDeployConfigSubDomains },
       systemModelTiers: { 'type': 'array', 'itemType': 'string' },
+      taskDifficultyRouting: TaskDifficultyRouting,
       taskScenarioRouting: TaskScenarioRouting,
     };
   }
@@ -653,6 +661,9 @@ export class HttpApiDeployConfig extends $dara.Model {
     }
     if(Array.isArray(this.systemModelTiers)) {
       $dara.Model.validateArray(this.systemModelTiers);
+    }
+    if(this.taskDifficultyRouting && typeof (this.taskDifficultyRouting as any).validate === 'function') {
+      (this.taskDifficultyRouting as any).validate();
     }
     if(this.taskScenarioRouting && typeof (this.taskScenarioRouting as any).validate === 'function') {
       (this.taskScenarioRouting as any).validate();

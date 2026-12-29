@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateGatewayFeatureResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code.
+   * The response status code. Ok is returned if the request succeeds.
    * 
    * @example
    * Ok
@@ -13,7 +13,7 @@ export class UpdateGatewayFeatureResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response message.
+   * The response message that indicates the request processing result.
    * 
    * @example
    * success
@@ -21,7 +21,7 @@ export class UpdateGatewayFeatureResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The request ID used to track the call.
    * 
    * @example
    * 043360DA-ED3B-5386-9B7A-D94DECF99A30

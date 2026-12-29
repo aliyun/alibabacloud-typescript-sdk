@@ -21,7 +21,7 @@ export class ListHttpApisRequest extends $dara.Model {
   gatewayType?: string;
   /**
    * @remarks
-   * The search keyword. Supports fuzzy match by API name or exact match by API ID.
+   * The search keyword. Fuzzy search by API name and exact search by API ID are supported.
    * 
    * @example
    * test-
@@ -29,7 +29,7 @@ export class ListHttpApisRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The name used for exact match.
+   * The API name for exact search.
    * 
    * @example
    * login
@@ -61,7 +61,7 @@ export class ListHttpApisRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The types of the HTTP APIs. You can specify multiple types separated by commas (,). Valid values:
+   * The type of the HTTP API. You can specify multiple types separated by commas (,). Valid values:
    * - Http
    * - Rest
    * - Websocket
@@ -73,7 +73,7 @@ export class ListHttpApisRequest extends $dara.Model {
   types?: string;
   /**
    * @remarks
-   * Specifies whether to return the API information published to the specified environment.
+   * Specifies whether to return the information of APIs published to the specified environment.
    * 
    * @example
    * true
@@ -81,7 +81,7 @@ export class ListHttpApisRequest extends $dara.Model {
   withAPIsPublishedToEnvironment?: boolean;
   /**
    * @remarks
-   * Specifies whether to include consumer authentication policy information in the specified environment ID for each API in the response.
+   * The consumer authentication policy information under the specified environment ID is included in the information of each API in the response.
    * 
    * @example
    * env-xxx
@@ -99,7 +99,7 @@ export class ListHttpApisRequest extends $dara.Model {
   withAuthPolicyList?: boolean;
   /**
    * @remarks
-   * Specifies whether to include the list of authorization rules for the specified consumer ID for each API in the response.
+   * The list of authorization rules for the specified consumer ID is included in the information of each API in the response.
    * 
    * @example
    * cs-xxx
@@ -107,7 +107,7 @@ export class ListHttpApisRequest extends $dara.Model {
   withConsumerInfoById?: string;
   /**
    * @remarks
-   * Specifies whether to include the environment context.
+   * The environment context.
    * 
    * @example
    * true
@@ -125,7 +125,7 @@ export class ListHttpApisRequest extends $dara.Model {
   withEnvironmentInfoById?: string;
   /**
    * @remarks
-   * Specifies whether to include Ingress information.
+   * Specifies whether to include ingress information.
    * 
    * @example
    * false
@@ -133,7 +133,7 @@ export class ListHttpApisRequest extends $dara.Model {
   withIngressInfo?: boolean;
   /**
    * @remarks
-   * The ID of the plug-in used to retrieve the plug-in publication information.
+   * The plugin ID. The plugin release information is retrieved based on this plugin ID.
    * 
    * @example
    * pl-ct9qn3um1hktue8dqol0

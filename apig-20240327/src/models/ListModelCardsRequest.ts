@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListModelCardsRequest extends $dara.Model {
   /**
    * @remarks
-   * The target gateway ID.
+   * The ID of the target gateway. Specifies the gateway for which to query model cards.
    * 
    * @example
    * gw-example01
@@ -13,10 +13,10 @@ export class ListModelCardsRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The model provider identifier, used to filter model cards by model provider.
+   * The model provider identifier used to filter model cards by provider.
    * 
    * @example
-   * provider-xxxxxxxx
+   * qwen
    */
   provider?: string;
   static names(): { [key: string]: string } {

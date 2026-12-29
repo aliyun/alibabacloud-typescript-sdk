@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateGatewayFeatureRequest extends $dara.Model {
   /**
    * @remarks
-   * The parameter value.
+   * The configuration value. The model-card-default-currency parameter supports CNY or USD. After it is set, it only affects subsequently created model cards.
    * 
    * @example
    * "true"
