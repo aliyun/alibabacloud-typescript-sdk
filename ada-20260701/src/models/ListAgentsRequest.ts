@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentsRequest extends $dara.Model {
   /**
    * @remarks
-   * Filters agents by the exact creator ID.
+   * Filters the results by the exact creator ID.
    * 
    * @example
    * example-user
@@ -21,7 +21,7 @@ export class ListAgentsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The next token returned in the previous response.
+   * The next page token returned in the previous response.
    * 
    * @example
    * eyJwYWdlIjoyfQ.example
@@ -53,7 +53,7 @@ export class ListAgentsRequest extends $dara.Model {
   q?: string;
   /**
    * @remarks
-   * Filters agents by the runtime tag.
+   * Filters the results by runtime tag.
    * 
    * @example
    * qwen
@@ -61,7 +61,7 @@ export class ListAgentsRequest extends $dara.Model {
   requiredRuntime?: string;
   /**
    * @remarks
-   * The query scope. Valid values: SYSTEM and CUSTOM.
+   * The query scope. Valid values: `SYSTEM` and `CUSTOM`.
    * 
    * @example
    * CUSTOM
@@ -69,7 +69,15 @@ export class ListAgentsRequest extends $dara.Model {
   scope?: string;
   /**
    * @remarks
-   * Filters agents by visibility scope. Valid values: user and tenant.
+   * Optional. Specifies a single tag for exact match. Leading and trailing spaces are removed, and the match is case-sensitive, such as flink. A blank value causes a parameter error. This condition intersects with other existing filter conditions such as Q, CreatorId, Visibility, Scope, and RequiredRuntime. If this parameter is not specified, agents are not filtered by tag.
+   * 
+   * @example
+   * flink
+   */
+  tag?: string;
+  /**
+   * @remarks
+   * Filters the results by visibility scope. Valid values: `user` and `tenant`.
    * 
    * @example
    * user
@@ -85,6 +93,7 @@ export class ListAgentsRequest extends $dara.Model {
       q: 'Q',
       requiredRuntime: 'RequiredRuntime',
       scope: 'Scope',
+      tag: 'Tag',
       visibility: 'Visibility',
     };
   }
@@ -99,6 +108,7 @@ export class ListAgentsRequest extends $dara.Model {
       q: 'string',
       requiredRuntime: 'string',
       scope: 'string',
+      tag: 'string',
       visibility: 'string',
     };
   }

@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of agent summaries. For field details of each element, see the supplementary description of response parameters.
+   * The list of agent summaries. For element fields, refer to the supplementary description of response parameters.
+   * 
+   * @example
+   * [{"name":"agent-a","tags":["flink","sql"]}]
    */
   agents?: any[];
   /**
@@ -18,7 +21,7 @@ export class ListAgentsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The next token. An empty string is returned if there are no more pages.
+   * The next page token. An empty string is returned if no next page exists.
    * 
    * @example
    * eyJwYWdlIjoyfQ.example
@@ -50,7 +53,7 @@ export class ListAgentsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of agents that match the filter conditions.
+   * The total number of agents that meet the conditions.
    * 
    * @example
    * 1

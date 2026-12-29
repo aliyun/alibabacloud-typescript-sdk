@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the agent.
+   * The agent name.
    * 
    * This parameter is required.
    * 

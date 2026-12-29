@@ -21,7 +21,7 @@ export class GetAgentResponseBody extends $dara.Model {
   agentVersion?: number;
   /**
    * @remarks
-   * Specifies whether the current identity can delete the agent.
+   * Indicates whether the current identity can delete the agent.
    * 
    * @example
    * true
@@ -29,7 +29,7 @@ export class GetAgentResponseBody extends $dara.Model {
   canDelete?: boolean;
   /**
    * @remarks
-   * Specifies whether the current identity can modify the agent.
+   * Indicates whether the current identity can modify the agent.
    * 
    * @example
    * true
@@ -48,7 +48,7 @@ export class GetAgentResponseBody extends $dara.Model {
    * The description of the agent. This field may not be returned if it is not configured.
    * 
    * @example
-   * Analyzes code changes and generates CR review comments
+   * Analyze code changes and generate CR review comments
    */
   description?: string;
   /**
@@ -56,12 +56,12 @@ export class GetAgentResponseBody extends $dara.Model {
    * The display name of the agent. This field may not be returned if it is not configured.
    * 
    * @example
-   * CR code review agent
+   * CR Code Review Agent
    */
   displayName?: string;
   /**
    * @remarks
-   * The list of knowledge base references. The list contains at most one element.
+   * The list of knowledge base references. This list contains at most one element.
    * 
    * @example
    * [{"name":"code-review-guidelines"}]
@@ -69,7 +69,7 @@ export class GetAgentResponseBody extends $dara.Model {
   knowledgeBases?: any;
   /**
    * @remarks
-   * The display metadata of the agent. For specific fields, see the supplementary description of response parameters.
+   * The display metadata of the agent. For specific fields, refer to the supplementary description of response parameters.
    * 
    * @example
    * {"iconUrl":"https://example.com/icons/code-review-agent.png"}
@@ -77,7 +77,7 @@ export class GetAgentResponseBody extends $dara.Model {
   metadata?: any;
   /**
    * @remarks
-   * The saved model configuration. This information is returned only for official agents. Object arrays are supported, and historical single objects and strings are compatible. An empty array returns [ \]. Object arrays retain the original order, duplicate names, and object fields.
+   * The saved model configuration. This information is returned only for official agents. Supports an array of objects and is compatible with legacy single objects and strings. An empty array returns [ \]. The object array retains the original order, duplicate names, and object fields.
    * 
    * @example
    * [{"name":"base","default":true},{"name":"base"},{"name":"base","settings":{"thinking":false,"topK":5}}]
@@ -85,7 +85,7 @@ export class GetAgentResponseBody extends $dara.Model {
   model?: any;
   /**
    * @remarks
-   * The name of the agent.
+   * The agent name.
    * 
    * @example
    * code-review-agent
@@ -93,7 +93,7 @@ export class GetAgentResponseBody extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether the agent is an official agent provided by the platform.
+   * Indicates whether the agent is an official agent provided by the platform.
    * 
    * @example
    * false
@@ -109,7 +109,7 @@ export class GetAgentResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The list of skill references. For specific fields, see the supplementary description of response parameters.
+   * The list of skill references. For specific fields, refer to the supplementary description of response parameters.
    * 
    * @example
    * [{"name":"code-review"}]
@@ -128,9 +128,17 @@ export class GetAgentResponseBody extends $dara.Model {
    * The system prompt. This field may not be returned if it is not configured.
    * 
    * @example
-   * Please check the correctness, security, and maintainability of the code changes in the CR, and provide review comments based on severity
+   * Check the correctness, security, and maintainability of the code changes in the CR, and provide review comments based on severity
    */
   systemPrompt?: string;
+  /**
+   * @remarks
+   * The list of tags.
+   * 
+   * @example
+   * ["flink","sql"]
+   */
+  tags?: string[];
   /**
    * @remarks
    * The list of MCP server and connector name references. For element fields, see the following sections.
@@ -173,6 +181,7 @@ export class GetAgentResponseBody extends $dara.Model {
       skills: 'Skills',
       status: 'Status',
       systemPrompt: 'SystemPrompt',
+      tags: 'Tags',
       tools: 'Tools',
       updatedAt: 'UpdatedAt',
       visibility: 'Visibility',
@@ -197,6 +206,7 @@ export class GetAgentResponseBody extends $dara.Model {
       skills: 'any',
       status: 'string',
       systemPrompt: 'string',
+      tags: { 'type': 'array', 'itemType': 'string' },
       tools: 'any',
       updatedAt: 'number',
       visibility: 'string',
@@ -204,6 +214,9 @@ export class GetAgentResponseBody extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.tags)) {
+      $dara.Model.validateArray(this.tags);
+    }
     super.validate();
   }
 
