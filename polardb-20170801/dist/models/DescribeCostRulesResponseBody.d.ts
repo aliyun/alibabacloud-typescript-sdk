@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class DescribeCostRulesResponseBodyItemsInputTokenTiers extends $dara.Model {
     /**
      * @remarks
-     * The input cost points per million tokens for this tier.
+     * The input cost points per million tokens for the tier.
      *
      * @example
      * 1000
@@ -30,7 +30,7 @@ export declare class DescribeCostRulesResponseBodyItemsInputTokenTiers extends $
 export declare class DescribeCostRulesResponseBodyItems extends $dara.Model {
     /**
      * @remarks
-     * The cache read cost points per million tokens. Default value: 0.
+     * The cache cost points per million tokens. Default value: 0.
      *
      * @example
      * 0
@@ -46,7 +46,7 @@ export declare class DescribeCostRulesResponseBodyItems extends $dara.Model {
     cacheCreationCostPointsPerMillion?: string;
     /**
      * @remarks
-     * The ID of the cost rule.
+     * The cost rule ID.
      *
      * @example
      * 924d450014e64e88ac6e8486f8e990**
@@ -54,7 +54,7 @@ export declare class DescribeCostRulesResponseBodyItems extends $dara.Model {
     costRuleId?: string;
     /**
      * @remarks
-     * The effective end time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC time).
+     * The effective end time. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
      *
      * @example
      * 2026-10-01T00:00:00Z
@@ -62,7 +62,7 @@ export declare class DescribeCostRulesResponseBodyItems extends $dara.Model {
     effectiveEndTime?: string;
     /**
      * @remarks
-     * The effective start time. The format is YYYY-MM-DDTHH:mm:ssZ (UTC time).
+     * The effective start time. The time is displayed in UTC in the YYYY-MM-DDTHH:mm:ssZ format.
      *
      * @example
      * 2026-09-01T00:00:00Z
@@ -102,7 +102,7 @@ export declare class DescribeCostRulesResponseBodyItems extends $dara.Model {
     gmtCreated?: string;
     /**
      * @remarks
-     * The last update time.
+     * The update time.
      *
      * @example
      * 2024-10-16 16:46:20
@@ -142,12 +142,15 @@ export declare class DescribeCostRulesResponseBodyItems extends $dara.Model {
     inputTokenTier?: string;
     /**
      * @remarks
-     * The non-cumulative tiered pricing for input tokens. Each element contains Tier and InputCostPointsPerMillion.
+     * The non-cumulative tiered pricing for input tokens. Each element includes Tier and InputCostPointsPerMillion.
+     *
+     * @example
+     * [{"Tier":"0-32K","InputCostPointsPerMillion":"1000"}]
      */
     inputTokenTiers?: DescribeCostRulesResponseBodyItemsInputTokenTiers[];
     /**
      * @remarks
-     * The name of the model.
+     * The model name.
      *
      * @example
      * gpt-4
@@ -155,7 +158,7 @@ export declare class DescribeCostRulesResponseBodyItems extends $dara.Model {
     model?: string;
     /**
      * @remarks
-     * The ID of the model service.
+     * The model service ID.
      *
      * @example
      * ms-xxxxxxxxx
@@ -200,6 +203,9 @@ export declare class DescribeCostRulesResponseBody extends $dara.Model {
     /**
      * @remarks
      * The list of cost rules.
+     *
+     * @example
+     * [{"InputCostPointsPerMillion":"1000","OutputCostPointsPerMillion":"2000","CacheCostPointsPerMillion":"40","ExplicitCacheCostPointsPerMillion":"100","CacheCreationCostPointsPerMillion":"400","ImageCostPointsPerCount":"5","VideoCostPointsPerSecond":"20","InputTokenTier":"0-32K","InputTokenTiers":[{"Tier":"0-32K","InputCostPointsPerMillion":"1000"}],"EffectiveStartTime":"2026-09-01T00:00:00Z","EffectiveEndTime":"2026-10-01T00:00:00Z","EffectiveTargetType":"consumer","EffectiveTargetValue":"c-xxx","Model":"qwen3-max","ModelServiceId":"ms-xxx","ModelServiceName":"qwen-service","CostRuleId":"cr-xxx","GwClusterId":"gw-xxx","GmtCreated":"2026-09-01T12:00:00Z","GmtModified":"2026-09-21T11:23:57Z"}]
      */
     items?: DescribeCostRulesResponseBodyItems[];
     /**
@@ -236,7 +242,7 @@ export declare class DescribeCostRulesResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * The total number of pages.
+     * The total number of pages calculated based on the total number of filtered logical cost rules and the number of entries per page.
      *
      * @example
      * 3

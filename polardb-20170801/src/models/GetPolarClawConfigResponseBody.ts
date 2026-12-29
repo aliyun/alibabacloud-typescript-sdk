@@ -13,7 +13,7 @@ export class GetPolarClawConfigResponseBody extends $dara.Model {
   applicationId?: string;
   /**
    * @remarks
-   * The response status code.
+   * The returned status code.
    * 
    * @example
    * 200
@@ -31,7 +31,7 @@ export class GetPolarClawConfigResponseBody extends $dara.Model {
   config?: { [key: string]: any };
   /**
    * @remarks
-   * The configuration hash, which is used as an optimistic lock for subsequent patch operations.
+   * The configuration hash.
    * 
    * @example
    * 005b55a8e870aaf866598e48a6af0bdbfa3fef704770c5e1cbad99648beaa661
@@ -39,7 +39,7 @@ export class GetPolarClawConfigResponseBody extends $dara.Model {
   hash?: string;
   /**
    * @remarks
-   * The response message.
+   * The returned message.
    * 
    * @example
    * successful

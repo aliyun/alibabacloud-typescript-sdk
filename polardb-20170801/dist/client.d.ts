@@ -5752,8 +5752,8 @@ export default class Client extends OpenApi {
      *
      * @remarks
      * ## Request description
-     * - Retrieves information about all plugins in a specified application, including built-in and user-installed plugins.
-     * - You can use the PluginList parameter to request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
+     * - This API retrieves information about all plugins under a specified application, including built-in and user-installed plugins.
+     * - You can use the `PluginList` parameter to selectively request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
      *
      * @param request - DescribePolarClawPluginsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5765,8 +5765,8 @@ export default class Client extends OpenApi {
      *
      * @remarks
      * ## Request description
-     * - Retrieves information about all plugins in a specified application, including built-in and user-installed plugins.
-     * - You can use the PluginList parameter to request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
+     * - This API retrieves information about all plugins under a specified application, including built-in and user-installed plugins.
+     * - You can use the `PluginList` parameter to selectively request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
      *
      * @param request - DescribePolarClawPluginsRequest
      * @returns DescribePolarClawPluginsResponse
@@ -5873,7 +5873,7 @@ export default class Client extends OpenApi {
      *
      * @remarks
      * ## Before you begin
-     * This section explains that the TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel and provides a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
+     * The TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel. The following is a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
      *
      * @param request - DescribePolarClawTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5885,7 +5885,7 @@ export default class Client extends OpenApi {
      *
      * @remarks
      * ## Before you begin
-     * This section explains that the TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel and provides a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
+     * The TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel. The following is a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
      *
      * @param request - DescribePolarClawTaskRequest
      * @returns DescribePolarClawTaskResponse

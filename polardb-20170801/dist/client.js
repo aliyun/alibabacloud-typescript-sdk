@@ -13748,6 +13748,9 @@ class Client extends openapi_core_1.default {
         if (!$dara.isNull(request.modelName)) {
             query["ModelName"] = request.modelName;
         }
+        if (!$dara.isNull(request.modelPrefix)) {
+            query["ModelPrefix"] = request.modelPrefix;
+        }
         if (!$dara.isNull(request.modelServiceId)) {
             query["ModelServiceId"] = request.modelServiceId;
         }
@@ -19979,8 +19982,8 @@ class Client extends openapi_core_1.default {
      *
      * @remarks
      * ## Request description
-     * - Retrieves information about all plugins in a specified application, including built-in and user-installed plugins.
-     * - You can use the PluginList parameter to request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
+     * - This API retrieves information about all plugins under a specified application, including built-in and user-installed plugins.
+     * - You can use the `PluginList` parameter to selectively request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
      *
      * @param request - DescribePolarClawPluginsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20016,8 +20019,8 @@ class Client extends openapi_core_1.default {
      *
      * @remarks
      * ## Request description
-     * - Retrieves information about all plugins in a specified application, including built-in and user-installed plugins.
-     * - You can use the PluginList parameter to request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
+     * - This API retrieves information about all plugins under a specified application, including built-in and user-installed plugins.
+     * - You can use the `PluginList` parameter to selectively request information about specific plugins. If this parameter is not provided, details of all plugins are returned.
      *
      * @param request - DescribePolarClawPluginsRequest
      * @returns DescribePolarClawPluginsResponse
@@ -20346,7 +20349,7 @@ class Client extends openapi_core_1.default {
      *
      * @remarks
      * ## Before you begin
-     * This section explains that the TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel and provides a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
+     * The TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel. The following is a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
      *
      * @param request - DescribePolarClawTaskRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -20382,7 +20385,7 @@ class Client extends openapi_core_1.default {
      *
      * @remarks
      * ## Before you begin
-     * This section explains that the TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel and provides a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
+     * The TaskId is returned by asynchronous operation APIs such as LoginPolarClawChannel. The following is a complete call chain example: DescribeApplications → DescribePolarClawChannels → LoginPolarClawChannel → DescribePolarClawTask.
      *
      * @param request - DescribePolarClawTaskRequest
      * @returns DescribePolarClawTaskResponse

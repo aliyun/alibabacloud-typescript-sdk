@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePolarClawPluginsResponseBodyDiagnostics extends $dara.Model {
   /**
    * @remarks
-   * The diagnostic level. Valid values: `error` and `warn`.
+   * The level of the diagnostic information. Valid values: `error` and `warn`.
    * 
    * @example
    * warn
@@ -13,7 +13,7 @@ export class DescribePolarClawPluginsResponseBodyDiagnostics extends $dara.Model
   level?: string;
   /**
    * @remarks
-   * The details of the diagnostic message.
+   * The details of the diagnostic information.
    * 
    * @example
    * loaded without install/load-path provenance; treat as untracked local code
@@ -65,7 +65,7 @@ export class DescribePolarClawPluginsResponseBodyDiagnostics extends $dara.Model
 export class DescribePolarClawPluginsResponseBodyPlugins extends $dara.Model {
   /**
    * @remarks
-   * The list of provided channel IDs. An empty array indicates that no channel IDs are available.
+   * The list of provided channel IDs. An empty array indicates no channel IDs.
    */
   channelIds?: string[];
   /**
@@ -78,7 +78,7 @@ export class DescribePolarClawPluginsResponseBodyPlugins extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The error message. If this field is missing, no error occurred.
+   * The error message. A missing value indicates no error.
    * 
    * @example
    * null
@@ -86,7 +86,7 @@ export class DescribePolarClawPluginsResponseBodyPlugins extends $dara.Model {
   error?: string;
   /**
    * @remarks
-   * The format of the plugin. This field can be an empty string.
+   * The format of the plugin. This can be an empty string.
    * 
    * @example
    * openclaw
@@ -110,7 +110,7 @@ export class DescribePolarClawPluginsResponseBodyPlugins extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The origin of the plugin. Valid values: `bundled` (built-in), `global` (global), and `user-install` (user-installed).
+   * The origin. Valid values: `bundled` (built-in), `global` (global), and `user-install` (user-installed).
    * 
    * @example
    * global
@@ -118,7 +118,7 @@ export class DescribePolarClawPluginsResponseBodyPlugins extends $dara.Model {
   origin?: string;
   /**
    * @remarks
-   * The list of provided provider IDs. An empty array indicates that no provider IDs are available.
+   * The list of provided provider IDs. An empty array indicates no provider IDs.
    */
   providerIds?: string[];
   /**
@@ -131,7 +131,7 @@ export class DescribePolarClawPluginsResponseBodyPlugins extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The status of the plugin. Valid values: `loaded` (loaded), `disabled` (disabled), and `error` (failed to load).
+   * The status of the plugin. Valid values: `loaded`, `disabled`, and `error`.
    * 
    * @example
    * loaded

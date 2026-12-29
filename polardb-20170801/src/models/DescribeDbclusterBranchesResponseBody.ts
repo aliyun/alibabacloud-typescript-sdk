@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDBClusterBranchesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The branch name. The name and letter case returned by the backend are retained.
+   * The name and letter case returned by the backend are retained.
    * 
    * @example
    * dev
@@ -88,7 +88,11 @@ export class DescribeDBClusterBranchesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The status of the branch feature. Valid values: ON, OFF, and UNKNOWN. ON indicates that the feature is enabled. OFF indicates that the feature is disabled. UNKNOWN indicates that the control status cannot be determined. The backend status is retained, and UNKNOWN is not converted to OFF.
+   * The status of the branch feature. Valid values:
+   * - ON: Enabled.
+   * - OFF: Disabled.
+   * - UNKNOWN: The control status cannot be determined.
+   * The backend status is retained, and UNKNOWN is not converted to OFF.
    * 
    * @example
    * ON
