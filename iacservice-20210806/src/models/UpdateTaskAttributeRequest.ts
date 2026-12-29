@@ -45,7 +45,7 @@ export class UpdateTaskAttributeRequestGroupInfo extends $dara.Model {
 export class UpdateTaskAttributeRequestTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the node.
+   * The tag key of the task.
    * 
    * @example
    * TestKey
@@ -53,7 +53,7 @@ export class UpdateTaskAttributeRequestTags extends $dara.Model {
   tagKey?: string;
   /**
    * @remarks
-   * The tag value of the node.
+   * The tag value of the task.
    * 
    * @example
    * TestValue
@@ -85,9 +85,9 @@ export class UpdateTaskAttributeRequestTags extends $dara.Model {
 export class UpdateTaskAttributeRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to automatically execute the node. Default value: false.
-   * - true: After the preview is complete (terraform plan), the execution (terraform apply) is automatically performed without manual confirmation.
-   * - false: After the preview is complete (terraform plan), manual confirmation is required before the execution (terraform apply) starts.
+   * Specifies whether to automatically execute the task. Default value: false.
+   * - true: Automatically executes the task (terraform apply) after the preview (terraform plan) is completed, without requiring manual confirmation.
+   * - false: Requires manual confirmation to start the execution (terraform apply) after the preview (terraform plan) is completed.
    * 
    * @example
    * true
@@ -96,8 +96,8 @@ export class UpdateTaskAttributeRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to automatically destroy resources after creation. Default value: false.
-   * - true: After the execution is complete (terraform apply), the destroy operation (terraform destroy) is automatically performed without manual confirmation.
-   * - false: After the execution is complete (terraform apply), no further action is taken.
+   * - true: Automatically executes the destroy operation (terraform destroy) after the execution (terraform apply) is completed, without requiring manual confirmation.
+   * - false: Performs no operation after the execution (terraform apply) is completed.
    * 
    * @example
    * true
@@ -105,7 +105,7 @@ export class UpdateTaskAttributeRequest extends $dara.Model {
   autoDestroy?: boolean;
   /**
    * @remarks
-   * The idempotency token. Format: [0-9a-zA-Z-]{1,64}. Use a UUID.
+   * The idempotency token. Format: [0-9a-zA-Z-]{1,64}. A UUID is recommended.
    * 
    * This parameter is required.
    * 
@@ -123,12 +123,20 @@ export class UpdateTaskAttributeRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
+   * The task execution engine. If this parameter is omitted, the original value is retained. The engine cannot be switched after the task is created.
+   * 
+   * @example
+   * Terraform
+   */
+  engineType?: string;
+  /**
+   * @remarks
    * The project group information.
    */
   groupInfo?: UpdateTaskAttributeRequestGroupInfo;
   /**
    * @remarks
-   * Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one node can use this parameter.
+   * Specifies whether to use a state file. Default value: false. This parameter applies when the template is sourced from resource export. Only one task can use the state file.
    * 
    * @example
    * false
@@ -144,11 +152,11 @@ export class UpdateTaskAttributeRequest extends $dara.Model {
   moduleVersion?: string;
   /**
    * @remarks
-   * The node name. The name must meet the following requirements:
+   * The task name. The name must meet the following requirements:
    * 
    * - The name must be 2 to 128 characters in length.
-   * - The name can contain letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). The name cannot start or end with a hyphen, underscore, or period.
-   * - The name must be unique among all node resources within the current account.
+   * - The name can contain uppercase and lowercase letters, digits, Chinese characters, hyphens (-), underscores (_), and periods (.). It cannot start or end with a hyphen, underscore, or period.
+   * - The name must be unique among the tasks within the current account.
    * 
    * @example
    * TaskName
@@ -156,12 +164,12 @@ export class UpdateTaskAttributeRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The list of resource protection strategies.
+   * The list of resource protection policies.
    */
   protectionStrategy?: string[];
   /**
    * @remarks
-   * The RAM role. The system assumes this role to execute the template when a new job is triggered. This parameter is required when the job trigger method is not manual.
+   * The Resource Access Management (RAM) role. The system assumes this role to execute the template when a new job is triggered. This parameter is required when the job trigger method is not manual.
    * 
    * @example
    * role
@@ -177,17 +185,17 @@ export class UpdateTaskAttributeRequest extends $dara.Model {
   skipPropertyValidation?: boolean;
   /**
    * @remarks
-   * Specifies whether to skip region validation. Valid values: true indicates skipping, false indicates not skipping.
+   * Specifies whether to skip region validation. A value of true indicates that region validation is skipped. A value of false indicates that region validation is not skipped.
    */
   skipRegionValidation?: boolean;
   /**
    * @remarks
-   * The list of tags for the node.
+   * The list of tags for the task.
    */
   tags?: UpdateTaskAttributeRequestTags[];
   /**
    * @remarks
-   * The Terraform Provider version. Use the **ListTerraformProviderVersions** API to query the list of supported versions.
+   * The Terraform provider version. You can call the **ListTerraformProviderVersions** operation to query the list of supported versions.
    * 
    * @example
    * 1.248.0
@@ -195,7 +203,7 @@ export class UpdateTaskAttributeRequest extends $dara.Model {
   terraformProviderVersion?: string;
   /**
    * @remarks
-   * The Terraform version. Use the **ListAvailableTerraformVersions** API to obtain the list of supported versions. Default value: 1.5.7.
+   * The Terraform version. You can call the **ListAvailableTerraformVersions** operation to query the list of supported versions. Default value: 1.5.7.
    * 
    * @example
    * 1.5.7
@@ -203,14 +211,14 @@ export class UpdateTaskAttributeRequest extends $dara.Model {
   terraformVersion?: string;
   /**
    * @remarks
-   * The job trigger method.
+   * The job trigger method. Valid values:
    * 
-   * - Manual: manual trigger (default).
-   * - NewVersion: triggered when a new template version is published.
-   * - ParameterSetUpdated: triggered when the parameter set content changes or the parameter set attach relationship changes.
-   * - Auto: automatically triggered when the node properties change, such as creating a node, changing the execution version, or changing the job trigger policy (when changed from another method to Auto).
+   * - Manual: Manual trigger. This is the default value.
+   * - NewVersion: Triggered when a new version of the template is published.
+   * - ParameterSetUpdated: Triggered when the parameter content of the parameter set or the association of the parameter set changes.
+   * - Auto: Automatically triggered when a property of the node itself changes, such as creating a node, executing a version, or changing the job trigger policy to Auto.
    * 
-   * The **ramRole** parameter is required for non-manual triggers.
+   * The **ramRole** parameter is required when the trigger method is not manual.
    * 
    * @example
    * Manual
@@ -222,6 +230,7 @@ export class UpdateTaskAttributeRequest extends $dara.Model {
       autoDestroy: 'autoDestroy',
       clientToken: 'clientToken',
       description: 'description',
+      engineType: 'engineType',
       groupInfo: 'groupInfo',
       initModuleState: 'initModuleState',
       moduleVersion: 'moduleVersion',
@@ -243,6 +252,7 @@ export class UpdateTaskAttributeRequest extends $dara.Model {
       autoDestroy: 'boolean',
       clientToken: 'string',
       description: 'string',
+      engineType: 'string',
       groupInfo: UpdateTaskAttributeRequestGroupInfo,
       initModuleState: 'boolean',
       moduleVersion: 'string',

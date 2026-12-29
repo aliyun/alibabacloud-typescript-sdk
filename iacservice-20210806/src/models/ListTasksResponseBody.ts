@@ -65,7 +65,7 @@ export class ListTasksResponseBodyTasksGroupInfo extends $dara.Model {
 export class ListTasksResponseBodyTasksTags extends $dara.Model {
   /**
    * @remarks
-   * The task tag key.
+   * The tag key of the task.
    * 
    * @example
    * name
@@ -73,7 +73,7 @@ export class ListTasksResponseBodyTasksTags extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag key of the template.
+   * The tag key of the module.
    * 
    * @example
    * name
@@ -89,7 +89,7 @@ export class ListTasksResponseBodyTasksTags extends $dara.Model {
   tagValue?: string;
   /**
    * @remarks
-   * The task tag value.
+   * The tag value of the task.
    * 
    * @example
    * iac-demo
@@ -125,7 +125,7 @@ export class ListTasksResponseBodyTasksTags extends $dara.Model {
 export class ListTasksResponseBodyTasks extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the task is automatically executed.
+   * Specifies whether to automatically execute the task.
    * 
    * @example
    * false
@@ -133,7 +133,7 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
   autoApply?: boolean;
   /**
    * @remarks
-   * The time when the task was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+   * The time when the task was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2022-07-11T15:09:53Z
@@ -149,7 +149,7 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
   currentJobId?: string;
   /**
    * @remarks
-   * The status of the current job.
+   * The current job status.
    * 
    * @example
    * Pending
@@ -157,7 +157,7 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
   currentJobStatus?: string;
   /**
    * @remarks
-   * Indicates whether deletion protection is enabled. Deletion protection is automatically enabled when managed resources exist.
+   * Specifies whether deletion protection is enabled. Deletion protection is automatically enabled when managed resources are involved.
    * 
    * @example
    * false
@@ -165,12 +165,20 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
   deletionProtection?: boolean;
   /**
    * @remarks
-   * The task group information.
+   * The execution engine used by the task. Valid values: Terraform and OpenTofu.
+   * 
+   * @example
+   * Terraform
+   */
+  engineType?: string;
+  /**
+   * @remarks
+   * The group information of the task.
    */
   groupInfo?: ListTasksResponseBodyTasksGroupInfo;
   /**
    * @remarks
-   * The latest version number of the template.
+   * The latest version number of the module.
    * 
    * @example
    * v3
@@ -178,7 +186,7 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
   latestModuleVersion?: string;
   /**
    * @remarks
-   * The template ID.
+   * The module ID.
    * 
    * @example
    * mod-518855d9a058c331e9c60bc0ce
@@ -186,7 +194,7 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
   moduleId?: string;
   /**
    * @remarks
-   * The template name.
+   * The module name.
    * 
    * @example
    * mod-name
@@ -194,7 +202,7 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
   moduleName?: string;
   /**
    * @remarks
-   * The template version.
+   * The module version.
    * 
    * @example
    * v1
@@ -211,9 +219,8 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
   /**
    * @remarks
    * The task status. Valid values:
-   * 
-   * - Available: The task is in an available state with no job running.
-   * - Running: The task is in a running state with a current job in progress.
+   * - Available: The task is available and no jobs are running.
+   * - Running: The task is running and a job is currently running.
    * 
    * @example
    * Running
@@ -232,6 +239,14 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
    * task-1525e992f1b621b0ca51647876e
    */
   taskId?: string;
+  /**
+   * @remarks
+   * The execution engine version used by the task. You can use this parameter in combination with engineType to determine whether the version belongs to Terraform or OpenTofu.
+   * 
+   * @example
+   * 1.5.7
+   */
+  terraformVersion?: string;
   static names(): { [key: string]: string } {
     return {
       autoApply: 'autoApply',
@@ -239,6 +254,7 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
       currentJobId: 'currentJobId',
       currentJobStatus: 'currentJobStatus',
       deletionProtection: 'deletionProtection',
+      engineType: 'engineType',
       groupInfo: 'groupInfo',
       latestModuleVersion: 'latestModuleVersion',
       moduleId: 'moduleId',
@@ -248,6 +264,7 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
       status: 'status',
       tags: 'tags',
       taskId: 'taskId',
+      terraformVersion: 'terraformVersion',
     };
   }
 
@@ -258,6 +275,7 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
       currentJobId: 'string',
       currentJobStatus: 'string',
       deletionProtection: 'boolean',
+      engineType: 'string',
       groupInfo: ListTasksResponseBodyTasksGroupInfo,
       latestModuleVersion: 'string',
       moduleId: 'string',
@@ -267,6 +285,7 @@ export class ListTasksResponseBodyTasks extends $dara.Model {
       status: 'string',
       tags: { 'type': 'array', 'itemType': ListTasksResponseBodyTasksTags },
       taskId: 'string',
+      terraformVersion: 'string',
     };
   }
 
@@ -296,7 +315,7 @@ export class ListTasksResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 100.
+   * The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 100.
    * 
    * @example
    * 20

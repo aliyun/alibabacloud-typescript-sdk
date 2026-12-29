@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TriggerStackResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the request. You can use this ID to troubleshoot issues.
+   * The unique identifier of the request. This parameter is used for troubleshooting.
    * 
    * @example
    * 5FE84246-BB17-54BF-9F7A-F496270AC6DA

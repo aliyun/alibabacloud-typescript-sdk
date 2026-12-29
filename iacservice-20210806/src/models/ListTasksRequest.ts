@@ -61,7 +61,7 @@ export class ListTasksRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The key ID.
+   * The KMS key ID.
    * 
    * @example
    * 21a90f5d-a469-4ac4-a8ea-f6e1e7470e6f
@@ -69,7 +69,7 @@ export class ListTasksRequest extends $dara.Model {
   kmsKeyId?: string;
   /**
    * @remarks
-   * The template ID.
+   * The module ID.
    * 
    * @example
    * mod-1525e992f1b62139d1c437d64ae
@@ -85,7 +85,7 @@ export class ListTasksRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of results returned per page. Default value: 20. Minimum value: 1. Maximum value: 100.
+   * The number of results to return per page. Default value: 20. Minimum value: 1. Maximum value: 100.
    * 
    * @example
    * 20
@@ -102,13 +102,12 @@ export class ListTasksRequest extends $dara.Model {
   /**
    * @remarks
    * The job status. Valid values:
-   * 
-   * - Planning: The job is in the Plan execution phase.
-   * - Planned: The job has completed the Plan execution.
-   * - PlannedAndFinished: After the Plan execution is complete, no diff is found. The job is in a final state.
-   * - Applying: The job is in the Apply execution phase.
-   * - Applied: The job has completed the Apply execution.
-   * - Errored: The job execution encountered an error and entered a final state.
+   * - Planning: The job is in the plan execution phase.
+   * - Planned: The job has completed the plan execution.
+   * - PlannedAndFinished: The job is in the final state because no differences are found after the plan execution.
+   * - Applying: The job is in the apply execution phase.
+   * - Applied: The job has completed the apply execution.
+   * - Errored: The job has encountered an error during execution and entered the final state.
    * 
    * @example
    * Errored

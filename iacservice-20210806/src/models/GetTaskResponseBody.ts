@@ -105,7 +105,7 @@ export class GetTaskResponseBodyTaskTags extends $dara.Model {
 export class GetTaskResponseBodyTaskTaskBackend extends $dara.Model {
   /**
    * @remarks
-   * The endpoint information.
+   * The endpoint.
    * 
    * @example
    * ss-cn-beijing.aliyuncs.com
@@ -155,7 +155,7 @@ export class GetTaskResponseBodyTaskTaskBackend extends $dara.Model {
 export class GetTaskResponseBodyTask extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the task is automatically executed.
+   * Specifies whether the task is automatically executed.
    * 
    * @example
    * true
@@ -163,7 +163,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   autoApply?: boolean;
   /**
    * @remarks
-   * Indicates whether automatic deletion is enabled. When enabled, resources are automatically destroyed after the task is completed.
+   * Specifies whether resources are automatically destroyed when the task execution is complete.
    * 
    * @example
    * false
@@ -171,7 +171,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   autoDestroy?: boolean;
   /**
    * @remarks
-   * The time when the task was created, in UTC in the ISO 8601 format of YYYY-MM-DDTHH:mm:ssZ.
+   * The time when the task was created. The time is displayed in UTC and follows the ISO 8601 standard in the YYYY-MM-DDTHH:mm:ssZ format.
    * 
    * @example
    * 2022-06-15T02:44:37Z
@@ -195,7 +195,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   currentJobStatus?: string;
   /**
    * @remarks
-   * Indicates whether deletion protection is enabled.
+   * Specifies whether deletion protection is enabled.
    * 
    * @example
    * true
@@ -211,12 +211,20 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   description?: string;
   /**
    * @remarks
+   * The execution engine used by the current task. Valid values: Terraform and OpenTofu.
+   * 
+   * @example
+   * OpenTofu
+   */
+  engineType?: string;
+  /**
+   * @remarks
    * The group information.
    */
   groupInfo?: GetTaskResponseBodyTaskGroupInfo;
   /**
    * @remarks
-   * Specifies whether to use a state file. Default value: false. This parameter applies to templates that originate from resource export. Only one task can use this parameter at a time.
+   * Specifies whether to use the state file. Default value: false. This parameter applies to templates that are sourced from resource exports. Only one task can use the state file.
    * 
    * @example
    * false
@@ -264,7 +272,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The list of resource protection strategies.
+   * The list of resource protection policies.
    */
   protectionStrategy?: string[];
   /**
@@ -277,7 +285,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   ramRole?: string;
   /**
    * @remarks
-   * Specifies whether to skip enumeration value validation. Default value: false.
+   * Specifies whether to skip enum value validation. Default value: false.
    * 
    * @example
    * false
@@ -285,15 +293,17 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   skipPropertyValidation?: boolean;
   /**
    * @remarks
-   * Specifies whether to skip region validation. Valid values: true and false.
+   * Specifies whether to skip region validation. Valid values:
+   * - true: Region validation is skipped.
+   * - false: Region validation is not skipped.
    */
   skipRegionValidation?: boolean;
   /**
    * @remarks
    * The task status. Valid values:
    * 
-   * - Available: the task is available and no job is running.
-   * - Running: the task is running and a job is in progress.
+   * - Available: The task is available and no jobs are running.
+   * - Running: The task is running and a job is currently running.
    * 
    * @example
    * Running
@@ -306,7 +316,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
   tags?: GetTaskResponseBodyTaskTags[];
   /**
    * @remarks
-   * The task backend configuration. After this parameter is configured, runtime log information is saved to the specified OSS bucket.
+   * The task backend configuration. After this parameter is configured, runtime logs are saved to the specified OSS bucket.
    */
   taskBackend?: GetTaskResponseBodyTaskTaskBackend;
   /**
@@ -337,10 +347,10 @@ export class GetTaskResponseBodyTask extends $dara.Model {
    * @remarks
    * The job trigger method. Valid values:
    * 
-   * - Manual: manually triggered (default).
-   * - NewVersion: triggered when a new template version is published.
-   * - ParameterSetUpdated: triggered when the parameter set content changes or the parameter set attach relationship changes.
-   * - Auto: automatically triggered when the task properties change, such as task creation, execution version change, or job trigger policy change (when changed from another value to Auto).
+   * - Manual: The job is manually triggered. This is the default value.
+   * - NewVersion: The job is triggered when a new version of the template is published.
+   * - ParameterSetUpdated: The job is triggered when the parameter content of the parameter set or the association of the parameter set changes.
+   * - Auto: The job is automatically triggered when a property of the task itself changes, such as task creation, version execution, or the job trigger policy (when changed to Auto from another value).
    * 
    * @example
    * Manual
@@ -355,6 +365,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
       currentJobStatus: 'currentJobStatus',
       deletionProtection: 'deletionProtection',
       description: 'description',
+      engineType: 'engineType',
       groupInfo: 'groupInfo',
       initModuleState: 'initModuleState',
       latestModuleVersion: 'latestModuleVersion',
@@ -385,6 +396,7 @@ export class GetTaskResponseBodyTask extends $dara.Model {
       currentJobStatus: 'string',
       deletionProtection: 'boolean',
       description: 'string',
+      engineType: 'string',
       groupInfo: GetTaskResponseBodyTaskGroupInfo,
       initModuleState: 'boolean',
       latestModuleVersion: 'string',
