@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAutoScalingConfigResponseBodyDataBandwidth extends $dara.Model {
   /**
    * @remarks
-   * The average bandwidth usage threshold that triggers automatic bandwidth downgrade. Unit: %.
+   * The threshold of the average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %.
    * 
    * @example
    * 30
@@ -13,7 +13,7 @@ export class DescribeAutoScalingConfigResponseBodyDataBandwidth extends $dara.Mo
   bandwidthUsageLowerThreshold?: number;
   /**
    * @remarks
-   * The average bandwidth usage threshold that triggers automatic bandwidth upgrade. Unit: %.
+   * The threshold of the average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %.
    * 
    * @example
    * 70
@@ -23,8 +23,8 @@ export class DescribeAutoScalingConfigResponseBodyDataBandwidth extends $dara.Mo
    * @remarks
    * Indicates whether automatic bandwidth downgrade is enabled. Valid values:
    * 
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -32,7 +32,7 @@ export class DescribeAutoScalingConfigResponseBodyDataBandwidth extends $dara.Mo
   downgrade?: boolean;
   /**
    * @remarks
-   * The observation window for automatic bandwidth upgrade. The value consists of a number and a time unit suffix. The time unit suffixes are:
+   * The observation window for automatic bandwidth upgrade. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
    * 
    * - **s**: seconds.
    * - **m**: minutes.
@@ -48,8 +48,8 @@ export class DescribeAutoScalingConfigResponseBodyDataBandwidth extends $dara.Mo
   /**
    * @remarks
    * Indicates whether automatic bandwidth upgrade is enabled. Valid values:
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -87,7 +87,7 @@ export class DescribeAutoScalingConfigResponseBodyDataBandwidth extends $dara.Mo
 export class DescribeAutoScalingConfigResponseBodyDataResource extends $dara.Model {
   /**
    * @remarks
-   * The CPU scale-up increment.
+   * The CPU scaling increment.
    * 
    * @example
    * 2
@@ -95,7 +95,7 @@ export class DescribeAutoScalingConfigResponseBodyDataResource extends $dara.Mod
   cpuStep?: number;
   /**
    * @remarks
-   * The average CPU utilization threshold that triggers automatic local resource scale-up. Unit: %.
+   * The threshold of the average CPU utilization that triggers automatic scale-up for local resources. Unit: %.
    * 
    * @example
    * 70
@@ -103,7 +103,7 @@ export class DescribeAutoScalingConfigResponseBodyDataResource extends $dara.Mod
   cpuUsageUpperThreshold?: number;
   /**
    * @remarks
-   * The scale-down observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:
+   * The observation window for scale-down. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
    * 
    * - **s**: seconds.
    * - **m**: minutes.
@@ -118,10 +118,10 @@ export class DescribeAutoScalingConfigResponseBodyDataResource extends $dara.Mod
   downgradeObservationWindowSize?: string;
   /**
    * @remarks
-   * Indicates whether local resource elastic scaling is enabled. Valid values:
+   * Indicates whether elastic scaling for local resources is enabled. Valid values:
    * 
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -129,7 +129,7 @@ export class DescribeAutoScalingConfigResponseBodyDataResource extends $dara.Mod
   enable?: boolean;
   /**
    * @remarks
-   * The scale-up observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:
+   * The observation window for scale-up. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
    * 
    * - **s**: seconds.
    * - **m**: minutes.
@@ -176,8 +176,8 @@ export class DescribeAutoScalingConfigResponseBodyDataShard extends $dara.Model 
    * @remarks
    * Indicates whether automatic shard removal is enabled. Valid values:
    * 
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -185,7 +185,7 @@ export class DescribeAutoScalingConfigResponseBodyDataShard extends $dara.Model 
   downgrade?: boolean;
   /**
    * @remarks
-   * The observation window for automatic shard removal. The value consists of a number and a time unit suffix. The time unit suffixes are:
+   * The observation window for automatic shard removal. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
    * - **s**: seconds.
    * - **m**: minutes.
    * - **h**: hours.
@@ -207,7 +207,7 @@ export class DescribeAutoScalingConfigResponseBodyDataShard extends $dara.Model 
   maxShards?: number;
   /**
    * @remarks
-   * The average memory utilization threshold that triggers automatic shard removal. Unit: %.
+   * The threshold of the average memory utilization that triggers automatic shard removal. Unit: %.
    * 
    * @example
    * 30
@@ -215,7 +215,7 @@ export class DescribeAutoScalingConfigResponseBodyDataShard extends $dara.Model 
   memUsageLowerThreshold?: number;
   /**
    * @remarks
-   * The average memory utilization threshold that triggers automatic shard addition. Unit: %.
+   * The threshold of the average memory utilization that triggers automatic shard addition. Unit: %.
    * 
    * @example
    * 70
@@ -233,8 +233,8 @@ export class DescribeAutoScalingConfigResponseBodyDataShard extends $dara.Model 
    * @remarks
    * Indicates whether automatic shard addition is enabled. Valid values:
    * 
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -242,7 +242,7 @@ export class DescribeAutoScalingConfigResponseBodyDataShard extends $dara.Model 
   upgrade?: boolean;
   /**
    * @remarks
-   * The observation window for automatic shard addition. The value consists of a number and a time unit suffix. The time unit suffixes are:
+   * The observation window for automatic shard addition. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
    * 
    * - **s**: seconds.
    * - **m**: minutes.
@@ -293,7 +293,7 @@ export class DescribeAutoScalingConfigResponseBodyDataShard extends $dara.Model 
 export class DescribeAutoScalingConfigResponseBodyDataSpec extends $dara.Model {
   /**
    * @remarks
-   * The cool-down period. The value consists of a number and a time unit suffix. The time unit suffixes are:
+   * The cool-down period. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
    * 
    * - **s**: seconds.
    * - **m**: minutes.
@@ -308,7 +308,7 @@ export class DescribeAutoScalingConfigResponseBodyDataSpec extends $dara.Model {
   coolDownTime?: string;
   /**
    * @remarks
-   * The average CPU utilization threshold that triggers automatic specification scale-up. Unit: %.
+   * The threshold of the average CPU utilization that triggers automatic scale-up for instance specifications. Unit: %.
    * 
    * @example
    * 70
@@ -316,10 +316,10 @@ export class DescribeAutoScalingConfigResponseBodyDataSpec extends $dara.Model {
   cpuUsageUpperThreshold?: number;
   /**
    * @remarks
-   * Indicates whether automatic specification scale-down is enabled. Valid values:
+   * Indicates whether automatic scale-down for instance specifications is enabled. Valid values:
    * 
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -335,19 +335,19 @@ export class DescribeAutoScalingConfigResponseBodyDataSpec extends $dara.Model {
   maxReadOnlyNodes?: number;
   /**
    * @remarks
-   * The maximum specification for automatic scale-up. For details, refer to the product specification documentation for each database instance:
+   * The upper limit of the specification for automatic scale-up. For details, see the product specification documents for each database instance:
    * <props="china">
    * 
    * - For PolarDB for MySQL Cluster Edition, see [Compute node specifications](https://help.aliyun.com/document_detail/102542.html).
-   * - For ApsaraDB RDS for MySQL high-availability series with cloud disks, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
-   * - For Redis community cloud disk edition, see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
+   * - For ApsaraDB RDS for MySQL high availability series cloud disk edition, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
+   * - For ApsaraDB for Redis community cloud disk edition, see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
    * 
    * 
    * 
    * <props="intl">
    * 
    * - For PolarDB for MySQL Cluster Edition, see [Compute node specifications](https://help.aliyun.com/document_detail/102542.html).
-   * - For ApsaraDB RDS for MySQL high-availability series with cloud disks, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
+   * - For ApsaraDB RDS for MySQL high availability series cloud disk edition, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
    * 
    * @example
    * polar.mysql.x8.12xlarge
@@ -355,7 +355,7 @@ export class DescribeAutoScalingConfigResponseBodyDataSpec extends $dara.Model {
   maxSpec?: string;
   /**
    * @remarks
-   * The average memory utilization threshold that triggers automatic specification scale-up. Unit: %.
+   * The threshold of the average memory utilization that triggers automatic scale-up for instance specifications. Unit: %.
    * 
    * @example
    * 70
@@ -363,7 +363,7 @@ export class DescribeAutoScalingConfigResponseBodyDataSpec extends $dara.Model {
   memUsageUpperThreshold?: number;
   /**
    * @remarks
-   * The observation window. The value consists of a number and a time unit suffix. The time unit suffixes are:
+   * The observation window. The return value consists of a numeric value and a time unit suffix. The time unit suffixes are described as follows:
    * 
    * - **s**: seconds.
    * - **m**: minutes.
@@ -378,10 +378,10 @@ export class DescribeAutoScalingConfigResponseBodyDataSpec extends $dara.Model {
   observationWindowSize?: string;
   /**
    * @remarks
-   * Indicates whether automatic specification scale-up is enabled. Valid values:
+   * Indicates whether automatic scale-up for instance specifications is enabled. Valid values:
    * 
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -425,7 +425,7 @@ export class DescribeAutoScalingConfigResponseBodyDataSpec extends $dara.Model {
 export class DescribeAutoScalingConfigResponseBodyDataStorage extends $dara.Model {
   /**
    * @remarks
-   * The average storage utilization threshold that triggers automatic storage scaling. Unit: %.
+   * The threshold of the average storage utilization that triggers automatic storage scaling. Unit: %.
    * 
    * @example
    * 70
@@ -433,7 +433,7 @@ export class DescribeAutoScalingConfigResponseBodyDataStorage extends $dara.Mode
   diskUsageUpperThreshold?: number;
   /**
    * @remarks
-   * The maximum storage capacity. Unit: GB.
+   * The upper limit of the storage capacity. Unit: GB.
    * 
    * @example
    * 32000
@@ -443,8 +443,8 @@ export class DescribeAutoScalingConfigResponseBodyDataStorage extends $dara.Mode
    * @remarks
    * Indicates whether automatic storage scaling is enabled. Valid values:
    * 
-   * - **true**: Enabled.
-   * - **false**: Disabled.
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -478,27 +478,27 @@ export class DescribeAutoScalingConfigResponseBodyDataStorage extends $dara.Mode
 export class DescribeAutoScalingConfigResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The bandwidth elastic scaling feature configuration of the instance.
+   * The elastic scaling feature configuration for instance bandwidth.
    */
   bandwidth?: DescribeAutoScalingConfigResponseBodyDataBandwidth;
   /**
    * @remarks
-   * The local resource elastic scaling feature configuration of the instance.
+   * The elastic scaling feature configuration for local resources of the instance.
    */
   resource?: DescribeAutoScalingConfigResponseBodyDataResource;
   /**
    * @remarks
-   * The shard elastic scaling feature configuration of the instance.
+   * The elastic scaling feature configuration for instance shards.
    */
   shard?: DescribeAutoScalingConfigResponseBodyDataShard;
   /**
    * @remarks
-   * The specification elastic scaling feature configuration.
+   * The elastic scaling feature configuration for instance specifications.
    */
   spec?: DescribeAutoScalingConfigResponseBodyDataSpec;
   /**
    * @remarks
-   * The Automatic storage scaling feature configuration of the instance.
+   * The automatic storage scaling feature configuration for instance storage.
    */
   storage?: DescribeAutoScalingConfigResponseBodyDataStorage;
   static names(): { [key: string]: string } {
@@ -579,10 +579,10 @@ export class DescribeAutoScalingConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Indicates whether the request was successful. Valid values:
    * 
-   * - **true**: The request is successful.
-   * - **false**: The request fails.
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true

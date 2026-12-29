@@ -13,7 +13,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   amount?: string;
   /**
    * @remarks
-   * The ID of the backup set. You can call the [DescribeBackups](https://help.aliyun.com/document_detail/26273.html) operation to query the backup list and obtain the ID.
+   * The ID of the backup set. You can obtain the ID by calling the [DescribeBackups](https://help.aliyun.com/document_detail/26273.html) operation.
    * 
    * @example
    * 229132
@@ -21,7 +21,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   backupId?: string;
   /**
    * @remarks
-   * The time of the backup. Format: yyyy-MM-ddTHH:mm:ssZ (UTC time).
+   * The time of the backup. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
    * 
    * @example
    * 2021-04-23T13:22:14Z
@@ -29,11 +29,10 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   backupTime?: string;
   /**
    * @remarks
-   * The type of stress testing machine. Valid values:
+   * The type of the stress testing machine. Valid values:
    * 
-   * - **ECS**: You need to prepare a [Database Gateway](https://help.aliyun.com/document_detail/64905.html) yourself.
-   * 
-   * - **DAS_ECS**: An ECS instance that is automatically purchased and deployed by DAS.
+   * - **ECS**: You must prepare a [database gateway](https://help.aliyun.com/document_detail/64905.html) by yourself.
+   * - **DAS_ECS**: An ECS instance automatically purchased and deployed by DAS.
    * 
    * This parameter is required.
    * 
@@ -56,9 +55,8 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The connection address of the target instance. Only RDS MySQL and PolarDB MySQL instances are supported.
-   * 
-   * > This parameter takes effect when **DstType** is set to **ConnectionString**.
+   * The endpoint of the target instance. Only ApsaraDB RDS for MySQL and PolarDB for MySQL instances are supported.
+   * > This parameter is valid only when **DstType** is set to **ConnectionString**.
    * 
    * @example
    * rm-de21209****.mysql.rds.aliyuncs.com
@@ -66,8 +64,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   dstConnectionString?: string;
   /**
    * @remarks
-   * The ID of the target instance. Only RDS MySQL and PolarDB MySQL instances are supported. You can call the [GetInstanceInspections](https://help.aliyun.com/document_detail/202857.html) operation to obtain the ID.
-   * 
+   * The ID of the target instance. Only ApsaraDB RDS for MySQL and PolarDB for MySQL instances are supported. You can invoke the [GetInstanceInspections](https://help.aliyun.com/document_detail/202857.html) operation to obtain the instance ID.
    * > This parameter is required when **DstType** is set to **Instance**.
    * 
    * @example
@@ -77,8 +74,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   /**
    * @remarks
    * The port of the target instance.
-   * 
-   * > This parameter takes effect when **DstType** is set to **ConnectionString**.
+   * > This parameter is valid only when **DstType** is set to **ConnectionString**.
    * 
    * @example
    * 3306
@@ -103,10 +99,8 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the target instance. Valid values:
-   * 
-   * - **Instance** (default): instance ID.
-   * 
-   * - **ConnectionString**: connection address of the instance.
+   * - **Instance** (default): The instance ID.
+   * - **ConnectionString**: The endpoint of the instance.
    * 
    * @example
    * Instance
@@ -114,9 +108,8 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   dstType?: string;
   /**
    * @remarks
-   * The specification of the DTS migration task. You can call the [DescribeCloudbenchTask](https://help.aliyun.com/document_detail/230669.html) operation to obtain the specification.
-   * 
-   * > The stress testing task needs to migrate the baseline data from the source instance to the target instance. This parameter is required when you create a new DTS task.
+   * The specifications of the DTS migration task. You can invoke the [DescribeCloudbenchTask](https://help.aliyun.com/document_detail/230669.html) operation to obtain the specifications.
+   * > The stress testing task requires migrating the benchmark data from the source instance to the target instance first. This parameter is required when you create a DTS task.
    * 
    * @example
    * medium
@@ -124,8 +117,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   dtsJobClass?: string;
   /**
    * @remarks
-   * The ID of the DTS migration task. You can call the [ConfigureDtsJob](https://help.aliyun.com/document_detail/208399.html) operation to obtain the ID.
-   * 
+   * The ID of the DTS migration task. You can obtain the ID by calling the [ConfigureDtsJob](https://help.aliyun.com/document_detail/208399.html) operation.
    * > This parameter is required when a DTS task has been created in the DTS console.
    * 
    * @example
@@ -134,17 +126,14 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   dtsJobId?: string;
   /**
    * @remarks
-   * The status after the stress testing task ends. Valid values:
+   * The state of the stress testing task after it ends. Valid values:
    * 
    * - **WAIT_TARGET**: Prepare the target instance for stress testing.
-   * 
    * - **WAIT_DBGATEWAY**: Prepare the stress testing deployment.
+   * - **WAIT_SQL**: Prepare full SQL statements.
+   * - **WAIT_LOGIC**: Prepare to start traffic replay.
    * 
-   * - **WAIT_SQL**: Prepare the full SQL statements.
-   * 
-   * - **WAIT_LOGIC**: Prepare to start replaying the traffic.
-   * 
-   * > When the stress testing task completes the status set by EndState, the task directly reaches the completed status.
+   * > After the stress testing task reaches the state specified by EndState, the task directly enters the completed state.
    * 
    * @example
    * WAIT_TARGET
@@ -152,8 +141,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   endState?: string;
   /**
    * @remarks
-   * The virtual private cloud (VPC) ID of the Database Gateway.
-   * 
+   * The VPC ID of the database gateway.
    * > This parameter is required when **ClientType** is set to **ECS**.
    * 
    * @example
@@ -162,8 +150,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   gatewayVpcId?: string;
   /**
    * @remarks
-   * The IP address or domain name of the Database Gateway.
-   * 
+   * The IP address or domain name of the database gateway.
    * > This parameter is required when **ClientType** is set to **ECS**.
    * 
    * @example
@@ -172,7 +159,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   gatewayVpcIp?: string;
   /**
    * @remarks
-   * The replay speed of the source instance traffic on the target instance. The replay speed must be a positive integer. Valid values: **1** to **30**. Default value: **1**.
+   * The replay speed of the traffic from the source instance on the target instance. The replay speed must be a positive integer. Valid values: **1** to **30**. Default value: **1**.
    * 
    * @example
    * 1
@@ -180,7 +167,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   rate?: string;
   /**
    * @remarks
-   * The duration of the stress testing task. Unit: milliseconds.
+   * The duration of the stress testing task, in milliseconds.
    * 
    * @example
    * 86400000
@@ -188,7 +175,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   requestDuration?: string;
   /**
    * @remarks
-   * The end time of the stress testing task. The time is in the UNIX timestamp format. Unit: milliseconds.
+   * The end time of the stress testing task. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1608888296001
@@ -196,7 +183,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   requestEndTime?: string;
   /**
    * @remarks
-   * The start time of the stress testing task. The time is in the UNIX timestamp format. Unit: milliseconds.
+   * The start time of the stress testing task. The time is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1608888296000
@@ -204,8 +191,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   requestStartTime?: string;
   /**
    * @remarks
-   * The duration of the generated stress testing. Unit: milliseconds.
-   * 
+   * The duration of the generated stress testing, in milliseconds.
    * > This parameter is required when **TaskType** is set to **smart pressure test**.
    * 
    * @example
@@ -214,8 +200,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   smartPressureTime?: string;
   /**
    * @remarks
-   * The ID of the source instance. Only RDS MySQL and PolarDB MySQL instances are supported. You can call the [GetInstanceInspections](https://help.aliyun.com/document_detail/202857.html) operation to obtain the ID.
-   * 
+   * Instance ID of the source instance. Only ApsaraDB RDS for MySQL and PolarDB for MySQL instances are supported. You can obtain instance ID by calling the [GetInstanceInspections](https://help.aliyun.com/document_detail/202857.html) operation.
    * > This parameter is required when **DstType** is set to **Instance**.
    * 
    * This parameter is required.
@@ -226,7 +211,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   srcInstanceId?: string;
   /**
    * @remarks
-   * Reserved parameter.
+   * A reserved parameter.
    * 
    * @example
    * None
@@ -234,8 +219,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   srcPublicIp?: string;
   /**
    * @remarks
-   * The privileged account of the source instance. Value: **admin**.
-   * 
+   * The privileged account of the source instance. Valid value: **admin**.
    * > This parameter is required when **DstType** is set to **Instance**.
    * 
    * @example
@@ -245,7 +229,6 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   /**
    * @remarks
    * The password of the privileged account of the source instance.
-   * 
    * > This parameter is required when **DstType** is set to **Instance**.
    * 
    * @example
@@ -254,11 +237,9 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   srcSuperPassword?: string;
   /**
    * @remarks
-   * The type of stress testing task. Valid values:
-   * 
-   * - **pressure test** (default): Intelligent stress testing, which replays the traffic captured from the source instance on the target instance at the maximum speed supported by the target instance type.
-   * 
-   * - **smart pressure test**: Generated stress testing, which analyzes and learns from the traffic captured from the source instance in a short period of time, generates traffic that is consistent with the business model and traffic distribution of the original traffic for continuous stress testing, reduces the time for collecting data from the source instance, and reduces storage costs and performance overhead.
+   * The type of the stress testing task. Valid values:
+   * - **pressure test** (default): Intelligent stress testing. Traffic captured from the target instance is replayed on the destination instance at the maximum speed supported by the destination instance specifications.
+   * - **smart pressure test**: Generated stress testing. Traffic captured from the target instance over a short period is analyzed and learned to generate traffic that maintains the same business model and traffic distribution as the original traffic for continuous stress testing. This reduces the time required to collect data from the target instance and lowers storage costs and performance overhead.
    * 
    * This parameter is required.
    * 
@@ -268,7 +249,7 @@ export class CreateCloudBenchTasksRequest extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The temporary directory generated by the stress testing.
+   * The temporary directory generated for stress testing.
    * 
    * @example
    * /tmp/bench/

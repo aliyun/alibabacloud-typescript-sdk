@@ -31,7 +31,7 @@ export class CreateCloudBenchTasksResponseBodyData extends $dara.Model {
 export class CreateCloudBenchTasksResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned status code.
+   * The returned HTTP status code.
    * 
    * @example
    * 200
@@ -41,8 +41,7 @@ export class CreateCloudBenchTasksResponseBody extends $dara.Model {
   /**
    * @remarks
    * The returned message.
-   * 
-   * > When the request is successful, **Successful** is returned. When the request fails, exception information such as an error code is returned.
+   * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
    * 
    * @example
    * Successful
@@ -50,7 +49,7 @@ export class CreateCloudBenchTasksResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * B6D17591-B48B-4D31-9CD6-9B9796B2****
@@ -58,10 +57,9 @@ export class CreateCloudBenchTasksResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful:
+   * Indicates whether the request was successful. Valid values:
    * 
    * - **true**: The request was successful.
-   * 
    * - **false**: The request failed.
    * 
    * @example

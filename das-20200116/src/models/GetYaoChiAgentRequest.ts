@@ -13,7 +13,7 @@ export class GetYaoChiAgentRequest extends $dara.Model {
   extraInfo?: string;
   /**
    * @remarks
-   * Optional. Required for multimodal interaction. The OSS paths of multimodal resources. Separate multiple paths with commas.
+   * Optional. Required for multimodal interaction. The resource paths for multimodal resources, such as OSS paths. Separate multiple paths with commas (,).
    * 
    * @example
    * ["yaochi-agent/112xxxxx/2026-06-06/9273yyyyy/iwzzzzz.png"]
@@ -37,7 +37,7 @@ export class GetYaoChiAgentRequest extends $dara.Model {
   messages?: string;
   /**
    * @remarks
-   * The conversation protocol. If omitted, the original protocol is used. To use AG-UI, set this parameter to agui in every request.
+   * The conversation protocol. If omitted, the original protocol is used. To use AG-UI, set this parameter to agui for every request.
    * 
    * @example
    * agui
@@ -61,7 +61,7 @@ export class GetYaoChiAgentRequest extends $dara.Model {
   resume?: string;
   /**
    * @remarks
-   * Optional. The session ID in UUID format. If not specified, a new session is created. To maintain context in a conversation, use the same session ID.
+   * Optional. The session ID in UUID format. If this parameter is not specified, a new session is created. To maintain context in a conversation, use the same session ID.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-xxxxxxxxxxxx
@@ -69,7 +69,7 @@ export class GetYaoChiAgentRequest extends $dara.Model {
   sessionId?: string;
   /**
    * @remarks
-   * Optional. The source cloud service. Specifies the cloud service to which the Q&A belongs. Default value: yaochi.
+   * Optional. The source cloud service. Specifies the cloud service to which the query belongs. Default value: yaochi.
    * 
    * @example
    * yaochi

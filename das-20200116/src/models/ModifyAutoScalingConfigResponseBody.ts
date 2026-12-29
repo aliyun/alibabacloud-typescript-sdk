@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyAutoScalingConfigResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned status code.
+   * The returned HTTP status code.
    * 
    * @example
    * 200

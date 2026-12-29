@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateKillInstanceSessionTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * The database account that has the permission to terminate sessions.
+   * The database account that has the permissions to terminate sessions.
    * 
    * This parameter is required.
    * 
@@ -25,9 +25,9 @@ export class CreateKillInstanceSessionTaskRequest extends $dara.Model {
   dbUserPassword?: string;
   /**
    * @remarks
-   * The list of accounts whose sessions will not be terminated.
+   * The list of ignored accounts. Sessions of the accounts in this list are not terminated.
    * 
-   * > The data is in JSONArray format, such as [\"DatabaseAccount1\",\"DatabaseAccount2\"\]. Separate multiple database accounts with commas (,).
+   * > The data format is a JSON array string, such as [\"DatabaseAccount1\",\"DatabaseAccount2\"\]. Separate multiple database accounts with commas (,).
    * 
    * @example
    * [\"db_user1\",\"db_user2\"]
@@ -45,13 +45,13 @@ export class CreateKillInstanceSessionTaskRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * Specifies whether to terminate all sessions.
+   * Specifies whether to terminate all sessions. Valid values:
    * 
    * - **true**: Yes.
    * 
    * - **false**: No.
    * 
-   * > When this parameter is set to **true**, sessions of accounts specified in the **IgnoredUsers** request parameter, sessions of Alibaba Cloud internal operations accounts, and **Binlog Dump** sessions are not terminated.
+   * > If this parameter is set to **true**, sessions of the accounts specified in the **IgnoredUsers** request parameter, sessions of Alibaba Cloud internal operations accounts, and **Binlog Dump** sessions are not terminated.
    * 
    * This parameter is required.
    * 
@@ -63,7 +63,7 @@ export class CreateKillInstanceSessionTaskRequest extends $dara.Model {
    * @remarks
    * The node ID.
    * 
-   * > For PolarDB for MySQL instances, provide the node ID. If no node ID is provided and the **KillAllSessions** request parameter is set to **true** (terminate all sessions), the system traverses all nodes of the PolarDB for MySQL instance and terminates ongoing sessions on each node.
+   * > For a PolarDB for MySQL instance, you must specify the node ID. If the node ID is not specified and the **KillAllSessions** request parameter is set to **true** (which means terminating all sessions), the system traverses all nodes of the PolarDB for MySQL instance and terminates the ongoing sessions on each node.
    * 
    * @example
    * pi-bp1v203xzzh0a****
@@ -73,7 +73,7 @@ export class CreateKillInstanceSessionTaskRequest extends $dara.Model {
    * @remarks
    * The list of session IDs to be terminated.
    * 
-   * > The data is in JSONArray format, such as [SessionID1,SessionID2\]. Separate multiple session IDs with commas (,). If the **KillAllSessions** request parameter is set to **true** (terminate all sessions), this list is ignored.
+   * > The data format is a JSON array, such as [SessionID1,SessionID2\]. Separate multiple session IDs with commas (,). If the **KillAllSessions** request parameter is set to **true** (which means terminating all sessions), this list is ignored.
    * 
    * @example
    * [10805639,10805623,10805645,10805553,10805566,10805616]

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetYaoChiAgentResponseBodyFunctionCall extends $dara.Model {
   /**
    * @remarks
-   * The arguments for the tool call.
+   * The arguments of the called tool.
    * 
    * @example
    * {"arg": "xxx"}
@@ -29,7 +29,7 @@ export class GetYaoChiAgentResponseBodyFunctionCall extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The status of the tool invoke.
+   * The tool invoke status.
    * 
    * @example
    * RUNNING
@@ -158,7 +158,7 @@ export class GetYaoChiAgentResponseBody extends $dara.Model {
    * The structured content of the activity card. The format is determined by ActivityType.
    * 
    * @example
-   * {"questions":["How do I view slow SQL queries?"]}
+   * {"questions":["How do I view slow SQL statements?"]}
    */
   activityContent?: any;
   /**
@@ -320,7 +320,7 @@ export class GetYaoChiAgentResponseBody extends $dara.Model {
   parentToolCallId?: string;
   /**
    * @remarks
-   * The array of JSON Patch operations used to update the activity card content in sequence.
+   * The array of JSON Patch operations that sequentially update the content of the activity card.
    * 
    * @example
    * [{"op":"replace","path":"/questions/0","value":"How do I view bills?"}]
@@ -336,7 +336,7 @@ export class GetYaoChiAgentResponseBody extends $dara.Model {
   product?: string;
   /**
    * @remarks
-   * The query ID. This is the same as the QueryId request parameter.
+   * The query ID. This value is the same as the QueryId request parameter.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-xxxxxxxxxxxx
@@ -384,7 +384,7 @@ export class GetYaoChiAgentResponseBody extends $dara.Model {
   result?: any;
   /**
    * @remarks
-   * The role of the sender of the current message.
+   * The sender role of the current message.
    * 
    * @example
    * assistant
@@ -400,7 +400,7 @@ export class GetYaoChiAgentResponseBody extends $dara.Model {
   runId?: string;
   /**
    * @remarks
-   * The sequence number of the event within the current turn, which is used for sorting and resuming interrupted streams.
+   * The sequence number of the event within the current turn. This number is used for sorting and resuming interrupted connections.
    * 
    * @example
    * 12
@@ -408,7 +408,7 @@ export class GetYaoChiAgentResponseBody extends $dara.Model {
   sequence?: number;
   /**
    * @remarks
-   * The session ID. This is the same as the SessionId request parameter.
+   * The session ID. This value is the same as the SessionId request parameter.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-xxxxxxxxxxxx
@@ -435,12 +435,12 @@ export class GetYaoChiAgentResponseBody extends $dara.Model {
    * The name of the current execution step.
    * 
    * @example
-   * Query instances
+   * Query instance
    */
   stepName?: string;
   /**
    * @remarks
-   * The list of sub-agent calls.
+   * The list of sub-agent call information.
    */
   subAgentCall?: GetYaoChiAgentResponseBodySubAgentCall[];
   /**
@@ -501,7 +501,7 @@ export class GetYaoChiAgentResponseBody extends $dara.Model {
   toolCallName?: string;
   /**
    * @remarks
-   * The AG-UI event type, which is used to determine which fields are included in the current event.
+   * The AG-UI event type. This type is used to determine which fields are included in the current event.
    * 
    * @example
    * TEXT_MESSAGE_CONTENT

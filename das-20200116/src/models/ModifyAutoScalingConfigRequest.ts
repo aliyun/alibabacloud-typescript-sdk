@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyAutoScalingConfigRequestBandwidth extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to apply the configurations under the **Bandwidth** configuration item for the bandwidth elastic scaling feature:
+   * Specifies whether the configuration under the **Bandwidth** configuration item for the bandwidth elastic scaling feature is applied:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -16,7 +16,7 @@ export class ModifyAutoScalingConfigRequestBandwidth extends $dara.Model {
   apply?: boolean;
   /**
    * @remarks
-   * The threshold of average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %. Valid values:
+   * The threshold of the average bandwidth usage that triggers automatic bandwidth downgrade. Unit: %. Valid values:
    * 
    * - **10**
    * - **20**
@@ -31,7 +31,7 @@ export class ModifyAutoScalingConfigRequestBandwidth extends $dara.Model {
   bandwidthUsageLowerThreshold?: number;
   /**
    * @remarks
-   * The threshold of average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %. Valid values:
+   * The threshold of the average bandwidth usage that triggers automatic bandwidth upgrade. Unit: %. Valid values:
    * 
    * - **50**
    * - **60**
@@ -120,7 +120,7 @@ export class ModifyAutoScalingConfigRequestBandwidth extends $dara.Model {
 export class ModifyAutoScalingConfigRequestResource extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to apply the configurations under the **Resource** configuration item for the resource elastic scaling feature:
+   * Specifies whether the configuration under the **Resource** configuration item for the resource elastic scaling feature is applied:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -134,7 +134,7 @@ export class ModifyAutoScalingConfigRequestResource extends $dara.Model {
   apply?: boolean;
   /**
    * @remarks
-   * The threshold of average CPU utilization that triggers automatic resource scale-up. Unit: %. Valid values:
+   * The threshold of the average CPU utilization that triggers automatic resource scale-up. Unit: %. Valid values:
    * 
    * - **70**
    * - **80**
@@ -167,7 +167,7 @@ export class ModifyAutoScalingConfigRequestResource extends $dara.Model {
   downgradeObservationWindowSize?: string;
   /**
    * @remarks
-   * Specifies whether to enable resource elastic scaling:
+   * Specifies whether resource elastic scaling is enabled:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -229,12 +229,12 @@ export class ModifyAutoScalingConfigRequestResource extends $dara.Model {
 export class ModifyAutoScalingConfigRequestShard extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to apply the configurations under the **Shard** configuration item for the shard elastic scaling feature:
+   * Specifies whether the configuration under the **Shard** configuration item for the shard elastic scaling feature is applied:
    * 
    * - **true**: Yes.
    * - **false**: No.
    * 
-   * >Notice: The shard elastic scaling feature is supported only when the target database instance is Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) edition in cluster architecture on the China site.
+   * >Notice: The shard elastic scaling feature is supported only when the target database instance is Tair (Redis OSS-compatible) Cloud-native Edition (formerly cloud disk edition) in the cluster architecture on the China site.
    * 
    * @example
    * true
@@ -283,7 +283,7 @@ export class ModifyAutoScalingConfigRequestShard extends $dara.Model {
   maxShards?: number;
   /**
    * @remarks
-   * The threshold of average memory utilization that triggers automatic shard reduction. Unit: %. Valid values:
+   * The threshold of the average memory utilization that triggers automatic shard reduction. Unit: %. Valid values:
    * 
    * - **10**
    * - **20**
@@ -298,7 +298,7 @@ export class ModifyAutoScalingConfigRequestShard extends $dara.Model {
   memUsageLowerThreshold?: number;
   /**
    * @remarks
-   * The threshold of average memory utilization that triggers automatic shard addition. Unit: %. Valid values:
+   * The threshold of the average memory utilization that triggers automatic shard addition. Unit: %. Valid values:
    * 
    * - **50**
    * - **60**
@@ -391,7 +391,7 @@ export class ModifyAutoScalingConfigRequestShard extends $dara.Model {
 export class ModifyAutoScalingConfigRequestSpec extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to apply the configurations under the **Spec** configuration item for the specification elastic scaling feature:
+   * Specifies whether the configuration under the **Spec** configuration item for the specification elastic scaling feature is applied:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -416,7 +416,7 @@ export class ModifyAutoScalingConfigRequestSpec extends $dara.Model {
   coolDownTime?: string;
   /**
    * @remarks
-   * The threshold of average CPU utilization that triggers automatic specification scale-up. Unit: %. Valid values:
+   * The threshold of the average CPU utilization that triggers automatic specification scale-up. Unit: %. Valid values:
    * 
    * - **50**
    * - **60**
@@ -424,7 +424,7 @@ export class ModifyAutoScalingConfigRequestSpec extends $dara.Model {
    * - **80**
    * - **90**
    * 
-   * >Notice: You must set this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.
+   * >Notice: You must configure this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.
    * 
    * @example
    * 70
@@ -439,7 +439,7 @@ export class ModifyAutoScalingConfigRequestSpec extends $dara.Model {
    * - **true**: Yes.
    * - **false**: No.
    * 
-   * >Notice: You must set this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.
+   * >Notice: You must configure this parameter when the target database instance is PolarDB for MySQL Cluster Edition or ApsaraDB RDS for MySQL high availability series cloud disk edition.
    * 
    * @example
    * true
@@ -463,12 +463,12 @@ export class ModifyAutoScalingConfigRequestSpec extends $dara.Model {
   maxReadOnlyNodes?: number;
   /**
    * @remarks
-   * The upper limit of the specification for automatic scale-up. You can only scale up to a higher specification within the same series of the database instance. For more details, see the specification documentation for each database instance:
+   * The upper limit of the specification for automatic scale-up. You can only scale up to a higher specification within the same instance family. For more details, see the specification documentation for each database instance:
    * <props="china">
    * 
    * - For PolarDB for MySQL Cluster Edition, see [Compute node specifications](https://help.aliyun.com/document_detail/102542.html).
    * - For ApsaraDB RDS for MySQL high availability series cloud disk edition, see [Product specifications](https://help.aliyun.com/document_detail/276974.html).
-   * - For Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition, see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
+   * - For Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition), see [Instance specifications](https://help.aliyun.com/document_detail/144986.html).
    * 
    * 
    * 
@@ -486,14 +486,14 @@ export class ModifyAutoScalingConfigRequestSpec extends $dara.Model {
   maxSpec?: string;
   /**
    * @remarks
-   * The threshold of average memory utilization that triggers automatic specification scale-up. Unit: %. Valid values:
+   * The threshold of the average memory utilization that triggers automatic specification scale-up. Unit: %. Valid values:
    * - **50**
    * - **60**
    * - **70**
    * - **80**
    * - **90**
    * 
-   * >Notice: You must set this parameter when the target database instance is Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition on the China site.
+   * >Notice: You must set this parameter when the target database instance is Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition) on the China site.
    * 
    * @example
    * 70
@@ -508,7 +508,7 @@ export class ModifyAutoScalingConfigRequestSpec extends $dara.Model {
    * 
    * - PolarDB for MySQL Cluster Edition: **5m**, **10m**, **15m**, and **30m**.
    * - ApsaraDB RDS for MySQL high availability series cloud disk edition: **5m**, **20m**, **30m**, **40m**, and **1h**.
-   * - Tair (Redis® OSS-Compatible) cloud-native (formerly cloud disk) open-source edition: **5m**, **10m**, **15m**, and **30m**.
+   * - Tair (Redis OSS-compatible) open-source Cloud-native Edition (formerly cloud disk edition): **5m**, **10m**, **15m**, and **30m**.
    * 
    * @example
    * 5m
@@ -571,7 +571,7 @@ export class ModifyAutoScalingConfigRequestSpec extends $dara.Model {
 export class ModifyAutoScalingConfigRequestStorage extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to apply the configurations under the **Storage** configuration item for the automatic storage expansion feature:
+   * Specifies whether the configuration under the **Storage** configuration item for the automatic storage scaling feature is applied:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -582,7 +582,7 @@ export class ModifyAutoScalingConfigRequestStorage extends $dara.Model {
   apply?: boolean;
   /**
    * @remarks
-   * The threshold of average storage space utilization that triggers automatic storage expansion. Unit: %. Valid values:
+   * The threshold of the average storage space utilization that triggers automatic storage scaling. Unit: %. Valid values:
    * - **50**
    * - **60**
    * - **70**
@@ -600,10 +600,10 @@ export class ModifyAutoScalingConfigRequestStorage extends $dara.Model {
    * @remarks
    * The upper limit of the storage space. The value must be greater than or equal to the current total storage space of the instance. Valid values:
    * 
-   * - ESSD cloud disk upper limit: 32,000 GB.
-   * - Standard SSD upper limit: 6,000 GB.
+   * - Upper limit for ESSDs: 32,000 GB.
+   * - Upper limit for standard SSDs: 6,000 GB.
    * 
-   * > Standard SSDs are retired. [Upgrade to ESSD cloud disks](https://help.aliyun.com/document_detail/314678.html).
+   * > Standard SSDs have been retired. [Upgrade to ESSDs](https://help.aliyun.com/document_detail/314678.html).
    * 
    * @example
    * 32000
@@ -614,7 +614,7 @@ export class ModifyAutoScalingConfigRequestStorage extends $dara.Model {
   maxStorage?: number;
   /**
    * @remarks
-   * Specifies whether to enable automatic storage expansion:
+   * Specifies whether automatic storage scaling is enabled:
    * 
    * - **true**: Yes.
    * - **false**: No.
@@ -686,7 +686,7 @@ export class ModifyAutoScalingConfigRequest extends $dara.Model {
   spec?: ModifyAutoScalingConfigRequestSpec;
   /**
    * @remarks
-   * The configuration items for the automatic storage expansion feature.
+   * The configuration items for the automatic storage scaling feature.
    */
   storage?: ModifyAutoScalingConfigRequestStorage;
   static names(): { [key: string]: string } {

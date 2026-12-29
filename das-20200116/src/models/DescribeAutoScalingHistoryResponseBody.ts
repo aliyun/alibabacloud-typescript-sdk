@@ -8,9 +8,9 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
    * The error code returned by the internal scaling task. Valid values:
    * 
    * - **Insufficient_Balance**: The account balance is insufficient or unpaid orders exist.
-   * - **REACH_SPEC_UPPERBOUND**: The upper limit of the instance specifications is reached.
+   * - **REACH_SPEC_UPPERBOUND**: The upper limit of instance specifications is reached.
    * - **Control_Error_Timeout_Msg**: The management and control task timed out.
-   * - **Invoke_Rds_Api_Error_Msg**: Failed to call the ApsaraDB RDS API.
+   * - **Invoke_Rds_Api_Error_Msg**: The call to the ApsaraDB RDS API failed.
    * 
    * @example
    * Insufficient_Balance
@@ -26,7 +26,7 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
   originCore?: number;
   /**
    * @remarks
-   * The original instance type code.
+   * The original instance type.
    * 
    * @example
    * mysql.n2.large.2c
@@ -42,9 +42,9 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
   originMemory?: number;
   /**
    * @remarks
-   * The task type for automatic scaling for performance optimization. Valid values:
-   * - **SCALE_UP**: Automatic scale-up.
-   * - **SCALE_DOWN**: Automatic scale-down.
+   * The node type for automatic performance extension. Valid values:
+   * - **SCALE_UP**: Automatic scale-up of instance specifications.
+   * - **SCALE_DOWN**: Automatic scale-down of instance specifications.
    * 
    * @example
    * SCALE_UP
@@ -60,7 +60,7 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
   targetCore?: number;
   /**
    * @remarks
-   * The target instance type code.
+   * The target instance type.
    * 
    * @example
    * mysql.n2.xlarge.2c
@@ -76,9 +76,9 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
   targetMemory?: number;
   /**
    * @remarks
-   * The execution status of the task. Valid values:
-   * - **true**: The execution was successful.
-   * - **false**: The execution failed.
+   * The task execution status. Valid values:
+   * - **true**: The task was executed successfully.
+   * - **false**: The task failed.
    * 
    * @example
    * true
@@ -134,7 +134,7 @@ export class DescribeAutoScalingHistoryResponseBodyDataSpecHistory extends $dara
 export class DescribeAutoScalingHistoryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The Redis bandwidth elastic scaling history. This feature is not supported.
+   * The bandwidth elastic scaling history records of ApsaraDB for Redis. This feature is not supported.
    */
   bandwidth?: { [key: string]: any }[];
   /**
@@ -147,17 +147,17 @@ export class DescribeAutoScalingHistoryResponseBodyData extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The Redis resource scaling history. This feature is not supported.
+   * The resource expansion history of ApsaraDB for Redis. This feature is not supported.
    */
   resource?: { [key: string]: any }[];
   /**
    * @remarks
-   * The Redis automatic shard scaling history. This feature is not supported.
+   * The automatic shard expansion history of ApsaraDB for Redis. This feature is not supported.
    */
   shard?: { [key: string]: any }[];
   /**
    * @remarks
-   * The history of automatic scaling for performance optimization.
+   * The automatic performance extension history records.
    */
   specHistory?: DescribeAutoScalingHistoryResponseBodyDataSpecHistory[];
   /**
@@ -214,7 +214,7 @@ export class DescribeAutoScalingHistoryResponseBodyData extends $dara.Model {
 export class DescribeAutoScalingHistoryResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code. A value of 200 indicates success.
+   * The HTTP status code. A value of 200 indicates success.
    * 
    * @example
    * 200
@@ -222,12 +222,12 @@ export class DescribeAutoScalingHistoryResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The elastic scaling history.
+   * The elastic scaling history records.
    */
   data?: DescribeAutoScalingHistoryResponseBodyData;
   /**
    * @remarks
-   * The message returned by the request.
+   * The message returned for the request.
    * > If the request is successful, **Successful** is returned. If the request fails, an error message such as an error code is returned.
    * 
    * @example
