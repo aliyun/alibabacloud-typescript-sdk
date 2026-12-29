@@ -5,6 +5,63 @@ import { DataJuicerConfig } from "./DataJuicerConfig";
 import { ModelConfig } from "./ModelConfig";
 
 
+export class JobSettingsPerfTracker extends $dara.Model {
+  /**
+   * @remarks
+   * Specifies whether to enable PerfTracker performance collection. A value of true indicates that the collection is enabled, and a value of false indicates that the collection is disabled. Default value: false. If the collection is enabled but no collection policy is configured, you can manually trigger the collection during job execution.
+   */
+  enabled?: boolean;
+  /**
+   * @remarks
+   * The training step at which performance collection ends, excluding this step. The value must be greater than the actual start step of the collection. This parameter is not required in continuous collection mode.
+   * 
+   * @example
+   * 13
+   */
+  endStep?: number;
+  /**
+   * @remarks
+   * The additional startup parameters for PerfTracker. Separate multiple parameters with spaces. You can use this parameter to specify the rank for collection, continuous collection mode, and more. You cannot use this parameter to repeatedly specify the start and end steps for collection.
+   * 
+   * @example
+   * --rank=0
+   */
+  params?: string;
+  /**
+   * @remarks
+   * The training step at which performance collection starts, including this step. The value must be an integer greater than or equal to 1. If this parameter is set to 1, the collection actually starts from step 2.
+   * 
+   * @example
+   * 8
+   */
+  startStep?: number;
+  static names(): { [key: string]: string } {
+    return {
+      enabled: 'Enabled',
+      endStep: 'EndStep',
+      params: 'Params',
+      startStep: 'StartStep',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      enabled: 'boolean',
+      endStep: 'number',
+      params: 'string',
+      startStep: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class JobSettings extends $dara.Model {
   /**
    * @remarks
@@ -24,7 +81,7 @@ export class JobSettings extends $dara.Model {
   allocateAllRDMADevices?: boolean;
   /**
    * @remarks
-   * Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. If enabled, node status checks are skipped and corresponding bypass configurations are applied.
+   * Specifies whether to allow the job to be scheduled to nodes that are marked as unschedulable or included in the workspace blacklist. When enabled, node status checks are skipped and the corresponding bypass configurations are applied.
    * 
    * @example
    * false
@@ -32,7 +89,7 @@ export class JobSettings extends $dara.Model {
   allowUnschedulableNodes?: boolean;
   /**
    * @remarks
-   * The ID of the user associated with the job.
+   * The ID of the business user associated with the job.
    * 
    * @example
    * 16****
@@ -56,7 +113,7 @@ export class JobSettings extends $dara.Model {
    *     "VpcId": "vpc-xxx",
    *     "SwitchId": "vsw-xxx",
    *     "SecurityGroupId": "sg-xxx",
-   *     "RoleChain": "[{\"roleType\":\"service\",\"roleArn\":\"acs:ram::BailianResourceAccountUID:role/bailiantodlcrole\",\"assumeRoleFor\":\"BailianResourceAccountUID\"},{\"roleType\":\"user\",\"roleArn\":\"acs:ram::BailianServiceAccountUID:role/roletoassumecustomerrole\"},{\"roleType\":\"service\",\"roleArn\":\"acs:ram::EndUserUID:role/user-role\",\"assumeRoleFor\":\"EndUserUID\"}]",
+   *     "RoleChain": "[{\"roleType\":\"service\",\"roleArn\":\"acs:ram::Bailian resource account UID:role/bailiantodlcrole\",\"assumeRoleFor\":\"Bailian resource account UID\"},{\"roleType\":\"user\",\"roleArn\":\"acs:ram::Bailian service account UID:role/roletoassumecustomerrole\"},{\"roleType\":\"service\",\"roleArn\":\"acs:ram::End user UID:role/user-role\",\"assumeRoleFor\":\"End user UID\"}]",
    *     "ExtendedCIDRs": [
    *       "192.168.0.0/24",
    *       "192.168.1.0/24"
@@ -106,7 +163,7 @@ export class JobSettings extends $dara.Model {
   enableCPUAffinity?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable the DSW development mode for the job. If enabled, a sidecar container is injected into the pod.
+   * Specifies whether to enable the DSW development mode for the job. When enabled, a sidecar container is injected into the pod.
    * 
    * @example
    * false
@@ -182,7 +239,7 @@ export class JobSettings extends $dara.Model {
   errorMonitoringArgs?: string;
   /**
    * @remarks
-   * The retention duration after the job ends, in minutes.
+   * The retention duration after the job is completed, in minutes.
    * 
    * @example
    * 30
@@ -190,7 +247,7 @@ export class JobSettings extends $dara.Model {
   jobReservedMinutes?: number;
   /**
    * @remarks
-   * The retention policy after the job ends.
+   * The retention policy after the job is completed.
    * 
    * @example
    * Always
@@ -203,12 +260,17 @@ export class JobSettings extends $dara.Model {
   modelConfig?: ModelConfig;
   /**
    * @remarks
-   * The oversold resource usage mode for the job, such as not accepted, accepted, or only accepted.
+   * The oversold resource usage mode for the job (not accepted, accepted, or only accepted).
    * 
    * @example
    * AcceptQuotaOverSold
    */
   oversoldType?: string;
+  /**
+   * @remarks
+   * The performance collection configuration for training jobs, which is used to control whether to enable PerfTracker and configure the collection step range and other collection parameters. Only PyTorchJob-type jobs are supported.
+   */
+  perfTracker?: JobSettingsPerfTracker;
   /**
    * @remarks
    * The pipeline ID.
@@ -227,7 +289,7 @@ export class JobSettings extends $dara.Model {
   sanityCheckArgs?: string;
   /**
    * @remarks
-   * The shell used to execute job commands. Valid values: /bin/sh and /bin/bash.
+   * The shell used to execute job commands, which can be /bin/sh or /bin/bash.
    * 
    * @example
    * /bin/bash
@@ -274,6 +336,7 @@ export class JobSettings extends $dara.Model {
       jobReservedPolicy: 'JobReservedPolicy',
       modelConfig: 'ModelConfig',
       oversoldType: 'OversoldType',
+      perfTracker: 'PerfTracker',
       pipelineId: 'PipelineId',
       sanityCheckArgs: 'SanityCheckArgs',
       shell: 'Shell',
@@ -307,6 +370,7 @@ export class JobSettings extends $dara.Model {
       jobReservedPolicy: 'string',
       modelConfig: ModelConfig,
       oversoldType: 'string',
+      perfTracker: JobSettingsPerfTracker,
       pipelineId: 'string',
       sanityCheckArgs: 'string',
       shell: 'string',
@@ -327,6 +391,9 @@ export class JobSettings extends $dara.Model {
     }
     if(this.modelConfig && typeof (this.modelConfig as any).validate === 'function') {
       (this.modelConfig as any).validate();
+    }
+    if(this.perfTracker && typeof (this.perfTracker as any).validate === 'function') {
+      (this.perfTracker as any).validate();
     }
     if(this.tags) {
       $dara.Model.validateMap(this.tags);

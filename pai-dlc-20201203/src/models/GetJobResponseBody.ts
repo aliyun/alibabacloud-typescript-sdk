@@ -21,7 +21,7 @@ export class GetJobResponseBodyCodeSource extends $dara.Model {
   branch?: string;
   /**
    * @remarks
-   * The code source ID.
+   * The ID of the code source.
    * 
    * @example
    * code******
@@ -29,7 +29,7 @@ export class GetJobResponseBodyCodeSource extends $dara.Model {
   codeSourceId?: string;
   /**
    * @remarks
-   * The code commit ID.
+   * The commit ID of the code.
    * 
    * @example
    * 44da109b59f8596152987eaa8f3b2487xxxxxx
@@ -123,7 +123,7 @@ export class GetJobResponseBodyCustomEnvs extends $dara.Model {
 export class GetJobResponseBodyDataSources extends $dara.Model {
   /**
    * @remarks
-   * The data source ID.
+   * The ID of the data source.
    * 
    * @example
    * d*******
@@ -139,7 +139,7 @@ export class GetJobResponseBodyDataSources extends $dara.Model {
   mountPath?: string;
   /**
    * @remarks
-   * The data source URI.
+   * The path of the data source.
    * 
    * @example
    * oss://bucket.oss-cn-hangzhou-internal.aliyuncs.com/path/
@@ -258,7 +258,7 @@ export class GetJobResponseBodyPodsHistoryPods extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The sub-status of the pod, such as the preemption status. Valid values:
+   * The pod substatus, such as the preemption status. Valid values:
    * - Normal
    * - Evicted
    * 
@@ -433,7 +433,7 @@ export class GetJobResponseBodyPods extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The sub-status of the pod, such as the preemption status. Valid values:
+   * The pod substatus, such as the preemption status. Valid values:
    * - Normal
    * - Evicted
    * 
@@ -525,7 +525,7 @@ export class GetJobResponseBodyProfileSpecModulesParams extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value corresponding to the Key parameter. The value constraints for the collection configuration are verified by DLC Service.
+   * The value of the module parameter corresponding to the key. The value constraints of the collection configuration are verified by DLC Service.
    * 
    * @example
    * NonCupti
@@ -557,7 +557,7 @@ export class GetJobResponseBodyProfileSpecModulesParams extends $dara.Model {
 export class GetJobResponseBodyProfileSpecModules extends $dara.Model {
   /**
    * @remarks
-   * Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
+   * The name of the collection module. Valid values: gpucuda-metric, cpu-stack, and gpu-kernel. GpuKernel is an alias for gpu-kernel.
    * 
    * @example
    * gpu-kernel
@@ -565,7 +565,7 @@ export class GetJobResponseBodyProfileSpecModules extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The gpu-kernel module supports parameter configurations.
+   * The gpu-kernel module supports parameter configuration.
    */
   params?: GetJobResponseBodyProfileSpecModulesParams[];
   static names(): { [key: string]: string } {
@@ -775,7 +775,7 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
   reason?: string;
   /**
    * @remarks
-   * The restart duration.
+   * The restart duration in seconds.
    * 
    * @example
    * 0
@@ -884,10 +884,10 @@ export class GetJobResponseBodyRestartRecord extends $dara.Model {
 export class GetJobResponseBodyUserVpc extends $dara.Model {
   /**
    * @remarks
-   * The default route. This parameter is valid only for general compute resources. Valid values:
+   * The default route. This parameter is valid only for general-purpose compute resources. Valid values:
    * 
    * eth0: Uses the default network interface controller (NIC) to access external networks through the public gateway.
-   * eth1: Uses the user elastic network interface (ENI) to access external networks through the private gateway.
+   * eth1: Uses the user elastic network interfaces (ENIs) to access external networks through the private gateway.
    * 
    * @example
    * eth0
@@ -957,9 +957,9 @@ export class GetJobResponseBodyUserVpc extends $dara.Model {
 export class GetJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The visibility of the task. Valid values:
-   * - PUBLIC: The task is visible to all users in the workspace.
-   * - PRIVATE: The task is visible only to you and administrators in the workspace. This is the default value.
+   * The visibility of the job. Valid values:
+   * - PUBLIC: Visible to all users in the workspace.
+   * - PRIVATE (default): Visible only to you and administrators in the workspace.
    * 
    * @example
    * PRIVATE
@@ -1011,7 +1011,7 @@ export class GetJobResponseBody extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The job duration, in seconds.
+   * The job runtime, in seconds.
    * 
    * @example
    * 3602
@@ -1019,12 +1019,12 @@ export class GetJobResponseBody extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * The elastic task parameters.
+   * The elastic job parameters.
    */
   elasticSpec?: JobElasticSpec;
   /**
    * @remarks
-   * Indicates whether the debugger task is enabled.
+   * Indicates whether the debugger job is enabled.
    * 
    * @example
    * false
@@ -1064,7 +1064,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtFailedTime?: string;
   /**
    * @remarks
-   * The end time of the task in UTC.
+   * The end time of the job in UTC.
    * 
    * @example
    * 2021-01-12T15:36:08Z
@@ -1096,7 +1096,7 @@ export class GetJobResponseBody extends $dara.Model {
   gmtSubmittedTime?: string;
   /**
    * @remarks
-   * The time when the job ended normally (UTC).
+   * The time when the job completed successfully (UTC).
    * 
    * @example
    * 2021-01-12T15:36:08Z
@@ -1122,7 +1122,7 @@ export class GetJobResponseBody extends $dara.Model {
   jobSpecs?: JobSpec[];
   /**
    * @remarks
-   * The job type. This is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
+   * The job type. It is specified by the JobType parameter in the [CreateJob](https://help.aliyun.com/document_detail/459672.html) API.
    * 
    * @example
    * TFJob
@@ -1130,12 +1130,12 @@ export class GetJobResponseBody extends $dara.Model {
   jobType?: string;
   /**
    * @remarks
-   * All nodes in the running job.
+   * All nodes running the job.
    */
   pods?: GetJobResponseBodyPods[];
   /**
    * @remarks
-   * The priority of the task. Valid values: 1 to 9.
+   * The priority of the job. Valid values: 1 to 9.
    * 
    * @example
    * 1
@@ -1148,7 +1148,7 @@ export class GetJobResponseBody extends $dara.Model {
   profileSpec?: GetJobResponseBodyProfileSpec;
   /**
    * @remarks
-   * The status detail code, which classifies the sub-status under the current status.
+   * The reason code, which categorizes the sub-status under the current status.
    * 
    * @example
    * JobStoppedByUser
@@ -1164,7 +1164,7 @@ export class GetJobResponseBody extends $dara.Model {
   reasonMessage?: string;
   /**
    * @remarks
-   * The amount of CPU resources required by the job.
+   * The amount of CPU resources requested by the job.
    * 
    * @example
    * 10
@@ -1172,7 +1172,7 @@ export class GetJobResponseBody extends $dara.Model {
   requestCPU?: number;
   /**
    * @remarks
-   * The amount of GPU resources required by the job.
+   * The amount of GPU resources requested by the job.
    * 
    * @example
    * 10
@@ -1180,7 +1180,7 @@ export class GetJobResponseBody extends $dara.Model {
   requestGPU?: number;
   /**
    * @remarks
-   * The request ID, which is used for diagnostics and troubleshooting.
+   * The request ID, which is used for troubleshooting and diagnostics.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-xxxxxxxx
@@ -1188,7 +1188,7 @@ export class GetJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The amount of memory resources required by the job.
+   * The amount of memory resources requested by the job.
    * 
    * @example
    * 10
@@ -1265,7 +1265,7 @@ export class GetJobResponseBody extends $dara.Model {
    * The running status of the job. Valid values:
    * - Creating
    * - Queuing
-   * - Bidding (currently only for Lingjun spot jobs)
+   * - Bidding (currently only applicable to Lingjun spot jobs)
    * - EnvPreparing
    * - SanityChecking
    * - Running
@@ -1288,7 +1288,7 @@ export class GetJobResponseBody extends $dara.Model {
   statusHistory?: StatusTransitionItem[];
   /**
    * @remarks
-   * The sub-status of the job, such as the preemption retry status.
+   * The substatus of the job, such as the preemption retry status.
    * 
    * @example
    * Restarting

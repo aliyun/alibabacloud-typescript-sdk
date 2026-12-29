@@ -783,7 +783,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the detailed configuration and runtime information of a job.
+   * Queries the detailed configuration and runtime information of a job.
    * 
    * @param request - GetJobRequest
    * @param headers - map
@@ -816,7 +816,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the detailed configuration and runtime information of a job.
+   * Queries the detailed configuration and runtime information of a job.
    * 
    * @param request - GetJobRequest
    * @returns GetJobResponse

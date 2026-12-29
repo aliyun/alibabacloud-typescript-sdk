@@ -15,7 +15,7 @@ export class RestartJobRequest extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The restart reason.
+   * The reason for the restart.
    * 
    * @example
    * Suspected node failure, manual restart

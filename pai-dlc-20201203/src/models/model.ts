@@ -1,6 +1,7 @@
 export { JobItemCodeSource } from './JobItem';
 export { JobItemDataSources } from './JobItem';
 export { JobItemUserVpc } from './JobItem';
+export { JobSettingsPerfTracker } from './JobSettings';
 export { LifecyclePostStartExec } from './Lifecycle';
 export { LifecyclePostStart } from './Lifecycle';
 export { LifecyclePreStopExec } from './Lifecycle';
