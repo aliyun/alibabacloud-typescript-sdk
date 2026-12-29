@@ -29,7 +29,7 @@ export class GetCertificateDetailResponseBodyCertificateChainList extends $dara.
   notBefore?: number;
   /**
    * @remarks
-   * The remaining days of the certificate chain validity period.
+   * The remaining validity period of the certificate chain in days.
    * 
    * @example
    * 10
@@ -37,7 +37,7 @@ export class GetCertificateDetailResponseBodyCertificateChainList extends $dara.
   remainDay?: number;
   /**
    * @remarks
-   * The common name of the certificate chain.
+   * The subject name of the certificate chain.
    * 
    * @example
    * Digicert
@@ -75,7 +75,7 @@ export class GetCertificateDetailResponseBodyCertificateChainList extends $dara.
 export class GetCertificateDetailResponseBodyTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key of the instance. Valid values of N: **1** to **20**. The tag key cannot be an empty string.
+   * The tag key of the instance. Valid values of N: **1** to **20**. The value cannot be an empty string.
    * 
    * The tag key can be up to 64 characters in length and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
    * 
@@ -117,11 +117,11 @@ export class GetCertificateDetailResponseBodyTags extends $dara.Model {
 export class GetCertificateDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The certificate algorithm.
+   * The certificate algorithm. Valid values:
    * 
-   * - **RSA**: RSA algorithm.
-   * - **ECC**: ECC algorithm.
-   * - **SM2**: SM2 algorithm.
+   * - **RSA**: the RSA algorithm.
+   * - **ECC**: the ECC algorithm.
+   * - **SM2**: the SM2 algorithm.
    * 
    * @example
    * RSA
@@ -129,10 +129,10 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
   algorithm?: string;
   /**
    * @remarks
-   * The global certificate ID in the format of certificate ID + "-" + site region ID. This ID is commonly used across Alibaba Cloud services.
-   *   --For the China site, the value is certificate ID + "-cn-hangzhou".
-   * For the International site, the value is certificate ID + "-ap-southeast-1".
-   * For example, if the certificate ID is 123, the CertIdentifier on the China site is "123-cn-hangzhou", and the CertIdentifier on the International site is "123-ap-southeast-1".
+   * The global certificate ID. The format is certificate ID + "-" + site region ID. This ID is commonly used across various Alibaba Cloud services.
+   *   -- For the China site, the format is certificate ID + "-cn-hangzhou".
+   * For the international site, the format is certificate ID + "-ap-southeast-1".
+   * For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the international site is "123-ap-southeast-1".
    * 
    * @example
    * 21912069-cn-hangzhou
@@ -140,7 +140,7 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
   certIdentifier?: string;
   /**
    * @remarks
-   * The certificate chain information list.
+   * The list of certificate chain information.
    */
   certificateChainList?: GetCertificateDetailResponseBodyCertificateChainList[];
   /**
@@ -161,10 +161,10 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
   certificateName?: string;
   /**
    * @remarks
-   * The certificate source.
-   * - BUY: Purchased certificate.
-   * - TEST: Test certificate.
-   * - UPLOAD: Uploaded certificate.
+   * The source of the certificate. Valid values:
+   * - BUY: a purchased certificate.
+   * - TEST: a test certificate.
+   * - UPLOAD: an uploaded certificate.
    * 
    * @example
    * BUY
@@ -172,11 +172,11 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
   certificateSource?: string;
   /**
    * @remarks
-   * The certificate status.
-   * - **issued**: Issued.
-   * - **revoked**: Revoked.
-   * - **willExpire**: About to expire.
-   * - **expired**: Expired.
+   * The status of the certificate. Valid values:
+   * - **issued**: The certificate is issued.
+   * - **revoked**: The certificate is revoked.
+   * - **willExpire**: The certificate is about to expire.
+   * - **expired**: The certificate has expired.
    * 
    * @example
    * issued
@@ -192,7 +192,7 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
   commonName?: string;
   /**
    * @remarks
-   * The company information ID associated with the certificate application. This value is empty for DV certificates.
+   * The ID of the company information associated with the certificate application. This parameter is empty for DV certificates.
    * 
    * @example
    * 44211
@@ -218,11 +218,11 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
    * @remarks
    * The deployment information in JSON format:
    * 
-   * --Scope: Valid values are all/server. The value is all if the certificate has a private key, or server if it does not.
+   * --Scope: Valid values are all and server. If the certificate has a private key, the value is all. If the certificate does not have a private key, the value is server.
    * 
-   * --ServerName: The name of the server associated with the certificate instance.
+   * --ServerName: the name of the server associated with the certificate instance.
    * 
-   * --ResourceInstanceId: The resource identifier of the server associated with the certificate instance.
+   * --ResourceInstanceId: the resource ID of the server associated with the certificate instance.
    * 
    * @example
    * {
@@ -234,7 +234,7 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
   deploymentDesc?: string;
   /**
    * @remarks
-   * All domain names included in the certificate. Multiple domain names are separated by commas (,).
+   * All domain names included in the certificate. Multiple domain names are separated by commas.
    * 
    * @example
    * aliyundoc.com,example.aliyundoc.com
@@ -242,7 +242,7 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * Indicates whether a private key exists on the backend for the current certificate. Valid values:
+   * Indicates whether a private key exists in the backend for the current certificate. Valid values:
    * 
    * - **true**
    * - **false**
@@ -261,7 +261,7 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
   fingerPrint?: string;
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the instance.
    * 
    * @example
    * cas_dv-cn-123
@@ -269,7 +269,7 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The certificate issue authority.
+   * The certificate issuing authority.
    * 
    * @example
    * Digicert
@@ -277,9 +277,9 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
   issuer?: string;
   /**
    * @remarks
-   * The key algorithm length.
-   * - The RSA algorithm length is typically 2048, 3072, or 4096.
-   * - The ECC and SM2 algorithm length is typically 256.
+   * The length of the key algorithm.
+   * - For the RSA algorithm, the length is generally 2048, 3072, or 4096.
+   * - For the ECC and SM2 algorithms, the length is generally 256.
    * 
    * @example
    * 2048
@@ -303,7 +303,15 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
   notBefore?: number;
   /**
    * @remarks
-   * The request ID. Alibaba Cloud generates a unique identifier for each request. You can use this ID to troubleshoot issues.
+   * The ID of the source account for sharing. This parameter is returned only for shared resources and is not returned for owned resources.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  ownerUserId?: number;
+  /**
+   * @remarks
+   * The ID of the request. This ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 5979d897-d69f-4fc9-87dd-f3bb73c40b80
@@ -319,17 +327,17 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
   serial?: string;
   /**
    * @remarks
-   * The list of Subject Alternative Names (SANs) of the certificate, returned in array format. This corresponds to the `Subject Alternative Name` field of the certificate.
+   * The list of subject alternative names of the certificate in array format. This corresponds to the `Subject Alternative Name` field of the certificate.
    */
   subjectAlternativeNames?: string[];
   /**
    * @remarks
-   * The tag list.
+   * The list of tags.
    */
   tags?: GetCertificateDetailResponseBodyTags[];
   /**
    * @remarks
-   * The list of Alibaba Cloud services to which the certificate is currently deployed.
+   * The list of cloud services to which the current certificate is being deployed.
    */
   usingProductList?: string[];
   static names(): { [key: string]: string } {
@@ -354,6 +362,7 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
       keySize: 'KeySize',
       notAfter: 'NotAfter',
       notBefore: 'NotBefore',
+      ownerUserId: 'OwnerUserId',
       requestId: 'RequestId',
       serial: 'Serial',
       subjectAlternativeNames: 'SubjectAlternativeNames',
@@ -384,6 +393,7 @@ export class GetCertificateDetailResponseBody extends $dara.Model {
       keySize: 'number',
       notAfter: 'number',
       notBefore: 'number',
+      ownerUserId: 'number',
       requestId: 'string',
       serial: 'string',
       subjectAlternativeNames: { 'type': 'array', 'itemType': 'string' },

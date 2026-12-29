@@ -7,9 +7,9 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
    * @remarks
    * The encryption algorithm type of the certificate. Valid values:
    * 
-   * - **RSA**: RSA algorithm.
-   * - **ECC**: ECC algorithm.
-   * - **SM2**: SM2 (Chinese national cryptographic) algorithm.
+   * - **RSA**: The RSA algorithm.
+   * - **ECC**: The ECC algorithm.
+   * - **SM2**: The SM2 algorithm.
    * 
    * @example
    * RSA
@@ -17,11 +17,11 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
   algorithm?: string;
   /**
    * @remarks
-   * The global certificate ID, in the format of certificate ID + "-" + site region ID. This ID is commonly used across Alibaba Cloud services.
-   * - For the China site, the value is certificate ID + "-cn-hangzhou".
-   * - For the China site, the value is certificate ID + "-ap-southeast-1".
+   * The global certificate ID. The format is Certificate ID + "-" + site region ID. It is commonly used in various Alibaba Cloud services.
+   * - For the China site, the format is Certificate ID + "-cn-hangzhou".
+   * - For the International site, the format is Certificate ID + "-ap-southeast-1".
    * 
-   * For example, if the certificate ID is 123, the CertIdentifier on the China site is "123-cn-hangzhou", and the CertIdentifier on the China site is "123-ap-southeast-1".
+   * For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the International site is "123-ap-southeast-1".
    * 
    * @example
    * 21589515-cn-hangzhou
@@ -29,7 +29,7 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
   certIdentifier?: string;
   /**
    * @remarks
-   * The certificate ID.
+   * The ID of the certificate.
    * 
    * @example
    * 17281539
@@ -37,7 +37,7 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
   certificateId?: string;
   /**
    * @remarks
-   * The certificate name.
+   * The name of the certificate.
    * 
    * @example
    * test
@@ -46,9 +46,9 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
   /**
    * @remarks
    * The source of the certificate. Valid values:
-   * - BUY: a formal certificate.
-   * - TEST: a test certificate.
-   * - UPLOAD: an uploaded certificate.
+   * - BUY: Purchased certificate.
+   * - TEST: Test certificate.
+   * - UPLOAD: Uploaded certificate.
    * 
    * @example
    * BUY
@@ -59,7 +59,7 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
    * The status of the certificate. Valid values:
    * - **issued**: Issued.
    * - **revoked**: Revoked.
-   * - **willExpire**: About to expire.
+   * - **willExpire**: Expiring soon.
    * - **expired**: Expired.
    * 
    * @example
@@ -78,11 +78,11 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
    * @remarks
    * The deployment information in JSON format:
    * 
-   * --Scope: valid values are all/server. If the certificate has a private key, the value is all. If the certificate does not have a private key, the value is server.
+   * --Scope: Valid values: all and server. If the certificate has a private key, the value is all. If the certificate does not have a private key, the value is server.
    * 
-   * --ServerName: the name of the server associated with the certificate instance.
+   * --ServerName: The name of the server associated with the certificate instance.
    * 
-   * --ResourceInstanceId: the resource identifier of the server associated with the certificate instance.
+   * --ResourceInstanceId: The resource ID of the server associated with the certificate instance.
    * 
    * @example
    * {
@@ -94,7 +94,7 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
   deploymentDesc?: string;
   /**
    * @remarks
-   * The domain names bound to the certificate. Multiple domain names are separated by commas (,).
+   * The domain names bound to the certificate. Multiple domain names are separated by commas.
    * 
    * @example
    * test.com
@@ -102,10 +102,10 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
   domain?: string;
   /**
    * @remarks
-   * Indicates whether the certificate has a private key. Valid values:
+   * Specifies whether the certificate has a private key. Valid values:
    * 
-   * - **true**
-   * - **false**
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -113,7 +113,7 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
   existPrivateKey?: boolean;
   /**
    * @remarks
-   * The fingerprint of the public key.
+   * The public key fingerprint.
    * 
    * @example
    * 123
@@ -121,7 +121,7 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
   fingerPrint?: string;
   /**
    * @remarks
-   * The certificate instance ID.
+   * The instance ID of the certificate.
    * 
    * @example
    * cas-cn-v***
@@ -137,9 +137,9 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
   issuer?: string;
   /**
    * @remarks
-   * The key algorithm length.
-   * - The RSA algorithm length is typically 2048, 3072, or 4096.
-   * - The ECC and SM2 algorithm length is typically 256.
+   * The key size of the algorithm.
+   * - For the RSA algorithm, the key size is typically 2048, 3072, or 4096.
+   * - For the ECC and SM2 algorithms, the key size is typically 256.
    * 
    * @example
    * 2048
@@ -163,7 +163,15 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
   notBefore?: number;
   /**
    * @remarks
-   * The certificate serial number.
+   * The ID of the account that shared the resource. This parameter is returned only for shared resources, not for owned resources.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  ownerUserId?: number;
+  /**
+   * @remarks
+   * The certificate sequence number.
    * 
    * @example
    * 123
@@ -171,12 +179,12 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
   serial?: string;
   /**
    * @remarks
-   * The list of subject alternative names (SANs) of the certificate, returned as an array. This corresponds to the `Subject Alternative Name` field of the certificate.
+   * The list of subject alternative names of the certificate, returned in array format. This corresponds to the Subject Alternative Name field of the certificate.
    */
   subjectAlternativeNames?: string[];
   /**
    * @remarks
-   * The list of Alibaba Cloud services to which the certificate is currently deployed.
+   * The list of cloud services to which the certificate is currently deployed.
    */
   usingProductList?: string[];
   static names(): { [key: string]: string } {
@@ -197,6 +205,7 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
       keySize: 'KeySize',
       notAfter: 'NotAfter',
       notBefore: 'NotBefore',
+      ownerUserId: 'OwnerUserId',
       serial: 'Serial',
       subjectAlternativeNames: 'SubjectAlternativeNames',
       usingProductList: 'UsingProductList',
@@ -221,6 +230,7 @@ export class ListCertificatesResponseBodyCertificateList extends $dara.Model {
       keySize: 'number',
       notAfter: 'number',
       notBefore: 'number',
+      ownerUserId: 'number',
       serial: 'string',
       subjectAlternativeNames: { 'type': 'array', 'itemType': 'string' },
       usingProductList: { 'type': 'array', 'itemType': 'string' },
@@ -258,7 +268,7 @@ export class ListCertificatesResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The request ID, which is a unique identifier generated by Alibaba Cloud for the request. You can use this ID to troubleshoot issues.
+   * The request ID. It is a unique identifier generated by Alibaba Cloud for the request and can be used for troubleshooting.
    * 
    * @example
    * CBF1E9B7-D6A0-4E9E-AD3E-2B47E6C2837D
@@ -274,7 +284,7 @@ export class ListCertificatesResponseBody extends $dara.Model {
   showSize?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 10

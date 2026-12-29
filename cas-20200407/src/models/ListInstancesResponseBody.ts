@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether automatic management is enabled. Valid values:
+   * Specifies whether automatic hosting is enabled. Valid values:
    * - enable: Enabled.
    * - disable: Disabled.
    * 
@@ -16,8 +16,9 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   /**
    * @remarks
    * The auto-renewal status. Valid values:
+   * 
    * - **enable**: Auto-renewal.
-   * - **disable**: Manual renewal. You will receive a notification in the console before the instance expires.
+   * - **disable**: Manual renewal. An internal message is sent before the instance expires.
    * 
    * @example
    * enable
@@ -25,7 +26,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   autoRenewalStatus?: string;
   /**
    * @remarks
-   * The CA brand. Valid values: WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, and Alibaba.
+   * The certification authority (CA) brand, such as WoSign, CFCA, DigiCert, GeoTrust, GlobalSign, vTrus, or Alibaba.
    * 
    * @example
    * DigiCert
@@ -33,11 +34,11 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   brand?: string;
   /**
    * @remarks
-   * The global certificate ID. The format is Certificate ID + "-" + Site region ID. It is commonly used in various Alibaba Cloud services.
+   * The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across Alibaba Cloud services.
    * - For the China site, the format is Certificate ID + "-cn-hangzhou".
-   * - For the international site, the format is Certificate ID + "-ap-southeast-1".
+   * - For the International site, the format is Certificate ID + "-ap-southeast-1".
    * 
-   * For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and for the international site, it is "123-ap-southeast-1".
+   * For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and the CertIdentifier for the International site is "123-ap-southeast-1".
    * 
    * @example
    * 21795675-cn-hangzhou
@@ -53,7 +54,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   certificateDomain?: string;
   /**
    * @remarks
-   * The certificate ID.
+   * The ID of the certificate.
    * 
    * @example
    * 18541349
@@ -61,7 +62,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   certificateId?: number;
   /**
    * @remarks
-   * The certificate name.
+   * The name of the certificate.
    * 
    * @example
    * cert-13216408
@@ -69,7 +70,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   certificateName?: string;
   /**
    * @remarks
-   * The expiration time of the latest certificate. The value is a timestamp accurate to seconds. If the certificate is not issued, this parameter is empty.
+   * The end time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, an empty value is returned.
    * 
    * @example
    * 1801324800000
@@ -77,7 +78,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   certificateNotAfter?: number;
   /**
    * @remarks
-   * The start time of the latest certificate. The value is a timestamp accurate to seconds. If the certificate is not issued, this parameter is empty.
+   * The start time of the latest certificate. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, an empty value is returned.
    * 
    * @example
    * 1776988800000
@@ -85,7 +86,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   certificateNotBefore?: number;
   /**
    * @remarks
-   * The revocation time of the latest certificate. The value is a timestamp accurate to seconds.
+   * The revocation time of the latest certificate. The value is a UNIX timestamp accurate to seconds.
    * 
    * @example
    * 1801324800000
@@ -96,7 +97,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
    * The certificate status. Valid values:
    * - **issued**: Issued.
    * - **revoked**: Revoked.
-   * - **willExpire**: Expiring soon.
+   * - **willExpire**: About to expire.
    * - **expired**: Expired.
    * 
    * @example
@@ -129,7 +130,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   fullDomainCount?: number;
   /**
    * @remarks
-   * The expiration time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
+   * The expiration time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, an empty value is returned.
    * 
    * @example
    * 1801324800000
@@ -137,7 +138,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   instanceEndTime?: number;
   /**
    * @remarks
-   * The instance ID.
+   * The ID of the instance.
    * 
    * @example
    * cas_dv-cn-123
@@ -145,7 +146,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The start time of the instance. The value is a timestamp accurate to seconds. If no certificate has been issued, this parameter is empty.
+   * The start time of the instance. The value is a UNIX timestamp accurate to seconds. If no certificate has been issued, an empty value is returned.
    * 
    * @example
    * 1801324800000
@@ -153,9 +154,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   instanceStartTime?: number;
   /**
    * @remarks
-   * The instance type. Valid values:
-   * - BUY: Official certificate.
-   * - TEST: Test certificate.
+   * The instance type. Valid values: BUY (formal certificate) and TEST (test certificate).
    * 
    * @example
    * BUY
@@ -176,7 +175,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   keyAlgorithm?: string;
   /**
    * @remarks
-   * The end time of the instance purchase. The value is a timestamp accurate to seconds. This parameter is used to determine the purchase duration of the instance.
+   * The end time of the instance purchase. The value is a UNIX timestamp accurate to seconds. This parameter is used to determine the purchase duration of the instance.
    * 
    * @example
    * 1801324800000
@@ -184,12 +183,20 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   orderEndTime?: number;
   /**
    * @remarks
-   * The start time of the instance purchase. The value is a timestamp accurate to seconds. This parameter is used to determine the refund time limit.
+   * The start time of the instance purchase. The value is a UNIX timestamp accurate to seconds. This parameter is used to determine the refund time limit.
    * 
    * @example
    * 1801324800000
    */
   orderStartTime?: number;
+  /**
+   * @remarks
+   * The ID of the source account for sharing. This parameter is returned only for shared resources, not for self-owned resources.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  ownerUserId?: number;
   /**
    * @remarks
    * The result returned by the CA during the last certificate operation.
@@ -200,7 +207,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   pendingResult?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * 123
@@ -219,11 +226,11 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
    * The instance status. Valid values:
    * - **inactive**: Pending.
    * - **pending**: Under review. The latest certificate is submitted for review.
-   * - **willExpire**: Expiring soon.
-   * - **expired**: Expired.
+   * - **willExpire**: The instance is about to expire.
+   * - **expired**: The instance has expired.
    * - **refund**: Refunded.
    * - **normal**: Normal.
-   * - **closed**: Closed. The instance cannot be used.
+   * - **closed**: Closed and unavailable.
    * 
    * @example
    * inactive
@@ -231,12 +238,12 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The list of cloud services where the latest certificate is deployed.
+   * The list of cloud services to which the latest certificate is deployed.
    */
   usingProductList?: string[];
   /**
    * @remarks
-   * The edition. Valid values: basic, standard, professional, and ultimate.
+   * The edition type. Valid values: basic, standard, professional, and ultimate.
    * 
    * @example
    * professional
@@ -273,6 +280,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
       keyAlgorithm: 'KeyAlgorithm',
       orderEndTime: 'OrderEndTime',
       orderStartTime: 'OrderStartTime',
+      ownerUserId: 'OwnerUserId',
       pendingResult: 'PendingResult',
       resourceGroupId: 'ResourceGroupId',
       spec: 'Spec',
@@ -306,6 +314,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
       keyAlgorithm: 'string',
       orderEndTime: 'number',
       orderStartTime: 'number',
+      ownerUserId: 'number',
       pendingResult: 'string',
       resourceGroupId: 'string',
       spec: 'string',
@@ -331,7 +340,7 @@ export class ListInstancesResponseBodyInstanceList extends $dara.Model {
 export class ListInstancesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The current page number displayed during paging in a paged query.
+   * The current page number for paging in the paged query.
    * 
    * @example
    * 1
@@ -339,7 +348,7 @@ export class ListInstancesResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of unmanaged instances.
+   * The number of instances for which hosting is disabled.
    * 
    * @example
    * 80
@@ -347,7 +356,7 @@ export class ListInstancesResponseBody extends $dara.Model {
   disableReissueCount?: number;
   /**
    * @remarks
-   * The number of managed instances.
+   * The number of instances for which hosting is enabled.
    * 
    * @example
    * 100
@@ -368,7 +377,7 @@ export class ListInstancesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of records returned on each page.
+   * The number of entries returned per page.
    * 
    * @example
    * 20

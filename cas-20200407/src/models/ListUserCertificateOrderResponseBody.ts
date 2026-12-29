@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $dara.Model {
   /**
    * @remarks
-   * The algorithm. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The algorithm. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * RSA
@@ -13,7 +13,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   algorithm?: string;
   /**
    * @remarks
-   * The Alibaba Cloud order ID. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The Alibaba Cloud order ID. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * 234567
@@ -21,7 +21,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   aliyunOrderId?: number;
   /**
    * @remarks
-   * The purchase time. Unit: milliseconds. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The purchase time. Unit: milliseconds. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * 1634283958000
@@ -29,7 +29,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   buyDate?: number;
   /**
    * @remarks
-   * The certificate expiration time. Unit: milliseconds. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The expiration time of the certificate. Unit: milliseconds. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * 1665819958000
@@ -37,7 +37,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   certEndTime?: number;
   /**
    * @remarks
-   * The certificate start time. Unit: milliseconds. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The start time of the certificate. Unit: milliseconds. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * 1665819958000
@@ -45,11 +45,11 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   certStartTime?: number;
   /**
    * @remarks
-   * The certificate type. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:
+   * The certificate type. This parameter is returned when the OrderType request parameter is set to CPACK or BUY. Valid values:
    * - **DV**: DV certificate.
    * - **EV**: EV certificate.
    * - **OV**: OV certificate.
-   * - **FREE**: Personal test certificate (supported only on the China site).
+   * - **FREE**: Free certificate for personal testing (supported only on the Alibaba Cloud China site).
    * 
    * @example
    * FREE
@@ -57,7 +57,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   certType?: string;
   /**
    * @remarks
-   * The certificate ID. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * The certificate ID. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * 896521
@@ -65,7 +65,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   certificateId?: number;
   /**
    * @remarks
-   * The city. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * The city. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * Hangzhou
@@ -73,7 +73,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   city?: string;
   /**
    * @remarks
-   * The primary domain name of the certificate. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * The primary domain name of the certificate. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * aliyun.com
@@ -81,7 +81,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   commonName?: string;
   /**
    * @remarks
-   * The country code. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * The country code. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * CN
@@ -89,7 +89,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   country?: string;
   /**
    * @remarks
-   * The domain name. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The domain name. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * aliyundoc.com
@@ -97,7 +97,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   domain?: string;
   /**
    * @remarks
-   * The total number of purchased domain names. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The total number of purchased domain names. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * 1
@@ -105,7 +105,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   domainCount?: number;
   /**
    * @remarks
-   * The domain name type. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:
+   * The domain name type. This parameter is returned when the OrderType request parameter is set to CPACK or BUY. Valid values:
    * 
    * - **ONE**: Single domain name.
    * - **MULTIPLE**: Multiple domain names.
@@ -119,7 +119,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   domainType?: string;
   /**
    * @remarks
-   * The certificate end time. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD. The date format is YYYY-MM-DD.
+   * The end time of the certificate. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD. The date format is YYYY-MM-DD.
    * 
    * @example
    * 2022-11-17
@@ -127,7 +127,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   endDate?: string;
   /**
    * @remarks
-   * Indicates whether the certificate has expired. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * Indicates whether the certificate has expired. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * true
@@ -135,7 +135,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   expired?: boolean;
   /**
    * @remarks
-   * The certificate fingerprint. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * The certificate fingerprint. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * CC6B3696E7C7CA715BD26E28E45FF3E3DF435C03
@@ -151,7 +151,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   instanceId?: string;
   /**
    * @remarks
-   * The certificate issuer. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * The certificate issuer. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * MyIssuer
@@ -159,7 +159,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   issuer?: string;
   /**
    * @remarks
-   * The certificate name. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * The certificate name. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * cert-name
@@ -167,7 +167,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   name?: string;
   /**
    * @remarks
-   * The order ID. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The order ID. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * 2345687
@@ -175,7 +175,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   orderId?: number;
   /**
    * @remarks
-   * The organization name in the certificate. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * The organization name in the certificate. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * Alibaba Cloud
@@ -183,7 +183,15 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   orgName?: string;
   /**
    * @remarks
-   * The third-party CA order ID. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The user ID of the owner.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  ownerUserId?: number;
+  /**
+   * @remarks
+   * The third-party CA order ID. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * ca-123456
@@ -191,7 +199,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   partnerOrderId?: string;
   /**
    * @remarks
-   * The order specification ID. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The order specification ID. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * bykj123456
@@ -199,7 +207,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   productCode?: string;
   /**
    * @remarks
-   * The order specification name. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The order specification name. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * CFCA
@@ -207,7 +215,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   productName?: string;
   /**
    * @remarks
-   * The province or autonomous region. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * The province or autonomous region. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * Zhejiang
@@ -215,7 +223,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   province?: string;
   /**
    * @remarks
-   * The resource group ID. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * The resource group ID. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * rg-ae******4wia
@@ -223,7 +231,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   resourceGroupId?: string;
   /**
    * @remarks
-   * The brand, such as WoSign, CFCA, DigiCert, and vTrus. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The brand, such as WoSign, CFCA, DigiCert, and vTrus. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * CFCA
@@ -231,7 +239,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   rootBrand?: string;
   /**
    * @remarks
-   * All domain names bound to the certificate. Multiple domain names are separated by commas (,). This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * All domain names bound to the certificate. Multiple domain names are separated by commas (,). This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * aliyun.com
@@ -239,7 +247,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   sans?: string;
   /**
    * @remarks
-   * The certificate serial number. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * The certificate serial number. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * 040a6e493cffdda6d744acf99b6576cf
@@ -247,7 +255,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   serialNo?: string;
   /**
    * @remarks
-   * The SHA-2 value of the certificate. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * The SHA-2 value of the certificate. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * 56B4DED2243A81DD909D7C39824FFE4DDBD87F91BFA46CD333FF212FE0E7CB11
@@ -255,7 +263,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   sha2?: string;
   /**
    * @remarks
-   * The order type. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:
+   * The order type. This parameter is returned when the OrderType request parameter is set to CPACK or BUY. Valid values:
    * 
    * - **cpack**: Virtual resource order.
    * - **buy**: Sales order.
@@ -266,7 +274,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   sourceType?: string;
   /**
    * @remarks
-   * The certificate start time. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD. The date format is YYYY-MM-DD.
+   * The start time of the certificate. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD. The date format is YYYY-MM-DD.
    * 
    * @example
    * 2021-11-16
@@ -274,7 +282,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   startDate?: string;
   /**
    * @remarks
-   * The order or certificate status. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:
+   * The order or certificate status. This parameter is returned when the OrderType request parameter is set to CPACK or BUY. Valid values:
    * 
    * - **PAYED**: Pending application.
    * - **CHECKING**: Under review.
@@ -291,7 +299,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   status?: string;
   /**
    * @remarks
-   * The hosting status. This parameter is returned when the input parameter OrderType is set to CPACK or BUY. Valid values:
+   * The hosting status. This parameter is returned when the OrderType request parameter is set to CPACK or BUY. Valid values:
    * 
    * - **unTrustee**: Not hosted.
    * - **trustee**: Hosted.
@@ -302,7 +310,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   trusteeStatus?: string;
   /**
    * @remarks
-   * Indicates whether the certificate is an uploaded certificate. This parameter is returned when the input parameter OrderType is set to CERT or UPLOAD.
+   * Indicates whether the certificate is an uploaded certificate. This parameter is returned when the OrderType request parameter is set to CERT or UPLOAD.
    * 
    * @example
    * false
@@ -310,7 +318,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
   upload?: boolean;
   /**
    * @remarks
-   * The number of purchased wildcard domain names. This parameter is returned when the input parameter OrderType is set to CPACK or BUY.
+   * The number of purchased wildcard domain names. This parameter is returned when the OrderType request parameter is set to CPACK or BUY.
    * 
    * @example
    * 0
@@ -339,6 +347,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
       name: 'Name',
       orderId: 'OrderId',
       orgName: 'OrgName',
+      ownerUserId: 'OwnerUserId',
       partnerOrderId: 'PartnerOrderId',
       productCode: 'ProductCode',
       productName: 'ProductName',
@@ -380,6 +389,7 @@ export class ListUserCertificateOrderResponseBodyCertificateOrderList extends $d
       name: 'string',
       orderId: 'number',
       orgName: 'string',
+      ownerUserId: 'number',
       partnerOrderId: 'string',
       productCode: 'string',
       productName: 'string',
@@ -413,12 +423,32 @@ export class ListUserCertificateOrderResponseBody extends $dara.Model {
    * The list of certificates and orders.
    * 
    * @example
-   * {"CertificateOrderList": [{"Status": "PAYED","ProductName": "Professional Wildcard OV SSL","InstanceId": "cert-instanceId","ProductCode": "globalsign-xxxx","SourceType": "buy","WildDomainCount": 1,"CertType": "OV","PartnerOrderId": "","OrderId": 3451111,"Algorithm": "RSA","RootBrand": "GlobalSign","AliyunOrderId": 21xxxxxx40655,"DomainType": "WILDCARD","TrusteeStatus": "trustee","Domain": "","BuyDate": 1632649385000,"DomainCount": 1}]}
+   * [{
+   *   "CertificateOrderList": [{
+   *     "Status": "PAYED",
+   *     "ProductName": "Professional Wildcard OV SSL",
+   *     "InstanceId": "cert-instanceId",
+   *     "ProductCode": "globalsign-xxxx",
+   *     "SourceType": "buy",
+   *     "WildDomainCount": 1,
+   *     "CertType": "OV",
+   *     "PartnerOrderId": "",
+   *     "OrderId": 3451111,
+   *     "Algorithm": "RSA",
+   *     "RootBrand": "GlobalSign",
+   *     "AliyunOrderId": 2111140655,
+   *     "DomainType": "WILDCARD",
+   *     "TrusteeStatus": "trustee",
+   *     "Domain": "",
+   *     "BuyDate": 1632649385000,
+   *     "DomainCount": 1
+   *   }]
+   * }]
    */
   certificateOrderList?: ListUserCertificateOrderResponseBodyCertificateOrderList[];
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries per page.
    * 
    * @example
    * 1
@@ -426,7 +456,7 @@ export class ListUserCertificateOrderResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The request ID. This ID is generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+   * The request ID.
    * 
    * @example
    * 15C66C7B-671A-4297-9187-2C4477247A74
@@ -434,7 +464,7 @@ export class ListUserCertificateOrderResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -442,7 +472,7 @@ export class ListUserCertificateOrderResponseBody extends $dara.Model {
   showSize?: number;
   /**
    * @remarks
-   * The total number of queried entries.
+   * The total number of entries.
    * 
    * @example
    * 1

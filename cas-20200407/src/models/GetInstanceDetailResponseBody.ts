@@ -23,7 +23,7 @@ export class GetInstanceDetailResponseBodyDingGroupList extends $dara.Model {
    * @remarks
    * The type of the DingTalk group for expert services. Valid values:
    * - expedite: Application assistance.
-   * - remote: Offline deployment.
+   * - remote: On-premises deployment.
    * 
    * @example
    * remote
@@ -67,7 +67,7 @@ export class GetInstanceDetailResponseBodyDingGroupList extends $dara.Model {
 export class GetInstanceDetailResponseBodyDomainValidationList extends $dara.Model {
   /**
    * @remarks
-   * The CNAME record value for validation-free authorization. This value may be empty.
+   * The CNAME record value for validation-free authorization. This parameter may be empty.
    * 
    * @example
    * 123.com
@@ -99,7 +99,7 @@ export class GetInstanceDetailResponseBodyDomainValidationList extends $dara.Mod
   rootDomain?: string;
   /**
    * @remarks
-   * The host record.
+   * The DNS record name.
    * 
    * @example
    * @
@@ -115,7 +115,7 @@ export class GetInstanceDetailResponseBodyDomainValidationList extends $dara.Mod
   validationType?: string;
   /**
    * @remarks
-   * The value of the host record for validation.
+   * The value of the DNS record for validation.
    * 
    * @example
    * 123
@@ -157,7 +157,7 @@ export class GetInstanceDetailResponseBodyDomainValidationList extends $dara.Mod
 export class GetInstanceDetailResponseBodyTags extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag.
+   * The tag key.
    * 
    * @example
    * test
@@ -165,7 +165,7 @@ export class GetInstanceDetailResponseBodyTags extends $dara.Model {
   tagKey?: string;
   /**
    * @remarks
-   * The value of the tag.
+   * The tag value.
    * 
    * @example
    * test
@@ -207,7 +207,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   autoReissue?: string;
   /**
    * @remarks
-   * Indicates whether the current version includes automatic hosting. Valid values:
+   * Specifies whether the current version includes automatic hosting. Valid values:
    * - 1: Included.
    * - 0: Not included.
    * 
@@ -218,7 +218,6 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   /**
    * @remarks
    * The auto-renewal status. Valid values:
-   * 
    * - **enable**: Auto-renewal.
    * - **disable**: Manual renewal. An internal message is sent to remind you before the instance expires.
    * 
@@ -228,7 +227,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   autoRenewalStatus?: string;
   /**
    * @remarks
-   * The average waiting time for issuing a certificate of this specification, in seconds.
+   * The average waiting time for issuing a certificate of this specification. Unit: seconds.
    * 
    * @example
    * 120
@@ -244,7 +243,10 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   brand?: string;
   /**
    * @remarks
-   * The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across various Alibaba Cloud services. For the China site, the format is Certificate ID + "-cn-hangzhou". For the international site, the format is Certificate ID + "-ap-southeast-1". For example, if the certificate ID is 123, the CertIdentifier for the China site is "123-cn-hangzhou", and for the international site, it is "123-ap-southeast-1".
+   * The global certificate ID. The format is Certificate ID + "-" + Site region ID. This ID is commonly used across various Alibaba Cloud services.
+   * - For the Chinese site, the format is Certificate ID + "-cn-hangzhou".
+   * - For the international site, the format is Certificate ID + "-ap-southeast-1".
+   * For example, if the certificate ID is 123, the CertIdentifier for the Chinese site is "123-cn-hangzhou", and for the international site, it is "123-ap-southeast-1".
    * 
    * @example
    * 22783111-cn-hangzhou
@@ -252,7 +254,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   certIdentifier?: string;
   /**
    * @remarks
-   * The ID of the certificate.
+   * The certificate ID.
    * 
    * @example
    * 1234567890
@@ -268,7 +270,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   certificateName?: string;
   /**
    * @remarks
-   * The expiration time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
+   * The end time of the latest certificate. The value is a timestamp accurate to seconds. If no certificate is issued, this parameter is empty.
    * 
    * @example
    * 1801324800000
@@ -292,10 +294,10 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   certificateRevokeTime?: number;
   /**
    * @remarks
-   * The status of the certificate. Valid values:
+   * The certificate status. Valid values:
    * - **issued**: Issued.
    * - **revoked**: Revoked.
-   * - **willExpire**: Expiring soon.
+   * - **willExpire**: About to expire.
    * - **expired**: Expired.
    * 
    * @example
@@ -304,7 +306,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   certificateStatus?: string;
   /**
    * @remarks
-   * The type of the certificate. Valid values: DV, OV, and EV.
+   * The certificate type. Valid values: DV, OV, and EV.
    * 
    * @example
    * DV
@@ -320,7 +322,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   city?: string;
   /**
    * @remarks
-   * The ID of the company information.
+   * The company information ID.
    * 
    * @example
    * 47305
@@ -391,7 +393,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   fullDomainCount?: number;
   /**
    * @remarks
-   * The method used to generate the CSR. Valid values:
+   * The CSR generation method. Valid values:
    * - online: Generated by the system. The Csr field is ignored.
    * - upload: Uploaded by the user. The Csr field is required.
    * 
@@ -425,8 +427,8 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   instanceStartTime?: number;
   /**
    * @remarks
-   * The type of the instance. Valid values:
-   * - BUY: Official certificate.
+   * The instance type. Valid values:
+   * - BUY: Formal certificate.
    * - TEST: Test certificate.
    * 
    * @example
@@ -435,7 +437,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The algorithm of the certificate. Valid values:
+   * The certificate algorithm. Valid values:
    * - **RSA_2048**
    * - **RSA_3072**
    * - **RSA_4096**
@@ -448,7 +450,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   keyAlgorithm?: string;
   /**
    * @remarks
-   * Indicates whether the domain name monitoring quota can be expanded. Valid values:
+   * Specifies whether the domain name monitoring quota can be expanded. Valid values:
    * - 1: Yes.
    * - 0: No.
    * 
@@ -474,7 +476,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   orderEndTime?: number;
   /**
    * @remarks
-   * The progress of the order.
+   * The order progress.
    * 
    * @example
    * {
@@ -496,12 +498,20 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   orderProgress?: string;
   /**
    * @remarks
-   * The start time of the instance purchase. The value is a timestamp accurate to seconds, used to determine the time limit for refunds.
+   * The start time of the instance purchase. The value is a timestamp accurate to seconds and is used to determine the refund time limit.
    * 
    * @example
    * 1801324800000
    */
   orderStartTime?: number;
+  /**
+   * @remarks
+   * The account ID of the sharer. This parameter is returned only for shared resources, not for self-owned resources.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  ownerUserId?: number;
   /**
    * @remarks
    * The result returned by the CA during the last certificate operation.
@@ -520,7 +530,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   province?: string;
   /**
    * @remarks
-   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * B2CE1D02-6D5E-56E5-A9BD-EE288255C7F9
@@ -528,7 +538,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-aek****wia
@@ -536,7 +546,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The specifications of the purchased instance.
+   * The purchased instance specifications.
    * 
    * @example
    * ss.dv.t
@@ -545,13 +555,13 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   /**
    * @remarks
    * The instance status. Valid values:
-   * - **inactive**: Pending use.
-   * - **pending**: Under review. The latest certificate is committed for review.
-   * - **willExpire**: The instance is expiring soon.
+   * - **inactive**: Unused.
+   * - **pending**: Under review. The latest certificate is submitted for review.
+   * - **willExpire**: The instance is about to expire.
    * - **expired**: The instance has expired.
    * - **refund**: Refunded.
    * - **normal**: Normal.
-   * - **closed**: Shutdown and unavailable.
+   * - **closed**: Closed and unavailable.
    * 
    * @example
    * inactive
@@ -580,13 +590,10 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
   totalMonitorCount?: number;
   /**
    * @remarks
-   * The upgrade status of the instance. Valid values:
-   * 
+   * The instance upgrade status. Valid values:
    * - none: The instance is not upgraded.
-   * 
-   * - payed: The instance upgrade has been paid.
-   * 
-   * - issued: The latest certificate has been issued for the instance upgrade.
+   * - payed: The instance upgrade is paid.
+   * - issued: The latest certificate for the instance upgrade is issued.
    * 
    * @example
    * none
@@ -657,6 +664,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
       orderEndTime: 'OrderEndTime',
       orderProgress: 'OrderProgress',
       orderStartTime: 'OrderStartTime',
+      ownerUserId: 'OwnerUserId',
       pendingResult: 'PendingResult',
       province: 'Province',
       requestId: 'RequestId',
@@ -710,6 +718,7 @@ export class GetInstanceDetailResponseBody extends $dara.Model {
       orderEndTime: 'number',
       orderProgress: 'string',
       orderStartTime: 'number',
+      ownerUserId: 'number',
       pendingResult: 'string',
       province: 'string',
       requestId: 'string',

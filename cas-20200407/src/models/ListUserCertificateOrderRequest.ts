@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListUserCertificateOrderRequest extends $dara.Model {
   /**
    * @remarks
-   * The current page number for pagination.
+   * The current page number.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListUserCertificateOrderRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The keyword for fuzzy search, which matches domain names or corresponding resource IDs.
+   * The keyword for fuzzy match. It matches domain names or corresponding resource IDs.
    * 
    * @example
    * cert-instanceId
@@ -52,16 +52,16 @@ export class ListUserCertificateOrderRequest extends $dara.Model {
    * @remarks
    * The order status. Valid values:
    * 
-   * - **PAYED**: Pending application. This value is valid when OrderType is set to CPACK or BUY.
-   * - **CHECKING**: Under review. This value is valid when OrderType is set to CPACK or BUY.
-   * - **CHECKED_FAIL**: Review failed. This value is valid when OrderType is set to CPACK or BUY.
+   * - **PAYED**: Pending application. Valid when OrderType is set to CPACK or BUY.
+   * - **CHECKING**: Under review. Valid when OrderType is set to CPACK or BUY.
+   * - **CHECKED_FAIL**: Review failed. Valid when OrderType is set to CPACK or BUY.
    * - **ISSUED**: Issued.
    * - **WILLEXPIRED**: Expiring soon.
    * - **EXPIRED**: Expired.
-   * - **NOTACTIVATED**: Not activated. This value is valid when OrderType is set to CPACK or BUY.
-   * - **REVOKED**: Revoked. This value is valid when OrderType is set to CPACK or BUY.
+   * - **NOTACTIVATED**: Not activated. Valid when OrderType is set to CPACK or BUY.
+   * - **REVOKED**: Revoked. Valid when OrderType is set to CPACK or BUY.
    * 
-   * If OrderType is set to CERT or UPLOAD and Status is left empty, valid certificates, including issued and expiring certificates, are returned by default. If OrderType is set to CPACK or BUY and Status is left empty, all orders are returned by default.
+   * If OrderType is set to CERT or UPLOAD and Status is left empty, valid certificates, including issued and expiring soon certificates, are returned by default. If OrderType is set to CPACK or BUY and Status is left empty, all orders are returned by default.
    * 
    * @example
    * ISSUED

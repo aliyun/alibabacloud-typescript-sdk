@@ -45,7 +45,7 @@ export class UploadUserCertificateRequestTags extends $dara.Model {
 export class UploadUserCertificateRequest extends $dara.Model {
   /**
    * @remarks
-   * The content of a non-ShangMi certificate in PEM format.
+   * The content of the non-ShangMi (SM) certificate in PEM format.
    * 
    * @example
    * -----BEGIN CERTIFICATE----- MIIF...... -----END CERTIFICATE-----
@@ -61,7 +61,19 @@ export class UploadUserCertificateRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+   * Specifies whether to perform a dry run on this request. Valid values:
+   * 
+   * - **true**: sends a check request and does not create an application load balancing instance. The check items include whether required parameters are specified, the request format, and service limits. If the check fails, the corresponding error is returned. If the check succeeds, the `DryRunOperation` error code is returned.
+   * 
+   * - **false** (default): sends a normal request. If the check succeeds, the HTTP 2xx status code is returned and the operation is directly performed.
+   * 
+   * @example
+   * true
+   */
+  dryRun?: boolean;
+  /**
+   * @remarks
+   * The content of the ShangMi (SM) encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
    * 
    * @example
    * -----BEGIN CERTIFICATE-----
@@ -71,7 +83,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
   encryptCert?: string;
   /**
    * @remarks
-   * The private key content of a ShangMi (SM) encryption certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+   * The private key content of the ShangMi (SM) encryption certificate in PEM format. This field is ignored if Cert and Key are not empty.
    * 
    * @example
    * -----BEGIN EC PRIVATE KEY-----
@@ -89,7 +101,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The private key content of a non-ShangMi certificate in PEM format.
+   * The private key content of the non-ShangMi (SM) certificate in PEM format.
    * 
    * @example
    * -----BEGIN CERTIFICATE-----
@@ -99,8 +111,8 @@ export class UploadUserCertificateRequest extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The custom certificate name. The maximum length is 63 characters. All character types are supported, including letters, digits, and underscores.
-   * > Certificate names must be unique within the same account.
+   * The custom certificate name. Maximum length: 63 characters. All character types are supported, including letters, digits, and underscores.
+   * > The certificate name must be unique within the same account.
    * 
    * This parameter is required.
    * 
@@ -118,7 +130,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+   * The content of the ShangMi (SM) signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
    * 
    * @example
    * -----BEGIN CERTIFICATE-----
@@ -128,7 +140,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
   signCert?: string;
   /**
    * @remarks
-   * The private key content of a ShangMi (SM) signing certificate in PEM format. This parameter is ignored if Cert and Key are specified.
+   * The private key content of the ShangMi (SM) signing certificate in PEM format. This field is ignored if Cert and Key are not empty.
    * 
    * @example
    * -----BEGIN EC PRIVATE KEY-----
@@ -145,6 +157,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
     return {
       cert: 'Cert',
       clientToken: 'ClientToken',
+      dryRun: 'DryRun',
       encryptCert: 'EncryptCert',
       encryptPrivateKey: 'EncryptPrivateKey',
       instanceId: 'InstanceId',
@@ -161,6 +174,7 @@ export class UploadUserCertificateRequest extends $dara.Model {
     return {
       cert: 'string',
       clientToken: 'string',
+      dryRun: 'boolean',
       encryptCert: 'string',
       encryptPrivateKey: 'string',
       instanceId: 'string',

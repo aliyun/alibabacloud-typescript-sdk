@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDeploymentJobCertResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The algorithm of the certificate public key.
+   * The public key algorithm of the certificate.
    * 
    * @example
    * RSA
@@ -21,7 +21,7 @@ export class ListDeploymentJobCertResponseBodyData extends $dara.Model {
   certId?: number;
   /**
    * @remarks
-   * The instance ID of the certificate.
+   * The certificate instance ID.
    * 
    * @example
    * cas-ivauto-2crxzi
@@ -39,11 +39,9 @@ export class ListDeploymentJobCertResponseBodyData extends $dara.Model {
    * @remarks
    * The type of the certificate order. Valid values:
    * 
-   * - **upload**: uploaded certificate.
-   * 
-   * - **buy**: purchased certificate.
-   * 
-   * - **free**: free certificate. This value is available only on the China site (aliyun.com).
+   * - **upload**: Uploaded certificate.
+   * - **buy**: Purchased certificate.
+   * - **free**: Free certificate for individual testing (available only on the China site).
    * 
    * @example
    * buy
@@ -67,11 +65,10 @@ export class ListDeploymentJobCertResponseBodyData extends $dara.Model {
   commonName?: string;
   /**
    * @remarks
-   * Indicates whether the certificate is hosted. Valid values:
+   * Specifies whether the certificate is hosted. Valid values:
    * 
-   * - **true**
-   * 
-   * - **false**
+   * - **true**: Hosted.
+   * - **false**: Not hosted.
    * 
    * @example
    * true
@@ -79,7 +76,7 @@ export class ListDeploymentJobCertResponseBodyData extends $dara.Model {
   isTrustee?: boolean;
   /**
    * @remarks
-   * The month in which the certificate is applied for.
+   * The month when the certificate is applied for.
    * 
    * @example
    * 12
@@ -87,7 +84,7 @@ export class ListDeploymentJobCertResponseBodyData extends $dara.Model {
   month?: number;
   /**
    * @remarks
-   * The end time of the validity period of the certificate. The value is a timestamp in seconds.
+   * The end time of the certificate validity period. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1683625266108
@@ -95,7 +92,7 @@ export class ListDeploymentJobCertResponseBodyData extends $dara.Model {
   notAfterTime?: number;
   /**
    * @remarks
-   * The start time of the validity period of the certificate. The value is a timestamp in seconds.
+   * The start time of the certificate validity period. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1683625266108
@@ -104,8 +101,7 @@ export class ListDeploymentJobCertResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The ID of the certificate order.
-   * 
-   * > If CertId is returned, this parameter is not returned.
+   * >If CertId is returned, this parameter is not returned.
    * 
    * @example
    * 6127067
@@ -113,38 +109,34 @@ export class ListDeploymentJobCertResponseBodyData extends $dara.Model {
   orderId?: number;
   /**
    * @remarks
-   * The subject alternative name (SAN) extensions of the certificate.
+   * The ID of the source account for sharing. This parameter is returned only for shared resources, not for self-owned resources.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  ownerUserId?: number;
+  /**
+   * @remarks
+   * The Subject Alternative Names (SANs) of the certificate.
    */
   sans?: string[];
   /**
    * @remarks
    * The status code of the certificate. Valid values:
    * 
-   * - **payed**: paid and pending application
-   * 
-   * - **checking**: being validated
-   * 
-   * - **checkedFail**: validation failed
-   * 
-   * - **revoked**: revoked
-   * 
-   * - **revokeChecking**: revocation request being validated
-   * 
-   * - **issued**: issued (excluding hosted certificates that are issued, certificates that are about to expire, expired certificates, and uploaded certificates)
-   * 
-   * - **trustee**: hosted and issued
-   * 
-   * - **upload**: uploaded (excluding certificates that are about to expire and expired certificates)
-   * 
-   * - **willExpired**: about to expire (including certificates issued by using the Certificate Management Service (CAS) console and uploaded certificates)
-   * 
-   * - **expired**: expired (including certificates issued by using the CAS console and uploaded certificates)
-   * 
-   * - **validity**: valid (including certificates that are not expired or revoked)
-   * 
-   * - **refund**: refunded
-   * 
-   * - **closed**: closed
+   * - **payed**: Paid and pending application.
+   * - **checking**: Under review.
+   * - **checkedFail**: Review failed.
+   * - **revoked**: Revoked.
+   * - **revokeChecking**: Revocation under review.
+   * - **issued**: Issued, excluding hosted issued certificates, certificates that are about to expire, expired certificates, and uploaded certificates.
+   * - **trustee**: Issued and hosted certificates.
+   * - **upload**: Uploaded certificates, excluding certificates that are about to expire and expired certificates.
+   * - **willExpired**: About to expire, including certificates issued in the console and uploaded certificates.
+   * - **expired**: Expired, including issued and uploaded certificates.
+   * - **validity**: Valid, including all unexpired and unrevoked certificates.
+   * - **refund**: Refunded.
+   * - **closed**: Closed.
    * 
    * @example
    * issued
@@ -164,6 +156,7 @@ export class ListDeploymentJobCertResponseBodyData extends $dara.Model {
       notAfterTime: 'NotAfterTime',
       notBeforeTime: 'NotBeforeTime',
       orderId: 'OrderId',
+      ownerUserId: 'OwnerUserId',
       sans: 'Sans',
       statusCode: 'StatusCode',
     };
@@ -183,6 +176,7 @@ export class ListDeploymentJobCertResponseBodyData extends $dara.Model {
       notAfterTime: 'number',
       notBeforeTime: 'number',
       orderId: 'number',
+      ownerUserId: 'number',
       sans: { 'type': 'array', 'itemType': 'string' },
       statusCode: 'string',
     };
@@ -203,12 +197,12 @@ export class ListDeploymentJobCertResponseBodyData extends $dara.Model {
 export class ListDeploymentJobCertResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response parameters.
+   * The data returned by the API operation.
    */
   data?: ListDeploymentJobCertResponseBodyData[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request. The ID is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot issues.
    * 
    * @example
    * 15C66C7B-671A-4297-9187-2C4477247A74

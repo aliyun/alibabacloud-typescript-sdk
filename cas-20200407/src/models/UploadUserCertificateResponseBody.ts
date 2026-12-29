@@ -21,7 +21,7 @@ export class UploadUserCertificateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The instance ID of the certificate to be operated on.
+   * The instance ID of the certificate to be operated.
    * 
    * @example
    * cas-upload-xki1d0

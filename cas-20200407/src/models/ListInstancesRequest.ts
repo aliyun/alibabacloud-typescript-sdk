@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListInstancesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the instance is managed. Valid values:
+   * The hosting status. Valid values:
    * - 1: Managed.
    * - 0: Unmanaged.
    * 
@@ -26,7 +26,7 @@ export class ListInstancesRequest extends $dara.Model {
    * The certificate status. Valid values:
    * - **issued**: Issued.
    * - **revoked**: Revoked.
-   * - **willExpire**: Expiring soon.
+   * - **willExpire**: About to expire.
    * - **expired**: Expired.
    * 
    * @example
@@ -43,7 +43,7 @@ export class ListInstancesRequest extends $dara.Model {
   certificateType?: string;
   /**
    * @remarks
-   * The paging Settings for the current page number in a paged query. Default value: **1**.
+   * The paging Settings for the page number of the current page in a paged query. Default value: **1**.
    * 
    * @example
    * 1
@@ -51,9 +51,7 @@ export class ListInstancesRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The instance type. Valid values:
-   * - BUY: Official certificate.
-   * - TEST: Test certificate.
+   * The instance type. Valid values: BUY (formal certificate) and TEST (test certificate).
    * 
    * @example
    * BUY
@@ -61,7 +59,7 @@ export class ListInstancesRequest extends $dara.Model {
   instanceType?: string;
   /**
    * @remarks
-   * The keyword for fuzzy search. It matches domain names, instance names, or corresponding resource IDs.
+   * The keyword for fuzzy match. It matches domain names, instance names, or resource IDs.
    * 
    * @example
    * test
@@ -69,7 +67,7 @@ export class ListInstancesRequest extends $dara.Model {
   keyword?: string;
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-ae******4wia
@@ -98,11 +96,11 @@ export class ListInstancesRequest extends $dara.Model {
    * The instance status. Valid values:
    * - **inactive**: Pending.
    * - **pending**: Under review. The latest certificate is submitted for review.
-   * - **willExpire**: Expiring soon.
-   * - **expired**: Expired.
+   * - **willExpire**: The instance is about to expire.
+   * - **expired**: The instance has expired.
    * - **refund**: Refunded.
    * - **normal**: Normal.
-   * - **closed**: Closed. The instance cannot be used.
+   * - **closed**: Closed and unavailable.
    * 
    * @example
    * inactive
@@ -110,7 +108,7 @@ export class ListInstancesRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The edition. Valid values: basic, standard, professional, and ultimate.
+   * The edition type. Valid values: basic (Basic Edition), standard (Standard Edition), professional (Professional Edition), and ultimate (Ultimate Edition).
    * 
    * @example
    * professional

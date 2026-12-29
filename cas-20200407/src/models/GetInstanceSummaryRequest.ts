@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetInstanceSummaryRequest extends $dara.Model {
   /**
    * @remarks
-   * The instance type. Valid values: BUY: a paid certificate. TEST: a test certificate.
+   * The instance type. Valid values: BUY: official certificate. TEST: test certificate.
    * 
    * @example
    * TEST

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetUserCertificateDetailResponseBodyCertChain extends $dara.Model {
   /**
    * @remarks
-   * The common name in the certificate chain.
+   * The common name of the certificate chain.
    * 
    * @example
    * test
@@ -21,7 +21,7 @@ export class GetUserCertificateDetailResponseBodyCertChain extends $dara.Model {
   issuerCommonName?: string;
   /**
    * @remarks
-   * The end time of the certificate chain validity period.
+   * The end time of the validity period for the corresponding certificate chain.
    * 
    * @example
    * 17352613180000
@@ -29,7 +29,7 @@ export class GetUserCertificateDetailResponseBodyCertChain extends $dara.Model {
   notAfter?: number;
   /**
    * @remarks
-   * The start time of the certificate chain validity period.
+   * The start time of the validity period for the corresponding certificate chain.
    * 
    * @example
    * 17322633180000
@@ -37,7 +37,7 @@ export class GetUserCertificateDetailResponseBodyCertChain extends $dara.Model {
   notBefore?: number;
   /**
    * @remarks
-   * The remaining days of the certificate chain validity period.
+   * The remaining validity period of the certificate chain.
    * 
    * @example
    * 1000
@@ -123,7 +123,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   algorithm?: string;
   /**
    * @remarks
-   * Indicates whether the certificate was purchased from Alibaba Cloud. Valid values:
+   * Indicates whether the certificate was purchased on Alibaba Cloud. Valid values:
    * 
    * - **true**: Yes.
    * 
@@ -135,7 +135,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   buyInAliyun?: boolean;
   /**
    * @remarks
-   * The certificate content that uses a non-Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+   * The certificate content for non-SM algorithms. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
    * 
    * @example
    * ---BEGIN CERTIFICATE----- MIIF...... -----END CERTIFICATE-----
@@ -148,7 +148,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   certChain?: GetUserCertificateDetailResponseBodyCertChain[];
   /**
    * @remarks
-   * The certificate ID appended with "-cn-hangzhou". For example, if the certificate ID is 123, the CertIdentifier is "123-cn-hangzhou".
+   * The certificate identifier, which is in the format of certificate ID + "-cn-hangzhou". For example, if the certificate ID is 123, the certificate identifier is 123-cn-hangzhou.
    * 
    * @example
    * 13781326-cn-hangzhou
@@ -164,7 +164,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   certSha2?: string;
   /**
    * @remarks
-   * The city where the company or organization of the certificate purchaser is located.
+   * The city where the company or organization to which the user who purchased the certificate belongs is located.
    * 
    * @example
    * hangzhou
@@ -180,7 +180,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   common?: string;
   /**
    * @remarks
-   * The country where the company or organization of the certificate purchaser is located.
+   * The country where the company or organization to which the user who purchased the certificate belongs is located.
    * 
    * @example
    * CN
@@ -188,7 +188,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   country?: string;
   /**
    * @remarks
-   * The encryption certificate content in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+   * The content of the encryption certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
    * 
    * @example
    * -----BEGIN CERTIFICATE-----
@@ -198,7 +198,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   encryptCert?: string;
   /**
    * @remarks
-   * The private key of the encryption certificate in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+   * The private key content of the encryption certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
    * 
    * @example
    * -----BEGIN EC PRIVATE KEY-----
@@ -208,7 +208,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   encryptPrivateKey?: string;
   /**
    * @remarks
-   * The certificate expiration date in the format of YYYY-MM-DD.
+   * The expiration date of the certificate. Format: YYYY-MM-DD.
    * 
    * @example
    * 2023-10-25
@@ -258,7 +258,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   issuer?: string;
   /**
    * @remarks
-   * The private key that uses a non-Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+   * The private key for non-SM algorithms. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
    * 
    * @example
    * -----BEGIN RSA PRIVATE KEY----- MII.... -----END RSA PRIVATE KEY-----
@@ -298,7 +298,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   orderId?: number;
   /**
    * @remarks
-   * The name of the company or organization to which the certificate purchaser belongs.
+   * The name of the company or organization to which the user who purchased the certificate belongs.
    * 
    * @example
    * Alibaba
@@ -306,7 +306,15 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   orgName?: string;
   /**
    * @remarks
-   * The province where the company or organization of the certificate purchaser is located.
+   * The ID of the account that shared the resource. This field is returned only for shared resources, not for owned resources.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  ownerUserId?: number;
+  /**
+   * @remarks
+   * The province where the company or organization to which the user who purchased the certificate belongs is located.
    * 
    * @example
    * zhejiang
@@ -314,7 +322,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   province?: string;
   /**
    * @remarks
-   * The request ID. Alibaba Cloud generates a unique identifier for each request, which can be used to troubleshoot issues.
+   * The ID of the request. It is a unique identifier generated by Alibaba Cloud for the request and can be used to troubleshoot and locate issues.
    * 
    * @example
    * 15C66C7B-671A-4297-9187-2C4477247A74
@@ -354,7 +362,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   sha2?: string;
   /**
    * @remarks
-   * The signing certificate content in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+   * The content of the signing certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
    * 
    * @example
    * -----BEGIN CERTIFICATE-----
@@ -364,7 +372,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   signCert?: string;
   /**
    * @remarks
-   * The private key of the signing certificate in PEM format that uses a Chinese cryptographic algorithm. This field is returned when the CertFilter parameter is set to false, and is not returned when set to true.
+   * The private key content of the signing certificate for SM algorithms in PEM format. This field is returned when the CertFilter parameter is set to false, and is not returned when the CertFilter parameter is set to true.
    * 
    * @example
    * -----BEGIN EC PRIVATE KEY-----
@@ -374,7 +382,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
   signPrivateKey?: string;
   /**
    * @remarks
-   * The certificate issuance date in the format of YYYY-MM-DD.
+   * The issuance date of the certificate. Format: YYYY-MM-DD.
    * 
    * @example
    * 2018-07-13
@@ -410,6 +418,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
       notBefore: 'NotBefore',
       orderId: 'OrderId',
       orgName: 'OrgName',
+      ownerUserId: 'OwnerUserId',
       province: 'Province',
       requestId: 'RequestId',
       resourceGroupId: 'ResourceGroupId',
@@ -448,6 +457,7 @@ export class GetUserCertificateDetailResponseBody extends $dara.Model {
       notBefore: 'number',
       orderId: 'number',
       orgName: 'string',
+      ownerUserId: 'number',
       province: 'string',
       requestId: 'string',
       resourceGroupId: 'string',

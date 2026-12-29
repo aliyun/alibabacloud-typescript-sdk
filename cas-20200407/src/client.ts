@@ -90,7 +90,7 @@ export default class Client extends OpenApi {
    * Adds an authorized access key.
    * 
    * @remarks
-   * The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+   * The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
    * 
    * @param request - AddCloudAccessRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -132,7 +132,7 @@ export default class Client extends OpenApi {
    * Adds an authorized access key.
    * 
    * @remarks
-   * The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
+   * The rate limit for this API operation is 100 calls per second per user. If you exceed this limit, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
    * 
    * @param request - AddCloudAccessRequest
    * @returns AddCloudAccessResponse
@@ -145,6 +145,10 @@ export default class Client extends OpenApi {
   /**
    * Applies for a certificate.
    * 
+   * @remarks
+   * This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates, such as the creation logs and status modification logs of CA certificates.
+   * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+   * 
    * @param request - ApplyCertificateRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns ApplyCertificateResponse
@@ -152,6 +156,10 @@ export default class Client extends OpenApi {
   async applyCertificateWithOptions(request: $_model.ApplyCertificateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ApplyCertificateResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
+    }
+
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
@@ -175,6 +183,10 @@ export default class Client extends OpenApi {
 
   /**
    * Applies for a certificate.
+   * 
+   * @remarks
+   * This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates, such as the creation logs and status modification logs of CA certificates.
+   * The rate limit for this operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
    * 
    * @param request - ApplyCertificateRequest
    * @returns ApplyCertificateResponse
@@ -352,13 +364,13 @@ export default class Client extends OpenApi {
 
   /**
    * Withdraws a certificate application.
-   * (1) Purchase a subscription instance (in the cas_dv-cn-* format) in the Certificate Management Service console.
-   * (2) Call the UpdateInstance operation to specify the certificate application information.
-   * (3) Call the ApplyCertificate operation to submit the application for review and change the instance status to pending.
-   * (4) Call the ListInstances operation with Status set to \\"pending\\" to query the instances whose applications can be withdrawn.
+   * (1) Purchase a subscription instance in the Certificate Management Service console (in the format of cas_dv-cn-*).
+   * (2) Call UpdateInstance to specify the certificate application information.
+   * (3) Call ApplyCertificate to submit the application for review and change the instance status to pending.
+   * (4) Call ListInstances(Status=\\"pending\\") to query the instances whose applications can be withdrawn.
    * 
    * @remarks
-   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
+   * The rate limit for this API operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
    * 
    * @param request - CancelPendingCertificateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -367,6 +379,10 @@ export default class Client extends OpenApi {
   async cancelPendingCertificateWithOptions(request: $_model.CancelPendingCertificateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CancelPendingCertificateResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
+    }
+
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
@@ -390,13 +406,13 @@ export default class Client extends OpenApi {
 
   /**
    * Withdraws a certificate application.
-   * (1) Purchase a subscription instance (in the cas_dv-cn-* format) in the Certificate Management Service console.
-   * (2) Call the UpdateInstance operation to specify the certificate application information.
-   * (3) Call the ApplyCertificate operation to submit the application for review and change the instance status to pending.
-   * (4) Call the ListInstances operation with Status set to \\"pending\\" to query the instances whose applications can be withdrawn.
+   * (1) Purchase a subscription instance in the Certificate Management Service console (in the format of cas_dv-cn-*).
+   * (2) Call UpdateInstance to specify the certificate application information.
+   * (3) Call ApplyCertificate to submit the application for review and change the instance status to pending.
+   * (4) Call ListInstances(Status=\\"pending\\") to query the instances whose applications can be withdrawn.
    * 
    * @remarks
-   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
+   * The rate limit for this API operation is 10 queries per second (QPS) per user. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation at a reasonable frequency.
    * 
    * @param request - CancelPendingCertificateRequest
    * @returns CancelPendingCertificateResponse
@@ -1494,10 +1510,10 @@ export default class Client extends OpenApi {
    * Deletes an instance.
    * 
    * @remarks
-   * This operation queries the status information of a private certificate authority (CA) instance that you purchased from the SSL Certificate Service console by using the instance ID. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
-   * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * Queries the status information of a private certificate authority (CA) instance that you purchased from the Certificate Management Service console by using the instance ID. The information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+   * Before you call this operation, you must purchase a private CA from the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
    * ## QPS limit
-   * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable rate.
+   * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
    * 
    * @param request - DeleteInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1508,6 +1524,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.clientToken)) {
       query["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
     }
 
     if (!$dara.isNull(request.instanceId)) {
@@ -1535,10 +1555,10 @@ export default class Client extends OpenApi {
    * Deletes an instance.
    * 
    * @remarks
-   * This operation queries the status information of a private certificate authority (CA) instance that you purchased from the SSL Certificate Service console by using the instance ID. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
-   * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * Queries the status information of a private certificate authority (CA) instance that you purchased from the Certificate Management Service console by using the instance ID. The information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+   * Before you call this operation, you must purchase a private CA from the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
    * ## QPS limit
-   * The QPS limit for a single user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable rate.
+   * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
    * 
    * @param request - DeleteInstanceRequest
    * @returns DeleteInstanceResponse
@@ -1604,7 +1624,7 @@ export default class Client extends OpenApi {
    * Deletes expired, revoked, or uploaded certificates.
    * 
    * @remarks
-   * The rate limit for this API operation is 100 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+   * The rate limit for this API operation is 100 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
    * 
    * @param request - DeleteUserCertificateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1619,6 +1639,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.clientToken)) {
       query["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -1642,7 +1666,7 @@ export default class Client extends OpenApi {
    * Deletes expired, revoked, or uploaded certificates.
    * 
    * @remarks
-   * The rate limit for this API operation is 100 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+   * The rate limit for this API operation is 100 calls per second per user. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation as needed.
    * 
    * @param request - DeleteUserCertificateRequest
    * @returns DeleteUserCertificateResponse
@@ -2159,10 +2183,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a certificate. The certificate content and private key content are not returned.
+   * Queries the details of a certificate. The certificate content and private key are not returned.
    * 
    * @remarks
-   * The per-user queries per second (QPS) limit for this operation is 100. If this limit is exceeded, the API calls are throttled, which may affect your business. Use this operation as appropriate.
+   * The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
    * 
    * @param request - GetCertificateDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2193,10 +2217,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of a certificate. The certificate content and private key content are not returned.
+   * Queries the details of a certificate. The certificate content and private key are not returned.
    * 
    * @remarks
-   * The per-user queries per second (QPS) limit for this operation is 100. If this limit is exceeded, the API calls are throttled, which may affect your business. Use this operation as appropriate.
+   * The queries per second (QPS) limit for a single user is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call this API operation at a reasonable frequency.
    * 
    * @param request - GetCertificateDetailRequest
    * @returns GetCertificateDetailResponse
@@ -2391,10 +2415,10 @@ export default class Client extends OpenApi {
    * Queries the details of an instance.
    * 
    * @remarks
-   * Queries the status information of a private CA instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
-   * Before you invoke this operation, you must purchase a private CA through the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
-   * ## QPS limit
-   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+   * Queries the status information of a private certificate authority (CA) instance purchased through the SSL Certificate Service console based on the instance ID. The information includes the instance status, the total number of certificates, and the number of issued certificates.
+   * Before you invoke this operation, you must purchase a private CA in the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * ## QPS limits
+   * The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
    * 
    * @param request - GetInstanceDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2405,6 +2429,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.ownerUserId)) {
+      query["OwnerUserId"] = request.ownerUserId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -2428,10 +2456,10 @@ export default class Client extends OpenApi {
    * Queries the details of an instance.
    * 
    * @remarks
-   * Queries the status information of a private CA instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
-   * Before you invoke this operation, you must purchase a private CA through the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
-   * ## QPS limit
-   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+   * Queries the status information of a private certificate authority (CA) instance purchased through the SSL Certificate Service console based on the instance ID. The information includes the instance status, the total number of certificates, and the number of issued certificates.
+   * Before you invoke this operation, you must purchase a private CA in the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * ## QPS limits
+   * The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
    * 
    * @param request - GetInstanceDetailRequest
    * @returns GetInstanceDetailResponse
@@ -2442,7 +2470,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the summary statistics of Certificate Management Service instances, such as certificate counts by status.
+   * Queries instance statistics.
    * 
    * @param request - GetInstanceSummaryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2473,7 +2501,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the summary statistics of Certificate Management Service instances, such as certificate counts by status.
+   * Queries instance statistics.
    * 
    * @param request - GetInstanceSummaryRequest
    * @returns GetInstanceSummaryResponse
@@ -2647,10 +2675,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a certificate, including basic information and public/private key content. You can use this operation to download the certificate content and private key.
+   * Retrieves the details of a certificate, including basic information and public and private key content. You can use this operation to download the certificate content and the private key.
    * 
    * @remarks
-   * The China single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.
+   * The queries per second (QPS) limit per user for this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
    * 
    * @param request - GetUserCertificateDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2685,10 +2713,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a certificate, including basic information and public/private key content. You can use this operation to download the certificate content and private key.
+   * Retrieves the details of a certificate, including basic information and public and private key content. You can use this operation to download the certificate content and the private key.
    * 
    * @remarks
-   * The China single-user QPS limit for this operation is 100 calls per second. If this limit is exceeded, the API call is throttled, which may affect your business. Call this operation appropriately.
+   * The queries per second (QPS) limit per user for this operation is 100. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable rate.
    * 
    * @param request - GetUserCertificateDetailRequest
    * @returns GetUserCertificateDetailResponse
@@ -2910,8 +2938,8 @@ export default class Client extends OpenApi {
    * Retrieves a list of certificates.
    * 
    * @remarks
-   * Queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates. For example, you can query the creation logs and status change logs of CA certificates.
-   * The per-user queries per second (QPS) limit for this operation is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.
+   * This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates. Examples include creation logs and status modification logs.
+   * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
    * 
    * @param request - ListCertificatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2969,8 +2997,8 @@ export default class Client extends OpenApi {
    * Retrieves a list of certificates.
    * 
    * @remarks
-   * Queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates. For example, you can query the creation logs and status change logs of CA certificates.
-   * The per-user queries per second (QPS) limit for this operation is 10. If this limit is exceeded, API calls are throttled, which may affect your business. Call this operation at an appropriate frequency.
+   * This operation queries the operation logs of CA certificates, including root CA certificates and subordinate CA certificates. Examples include creation logs and status modification logs.
+   * The queries per second (QPS) limit for a single user is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Call this operation as needed.
    * 
    * @param request - ListCertificatesRequest
    * @returns ListCertificatesResponse
@@ -3333,7 +3361,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the certificates associated with a deployment task, such as the certificate instance ID, type, and name.
+   * Retrieves the basic information of certificates deployed to cloud services after a deployment task is created, such as the certificate instance ID, certificate type, and certificate name.
    * 
    * @param request - ListDeploymentJobCertRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3364,7 +3392,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the certificates associated with a deployment task, such as the certificate instance ID, type, and name.
+   * Retrieves the basic information of certificates deployed to cloud services after a deployment task is created, such as the certificate instance ID, certificate type, and certificate name.
    * 
    * @param request - ListDeploymentJobCertRequest
    * @returns ListDeploymentJobCertResponse
@@ -3417,13 +3445,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of instances.
+   * Retrieves a list of instances.
    * 
    * @remarks
-   * Queries the status information of private CA instances that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
-   * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
-   * ## QPS limit
-   * The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
+   * Queries the status information of a private certificate authority (CA) instance that you purchased from the Certificate Management Service console by using the instance ID. The status information includes the instance status, the total number of certificates, and the number of issued certificates.
+   * Before you call this operation, you must purchase a private CA from the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * ## QPS limits
+   * You can call this operation up to 10 times per second per user. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Make API calls at a reasonable rate.
    * 
    * @param request - ListInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3498,13 +3526,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of instances.
+   * Retrieves a list of instances.
    * 
    * @remarks
-   * Queries the status information of private CA instances that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
-   * Before you invoke this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
-   * ## QPS limit
-   * The QPS limit per user is 10 invocations per second. If the limit is exceeded, API invocations are throttled, which may affect your business. Invoke this operation at a reasonable frequency.
+   * Queries the status information of a private certificate authority (CA) instance that you purchased from the Certificate Management Service console by using the instance ID. The status information includes the instance status, the total number of certificates, and the number of issued certificates.
+   * Before you call this operation, you must purchase a private CA from the [Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * ## QPS limits
+   * You can call this operation up to 10 times per second per user. If the number of calls per second exceeds the limit, throttling is triggered, which may affect your business. Make API calls at a reasonable rate.
    * 
    * @param request - ListInstancesRequest
    * @returns ListInstancesResponse
@@ -3731,12 +3759,156 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the certificate list of an upload instance.
+   * 
+   * @remarks
+   * This operation queries the status information of a private certificate authority (CA) instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+   * Before you invoke this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * ## QPS limit
+   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+   * 
+   * @param request - ListUploadInstanceCertificatesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListUploadInstanceCertificatesResponse
+   */
+  async listUploadInstanceCertificatesWithOptions(request: $_model.ListUploadInstanceCertificatesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListUploadInstanceCertificatesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.certificateStatus)) {
+      query["CertificateStatus"] = request.certificateStatus;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.resourceGroupId)) {
+      query["ResourceGroupId"] = request.resourceGroupId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListUploadInstanceCertificates",
+      version: "2020-04-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListUploadInstanceCertificatesResponse>(await this.callApi(params, req, runtime), new $_model.ListUploadInstanceCertificatesResponse({}));
+  }
+
+  /**
+   * Queries the certificate list of an upload instance.
+   * 
+   * @remarks
+   * This operation queries the status information of a private certificate authority (CA) instance that you purchased through the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates contained, and the number of issued certificates.
+   * Before you invoke this operation, you must purchase a private CA through the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * ## QPS limit
+   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Make API calls at a reasonable rate.
+   * 
+   * @param request - ListUploadInstanceCertificatesRequest
+   * @returns ListUploadInstanceCertificatesResponse
+   */
+  async listUploadInstanceCertificates(request: $_model.ListUploadInstanceCertificatesRequest): Promise<$_model.ListUploadInstanceCertificatesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listUploadInstanceCertificatesWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the list of uploaded certificate instances.
+   * 
+   * @remarks
+   * Queries the status information of a Private Certificate Authority (PCA) instance that you purchased in the SSL Certificate Service console by using the ID of the PCA instance. The information includes the instance status of the PCA instance, the total number of certificates, and the number of issued certificates.
+   * Before you invoke this operation, you must purchase a private CA in the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * ## QPS limit
+   * The QPS limit per user is 10 queries per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation as needed.
+   * 
+   * @param request - ListUploadInstancesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListUploadInstancesResponse
+   */
+  async listUploadInstancesWithOptions(request: $_model.ListUploadInstancesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListUploadInstancesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.certificateStatus)) {
+      query["CertificateStatus"] = request.certificateStatus;
+    }
+
+    if (!$dara.isNull(request.keyword)) {
+      query["Keyword"] = request.keyword;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["MaxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["NextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.resourceGroupId)) {
+      query["ResourceGroupId"] = request.resourceGroupId;
+    }
+
+    if (!$dara.isNull(request.trusteeFlag)) {
+      query["TrusteeFlag"] = request.trusteeFlag;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListUploadInstances",
+      version: "2020-04-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListUploadInstancesResponse>(await this.callApi(params, req, runtime), new $_model.ListUploadInstancesResponse({}));
+  }
+
+  /**
+   * Queries the list of uploaded certificate instances.
+   * 
+   * @remarks
+   * Queries the status information of a Private Certificate Authority (PCA) instance that you purchased in the SSL Certificate Service console by using the ID of the PCA instance. The information includes the instance status of the PCA instance, the total number of certificates, and the number of issued certificates.
+   * Before you invoke this operation, you must purchase a private CA in the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * ## QPS limit
+   * The QPS limit per user is 10 queries per second. If the limit is exceeded, API invocations are throttled, which may affect your services. Invoke this operation as needed.
+   * 
+   * @param request - ListUploadInstancesRequest
+   * @returns ListUploadInstancesResponse
+   */
+  async listUploadInstances(request: $_model.ListUploadInstancesRequest): Promise<$_model.ListUploadInstancesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listUploadInstancesWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the list of user certificates or orders.
    * 
    * @remarks
-   * This operation is typically used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
+   * This operation is generally used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
    * ## QPS limits
-   * The QPS limit for a single user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
+   * The QPS limit per user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
    * 
    * @param request - ListUserCertificateOrderRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3790,9 +3962,9 @@ export default class Client extends OpenApi {
    * Queries the list of user certificates or orders.
    * 
    * @remarks
-   * This operation is typically used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
+   * This operation is generally used to query the list of user certificates or orders. If OrderType is set to CERT or UPLOAD, the certificate list is queried. If OrderType is set to CPACK or BUY, the order list is queried.
    * ## QPS limits
-   * The QPS limit for a single user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable frequency.
+   * The QPS limit per user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
    * 
    * @param request - ListUserCertificateOrderRequest
    * @returns ListUserCertificateOrderResponse
@@ -3993,8 +4165,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * This operation refunds an instance within 7 days. You must first purchase a subscription instance in the console and then call ListInstances to obtain the instance ID.
-   * ## QPS limit
-   * The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+   * ## Rate limit
+   * The rate limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable rate.
    * 
    * @param request - RefundInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4003,6 +4175,10 @@ export default class Client extends OpenApi {
   async refundInstanceWithOptions(request: $_model.RefundInstanceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.RefundInstanceResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
+    }
+
     if (!$dara.isNull(request.instanceId)) {
       query["InstanceId"] = request.instanceId;
     }
@@ -4029,8 +4205,8 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * This operation refunds an instance within 7 days. You must first purchase a subscription instance in the console and then call ListInstances to obtain the instance ID.
-   * ## QPS limit
-   * The QPS limit per user is 10 calls per second. If this limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
+   * ## Rate limit
+   * The rate limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the operation at a reasonable rate.
    * 
    * @param request - RefundInstanceRequest
    * @returns RefundInstanceResponse
@@ -4102,9 +4278,9 @@ export default class Client extends OpenApi {
    * Revokes a certificate.
    * 
    * @remarks
-   * Invokes this operation to query the details of all revoked client certificates and server certificates by paging. The details include the unique identifier, serial number, and revocation date of each certificate.
+   * This operation performs a paged query to retrieve the details of all revoked client certificates and server certificates. Paging allows you to retrieve information such as the unique identifier, serial number, and revocation date of a certificate.
    * ## QPS limit
-   * The queries per second (QPS) limit for a single user for this operation is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at an appropriate frequency.
+   * The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API at a reasonable rate.
    * 
    * @param request - RevokeCertificateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4115,6 +4291,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.certificateId)) {
       query["CertificateId"] = request.certificateId;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
     }
 
     if (!$dara.isNull(request.instanceId)) {
@@ -4142,9 +4322,9 @@ export default class Client extends OpenApi {
    * Revokes a certificate.
    * 
    * @remarks
-   * Invokes this operation to query the details of all revoked client certificates and server certificates by paging. The details include the unique identifier, serial number, and revocation date of each certificate.
+   * This operation performs a paged query to retrieve the details of all revoked client certificates and server certificates. Paging allows you to retrieve information such as the unique identifier, serial number, and revocation date of a certificate.
    * ## QPS limit
-   * The queries per second (QPS) limit for a single user for this operation is 10. If the limit is exceeded, API calls are throttled, which may affect your business. Invoke this operation at an appropriate frequency.
+   * The QPS limit per user for this operation is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your business. Call the API at a reasonable rate.
    * 
    * @param request - RevokeCertificateRequest
    * @returns RevokeCertificateResponse
@@ -4765,6 +4945,12 @@ export default class Client extends OpenApi {
   /**
    * Updates an instance.
    * 
+   * @remarks
+   * This operation queries the status information of a private certificate authority (CA) instance that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+   * Before you invoke this operation, you must purchase a private CA from the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * ## QPS limit
+   * The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Invoke this operation as needed.
+   * 
    * @param request - UpdateInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns UpdateInstanceResponse
@@ -4806,6 +4992,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.domain)) {
       query["Domain"] = request.domain;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
     }
 
     if (!$dara.isNull(request.generateCsrMethod)) {
@@ -4856,12 +5046,84 @@ export default class Client extends OpenApi {
   /**
    * Updates an instance.
    * 
+   * @remarks
+   * This operation queries the status information of a private certificate authority (CA) instance that you purchased from the SSL Certificate Service console by using the ID of the private CA instance. The status information includes the status of the CA instance, the number of certificates included, and the number of issued certificates.
+   * Before you invoke this operation, you must purchase a private CA from the [Digital Certificate Management Service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * ## QPS limit
+   * The QPS limit for a single user is 10 queries per second. If the limit is exceeded, API calls are throttled, which may affect your services. Invoke this operation as needed.
+   * 
    * @param request - UpdateInstanceRequest
    * @returns UpdateInstanceResponse
    */
   async updateInstance(request: $_model.UpdateInstanceRequest): Promise<$_model.UpdateInstanceResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateInstanceWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates the configuration of an uploaded certificate instance.
+   * 
+   * @remarks
+   * Queries the status information of a private CA instance by using the instance ID. The status information includes the status of the CA instance, the number of certificates it contains, and the number of issued certificates.
+   * Before you call this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * ## QPS limit
+   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.
+   * 
+   * @param request - UpdateUploadInstanceTrusteeRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateUploadInstanceTrusteeResponse
+   */
+  async updateUploadInstanceTrusteeWithOptions(request: $_model.UpdateUploadInstanceTrusteeRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateUploadInstanceTrusteeResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.certificateId)) {
+      query["CertificateId"] = request.certificateId;
+    }
+
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.name)) {
+      query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.trusteeFlag)) {
+      query["TrusteeFlag"] = request.trusteeFlag;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateUploadInstanceTrustee",
+      version: "2020-04-07",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateUploadInstanceTrusteeResponse>(await this.callApi(params, req, runtime), new $_model.UpdateUploadInstanceTrusteeResponse({}));
+  }
+
+  /**
+   * Updates the configuration of an uploaded certificate instance.
+   * 
+   * @remarks
+   * Queries the status information of a private CA instance by using the instance ID. The status information includes the status of the CA instance, the number of certificates it contains, and the number of issued certificates.
+   * Before you call this operation, you must purchase a private CA from the [digital certificate management service console](https://yundun.console.aliyun.com/?p=cas#/pca/rootlist). For more information, see [Purchase a private CA](https://help.aliyun.com/document_detail/208553.html).
+   * ## QPS limit
+   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call the API at a reasonable rate.
+   * 
+   * @param request - UpdateUploadInstanceTrusteeRequest
+   * @returns UpdateUploadInstanceTrusteeResponse
+   */
+  async updateUploadInstanceTrustee(request: $_model.UpdateUploadInstanceTrusteeRequest): Promise<$_model.UpdateUploadInstanceTrusteeResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateUploadInstanceTrusteeWithOptions(request, runtime);
   }
 
   /**
@@ -5029,10 +5291,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uploads a certificate, including standard ShangMi (SM) or non-ShangMi certificates.
+   * Uploads a certificate, including standard ShangMi (SM) or non-ShangMi (SM) certificates.
    * 
    * @remarks
-   * The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+   * The queries per second (QPS) limit per user is 100. If this limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
    * 
    * @param request - UploadUserCertificateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5047,6 +5309,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.clientToken)) {
       query["ClientToken"] = request.clientToken;
+    }
+
+    if (!$dara.isNull(request.dryRun)) {
+      query["DryRun"] = request.dryRun;
     }
 
     if (!$dara.isNull(request.encryptCert)) {
@@ -5103,10 +5369,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Uploads a certificate, including standard ShangMi (SM) or non-ShangMi certificates.
+   * Uploads a certificate, including standard ShangMi (SM) or non-ShangMi (SM) certificates.
    * 
    * @remarks
-   * The QPS limit for a single user is 100 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+   * The queries per second (QPS) limit per user is 100. If this limit is exceeded, API calls are throttled, which may affect your business. Call this API operation at a reasonable frequency.
    * 
    * @param request - UploadUserCertificateRequest
    * @returns UploadUserCertificateResponse
