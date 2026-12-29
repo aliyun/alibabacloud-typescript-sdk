@@ -55,7 +55,7 @@ export class GetGranularityBySummaryIdResponseBodyData extends $dara.Model {
 export class GetGranularityBySummaryIdResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. OK indicates that the request is successful.
+   * The error code of the request. A value of OK indicates that the request is normal.
    * 
    * @example
    * OK
@@ -76,7 +76,7 @@ export class GetGranularityBySummaryIdResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message.
+   * The error message of the request.
    * 
    * @example
    * successful

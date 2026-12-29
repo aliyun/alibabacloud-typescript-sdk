@@ -13,7 +13,7 @@ export class GetDataServiceApiErrorImpactResponseBodyDataErrorApiList extends $d
   apiName?: string;
   /**
    * @remarks
-   * The ID of the API.
+   * The code of the API.
    * 
    * @example
    * 2012
@@ -21,7 +21,7 @@ export class GetDataServiceApiErrorImpactResponseBodyDataErrorApiList extends $d
   appId?: number;
   /**
    * @remarks
-   * The number of exceptions for the API.
+   * The number of errors for the API.
    * 
    * @example
    * 100
@@ -79,7 +79,7 @@ export class GetDataServiceApiErrorImpactResponseBodyDataErrorAppList extends $d
   appName?: string;
   /**
    * @remarks
-   * The number of exceptions for the application.
+   * The number of errors for the application.
    * 
    * @example
    * 10
@@ -115,12 +115,12 @@ export class GetDataServiceApiErrorImpactResponseBodyDataErrorAppList extends $d
 export class GetDataServiceApiErrorImpactResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The APIs affected by the exceptions.
+   * The APIs impacted by errors.
    */
   errorApiList?: GetDataServiceApiErrorImpactResponseBodyDataErrorApiList[];
   /**
    * @remarks
-   * The applications affected by the exceptions.
+   * The applications impacted by errors.
    */
   errorAppList?: GetDataServiceApiErrorImpactResponseBodyDataErrorAppList[];
   static names(): { [key: string]: string } {
@@ -155,7 +155,7 @@ export class GetDataServiceApiErrorImpactResponseBodyData extends $dara.Model {
 export class GetDataServiceApiErrorImpactResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The backend response code.
+   * The backend status code.
    * 
    * @example
    * OK
@@ -163,7 +163,7 @@ export class GetDataServiceApiErrorImpactResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The summary of API exception impacts.
+   * The summary of invocation error impacts.
    */
   data?: GetDataServiceApiErrorImpactResponseBodyData;
   /**
@@ -176,7 +176,7 @@ export class GetDataServiceApiErrorImpactResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The backend exception details.
+   * The backend error details.
    * 
    * @example
    * internal error

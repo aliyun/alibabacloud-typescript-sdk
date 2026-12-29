@@ -1492,7 +1492,7 @@ export class GetDimTableResponseBodyDataDimDTOEnumDimensionValueList extends $da
    * The description of the enumeration value.
    * 
    * @example
-   * 已支付
+   * Paid
    */
   enumDesc?: string;
   /**

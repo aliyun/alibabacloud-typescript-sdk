@@ -28,15 +28,12 @@ export class ListResourcePermissionOperationLogRequestListQuery extends $dara.Mo
    * The search keyword.
    * 
    * @example
-   * xxTest
+   * xx test
    */
   searchText?: string;
   /**
    * @remarks
-   * The tab type. Valid values:
-   * 
-   * - TABLE: table.
-   * - DATASOURCE: data source.
+   * The tab name. Valid values: TABLE: table. DATASOURCE: data source.
    * 
    * This parameter is required.
    * 

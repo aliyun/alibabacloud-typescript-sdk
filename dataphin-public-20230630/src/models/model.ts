@@ -758,6 +758,7 @@ export { GetTableColumnLineageByTaskIdRequestTableColumnLineageByTaskIdQuery } f
 export { GetTableColumnLineageByTaskIdResponseBodyData } from './GetTableColumnLineageByTaskIdResponseBody';
 export { GetTableColumnLineagesRequestFilterQuery } from './GetTableColumnLineagesRequest';
 export { GetTableColumnLineagesResponseBodyTableColumnLineageList } from './GetTableColumnLineagesResponseBody';
+export { GetTableColumnsResponseBodyColumnListStandardRuleInfo } from './GetTableColumnsResponseBody';
 export { GetTableColumnsResponseBodyColumnList } from './GetTableColumnsResponseBody';
 export { GetTableLineageByTaskIdRequestTableLineageByTaskIdQuery } from './GetTableLineageByTaskIdRequest';
 export { GetTableLineageByTaskIdResponseBodyData } from './GetTableLineageByTaskIdResponseBody';

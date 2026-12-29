@@ -2,10 +2,80 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetTableColumnsResponseBodyColumnListStandardRuleInfo extends $dara.Model {
+  /**
+   * @remarks
+   * The code of the standard.
+   * 
+   * @example
+   * PHONE
+   */
+  code?: string;
+  /**
+   * @remarks
+   * The stage of the standard. Valid values: PROD and DEV. This parameter corresponds to the StandardStage parameter in the GetStandard operation.
+   * 
+   * @example
+   * PROD
+   */
+  env?: string;
+  /**
+   * @remarks
+   * The ID of the standard. You can use this ID to query the standard details.
+   * 
+   * @example
+   * 123
+   */
+  id?: number;
+  /**
+   * @remarks
+   * The name of the standard.
+   * 
+   * @example
+   * Mobile Phone Number
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The ID of the standard set.
+   * 
+   * @example
+   * 456
+   */
+  standardSetId?: number;
+  static names(): { [key: string]: string } {
+    return {
+      code: 'Code',
+      env: 'Env',
+      id: 'Id',
+      name: 'Name',
+      standardSetId: 'StandardSetId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      code: 'string',
+      env: 'string',
+      id: 'number',
+      name: 'string',
+      standardSetId: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
   /**
    * @remarks
-   * The data classification ID.
+   * The ID of the data classification.
    * 
    * @example
    * 12345
@@ -13,7 +83,7 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
   classifyId?: number;
   /**
    * @remarks
-   * The data classification name.
+   * The name of the data classification.
    * 
    * @example
    * test
@@ -29,7 +99,7 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The creation time, in the YYYY-MM-DD HH:mm:ss format.
+   * The creation time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2025-06-30 00:00:00
@@ -45,7 +115,7 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
   creator?: string;
   /**
    * @remarks
-   * The data source ID.
+   * The ID of the data source.
    * 
    * @example
    * 3301
@@ -53,7 +123,7 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
   dataSourceId?: number;
   /**
    * @remarks
-   * The data source type.
+   * The type of the data source.
    * 
    * @example
    * MAX_COMPUTE
@@ -85,7 +155,7 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The environment to which the table belongs. Valid values: dev and prod.
+   * The environment to which the column belongs. Valid values: dev and prod.
    * 
    * @example
    * dev
@@ -101,22 +171,22 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
   guid?: string;
   /**
    * @remarks
-   * Specifies whether the column is a foreign key.
+   * Indicates whether the field is a foreign key.
    */
   isForeignKey?: boolean;
   /**
    * @remarks
-   * Specifies whether the column is a partition key.
+   * Indicates whether the field is a partition key.
    */
   isPartitionColumn?: boolean;
   /**
    * @remarks
-   * Specifies whether the column is a primary key.
+   * Indicates whether the field is a primary key.
    */
   isPrimaryKey?: boolean;
   /**
    * @remarks
-   * The last modifier.
+   * The user who last modified the field.
    * 
    * @example
    * 30012011
@@ -124,7 +194,7 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
   lastModifier?: string;
   /**
    * @remarks
-   * The abbreviation of the data classification level.
+   * The abbreviation of the data level.
    * 
    * @example
    * L1
@@ -132,7 +202,7 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
   levelAbbreviation?: string;
   /**
    * @remarks
-   * The modification time, in the YYYY-MM-DD HH:mm:ss format.
+   * The update time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2025-06-30 00:00:00
@@ -140,7 +210,7 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
   modifyTime?: string;
   /**
    * @remarks
-   * The field name.
+   * The name of the field.
    * 
    * @example
    * age
@@ -148,17 +218,22 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether the column can be null.
+   * Indicates whether the field is nullable.
    */
   nullable?: boolean;
   /**
    * @remarks
-   * The ordinal number.
+   * The sequence number.
    * 
    * @example
    * 1
    */
   seqNumber?: number;
+  /**
+   * @remarks
+   * The summary of the standard associated with the field. If the query is not enabled, this parameter is empty. If the query is enabled but no standard is associated, an empty array is returned.
+   */
+  standardRuleInfo?: GetTableColumnsResponseBodyColumnListStandardRuleInfo[];
   /**
    * @remarks
    * The GUID of the table.
@@ -206,6 +281,7 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
       name: 'Name',
       nullable: 'Nullable',
       seqNumber: 'SeqNumber',
+      standardRuleInfo: 'StandardRuleInfo',
       tableGuid: 'TableGuid',
       tableName: 'TableName',
       visitCount30d: 'VisitCount30d',
@@ -235,6 +311,7 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
       name: 'string',
       nullable: 'boolean',
       seqNumber: 'number',
+      standardRuleInfo: { 'type': 'array', 'itemType': GetTableColumnsResponseBodyColumnListStandardRuleInfo },
       tableGuid: 'string',
       tableName: 'string',
       visitCount30d: 'number',
@@ -242,6 +319,9 @@ export class GetTableColumnsResponseBodyColumnList extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.standardRuleInfo)) {
+      $dara.Model.validateArray(this.standardRuleInfo);
+    }
     super.validate();
   }
 
@@ -261,7 +341,7 @@ export class GetTableColumnsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The list of columns in the asset table.
+   * The list of asset table columns.
    */
   columnList?: GetTableColumnsResponseBodyColumnList[];
   /**
@@ -274,7 +354,7 @@ export class GetTableColumnsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The details of the backend response exception.
+   * The backend exception details.
    * 
    * @example
    * internal error
@@ -290,7 +370,7 @@ export class GetTableColumnsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether the request is successful.
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

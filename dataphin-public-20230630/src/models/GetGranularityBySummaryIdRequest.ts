@@ -33,7 +33,7 @@ export class GetGranularityBySummaryIdRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The operator ID.
+   * The ID of the operator user.
    * 
    * @example
    * 30001011

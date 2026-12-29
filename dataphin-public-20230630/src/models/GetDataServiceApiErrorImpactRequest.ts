@@ -33,7 +33,7 @@ export class GetDataServiceApiErrorImpactRequest extends $dara.Model {
   opUserId?: string;
   /**
    * @remarks
-   * The ID of the data service project.
+   * The data service project ID.
    * 
    * This parameter is required.
    * 

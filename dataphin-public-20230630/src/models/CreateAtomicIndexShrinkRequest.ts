@@ -5,14 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAtomicIndexShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * 必填，以 JSON 对象传入。以下示例使用事件事实表。示例 {"Name":"pay_amount","DisplayName":"支付金额","BizEntityId":202,"DataType":"DOUBLE","Logics":[{"ModelId":301,"Expression":"SUM(amount)","IsAccSum":true}]}。示例中的 ID、名称和表达式请替换为实际值。
+   * Required. Pass as a JSON object. The following example uses an event fact table. Example: {"Name":"pay_amount","DisplayName":"Payment amount","BizEntityId":202,"DataType":"DOUBLE","Logics":[{"ModelId":301,"Expression":"SUM(amount)","IsAccSum":true}]}. Replace the IDs, names, and expressions in the example with actual values.
    * 
    * This parameter is required.
    */
   commandShrink?: string;
   /**
    * @remarks
-   * 必填，操作所在的租户 ID。项目、业务板块及引用的模型必须属于该租户。后续查询和提交使用同一租户。
+   * The tenant ID.
    * 
    * This parameter is required.
    * 
@@ -22,7 +22,7 @@ export class CreateAtomicIndexShrinkRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * 选填，实际操作用户的 ID 字符串。操作后查询异步结果时，须保持操作用户一致。
+   * The ID of the operator.
    * 
    * @example
    * 30001011
@@ -30,7 +30,7 @@ export class CreateAtomicIndexShrinkRequest extends $dara.Model {
   opUserId?: string;
   /**
    * @remarks
-   * 必填，传目标项目的正整数 ID。基础模式操作生产环境，标准模式操作开发环境，无需另传 Env。
+   * Required. The positive integer ID of the destination project. Basic mode operates on the production environment, and standard mode operates on the development environment. You do not need to specify Env.
    * 
    * This parameter is required.
    * 

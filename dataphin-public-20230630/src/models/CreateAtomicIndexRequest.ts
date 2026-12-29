@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAtomicIndexRequestCommandLogics extends $dara.Model {
   /**
    * @remarks
-   * 必填，传基于本项来源字段的计算表达式，如 SUM(amount)。不要传完整 SELECT 语句。
+   * Required. The computing expression based on the source field of this item, such as SUM(amount). Do not pass a complete SELECT statement.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class CreateAtomicIndexRequestCommandLogics extends $dara.Model {
   expression?: string;
   /**
    * @remarks
-   * 每条计算逻辑必填，传布尔值 true 或 false，表示结果能否累加。不可用省略代替 false。
+   * Required for each computing logic. Pass a Boolean value of true or false to indicate whether the result can be accumulated. Do not omit this parameter instead of passing false.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class CreateAtomicIndexRequestCommandLogics extends $dara.Model {
   isAccSum?: boolean;
   /**
    * @remarks
-   * 必填，业务对象选择其已关联的维度表，业务活动选择其已关联的事实表。传有查看权限的已提交逻辑表 ID。每种时效配置一条逻辑，不支持流式表。
+   * Required. Select the associated dimension table for a business object, and the associated fact table for a business activity. Pass the ID of a submitted logical table that you have view permissions for. Configure one logic for each time granularity. Streaming tables are not supported.
    * 
    * This parameter is required.
    * 
@@ -35,7 +35,7 @@ export class CreateAtomicIndexRequestCommandLogics extends $dara.Model {
   modelId?: number;
   /**
    * @remarks
-   * 事件事实表可省略。流程事实表必填，传该表已提交的事件时间字段 ID。维度表和快照事实表必填，传统计周期标识字段 ID，并填写 TimeFormat。
+   * Optional for event fact tables. Required for process fact tables. Pass the ID of the submitted event time field of the table. Required for dimension tables and snapshot fact tables. Pass the ID of the statistical period identifier field and specify TimeFormat.
    * 
    * @example
    * 223393
@@ -43,7 +43,7 @@ export class CreateAtomicIndexRequestCommandLogics extends $dara.Model {
   timeColumnId?: number;
   /**
    * @remarks
-   * 维度表和快照事实表必填，写与 TimeColumnId 中数据一致的时间格式，如 yyyyMMdd。事件、流程事实表可省略。
+   * Required for dimension tables and snapshot fact tables. Specify a time format that matches the data in TimeColumnId, such as yyyyMMdd. Optional for event and process fact tables.
    * 
    * @example
    * yyyy-MM-dd HH:mm:ss
@@ -81,7 +81,7 @@ export class CreateAtomicIndexRequestCommandLogics extends $dara.Model {
 export class CreateAtomicIndexRequestCommand extends $dara.Model {
   /**
    * @remarks
-   * 必填，传当前业务板块中已上线的业务对象或业务活动 ID。选择业务对象时使用维度表，选择业务活动时使用事实表。
+   * Required. The ID of the online business object or business activity in the current business unit. Dimension tables are used when a business object is selected, and fact tables are used when a business activity is selected.
    * 
    * This parameter is required.
    * 
@@ -91,7 +91,7 @@ export class CreateAtomicIndexRequestCommand extends $dara.Model {
   bizEntityId?: number;
   /**
    * @remarks
-   * 必填，指标结果的数据类型，例如 BIGINT 或 DOUBLE。须与计算结果和项目引擎相符。
+   * Required. The data type of the metric result, such as BIGINT or DOUBLE. It must match the computing result and the project engine.
    * 
    * This parameter is required.
    * 
@@ -101,7 +101,7 @@ export class CreateAtomicIndexRequestCommand extends $dara.Model {
   dataType?: string;
   /**
    * @remarks
-   * 选填，填写业务含义。
+   * Optional. The business meaning of the metric.
    * 
    * @example
    * c21c3ac0aa
@@ -109,32 +109,32 @@ export class CreateAtomicIndexRequestCommand extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * 必填，非空中文名，用于在产品界面展示和按名称检索。
+   * Required. A non-empty Chinese name used for display in the product console and search by name.
    * 
    * This parameter is required.
    * 
    * @example
-   * 联调c21c3ac0aa
+   * Integration test c21c3ac0aa
    */
   displayName?: string;
   /**
    * @remarks
-   * 必填，传非空数组。每个时效只配置一次。每项都须指定 IsAccSum，包括 false。
+   * Required. A non-empty array. Configure each time granularity only once. You must specify IsAccSum for each item, including false.
    * 
    * This parameter is required.
    */
   logics?: CreateAtomicIndexRequestCommandLogics[];
   /**
    * @remarks
-   * 选填，指标的业务口径说明，如“按订单实付金额统计，扣除退款”。不用于执行计算。
+   * Optional. The business definition of the metric, such as "Calculated based on the actual paid amount of orders, excluding refunds". It is not used for execution.
    * 
    * @example
-   * 汇总联调金额
+   * Total integration test amount
    */
   metricDefinition?: string;
   /**
    * @remarks
-   * 必填，传完整英文名。请使用符合命名规范的唯一英文名，后续表达式引用时使用英文名。
+   * Required. The full English name. Use a unique English name that complies with naming conventions. Use the English name for subsequent expression references.
    * 
    * This parameter is required.
    * 
@@ -181,14 +181,14 @@ export class CreateAtomicIndexRequestCommand extends $dara.Model {
 export class CreateAtomicIndexRequest extends $dara.Model {
   /**
    * @remarks
-   * 必填，以 JSON 对象传入。以下示例使用事件事实表。示例 {"Name":"pay_amount","DisplayName":"支付金额","BizEntityId":202,"DataType":"DOUBLE","Logics":[{"ModelId":301,"Expression":"SUM(amount)","IsAccSum":true}]}。示例中的 ID、名称和表达式请替换为实际值。
+   * Required. Pass as a JSON object. The following example uses an event fact table. Example: {"Name":"pay_amount","DisplayName":"Payment amount","BizEntityId":202,"DataType":"DOUBLE","Logics":[{"ModelId":301,"Expression":"SUM(amount)","IsAccSum":true}]}. Replace the IDs, names, and expressions in the example with actual values.
    * 
    * This parameter is required.
    */
   command?: CreateAtomicIndexRequestCommand;
   /**
    * @remarks
-   * 必填，操作所在的租户 ID。项目、业务板块及引用的模型必须属于该租户。后续查询和提交使用同一租户。
+   * The tenant ID.
    * 
    * This parameter is required.
    * 
@@ -198,7 +198,7 @@ export class CreateAtomicIndexRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * 选填，实际操作用户的 ID 字符串。操作后查询异步结果时，须保持操作用户一致。
+   * The ID of the operator.
    * 
    * @example
    * 30001011
@@ -206,7 +206,7 @@ export class CreateAtomicIndexRequest extends $dara.Model {
   opUserId?: string;
   /**
    * @remarks
-   * 必填，传目标项目的正整数 ID。基础模式操作生产环境，标准模式操作开发环境，无需另传 Env。
+   * Required. The positive integer ID of the destination project. Basic mode operates on the production environment, and standard mode operates on the development environment. You do not need to specify Env.
    * 
    * This parameter is required.
    * 

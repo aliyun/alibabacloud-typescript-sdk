@@ -5,12 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class GetTableColumnsRequest extends $dara.Model {
   /**
    * @remarks
-   * The catalog of the asset table, which is the name of the business unit or project space.
+   * The catalog of the asset table, which is the name of the business unit or project.
    * 
    * @example
    * LD_test01_dev
    */
   catalog?: string;
+  /**
+   * @remarks
+   * Specifies whether to return the standards associated with the fields. Default value: false. Standards are queried only when this parameter is set to true.
+   * 
+   * @example
+   * false
+   */
+  includeStandards?: boolean;
   /**
    * @remarks
    * The tenant ID.
@@ -23,7 +31,7 @@ export class GetTableColumnsRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the operating user.
+   * The ID of the operator.
    * 
    * @example
    * 30001011
@@ -31,7 +39,7 @@ export class GetTableColumnsRequest extends $dara.Model {
   opUserId?: string;
   /**
    * @remarks
-   * The GUID of the table. If this parameter is specified, it is used for priority query, and the Catalog and TableName parameters are not required and will be ignored even if specified.
+   * The GUID of the table. If this parameter is specified, it takes precedence, and the Catalog and TableName parameters are ignored even if they are specified.
    * 
    * @example
    * dp_ds_table_xxx
@@ -48,6 +56,7 @@ export class GetTableColumnsRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       catalog: 'Catalog',
+      includeStandards: 'IncludeStandards',
       opTenantId: 'OpTenantId',
       opUserId: 'OpUserId',
       tableGuid: 'TableGuid',
@@ -58,6 +67,7 @@ export class GetTableColumnsRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       catalog: 'string',
+      includeStandards: 'boolean',
       opTenantId: 'number',
       opUserId: 'string',
       tableGuid: 'string',

@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListResourcePermissionOperationLogResponseBodyPageResultDataAccount extends $dara.Model {
   /**
    * @remarks
-   * The account ID. For a personal account, this is the Dataphin-side userId. For a production account, this is the UserId obtained through the GetProjectProduceUser operation. For a user group, this is the user group ID obtained through the ListUserGroup operation.
+   * The account ID.
+   * - Individual account: the userId in Dataphin.
+   * - Production account: the UserId, which can be obtained by calling the GetProjectProduceUser operation.
+   * - User group: the user group ID, which can be obtained by calling the ListUserGroup operation.
    * 
    * @example
    * 1212131
@@ -16,15 +19,15 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataAccount
    * The account name.
    * 
    * @example
-   * xx
+   * Wu Shiwu
    */
   name?: string;
   /**
    * @remarks
-   * The authorized account type. Valid values:
-   * - PERSONAL: personal account.
-   * - PRODUCE: production account.
-   * - USER_GROUP: user group.
+   * The authorization account type. Valid values:
+   * - PERSONAL: individual account
+   * - PRODUCE: production account
+   * - USER_GROUP: user group
    * 
    * @example
    * PERSONAL
@@ -58,7 +61,7 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataAccount
 export class ListResourcePermissionOperationLogResponseBodyPageResultDataPeriod extends $dara.Model {
   /**
    * @remarks
-   * The expiration time.
+   * The expiration time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1712000000000
@@ -67,11 +70,11 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataPeriod 
   /**
    * @remarks
    * The validity period type. Valid values:
-   * - CUSTOM: custom
-   * - LONG_TERM: long-term validity
-   * - DAYS_30: valid for 30 days
-   * - DAYS_90: valid for 90 days
-   * - DAYS_180: valid for 180 days
+   * - CUSTOM: Custom.
+   * - LONG_TERM: Long-term.
+   * - DAYS_30: 30 days.
+   * - DAYS_90: 90 days.
+   * - DAYS_180: 180 days.
    * 
    * @example
    * CUSTOM
@@ -106,14 +109,14 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataResourc
    * The display name.
    * 
    * @example
-   * xx
+   * SampleDisplayName
    */
   displayName?: string;
   /**
    * @remarks
-   * The environment identifier. Valid values:
-   * - DEV: development.
-   * - PROD: production.
+   * The environment identifier. Valid values: 
+   * - DEV
+   * - PROD
    * 
    * @example
    * DEV
@@ -132,7 +135,7 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataResourc
    * The name.
    * 
    * @example
-   * xx
+   * SampleName
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -168,14 +171,14 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataResourc
    * The display name.
    * 
    * @example
-   * xx
+   * SampleDisplayName
    */
   displayName?: string;
   /**
    * @remarks
-   * The environment identifier. Valid values:
-   * - DEV: development.
-   * - PROD: production.
+   * The environment identifier. Valid values: 
+   * - DEV
+   * - PROD
    * 
    * @example
    * DEV
@@ -194,7 +197,7 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataResourc
    * The name.
    * 
    * @example
-   * xx
+   * SampleName
    */
   name?: string;
   static names(): { [key: string]: string } {
@@ -241,8 +244,8 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataResourc
   /**
    * @remarks
    * The resource environment. Valid values:
-   * - DEV: development.
-   * - PROD: production.
+   * - DEV
+   * - PROD
    * 
    * @example
    * DEV
@@ -250,7 +253,7 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataResourc
   env?: string;
   /**
    * @remarks
-   * The permission resource ID.
+   * The ID of the permission resource.
    * 
    * @example
    * a.tb1
@@ -258,7 +261,7 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataResourc
   id?: string;
   /**
    * @remarks
-   * The permission resource name.
+   * The name of the permission resource.
    * 
    * @example
    * tb1
@@ -272,13 +275,13 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataResourc
   /**
    * @remarks
    * The resource type. Valid values:
-   * - PHYSICAL_TABLE: physical table.
-   * - PHYSICAL_VIEW: physical view.
-   * - LOGICAL_TABLE: fact logical table.
-   * - LOGICAL_VIEW: fact logical view.
-   * - REALTIME_LOGICAL_TABLE: real-time meta table.
-   * - REALTIME_MIRROR_TABLE: real-time meta table.
-   * - DATASOURCE: data source.
+   * - PHYSICAL_TABLE: physical table
+   * - PHYSICAL_VIEW: physical view
+   * - LOGICAL_TABLE: logical fact table
+   * - LOGICAL_VIEW: logical fact view
+   * - REALTIME_LOGICAL_TABLE: real-time metadata table
+   * - REALTIME_MIRROR_TABLE: real-time mirror table
+   * - DATASOURCE: data source
    * 
    * @example
    * PHYSICAL_TABLE
@@ -326,7 +329,7 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataResourc
 export class ListResourcePermissionOperationLogResponseBodyPageResultDataTargetAccount extends $dara.Model {
   /**
    * @remarks
-   * The account ID. For a personal account, this is the Dataphin-side userId. For a production account, this is the UserId obtained through the GetProjectProduceUser operation. For a user group, this is the user group ID obtained through the ListUserGroup operation.
+   * The account ID.
    * 
    * @example
    * 1212131
@@ -337,15 +340,12 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultDataTargetA
    * The account name.
    * 
    * @example
-   * xx
+   * tftrcxzau_rvrjq
    */
   name?: string;
   /**
    * @remarks
-   * The authorized account type. Valid values:
-   * - PERSONAL: personal account.
-   * - PRODUCE: production account.
-   * - USER_GROUP: user group.
+   * The authorized account type.
    * 
    * @example
    * PERSONAL
@@ -384,11 +384,10 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultData extend
   account?: ListResourcePermissionOperationLogResponseBodyPageResultDataAccount;
   /**
    * @remarks
-   * The authorization scope of the table. Valid values:
-   * 
-   * - selectTable: specified table
-   * - projectAllTable: all tables in the project
-   * - bizUnitAllLogicTable: all logical tables in the business unit
+   * The authorization scope for tables. Valid values:
+   * - selectTable: Specified table.
+   * - projectAllTable: All tables in the project.
+   * - bizUnitAllLogicTable: All logical tables in the business unit.
    * 
    * @example
    * selectTable
@@ -404,7 +403,7 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultData extend
   operateId?: number;
   /**
    * @remarks
-   * The operation time.
+   * The operation time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1710012121000
@@ -413,8 +412,8 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultData extend
   /**
    * @remarks
    * The operation type. Valid values:
-   * - APPLY: apply.
-   * - GRANT: grant.
+   * - APPLY: application
+   * - GRANT: authorization
    * 
    * @example
    * APPLY
@@ -430,7 +429,7 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultData extend
    * The reason.
    * 
    * @example
-   * xxTest
+   * xx test
    */
   reason?: string;
   /**
@@ -440,7 +439,7 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultData extend
   resourceInfo?: ListResourcePermissionOperationLogResponseBodyPageResultDataResourceInfo;
   /**
    * @remarks
-   * The authorized object.
+   * The authorization target.
    */
   targetAccount?: ListResourcePermissionOperationLogResponseBodyPageResultDataTargetAccount;
   static names(): { [key: string]: string } {
@@ -495,7 +494,7 @@ export class ListResourcePermissionOperationLogResponseBodyPageResultData extend
 export class ListResourcePermissionOperationLogResponseBodyPageResult extends $dara.Model {
   /**
    * @remarks
-   * The paged records.
+   * The paginated records.
    */
   data?: ListResourcePermissionOperationLogResponseBodyPageResultData[];
   /**
@@ -535,7 +534,7 @@ export class ListResourcePermissionOperationLogResponseBodyPageResult extends $d
 export class ListResourcePermissionOperationLogResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. A value of OK indicates that the request was successful.
+   * The error code. A value of OK indicates that the request is successful.
    * 
    * @example
    * OK
@@ -551,7 +550,7 @@ export class ListResourcePermissionOperationLogResponseBody extends $dara.Model 
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message returned if the request failed.
+   * The error message.
    * 
    * @example
    * successful
@@ -559,7 +558,7 @@ export class ListResourcePermissionOperationLogResponseBody extends $dara.Model 
   message?: string;
   /**
    * @remarks
-   * The paged query result.
+   * The paging query result.
    */
   pageResult?: ListResourcePermissionOperationLogResponseBodyPageResult;
   /**
@@ -572,7 +571,7 @@ export class ListResourcePermissionOperationLogResponseBody extends $dara.Model 
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * true

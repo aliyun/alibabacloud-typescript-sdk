@@ -53,7 +53,7 @@ export class GetKgAuthorizedWorkspacesResponseBodyDataWorkspaceList extends $dar
   description?: string;
   /**
    * @remarks
-   * The time when the graph workspace was created.
+   * The creation time of the graph workspace.
    * 
    * @example
    * 2026-08-25 12:34:56
@@ -61,7 +61,7 @@ export class GetKgAuthorizedWorkspacesResponseBodyDataWorkspaceList extends $dar
   gmtCreate?: string;
   /**
    * @remarks
-   * The latest publish time of the graph workspace. This parameter is empty if the workspace has never been successfully published.
+   * The latest publish time of the graph workspace. This parameter is empty if the workspace has never been successfully published. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2026-08-25 12:34:56
