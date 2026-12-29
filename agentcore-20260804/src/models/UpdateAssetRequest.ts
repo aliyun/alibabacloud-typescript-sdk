@@ -45,7 +45,7 @@ export class UpdateAssetRequestBodyChunkConfigurationPreprocessRules extends $da
 export class UpdateAssetRequestBodyChunkConfiguration extends $dara.Model {
   /**
    * @remarks
-   * Required for the BY_HEADING strategy. The value ranges from 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the text. Overlong sections fall back to paragraph or sentence chunking. Documents without headings fall back to intelligent chunking. This field is ignored for other strategies and is validated by the backend according to the strategy.
+   * Required for BY_HEADING, with a range of 1 to 6. Headings at or above this level are used as boundaries. Deeper headings are retained in the text. Overlong sections fall back to paragraph or sentence splitting. Documents without headings fall back to intelligent splitting. Ignored for other strategies and validated by the backend according to the strategy.
    * 
    * @example
    * 2
@@ -53,7 +53,7 @@ export class UpdateAssetRequestBodyChunkConfiguration extends $dara.Model {
   headingLevel?: number;
   /**
    * @remarks
-   * The maximum chunk size ranges from 1 to 6000 characters. This follows the character length metric of EB and is not the number of tokens. If omitted, the server default value is used.
+   * Ranges from 1 to 6,000 characters. Uses the character length metric of EB, not the token count. If omitted, the server default value is used.
    * 
    * @example
    * 512
@@ -61,7 +61,7 @@ export class UpdateAssetRequestBodyChunkConfiguration extends $dara.Model {
   maxChunkSize?: number;
   /**
    * @remarks
-   * Valid only for the BY_LENGTH strategy. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The total length after overlapping must not exceed the maximum chunk size. This field is ignored for other strategies and is validated by the backend according to the strategy.
+   * Takes effect only for BY_LENGTH. The unit is characters, and the default value is 0. The valid value must be greater than or equal to 0 and less than the valid maxChunkSize. The length after overlapping must not exceed the maximum chunk size. Ignored for other strategies and validated by the backend according to the strategy.
    * 
    * @example
    * 40
@@ -69,12 +69,12 @@ export class UpdateAssetRequestBodyChunkConfiguration extends $dara.Model {
   overlapSize?: number;
   /**
    * @remarks
-   * The text preprocessing rules applied before chunking.
+   * The text preprocessing rules before chunking.
    */
   preprocessRules?: UpdateAssetRequestBodyChunkConfigurationPreprocessRules;
   /**
    * @remarks
-   * Required and non-empty when the strategy is BY_SEPARATOR. The separator is matched as a whole literal string without using regular expressions. This field is ignored for other strategies.
+   * Required and non-empty for BY_SEPARATOR. Matches the literal string as a whole without using regular expressions. Ignored for other strategies.
    * 
    * @example
    * \n\n
@@ -82,7 +82,7 @@ export class UpdateAssetRequestBodyChunkConfiguration extends $dara.Model {
   separator?: string;
   /**
    * @remarks
-   * The saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates chunking by separator. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration in the first phase, only AUTO and BY_SEPARATOR are accepted.
+   * Returns the saved chunking strategy. AUTO indicates automatic chunking, and BY_SEPARATOR indicates delimiter-based chunking. BY_LENGTH and BY_HEADING are returned only for compatibility with historical configurations. When creating or updating a configuration, only AUTO and BY_SEPARATOR are accepted in the first phase.
    * 
    * This parameter is required.
    * 
@@ -137,7 +137,7 @@ export class UpdateAssetRequestBodyMetadata extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The string parsed according to the schema type. If omitted or empty during upload, it indicates that no value is assigned and the field is populated by the schema. In UpdateAsset, if the value is omitted, null, or an empty string, the key is deleted. Unsubmitted keys remain unchanged. For DATETIME, ISO 8601 format with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
+   * The string parsed according to the schema type. If omitted or empty during upload, it indicates no value is assigned and is populated by the schema. In UpdateAsset, if omitted, null, or an empty string, the key is deleted. Unsubmitted keys remain unchanged. For DATETIME, ISO 8601 with time zone, yyyy-MM-dd HH:mm:ss, or yyyy-MM-dd is accepted.
    * 
    * @example
    * engineering
@@ -169,7 +169,7 @@ export class UpdateAssetRequestBodyMetadata extends $dara.Model {
 export class UpdateAssetRequestBody extends $dara.Model {
   /**
    * @remarks
-   * In the first phase, only AUTO and BY_SEPARATOR are supported. The maxChunkSize ranges from 1 to 6000 characters. In the UPLOADING state, only the configuration snapshot is updated and used after the upload is confirmed. In the COMPLETED state, the asset is asynchronously reparsed, chunked, and vectorized according to the new policy. Rebuilt chunks overwrite manual text and start/stop modifications. Retries are not supported in the FAILED state. The PENDING, PROCESSING, DELETING, and DELETED states also return InvalidAssetState. Before asynchronous processing succeeds and conditional publication occurs, old results must still pass validation for current permissions, enabled status, and deletion status. If enabled=false is included in the same request, regular reading is stopped immediately.
+   * In the first phase, only AUTO and BY_SEPARATOR are supported. The maxChunkSize ranges from 1 to 6,000 characters. In the UPLOADING state, only the configuration snapshot is updated and used after the upload is confirmed. In the COMPLETED state, the asset is asynchronously reparsed, chunked, and vectorized according to the new policy. Rebuilding chunks overwrites manual text and start/stop modifications. The FAILED state does not support retries. The PENDING, PROCESSING, DELETING, and DELETED states also return InvalidAssetState. Before asynchronous processing succeeds and conditional publication occurs, old results must still pass validation for current permissions, enabled status, and deletion status. If enabled=false is set in the same request, regular reading is stopped immediately.
    * 
    * @example
    * {"strategy":"AUTO","maxChunkSize":1000}
@@ -177,7 +177,7 @@ export class UpdateAssetRequestBody extends $dara.Model {
   chunkConfiguration?: UpdateAssetRequestBodyChunkConfiguration;
   /**
    * @remarks
-   * Specifies whether the asset is enabled. If set to false, the asset is excluded from regular viewing, retrieval, and downloading.
+   * Specifies whether the asset is enabled. If set to false, the asset is not included in regular viewing, retrieval, and downloading.
    * 
    * @example
    * true
@@ -185,7 +185,7 @@ export class UpdateAssetRequestBody extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * Only fields declared in metadataSchema are allowed. Fields are incrementally merged by key, and unprovided keys are retained. If a value is omitted, null, or an empty string, the key is deleted. An empty array does not modify any keys. Fixed value or system variable fields cannot be overwritten or deleted by customers, and the backend rejects such modifications. Changes that affect retrieval projections are published with a new generation. Before publication, old results are still validated against current permissions, enabled status, and deletion status. When submitted together with chunkConfiguration, new chunks use the merged metadata.
+   * Only fields declared in metadataSchema are allowed. Fields are incrementally merged by key, and unprovided keys are retained. If a value is omitted, null, or an empty string, the key is deleted. An empty array does not modify any keys. Fixed value or system variable fields cannot be overwritten or deleted by customers, and the backend rejects such modifications. Changes that affect retrieval projections are published with the new generation. Before publication, old results are still validated against current permissions, enabled status, and deletion status. If submitted together with chunkConfiguration, the new chunks use the merged metadata.
    * 
    * @example
    * [{"key":"category","value":"manual"}]
@@ -196,24 +196,15 @@ export class UpdateAssetRequestBody extends $dara.Model {
    * The updated display name. The maximum length is 255 characters. The original content is not changed.
    * 
    * @example
-   * Product user guide
+   * Product User Guide
    */
   name?: string;
-  /**
-   * @remarks
-   * Replaces all tags of the current asset. A maximum of 64 tags are allowed. Each tag must be 1 to 128 characters in length. Duplicate tags are deduplicated. If this field is omitted, the existing tags are retained. If an empty array is provided, all tags are cleared. Before new results are published, the original tags are used.
-   * 
-   * @example
-   * ["设备维护"]
-   */
-  tags?: string[];
   static names(): { [key: string]: string } {
     return {
       chunkConfiguration: 'chunkConfiguration',
       enabled: 'enabled',
       metadata: 'metadata',
       name: 'name',
-      tags: 'tags',
     };
   }
 
@@ -223,7 +214,6 @@ export class UpdateAssetRequestBody extends $dara.Model {
       enabled: 'boolean',
       metadata: { 'type': 'array', 'itemType': UpdateAssetRequestBodyMetadata },
       name: 'string',
-      tags: { 'type': 'array', 'itemType': 'string' },
     };
   }
 
@@ -233,9 +223,6 @@ export class UpdateAssetRequestBody extends $dara.Model {
     }
     if(Array.isArray(this.metadata)) {
       $dara.Model.validateArray(this.metadata);
-    }
-    if(Array.isArray(this.tags)) {
-      $dara.Model.validateArray(this.tags);
     }
     super.validate();
   }
@@ -248,7 +235,7 @@ export class UpdateAssetRequestBody extends $dara.Model {
 export class UpdateAssetRequest extends $dara.Model {
   /**
    * @remarks
-   * At least one of the following fields must be provided: name, enabled, metadata, or chunkConfiguration.
+   * At least one of name, enabled, metadata, or chunkConfiguration must be provided.
    * 
    * This parameter is required.
    */

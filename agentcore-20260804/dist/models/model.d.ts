@@ -998,7 +998,6 @@ export { RetryImageCacheResponseBodyData } from './RetryImageCacheResponseBody';
 export { RetryMemoryTaskResponseBodyData } from './RetryMemoryTaskResponseBody';
 export { SearchKnowledgeBaseRequestBodyAudios } from './SearchKnowledgeBaseRequest';
 export { SearchKnowledgeBaseRequestBodyImages } from './SearchKnowledgeBaseRequest';
-export { SearchKnowledgeBaseRequestBodyTags } from './SearchKnowledgeBaseRequest';
 export { SearchKnowledgeBaseRequestBodyVideos } from './SearchKnowledgeBaseRequest';
 export { SearchKnowledgeBaseRequestBody } from './SearchKnowledgeBaseRequest';
 export { SearchKnowledgeBaseResponseBodyDataChunksLocation } from './SearchKnowledgeBaseResponseBody';

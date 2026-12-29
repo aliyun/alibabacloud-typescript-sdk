@@ -10,7 +10,7 @@ export declare class UpdateIdentityProviderResponseBodyDataConfiguration extends
     bindingType?: string;
     /**
      * @remarks
-     * Required for manual entry. It must be non-empty and contain up to 2,048 characters. The existing configuration does not support replacement. It is different from our entity ID queried by the SP.
+     * Required for manual entry. It must be non-empty and up to 2,048 characters in length. The existing configuration does not support replacement. It is different from our Entity ID queried by the SP.
      *
      * @example
      * https://idp.example.com/entity
@@ -18,7 +18,15 @@ export declare class UpdateIdentityProviderResponseBodyDataConfiguration extends
     entityId?: string;
     /**
      * @remarks
-     * Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+     * The actual Just-In-Time (JIT) automatic user creation status for SAML first logon. A value of Enabled indicates that JIT automatic creation is enabled. A value of Disabled indicates shutdown. Query this status by calling GetIdentityProvider. If this field is not returned in the update response, do not assume that JIT is shutdown.
+     *
+     * @example
+     * Enabled
+     */
+    jitProvisionStatus?: string;
+    /**
+     * @remarks
+     * Required for manual entry. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
      *
      * @example
      * https://idp.example.com/sso
@@ -26,7 +34,7 @@ export declare class UpdateIdentityProviderResponseBodyDataConfiguration extends
     loginUrl?: string;
     /**
      * @remarks
-     * The actual switch value, which is Enabled or Disabled. This is not equivalent to the expected loginEnabled value saved in AC.
+     * The actual switch value. Valid values: Enabled and Disabled. This value is not equivalent to the expected loginEnabled value saved in AC.
      *
      * @example
      * Enabled
@@ -70,7 +78,7 @@ export declare class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     clientId?: string;
     /**
      * @remarks
-     * The OIDC Discovery URL.
+     * The OIDC discovery endpoint.
      *
      * @example
      * https://idp.example.com/.well-known/openid-configuration
@@ -78,7 +86,7 @@ export declare class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     discoveryEndpoint?: string;
     /**
      * @remarks
-     * OIDC Issuer
+     * The issuer identifier of the OIDC identity provider. This value must match the iss claim in the ID token.
      *
      * @example
      * https://idp.example.com
@@ -86,7 +94,15 @@ export declare class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     issuer?: string;
     /**
      * @remarks
-     * The JWKS URL.
+     * The saved Just-In-Time (JIT) switch for automatic creation of users upon OIDC first logon. A value of true indicates that the switch is enabled. A value of false indicates that the switch is disabled. Call GetIdentityProvider to query oidcConfiguration.jitProvisionStatus and confirm whether the configuration takes effect.
+     *
+     * @example
+     * true
+     */
+    jitProvisionEnabled?: boolean;
+    /**
+     * @remarks
+     * The JWKS URI.
      *
      * @example
      * https://idp.example.com/jwks
@@ -94,7 +110,7 @@ export declare class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     jwksUri?: string;
     /**
      * @remarks
-     * Specifies whether to enable PKCE.
+     * Specifies whether to enable Proof Key for Code Exchange (PKCE).
      *
      * @example
      * true
@@ -102,7 +118,7 @@ export declare class UpdateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     pkceRequired?: boolean;
     /**
      * @remarks
-     * OIDC Scopes
+     * The list of scopes for the OIDC logon request. The list must include openid. You can add profile and email as needed.
      *
      * @example
      * ["openid","profile","email"]
@@ -154,7 +170,7 @@ export declare class UpdateIdentityProviderResponseBodyDataSaml extends $dara.Mo
     bindingType?: string;
     /**
      * @remarks
-     * Required for manual entry. It must be non-empty and contain up to 2,048 characters. The existing configuration does not support replacement. It is different from our entity ID queried by the SP.
+     * Required for manual entry. It must be non-empty and up to 2,048 characters in length. The existing configuration does not support replacement. It is different from our Entity ID queried by the SP.
      *
      * @example
      * https://idp.example.com/entity
@@ -162,7 +178,15 @@ export declare class UpdateIdentityProviderResponseBodyDataSaml extends $dara.Mo
     entityId?: string;
     /**
      * @remarks
-     * Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
+     * The saved Just-In-Time (JIT) switch for automatic creation of users upon SAML first logon. A value of true indicates that the switch is enabled. A value of false indicates that the switch is disabled. Call GetIdentityProvider to query configuration.jitProvisionStatus and confirm whether the configuration takes effect.
+     *
+     * @example
+     * true
+     */
+    jitProvisionEnabled?: boolean;
+    /**
+     * @remarks
+     * Required for manual entry. It must be an absolute HTTPS URL and must not contain user credentials or fragments.
      *
      * @example
      * https://idp.example.com/sso
@@ -170,7 +194,7 @@ export declare class UpdateIdentityProviderResponseBodyDataSaml extends $dara.Mo
     loginUrl?: string;
     /**
      * @remarks
-     * Required for manual entry. It must be a non-empty array and use PEM X.509 certificate text. The current validity period is verified. Up to two certificates are allowed after deduplication.
+     * Required for manual entry. It must be a non-empty array using PEM X.509 certificate text. The current validity period is verified. Up to two certificates are allowed after deduplication.
      *
      * @example
      * ["-----BEGIN CERTIFICATE-----\\nMIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQEL\\nBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoX\\nDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjAN\\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8\\noGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYN\\nW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbY\\nEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Ok\\nkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0E\\nBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQAB\\nMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUW\\nld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImca\\nWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTq\\nP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjoc\\nJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdV\\njfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5\\n-----END CERTIFICATE-----"]
@@ -198,7 +222,7 @@ export declare class UpdateIdentityProviderResponseBodyDataSyncScope extends $da
     departmentIds?: string[];
     /**
      * @remarks
-     * AllAuthorized: the full authorization scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
+     * AllAuthorized: the full authorization scope, subject to the application directory authorization limits. SelectedDepartments: the selected departments and all their sub-departments. When you explicitly submit syncScope, you must provide a valid mode, which is verified by the backend.
      *
      * @example
      * SelectedDepartments
@@ -218,7 +242,7 @@ export declare class UpdateIdentityProviderResponseBodyDataSyncScope extends $da
 export declare class UpdateIdentityProviderResponseBodyData extends $dara.Model {
     /**
      * @remarks
-     * The actual upstream configuration. The actual SAML configuration is read back on demand only in GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
+     * The actual upstream configuration. The actual SAML configuration is read back on demand only by calling GetIdentityProvider. SCIM queries and preparations return the actual receiving status and URL.
      */
     configuration?: UpdateIdentityProviderResponseBodyDataConfiguration;
     /**
@@ -231,7 +255,7 @@ export declare class UpdateIdentityProviderResponseBodyData extends $dara.Model 
     identityProviderType?: string;
     /**
      * @remarks
-     * Specifies the expected value of the saved logon switch. Disabling logon retains the existing SAML or OIDC configurations and does not disable SCIM. If an asynchronous update fails, this value alone cannot prove that the upstream configuration has taken effect.
+     * The expected value of the currently saved logon switch. Disabling logon retains the existing SAML or OIDC configuration and does not disable SCIM. If an asynchronous update fails, this value alone cannot prove that the upstream configuration has taken effect.
      */
     loginEnabled?: boolean;
     /**
@@ -249,7 +273,7 @@ export declare class UpdateIdentityProviderResponseBodyData extends $dara.Model 
     protocol?: string;
     /**
      * @remarks
-     * The SAML configuration for CustomSSO. Choose either metadataXml or the four manually entered fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Feishu do not accept this field.
+     * The SAML configuration for CustomSSO. Choose either metadataXml or the four manual entry fields: entityId, loginUrl, bindingType, and x509Certificates. If not submitted, the existing configuration is retained. DingTalk and Lark do not accept this field.
      */
     saml?: UpdateIdentityProviderResponseBodyDataSaml;
     /**
@@ -262,17 +286,17 @@ export declare class UpdateIdentityProviderResponseBodyData extends $dara.Model 
     status?: string;
     /**
      * @remarks
-     * Specifies the expected value of the address book synchronization switch. WeCom requires an address book callback to receive incremental events. Do not set this parameter to true during CustomSSO initialization. You can only update this value later by calling UpdateIdentityProviderSCIM, and you must determine the result based on operationStatus.
+     * The expected value of the address book synchronization switch. To receive incremental events in WeCom, you must also configure an address book callback. Do not pass true when initializing CustomSSO. You can only update this value later by calling UpdateIdentityProviderSCIM, and determine the result based on operationStatus.
      */
     syncEnabled?: boolean;
     /**
      * @remarks
-     * The saved synchronization scope for DingTalk or Lark. WeCom does not support synchronization for specified departments.
+     * The saved synchronization scope for DingTalk or Lark. WeCom does not support department-specific synchronization. The default value for valid historical configurations is AllAuthorized. This field may not be returned for corrupted historical configurations.
      */
     syncScope?: UpdateIdentityProviderResponseBodyDataSyncScope;
     /**
      * @remarks
-     * Required. The ID of the destination workspace. The region of the request must be the same as the region of the destination workspace.
+     * Required. The identifier of the target workspace. The request region must be the same as the region of the target workspace.
      *
      * @example
      * ws-example
@@ -292,7 +316,7 @@ export declare class UpdateIdentityProviderResponseBodyData extends $dara.Model 
 export declare class UpdateIdentityProviderResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business result code. If the request fails, evaluate this code along with the HTTP status code and the message.
+     * The business result code. If the request fails, use this code in combination with the HTTP status code and the message to handle the error.
      *
      * @example
      * SUCCESS
@@ -305,7 +329,7 @@ export declare class UpdateIdentityProviderResponseBody extends $dara.Model {
     data?: UpdateIdentityProviderResponseBodyData;
     /**
      * @remarks
-     * The processing status of this request, which is not equivalent to the final result of the background task.
+     * The processing status of the current request. This does not indicate the final result of the background task.
      *
      * @example
      * 200
@@ -313,7 +337,7 @@ export declare class UpdateIdentityProviderResponseBody extends $dara.Model {
     httpStatusCode?: number;
     /**
      * @remarks
-     * The request acceptance or fault message. For asynchronous tasks, check the task result by calling the corresponding query operation.
+     * The request acceptance or fault message. For asynchronous tasks, verify the task result by calling the corresponding query operation.
      *
      * @example
      * success
@@ -321,7 +345,7 @@ export declare class UpdateIdentityProviderResponseBody extends $dara.Model {
     message?: string;
     /**
      * @remarks
-     * The request ID. Retain this ID for troubleshooting if the request fails.
+     * The request ID. Retain this ID to correlate the current call and troubleshoot failures.
      *
      * @example
      * request-example
@@ -329,7 +353,7 @@ export declare class UpdateIdentityProviderResponseBody extends $dara.Model {
     requestId?: string;
     /**
      * @remarks
-     * Indicates whether the request was successful. A value of true indicates that the request was processed successfully. For asynchronous write operations, you must still query the task result.
+     * Indicates whether the current request is successful. A value of true indicates that the request is processed successfully. For asynchronous write operations, you must still query the task result.
      */
     success?: boolean;
     static names(): {

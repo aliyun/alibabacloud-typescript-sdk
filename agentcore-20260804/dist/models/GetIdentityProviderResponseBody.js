@@ -31,6 +31,7 @@ class GetIdentityProviderResponseBodyDataConfiguration extends $dara.Model {
         return {
             bindingType: 'bindingType',
             entityId: 'entityId',
+            jitProvisionStatus: 'jitProvisionStatus',
             loginUrl: 'loginUrl',
             ssoStatus: 'ssoStatus',
         };
@@ -39,6 +40,7 @@ class GetIdentityProviderResponseBodyDataConfiguration extends $dara.Model {
         return {
             bindingType: 'string',
             entityId: 'string',
+            jitProvisionStatus: 'string',
             loginUrl: 'string',
             ssoStatus: 'string',
         };
@@ -94,6 +96,7 @@ class GetIdentityProviderResponseBodyDataOidc extends $dara.Model {
             clientId: 'clientId',
             discoveryEndpoint: 'discoveryEndpoint',
             issuer: 'issuer',
+            jitProvisionEnabled: 'jitProvisionEnabled',
             jwksUri: 'jwksUri',
             pkceRequired: 'pkceRequired',
             scopes: 'scopes',
@@ -109,6 +112,7 @@ class GetIdentityProviderResponseBodyDataOidc extends $dara.Model {
             clientId: 'string',
             discoveryEndpoint: 'string',
             issuer: 'string',
+            jitProvisionEnabled: 'boolean',
             jwksUri: 'string',
             pkceRequired: 'boolean',
             scopes: { 'type': 'array', 'itemType': 'string' },
@@ -138,6 +142,7 @@ class GetIdentityProviderResponseBodyDataOidcConfiguration extends $dara.Model {
             hasClientPrivateKey: 'hasClientPrivateKey',
             hasClientSecret: 'hasClientSecret',
             issuer: 'issuer',
+            jitProvisionStatus: 'jitProvisionStatus',
             jwksUri: 'jwksUri',
             pkceRequired: 'pkceRequired',
             scopes: 'scopes',
@@ -156,6 +161,7 @@ class GetIdentityProviderResponseBodyDataOidcConfiguration extends $dara.Model {
             hasClientPrivateKey: 'boolean',
             hasClientSecret: 'boolean',
             issuer: 'string',
+            jitProvisionStatus: 'string',
             jwksUri: 'string',
             pkceRequired: 'boolean',
             scopes: { 'type': 'array', 'itemType': 'string' },
@@ -181,6 +187,7 @@ class GetIdentityProviderResponseBodyDataSaml extends $dara.Model {
         return {
             bindingType: 'bindingType',
             entityId: 'entityId',
+            jitProvisionEnabled: 'jitProvisionEnabled',
             loginUrl: 'loginUrl',
             x509Certificates: 'x509Certificates',
         };
@@ -189,6 +196,7 @@ class GetIdentityProviderResponseBodyDataSaml extends $dara.Model {
         return {
             bindingType: 'string',
             entityId: 'string',
+            jitProvisionEnabled: 'boolean',
             loginUrl: 'string',
             x509Certificates: { 'type': 'array', 'itemType': 'string' },
         };

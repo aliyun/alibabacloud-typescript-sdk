@@ -29,7 +29,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Mod
   figure?: number;
   /**
    * @remarks
-   * The location type, where page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
+   * The type of location. page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
    * 
    * @example
    * page
@@ -131,7 +131,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Mod
 export class SearchKnowledgeBaseResponseBodyDataChunksScores extends $dara.Model {
   /**
    * @remarks
-   * The normalized score of the fusion stage. This score is not returned if the stage is not involved.
+   * The normalized score of the fusion stage. This score is not returned if the stage is not used.
    * 
    * @example
    * 0.85
@@ -139,7 +139,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksScores extends $dara.Model
   fusion?: number;
   /**
    * @remarks
-   * The normalized score of the keyword channel. This score is not returned if the channel is not involved.
+   * The normalized score of the keyword channel. This score is not returned if the channel is not used.
    * 
    * @example
    * 0.8
@@ -147,7 +147,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksScores extends $dara.Model
   keyword?: number;
   /**
    * @remarks
-   * The normalized score of the reranking stage. This score is not returned if the stage is not involved.
+   * The normalized score of the reranking stage. This score is not returned if the stage is not used.
    * 
    * @example
    * 0.92
@@ -155,7 +155,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksScores extends $dara.Model
   rerank?: number;
   /**
    * @remarks
-   * The normalized score of the vector channel. This field is not returned if the vector stage is not involved.
+   * The normalized score for the vector channel. This field is not returned if the vector channel is not involved.
    * 
    * @example
    * 0.9
@@ -225,7 +225,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   chunkSeq?: number;
   /**
    * @remarks
-   * The opaque token passed back as-is during updates. It is validated against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start-stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.
+   * The opaque token passed back as-is during updates. It is verified against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start/stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.
    * 
    * @example
    * ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
@@ -241,7 +241,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   chunkType?: string;
   /**
    * @remarks
-   * The chunk content that has passed the permission, enablement status, and published version validations.
+   * The chunk content that has passed the permission, enablement status, and published version verification.
    * 
    * @example
    * Welcome to the product
@@ -249,7 +249,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The source of the text. Valid values: OCR for recognized text, CAPTION for image captions, OCR_AND_CAPTION for a combination of both, ASR for transcribed text, SUBTITLE for subtitles, MIXED for multiple sources, and NONE for no text.
+   * The source of the text. OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.
    * 
    * @example
    * OCR
@@ -273,7 +273,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   expiresAt?: string;
   /**
    * @remarks
-   * The file name that matches the published original file, which is not affected by changes to the asset display name.
+   * The file name consistent with the published original file, which is not affected by changes to the asset display name.
    * 
    * @example
    * guide.pdf
@@ -286,7 +286,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   location?: SearchKnowledgeBaseResponseBodyDataChunksLocation;
   /**
    * @remarks
-   * The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission on the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.
+   * The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.
    * 
    * @example
    * mt-example
@@ -294,7 +294,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   mediaToken?: string;
   /**
    * @remarks
-   * The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to the expiresAt field. Do not persist or log this URL.
+   * The signed media URL returned directly in URL mode. It is valid for 15 minutes, subject to expiresAt. Do not persist or log this URL.
    * 
    * @example
    * https://example.com/media/clip.mp4
@@ -396,7 +396,7 @@ export class SearchKnowledgeBaseResponseBodyData extends $dara.Model {
   chunks?: SearchKnowledgeBaseResponseBodyDataChunks[];
   /**
    * @remarks
-   * The actual final ranking stage, which can be keyword, vector, rrf, weighted, or rerank. This does not replace the score details.
+   * The actual final ranking stage, such as keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.
    * 
    * @example
    * rrf

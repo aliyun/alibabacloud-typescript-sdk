@@ -75,6 +75,7 @@ class UpdateIdentityProviderRequestBodyOidc extends $dara.Model {
             clientSecret: 'clientSecret',
             discoveryEndpoint: 'discoveryEndpoint',
             issuer: 'issuer',
+            jitProvisionEnabled: 'jitProvisionEnabled',
             jwksUri: 'jwksUri',
             pkceRequired: 'pkceRequired',
             scopes: 'scopes',
@@ -92,6 +93,7 @@ class UpdateIdentityProviderRequestBodyOidc extends $dara.Model {
             clientSecret: 'string',
             discoveryEndpoint: 'string',
             issuer: 'string',
+            jitProvisionEnabled: 'boolean',
             jwksUri: 'string',
             pkceRequired: 'boolean',
             scopes: { 'type': 'array', 'itemType': 'string' },
@@ -116,6 +118,7 @@ class UpdateIdentityProviderRequestBodySaml extends $dara.Model {
         return {
             bindingType: 'bindingType',
             entityId: 'entityId',
+            jitProvisionEnabled: 'jitProvisionEnabled',
             loginUrl: 'loginUrl',
             metadataXml: 'metadataXml',
             x509Certificates: 'x509Certificates',
@@ -125,6 +128,7 @@ class UpdateIdentityProviderRequestBodySaml extends $dara.Model {
         return {
             bindingType: 'string',
             entityId: 'string',
+            jitProvisionEnabled: 'boolean',
             loginUrl: 'string',
             metadataXml: 'string',
             x509Certificates: { 'type': 'array', 'itemType': 'string' },

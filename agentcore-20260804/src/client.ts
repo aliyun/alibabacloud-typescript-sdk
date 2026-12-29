@@ -349,7 +349,7 @@ export default class Client extends OpenApi {
    * 申请知识库资产上传地址
    * 
    * @remarks
-   * 登记资产上传会话，返回 assetId、uploadId 和实际状态；仅有效的 UPLOADING 会话返回限定其 original 对象的限时 PUT 地址。使用 PUT 上传文件二进制，不使用 JSON 或 multipart 包装，本期文件大小为 1 字节至 50 MiB。clientToken 可选；提供时，省略 assetId 将依据租户、工作空间、知识库和 clientToken 稳定派生资产 ID，便于首次响应丢失后的定位。同时省略 assetId 和 clientToken 时，每次请求创建新资产。未提供 clientToken 时按新的上传意图处理，不保证跨请求重试幂等。覆盖已有资产必须设置 overwrite=true；该参数仅授权覆盖，不强制重新导入。提供 clientToken 时，仅对该资产最近一次 Begin 保存的 token 幂等；后续 Begin（包括省略 clientToken 的请求）会替换最近请求标识。命中且规范化请求相同则复用上传会话，参数不同返回 409，包括 sourceETag 不同；token 不命中则按新的上传意图校验和受理，即使该 token 曾用于更早的上传。来源版本去重独立于 clientToken：指定稳定 assetId、overwrite=true 且提供 sourceETag 时，若来源身份及版本、导入参数和有效处理配置均未变化，即使未提供 clientToken，也可复用当前 uploadId 和加工代次；显式提供且命中最近 token 时仍要求完整规范化请求相同。复用有效 UPLOADING 会话时刷新同一对象路径的签名；复用 PENDING、PROCESSING 或 COMPLETED 会话时返回实际状态且不返回上传地址，PENDING 按相同 taskKey 补交调度，来源版本相同不表示处理完成。客户端 token 幂等命中后的失败状态只返回当前状态；新的上传意图遇到 FAILED、上传意图过期或来源、导入参数、有效处理配置变化时创建新的 uploadId、内部对象路径及加工代次。未提供 sourceETag 时不启用来源版本去重，可使用不同 clientToken 或不提供 clientToken，按新的上传意图重新导入；覆盖已有资产仍须 overwrite=true。新结果发布前仍使用旧发布版本。每个会话的原件对象仍必须禁止覆盖，签名头通过 headers 返回。完成 PUT 上传后，使用返回的 assetId 和 uploadId 调用 CompleteAssetUpload。携带 sourceETag 的 Begin 命中当前上传目标时，PENDING 会按相同 taskKey 补交调度，返回 PENDING、PROCESSING 或 COMPLETED 后无需再次上传或确认；显式提供相同 clientToken 且未传 sourceETag 的 PENDING 重放仍须重试 CompleteAssetUpload，以恢复受理结果未知的调度。
+   * 创建或复用资产上传会话。收到 uploadUrl 后，携带返回的 headers，用 PUT 直接上传非空文件的二进制内容，再使用 assetId 和 uploadId 调用 CompleteAssetUpload。普通平台库的文档原件上限为 150 MiB（157286400 字节），含图片的文档按文档计。独立图片、音频和视频原件上限均为 1 GiB（1073741824 字节）。覆盖已有资产须设置 overwrite=true。新结果发布前，原有结果仍可检索。
    * 
    * @param tmpReq - BeginAssetUploadRequest
    * @param headers - map
@@ -397,7 +397,7 @@ export default class Client extends OpenApi {
    * 申请知识库资产上传地址
    * 
    * @remarks
-   * 登记资产上传会话，返回 assetId、uploadId 和实际状态；仅有效的 UPLOADING 会话返回限定其 original 对象的限时 PUT 地址。使用 PUT 上传文件二进制，不使用 JSON 或 multipart 包装，本期文件大小为 1 字节至 50 MiB。clientToken 可选；提供时，省略 assetId 将依据租户、工作空间、知识库和 clientToken 稳定派生资产 ID，便于首次响应丢失后的定位。同时省略 assetId 和 clientToken 时，每次请求创建新资产。未提供 clientToken 时按新的上传意图处理，不保证跨请求重试幂等。覆盖已有资产必须设置 overwrite=true；该参数仅授权覆盖，不强制重新导入。提供 clientToken 时，仅对该资产最近一次 Begin 保存的 token 幂等；后续 Begin（包括省略 clientToken 的请求）会替换最近请求标识。命中且规范化请求相同则复用上传会话，参数不同返回 409，包括 sourceETag 不同；token 不命中则按新的上传意图校验和受理，即使该 token 曾用于更早的上传。来源版本去重独立于 clientToken：指定稳定 assetId、overwrite=true 且提供 sourceETag 时，若来源身份及版本、导入参数和有效处理配置均未变化，即使未提供 clientToken，也可复用当前 uploadId 和加工代次；显式提供且命中最近 token 时仍要求完整规范化请求相同。复用有效 UPLOADING 会话时刷新同一对象路径的签名；复用 PENDING、PROCESSING 或 COMPLETED 会话时返回实际状态且不返回上传地址，PENDING 按相同 taskKey 补交调度，来源版本相同不表示处理完成。客户端 token 幂等命中后的失败状态只返回当前状态；新的上传意图遇到 FAILED、上传意图过期或来源、导入参数、有效处理配置变化时创建新的 uploadId、内部对象路径及加工代次。未提供 sourceETag 时不启用来源版本去重，可使用不同 clientToken 或不提供 clientToken，按新的上传意图重新导入；覆盖已有资产仍须 overwrite=true。新结果发布前仍使用旧发布版本。每个会话的原件对象仍必须禁止覆盖，签名头通过 headers 返回。完成 PUT 上传后，使用返回的 assetId 和 uploadId 调用 CompleteAssetUpload。携带 sourceETag 的 Begin 命中当前上传目标时，PENDING 会按相同 taskKey 补交调度，返回 PENDING、PROCESSING 或 COMPLETED 后无需再次上传或确认；显式提供相同 clientToken 且未传 sourceETag 的 PENDING 重放仍须重试 CompleteAssetUpload，以恢复受理结果未知的调度。
+   * 创建或复用资产上传会话。收到 uploadUrl 后，携带返回的 headers，用 PUT 直接上传非空文件的二进制内容，再使用 assetId 和 uploadId 调用 CompleteAssetUpload。普通平台库的文档原件上限为 150 MiB（157286400 字节），含图片的文档按文档计。独立图片、音频和视频原件上限均为 1 GiB（1073741824 字节）。覆盖已有资产须设置 overwrite=true。新结果发布前，原有结果仍可检索。
    * 
    * @param request - BeginAssetUploadRequest
    * @returns BeginAssetUploadResponse
@@ -523,10 +523,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership. It requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch. The server then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. The system uses the metadata and chunking configuration saved during acceptance to enter the pending state through a compare-and-swap (CAS) operation. This operation includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status. It does not increment the generation or create a new task. If the scheduling acceptance result is unknown, the system resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict. It must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.
+   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership. The uploadId must match the current upload session, and the upload_epoch must equal the current next_epoch. The server then performs a HEAD operation on the bound original object to verify its existence, actual size between 1 byte and 50 MiB, and content type. The system uses the metadata and chunking configuration saved during acceptance to enter the pending state through a compare-and-swap (CAS) operation. This operation includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status. It does not increment the generation or create a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. If a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict. It does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.
    * 
    * @remarks
-   * After a PUT upload succeeds, use the assetId and uploadId returned by BeginAssetUpload to confirm the upload. The system verifies the file size and content type, and then processes the file asynchronously. The maximum size for document originals in a standard platform library is 150 MiB (157,286,400 bytes). Documents with images are counted as documents. The maximum size for standalone image, audio, and video originals is 1 GiB (1,073,741,824 bytes). Repeatedly confirming the current session returns the existing status and does not trigger duplicate processing. After a session is replaced, confirming with the original uploadId returns a status conflict. If processing fails, upload the file again.
+   * After a successful PUT upload, use the assetId and uploadId returned by BeginAssetUpload to confirm the upload. The system verifies the file size and content type, and then processes the file asynchronously. For standard platform libraries, the maximum size of a document original is 150 MiB (157,286,400 bytes), and documents containing images are counted as documents. The maximum size of a standalone image, audio, or video original is 1 GiB (1,073,741,824 bytes). Repeatedly confirming the current session returns the existing status without duplicate processing. If the session is replaced, confirming with the original uploadId returns a status conflict. Re-upload the file if processing fails.
    * 
    * @param tmpReq - CompleteAssetUploadRequest
    * @param headers - map
@@ -565,10 +565,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership. It requires the uploadId to match the current upload session and the upload_epoch to equal the current next_epoch. The server then performs a HEAD operation on the bound original object to verify its existence, actual size of 1 byte to 50 MiB, and content type. The system uses the metadata and chunking configuration saved during acceptance to enter the pending state through a compare-and-swap (CAS) operation. This operation includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that is still the current target returns the existing status. It does not increment the generation or create a new task. If the scheduling acceptance result is unknown, the system resubmits the task by using the same taskKey. When a subsequent overwrite upload, edit, or rebuild replaces the target, a late Complete request returns a status conflict. It must not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.
+   * Confirms a specified upload session by using the workspaceId, knowledgeBaseId, and assetId in the path and the uploadId in the request body. The server verifies tenant and resource ownership. The uploadId must match the current upload session, and the upload_epoch must equal the current next_epoch. The server then performs a HEAD operation on the bound original object to verify its existence, actual size between 1 byte and 50 MiB, and content type. The system uses the metadata and chunking configuration saved during acceptance to enter the pending state through a compare-and-swap (CAS) operation. This operation includes the upload identity, target generation, UPLOADING status, and deletion marker. Repeatedly confirming the same accepted upload that remains the current target returns the existing status. It does not increment the generation or create a new task. If the scheduling acceptance result is unknown, the system resubmits the request by using the same taskKey. If a subsequent overwrite upload, edit, or rebuild replaces the target, a delayed Complete request returns a status conflict. It does not overwrite the new task or resurrect deleted assets. Non-retryable processing failures remain in the FAILED state and are not requeued by the Complete request.
    * 
    * @remarks
-   * After a PUT upload succeeds, use the assetId and uploadId returned by BeginAssetUpload to confirm the upload. The system verifies the file size and content type, and then processes the file asynchronously. The maximum size for document originals in a standard platform library is 150 MiB (157,286,400 bytes). Documents with images are counted as documents. The maximum size for standalone image, audio, and video originals is 1 GiB (1,073,741,824 bytes). Repeatedly confirming the current session returns the existing status and does not trigger duplicate processing. After a session is replaced, confirming with the original uploadId returns a status conflict. If processing fails, upload the file again.
+   * After a successful PUT upload, use the assetId and uploadId returned by BeginAssetUpload to confirm the upload. The system verifies the file size and content type, and then processes the file asynchronously. For standard platform libraries, the maximum size of a document original is 150 MiB (157,286,400 bytes), and documents containing images are counted as documents. The maximum size of a standalone image, audio, or video original is 1 GiB (1,073,741,824 bytes). Repeatedly confirming the current session returns the existing status without duplicate processing. If the session is replaced, confirming with the original uploadId returns a status conflict. Re-upload the file if processing fails.
    * 
    * @param request - CompleteAssetUploadRequest
    * @returns CompleteAssetUploadResponse
@@ -1985,10 +1985,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenant ID and workspace ID. The creation process is asynchronous and the response returns the resource status. Query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+   * Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenantId and workspaceId. The creation is an asynchronous process, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
    * 
    * @remarks
-   * Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use independent media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+   * Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use standalone media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
    * 
    * @param tmpReq - CreateKnowledgeBaseRequest
    * @param headers - map
@@ -2033,10 +2033,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenant ID and workspace ID. The creation process is asynchronous and the response returns the resource status. Query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+   * Creates a knowledge base in a specified workspace of the current tenant and persistently binds the trusted tenantId and workspaceId. The creation is an asynchronous process, and the response returns the resource status. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
    * 
    * @remarks
-   * Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use independent media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
+   * Creates a knowledge base in a specified workspace. By default, only the document body is parsed. To extract document illustrations or use standalone media, set multimodal.enabled to true. The creation is an asynchronous operation. You can query the status and lastError by calling GetKnowledgeBase or ListKnowledgeBases.
    * 
    * @param request - CreateKnowledgeBaseRequest
    * @returns CreateKnowledgeBaseResponse
@@ -3560,19 +3560,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disconnects the identity source integration for a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.
+   * Disconnects the identity provider integration for a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding API operations.
    * 
    * @remarks
-   * Disconnects a workspace from an enterprise identity source. Use this operation to end identity federation or clear the current attachment before connecting to another identity source.
-   * Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For `CustomSSO`, this also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.
+   * Disconnects the workspace from the enterprise identity provider to end identity federation or clear the current attachment before you attach another identity provider.
+   * Disconnecting clears the AgentCore users and associated configurations imported from the identity provider. For `CustomSSO`, this also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.
    * ### Preparations before disconnecting
-   * First, remove the reference relationships between the related users and collaboration teams. If any teams still reference these users, the operation rejects the disconnection request.
-   * If you only want to temporarily disable a specific capability, you can retain the identity source binding. You can disable logon by using [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) or disable SCIM synchronization by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
+   * Remove the reference relationships between the related users and collaboration teams. If any team still references these users, the operation rejects the disconnection request.
+   * If you only want to temporarily disable a capability, you can retain the identity provider binding: disable logon by using [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), or disable SCIM synchronization by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
    * ### Verify the disconnection result
-   * The disconnection is executed in the background. After the request is accepted, the system returns `DISCONNECTING`. You can query the progress by using [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider):
+   * The disconnection is executed in the background. After the request is accepted, `DISCONNECTING` is returned. You can query the progress by using [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider):
    * - If the query returns `IdentityProviderNotFound`, the binding is removed and the disconnection is complete.
-   * - If the query returns `DISCONNECT_FAILED`, the cleanup failed. Some resources may have already been cleared. You can initiate the disconnection again.
-   * You can bind a new identity source to the workspace only after the disconnection is complete.
+   * - If `DISCONNECT_FAILED` is returned, the cleanup failed. Some resources may have been cleared. You can initiate the disconnection again.
+   * You can bind a new identity provider to the workspace only after the disconnection is complete.
    * 
    * @param request - DeleteIdentityProviderRequest
    * @param headers - map
@@ -3605,19 +3605,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disconnects the identity source integration for a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding operations.
+   * Disconnects the identity provider integration for a workspace. For CustomSSO, this operation clears the shared user pool and related SAML and SCIM resources. To disable only logon or synchronization, use the corresponding API operations.
    * 
    * @remarks
-   * Disconnects a workspace from an enterprise identity source. Use this operation to end identity federation or clear the current attachment before connecting to another identity source.
-   * Disconnecting removes the AgentCore users and associated configurations imported from the identity source. For `CustomSSO`, this also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.
+   * Disconnects the workspace from the enterprise identity provider to end identity federation or clear the current attachment before you attach another identity provider.
+   * Disconnecting clears the AgentCore users and associated configurations imported from the identity provider. For `CustomSSO`, this also clears the shared user pool and SAML and SCIM access resources. Applications created by users in the enterprise identity system must still be managed on the enterprise side.
    * ### Preparations before disconnecting
-   * First, remove the reference relationships between the related users and collaboration teams. If any teams still reference these users, the operation rejects the disconnection request.
-   * If you only want to temporarily disable a specific capability, you can retain the identity source binding. You can disable logon by using [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider) or disable SCIM synchronization by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
+   * Remove the reference relationships between the related users and collaboration teams. If any team still references these users, the operation rejects the disconnection request.
+   * If you only want to temporarily disable a capability, you can retain the identity provider binding: disable logon by using [UpdateIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProvider), or disable SCIM synchronization by using [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM).
    * ### Verify the disconnection result
-   * The disconnection is executed in the background. After the request is accepted, the system returns `DISCONNECTING`. You can query the progress by using [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider):
+   * The disconnection is executed in the background. After the request is accepted, `DISCONNECTING` is returned. You can query the progress by using [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider):
    * - If the query returns `IdentityProviderNotFound`, the binding is removed and the disconnection is complete.
-   * - If the query returns `DISCONNECT_FAILED`, the cleanup failed. Some resources may have already been cleared. You can initiate the disconnection again.
-   * You can bind a new identity source to the workspace only after the disconnection is complete.
+   * - If `DISCONNECT_FAILED` is returned, the cleanup failed. Some resources may have been cleared. You can initiate the disconnection again.
+   * You can bind a new identity provider to the workspace only after the disconnection is complete.
    * 
    * @param request - DeleteIdentityProviderRequest
    * @returns DeleteIdentityProviderResponse
@@ -5646,10 +5646,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the asset management properties and current processing status. After uploading, rebuilding, or editing chunk content, you can poll the status parameter of this API until it returns COMPLETED or FAILED. For the cause of failure, refer to lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept the clientToken parameter and does not return receipts for chunk updates or historical modifications. If a deletion request is accepted, querying the asset returns a resource not found error.
+   * Queries the asset management properties and current processing status. You can poll the status until it reaches COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable field indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. If a deletion request is accepted, a resource not found error is returned.
    * 
    * @remarks
-   * Queries asset information and processing status. After uploading, re-chunking, or editing content, you can poll the status parameter until it reaches COMPLETED or FAILED. For the cause of failure, refer to lastError. To check whether the published result is available, refer to publishedResultAvailable. After a deletion request is accepted, the asset can no longer be queried.
+   * Queries the asset information and processing status. After uploading, re-chunking, or editing the content, you can poll the status until it reaches COMPLETED or FAILED. For failure causes, see lastError. To check whether the published result is available, see publishedResultAvailable. After a deletion request is accepted, the asset can no longer be queried.
    * 
    * @param request - GetAssetRequest
    * @param headers - map
@@ -5676,10 +5676,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the asset management properties and current processing status. After uploading, rebuilding, or editing chunk content, you can poll the status parameter of this API until it returns COMPLETED or FAILED. For the cause of failure, refer to lastError. The publishedResultAvailable parameter indicates whether the published result is still available. This API does not accept the clientToken parameter and does not return receipts for chunk updates or historical modifications. If a deletion request is accepted, querying the asset returns a resource not found error.
+   * Queries the asset management properties and current processing status. You can poll the status until it reaches COMPLETED or FAILED after uploading, rebuilding, or editing chunk content. For failure causes, see lastError. The publishedResultAvailable field indicates whether the published result is still available. This operation does not accept a clientToken and does not return receipts for chunk updates or historical modifications. If a deletion request is accepted, a resource not found error is returned.
    * 
    * @remarks
-   * Queries asset information and processing status. After uploading, re-chunking, or editing content, you can poll the status parameter until it reaches COMPLETED or FAILED. For the cause of failure, refer to lastError. To check whether the published result is available, refer to publishedResultAvailable. After a deletion request is accepted, the asset can no longer be queried.
+   * Queries the asset information and processing status. After uploading, re-chunking, or editing the content, you can poll the status until it reaches COMPLETED or FAILED. For failure causes, see lastError. To check whether the published result is available, see publishedResultAvailable. After a deletion request is accepted, the asset can no longer be queried.
    * 
    * @param request - GetAssetRequest
    * @returns GetAssetResponse
@@ -6173,19 +6173,19 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Queries the enterprise identity providers bound to a workspace. You can use this operation to view the access configuration, logon and user synchronization switches, and configuration processing progress.
-   * For a custom identity provider (`CustomSSO`), this operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.
-   * ### Understand the query results
-   * | Information | Purpose |
+   * For custom identity providers (`CustomSSO`), this API operation also reads the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.
+   * ### How to interpret the query results
+   * | Field | Purpose |
    * | --- | --- |
-   * | `identityProviderType` | The currently connected identity provider: DingTalk, Lark, or a custom identity provider. |
+   * | `identityProviderType` | Indicates whether DingTalk, Lark, or a custom identity provider is currently integrated. |
    * | `loginEnabled` | Indicates whether enterprise account logon is enabled. |
-   * | `saml` | The saved SAML configuration of the enterprise identity system, which is used to backfill when you edit the configuration. |
-   * | `configuration` | The actual SAML configuration read from the identity service, which is used to verify whether the logon configuration has taken effect. |
+   * | `saml` | The saved SAML configuration of the enterprise identity system, used for backfilling when editing the configuration. |
+   * | `configuration` | The actual SAML configuration read from the identity service, used to verify whether the logon configuration has taken effect. |
    * | `status` | The processing progress of the identity provider attachment or logon configuration. |
-   * When `CustomSSO` returns `WAITING_CONFIGURATION`, the user pool is ready and the SAML logon configuration is pending. You can call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information of AgentCore and continue configuring enterprise single sign-on.
-   * After you save the logon configuration, you can query `status` to track the processing progress. `READY` indicates that the configuration is processed. To check whether logon is enabled, you must also verify `loginEnabled` and `configuration`.
-   * ### Query the user synchronization status
-   * SAML logon and SCIM user synchronization are configured separately. SCIM is used to provision users from the enterprise identity system to the user pool in advance. You can query the receiver configuration and synchronization task results by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM).
+   * When `CustomSSO` returns `WAITING_CONFIGURATION`, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information of AgentCore and continue configuring enterprise single sign-on.
+   * After saving the logon configuration, you can query `status` to track the processing progress. `READY` indicates that the configuration processing is complete. To check whether logon is enabled, you also need to verify `loginEnabled` and `configuration`.
+   * ### Query user synchronization status
+   * SAML logon and SCIM user synchronization are configured separately. SCIM is used to pre-provision users from the enterprise identity system to the user pool. You can call [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM) to query the receiver configuration and synchronization task results.
    * 
    * @param request - GetIdentityProviderRequest
    * @param headers - map
@@ -6216,19 +6216,19 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * Queries the enterprise identity providers bound to a workspace. You can use this operation to view the access configuration, logon and user synchronization switches, and configuration processing progress.
-   * For a custom identity provider (`CustomSSO`), this operation also retrieves the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.
-   * ### Understand the query results
-   * | Information | Purpose |
+   * For custom identity providers (`CustomSSO`), this API operation also reads the saved SAML logon configuration for viewing or modifying enterprise single sign-on (SSO) settings.
+   * ### How to interpret the query results
+   * | Field | Purpose |
    * | --- | --- |
-   * | `identityProviderType` | The currently connected identity provider: DingTalk, Lark, or a custom identity provider. |
+   * | `identityProviderType` | Indicates whether DingTalk, Lark, or a custom identity provider is currently integrated. |
    * | `loginEnabled` | Indicates whether enterprise account logon is enabled. |
-   * | `saml` | The saved SAML configuration of the enterprise identity system, which is used to backfill when you edit the configuration. |
-   * | `configuration` | The actual SAML configuration read from the identity service, which is used to verify whether the logon configuration has taken effect. |
+   * | `saml` | The saved SAML configuration of the enterprise identity system, used for backfilling when editing the configuration. |
+   * | `configuration` | The actual SAML configuration read from the identity service, used to verify whether the logon configuration has taken effect. |
    * | `status` | The processing progress of the identity provider attachment or logon configuration. |
-   * When `CustomSSO` returns `WAITING_CONFIGURATION`, the user pool is ready and the SAML logon configuration is pending. You can call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information of AgentCore and continue configuring enterprise single sign-on.
-   * After you save the logon configuration, you can query `status` to track the processing progress. `READY` indicates that the configuration is processed. To check whether logon is enabled, you must also verify `loginEnabled` and `configuration`.
-   * ### Query the user synchronization status
-   * SAML logon and SCIM user synchronization are configured separately. SCIM is used to provision users from the enterprise identity system to the user pool in advance. You can query the receiver configuration and synchronization task results by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM).
+   * When `CustomSSO` returns `WAITING_CONFIGURATION`, it indicates that the user pool is ready and the SAML logon configuration is pending. In this case, you can call [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) to obtain the access information of AgentCore and continue configuring enterprise single sign-on.
+   * After saving the logon configuration, you can query `status` to track the processing progress. `READY` indicates that the configuration processing is complete. To check whether logon is enabled, you also need to verify `loginEnabled` and `configuration`.
+   * ### Query user synchronization status
+   * SAML logon and SCIM user synchronization are configured separately. SCIM is used to pre-provision users from the enterprise identity system to the user pool. You can call [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM) to query the receiver configuration and synchronization task results.
    * 
    * @param request - GetIdentityProviderRequest
    * @returns GetIdentityProviderResponse
@@ -6617,10 +6617,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+   * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant, and retrieves the creation and deletion progress and failure causes through the status and lastError fields.
    * 
    * @remarks
-   * Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and the lastError field to identify the causes of failed operations. Specific model, vector dimensions, and chunking configurations are not returned in the intelligent pattern.
+   * Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and refer to the lastError field for the reasons for failed operations. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.
    * 
    * @param request - GetKnowledgeBaseRequest
    * @param headers - map
@@ -6647,10 +6647,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant. Retrieves the creation and deletion progress and failure causes through the status and lastError fields.
+   * Queries the public information, configuration, and current lifecycle status of a knowledge base in a specified workspace of the current tenant, and retrieves the creation and deletion progress and failure causes through the status and lastError fields.
    * 
    * @remarks
-   * Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and the lastError field to identify the causes of failed operations. Specific model, vector dimensions, and chunking configurations are not returned in the intelligent pattern.
+   * Queries the configuration and status of a specified knowledge base. Use the status field to check the creation progress and refer to the lastError field for the reasons for failed operations. The intelligent pattern does not return specific model, vector dimensions, and chunking configurations.
    * 
    * @param request - GetKnowledgeBaseRequest
    * @returns GetKnowledgeBaseResponse
@@ -8357,10 +8357,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query of undeleted assets in a knowledge base based on the file name prefix and processing status. Results are sorted in descending order of the most recent upload time, and then in descending order of asset ID for assets uploaded at the same time. The upload time refers to the acceptance time of the most recent BeginAssetUpload request for a new upload. An overwrite upload updates this time, but replaying the same token or reusing the source to deduplicate does not. This is not the processing time. The list index is updated asynchronously and may experience a brief delay. The totalCount value is cached for 60 seconds based on the resource scope and filter conditions, and may be temporarily stale. Paging stops only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.
+   * Performs a paged query of non-deleted assets in a knowledge base based on the file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical times. The upload time refers to the acceptance time of the latest BeginAssetUpload request. Overwrite uploads update this time, whereas token replays or source deduplicate reuse do not. This is not the processing time. List indexes are updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, and may be temporarily stale. Paging stops only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. Use a newly created knowledge base instead.
    * 
    * @remarks
-   * Performs a paged query of undeleted assets based on the file name prefix and processing status. Results are sorted in descending order of the time when the most recent upload was initiated, and then in descending order of asset ID for assets with the same upload time. An overwrite upload updates the sorting order, but reusing a session does not. List updates may experience a brief delay. An empty nextToken indicates that paging has reached the last page.
+   * Performs a paged query of non-deleted assets by paging based on the file name prefix and processing status. Results are sorted in descending order by the time the latest upload was initiated, and then by assetId in descending order for identical times. Overwrite uploads update the sorting order, but session reuse does not. List updates may experience brief delays. An empty nextToken indicates that the last page has been reached.
    * 
    * @param request - ListAssetsRequest
    * @param headers - map
@@ -8405,10 +8405,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paged query of undeleted assets in a knowledge base based on the file name prefix and processing status. Results are sorted in descending order of the most recent upload time, and then in descending order of asset ID for assets uploaded at the same time. The upload time refers to the acceptance time of the most recent BeginAssetUpload request for a new upload. An overwrite upload updates this time, but replaying the same token or reusing the source to deduplicate does not. This is not the processing time. The list index is updated asynchronously and may experience a brief delay. The totalCount value is cached for 60 seconds based on the resource scope and filter conditions, and may be temporarily stale. Paging stops only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. In this case, use a newly created knowledge base.
+   * Performs a paged query of non-deleted assets in a knowledge base based on the file name prefix and processing status. Results are sorted in descending order by the most recent upload time, and then by assetId in descending order for identical times. The upload time refers to the acceptance time of the latest BeginAssetUpload request. Overwrite uploads update this time, whereas token replays or source deduplicate reuse do not. This is not the processing time. List indexes are updated asynchronously and may experience brief delays. The totalCount is cached for 60 seconds based on the resource scope and filter conditions, and may be temporarily stale. Paging stops only when nextToken is empty. If a legacy table lacks the upload time column or sorting index, a ServiceUnavailable error is returned. Use a newly created knowledge base instead.
    * 
    * @remarks
-   * Performs a paged query of undeleted assets based on the file name prefix and processing status. Results are sorted in descending order of the time when the most recent upload was initiated, and then in descending order of asset ID for assets with the same upload time. An overwrite upload updates the sorting order, but reusing a session does not. List updates may experience a brief delay. An empty nextToken indicates that paging has reached the last page.
+   * Performs a paged query of non-deleted assets by paging based on the file name prefix and processing status. Results are sorted in descending order by the time the latest upload was initiated, and then by assetId in descending order for identical times. Overwrite uploads update the sorting order, but session reuse does not. List updates may experience brief delays. An empty nextToken indicates that the last page has been reached.
    * 
    * @param request - ListAssetsRequest
    * @returns ListAssetsResponse
@@ -9065,19 +9065,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the summary of identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.
+   * Queries the summary of existing identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.
    * 
    * @remarks
    * Queries the enterprise identity providers currently connected to a workspace. You can use this operation to display the identity provider list or check whether a binding exists before configuring a connection.
    * A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (`CustomSSO`). If no identity provider is bound, the returned `items` is an empty array.
    * ### What you can view in the list
-   * The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of `CustomSSO` is `WAITING_CONFIGURATION`, it indicates that the user pool is ready and you can proceed to fill in the connection configurations.
+   * The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of `CustomSSO` is `WAITING_CONFIGURATION`, it indicates that the user pool is ready and you can proceed to fill in the connection configuration.
    * This operation returns a binding summary. To view specific connection configurations, use the corresponding operations:
-   * - [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider): Views the identity provider details and SAML logon configurations.
-   * - [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider): Retrieves the SAML connection information required to configure AgentCore in the enterprise identity system.
-   * - [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM): Views the SCIM receiver configurations and user synchronization status.
+   * - [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider): View the identity provider details and SAML logon configuration.
+   * - [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider): Retrieve the SAML connection information required to configure AgentCore in the enterprise identity system.
+   * - [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM): View the SCIM receiver configuration and user synchronization status.
    * ### Pagination
-   * Currently, at most one binding is returned. `nextToken` should be omitted or passed as an empty string. The default value of `maxResults` is 10, and valid values are 1 to 100.
+   * Currently, a maximum of one binding is returned. `nextToken` should be omitted or passed as an empty string. The default value of `maxResults` is 10. Valid values: 1 to 100.
    * 
    * @param request - ListIdentityProvidersRequest
    * @param headers - map
@@ -9114,19 +9114,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the summary of identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.
+   * Queries the summary of existing identity provider bindings for a workspace, including CustomSSO. Returns local binding information without querying the actual upstream SAML or SCIM configurations.
    * 
    * @remarks
    * Queries the enterprise identity providers currently connected to a workspace. You can use this operation to display the identity provider list or check whether a binding exists before configuring a connection.
    * A workspace can be bound to at most one external identity provider: DingTalk, Lark, or a custom identity provider (`CustomSSO`). If no identity provider is bound, the returned `items` is an empty array.
    * ### What you can view in the list
-   * The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of `CustomSSO` is `WAITING_CONFIGURATION`, it indicates that the user pool is ready and you can proceed to fill in the connection configurations.
+   * The list returns the identity provider type, binding status, and the switches for logon and user synchronization. If the status of `CustomSSO` is `WAITING_CONFIGURATION`, it indicates that the user pool is ready and you can proceed to fill in the connection configuration.
    * This operation returns a binding summary. To view specific connection configurations, use the corresponding operations:
-   * - [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider): Views the identity provider details and SAML logon configurations.
-   * - [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider): Retrieves the SAML connection information required to configure AgentCore in the enterprise identity system.
-   * - [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM): Views the SCIM receiver configurations and user synchronization status.
+   * - [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider): View the identity provider details and SAML logon configuration.
+   * - [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider): Retrieve the SAML connection information required to configure AgentCore in the enterprise identity system.
+   * - [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM): View the SCIM receiver configuration and user synchronization status.
    * ### Pagination
-   * Currently, at most one binding is returned. `nextToken` should be omitted or passed as an empty string. The default value of `maxResults` is 10, and valid values are 1 to 100.
+   * Currently, a maximum of one binding is returned. `nextToken` should be omitted or passed as an empty string. The default value of `maxResults` is 10. Valid values: 1 to 100.
    * 
    * @param request - ListIdentityProvidersRequest
    * @returns ListIdentityProvidersResponse
@@ -9245,10 +9245,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query on knowledge bases in a specified workspace of the current tenant. Each item returns the status and lastError fields, which can be used to query the progress of knowledge base creation and deletion and the reasons for failures.
+   * Performs a paged query on knowledge bases in a specified workspace of the current tenant. The paging response includes the status and lastError fields for each item, which are active for tracking the create and delete progress and identifying the cause of failed operations.
    * 
    * @remarks
-   * Performs a paging query on knowledge bases in a specified workspace. Use the status field to check the creation progress, and refer to lastError for the reasons for failed operations. The intelligent mode does not return specific models, vector dimensions, or chunking configurations.
+   * Performs a paged query on knowledge bases in a specified workspace. You can use the status field to check the creation progress, and the lastError field to view the cause of failed operations. The paging results in the intelligent pattern do not return specific models, vector dimensions, and chunking configurations.
    * 
    * @param request - ListKnowledgeBasesRequest
    * @param headers - map
@@ -9285,10 +9285,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs a paging query on knowledge bases in a specified workspace of the current tenant. Each item returns the status and lastError fields, which can be used to query the progress of knowledge base creation and deletion and the reasons for failures.
+   * Performs a paged query on knowledge bases in a specified workspace of the current tenant. The paging response includes the status and lastError fields for each item, which are active for tracking the create and delete progress and identifying the cause of failed operations.
    * 
    * @remarks
-   * Performs a paging query on knowledge bases in a specified workspace. Use the status field to check the creation progress, and refer to lastError for the reasons for failed operations. The intelligent mode does not return specific models, vector dimensions, or chunking configurations.
+   * Performs a paged query on knowledge bases in a specified workspace. You can use the status field to check the creation progress, and the lastError field to view the cause of failed operations. The paging results in the intelligent pattern do not return specific models, vector dimensions, and chunking configurations.
    * 
    * @param request - ListKnowledgeBasesRequest
    * @returns ListKnowledgeBasesResponse
@@ -11893,10 +11893,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. The initial search phase provides eventual consistency. Newly published results are searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+   * Queries published and authorized results in a specified knowledge base by using keyword, vector, or hybrid search. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. The search provides eventual consistency. Newly published results can be queried after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
    * 
    * @remarks
-   * Performs keyword, vector, or hybrid search in a knowledge base. Returns only published and accessible results. The actual number of results may be less than the topK value. You may need to wait briefly before newly published results are searchable. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Try again later. If a 409 VersionConflict error is returned, retry the request.
+   * Performs keyword, vector, or hybrid search in a knowledge base. Returns only published and accessible results. The actual number of results may be less than the topK value. You may need to wait briefly before newly published results can be queried. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Try again later. If a 409 VersionConflict error is returned, retry the request.
    * 
    * @param tmpReq - SearchKnowledgeBaseRequest
    * @param headers - map
@@ -11935,10 +11935,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Performs keyword, vector, or hybrid search on published and authorized results in a specified knowledge base. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. The initial search phase provides eventual consistency. Newly published results are searchable after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
+   * Queries published and authorized results in a specified knowledge base by using keyword, vector, or hybrid search. Search parameters take effect in the following order: the current request, the knowledge base search configuration, and system default values. Metadata filtering uses a JSON expression tree and does not accept OTS DSL or tenant fields. The actual number of results may be less than the topK value after filtering and permission verification. The search provides eventual consistency. Newly published results can be queried after index synchronization. Reading candidates still verifies the current publish pointer and permissions.
    * 
    * @remarks
-   * Performs keyword, vector, or hybrid search in a knowledge base. Returns only published and accessible results. The actual number of results may be less than the topK value. You may need to wait briefly before newly published results are searchable. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Try again later. If a 409 VersionConflict error is returned, retry the request.
+   * Performs keyword, vector, or hybrid search in a knowledge base. Returns only published and accessible results. The actual number of results may be less than the topK value. You may need to wait briefly before newly published results can be queried. If a 409 KnowledgeBase.DocumentUpdating error is returned, the document is being updated. Try again later. If a 409 VersionConflict error is returned, retry the request.
    * 
    * @param request - SearchKnowledgeBaseRequest
    * @returns SearchKnowledgeBaseResponse
@@ -12367,10 +12367,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these fields must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections are published conditionally by the backend in a new generation. Before publication, previously published results remain readable if the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Retries are not performed after processing failures in the current phase. For assets in the FAILED state, only the name or enabled field can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+   * Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections are published conditionally by the backend after creating a new generation. Before publication, previously published results remain readable if the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
    * 
    * @remarks
-   * Updates the name, enabled status, tags, metadata, or chunking configuration of an asset. Modifying the chunking configuration triggers asynchronous reprocessing of the asset. Before new results are published, the original results of enabled assets remain retrievable. For assets in the FAILED state, only the name or enabled field can be modified.
+   * Updates the name, enabled status, metadata, or chunking configuration of an asset. Modifying the chunking configuration asynchronously reprocesses the asset. Before new results are published, the original results of enabled assets remain retrievable. For assets in the FAILED state, only the name or enabled status can be modified.
    * 
    * @param tmpReq - UpdateAssetRequest
    * @param headers - map
@@ -12409,10 +12409,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these fields must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections are published conditionally by the backend in a new generation. Before publication, previously published results remain readable if the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Retries are not performed after processing failures in the current phase. For assets in the FAILED state, only the name or enabled field can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
+   * Updates the asset name, enabled status, metadata patch, or asset-level chunking configuration. At least one of these items must be provided in the request. Metadata is incrementally merged, and chunkConfiguration triggers asynchronous rechunking. Changes that affect retrieval projections are published conditionally by the backend after creating a new generation. Before publication, previously published results remain readable if the asset is not disabled, not deleted, and authorization is still valid. Published results are not modified in place. Failed processing in the current phase is not retried. For FAILED assets, only the name or enabled status can be modified. Submitting metadata or chunkConfiguration returns InvalidAssetState.
    * 
    * @remarks
-   * Updates the name, enabled status, tags, metadata, or chunking configuration of an asset. Modifying the chunking configuration triggers asynchronous reprocessing of the asset. Before new results are published, the original results of enabled assets remain retrievable. For assets in the FAILED state, only the name or enabled field can be modified.
+   * Updates the name, enabled status, metadata, or chunking configuration of an asset. Modifying the chunking configuration asynchronously reprocesses the asset. Before new results are published, the original results of enabled assets remain retrievable. For assets in the FAILED state, only the name or enabled status can be modified.
    * 
    * @param request - UpdateAssetRequest
    * @returns UpdateAssetResponse
@@ -12990,53 +12990,61 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the bound DingTalk, Lark, WeCom, or custom identity provider in a specified workspace. The update takes effect asynchronously. Call GetIdentityProvider to query the processing result.
+   * Updates the configured DingTalk, Lark, WeCom, or custom identity provider in a specified workspace. The update takes effect asynchronously. Call GetIdentityProvider to query the processing result.
    * 
    * @remarks
-   * Modifies the logon or address book configurations of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).
-   * ### Select the configurations to modify
+   * Modifies the logon or directory configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).
+   * ### Select the configuration to modify
    * | Identity provider | Updatable content |
    * | --- | --- |
-   * | DingTalk (DingTalk), Lark (Feishu) | Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item. |
-   * | WeCom (WeCom) | Self-built application credentials, proxy server URL, QR code logon switch, address book synchronization switch, and incremental callback credentials. |
-   * | Custom identity provider (CustomSSO) | Logon protocol protocol (SAML or OIDC), the corresponding saml or oidc configuration for the protocol, and logon switch loginEnabled. SAML and OIDC are mutually exclusive logon protocols. SCIM-based user synchronization is configured independently through [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM). |
+   * | DingTalk (`DingTalk`), Lark (`Feishu`) | Enterprise application credentials `metadata`, logon switch `loginEnabled`, directory change synchronization switch `syncEnabled`, and synchronization scope `syncScope`. You must submit at least one item. |
+   * | WeCom (`WeCom`) | Self-built application credentials, proxy server address, QR code logon switch, directory synchronization switch, and incremental callback credentials. |
+   * | Custom identity provider (`CustomSSO`) | Logon protocol `protocol` (SAML or OIDC), the corresponding `saml` or `oidc` configuration, and logon switch `loginEnabled`. SAML and OIDC are mutually exclusive logon protocols. SCIM-based user synchronization is configured independently through [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM). |
    * ### Update DingTalk or Lark
-   * metadata is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
+   * `metadata` is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable directory change synchronization, the configuration must include `encryptKey` and `verificationToken`.
    * To adjust synchronized departments:
    * **Step 1:** Query and select departments by calling [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments).
-   * **Step 2:** Save syncScope by calling this operation. If you omit this field or pass null, the current scope is retained.
+   * **Step 2:** Save `syncScope` by calling this operation. If you omit this field or pass `null`, the current scope is retained.
    * **Step 3:** Wait for the configuration processing to complete by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider), and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to synchronize users based on the new scope.
-   * Saving the scope does not automatically trigger a full synchronization. syncEnabled controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.
+   * Saving the scope does not automatically trigger a full synchronization. `syncEnabled` controls subsequent directory change events. The initial synchronization and manual synchronization are executed separately.
    * ### Update WeCom
-   * Set the path parameter identityProviderType to WeCom. Use loginEnabled to control WeCom QR code logon and syncEnabled to control address book synchronization. You can update the two switches separately. WeCom does not support specifying the synchronization scope by department. Omit syncScope.
-   * When you update metadata, submit only the fields that need to be modified. Omitted fields retain the saved values. Do not pass null, empty strings, strings with only spaces, or the key masks displayed in the console. The response does not return the plaintext of keys.
+   * Set the path parameter `identityProviderType` to `WeCom`. Use `loginEnabled` to control WeCom QR code logon and `syncEnabled` to control directory synchronization. You can update the two switches separately. WeCom does not support specifying the synchronization scope by department. Omit `syncScope`.
+   * When you update `metadata`, submit only the fields that need to be modified. Omitted fields retain the saved values. Do not pass `null`, empty strings, pure spaces, or the key masks displayed in the console. The response does not return the plaintext keys.
    * | metadata field | Description |
    * | --- | --- |
-   * | corpId | The enterprise ID in the "My Enterprise" section of the WeCom management console. |
-   * | agentId | The AgentId on the details page of the WeCom self-built application. Pass it as a string. |
-   * | appSecret | The secret of the self-built application, which is used for application authorization. |
-   * | proxyUrl | The HTTP or HTTPS base URL used to proxy WeCom API requests. Use HTTPS, such as https://proxy.example.com. Do not enter the address book callback path. |
-   * | contactSyncSecret | The secret in "Management Tools > Address Book Synchronization" of WeCom. Configure it separately from the secret of the self-built application. |
-   * | callbackToken | When you configure incremental synchronization, enter the token of the WeCom address book event receiving server to verify the callback signature. |
-   * | encodingAesKey | When you configure incremental synchronization, enter the 43-character EncodingAESKey in the same server configuration to decrypt callback messages. |
-   * The first five configurations must be retained after the update. When you receive incremental events, the two callback credentials must be consistent with those on the WeCom side. If existing credentials are not changed, you can omit them. When you configure callbacks for the first time, generate the two credentials on the WeCom side first, call this operation to save them, confirm the update success by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider), and then save the callback configuration on the WeCom side.
+   * | `corpId` | The enterprise ID in the "My Enterprise" section of the WeCom management console. |
+   * | `agentId` | The AgentId on the details page of the WeCom self-built application. Pass it as a string. |
+   * | `appSecret` | The secret of the self-built application, used for application authorization. |
+   * | `proxyUrl` | The HTTP or HTTPS base URL used to proxy WeCom API requests. We recommend that you use HTTPS, such as `https://proxy.example.com`. Do not enter the directory callback path. |
+   * | `contactSyncSecret` | The secret in "Management Tools > Directory Synchronization" of WeCom. Configure it separately from the secret of the self-built application. |
+   * | `callbackToken` | When you configure incremental synchronization, enter the token of the WeCom directory event receiving server to verify the callback signature. |
+   * | `encodingAesKey` | When you configure incremental synchronization, enter the 43-character EncodingAESKey in the same server configuration to decrypt callback messages. |
+   * After the update, you must retain the first five configurations. When you receive incremental events, the two callback credentials must be consistent with those on the WeCom side. If the existing credentials are not changed, you can omit them. When you configure callbacks for the first time, generate the two credentials on the WeCom side first, call this operation to save them, confirm the update success by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider), and then save the callback configuration on the WeCom side.
+   * ### Select the user creation method for a custom identity provider
+   * After the initialization of a custom identity provider (`CustomSSO`), you can enable JIT when you save the complete SAML or OIDC configuration for the first time. The logon switch `loginEnabled` independently controls whether users can perform logon.
+   * - **Create users upon first logon (JIT)**. Set `saml.jitProvisionEnabled` or `oidc.jitProvisionEnabled` to `true`. When a user performs logon through the corresponding protocol for the first time, the system triggers automatic creation of the user without the need to synchronize the address book in advance.
+   * - **Pre-synchronize users through SCIM**. Keep JIT in shutdown state, enable synchronization through [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM), and complete pre-provisioning before users perform logon.
+   * **Confirm the deletion scope before switching.** JIT and SCIM cannot be enabled at the same time. The shutdown of the original method retains existing users. Even if the original switch is in shutdown state, the system still checks the users created by the original method during the switch.
+   * 1. If you receive `IdentityProviderProvisioningConflict` (HTTP 409), check the user source and the number of users in the prompt. If you need to retain these users, stop the switch.
+   * 2. After you confirm the deletion, invoke `UpdateIdentityProviderSCIM`, pass `syncEnabled=false`, set `clearSource` to the original source (`SCIM` or `JIT`) in the prompt, and set `confirmation` to the summary in the current prompt. Deleted users are not automatically recovered. If the user set changes, check and confirm again.
+   * 3. Invoke [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM) to query the cleanup progress. Commit the target configuration only after `operationStatus` becomes `SUCCESS`. To enable JIT, invoke this operation again. To enable SCIM, invoke `UpdateIdentityProviderSCIM`.
    * ### Configure SAML single sign-on
-   * CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) and configure it in the enterprise identity system. Then, enter the enterprise-side information in saml.
+   * `CustomSSO` uses the SAML protocol to allow users to perform logon through the enterprise identity system. First, obtain the access information of AgentCore by invoking [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) and configure it in the enterprise identity system. Then, enter the enterprise-side information in `saml`.
    * Choose one of the following two methods:
-   * | Method | Required configurations |
+   * | Method | Required configuration |
    * | --- | --- |
-   * | Import metadata | metadataXml: a single IdP metadata XML text exported from the enterprise identity provider. The maximum size is 1 MiB. Enter the XML content instead of the download URL or file path. |
-   * | Manual entry | Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates. |
-   * The entityId cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL are used first.
-   * After you save the configuration, set loginEnabled=true to enable logon. You can also enable it when you submit a valid SAML configuration. Setting it to false disables logon and retains the existing configuration.
+   * | Import metadata | `metadataXml`: a single IdP metadata XML text exported from the enterprise identity provider, up to 1 MiB in size. Enter the XML content instead of the download URL or file path. |
+   * | Manual entry | Provide `entityId`, `loginUrl`, `bindingType`, and `x509Certificates` at the same time. Use an HTTPS logon URL and a valid signing certificate. Set `bindingType` to `HTTP-Redirect` or `HTTP-POST`. You can provide up to two certificates. |
+   * `entityId` cannot be changed after it is saved. If the XML contains both attach methods, `HTTP-POST` and its corresponding URL are used first.
+   * After you save the configuration, in Settings, configure `loginEnabled=true` to enable logon. You can also enable it when you commit a valid SAML configuration. A Settings value of `false` will shutdown logon and retain the existing configuration.
    * ### Configure OIDC single sign-on
-   * 1. First, obtain the Redirect URI by calling [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) (protocol=OIDC) and configure it as the web callback URL of the enterprise IdP as is. Do not use loginCallbackUrl instead of the OIDC Redirect URI.
-   * 2. Submit protocol=OIDC and the oidc configuration, including the issuer issuer, client identifier clientId, client authentication method clientAuthMethod, and the Discovery URL or corresponding endpoints. When you use Discovery, you can omit the manual endpoints provided by Discovery. scopes must include openid.
-   * 3. When you use client secret authentication, submit clientSecret. The secret is used only as sensitive input and is not echoed in the response. When you use private key JWT, enter the corresponding client private key.
-   * 4. ssoMappingClaim is used to associate existing synchronized users. For example, when Microsoft Entra ID uses oid, the SCIM externalId should be mapped to the objectId of the user in the same tenant. SCIM requires actual user provisioning, and OIDC does not automatically import the address book.
-   * 5. After the configuration and user synchronization are ready, enable logon through loginEnabled. After the submission is accepted, continue to query the status by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider), and verify the actual logon and synchronization results separately.
+   * 1. First, obtain the Redirect URI by calling [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) (`protocol=OIDC`) and configure it as the web callback URL in the enterprise IdP. Do not use `loginCallbackUrl` instead of the OIDC Redirect URI.
+   * 2. Submit `protocol=OIDC` and the `oidc` configuration, including the issuer `issuer`, client identifier `clientId`, client authentication method `clientAuthMethod`, and the Discovery URL or corresponding endpoints. When you use Discovery, you can omit the manual endpoints provided by Discovery. `scopes` must include `openid`.
+   * 3. When you use client secret authentication, submit `clientSecret`. The secret is used only as sensitive input and is not echoed in the response. When you use private key JWT, enter the corresponding client private key.
+   * 4. `ssoMappingClaim` is used to associate existing synchronized users. For example, when Microsoft Entra ID uses `oid`, the SCIM `externalId` should be mapped to the `objectId` of users in the same tenant. When you use SCIM, pre-provision users first. When you use JIT, the system creates the user only upon their first logon.
+   * 5. After you confirm the OIDC configuration and user creation method, enable logon through `loginEnabled`. After the configuration is accepted, continue to query the status by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) and verify the first logon or synchronization result based on the selected method.
    * ### Confirm that the configuration takes effect
-   * After the request is accepted, UPDATING is usually returned. Query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). READY indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+   * After the request is accepted, the system usually returns `UPDATING`. Query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). `READY` indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
    * If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM).
    * 
    * @param tmpReq - UpdateIdentityProviderRequest
@@ -13076,53 +13084,61 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the bound DingTalk, Lark, WeCom, or custom identity provider in a specified workspace. The update takes effect asynchronously. Call GetIdentityProvider to query the processing result.
+   * Updates the configured DingTalk, Lark, WeCom, or custom identity provider in a specified workspace. The update takes effect asynchronously. Call GetIdentityProvider to query the processing result.
    * 
    * @remarks
-   * Modifies the logon or address book configurations of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).
-   * ### Select the configurations to modify
+   * Modifies the logon or directory configuration of a bound enterprise identity provider to update enterprise application credentials, adjust synchronized departments, or configure custom single sign-on (SSO).
+   * ### Select the configuration to modify
    * | Identity provider | Updatable content |
    * | --- | --- |
-   * | DingTalk (DingTalk), Lark (Feishu) | Enterprise application credentials metadata, logon switch loginEnabled, address book change synchronization switch syncEnabled, and synchronization scope syncScope. You must submit at least one item. |
-   * | WeCom (WeCom) | Self-built application credentials, proxy server URL, QR code logon switch, address book synchronization switch, and incremental callback credentials. |
-   * | Custom identity provider (CustomSSO) | Logon protocol protocol (SAML or OIDC), the corresponding saml or oidc configuration for the protocol, and logon switch loginEnabled. SAML and OIDC are mutually exclusive logon protocols. SCIM-based user synchronization is configured independently through [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM). |
+   * | DingTalk (`DingTalk`), Lark (`Feishu`) | Enterprise application credentials `metadata`, logon switch `loginEnabled`, directory change synchronization switch `syncEnabled`, and synchronization scope `syncScope`. You must submit at least one item. |
+   * | WeCom (`WeCom`) | Self-built application credentials, proxy server address, QR code logon switch, directory synchronization switch, and incremental callback credentials. |
+   * | Custom identity provider (`CustomSSO`) | Logon protocol `protocol` (SAML or OIDC), the corresponding `saml` or `oidc` configuration, and logon switch `loginEnabled`. SAML and OIDC are mutually exclusive logon protocols. SCIM-based user synchronization is configured independently through [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM). |
    * ### Update DingTalk or Lark
-   * metadata is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable address book change synchronization, the configuration must include encryptKey and verificationToken.
+   * `metadata` is updated by field: submit only the fields that need to be modified. Omitted fields and existing keys remain unchanged. The provided values must be non-empty strings. When you enable directory change synchronization, the configuration must include `encryptKey` and `verificationToken`.
    * To adjust synchronized departments:
    * **Step 1:** Query and select departments by calling [ListIdentityProviderDepartments](https://api.aliyun.com/document/AgentCore/2026-08-04/ListIdentityProviderDepartments).
-   * **Step 2:** Save syncScope by calling this operation. If you omit this field or pass null, the current scope is retained.
+   * **Step 2:** Save `syncScope` by calling this operation. If you omit this field or pass `null`, the current scope is retained.
    * **Step 3:** Wait for the configuration processing to complete by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider), and then call [CreateIdentityProviderSyncJob](https://api.aliyun.com/document/AgentCore/2026-08-04/CreateIdentityProviderSyncJob) to synchronize users based on the new scope.
-   * Saving the scope does not automatically trigger a full synchronization. syncEnabled controls subsequent address book change events. The initial synchronization and manual synchronization are executed separately.
+   * Saving the scope does not automatically trigger a full synchronization. `syncEnabled` controls subsequent directory change events. The initial synchronization and manual synchronization are executed separately.
    * ### Update WeCom
-   * Set the path parameter identityProviderType to WeCom. Use loginEnabled to control WeCom QR code logon and syncEnabled to control address book synchronization. You can update the two switches separately. WeCom does not support specifying the synchronization scope by department. Omit syncScope.
-   * When you update metadata, submit only the fields that need to be modified. Omitted fields retain the saved values. Do not pass null, empty strings, strings with only spaces, or the key masks displayed in the console. The response does not return the plaintext of keys.
+   * Set the path parameter `identityProviderType` to `WeCom`. Use `loginEnabled` to control WeCom QR code logon and `syncEnabled` to control directory synchronization. You can update the two switches separately. WeCom does not support specifying the synchronization scope by department. Omit `syncScope`.
+   * When you update `metadata`, submit only the fields that need to be modified. Omitted fields retain the saved values. Do not pass `null`, empty strings, pure spaces, or the key masks displayed in the console. The response does not return the plaintext keys.
    * | metadata field | Description |
    * | --- | --- |
-   * | corpId | The enterprise ID in the "My Enterprise" section of the WeCom management console. |
-   * | agentId | The AgentId on the details page of the WeCom self-built application. Pass it as a string. |
-   * | appSecret | The secret of the self-built application, which is used for application authorization. |
-   * | proxyUrl | The HTTP or HTTPS base URL used to proxy WeCom API requests. Use HTTPS, such as https://proxy.example.com. Do not enter the address book callback path. |
-   * | contactSyncSecret | The secret in "Management Tools > Address Book Synchronization" of WeCom. Configure it separately from the secret of the self-built application. |
-   * | callbackToken | When you configure incremental synchronization, enter the token of the WeCom address book event receiving server to verify the callback signature. |
-   * | encodingAesKey | When you configure incremental synchronization, enter the 43-character EncodingAESKey in the same server configuration to decrypt callback messages. |
-   * The first five configurations must be retained after the update. When you receive incremental events, the two callback credentials must be consistent with those on the WeCom side. If existing credentials are not changed, you can omit them. When you configure callbacks for the first time, generate the two credentials on the WeCom side first, call this operation to save them, confirm the update success by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider), and then save the callback configuration on the WeCom side.
+   * | `corpId` | The enterprise ID in the "My Enterprise" section of the WeCom management console. |
+   * | `agentId` | The AgentId on the details page of the WeCom self-built application. Pass it as a string. |
+   * | `appSecret` | The secret of the self-built application, used for application authorization. |
+   * | `proxyUrl` | The HTTP or HTTPS base URL used to proxy WeCom API requests. We recommend that you use HTTPS, such as `https://proxy.example.com`. Do not enter the directory callback path. |
+   * | `contactSyncSecret` | The secret in "Management Tools > Directory Synchronization" of WeCom. Configure it separately from the secret of the self-built application. |
+   * | `callbackToken` | When you configure incremental synchronization, enter the token of the WeCom directory event receiving server to verify the callback signature. |
+   * | `encodingAesKey` | When you configure incremental synchronization, enter the 43-character EncodingAESKey in the same server configuration to decrypt callback messages. |
+   * After the update, you must retain the first five configurations. When you receive incremental events, the two callback credentials must be consistent with those on the WeCom side. If the existing credentials are not changed, you can omit them. When you configure callbacks for the first time, generate the two credentials on the WeCom side first, call this operation to save them, confirm the update success by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider), and then save the callback configuration on the WeCom side.
+   * ### Select the user creation method for a custom identity provider
+   * After the initialization of a custom identity provider (`CustomSSO`), you can enable JIT when you save the complete SAML or OIDC configuration for the first time. The logon switch `loginEnabled` independently controls whether users can perform logon.
+   * - **Create users upon first logon (JIT)**. Set `saml.jitProvisionEnabled` or `oidc.jitProvisionEnabled` to `true`. When a user performs logon through the corresponding protocol for the first time, the system triggers automatic creation of the user without the need to synchronize the address book in advance.
+   * - **Pre-synchronize users through SCIM**. Keep JIT in shutdown state, enable synchronization through [UpdateIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/UpdateIdentityProviderSCIM), and complete pre-provisioning before users perform logon.
+   * **Confirm the deletion scope before switching.** JIT and SCIM cannot be enabled at the same time. The shutdown of the original method retains existing users. Even if the original switch is in shutdown state, the system still checks the users created by the original method during the switch.
+   * 1. If you receive `IdentityProviderProvisioningConflict` (HTTP 409), check the user source and the number of users in the prompt. If you need to retain these users, stop the switch.
+   * 2. After you confirm the deletion, invoke `UpdateIdentityProviderSCIM`, pass `syncEnabled=false`, set `clearSource` to the original source (`SCIM` or `JIT`) in the prompt, and set `confirmation` to the summary in the current prompt. Deleted users are not automatically recovered. If the user set changes, check and confirm again.
+   * 3. Invoke [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM) to query the cleanup progress. Commit the target configuration only after `operationStatus` becomes `SUCCESS`. To enable JIT, invoke this operation again. To enable SCIM, invoke `UpdateIdentityProviderSCIM`.
    * ### Configure SAML single sign-on
-   * CustomSSO uses the SAML protocol to allow users to log on through the enterprise identity system. First, obtain the access information of AgentCore by calling [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) and configure it in the enterprise identity system. Then, enter the enterprise-side information in saml.
+   * `CustomSSO` uses the SAML protocol to allow users to perform logon through the enterprise identity system. First, obtain the access information of AgentCore by invoking [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) and configure it in the enterprise identity system. Then, enter the enterprise-side information in `saml`.
    * Choose one of the following two methods:
-   * | Method | Required configurations |
+   * | Method | Required configuration |
    * | --- | --- |
-   * | Import metadata | metadataXml: a single IdP metadata XML text exported from the enterprise identity provider. The maximum size is 1 MiB. Enter the XML content instead of the download URL or file path. |
-   * | Manual entry | Provide entityId, loginUrl, bindingType, and x509Certificates at the same time. Use an HTTPS logon URL and a valid signing certificate. Set bindingType to HTTP-Redirect or HTTP-POST. You can provide up to two certificates. |
-   * The entityId cannot be changed after it is saved. If the XML contains both binding methods at the same time, HTTP-POST and its corresponding URL are used first.
-   * After you save the configuration, set loginEnabled=true to enable logon. You can also enable it when you submit a valid SAML configuration. Setting it to false disables logon and retains the existing configuration.
+   * | Import metadata | `metadataXml`: a single IdP metadata XML text exported from the enterprise identity provider, up to 1 MiB in size. Enter the XML content instead of the download URL or file path. |
+   * | Manual entry | Provide `entityId`, `loginUrl`, `bindingType`, and `x509Certificates` at the same time. Use an HTTPS logon URL and a valid signing certificate. Set `bindingType` to `HTTP-Redirect` or `HTTP-POST`. You can provide up to two certificates. |
+   * `entityId` cannot be changed after it is saved. If the XML contains both attach methods, `HTTP-POST` and its corresponding URL are used first.
+   * After you save the configuration, in Settings, configure `loginEnabled=true` to enable logon. You can also enable it when you commit a valid SAML configuration. A Settings value of `false` will shutdown logon and retain the existing configuration.
    * ### Configure OIDC single sign-on
-   * 1. First, obtain the Redirect URI by calling [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) (protocol=OIDC) and configure it as the web callback URL of the enterprise IdP as is. Do not use loginCallbackUrl instead of the OIDC Redirect URI.
-   * 2. Submit protocol=OIDC and the oidc configuration, including the issuer issuer, client identifier clientId, client authentication method clientAuthMethod, and the Discovery URL or corresponding endpoints. When you use Discovery, you can omit the manual endpoints provided by Discovery. scopes must include openid.
-   * 3. When you use client secret authentication, submit clientSecret. The secret is used only as sensitive input and is not echoed in the response. When you use private key JWT, enter the corresponding client private key.
-   * 4. ssoMappingClaim is used to associate existing synchronized users. For example, when Microsoft Entra ID uses oid, the SCIM externalId should be mapped to the objectId of the user in the same tenant. SCIM requires actual user provisioning, and OIDC does not automatically import the address book.
-   * 5. After the configuration and user synchronization are ready, enable logon through loginEnabled. After the submission is accepted, continue to query the status by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider), and verify the actual logon and synchronization results separately.
+   * 1. First, obtain the Redirect URI by calling [GetIdentityProviderServiceProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderServiceProvider) (`protocol=OIDC`) and configure it as the web callback URL in the enterprise IdP. Do not use `loginCallbackUrl` instead of the OIDC Redirect URI.
+   * 2. Submit `protocol=OIDC` and the `oidc` configuration, including the issuer `issuer`, client identifier `clientId`, client authentication method `clientAuthMethod`, and the Discovery URL or corresponding endpoints. When you use Discovery, you can omit the manual endpoints provided by Discovery. `scopes` must include `openid`.
+   * 3. When you use client secret authentication, submit `clientSecret`. The secret is used only as sensitive input and is not echoed in the response. When you use private key JWT, enter the corresponding client private key.
+   * 4. `ssoMappingClaim` is used to associate existing synchronized users. For example, when Microsoft Entra ID uses `oid`, the SCIM `externalId` should be mapped to the `objectId` of users in the same tenant. When you use SCIM, pre-provision users first. When you use JIT, the system creates the user only upon their first logon.
+   * 5. After you confirm the OIDC configuration and user creation method, enable logon through `loginEnabled`. After the configuration is accepted, continue to query the status by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider) and verify the first logon or synchronization result based on the selected method.
    * ### Confirm that the configuration takes effect
-   * After the request is accepted, UPDATING is usually returned. Query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). READY indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
+   * After the request is accepted, the system usually returns `UPDATING`. Query the progress by calling [GetIdentityProvider](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProvider). `READY` indicates that the configuration processing is complete. If it fails, check the returned status and configuration.
    * If the request times out, query the current configuration and processing status first, and then decide whether to retry. Query the SCIM processing result by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM).
    * 
    * @param request - UpdateIdentityProviderRequest
@@ -13135,28 +13151,28 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables SCIM user synchronization. When enabled, the system asynchronously performs the initial full import. You can query the results by calling GetIdentityProviderSCIM. The SAML logon configuration is retained.
+   * Enables or disables SCIM-based user synchronization independently. When enabled, an initial full import is executed asynchronously. The result can be queried by calling GetIdentityProviderSCIM, and the SAML logon configuration is retained.
    * 
    * @remarks
-   * Enables or disables SCIM user synchronization for AgentCore. When enabled, the system performs a full import of existing users from the shared user pool into the workspace. Users in the user pool are provisioned by the enterprise identity system through SCIM.
-   * ### Preparations
-   * **Step 1:** Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to enable the receiving endpoint and obtain the receiving URL and a valid token.
+   * Enables or disables SCIM-based user synchronization for AgentCore. When enabled, all existing users in the shared user pool are fully imported into the workspace. Users in the user pool are provisioned by the enterprise identity system through SCIM.
+   * ### Preparations before enabling
+   * **Step 1:** Enable the receiving endpoint by calling [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the receiving URL and a valid token.
    * **Step 2:** Complete the SCIM configuration, connection test, and user assignment in the enterprise identity system.
    * **Step 3:** Call this operation and set `syncEnabled` to `true`.
    * ```http
    * PUT /workspaces/{workspaceId}/scim-provisioning
    * {"syncEnabled":true}
    * ```
-   * When the enablement task runs, the system checks whether the receiving endpoint is enabled and whether valid credentials exist. If the enterprise identity system has not provisioned any users, the initial import may succeed but contain no user records.
-   * ### Impact of disabling
+   * When the enable task is executed, it checks whether the receiving endpoint is enabled and whether valid credentials exist. If the enterprise identity system has not provisioned any users, the initial import may succeed but contain no user records.
+   * ### Impact after disabling
    * Setting `syncEnabled` to `false` disables user synchronization and the upstream SCIM receiving endpoint. Imported users, existing credentials, and the SAML logon configuration are retained.
-   * To re-enable the feature later, call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to prepare the receiving endpoint before you enable synchronization.
-   * ### Verify operation results
-   * After this operation accepts the request, it runs the enablement or disablement task in the background. You can query the progress by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM):
-   * - `syncEnabled`: Indicates whether synchronization is expected to be enabled or disabled.
-   * - `operationStatus`: Indicates the execution result of the most recent operation.
-   * - The `status` field in the query response comprehensively indicates the current stage of SCIM, such as pending configuration, processing, available, or disabled.
-   * If the operation fails, the saved `syncEnabled` value is not automatically rolled back. Check the configuration based on the operation results before you decide on subsequent actions.
+   * To re-enable synchronization later, first call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to prepare the receiving endpoint, and then enable synchronization.
+   * ### Confirm operation results
+   * After this operation accepts a request, it executes the enable or disable task in the background. Query the progress by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM):
+   * - `syncEnabled` indicates whether synchronization is expected to be enabled or disabled.
+   * - `operationStatus` indicates the execution result of the most recent operation.
+   * - The `status` field in the query operation comprehensively indicates the current stage of SCIM, such as pending configuration, processing, available, or disabled.
+   * If the operation fails, the saved `syncEnabled` value is not automatically rolled back. Verify the configuration based on the operation result before deciding on subsequent actions.
    * 
    * @param tmpReq - UpdateIdentityProviderSCIMRequest
    * @param headers - map
@@ -13195,28 +13211,28 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables or disables SCIM user synchronization. When enabled, the system asynchronously performs the initial full import. You can query the results by calling GetIdentityProviderSCIM. The SAML logon configuration is retained.
+   * Enables or disables SCIM-based user synchronization independently. When enabled, an initial full import is executed asynchronously. The result can be queried by calling GetIdentityProviderSCIM, and the SAML logon configuration is retained.
    * 
    * @remarks
-   * Enables or disables SCIM user synchronization for AgentCore. When enabled, the system performs a full import of existing users from the shared user pool into the workspace. Users in the user pool are provisioned by the enterprise identity system through SCIM.
-   * ### Preparations
-   * **Step 1:** Call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to enable the receiving endpoint and obtain the receiving URL and a valid token.
+   * Enables or disables SCIM-based user synchronization for AgentCore. When enabled, all existing users in the shared user pool are fully imported into the workspace. Users in the user pool are provisioned by the enterprise identity system through SCIM.
+   * ### Preparations before enabling
+   * **Step 1:** Enable the receiving endpoint by calling [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to obtain the receiving URL and a valid token.
    * **Step 2:** Complete the SCIM configuration, connection test, and user assignment in the enterprise identity system.
    * **Step 3:** Call this operation and set `syncEnabled` to `true`.
    * ```http
    * PUT /workspaces/{workspaceId}/scim-provisioning
    * {"syncEnabled":true}
    * ```
-   * When the enablement task runs, the system checks whether the receiving endpoint is enabled and whether valid credentials exist. If the enterprise identity system has not provisioned any users, the initial import may succeed but contain no user records.
-   * ### Impact of disabling
+   * When the enable task is executed, it checks whether the receiving endpoint is enabled and whether valid credentials exist. If the enterprise identity system has not provisioned any users, the initial import may succeed but contain no user records.
+   * ### Impact after disabling
    * Setting `syncEnabled` to `false` disables user synchronization and the upstream SCIM receiving endpoint. Imported users, existing credentials, and the SAML logon configuration are retained.
-   * To re-enable the feature later, call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to prepare the receiving endpoint before you enable synchronization.
-   * ### Verify operation results
-   * After this operation accepts the request, it runs the enablement or disablement task in the background. You can query the progress by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM):
-   * - `syncEnabled`: Indicates whether synchronization is expected to be enabled or disabled.
-   * - `operationStatus`: Indicates the execution result of the most recent operation.
-   * - The `status` field in the query response comprehensively indicates the current stage of SCIM, such as pending configuration, processing, available, or disabled.
-   * If the operation fails, the saved `syncEnabled` value is not automatically rolled back. Check the configuration based on the operation results before you decide on subsequent actions.
+   * To re-enable synchronization later, first call [PrepareIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/PrepareIdentityProviderSCIM) to prepare the receiving endpoint, and then enable synchronization.
+   * ### Confirm operation results
+   * After this operation accepts a request, it executes the enable or disable task in the background. Query the progress by calling [GetIdentityProviderSCIM](https://api.aliyun.com/document/AgentCore/2026-08-04/GetIdentityProviderSCIM):
+   * - `syncEnabled` indicates whether synchronization is expected to be enabled or disabled.
+   * - `operationStatus` indicates the execution result of the most recent operation.
+   * - The `status` field in the query operation comprehensively indicates the current stage of SCIM, such as pending configuration, processing, available, or disabled.
+   * If the operation fails, the saved `syncEnabled` value is not automatically rolled back. Verify the configuration based on the operation result before deciding on subsequent actions.
    * 
    * @param request - UpdateIdentityProviderSCIMRequest
    * @returns UpdateIdentityProviderSCIMResponse
@@ -13228,10 +13244,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the name, description, chunking, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. Chunking configurations apply only to subsequently uploaded assets and do not implicitly rebuild existing assets.
+   * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
    * 
    * @remarks
-   * Updates the name, description, chunking, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, embedding model, and dimensions cannot be modified after creation. Chunking configuration modifications are not supported in intelligent mode. In custom mode, new chunking configurations apply only to subsequently uploaded or reprocessed assets and do not automatically reprocess existing assets.
+   * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, embedding model, and embedding dimensions cannot be modified after creation. Chunking configuration modifications are not supported in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.
    * 
    * @param tmpReq - UpdateKnowledgeBaseRequest
    * @param headers - map
@@ -13276,10 +13292,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates the name, description, chunking, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension cannot be modified after creation. Chunking configurations apply only to subsequently uploaded assets and do not implicitly rebuild existing assets.
+   * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The metadataSchema, embeddingModel, and embeddingDimension parameters cannot be modified after creation. The chunking configuration applies only to subsequently uploaded assets and does not implicitly rebuild existing assets.
    * 
    * @remarks
-   * Updates the name, description, chunking, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, embedding model, and dimensions cannot be modified after creation. Chunking configuration modifications are not supported in intelligent mode. In custom mode, new chunking configurations apply only to subsequently uploaded or reprocessed assets and do not automatically reprocess existing assets.
+   * Updates the name, description, chunking configuration, or retrieval configuration of a knowledge base. The configuration mode (configurationMode), multimodal switch (multimodal.enabled), upload type, metadata definition, embedding model, and embedding dimensions cannot be modified after creation. Chunking configuration modifications are not supported in intelligent mode. In custom mode, the new chunking configuration applies only to subsequently uploaded or reprocessed assets and does not automatically reprocess existing assets.
    * 
    * @param request - UpdateKnowledgeBaseRequest
    * @returns UpdateKnowledgeBaseResponse

@@ -31,6 +31,7 @@ class ListIdentityProvidersResponseBodyItemsConfiguration extends $dara.Model {
         return {
             bindingType: 'bindingType',
             entityId: 'entityId',
+            jitProvisionStatus: 'jitProvisionStatus',
             loginUrl: 'loginUrl',
             ssoStatus: 'ssoStatus',
         };
@@ -39,6 +40,7 @@ class ListIdentityProvidersResponseBodyItemsConfiguration extends $dara.Model {
         return {
             bindingType: 'string',
             entityId: 'string',
+            jitProvisionStatus: 'string',
             loginUrl: 'string',
             ssoStatus: 'string',
         };
@@ -94,6 +96,7 @@ class ListIdentityProvidersResponseBodyItemsOidc extends $dara.Model {
             clientId: 'clientId',
             discoveryEndpoint: 'discoveryEndpoint',
             issuer: 'issuer',
+            jitProvisionEnabled: 'jitProvisionEnabled',
             jwksUri: 'jwksUri',
             pkceRequired: 'pkceRequired',
             scopes: 'scopes',
@@ -109,6 +112,7 @@ class ListIdentityProvidersResponseBodyItemsOidc extends $dara.Model {
             clientId: 'string',
             discoveryEndpoint: 'string',
             issuer: 'string',
+            jitProvisionEnabled: 'boolean',
             jwksUri: 'string',
             pkceRequired: 'boolean',
             scopes: { 'type': 'array', 'itemType': 'string' },
@@ -133,6 +137,7 @@ class ListIdentityProvidersResponseBodyItemsSaml extends $dara.Model {
         return {
             bindingType: 'bindingType',
             entityId: 'entityId',
+            jitProvisionEnabled: 'jitProvisionEnabled',
             loginUrl: 'loginUrl',
             x509Certificates: 'x509Certificates',
         };
@@ -141,6 +146,7 @@ class ListIdentityProvidersResponseBodyItemsSaml extends $dara.Model {
         return {
             bindingType: 'string',
             entityId: 'string',
+            jitProvisionEnabled: 'boolean',
             loginUrl: 'string',
             x509Certificates: { 'type': 'array', 'itemType': 'string' },
         };

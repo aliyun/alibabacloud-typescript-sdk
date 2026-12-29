@@ -241,14 +241,6 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
    * oss://my-bucket/docs/guide.pdf
    */
   sourceUri?: string;
-  /**
-   * @remarks
-   * 当前资产的标签，最多 64 个，每个为 1 至 128 个字符。重复标签会去重。覆盖上传时省略则保留已发布的标签。
-   * 
-   * @example
-   * ["设备维护"]
-   */
-  tags?: string[];
   static names(): { [key: string]: string } {
     return {
       assetId: 'assetId',
@@ -260,7 +252,6 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
       sourceETag: 'sourceETag',
       sourceModifiedTime: 'sourceModifiedTime',
       sourceUri: 'sourceUri',
-      tags: 'tags',
     };
   }
 
@@ -275,7 +266,6 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
       sourceETag: 'string',
       sourceModifiedTime: 'number',
       sourceUri: 'string',
-      tags: { 'type': 'array', 'itemType': 'string' },
     };
   }
 
@@ -285,9 +275,6 @@ export class BeginAssetUploadRequestBody extends $dara.Model {
     }
     if(Array.isArray(this.metadata)) {
       $dara.Model.validateArray(this.metadata);
-    }
-    if(Array.isArray(this.tags)) {
-      $dara.Model.validateArray(this.tags);
     }
     super.validate();
   }

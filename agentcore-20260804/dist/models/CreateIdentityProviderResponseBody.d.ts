@@ -18,6 +18,14 @@ export declare class CreateIdentityProviderResponseBodyDataConfiguration extends
     entityId?: string;
     /**
      * @remarks
+     * 上游实际状态，取值为 Enabled 或 Disabled。
+     *
+     * @example
+     * Enabled
+     */
+    jitProvisionStatus?: string;
+    /**
+     * @remarks
      * Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
      *
      * @example
@@ -84,6 +92,11 @@ export declare class CreateIdentityProviderResponseBodyDataOidc extends $dara.Mo
      * https://idp.example.com
      */
     issuer?: string;
+    /**
+     * @remarks
+     * 首次配置默认关闭，更新省略时保留已保存的值。
+     */
+    jitProvisionEnabled?: boolean;
     /**
      * @remarks
      * The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
@@ -160,6 +173,11 @@ export declare class CreateIdentityProviderResponseBodyDataSaml extends $dara.Mo
      * https://idp.example.com/entity
      */
     entityId?: string;
+    /**
+     * @remarks
+     * 首次配置默认关闭，更新省略时保留已保存的值。
+     */
+    jitProvisionEnabled?: boolean;
     /**
      * @remarks
      * Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.

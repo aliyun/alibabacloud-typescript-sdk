@@ -21,6 +21,14 @@ export class CreateIdentityProviderResponseBodyDataConfiguration extends $dara.M
   entityId?: string;
   /**
    * @remarks
+   * 上游实际状态，取值为 Enabled 或 Disabled。
+   * 
+   * @example
+   * Enabled
+   */
+  jitProvisionStatus?: string;
+  /**
+   * @remarks
    * Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
    * 
    * @example
@@ -39,6 +47,7 @@ export class CreateIdentityProviderResponseBodyDataConfiguration extends $dara.M
     return {
       bindingType: 'bindingType',
       entityId: 'entityId',
+      jitProvisionStatus: 'jitProvisionStatus',
       loginUrl: 'loginUrl',
       ssoStatus: 'ssoStatus',
     };
@@ -48,6 +57,7 @@ export class CreateIdentityProviderResponseBodyDataConfiguration extends $dara.M
     return {
       bindingType: 'string',
       entityId: 'string',
+      jitProvisionStatus: 'string',
       loginUrl: 'string',
       ssoStatus: 'string',
     };
@@ -105,6 +115,11 @@ export class CreateIdentityProviderResponseBodyDataOidc extends $dara.Model {
   issuer?: string;
   /**
    * @remarks
+   * 首次配置默认关闭，更新省略时保留已保存的值。
+   */
+  jitProvisionEnabled?: boolean;
+  /**
+   * @remarks
    * The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
    * 
    * @example
@@ -158,6 +173,7 @@ export class CreateIdentityProviderResponseBodyDataOidc extends $dara.Model {
       clientId: 'clientId',
       discoveryEndpoint: 'discoveryEndpoint',
       issuer: 'issuer',
+      jitProvisionEnabled: 'jitProvisionEnabled',
       jwksUri: 'jwksUri',
       pkceRequired: 'pkceRequired',
       scopes: 'scopes',
@@ -174,6 +190,7 @@ export class CreateIdentityProviderResponseBodyDataOidc extends $dara.Model {
       clientId: 'string',
       discoveryEndpoint: 'string',
       issuer: 'string',
+      jitProvisionEnabled: 'boolean',
       jwksUri: 'string',
       pkceRequired: 'boolean',
       scopes: { 'type': 'array', 'itemType': 'string' },
@@ -214,6 +231,11 @@ export class CreateIdentityProviderResponseBodyDataSaml extends $dara.Model {
   entityId?: string;
   /**
    * @remarks
+   * 首次配置默认关闭，更新省略时保留已保存的值。
+   */
+  jitProvisionEnabled?: boolean;
+  /**
+   * @remarks
    * Required for manual entry. It must be an absolute HTTPS URL and cannot contain user credentials or fragments.
    * 
    * @example
@@ -232,6 +254,7 @@ export class CreateIdentityProviderResponseBodyDataSaml extends $dara.Model {
     return {
       bindingType: 'bindingType',
       entityId: 'entityId',
+      jitProvisionEnabled: 'jitProvisionEnabled',
       loginUrl: 'loginUrl',
       x509Certificates: 'x509Certificates',
     };
@@ -241,6 +264,7 @@ export class CreateIdentityProviderResponseBodyDataSaml extends $dara.Model {
     return {
       bindingType: 'string',
       entityId: 'string',
+      jitProvisionEnabled: 'boolean',
       loginUrl: 'string',
       x509Certificates: { 'type': 'array', 'itemType': 'string' },
     };

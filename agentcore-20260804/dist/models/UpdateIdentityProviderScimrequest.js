@@ -29,11 +29,15 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class UpdateIdentityProviderSCIMRequestBody extends $dara.Model {
     static names() {
         return {
+            clearSource: 'clearSource',
+            confirmation: 'confirmation',
             syncEnabled: 'syncEnabled',
         };
     }
     static types() {
         return {
+            clearSource: 'string',
+            confirmation: 'string',
             syncEnabled: 'boolean',
         };
     }
