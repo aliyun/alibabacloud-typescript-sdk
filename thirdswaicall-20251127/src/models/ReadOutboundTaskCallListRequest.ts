@@ -48,6 +48,11 @@ export class ReadOutboundTaskCallListRequest extends $dara.Model {
   callEndTimeEnd?: number;
   /**
    * @example
+   * call_123456
+   */
+  callId?: string;
+  /**
+   * @example
    * 1735689600000
    */
   callStartTimeBegin?: number;
@@ -119,6 +124,11 @@ export class ReadOutboundTaskCallListRequest extends $dara.Model {
   taskId?: string;
   /**
    * @example
+   * ["INVALID_NUMBER","USER_REJECTED"]
+   */
+  unconnectedReasonList?: string[];
+  /**
+   * @example
    * 123456789
    */
   userId?: string;
@@ -126,6 +136,7 @@ export class ReadOutboundTaskCallListRequest extends $dara.Model {
     return {
       callEndTimeBegin: 'CallEndTimeBegin',
       callEndTimeEnd: 'CallEndTimeEnd',
+      callId: 'CallId',
       callStartTimeBegin: 'CallStartTimeBegin',
       callStartTimeEnd: 'CallStartTimeEnd',
       callerUacAccountId: 'CallerUacAccountId',
@@ -141,6 +152,7 @@ export class ReadOutboundTaskCallListRequest extends $dara.Model {
       size: 'Size',
       structuredLabelTags: 'StructuredLabelTags',
       taskId: 'TaskId',
+      unconnectedReasonList: 'UnconnectedReasonList',
       userId: 'UserId',
     };
   }
@@ -149,6 +161,7 @@ export class ReadOutboundTaskCallListRequest extends $dara.Model {
     return {
       callEndTimeBegin: 'number',
       callEndTimeEnd: 'number',
+      callId: 'string',
       callStartTimeBegin: 'number',
       callStartTimeEnd: 'number',
       callerUacAccountId: 'string',
@@ -164,6 +177,7 @@ export class ReadOutboundTaskCallListRequest extends $dara.Model {
       size: 'number',
       structuredLabelTags: { 'type': 'array', 'itemType': ReadOutboundTaskCallListRequestStructuredLabelTags },
       taskId: 'string',
+      unconnectedReasonList: { 'type': 'array', 'itemType': 'string' },
       userId: 'string',
     };
   }
@@ -180,6 +194,9 @@ export class ReadOutboundTaskCallListRequest extends $dara.Model {
     }
     if(Array.isArray(this.structuredLabelTags)) {
       $dara.Model.validateArray(this.structuredLabelTags);
+    }
+    if(Array.isArray(this.unconnectedReasonList)) {
+      $dara.Model.validateArray(this.unconnectedReasonList);
     }
     super.validate();
   }

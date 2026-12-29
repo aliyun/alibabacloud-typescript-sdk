@@ -200,6 +200,10 @@ export default class Client extends OpenApi {
       request.structuredLabelTagsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.structuredLabelTags, "StructuredLabelTags", "json");
     }
 
+    if (!$dara.isNull(tmpReq.unconnectedReasonList)) {
+      request.unconnectedReasonListShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.unconnectedReasonList, "UnconnectedReasonList", "json");
+    }
+
     let body : {[key: string ]: any} = { };
     if (!$dara.isNull(request.callEndTimeBegin)) {
       body["CallEndTimeBegin"] = request.callEndTimeBegin;
@@ -207,6 +211,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.callEndTimeEnd)) {
       body["CallEndTimeEnd"] = request.callEndTimeEnd;
+    }
+
+    if (!$dara.isNull(request.callId)) {
+      body["CallId"] = request.callId;
     }
 
     if (!$dara.isNull(request.callStartTimeBegin)) {
@@ -267,6 +275,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.taskId)) {
       body["TaskId"] = request.taskId;
+    }
+
+    if (!$dara.isNull(request.unconnectedReasonListShrink)) {
+      body["UnconnectedReasonList"] = request.unconnectedReasonListShrink;
     }
 
     if (!$dara.isNull(request.userId)) {

@@ -166,6 +166,11 @@ export class ReadOutboundTaskCallListResponseBodyRecords extends $dara.Model {
   hangupDirection?: string;
   /**
    * @example
+   * user
+   */
+  hangupDirectionCode?: string;
+  /**
+   * @example
    * 1
    */
   id?: number;
@@ -242,6 +247,11 @@ export class ReadOutboundTaskCallListResponseBodyRecords extends $dara.Model {
   ttsVoiceDesc?: string;
   /**
    * @example
+   * USER_REJECTED
+   */
+  unconnectedReason?: string;
+  /**
+   * @example
    * 123456789
    */
   userId?: string;
@@ -263,6 +273,7 @@ export class ReadOutboundTaskCallListResponseBodyRecords extends $dara.Model {
       gmtCreate: 'GmtCreate',
       gmtModified: 'GmtModified',
       hangupDirection: 'HangupDirection',
+      hangupDirectionCode: 'HangupDirectionCode',
       id: 'Id',
       instanceId: 'InstanceId',
       labelTags: 'LabelTags',
@@ -279,6 +290,7 @@ export class ReadOutboundTaskCallListResponseBodyRecords extends $dara.Model {
       tenantId: 'TenantId',
       ttsVoiceCode: 'TtsVoiceCode',
       ttsVoiceDesc: 'TtsVoiceDesc',
+      unconnectedReason: 'UnconnectedReason',
       userId: 'UserId',
     };
   }
@@ -301,6 +313,7 @@ export class ReadOutboundTaskCallListResponseBodyRecords extends $dara.Model {
       gmtCreate: 'string',
       gmtModified: 'string',
       hangupDirection: 'string',
+      hangupDirectionCode: 'string',
       id: 'number',
       instanceId: 'string',
       labelTags: { 'type': 'array', 'itemType': 'string' },
@@ -317,6 +330,7 @@ export class ReadOutboundTaskCallListResponseBodyRecords extends $dara.Model {
       tenantId: 'string',
       ttsVoiceCode: 'string',
       ttsVoiceDesc: 'string',
+      unconnectedReason: 'string',
       userId: 'string',
     };
   }

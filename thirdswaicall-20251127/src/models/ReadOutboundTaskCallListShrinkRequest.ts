@@ -15,6 +15,11 @@ export class ReadOutboundTaskCallListShrinkRequest extends $dara.Model {
   callEndTimeEnd?: number;
   /**
    * @example
+   * call_123456
+   */
+  callId?: string;
+  /**
+   * @example
    * 1735689600000
    */
   callStartTimeBegin?: number;
@@ -86,6 +91,11 @@ export class ReadOutboundTaskCallListShrinkRequest extends $dara.Model {
   taskId?: string;
   /**
    * @example
+   * ["INVALID_NUMBER","USER_REJECTED"]
+   */
+  unconnectedReasonListShrink?: string;
+  /**
+   * @example
    * 123456789
    */
   userId?: string;
@@ -93,6 +103,7 @@ export class ReadOutboundTaskCallListShrinkRequest extends $dara.Model {
     return {
       callEndTimeBegin: 'CallEndTimeBegin',
       callEndTimeEnd: 'CallEndTimeEnd',
+      callId: 'CallId',
       callStartTimeBegin: 'CallStartTimeBegin',
       callStartTimeEnd: 'CallStartTimeEnd',
       callerUacAccountId: 'CallerUacAccountId',
@@ -108,6 +119,7 @@ export class ReadOutboundTaskCallListShrinkRequest extends $dara.Model {
       size: 'Size',
       structuredLabelTagsShrink: 'StructuredLabelTags',
       taskId: 'TaskId',
+      unconnectedReasonListShrink: 'UnconnectedReasonList',
       userId: 'UserId',
     };
   }
@@ -116,6 +128,7 @@ export class ReadOutboundTaskCallListShrinkRequest extends $dara.Model {
     return {
       callEndTimeBegin: 'number',
       callEndTimeEnd: 'number',
+      callId: 'string',
       callStartTimeBegin: 'number',
       callStartTimeEnd: 'number',
       callerUacAccountId: 'string',
@@ -131,6 +144,7 @@ export class ReadOutboundTaskCallListShrinkRequest extends $dara.Model {
       size: 'number',
       structuredLabelTagsShrink: 'string',
       taskId: 'string',
+      unconnectedReasonListShrink: 'string',
       userId: 'string',
     };
   }
