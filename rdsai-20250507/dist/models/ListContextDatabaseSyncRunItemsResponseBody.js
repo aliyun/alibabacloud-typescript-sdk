@@ -23,9 +23,34 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.ListContextDatabaseSyncRunItemsResponseBody = exports.ListContextDatabaseSyncRunItemsResponseBodyData = exports.ListContextDatabaseSyncRunItemsResponseBodyDataItems = void 0;
+exports.ListContextDatabaseSyncRunItemsResponseBody = exports.ListContextDatabaseSyncRunItemsResponseBodyData = exports.ListContextDatabaseSyncRunItemsResponseBodyDataItems = exports.ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
+class ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult extends $dara.Model {
+    static names() {
+        return {
+            displayNameConflict: 'DisplayNameConflict',
+            parentConflict: 'ParentConflict',
+            targetNodeId: 'TargetNodeId',
+            targetNodeType: 'TargetNodeType',
+        };
+    }
+    static types() {
+        return {
+            displayNameConflict: 'boolean',
+            parentConflict: 'boolean',
+            targetNodeId: 'string',
+            targetNodeType: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult = ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult;
 class ListContextDatabaseSyncRunItemsResponseBodyDataItems extends $dara.Model {
     static names() {
         return {
@@ -33,8 +58,11 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems extends $dara.Model {
             ctxdbDocumentId: 'CtxdbDocumentId',
             decision: 'Decision',
             decisionCategory: 'DecisionCategory',
+            itemKind: 'ItemKind',
             linkHop: 'LinkHop',
             linkParentProviderDocumentId: 'LinkParentProviderDocumentId',
+            nodeItemKey: 'NodeItemKey',
+            nodeResult: 'NodeResult',
             providerDocumentId: 'ProviderDocumentId',
             reason: 'Reason',
             sizeBytes: 'SizeBytes',
@@ -42,6 +70,7 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems extends $dara.Model {
             sourceRecordId: 'SourceRecordId',
             title: 'Title',
             updatedAt: 'UpdatedAt',
+            writeState: 'WriteState',
         };
     }
     static types() {
@@ -50,8 +79,11 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems extends $dara.Model {
             ctxdbDocumentId: 'string',
             decision: 'string',
             decisionCategory: 'string',
+            itemKind: 'string',
             linkHop: 'number',
             linkParentProviderDocumentId: 'string',
+            nodeItemKey: 'string',
+            nodeResult: ListContextDatabaseSyncRunItemsResponseBodyDataItemsNodeResult,
             providerDocumentId: 'string',
             reason: 'string',
             sizeBytes: 'number',
@@ -59,9 +91,13 @@ class ListContextDatabaseSyncRunItemsResponseBodyDataItems extends $dara.Model {
             sourceRecordId: 'string',
             title: 'string',
             updatedAt: 'string',
+            writeState: 'string',
         };
     }
     validate() {
+        if (this.nodeResult && typeof this.nodeResult.validate === 'function') {
+            this.nodeResult.validate();
+        }
         super.validate();
     }
     constructor(map) {

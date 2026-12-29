@@ -23,9 +23,44 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetContextDatabaseSyncRunResponseBody = exports.GetContextDatabaseSyncRunResponseBodyData = exports.GetContextDatabaseSyncRunResponseBodyDataSummary = void 0;
+exports.GetContextDatabaseSyncRunResponseBody = exports.GetContextDatabaseSyncRunResponseBodyData = exports.GetContextDatabaseSyncRunResponseBodyDataSummary = exports.GetContextDatabaseSyncRunResponseBodyDataSummaryNodes = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
+class GetContextDatabaseSyncRunResponseBodyDataSummaryNodes extends $dara.Model {
+    static names() {
+        return {
+            applied: 'Applied',
+            blocked: 'Blocked',
+            conflicts: 'Conflicts',
+            deletePending: 'DeletePending',
+            deleted: 'Deleted',
+            observed: 'Observed',
+            retained: 'Retained',
+            scanComplete: 'ScanComplete',
+            targetAbsent: 'TargetAbsent',
+        };
+    }
+    static types() {
+        return {
+            applied: 'number',
+            blocked: 'number',
+            conflicts: 'number',
+            deletePending: 'number',
+            deleted: 'number',
+            observed: 'number',
+            retained: 'number',
+            scanComplete: 'boolean',
+            targetAbsent: 'number',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.GetContextDatabaseSyncRunResponseBodyDataSummaryNodes = GetContextDatabaseSyncRunResponseBodyDataSummaryNodes;
 class GetContextDatabaseSyncRunResponseBodyDataSummary extends $dara.Model {
     static names() {
         return {
@@ -33,6 +68,7 @@ class GetContextDatabaseSyncRunResponseBodyDataSummary extends $dara.Model {
             deferred: 'Deferred',
             failed: 'Failed',
             metadataUpdated: 'MetadataUpdated',
+            nodes: 'Nodes',
             processing: 'Processing',
             skipped: 'Skipped',
             unchanged: 'Unchanged',
@@ -46,6 +82,7 @@ class GetContextDatabaseSyncRunResponseBodyDataSummary extends $dara.Model {
             deferred: 'number',
             failed: 'number',
             metadataUpdated: 'number',
+            nodes: GetContextDatabaseSyncRunResponseBodyDataSummaryNodes,
             processing: 'number',
             skipped: 'number',
             unchanged: 'number',
@@ -54,6 +91,9 @@ class GetContextDatabaseSyncRunResponseBodyDataSummary extends $dara.Model {
         };
     }
     validate() {
+        if (this.nodes && typeof this.nodes.validate === 'function') {
+            this.nodes.validate();
+        }
         super.validate();
     }
     constructor(map) {

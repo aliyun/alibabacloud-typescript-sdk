@@ -13,21 +13,26 @@ export declare class ListScheduledTasksResponseBodySchedules extends $dara.Model
      * The description of the inspection.
      *
      * @example
-     * Automatically inspects ApsaraDB RDS instances in the production environment at 02:00 every day
+     * Automatically inspect production ApsaraDB RDS instances at 2:00 AM every day
      */
     description?: string;
     /**
      * @remarks
-     * The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
-     * * DAILY: every day
-     * * Monday: Monday
-     * * Tuesday: Tuesday
-     * * Wednesday: Wednesday
-     * * Thursday: Thursday
-     * * Friday: Friday
-     * * Saturday: Saturday
-     * * Sunday: Sunday
-     * ### Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the backend uses DAILY as the inspection frequency.
+     * Indicates whether the scheduled inspection is enabled. A value of false indicates that the inspection is paused.
+     */
+    enabled?: boolean;
+    /**
+     * @remarks
+     * The inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
+     * * DAILY: Every day.
+     * * Monday: Monday.
+     * * Tuesday: Tuesday.
+     * * Wednesday: Wednesday.
+     * * Thursday: Thursday.
+     * * Friday: Friday.
+     * * Saturday: Saturday.
+     * * Sunday: Sunday.
+     * ### Note: DAILY overrides specific days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.
      *
      * @example
      * Monday
@@ -67,7 +72,7 @@ export declare class ListScheduledTasksResponseBodySchedules extends $dara.Model
     regionId?: string;
     /**
      * @remarks
-     * The language used for the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.
+     * The language of the report. zh-CN indicates Simplified Chinese, zh-TW indicates Traditional Chinese, en-US indicates English, and ja-JP indicates Japanese.
      *
      * @example
      * zh-CN

@@ -788,8 +788,8 @@ class Client extends openapi_core_1.default {
      * Creates an import task.
      *
      * @remarks
-     * Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
-     * On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.
+     * You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+     * Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.
      *
      * @param tmpReq - CreateContextDatabaseSyncJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -799,15 +799,27 @@ class Client extends openapi_core_1.default {
         tmpReq.validate();
         let request = new $_model.CreateContextDatabaseSyncJobShrinkRequest({});
         openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.customMetadataMapping)) {
+            request.customMetadataMappingShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.customMetadataMapping, "CustomMetadataMapping", "json");
+        }
         if (!$dara.isNull(tmpReq.filters)) {
             request.filtersShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.filters, "Filters", "json");
+        }
+        if (!$dara.isNull(tmpReq.jobConfig)) {
+            request.jobConfigShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.jobConfig, "JobConfig", "json");
         }
         let query = {};
         if (!$dara.isNull(request.clientToken)) {
             query["ClientToken"] = request.clientToken;
         }
+        if (!$dara.isNull(request.customMetadataMappingShrink)) {
+            query["CustomMetadataMapping"] = request.customMetadataMappingShrink;
+        }
         if (!$dara.isNull(request.filtersShrink)) {
             query["Filters"] = request.filtersShrink;
+        }
+        if (!$dara.isNull(request.jobConfigShrink)) {
+            query["JobConfig"] = request.jobConfigShrink;
         }
         if (!$dara.isNull(request.knowledgeBaseId)) {
             query["KnowledgeBaseId"] = request.knowledgeBaseId;
@@ -850,8 +862,8 @@ class Client extends openapi_core_1.default {
      * Creates an import task.
      *
      * @remarks
-     * Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
-     * On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.
+     * You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+     * Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.
      *
      * @param request - CreateContextDatabaseSyncJobRequest
      * @returns CreateContextDatabaseSyncJobResponse
@@ -3488,7 +3500,7 @@ class Client extends openapi_core_1.default {
         return await this.getContextDatabaseSyncDiscoveryTaskWithOptions(request, runtime);
     }
     /**
-     * Retrieves the details of an import job.
+     * Retrieves the details of an import task.
      *
      * @remarks
      * Retrieves the details of a job.
@@ -3523,7 +3535,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.GetContextDatabaseSyncJobResponse({}));
     }
     /**
-     * Retrieves the details of an import job.
+     * Retrieves the details of an import task.
      *
      * @remarks
      * Retrieves the details of a job.
@@ -4777,7 +4789,7 @@ class Client extends openapi_core_1.default {
      * Lists import jobs.
      *
      * @remarks
-     * The list API returns paginated results by default. Page and PageSize are optional parameters.
+     * By default, the list operation returns paginated results. Page and PageSize are optional parameters.
      * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
      *
      * @param request - ListContextDatabaseSyncJobsRequest
@@ -4819,7 +4831,7 @@ class Client extends openapi_core_1.default {
      * Lists import jobs.
      *
      * @remarks
-     * The list API returns paginated results by default. Page and PageSize are optional parameters.
+     * By default, the list operation returns paginated results. Page and PageSize are optional parameters.
      * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
      *
      * @param request - ListContextDatabaseSyncJobsRequest
@@ -4875,10 +4887,10 @@ class Client extends openapi_core_1.default {
         return await this.listContextDatabaseSyncPluginsWithOptions(request, runtime);
     }
     /**
-     * Lists the run records.
+     * Lists run records.
      *
      * @remarks
-     * By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+     * The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
      * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
      *
      * @param request - ListContextDatabaseSyncRunItemsRequest
@@ -4917,10 +4929,10 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.ListContextDatabaseSyncRunItemsResponse({}));
     }
     /**
-     * Lists the run records.
+     * Lists run records.
      *
      * @remarks
-     * By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+     * The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
      * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
      *
      * @param request - ListContextDatabaseSyncRunItemsRequest
@@ -4990,8 +5002,8 @@ class Client extends openapi_core_1.default {
      * Lists runs.
      *
      * @remarks
-     * The list API returns paginated results by default. Page and PageSize are optional parameters.
-     * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
+     * By default, the list API returns paginated results. Page and PageSize are optional parameters.
+     * The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.
      *
      * @param request - ListContextDatabaseSyncRunsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5032,8 +5044,8 @@ class Client extends openapi_core_1.default {
      * Lists runs.
      *
      * @remarks
-     * The list API returns paginated results by default. Page and PageSize are optional parameters.
-     * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
+     * By default, the list API returns paginated results. Page and PageSize are optional parameters.
+     * The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.
      *
      * @param request - ListContextDatabaseSyncRunsRequest
      * @returns ListContextDatabaseSyncRunsResponse
@@ -5398,7 +5410,7 @@ class Client extends openapi_core_1.default {
         return await this.listLLMTokenUsageWithOptions(request, runtime);
     }
     /**
-     * Queries a list of basic information about all inspection configurations for a specified user ID.
+     * Queries a list of basic information for all inspection configurations under a specified user ID.
      *
      * @param request - ListScheduledTasksRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -5433,7 +5445,7 @@ class Client extends openapi_core_1.default {
         return $dara.cast(await this.callApi(params, req, runtime), new $_model.ListScheduledTasksResponse({}));
     }
     /**
-     * Queries a list of basic information about all inspection configurations for a specified user ID.
+     * Queries a list of basic information for all inspection configurations under a specified user ID.
      *
      * @param request - ListScheduledTasksRequest
      * @returns ListScheduledTasksResponse
@@ -6179,6 +6191,9 @@ class Client extends openapi_core_1.default {
         let query = {};
         if (!$dara.isNull(request.description)) {
             query["Description"] = request.description;
+        }
+        if (!$dara.isNull(request.enabled)) {
+            query["Enabled"] = request.enabled;
         }
         if (!$dara.isNull(request.frequency)) {
             query["Frequency"] = request.frequency;
@@ -7254,7 +7269,7 @@ class Client extends openapi_core_1.default {
      * Updates the metadata of an import task.
      *
      * @remarks
-     * For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.
+     * For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
      *
      * @param tmpReq - UpdateContextDatabaseSyncJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -7264,18 +7279,30 @@ class Client extends openapi_core_1.default {
         tmpReq.validate();
         let request = new $_model.UpdateContextDatabaseSyncJobShrinkRequest({});
         openapi_core_2.OpenApiUtil.convert(tmpReq, request);
+        if (!$dara.isNull(tmpReq.customMetadataMapping)) {
+            request.customMetadataMappingShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.customMetadataMapping, "CustomMetadataMapping", "json");
+        }
         if (!$dara.isNull(tmpReq.filters)) {
             request.filtersShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.filters, "Filters", "json");
+        }
+        if (!$dara.isNull(tmpReq.jobConfig)) {
+            request.jobConfigShrink = openapi_core_2.OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.jobConfig, "JobConfig", "json");
         }
         let query = {};
         if (!$dara.isNull(request.clientToken)) {
             query["ClientToken"] = request.clientToken;
+        }
+        if (!$dara.isNull(request.customMetadataMappingShrink)) {
+            query["CustomMetadataMapping"] = request.customMetadataMappingShrink;
         }
         if (!$dara.isNull(request.enabled)) {
             query["Enabled"] = request.enabled;
         }
         if (!$dara.isNull(request.filtersShrink)) {
             query["Filters"] = request.filtersShrink;
+        }
+        if (!$dara.isNull(request.jobConfigShrink)) {
+            query["JobConfig"] = request.jobConfigShrink;
         }
         if (!$dara.isNull(request.jobId)) {
             query["JobId"] = request.jobId;
@@ -7312,7 +7339,7 @@ class Client extends openapi_core_1.default {
      * Updates the metadata of an import task.
      *
      * @remarks
-     * For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.
+     * For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
      *
      * @param request - UpdateContextDatabaseSyncJobRequest
      * @returns UpdateContextDatabaseSyncJobResponse

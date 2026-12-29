@@ -30,8 +30,10 @@ class UpdateContextDatabaseSyncJobShrinkRequest extends $dara.Model {
     static names() {
         return {
             clientToken: 'ClientToken',
+            customMetadataMappingShrink: 'CustomMetadataMapping',
             enabled: 'Enabled',
             filtersShrink: 'Filters',
+            jobConfigShrink: 'JobConfig',
             jobId: 'JobId',
             name: 'Name',
             targetKnowledgeBaseId: 'TargetKnowledgeBaseId',
@@ -42,8 +44,10 @@ class UpdateContextDatabaseSyncJobShrinkRequest extends $dara.Model {
     static types() {
         return {
             clientToken: 'string',
+            customMetadataMappingShrink: 'string',
             enabled: 'boolean',
             filtersShrink: 'string',
+            jobConfigShrink: 'string',
             jobId: 'string',
             name: 'string',
             targetKnowledgeBaseId: 'string',

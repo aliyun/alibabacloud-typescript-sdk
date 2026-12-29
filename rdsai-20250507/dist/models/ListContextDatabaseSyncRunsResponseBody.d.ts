@@ -1,8 +1,92 @@
 import * as $dara from '@darabonba/typescript';
+export declare class ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes extends $dara.Model {
+    /**
+     * @remarks
+     * The number of node operations that were written and confirmed by read-back during this run, including creating folders, creating or binding documents, and updating node names or locations.
+     *
+     * @example
+     * 5
+     */
+    applied?: number;
+    /**
+     * @remarks
+     * The number of nodes that failed to synchronize because target-side validation failed or the write operation was rejected. Each node is counted only once. For specific reasons, refer to the run details.
+     *
+     * @example
+     * 1
+     */
+    blocked?: number;
+    /**
+     * @remarks
+     * The number of nodes whose names or locations on the target side are inconsistent with those on the source side, and user modifications are retained according to the conflict policy.
+     *
+     * @example
+     * 0
+     */
+    conflicts?: number;
+    /**
+     * @remarks
+     * The number of documents that are confirmed deleted on the source side, for which deletion has been initiated on the target side and is pending completion.
+     *
+     * @example
+     * 1
+     */
+    deletePending?: number;
+    /**
+     * @remarks
+     * The number of folders that are confirmed deleted on the source side and have been deleted on the target side with confirmed non-existence.
+     *
+     * @example
+     * 2
+     */
+    deleted?: number;
+    /**
+     * @remarks
+     * The number of source directory nodes observed during this run, deduplicated by source node keys.
+     *
+     * @example
+     * 12
+     */
+    observed?: number;
+    /**
+     * @remarks
+     * The number of nodes that are confirmed deleted on the source side but retained on the target side according to the keep policy.
+     *
+     * @example
+     * 0
+     */
+    retained?: number;
+    /**
+     * @remarks
+     * Indicates whether the source directory was fully scanned during this run. If the value is false, deletions on the source side are not processed. The related judgment is deferred to the next run with a full scan, and the run status is partial.
+     *
+     * @example
+     * true
+     */
+    scanComplete?: boolean;
+    /**
+     * @remarks
+     * The number of source nodes whose corresponding nodes on the target side no longer exist, typically because they were manually deleted by users. These nodes are not automatically rebuilt.
+     *
+     * @example
+     * 1
+     */
+    targetAbsent?: number;
+    static names(): {
+        [key: string]: string;
+    };
+    static types(): {
+        [key: string]: any;
+    };
+    validate(): void;
+    constructor(map?: {
+        [key: string]: any;
+    });
+}
 export declare class ListContextDatabaseSyncRunsResponseBodyDataRunsSummary extends $dara.Model {
     /**
      * @remarks
-     * The number of canceled items.
+     * The number of cancelled items.
      *
      * @example
      * 0
@@ -32,6 +116,11 @@ export declare class ListContextDatabaseSyncRunsResponseBodyDataRunsSummary exte
      * 2
      */
     metadataUpdated?: number;
+    /**
+     * @remarks
+     * The summary statistics of source directory node synchronization. This field is returned only when the job is configured with structureMode=source-tree or sourceDeletion=delete-confirmed.
+     */
+    nodes?: ListContextDatabaseSyncRunsResponseBodyDataRunsSummaryNodes;
     /**
      * @remarks
      * The number of items being processed.
@@ -123,7 +212,7 @@ export declare class ListContextDatabaseSyncRunsResponseBodyDataRuns extends $da
     force?: boolean;
     /**
      * @remarks
-     * The configuration version number of the import job.
+     * The version number of the import job configuration.
      *
      * @example
      * 3
@@ -155,7 +244,7 @@ export declare class ListContextDatabaseSyncRunsResponseBodyDataRuns extends $da
     knowledgeBaseId?: string;
     /**
      * @remarks
-     * The latest error message.
+     * The most recent error message.
      *
      * @example
      * The data source authorization has expired

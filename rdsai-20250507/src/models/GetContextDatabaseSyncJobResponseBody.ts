@@ -84,18 +84,104 @@ export class GetContextDatabaseSyncJobResponseBodyDataFilters extends $dara.Mode
   }
 }
 
+export class GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync extends $dara.Model {
+  /**
+   * @remarks
+   * The source deletion policy. Valid values:
+   * - keep: Retains the content on the target side after the source node is deleted.
+   * - delete-confirmed: Synchronously deletes the corresponding content on the target side after confirming that the source is deleted.
+   * 
+   * @example
+   * keep
+   */
+  sourceDeletion?: string;
+  /**
+   * @remarks
+   * The structure conflict policy on the target side. Valid values:
+   * - preserve-user: Retains the node names or locations modified by users on the target side without overwriting them with source values.
+   * - source-wins: Overwrites target values with source values.
+   * 
+   * @example
+   * preserve-user
+   */
+  structureConflict?: string;
+  /**
+   * @remarks
+   * The directory structure mode. Valid values:
+   * - flat: Does not retain the source directory hierarchy and writes documents directly to the target knowledge base.
+   * - source-tree: Creates a folder hierarchy in the target knowledge base based on the source directory structure.
+   * 
+   * @example
+   * source-tree
+   */
+  structureMode?: string;
+  static names(): { [key: string]: string } {
+    return {
+      sourceDeletion: 'SourceDeletion',
+      structureConflict: 'StructureConflict',
+      structureMode: 'StructureMode',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      sourceDeletion: 'string',
+      structureConflict: 'string',
+      structureMode: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetContextDatabaseSyncJobResponseBodyDataJobConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The source directory node synchronization configuration.
+   */
+  nodeSync?: GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync;
+  static names(): { [key: string]: string } {
+    return {
+      nodeSync: 'NodeSync',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      nodeSync: GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync,
+    };
+  }
+
+  validate() {
+    if(this.nodeSync && typeof (this.nodeSync as any).validate === 'function') {
+      (this.nodeSync as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetContextDatabaseSyncJobResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The reason for the automatic pause.
+   * The reason for automatic pause.
    * 
    * @example
-   * 3 consecutive execution failures
+   * 3 consecutive run failures
    */
   autoPauseReason?: string;
   /**
    * @remarks
-   * Indicates whether the job is automatically paused.
+   * Indicates whether the task is automatically paused.
    * 
    * @example
    * true
@@ -111,7 +197,15 @@ export class GetContextDatabaseSyncJobResponseBodyData extends $dara.Model {
   configVersion?: number;
   /**
    * @remarks
-   * Indicates whether the job is enabled.
+   * The custom metadata mapping part of the task. It is a JSON string where the keys are metadata field names. This field is not returned if it is not configured.
+   * 
+   * @example
+   * {"Document title":{"from":"source.title"}}
+   */
+  customMetadataMapping?: string;
+  /**
+   * @remarks
+   * Indicates whether the task is enabled.
    * 
    * @example
    * true
@@ -135,12 +229,25 @@ export class GetContextDatabaseSyncJobResponseBodyData extends $dara.Model {
   id?: string;
   /**
    * @remarks
+   * The currently effective configuration of the task, which currently only includes nodeSync.
+   */
+  jobConfig?: GetContextDatabaseSyncJobResponseBodyDataJobConfig;
+  /**
+   * @remarks
    * The target knowledge base ID.
    * 
    * @example
    * kb-as1llqmkol****
    */
   knowledgeBaseId?: string;
+  /**
+   * @remarks
+   * The complete metadata mapping that finally takes effect for the task, which is the result of merging the source default mapping and the custom mapping. It is a JSON string where the keys are metadata field names.
+   * 
+   * @example
+   * {"Source platform":"Feishu","create_timestamp":{"from":"source.sourceCreatedAt"}}
+   */
+  metadataMapping?: string;
   /**
    * @remarks
    * The name.
@@ -151,7 +258,7 @@ export class GetContextDatabaseSyncJobResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The next execution time.
+   * The next run time.
    * 
    * @example
    * 2026-09-23T10:00:00+08:00
@@ -159,7 +266,7 @@ export class GetContextDatabaseSyncJobResponseBodyData extends $dara.Model {
   nextRunAt?: string;
   /**
    * @remarks
-   * The schedule type. Valid values: interval and daily-times.
+   * The schedule type. Valid values: interval, daily-times.
    * 
    * @example
    * daily-times
@@ -186,10 +293,13 @@ export class GetContextDatabaseSyncJobResponseBodyData extends $dara.Model {
       autoPauseReason: 'AutoPauseReason',
       autoPaused: 'AutoPaused',
       configVersion: 'ConfigVersion',
+      customMetadataMapping: 'CustomMetadataMapping',
       enabled: 'Enabled',
       filters: 'Filters',
       id: 'Id',
+      jobConfig: 'JobConfig',
       knowledgeBaseId: 'KnowledgeBaseId',
+      metadataMapping: 'MetadataMapping',
       name: 'Name',
       nextRunAt: 'NextRunAt',
       scheduleType: 'ScheduleType',
@@ -203,10 +313,13 @@ export class GetContextDatabaseSyncJobResponseBodyData extends $dara.Model {
       autoPauseReason: 'string',
       autoPaused: 'boolean',
       configVersion: 'number',
+      customMetadataMapping: 'string',
       enabled: 'boolean',
       filters: GetContextDatabaseSyncJobResponseBodyDataFilters,
       id: 'string',
+      jobConfig: GetContextDatabaseSyncJobResponseBodyDataJobConfig,
       knowledgeBaseId: 'string',
+      metadataMapping: 'string',
       name: 'string',
       nextRunAt: 'string',
       scheduleType: 'string',
@@ -218,6 +331,9 @@ export class GetContextDatabaseSyncJobResponseBodyData extends $dara.Model {
   validate() {
     if(this.filters && typeof (this.filters as any).validate === 'function') {
       (this.filters as any).validate();
+    }
+    if(this.jobConfig && typeof (this.jobConfig as any).validate === 'function') {
+      (this.jobConfig as any).validate();
     }
     super.validate();
   }

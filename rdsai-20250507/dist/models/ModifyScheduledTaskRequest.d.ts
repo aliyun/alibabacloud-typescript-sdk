@@ -10,16 +10,21 @@ export declare class ModifyScheduledTaskRequest extends $dara.Model {
     description?: string;
     /**
      * @remarks
+     * Specifies whether to enable the scheduled inspection. This parameter is valid only when passed together with ScheduledId. Set this parameter to false to pause subsequent schedules and retain the task, or set it to true to resume the task at the next scheduled time. If this parameter is not specified, the original state is retained.
+     */
+    enabled?: boolean;
+    /**
+     * @remarks
      * The new inspection frequency. Separate multiple values with commas (,). Default value: DAILY. Valid values:
-     * - DAILY: Every day.
-     * - Monday: Monday.
-     * - Tuesday: Tuesday.
-     * - Wednesday: Wednesday.
-     * - Thursday: Thursday.
-     * - Friday: Friday.
-     * - Saturday: Saturday.
-     * - Sunday: Sunday.
-     * ### Note: DAILY overrides specific days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.
+     * * DAILY: every day
+     * * Monday: Monday
+     * * Tuesday: Tuesday
+     * * Wednesday: Wednesday
+     * * Thursday: Thursday
+     * * Friday: Friday
+     * * Saturday: Saturday
+     * * Sunday: Sunday
+     * ### Note: DAILY overrides the days of the week. For example, if you specify DAILY,Monday, the system uses DAILY as the inspection frequency.
      *
      * @example
      * Monday
@@ -27,7 +32,7 @@ export declare class ModifyScheduledTaskRequest extends $dara.Model {
     frequency?: string;
     /**
      * @remarks
-     * The filter parameter for legacy inspection items. Separate multiple values with commas (,). This parameter takes effect only in the default MySQL template scenario. For custom templates, the inspection is performed based on the template content. If you do not specify this parameter or no valid items are provided, the original settings are retained.
+     * The filter parameter for legacy inspection items. Separate multiple values with commas (,). This parameter takes effect only in the default MySQL template scenario. For custom templates, the inspection is executed based on the template content. If this parameter is not specified or no valid items are provided, the original settings are retained.
      *
      * @example
      * instance_info, resource_usage
@@ -35,7 +40,7 @@ export declare class ModifyScheduledTaskRequest extends $dara.Model {
     inspectionItems?: string;
     /**
      * @remarks
-     * The new list of associated instance IDs. Separate multiple IDs with commas (,).
+     * The new list of associated instances. Separate multiple values with commas (,).
      *
      * @example
      * rm-2ze6mk259v322****,rm-2zef3b65430j0****
@@ -51,7 +56,7 @@ export declare class ModifyScheduledTaskRequest extends $dara.Model {
     name?: string;
     /**
      * @remarks
-     * The new language of the report. If you do not specify this parameter, the original configuration is retained. Valid values: zh-CN (Simplified Chinese), zh-TW (Traditional Chinese), en-US (English), and ja-JP (Japanese).
+     * The new language of the report. If this parameter is not specified, the original configuration is retained. Valid values: zh-CN (Simplified Chinese), zh-TW (Traditional Chinese), en-US (English), and ja-JP (Japanese).
      *
      * @example
      * zh-CN
@@ -77,7 +82,7 @@ export declare class ModifyScheduledTaskRequest extends $dara.Model {
     startTime?: string;
     /**
      * @remarks
-     * The new ID of the inspection template. You can call the ListInspectionConfigs operation with ConfigType set to template to query the templates accessible to the current user. If you specify a non-empty and accessible template ID, the original template is replaced. If you do not specify this parameter or leave it empty, the original template is retained.
+     * The new ID of the inspection template. You can call the ListInspectionConfigs operation with ConfigType set to template to query the templates accessible to the current user. If a non-empty and accessible template ID is specified, the original template is replaced. If this parameter is not specified or is left empty, the original template is retained.
      *
      * @example
      * system-default-mysql-template

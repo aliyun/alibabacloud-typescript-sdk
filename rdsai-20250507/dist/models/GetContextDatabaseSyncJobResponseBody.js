@@ -23,7 +23,7 @@ var __importStar = (this && this.__importStar) || function (mod) {
     return result;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.GetContextDatabaseSyncJobResponseBody = exports.GetContextDatabaseSyncJobResponseBodyData = exports.GetContextDatabaseSyncJobResponseBodyDataFilters = void 0;
+exports.GetContextDatabaseSyncJobResponseBody = exports.GetContextDatabaseSyncJobResponseBodyData = exports.GetContextDatabaseSyncJobResponseBodyDataJobConfig = exports.GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync = exports.GetContextDatabaseSyncJobResponseBodyDataFilters = void 0;
 // This file is auto-generated, don't edit it
 const $dara = __importStar(require("@darabonba/typescript"));
 class GetContextDatabaseSyncJobResponseBodyDataFilters extends $dara.Model {
@@ -65,16 +65,64 @@ class GetContextDatabaseSyncJobResponseBodyDataFilters extends $dara.Model {
     }
 }
 exports.GetContextDatabaseSyncJobResponseBodyDataFilters = GetContextDatabaseSyncJobResponseBodyDataFilters;
+class GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync extends $dara.Model {
+    static names() {
+        return {
+            sourceDeletion: 'SourceDeletion',
+            structureConflict: 'StructureConflict',
+            structureMode: 'StructureMode',
+        };
+    }
+    static types() {
+        return {
+            sourceDeletion: 'string',
+            structureConflict: 'string',
+            structureMode: 'string',
+        };
+    }
+    validate() {
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync = GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync;
+class GetContextDatabaseSyncJobResponseBodyDataJobConfig extends $dara.Model {
+    static names() {
+        return {
+            nodeSync: 'NodeSync',
+        };
+    }
+    static types() {
+        return {
+            nodeSync: GetContextDatabaseSyncJobResponseBodyDataJobConfigNodeSync,
+        };
+    }
+    validate() {
+        if (this.nodeSync && typeof this.nodeSync.validate === 'function') {
+            this.nodeSync.validate();
+        }
+        super.validate();
+    }
+    constructor(map) {
+        super(map);
+    }
+}
+exports.GetContextDatabaseSyncJobResponseBodyDataJobConfig = GetContextDatabaseSyncJobResponseBodyDataJobConfig;
 class GetContextDatabaseSyncJobResponseBodyData extends $dara.Model {
     static names() {
         return {
             autoPauseReason: 'AutoPauseReason',
             autoPaused: 'AutoPaused',
             configVersion: 'ConfigVersion',
+            customMetadataMapping: 'CustomMetadataMapping',
             enabled: 'Enabled',
             filters: 'Filters',
             id: 'Id',
+            jobConfig: 'JobConfig',
             knowledgeBaseId: 'KnowledgeBaseId',
+            metadataMapping: 'MetadataMapping',
             name: 'Name',
             nextRunAt: 'NextRunAt',
             scheduleType: 'ScheduleType',
@@ -87,10 +135,13 @@ class GetContextDatabaseSyncJobResponseBodyData extends $dara.Model {
             autoPauseReason: 'string',
             autoPaused: 'boolean',
             configVersion: 'number',
+            customMetadataMapping: 'string',
             enabled: 'boolean',
             filters: GetContextDatabaseSyncJobResponseBodyDataFilters,
             id: 'string',
+            jobConfig: GetContextDatabaseSyncJobResponseBodyDataJobConfig,
             knowledgeBaseId: 'string',
+            metadataMapping: 'string',
             name: 'string',
             nextRunAt: 'string',
             scheduleType: 'string',
@@ -101,6 +152,9 @@ class GetContextDatabaseSyncJobResponseBodyData extends $dara.Model {
     validate() {
         if (this.filters && typeof this.filters.validate === 'function') {
             this.filters.validate();
+        }
+        if (this.jobConfig && typeof this.jobConfig.validate === 'function') {
+            this.jobConfig.validate();
         }
         super.validate();
     }

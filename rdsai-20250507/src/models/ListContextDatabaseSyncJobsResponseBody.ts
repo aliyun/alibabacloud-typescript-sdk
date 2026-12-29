@@ -29,7 +29,7 @@ export class ListContextDatabaseSyncJobsResponseBodyDataJobsFilters extends $dar
   include?: string[];
   /**
    * @remarks
-   * The size limit in bytes.
+   * The size limit, in bytes.
    * 
    * @example
    * 2147483648
@@ -84,13 +84,99 @@ export class ListContextDatabaseSyncJobsResponseBodyDataJobsFilters extends $dar
   }
 }
 
+export class ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync extends $dara.Model {
+  /**
+   * @remarks
+   * The source deletion policy. Valid values:
+   * - keep: Retains the content on the target side after the source node is deleted.
+   * - delete-confirmed: Synchronously deletes the corresponding content on the target side after confirming that the source is deleted.
+   * 
+   * @example
+   * keep
+   */
+  sourceDeletion?: string;
+  /**
+   * @remarks
+   * The structure conflict policy on the target side. Valid values:
+   * - preserve-user: Retains the node names or locations modified by users on the target side and does not overwrite them with source values.
+   * - source-wins: Overwrites target values with source values.
+   * 
+   * @example
+   * preserve-user
+   */
+  structureConflict?: string;
+  /**
+   * @remarks
+   * The directory structure mode. Valid values:
+   * - flat: Does not retain the source directory hierarchy. Documents are directly written to the target knowledge base.
+   * - source-tree: Creates a folder hierarchy in the target knowledge base based on the source directory structure.
+   * 
+   * @example
+   * source-tree
+   */
+  structureMode?: string;
+  static names(): { [key: string]: string } {
+    return {
+      sourceDeletion: 'SourceDeletion',
+      structureConflict: 'StructureConflict',
+      structureMode: 'StructureMode',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      sourceDeletion: 'string',
+      structureConflict: 'string',
+      structureMode: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig extends $dara.Model {
+  /**
+   * @remarks
+   * The source directory node synchronization configuration.
+   */
+  nodeSync?: ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync;
+  static names(): { [key: string]: string } {
+    return {
+      nodeSync: 'NodeSync',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      nodeSync: ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfigNodeSync,
+    };
+  }
+
+  validate() {
+    if(this.nodeSync && typeof (this.nodeSync as any).validate === 'function') {
+      (this.nodeSync as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListContextDatabaseSyncJobsResponseBodyDataJobs extends $dara.Model {
   /**
    * @remarks
-   * The auto-pause reason.
+   * The reason for the automatic pause.
    * 
    * @example
-   * Three consecutive run failures
+   * 3 consecutive run failures
    */
   autoPauseReason?: string;
   /**
@@ -109,6 +195,14 @@ export class ListContextDatabaseSyncJobsResponseBodyDataJobs extends $dara.Model
    * 3
    */
   configVersion?: number;
+  /**
+   * @remarks
+   * The custom metadata mapping part of the job. It is a JSON string where keys are metadata field names. This field is not returned if it is not configured.
+   * 
+   * @example
+   * {"Document title":{"from":"source.title"}}
+   */
+  customMetadataMapping?: string;
   /**
    * @remarks
    * Indicates whether the job is enabled.
@@ -135,12 +229,25 @@ export class ListContextDatabaseSyncJobsResponseBodyDataJobs extends $dara.Model
   id?: string;
   /**
    * @remarks
-   * The destination knowledge base ID.
+   * The currently effective configuration of the job. Currently, only nodeSync is included.
+   */
+  jobConfig?: ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig;
+  /**
+   * @remarks
+   * The target knowledge base ID.
    * 
    * @example
    * kb-as1llqmkol****
    */
   knowledgeBaseId?: string;
+  /**
+   * @remarks
+   * The complete metadata mapping that finally takes effect for the job, which is the result of merging the source default mapping and the custom mapping. It is a JSON string where keys are metadata field names.
+   * 
+   * @example
+   * {"Source platform":"Feishu","create_timestamp":{"from":"source.sourceCreatedAt"}}
+   */
+  metadataMapping?: string;
   /**
    * @remarks
    * The name.
@@ -175,7 +282,7 @@ export class ListContextDatabaseSyncJobsResponseBodyDataJobs extends $dara.Model
   sourceId?: string;
   /**
    * @remarks
-   * The destination ID, which is a system-generated UUID.
+   * The target ID, which is a system-generated UUID.
    * 
    * @example
    * 550e8400-e29b-41d4-a716-446655440000
@@ -186,10 +293,13 @@ export class ListContextDatabaseSyncJobsResponseBodyDataJobs extends $dara.Model
       autoPauseReason: 'AutoPauseReason',
       autoPaused: 'AutoPaused',
       configVersion: 'ConfigVersion',
+      customMetadataMapping: 'CustomMetadataMapping',
       enabled: 'Enabled',
       filters: 'Filters',
       id: 'Id',
+      jobConfig: 'JobConfig',
       knowledgeBaseId: 'KnowledgeBaseId',
+      metadataMapping: 'MetadataMapping',
       name: 'Name',
       nextRunAt: 'NextRunAt',
       scheduleType: 'ScheduleType',
@@ -203,10 +313,13 @@ export class ListContextDatabaseSyncJobsResponseBodyDataJobs extends $dara.Model
       autoPauseReason: 'string',
       autoPaused: 'boolean',
       configVersion: 'number',
+      customMetadataMapping: 'string',
       enabled: 'boolean',
       filters: ListContextDatabaseSyncJobsResponseBodyDataJobsFilters,
       id: 'string',
+      jobConfig: ListContextDatabaseSyncJobsResponseBodyDataJobsJobConfig,
       knowledgeBaseId: 'string',
+      metadataMapping: 'string',
       name: 'string',
       nextRunAt: 'string',
       scheduleType: 'string',
@@ -218,6 +331,9 @@ export class ListContextDatabaseSyncJobsResponseBodyDataJobs extends $dara.Model
   validate() {
     if(this.filters && typeof (this.filters as any).validate === 'function') {
       (this.filters as any).validate();
+    }
+    if(this.jobConfig && typeof (this.jobConfig as any).validate === 'function') {
+      (this.jobConfig as any).validate();
     }
     super.validate();
   }

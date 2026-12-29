@@ -30,7 +30,9 @@ class CreateContextDatabaseSyncJobShrinkRequest extends $dara.Model {
     static names() {
         return {
             clientToken: 'ClientToken',
+            customMetadataMappingShrink: 'CustomMetadataMapping',
             filtersShrink: 'Filters',
+            jobConfigShrink: 'JobConfig',
             knowledgeBaseId: 'KnowledgeBaseId',
             name: 'Name',
             sourceId: 'SourceId',
@@ -43,7 +45,9 @@ class CreateContextDatabaseSyncJobShrinkRequest extends $dara.Model {
     static types() {
         return {
             clientToken: 'string',
+            customMetadataMappingShrink: 'string',
             filtersShrink: 'string',
+            jobConfigShrink: 'string',
             knowledgeBaseId: 'string',
             name: 'string',
             sourceId: 'string',

@@ -30,6 +30,7 @@ class ModifyScheduledTaskRequest extends $dara.Model {
     static names() {
         return {
             description: 'Description',
+            enabled: 'Enabled',
             frequency: 'Frequency',
             inspectionItems: 'InspectionItems',
             instanceIds: 'InstanceIds',
@@ -44,6 +45,7 @@ class ModifyScheduledTaskRequest extends $dara.Model {
     static types() {
         return {
             description: 'string',
+            enabled: 'boolean',
             frequency: 'string',
             inspectionItems: 'string',
             instanceIds: 'string',

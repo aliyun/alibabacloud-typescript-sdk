@@ -31,6 +31,7 @@ class ListScheduledTasksResponseBodySchedules extends $dara.Model {
         return {
             createTime: 'CreateTime',
             description: 'Description',
+            enabled: 'Enabled',
             frequency: 'Frequency',
             inspectionItems: 'InspectionItems',
             instanceCount: 'InstanceCount',
@@ -49,6 +50,7 @@ class ListScheduledTasksResponseBodySchedules extends $dara.Model {
         return {
             createTime: 'string',
             description: 'string',
+            enabled: 'boolean',
             frequency: 'string',
             inspectionItems: 'string',
             instanceCount: 'number',

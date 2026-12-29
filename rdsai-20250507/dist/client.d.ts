@@ -230,8 +230,8 @@ export default class Client extends OpenApi {
      * Creates an import task.
      *
      * @remarks
-     * Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
-     * On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.
+     * You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+     * Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.
      *
      * @param tmpReq - CreateContextDatabaseSyncJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -242,8 +242,8 @@ export default class Client extends OpenApi {
      * Creates an import task.
      *
      * @remarks
-     * Write operations support idempotence via ClientToken. If ClientToken is not provided, the backend generates one automatically. Target is an implicit concept — you only need to provide KnowledgeBaseId, and the backend automatically creates or matches the Target.
-     * On success, the response returns the complete information of the created object. The Id field is active and can be used for subsequent queries or updates.
+     * You can pass a ClientToken for write operations to ensure idempotence. If not provided, the backend automatically generates one. Target is an implicit concept. To invoke the operation, you only need to pass the KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
+     * Upon successful creation, the complete information of the created object is returned, where the Id is active for subsequent queries or updates.
      *
      * @param request - CreateContextDatabaseSyncJobRequest
      * @returns CreateContextDatabaseSyncJobResponse
@@ -1289,7 +1289,7 @@ export default class Client extends OpenApi {
      */
     getContextDatabaseSyncDiscoveryTask(request: $_model.GetContextDatabaseSyncDiscoveryTaskRequest): Promise<$_model.GetContextDatabaseSyncDiscoveryTaskResponse>;
     /**
-     * Retrieves the details of an import job.
+     * Retrieves the details of an import task.
      *
      * @remarks
      * Retrieves the details of a job.
@@ -1300,7 +1300,7 @@ export default class Client extends OpenApi {
      */
     getContextDatabaseSyncJobWithOptions(request: $_model.GetContextDatabaseSyncJobRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetContextDatabaseSyncJobResponse>;
     /**
-     * Retrieves the details of an import job.
+     * Retrieves the details of an import task.
      *
      * @remarks
      * Retrieves the details of a job.
@@ -1765,7 +1765,7 @@ export default class Client extends OpenApi {
      * Lists import jobs.
      *
      * @remarks
-     * The list API returns paginated results by default. Page and PageSize are optional parameters.
+     * By default, the list operation returns paginated results. Page and PageSize are optional parameters.
      * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
      *
      * @param request - ListContextDatabaseSyncJobsRequest
@@ -1777,7 +1777,7 @@ export default class Client extends OpenApi {
      * Lists import jobs.
      *
      * @remarks
-     * The list API returns paginated results by default. Page and PageSize are optional parameters.
+     * By default, the list operation returns paginated results. Page and PageSize are optional parameters.
      * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
      *
      * @param request - ListContextDatabaseSyncJobsRequest
@@ -1806,10 +1806,10 @@ export default class Client extends OpenApi {
      */
     listContextDatabaseSyncPlugins(request: $_model.ListContextDatabaseSyncPluginsRequest): Promise<$_model.ListContextDatabaseSyncPluginsResponse>;
     /**
-     * Lists the run records.
+     * Lists run records.
      *
      * @remarks
-     * By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+     * The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
      * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
      *
      * @param request - ListContextDatabaseSyncRunItemsRequest
@@ -1818,10 +1818,10 @@ export default class Client extends OpenApi {
      */
     listContextDatabaseSyncRunItemsWithOptions(request: $_model.ListContextDatabaseSyncRunItemsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListContextDatabaseSyncRunItemsResponse>;
     /**
-     * Lists the run records.
+     * Lists run records.
      *
      * @remarks
-     * By default, the list operation returns paginated results. Page and PageSize are optional parameters. A run record is a list of RunItems, which displays the processing results of each document in an import run.
+     * The list operation returns paginated results by default. Page and PageSize are optional parameters. A run record is a list of RunItems that shows the processing results of each document in an import run.
      * The Data list field in the response is returned as an array, and Total indicates the total number of entries that meet the conditions.
      *
      * @param request - ListContextDatabaseSyncRunItemsRequest
@@ -1855,8 +1855,8 @@ export default class Client extends OpenApi {
      * Lists runs.
      *
      * @remarks
-     * The list API returns paginated results by default. Page and PageSize are optional parameters.
-     * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
+     * By default, the list API returns paginated results. Page and PageSize are optional parameters.
+     * The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.
      *
      * @param request - ListContextDatabaseSyncRunsRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -1867,8 +1867,8 @@ export default class Client extends OpenApi {
      * Lists runs.
      *
      * @remarks
-     * The list API returns paginated results by default. Page and PageSize are optional parameters.
-     * The Data list field in the response is returned as an array, and Total indicates the total number of matching entries.
+     * By default, the list API returns paginated results. Page and PageSize are optional parameters.
+     * The Data list field in the response is returned as an array. Total indicates the total number of entries that meet the conditions.
      *
      * @param request - ListContextDatabaseSyncRunsRequest
      * @returns ListContextDatabaseSyncRunsResponse
@@ -2009,7 +2009,7 @@ export default class Client extends OpenApi {
      */
     listLLMTokenUsage(request: $_model.ListLLMTokenUsageRequest): Promise<$_model.ListLLMTokenUsageResponse>;
     /**
-     * Queries a list of basic information about all inspection configurations for a specified user ID.
+     * Queries a list of basic information for all inspection configurations under a specified user ID.
      *
      * @param request - ListScheduledTasksRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2017,7 +2017,7 @@ export default class Client extends OpenApi {
      */
     listScheduledTasksWithOptions(request: $_model.ListScheduledTasksRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListScheduledTasksResponse>;
     /**
-     * Queries a list of basic information about all inspection configurations for a specified user ID.
+     * Queries a list of basic information for all inspection configurations under a specified user ID.
      *
      * @param request - ListScheduledTasksRequest
      * @returns ListScheduledTasksResponse
@@ -2719,7 +2719,7 @@ export default class Client extends OpenApi {
      * Updates the metadata of an import task.
      *
      * @remarks
-     * For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.
+     * For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
      *
      * @param tmpReq - UpdateContextDatabaseSyncJobRequest
      * @param runtime - runtime options for this request RuntimeOptions
@@ -2730,7 +2730,7 @@ export default class Client extends OpenApi {
      * Updates the metadata of an import task.
      *
      * @remarks
-     * For write operations, you can pass in a ClientToken to ensure idempotency. If it is not provided, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass in the KnowledgeBaseId, and the backend performs automatic creation or matching of the target.
+     * For write operations, you can pass ClientToken to ensure idempotence. If it is not passed, the backend automatically generates one. Target is an implicit concept. The invoker only needs to pass KnowledgeBaseId, and the backend performs automatic creation or matching of the Target.
      *
      * @param request - UpdateContextDatabaseSyncJobRequest
      * @returns UpdateContextDatabaseSyncJobResponse

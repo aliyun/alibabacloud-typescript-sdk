@@ -30,8 +30,10 @@ class UpdateContextDatabaseSyncJobRequest extends $dara.Model {
     static names() {
         return {
             clientToken: 'ClientToken',
+            customMetadataMapping: 'CustomMetadataMapping',
             enabled: 'Enabled',
             filters: 'Filters',
+            jobConfig: 'JobConfig',
             jobId: 'JobId',
             name: 'Name',
             targetKnowledgeBaseId: 'TargetKnowledgeBaseId',
@@ -42,8 +44,10 @@ class UpdateContextDatabaseSyncJobRequest extends $dara.Model {
     static types() {
         return {
             clientToken: 'string',
+            customMetadataMapping: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
             enabled: 'boolean',
             filters: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+            jobConfig: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
             jobId: 'string',
             name: 'string',
             targetKnowledgeBaseId: 'string',
@@ -52,8 +56,14 @@ class UpdateContextDatabaseSyncJobRequest extends $dara.Model {
         };
     }
     validate() {
+        if (this.customMetadataMapping) {
+            $dara.Model.validateMap(this.customMetadataMapping);
+        }
         if (this.filters) {
             $dara.Model.validateMap(this.filters);
+        }
+        if (this.jobConfig) {
+            $dara.Model.validateMap(this.jobConfig);
         }
         super.validate();
     }

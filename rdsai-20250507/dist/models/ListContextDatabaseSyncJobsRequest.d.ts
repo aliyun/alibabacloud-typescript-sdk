@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class ListContextDatabaseSyncJobsRequest extends $dara.Model {
     /**
      * @remarks
-     * The destination knowledge base ID.
+     * The target knowledge base ID.
      *
      * @example
      * kb-as1llqmkol****
