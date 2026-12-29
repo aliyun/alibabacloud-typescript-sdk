@@ -6,17 +6,28 @@ import { Clip } from "./Clip";
 export class Label extends $dara.Model {
   /**
    * @remarks
-   * The centric score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence level that the label is the main subject of the image.
+   * The centrality score of the label, which indicates whether the label represents the main subject in the image. Valid values: 0 to 1. A higher value indicates a higher confidence that the label represents the main subject of the image.
    * 
    * @example
    * 0.877
    */
   centricScore?: number;
+  /**
+   * @remarks
+   * The event clips.
+   */
   clips?: Clip[];
+  /**
+   * @remarks
+   * The label alias.
+   * 
+   * @example
+   * Seat
+   */
   labelAlias?: string;
   /**
    * @remarks
-   * The confidence level of the label. Valid values: 0 (lowest confidence level) to 1 (highest confidence level).
+   * The confidence level of the label. Valid values: 0 (lowest confidence) to 1 (highest confidence).
    * 
    * @example
    * 0.95
@@ -24,7 +35,7 @@ export class Label extends $dara.Model {
   labelConfidence?: number;
   /**
    * @remarks
-   * The level of the label. Valid values: 1, 2, and 3, which indicate a first-level, second-level, and third-level label, respectively.
+   * The label level. Valid values: 1, 2, and 3, which indicate the first-level, second-level, and third-level labels, respectively.
    * 
    * @example
    * 2
@@ -32,7 +43,7 @@ export class Label extends $dara.Model {
   labelLevel?: number;
   /**
    * @remarks
-   * The name of the label.
+   * The label name.
    * 
    * @example
    * Chair
@@ -48,7 +59,7 @@ export class Label extends $dara.Model {
   language?: string;
   /**
    * @remarks
-   * The name of the parent label.
+   * The parent label name.
    * 
    * @example
    * Furniture

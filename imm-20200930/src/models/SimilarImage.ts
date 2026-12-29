@@ -13,7 +13,7 @@ export class SimilarImage extends $dara.Model {
   imageScore?: number;
   /**
    * @remarks
-   * The URI of the image.
+   * The image URI.
    * 
    * @example
    * oss://test-bucket/test-object

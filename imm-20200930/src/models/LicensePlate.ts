@@ -6,7 +6,7 @@ import { Boundary } from "./Boundary";
 export class LicensePlate extends $dara.Model {
   /**
    * @remarks
-   * The boundary information of the license plate.
+   * The license plate bounding box.
    */
   boundary?: Boundary;
   /**
@@ -22,7 +22,7 @@ export class LicensePlate extends $dara.Model {
    * The license plate number.
    * 
    * @example
-   * 川A0123
+   * 鲁A8***8
    */
   content?: string;
   static names(): { [key: string]: string } {

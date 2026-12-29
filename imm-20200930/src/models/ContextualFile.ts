@@ -6,7 +6,7 @@ import { Element } from "./Element";
 export class ContextualFile extends $dara.Model {
   /**
    * @remarks
-   * ContentType
+   * The file content type (MIME type).
    * 
    * @example
    * text/x-imm-faq
@@ -14,7 +14,7 @@ export class ContextualFile extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * DatasetName
+   * The dataset name.
    * 
    * @example
    * test-dataset
@@ -27,7 +27,7 @@ export class ContextualFile extends $dara.Model {
   elements?: Element[];
   /**
    * @remarks
-   * MediaType
+   * The media type of the current file.
    * 
    * @example
    * document
@@ -35,7 +35,7 @@ export class ContextualFile extends $dara.Model {
   mediaType?: string;
   /**
    * @remarks
-   * OSSURI
+   * The URI path of the OSS file. This field is used only when the URI is a PDS address.
    * 
    * @example
    * oss://test-bucket/test-object.jpg
@@ -43,7 +43,7 @@ export class ContextualFile extends $dara.Model {
   OSSURI?: string;
   /**
    * @remarks
-   * ObjectId
+   * The identifier of the corresponding file in the dataset.
    * 
    * @example
    * 0939d7ed-73fa-4009-bbe6-fbbe07b92b2e
@@ -51,7 +51,7 @@ export class ContextualFile extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * OwnerId
+   * The user ID.
    * 
    * @example
    * 1482910009923706
@@ -59,7 +59,7 @@ export class ContextualFile extends $dara.Model {
   ownerId?: string;
   /**
    * @remarks
-   * ProjectName
+   * The project name.
    * 
    * @example
    * test-project
@@ -67,7 +67,9 @@ export class ContextualFile extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * URI
+   * The file URI.
+   * The OSS address format is oss://${bucketname}/${objectname}, where ${bucketname} is the name of the OSS bucket that resides in the same region as the current project, and ${objectname} is the file path.
+   * The PDS address format is pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}.
    * 
    * @example
    * oss://test-bucket

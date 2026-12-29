@@ -61,7 +61,7 @@ export class Project extends $dara.Model {
   datasetCount?: number;
   /**
    * @remarks
-   * The maximum number of bindings per dataset. Valid values: 1 to 10. Default value: 10.
+   * The maximum number of bindings for each dataset. Valid values: 1 to 10. Default value: 10.
    * 
    * @example
    * 10
@@ -69,9 +69,9 @@ export class Project extends $dara.Model {
   datasetMaxBindCount?: number;
   /**
    * @remarks
-   * The maximum number of metadata entities per dataset. Default value: 10000000000.
+   * The maximum number of metadata entities in each dataset. Default value: 10000000000.
    * 
-   * > This field is reserved for future use and is not enforced.
+   * > This field is reserved and no actual limits are enforced.
    * 
    * @example
    * 10000000000
@@ -79,7 +79,7 @@ export class Project extends $dara.Model {
   datasetMaxEntityCount?: number;
   /**
    * @remarks
-   * The maximum number of files per dataset. Valid values: 1 to 100000000. Default value: 100000000.
+   * The maximum number of files in each dataset. Valid values: 1 to 100000000. Default value: 100000000.
    * 
    * @example
    * 100000000
@@ -87,9 +87,9 @@ export class Project extends $dara.Model {
   datasetMaxFileCount?: number;
   /**
    * @remarks
-   * The maximum number of metadata relationships per dataset. Default value: 100000000000.
+   * The maximum number of metadata relations in each dataset. Default value: 100000000000.
    * 
-   * > This field is reserved for future use and is not enforced.
+   * > This field is reserved and no actual limits are enforced.
    * 
    * @example
    * 100000000000
@@ -97,7 +97,7 @@ export class Project extends $dara.Model {
   datasetMaxRelationCount?: number;
   /**
    * @remarks
-   * The maximum total file size per dataset, in bytes. After this limit is exceeded, no more indexes can be added. Default value: 90000000000000000.
+   * The maximum total size of files in each dataset. If the limit is exceeded, no more indexes can be added. Default value: 90000000000000000. Unit: bytes.
    * 
    * @example
    * 90000000000000000
@@ -106,15 +106,18 @@ export class Project extends $dara.Model {
   /**
    * @remarks
    * The description of the project.
+   * 
+   * @example
+   * Test project
    */
   description?: string;
   /**
    * @remarks
-   * The maximum number of tasks that the project can process per second. This specifies the maximum number of operators across the project that can run in parallel at the same time. Default value: 100.
+   * The maximum number of tasks that the project can process per second. This is the number of operators in the project that can run in parallel at the same time. Default value: 100.
    * 
-   * - Synchronous tasks: if the number of concurrent tasks exceeds this limit, task execution time increases until a timeout occurs.
+   * - Synchronous tasks: If the number of concurrently running tasks exceeds this limit, the task execution time is extended until a timeout occurs.
    * 
-   * - Asynchronous tasks: if the number of concurrent tasks exceeds this limit, tasks are queued for a period of time, which delays task completion. If the queuing time also exceeds the limit (typically tens of minutes), the task returns a failure.
+   * - Asynchronous tasks: If the number of concurrently running tasks exceeds this limit, the tasks are queued for a period of time, which delays task completion. If the queue time also exceeds the limit, which is usually tens of minutes, the task fails.
    * 
    * @example
    * 100
@@ -138,7 +141,7 @@ export class Project extends $dara.Model {
   projectMaxDatasetCount?: number;
   /**
    * @remarks
-   * The project name.
+   * The name of the project.
    * 
    * @example
    * immtest
@@ -146,7 +149,7 @@ export class Project extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The maximum number of requests that the project can process per second. This specifies the maximum number of API calls allowed per second for all APIs in the project. Default value: 100.
+   * The maximum number of requests that the project can process per second. This is the number of allowed API calls per second for all APIs associated with the project. Default value: 100.
    * 
    * @example
    * 100
@@ -167,15 +170,15 @@ export class Project extends $dara.Model {
   tags?: ProjectTags[];
   /**
    * @remarks
-   * The workflow template ID.
+   * The ID of the workflow template.
    * 
    * @example
-   * DefaultId
+   * Official:ImageManagement
    */
   templateId?: string;
   /**
    * @remarks
-   * The current total file size in the project, in bytes.
+   * The current total size of files in the project. Unit: bytes.
    * 
    * @example
    * 100000

@@ -7,7 +7,11 @@ import { Label } from "./Label";
 export class InputFileFigures extends $dara.Model {
   /**
    * @remarks
-   * FigureClusterId
+   * The ID of the figure cluster. This includes the following reserved special cluster ID names:
+   * 
+   * - figure-cluster-id-independent: The face does not have a suitable group at the moment. When new images are added to the dataset and face clustering is performed, this face may be assigned to a group.
+   * 
+   * - figure-cluster-id-unavailable: The face has not been clustered yet. That is, face clustering has not been performed after new images are added to the dataset.
    * 
    * @example
    * Cluster-dbe72fec-b84c-4ab6-885b-3678e64****
@@ -15,7 +19,7 @@ export class InputFileFigures extends $dara.Model {
   figureClusterId?: string;
   /**
    * @remarks
-   * FigureId
+   * The ID of the figure object.
    * 
    * @example
    * 2cb3c51e-b406-4b0c-af1b-897d88e1****
@@ -23,7 +27,7 @@ export class InputFileFigures extends $dara.Model {
   figureId?: string;
   /**
    * @remarks
-   * FigureType
+   * The figure type. Set this field to the fixed value `face`.
    * 
    * @example
    * face
@@ -57,12 +61,13 @@ export class InputFileFigures extends $dara.Model {
 export class InputFile extends $dara.Model {
   /**
    * @remarks
-   * Addresses
+   * The list of address information.
+   * >Notice: This field takes effect only for the UpdateFileMeta and BatchUpdateFileMeta operations.</notice>
    */
   addresses?: Address[];
   /**
    * @remarks
-   * Album
+   * The album.
    * 
    * @example
    * FirstAlbum
@@ -70,7 +75,7 @@ export class InputFile extends $dara.Model {
   album?: string;
   /**
    * @remarks
-   * AlbumArtist
+   * The album artist.
    * 
    * @example
    * Jane
@@ -78,7 +83,7 @@ export class InputFile extends $dara.Model {
   albumArtist?: string;
   /**
    * @remarks
-   * Artist
+   * The artist.
    * 
    * @example
    * Jane
@@ -86,7 +91,7 @@ export class InputFile extends $dara.Model {
   artist?: string;
   /**
    * @remarks
-   * Composer
+   * The composer.
    * 
    * @example
    * Jane
@@ -94,7 +99,7 @@ export class InputFile extends $dara.Model {
   composer?: string;
   /**
    * @remarks
-   * ContentType
+   * Optional. Leave this field empty in most cases. The content type (MIME type) of the file.
    * 
    * @example
    * image/jpeg
@@ -102,7 +107,9 @@ export class InputFile extends $dara.Model {
   contentType?: string;
   /**
    * @remarks
-   * CustomId
+   * Optional. The custom ID of the file. After the file is indexed into the dataset, this ID is stored as an attribute of the row metadata to associate and map the file with your business system. You can specify this value based on your business requirements, such as associating a URI with an ID in your system. Specify a globally unique value.
+   * 
+   * During queries, this field supports prefix queries and sorting. For more information, see [Supported fields and operators](https://help.aliyun.com/document_detail/2743991.html).
    * 
    * @example
    * member-image-id-0001
@@ -110,7 +117,7 @@ export class InputFile extends $dara.Model {
   customId?: string;
   /**
    * @remarks
-   * CustomLabels
+   * Optional. The list of custom labels for the file. This field stores custom key names and key-value pairs for your business. You can use these labels as filters during queries. For more information, see [Supported fields and operators](https://help.aliyun.com/document_detail/2743991.html).
    * 
    * @example
    * {
@@ -122,12 +129,13 @@ export class InputFile extends $dara.Model {
   customLabels?: { [key: string]: any };
   /**
    * @remarks
-   * Figures
+   * Optional. The list of figures to be updated. This field is used to remove a figure from a figure group or modify a figure group. For more information, see [Face clustering](https://help.aliyun.com/document_detail/477175.html).
+   * >Notice: This field takes effect only for the UpdateFileMeta and BatchUpdateFileMeta operations.</notice>
    */
   figures?: InputFileFigures[];
   /**
    * @remarks
-   * FileHash
+   * Optional. Leave this field empty in most cases. The hash value of the file. This field is required only when the URI is a PDS URI.
    * 
    * @example
    * 1d9c280a7c4f67f7ef873e28449dbe17
@@ -135,12 +143,13 @@ export class InputFile extends $dara.Model {
   fileHash?: string;
   /**
    * @remarks
-   * Labels
+   * The list of intelligent labels.
+   * >Notice: This field takes effect only for the UpdateFileMeta and BatchUpdateFileMeta operations.</notice>
    */
   labels?: Label[];
   /**
    * @remarks
-   * LatLong
+   * The GPS latitude and longitude information.
    * 
    * @example
    * 30.134390,120.074997
@@ -148,7 +157,7 @@ export class InputFile extends $dara.Model {
   latLong?: string;
   /**
    * @remarks
-   * MediaType
+   * Optional. Leave this field empty in most cases. The media type of the file.
    * 
    * @example
    * image
@@ -156,7 +165,7 @@ export class InputFile extends $dara.Model {
   mediaType?: string;
   /**
    * @remarks
-   * OSSURI
+   * Optional. Leave this field empty in most cases. The path of the OSS file. This field is optional only when the URI is a PDS URI.
    * 
    * @example
    * oss://test-bucket/test-object.jpg
@@ -164,7 +173,7 @@ export class InputFile extends $dara.Model {
   OSSURI?: string;
   /**
    * @remarks
-   * Performer
+   * The performer.
    * 
    * @example
    * Jane
@@ -172,7 +181,7 @@ export class InputFile extends $dara.Model {
   performer?: string;
   /**
    * @remarks
-   * ProduceTime
+   * The time when the photo was taken.
    * 
    * @example
    * 2021-06-29T14:50:13.011643661+08:00
@@ -180,7 +189,7 @@ export class InputFile extends $dara.Model {
   produceTime?: string;
   /**
    * @remarks
-   * Title
+   * The title of the file.
    * 
    * @example
    * test
@@ -188,7 +197,13 @@ export class InputFile extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * URI
+   * Required. The URI of the file object to be indexed or whose metadata is to be updated in the current request. OSS and PDS URIs are supported.
+   * 
+   * The format of an OSS URI is `oss://${Bucket}/${Object}`, where `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project, and `${Object}` is the full path of the file including the file name extension.
+   * 
+   * The format of a PDS URI is `pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}`.
+   * 
+   * >Notice: URIs that start with `HTTP` are not supported.</notice>
    * 
    * @example
    * oss://test-bucket/test-object

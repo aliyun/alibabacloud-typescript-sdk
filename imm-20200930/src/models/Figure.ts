@@ -7,7 +7,7 @@ import { HeadPose } from "./HeadPose";
 export class Figure extends $dara.Model {
   /**
    * @remarks
-   * Age
+   * The age.
    * 
    * @example
    * 29
@@ -15,7 +15,7 @@ export class Figure extends $dara.Model {
   age?: number;
   /**
    * @remarks
-   * AgeSD
+   * The standard deviation of the age.
    * 
    * @example
    * 5
@@ -23,7 +23,7 @@ export class Figure extends $dara.Model {
   ageSD?: number;
   /**
    * @remarks
-   * Attractive
+   * The facial attractiveness score. A higher score indicates greater attractiveness. Valid values: 0 to 1.
    * 
    * @example
    * 0.96
@@ -31,7 +31,7 @@ export class Figure extends $dara.Model {
   attractive?: number;
   /**
    * @remarks
-   * Beard
+   * Indicates whether the person has a beard.
    * 
    * @example
    * none
@@ -39,7 +39,7 @@ export class Figure extends $dara.Model {
   beard?: string;
   /**
    * @remarks
-   * BeardConfidence
+   * The confidence level of the beard detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
    * 
    * @example
    * 1
@@ -47,12 +47,12 @@ export class Figure extends $dara.Model {
   beardConfidence?: number;
   /**
    * @remarks
-   * Boundary
+   * The face boundary information.
    */
   boundary?: Boundary;
   /**
    * @remarks
-   * Emotion
+   * The emotion.
    * 
    * @example
    * happiness
@@ -60,7 +60,7 @@ export class Figure extends $dara.Model {
   emotion?: string;
   /**
    * @remarks
-   * EmotionConfidence
+   * The confidence level of the emotion detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
    * 
    * @example
    * 0.707845687866210
@@ -68,7 +68,7 @@ export class Figure extends $dara.Model {
   emotionConfidence?: number;
   /**
    * @remarks
-   * FaceQuality
+   * The face quality score. This score evaluates whether the image quality is suitable for face recognition. A higher score indicates better quality. Valid values: 0 to 1.
    * 
    * @example
    * 0.960875928401947
@@ -76,7 +76,7 @@ export class Figure extends $dara.Model {
   faceQuality?: number;
   /**
    * @remarks
-   * FigureClusterConfidence
+   * The confidence level of the clustering. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
    * 
    * @example
    * 1
@@ -84,7 +84,11 @@ export class Figure extends $dara.Model {
   figureClusterConfidence?: number;
   /**
    * @remarks
-   * FigureClusterId
+   * The figure cluster ID. This includes the following reserved special cluster ID names:
+   * 
+   * - figure-cluster-id-independent: The face does not have a suitable group yet. The face may be assigned to a group when face clustering is performed after new images are added to the dataset.
+   * 
+   * - figure-cluster-id-unavailable: The face has not been clustered yet. That is, face clustering has not been performed after new images are added to the dataset.
    * 
    * @example
    * Cluster-dbe72fec-b84c-4ab6-885b-3678e64****
@@ -92,7 +96,7 @@ export class Figure extends $dara.Model {
   figureClusterId?: string;
   /**
    * @remarks
-   * FigureConfidence
+   * The confidence level of the figure object. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
    * 
    * @example
    * 1
@@ -100,7 +104,7 @@ export class Figure extends $dara.Model {
   figureConfidence?: number;
   /**
    * @remarks
-   * FigureId
+   * The figure object ID.
    * 
    * @example
    * 868a9e74-cde5-4c7a-9013-28bb984****
@@ -108,7 +112,7 @@ export class Figure extends $dara.Model {
   figureId?: string;
   /**
    * @remarks
-   * FigureType
+   * The figure type.
    * 
    * @example
    * face
@@ -116,7 +120,7 @@ export class Figure extends $dara.Model {
   figureType?: string;
   /**
    * @remarks
-   * Gender
+   * The gender.
    * 
    * @example
    * female
@@ -124,7 +128,7 @@ export class Figure extends $dara.Model {
   gender?: string;
   /**
    * @remarks
-   * GenderConfidence
+   * The confidence level of the gender detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
    * 
    * @example
    * 1
@@ -132,7 +136,7 @@ export class Figure extends $dara.Model {
   genderConfidence?: number;
   /**
    * @remarks
-   * Glasses
+   * Indicates whether the person wears glasses.
    * 
    * @example
    * none
@@ -140,7 +144,7 @@ export class Figure extends $dara.Model {
   glasses?: string;
   /**
    * @remarks
-   * GlassesConfidence
+   * The confidence level of the glasses detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
    * 
    * @example
    * 0.8
@@ -148,7 +152,7 @@ export class Figure extends $dara.Model {
   glassesConfidence?: number;
   /**
    * @remarks
-   * Hat
+   * Indicates whether the person wears a hat.
    * 
    * @example
    * none
@@ -156,16 +160,20 @@ export class Figure extends $dara.Model {
   hat?: string;
   /**
    * @remarks
-   * HatConfidence
+   * The confidence level of the hat detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
    * 
    * @example
    * 1
    */
   hatConfidence?: number;
+  /**
+   * @remarks
+   * The head pose information.
+   */
   headPose?: HeadPose;
   /**
    * @remarks
-   * Mask
+   * Indicates whether the person wears a mask.
    * 
    * @example
    * none
@@ -173,7 +181,7 @@ export class Figure extends $dara.Model {
   mask?: string;
   /**
    * @remarks
-   * MaskConfidence
+   * The confidence level of the mask detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
    * 
    * @example
    * 1
@@ -181,7 +189,7 @@ export class Figure extends $dara.Model {
   maskConfidence?: number;
   /**
    * @remarks
-   * Mouth
+   * Indicates whether the mouth is open.
    * 
    * @example
    * close
@@ -189,7 +197,7 @@ export class Figure extends $dara.Model {
   mouth?: string;
   /**
    * @remarks
-   * MouthConfidence
+   * The confidence level of the mouth status detection. Valid values: 0 to 1. A value of 0 indicates the lowest confidence level, and a value of 1 indicates the highest confidence level.
    * 
    * @example
    * 1
@@ -197,7 +205,7 @@ export class Figure extends $dara.Model {
   mouthConfidence?: number;
   /**
    * @remarks
-   * Sharpness
+   * The sharpness score. A higher score indicates a clearer face. Valid values: 0 to 1.
    * 
    * @example
    * 0.7

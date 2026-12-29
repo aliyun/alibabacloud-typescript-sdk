@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PointInt64 extends $dara.Model {
   /**
    * @remarks
-   * The distance from the X-coordinate of the vertex to the left edge. Unit: pixel.
+   * The distance of the vertex X-coordinate from the left edge, in pixels (px).
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class PointInt64 extends $dara.Model {
   x?: number;
   /**
    * @remarks
-   * The distance from the Y-coordinate of the vertex to the top. Unit: pixel.
+   * The distance of the vertex Y-coordinate from the top edge, in pixels (px).
    * 
    * @example
    * 10

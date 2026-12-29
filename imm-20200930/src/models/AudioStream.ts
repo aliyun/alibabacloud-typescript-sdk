@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AudioStream extends $dara.Model {
   /**
    * @remarks
-   * Bitrate
+   * The bitrate, in bits per second (bit/s).
    * 
    * @example
    * 320087
@@ -13,7 +13,7 @@ export class AudioStream extends $dara.Model {
   bitrate?: number;
   /**
    * @remarks
-   * ChannelLayout
+   * The channel layout.
    * 
    * @example
    * stereo
@@ -21,7 +21,7 @@ export class AudioStream extends $dara.Model {
   channelLayout?: string;
   /**
    * @remarks
-   * Channels
+   * The number of channels.
    * 
    * @example
    * 2
@@ -29,7 +29,7 @@ export class AudioStream extends $dara.Model {
   channels?: number;
   /**
    * @remarks
-   * CodecLongName
+   * The full name of the codec.
    * 
    * @example
    * AAC (Advanced Audio Coding)
@@ -37,7 +37,7 @@ export class AudioStream extends $dara.Model {
   codecLongName?: string;
   /**
    * @remarks
-   * CodecName
+   * The codec name.
    * 
    * @example
    * aac
@@ -45,7 +45,7 @@ export class AudioStream extends $dara.Model {
   codecName?: string;
   /**
    * @remarks
-   * CodecTag
+   * The codec tag.
    * 
    * @example
    * 0x6134706d
@@ -53,7 +53,7 @@ export class AudioStream extends $dara.Model {
   codecTag?: string;
   /**
    * @remarks
-   * CodecTagString
+   * The description of the codec tag.
    * 
    * @example
    * mp4a
@@ -61,7 +61,7 @@ export class AudioStream extends $dara.Model {
   codecTagString?: string;
   /**
    * @remarks
-   * CodecTimeBase
+   * The codec time base.
    * 
    * @example
    * 1/44100
@@ -69,7 +69,7 @@ export class AudioStream extends $dara.Model {
   codecTimeBase?: string;
   /**
    * @remarks
-   * Duration
+   * The duration of the audio stream, in seconds (s).
    * 
    * @example
    * 3.690667
@@ -77,7 +77,7 @@ export class AudioStream extends $dara.Model {
   duration?: number;
   /**
    * @remarks
-   * FrameCount
+   * The number of frames.
    * 
    * @example
    * 173
@@ -85,7 +85,7 @@ export class AudioStream extends $dara.Model {
   frameCount?: number;
   /**
    * @remarks
-   * Index
+   * The index of the audio stream.
    * 
    * @example
    * 1
@@ -93,7 +93,7 @@ export class AudioStream extends $dara.Model {
   index?: number;
   /**
    * @remarks
-   * Language
+   * The language used in the audio stream, in BCP 47 format.
    * 
    * @example
    * en
@@ -101,7 +101,7 @@ export class AudioStream extends $dara.Model {
   language?: string;
   /**
    * @remarks
-   * Lyric
+   * The lyrics.
    * 
    * @example
    * test
@@ -109,7 +109,7 @@ export class AudioStream extends $dara.Model {
   lyric?: string;
   /**
    * @remarks
-   * SampleFormat
+   * The sample format.
    * 
    * @example
    * fltp
@@ -117,7 +117,7 @@ export class AudioStream extends $dara.Model {
   sampleFormat?: string;
   /**
    * @remarks
-   * SampleRate
+   * The sample rate, in hertz (Hz).
    * 
    * @example
    * 48000
@@ -125,7 +125,7 @@ export class AudioStream extends $dara.Model {
   sampleRate?: number;
   /**
    * @remarks
-   * StartTime
+   * The start time of the audio stream, in seconds (s).
    * 
    * @example
    * 0.0235
@@ -133,7 +133,7 @@ export class AudioStream extends $dara.Model {
   startTime?: number;
   /**
    * @remarks
-   * TimeBase
+   * The time base.
    * 
    * @example
    * 1/48000

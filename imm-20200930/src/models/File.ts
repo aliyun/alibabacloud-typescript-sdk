@@ -19,11 +19,17 @@ export class File extends $dara.Model {
   /**
    * @remarks
    * The allowed origins for cross-origin requests.
+   * 
+   * @example
+   * https://aliyundoc.com
    */
   accessControlAllowOrigin?: string;
   /**
    * @remarks
-   * The allowed methods for the cross-origin request.
+   * The methods used in actual requests.
+   * 
+   * @example
+   * PUT
    */
   accessControlRequestMethod?: string;
   /**
@@ -34,188 +40,274 @@ export class File extends $dara.Model {
   /**
    * @remarks
    * The album.
+   * 
+   * @example
+   * FirstAlbum
    */
   album?: string;
   /**
    * @remarks
    * The album artist.
+   * 
+   * @example
+   * Jane
    */
   albumArtist?: string;
   /**
    * @remarks
    * The artist.
+   * 
+   * @example
+   * Jane
    */
   artist?: string;
   /**
    * @remarks
-   * The cover images for the audio.
+   * The audio covers.
    */
   audioCovers?: Image[];
   /**
    * @remarks
-   * A list of audio streams.
+   * The list of audio streams.
    */
   audioStreams?: AudioStream[];
   /**
    * @remarks
    * The bitrate, in bit/s.
+   * 
+   * @example
+   * 13091201
    */
   bitrate?: number;
   /**
    * @remarks
-   * The web cache behavior that the browser should use when the object is downloaded.
+   * Specifies the web page caching behavior when the object is downloaded.
    * 
-   * This parameter is returned only if the Cache-Control HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+   * To set this field, configure the Cache-Control HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+   * 
+   * @example
+   * no-cache
    */
   cacheControl?: string;
   /**
    * @remarks
    * The composer.
+   * 
+   * @example
+   * Jane
    */
   composer?: string;
   /**
    * @remarks
-   * The name of the object when it is downloaded.
+   * Specifies the name of the object when it is downloaded.
    * 
-   * This parameter is returned only if the Content-Disposition HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+   * To set this field, configure the Content-Disposition HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+   * 
+   * @example
+   * attachment; filename =test.jpg
    */
   contentDisposition?: string;
   /**
    * @remarks
-   * The content encoding format of the object when it is downloaded.
+   * Specifies the content encoding format of the object when it is downloaded.
    * 
-   * This parameter is returned only if the Content-Encoding HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+   * To set this field, configure the Content-Encoding HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+   * 
+   * @example
+   * UTF-8
    */
   contentEncoding?: string;
   /**
    * @remarks
-   * The language of the object content.
+   * The language used for the object content.
    * 
-   * This parameter is returned only if the Content-Language HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+   * To set this field, configure the Content-Language HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+   * 
+   * @example
+   * zh-CN
    */
   contentLanguage?: string;
   /**
    * @remarks
-   * The MD5 hash of the object content.
+   * The MD5 hash value.
+   * 
+   * @example
+   * HZwoCnxPZ/fvhz4oRJ2+Fw==
    */
   contentMd5?: string;
   /**
    * @remarks
-   * The content type of the file (MIME type).
+   * The content type (MIME type) of the file.
+   * 
+   * @example
+   * image/jpeg
    */
   contentType?: string;
   /**
    * @remarks
-   * The time when the metadata was created. The time is in the RFC3339Nano format.
+   * The timestamp when the metadata was created, in RFC3339Nano format.
+   * 
+   * @example
+   * 2021-06-29T14:50:13.011643661+08:00
    */
   createTime?: string;
   /**
    * @remarks
    * The cropping suggestions for the image.
-   * 
-   * > This feature is not supported.
+   * > Not supported.
    */
   croppingSuggestions?: CroppingSuggestion[];
   /**
    * @remarks
-   * The custom ID of the file, which you can use to associate the file with an ID in your business system. When the file is indexed into a dataset, this ID is stored as a metadata attribute. We recommend using a globally unique value.
+   * The custom ID of the file. After the file is indexed into a dataset, this ID is stored as a metadata attribute for the row to associate and map with your business system. You can pass this value based on your business requirements, such as associating a URI with an ID in your system. Pass a globally unique value.
+   * 
+   * @example
+   * member-image-id-0001
    */
   customId?: string;
   /**
    * @remarks
-   * Custom key-value labels for the file. This parameter is optional and can be used to store business-specific data and to filter queries.
+   * Optional. The list of custom labels for the file. Stores custom key names and key-value pairs for your business, which can be used as filters during queries.
+   * 
+   * @example
+   * {
+   *       "MemberName": "Tim",
+   *       "Enabled": "True",
+   *       "ItemCount": "10"
+   * }
    */
   customLabels?: { [key: string]: any };
   /**
    * @remarks
-   * The dataset name. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
+   * The name of the dataset. For more information, see [Create a dataset](https://help.aliyun.com/document_detail/478160.html).
+   * 
+   * @example
+   * test-dataset
    */
   datasetName?: string;
   /**
    * @remarks
    * The total duration of the video, in seconds.
+   * 
+   * @example
+   * 15.263000
    */
   duration?: number;
   /**
    * @remarks
-   * An ETag is generated when an object is created. The ETag identifies the content of an object.
+   * The ETag generated when the object is created. The ETag is used to identify the content of an object.
+   * 
+   * @example
+   * "1D9C280A7C4F67F7EF873E28449****"
    */
   ETag?: string;
   /**
    * @remarks
-   * The original EXIF information of the image, stored as a serialized JSON object. For more information, see [Obtain image information](https://help.aliyun.com/document_detail/44975.html).
+   * The original EXIF information of the image, stored in a serialized JSON object format. For more information, see [Obtain image information](https://help.aliyun.com/document_detail/44975.html).
+   * 
+   * @example
+   * {"Compression":{"value":"6"},"DateTime":{"value":"2020:08:19 17:11:11"}}
    */
   EXIF?: string;
   /**
    * @remarks
-   * A list of document fragments that match the current search content when you use the SemanticQuery API to perform a semantic search.
+   * The list of document fragment elements that match the current search content when you use the SemanticQuery API for semantic search.
    */
   elements?: Element[];
   /**
    * @remarks
    * The number of figures.
+   * 
+   * @example
+   * 10
    */
   figureCount?: number;
   /**
    * @remarks
-   * A list of figures detected by the AI model.
+   * The list of figures. Automatically detected by the AI model.
    */
   figures?: Figure[];
   /**
    * @remarks
-   * The time when the file was last accessed. The time is in the RFC3339Nano format.
+   * The timestamp when the file was last accessed, in RFC3339Nano format.
+   * 
+   * @example
+   * 2021-06-29T14:50:13.011643661+08:00
    */
   fileAccessTime?: string;
   /**
    * @remarks
-   * The time when the file was created. The time is in the RFC3339Nano format.
+   * The timestamp when the file was created, in RFC3339Nano format.
+   * 
+   * @example
+   * 2021-06-29T14:50:13.011643661+08:00
    */
   fileCreateTime?: string;
   /**
    * @remarks
-   * The hash of the file.
+   * The hash value of the file.
+   * 
+   * @example
+   * 1d9c280a7c4f67f7ef873e28449dbe17
    */
   fileHash?: string;
   /**
    * @remarks
-   * The time when the file was last modified. The time is in the RFC3339Nano format.
+   * The timestamp when the file was last modified, in RFC3339Nano format.
+   * 
+   * @example
+   * 2021-06-29T14:50:13.011643661+08:00
    */
   fileModifiedTime?: string;
   /**
    * @remarks
-   * The name of the file. For an OSS object, this parameter is the ObjectKey.
+   * The name of the file. For an OSS file, this is the object key.
+   * 
+   * @example
+   * sampleobject.jpg
    */
   filename?: string;
   /**
    * @remarks
    * The full name of the media format.
+   * 
+   * @example
+   * QuickTime / MOV
    */
   formatLongName?: string;
   /**
    * @remarks
    * The name of the media format.
+   * 
+   * @example
+   * mov
    */
   formatName?: string;
   /**
    * @remarks
-   * The height of the image, in pixels (px).
+   * The height of the image, in pixels.
+   * 
+   * @example
+   * 500
    */
   imageHeight?: number;
   /**
    * @remarks
-   * The image score information, detected by an AI model.
+   * The image scoring information. Automatically detected by the AI model.
    */
   imageScore?: ImageScore;
   /**
    * @remarks
-   * The width of the image, in pixels (px).
+   * The width of the image, in pixels.
+   * 
+   * @example
+   * 270
    */
   imageWidth?: number;
   /**
    * @remarks
-   * Summary and description of the file.
-   * 
-   * > Currently not supported
+   * The summary and description of the file.
+   * > Not supported.
    * 
    * **if can be null:**
    * true
@@ -223,262 +315,378 @@ export class File extends $dara.Model {
   insights?: Insights;
   /**
    * @remarks
-   * A list of AI-detected labels for the file.
+   * The list of file label information. Automatically detected by the AI model.
    */
   labels?: Label[];
   /**
    * @remarks
-   * The language in BCP 47 format.
+   * The language, in BCP 47 format.
+   * 
+   * @example
+   * eng
    */
   language?: string;
   /**
    * @remarks
-   * The GPS latitude and longitude.
+   * The GPS latitude and longitude information.
+   * 
+   * @example
+   * 30.134390,120.074997
    */
   latLong?: string;
   /**
    * @remarks
    * The media type of the file.
+   * 
+   * @example
+   * image
    */
   mediaType?: string;
   /**
    * @remarks
-   * The OCR results.
-   * 
-   * > This feature is not supported.
+   * The OCR recognition results.
+   * > Not supported.
    */
   OCRContents?: OCRContents[];
   /**
    * @remarks
    * The text detected in the image.
+   * 
+   * @example
+   * Alibaba Cloud IMM
    */
   OCRTexts?: string;
   /**
    * @remarks
-   * The CRC-64 value of the object.
+   * The CRC64 value.
+   * 
+   * @example
+   * 559890638950338001
    */
   OSSCRC64?: string;
   /**
    * @remarks
    * The OSS delete marker.
+   * 
+   * @example
+   * CAEQMhiBgIDXiaaB0BYiIGQzYmRkZGUxMTM1ZDRjOTZhNjk4YjRjMTAyZjhl****
    */
   OSSDeleteMarker?: string;
   /**
    * @remarks
-   * The expiration time of the OSS object.
+   * The OSS expiration time.
    * 
-   * This parameter is returned only if the Expires HTTP header is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+   * To set this field, configure the Expires HTTP header for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+   * 
+   * @example
+   * 2120-01-01T12:00:00.000Z
    */
   OSSExpiration?: string;
   /**
    * @remarks
-   * The type of the OSS object. A common value is `Normal`.
+   * The OSS object type. Generally, the value is `Normal`.
+   * 
+   * @example
+   * Normal
    */
   OSSObjectType?: string;
   /**
    * @remarks
-   * The storage class of the OSS object.
+   * The OSS bucket type.
+   * 
+   * @example
+   * Standard
    */
   OSSStorageClass?: string;
   /**
    * @remarks
-   * The tags of the OSS object.
+   * The OSS object tags.
    * 
    * For more information, see [Object tagging](https://help.aliyun.com/document_detail/106678.html).
+   * 
+   * @example
+   * {"key": "val"}
    */
   OSSTagging?: { [key: string]: any };
   /**
    * @remarks
-   * The number of tags on the OSS object.
+   * The number of OSS object tags.
    * 
-   * This parameter is returned only if tags are set for the OSS object. For more information, see [Object tagging](https://help.aliyun.com/document_detail/106678.html).
+   * To set this field, configure the tags for the OSS object. For more information, see [Object tagging](https://help.aliyun.com/document_detail/106678.html).
+   * 
+   * @example
+   * 2
    */
   OSSTaggingCount?: number;
   /**
    * @remarks
-   * The URI of the OSS file. This parameter is returned only if the URI is a PDS address.
+   * The URI path of the OSS file. Used only when the URI is a PDS address.
+   * 
+   * @example
+   * oss://examplebucket/sampleobject.jpg
    */
   OSSURI?: string;
   /**
    * @remarks
-   * The user-defined metadata of the OSS object.
+   * The custom metadata of the OSS object.
    * 
-   * This parameter is returned only if user-defined metadata is set for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+   * To set this field, configure the custom metadata for the OSS object. For more information, see [Manage object metadata](https://help.aliyun.com/document_detail/31859.html).
+   * 
+   * @example
+   * {"key": "val"}
    */
   OSSUserMeta?: { [key: string]: any };
   /**
    * @remarks
-   * The version ID of the OSS object.
+   * The OSS file version.
    * 
-   * This parameter is returned only if versioning is enabled for the bucket. For more information, see [Overview of versioning](https://help.aliyun.com/document_detail/109695.html).
+   * To use this field, enable versioning for the OSS bucket. For more information, see [Versioning overview](https://help.aliyun.com/document_detail/109695.html).
+   * 
+   * @example
+   * CAEQNhiBgMDJgZCA0BYiIDc4MGZjZGI2OTBjOTRmNTE5NmU5NmFhZjhjYmY0****
    */
   OSSVersionId?: string;
   /**
    * @remarks
-   * The access control list (ACL) of the OSS object.
+   * The ACL of the OSS object.
+   * 
+   * @example
+   * default
    */
   objectACL?: string;
   /**
    * @remarks
    * The unique ID of the object.
+   * 
+   * @example
+   * 75d5de2c50754e3dadd5c35dbca5f9949369e37eb342a73821f690c94c36c7f7
    */
   objectId?: string;
   /**
    * @remarks
-   * File index status.
+   * The file status.
+   * 
+   * @example
+   * Indexed
    */
   objectStatus?: string;
   /**
    * @remarks
-   * The type of the object. The value is always **file**.
+   * The object type. The value is fixed as **file**.
+   * 
+   * @example
+   * file
    */
   objectType?: string;
   /**
    * @remarks
-   * The rotation value of the image, read from its EXIF data.
+   * The image orientation value, obtained from the EXIF information.
    * 
-   * This parameter is returned only if this value is available in the EXIF data.
+   * If the EXIF information of the image does not contain this information, this parameter is not returned in the response.
+   * 
+   * @example
+   * 0
    */
   orientation?: number;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account.
+   * The Alibaba Cloud account ID.
+   * 
+   * @example
+   * 102321002467****
    */
   ownerId?: string;
   /**
    * @remarks
    * The number of pages.
+   * > Not supported.
    * 
-   * > This feature is not supported.
+   * @example
+   * 5
    */
   pageCount?: number;
   /**
    * @remarks
    * The performer.
+   * 
+   * @example
+   * Jane
    */
   performer?: string;
   /**
    * @remarks
    * The time when the photo was taken.
+   * 
+   * @example
+   * 2021-06-29T14:50:13.011643661+08:00
    */
   produceTime?: string;
   /**
    * @remarks
    * The number of programs in the media container.
+   * 
+   * @example
+   * 1
    */
   programCount?: number;
   /**
    * @remarks
-   * The project name. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+   * The name of the project. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+   * 
+   * @example
+   * test-project
    */
   projectName?: string;
   /**
    * @remarks
-   * The reason the file failed to be indexed.
+   * The reason why file indexing failed.
+   * 
+   * @example
+   * [InternalError] The request has been failed due to some unknown error. status: 500, requestId: CC5ACFBD-BB7A-496D-A9D6-****
    */
   reason?: string;
   /**
    * @remarks
-   * A list of scene elements extracted from the video by the AI model during analysis.
+   * The list of video scene elements extracted after a large AI model analyzes the video.
    */
   sceneElements?: SceneElement[];
   /**
    * @remarks
-   * Indicates why this file was returned when you use the SemanticQuery API to perform a semantic search.
+   * The list of reasons why the current file is retrieved when you use the SemanticQuery API for semantic search.
    */
   semanticTypes?: string[];
   /**
    * @remarks
    * The encryption algorithm of the object.
    * 
-   * This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
+   * To use this field, you must configure server-side encryption for the OSS bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
+   * 
+   * @example
+   * SM4
    */
   serverSideDataEncryption?: string;
   /**
    * @remarks
    * The server-side encryption method.
    * 
-   * This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
+   * To use this field, you must configure server-side encryption for the OSS bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
+   * 
+   * @example
+   * AES256
    */
   serverSideEncryption?: string;
   /**
    * @remarks
-   * The encryption algorithm used for server-side encryption with customer-provided keys.
+   * The encryption algorithm used for custom server-side encryption of files.
+   * 
+   * @example
+   * SM4
    */
   serverSideEncryptionCustomerAlgorithm?: string;
   /**
    * @remarks
-   * The ID of the customer master key (CMK) that is managed by KMS.
+   * The customer master key (CMK) managed by KMS.
    * 
-   * This parameter is returned only if server-side encryption is enabled for the bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
+   * To use this field, you must configure server-side encryption for the OSS bucket. For more information, see [Server-side encryption](https://help.aliyun.com/document_detail/31871.html).
+   * 
+   * @example
+   * 9468da86-3509-4f8d-a61e-6eab1eac****
    */
   serverSideEncryptionKeyId?: string;
   /**
    * @remarks
    * The size of the file, in bytes.
+   * 
+   * @example
+   * 1000
    */
   size?: number;
   /**
    * @remarks
-   * The start time of the first frame, in seconds.
+   * The time of the first frame, in seconds.
+   * 
+   * @example
+   * 0.000000
    */
   startTime?: number;
   /**
    * @remarks
    * The number of media streams in the media container.
+   * 
+   * @example
+   * 1
    */
   streamCount?: number;
   /**
    * @remarks
-   * A list of subtitle streams.
+   * The list of subtitle streams.
    */
   subtitles?: SubtitleStream[];
   /**
    * @remarks
-   * The timezone.
+   * The time zone.
+   * > Not supported.
    * 
-   * > This feature is not supported.
+   * @example
+   * ""
    */
   timezone?: string;
   /**
    * @remarks
    * The title of the file.
+   * 
+   * @example
+   * test
    */
   title?: string;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter.
+   * > Not supported.
    * 
-   * > This feature is not supported.
+   * @example
+   * -
    */
   travelClusterId?: string;
   /**
    * @remarks
-   * The address of the file.
+   * The file URI.
    * 
-   * An OSS URI must be in the `oss://${Bucket}/${Object}` format, where `${Bucket}` is the name of the bucket in the same region as the current project and `${Object}` is the full path to the object, including the file extension.
+   * The OSS address format is oss://${Bucket}/${Object}, where `${Bucket}` is the name of the OSS bucket that resides in the same region as the current project, and `${Object}` is the full path of the file including the file name extension.
    * 
-   * A PDS URI must be in the `pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}` format.
+   * The PDS address format is pds://domains/${domain}/drives/${drive}/files/${file}/revisions/${revision}.
+   * 
+   * @example
+   * oss://test-bucket/test-object.jpg
    */
   URI?: string;
   /**
    * @remarks
-   * The time when the metadata was last updated. The time is in the RFC3339Nano format.
+   * The timestamp when the metadata was modified, in the RFC3339Nano format.
+   * 
+   * @example
+   * 2021-06-29T14:50:13.011643661+08:00
    */
   updateTime?: string;
   /**
    * @remarks
-   * The height of the video, in pixels (px).
+   * The height of the video frame, in pixels.
+   * 
+   * @example
+   * 1920
    */
   videoHeight?: number;
   /**
    * @remarks
-   * A list of video streams.
+   * The list of video streams.
    */
   videoStreams?: VideoStream[];
   /**
    * @remarks
-   * The width of the video, in pixels (px).
+   * The width of the video frame, in pixels.
+   * 
+   * @example
+   * 1080
    */
   videoWidth?: number;
   static names(): { [key: string]: string } {

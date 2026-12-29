@@ -15,12 +15,12 @@ export class InputOSS extends $dara.Model {
   bucket?: string;
   /**
    * @remarks
-   * The match expressions.
+   * The filter expression.
    */
   matchExpressions?: string[];
   /**
    * @remarks
-   * The object key prefix.
+   * The prefix of the object key.
    * 
    * @example
    * test-object

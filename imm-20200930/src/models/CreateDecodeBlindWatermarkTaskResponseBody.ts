@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateDecodeBlindWatermarkTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The event ID.
+   * The ID of the event.
    * 
    * @example
    * 27C-1jyAP5qQI7RoI8lFFwvMrWtl0ft
@@ -21,7 +21,7 @@ export class CreateDecodeBlindWatermarkTaskResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The task ID.
+   * The ID of the task.
    * 
    * @example
    * DecodeBlindWatermark-78ac8f3b-59e0-45a6-9b67-32168c3f22b9

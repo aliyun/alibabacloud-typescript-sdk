@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class WebofficeWatermark extends $dara.Model {
   /**
    * @remarks
-   * The color and transparency of the text watermark.
+   * The color and opacity of the text watermark.
    * 
    * @example
    * rgba(192, 192, 192, 0.6)
@@ -13,7 +13,7 @@ export class WebofficeWatermark extends $dara.Model {
   fillStyle?: string;
   /**
    * @remarks
-   * The font of the text watermark.
+   * The font information of the text watermark.
    * 
    * @example
    * bold 20px Serif
@@ -21,7 +21,7 @@ export class WebofficeWatermark extends $dara.Model {
   font?: string;
   /**
    * @remarks
-   * The horizontal spacing of the text watermark. Unit: pixel.
+   * The horizontal spacing of the text watermark, in pixels (px).
    * 
    * @example
    * 50
@@ -29,7 +29,7 @@ export class WebofficeWatermark extends $dara.Model {
   horizontal?: number;
   /**
    * @remarks
-   * The rotation of the text watermark. Unit: radian.
+   * The rotation angle of the text watermark, in radians.
    * 
    * @example
    * -0.7853982
@@ -39,8 +39,9 @@ export class WebofficeWatermark extends $dara.Model {
    * @remarks
    * The watermark type. Valid values:
    * 
-   * *   0: no watermark.
-   * *   1: text watermark.
+   * - 0: no watermark
+   * 
+   * - 1: text watermark
    * 
    * @example
    * 1
@@ -48,9 +49,8 @@ export class WebofficeWatermark extends $dara.Model {
   type?: number;
   /**
    * @remarks
-   * The watermark text.
-   * 
-   * >  This parameter takes effect only if you set the Type parameter to 1.
+   * The text of the text watermark.
+   * > You can specify this parameter only when Type is set to 1.
    * 
    * @example
    * example
@@ -58,7 +58,7 @@ export class WebofficeWatermark extends $dara.Model {
   value?: string;
   /**
    * @remarks
-   * The vertical spacing of the text watermark. Unit: pixel.
+   * The vertical spacing of the text watermark, in pixels (px).
    * 
    * @example
    * 100

@@ -6,7 +6,7 @@ import { Boundary } from "./Boundary";
 export class CroppingSuggestion extends $dara.Model {
   /**
    * @remarks
-   * AspectRatio
+   * The aspect ratio for image cropping.
    * 
    * @example
    * 2:3
@@ -14,12 +14,12 @@ export class CroppingSuggestion extends $dara.Model {
   aspectRatio?: string;
   /**
    * @remarks
-   * Boundary
+   * The cropping boundary information.
    */
   boundary?: Boundary;
   /**
    * @remarks
-   * Confidence
+   * The confidence level. Valid values: 0 to 1, where 0 indicates the lowest confidence and 1 indicates the highest confidence.
    * 
    * @example
    * 0.742

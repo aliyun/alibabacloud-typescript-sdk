@@ -6,9 +6,9 @@ import { Notification } from "./Notification";
 export class CreateDecodeBlindWatermarkTaskRequest extends $dara.Model {
   /**
    * @remarks
-   * A parameter from the earlier DecodeBlindWatermark API. It specifies the quality of the output image. The default value is 90. The value must be in the range of 70 to 100.
+   * A parameter from the legacy DecodeBlindWatermark operation. The quality of the output image. Valid values: 70 to 100. Default value: 90.
    * 
-   * A higher quality results in a larger image size and better watermark parsing quality.
+   * A higher quality value results in a larger image size and better watermark extraction quality.
    * 
    * @example
    * 90
@@ -16,9 +16,9 @@ export class CreateDecodeBlindWatermarkTaskRequest extends $dara.Model {
   imageQuality?: number;
   /**
    * @remarks
-   * A parameter from the earlier DecodeBlindWatermark API. It specifies the watermark algorithm model. Valid values include FFT, FFT_FULL, DWT, and DWT_IBG. The default value is FFT.
+   * A parameter from the legacy DecodeBlindWatermark operation. The watermark algorithm model. Valid values: FFT, FFT_FULL, DWT, and DWT_IBG. Default value: FFT.
    * 
-   * If this parameter is left empty, the new version of the blind watermarking feature is used. Otherwise, the earlier version is used.
+   * If this parameter is left empty, the new version is used. Otherwise, the legacy version is used.
    * 
    * @example
    * FFT
@@ -26,16 +26,16 @@ export class CreateDecodeBlindWatermarkTaskRequest extends $dara.Model {
   model?: string;
   /**
    * @remarks
-   * The notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
+   * The message notification configuration. For more information, click Notification. For the format of asynchronous notification messages, see [Asynchronous notification message format](https://help.aliyun.com/document_detail/2743997.html).
    */
   notification?: Notification;
   /**
    * @remarks
-   * A parameter from the earlier DecodeBlindWatermark API. It specifies the OSS URI of the image before the blind watermark was added.
+   * A parameter from the legacy DecodeBlindWatermark operation. The OSS URI of the image before the blind watermark is added.
    * 
-   * This parameter is not required when Model is set to DWT or DWT_IBG.
+   * You do not need to set this parameter when the Model parameter is set to DWT or DWT_IBG.
    * 
-   * The OSS URI must be in the `oss://<bucket>/<object>` format. `<bucket>` is the name of the OSS bucket that is in the same region as the current project. `<object>` is the full path of the file, including the file name extension.
+   * The OSS URL format is `oss://<bucket>/<object>`, where `<bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
    * 
    * @example
    * oss://imm-test/testcases/watermarktestbefore.jpg
@@ -43,8 +43,8 @@ export class CreateDecodeBlindWatermarkTaskRequest extends $dara.Model {
   originalImageURI?: string;
   /**
    * @remarks
-   * The project name. For information about how to obtain the project name, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
-   * >Notice: The project name must be the same as the one used to add the blind watermark with the [EncodeBlindWatermark](https://help.aliyun.com/document_detail/2743655.html) operation. Otherwise, the watermark cannot be extracted.
+   * The name of the project. For more information, see [Create a project](https://help.aliyun.com/document_detail/478153.html).
+   * >Notice: The project name must be the same as the one used when adding the blind watermark ([EncodeBlindWatermark](https://help.aliyun.com/document_detail/2743655.html)). Otherwise, the extraction fails.
    * 
    * This parameter is required.
    * 
@@ -54,9 +54,9 @@ export class CreateDecodeBlindWatermarkTaskRequest extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The Object Storage Service (OSS) URI of the image.
+   * The OSS URL of the image.
    * 
-   * The OSS URI must be in the `oss://<bucket>/<object>` format. `<bucket>` is the name of the OSS bucket that is in the same region as the current project. `<object>` is the full path of the file, including the file name extension.
+   * The OSS URL format is `oss://<bucket>/<object>`, where `<bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
    * 
    * This parameter is required.
    * 
@@ -66,12 +66,9 @@ export class CreateDecodeBlindWatermarkTaskRequest extends $dara.Model {
   sourceURI?: string;
   /**
    * @remarks
-   * The watermark extraction level, which controls the extraction precision. A higher level indicates a longer processing time and a better extraction effect. Valid values:
-   * 
+   * The extraction level of the watermark, which controls the extraction precision. A higher level increases the processing time but improves the extraction quality. Valid values:
    * - low
-   * 
    * - medium
-   * 
    * - high
    * 
    * @example
@@ -80,9 +77,9 @@ export class CreateDecodeBlindWatermarkTaskRequest extends $dara.Model {
   strengthLevel?: string;
   /**
    * @remarks
-   * A parameter from the earlier DecodeBlindWatermark API. It specifies the OSS URI where the image is saved after the blind watermark is parsed.
+   * A parameter from the legacy DecodeBlindWatermark operation. The OSS URI where the image is saved after the blind watermark is extracted.
    * 
-   * The OSS URI must be in the `oss://<bucket>/<object>` format. `<bucket>` is the name of the OSS bucket that is in the same region as the current project. `<object>` is the full path of the file, including the file name extension.
+   * The OSS URL format is `oss://<bucket>/<object>`, where `<bucket>` is the name of the OSS bucket that resides in the same region as the current project, and `<object>` is the full path of the file including the file name extension.
    * 
    * @example
    * oss://target/targetobject.jpg
@@ -90,9 +87,18 @@ export class CreateDecodeBlindWatermarkTaskRequest extends $dara.Model {
   targetURI?: string;
   /**
    * @remarks
-   * The type of the embedded watermark. Valid value: text
+   * The user-defined data. This data is returned in asynchronous message notifications to help you associate and process the notifications in your system. The maximum length is 2,048 bytes.
    * 
-   * (Image watermarks are not supported. Therefore, this parameter can only be set to text.)
+   * @example
+   * test-data
+   */
+  userData?: string;
+  /**
+   * @remarks
+   * The type of the embedded watermark. Valid values:
+   * - text
+   * 
+   * Image watermarks are not supported. Therefore, you can only set this parameter to text.
    * 
    * @example
    * text
@@ -108,6 +114,7 @@ export class CreateDecodeBlindWatermarkTaskRequest extends $dara.Model {
       sourceURI: 'SourceURI',
       strengthLevel: 'StrengthLevel',
       targetURI: 'TargetURI',
+      userData: 'UserData',
       watermarkType: 'WatermarkType',
     };
   }
@@ -122,6 +129,7 @@ export class CreateDecodeBlindWatermarkTaskRequest extends $dara.Model {
       sourceURI: 'string',
       strengthLevel: 'string',
       targetURI: 'string',
+      userData: 'string',
       watermarkType: 'string',
     };
   }

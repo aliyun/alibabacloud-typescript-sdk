@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ImageScore extends $dara.Model {
   /**
    * @remarks
-   * The score for the overall image quality. The image is automatically evaluated by AI. The evaluation is mainly based on subjective aesthetics and is affected by various factors, such as composition, brightness, contrast, color, and definition.
-   * 
-   * Valid values: 0 to 1. A higher value indicates better quality.
+   * The overall quality score of the image. This score is automatically evaluated by AI and is primarily based on subjective aesthetics. It is affected by multiple factors such as composition, brightness, contrast, color, and clarity. The value ranges from 0 to 1. A higher value indicates better quality.
    * 
    * @example
    * 0.736

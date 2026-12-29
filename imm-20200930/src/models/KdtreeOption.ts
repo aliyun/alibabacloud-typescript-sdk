@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class KdtreeOption extends $dara.Model {
   /**
    * @remarks
-   * The compression level. Valid values: 0 to 10. A greater value specifies a higher compression ratio and ensures better detail effects.
+   * The compression level. Valid values: 0 to 10. A larger value indicates better detail effects and a higher compression ratio.
    * 
    * @example
-   * 1
+   * 5
    */
   compressionLevel?: number;
   /**
    * @remarks
-   * The name of the library supported by a k-d tree. Set the value to draco. Default value: draco.
+   * The library name. Currently, Kdtree only supports draco. Default value: draco.
    * 
    * @example
    * draco
@@ -21,10 +21,10 @@ export class KdtreeOption extends $dara.Model {
   libraryName?: string;
   /**
    * @remarks
-   * The number of bits for quantization. Valid values: 0 to 31. A greater value ensures that more details are retained. A value of 0 specifies that vertex compression is not performed.
+   * The number of quantization bits. Valid values: 0 to 31. A larger value preserves more details. A value of 0 indicates that vertex compression is not performed.
    * 
    * @example
-   * 1
+   * 10
    */
   quantizationBits?: number;
   static names(): { [key: string]: string } {

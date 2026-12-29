@@ -6,7 +6,7 @@ import { PointInt64 } from "./PointInt64";
 export class Boundary extends $dara.Model {
   /**
    * @remarks
-   * Height
+   * The height in pixels (px).
    * 
    * @example
    * 300
@@ -14,7 +14,7 @@ export class Boundary extends $dara.Model {
   height?: number;
   /**
    * @remarks
-   * Left
+   * The distance of the vertex X-coordinate from the left edge, in pixels (px).
    * 
    * @example
    * 10
@@ -22,12 +22,12 @@ export class Boundary extends $dara.Model {
   left?: number;
   /**
    * @remarks
-   * The polygon coordinate list.
+   * The closed polygon area enclosed by multiple points. This is valid when the boundary describes a polygon box instead of a rectangular box. >Notice: This field and the rectangular area parameters composed of Width, Height, Left, and Top are mutually exclusive. The boundary description can only be a rectangular box or a polygon box, and the specific type matches the shape of the box content.
    */
   polygon?: PointInt64[];
   /**
    * @remarks
-   * Top
+   * The distance of the vertex Y-coordinate from the top edge, in pixels (px).
    * 
    * @example
    * 30
@@ -35,7 +35,7 @@ export class Boundary extends $dara.Model {
   top?: number;
   /**
    * @remarks
-   * Width
+   * The width in pixels (px).
    * 
    * @example
    * 200

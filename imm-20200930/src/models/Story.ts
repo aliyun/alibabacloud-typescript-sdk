@@ -7,7 +7,7 @@ import { File } from "./File";
 export class Story extends $dara.Model {
   /**
    * @remarks
-   * The addresses.
+   * The list of address information.
    */
   addresses?: Address[];
   /**
@@ -17,7 +17,7 @@ export class Story extends $dara.Model {
   cover?: File;
   /**
    * @remarks
-   * The time when the story was created.
+   * The creation time of the story.
    * 
    * @example
    * 2022-01-14T10:17:18.102700407+08:00
@@ -41,7 +41,7 @@ export class Story extends $dara.Model {
   customLabels?: { [key: string]: any };
   /**
    * @remarks
-   * The name of the dataset.
+   * The dataset name.
    * 
    * @example
    * dataset001
@@ -49,17 +49,17 @@ export class Story extends $dara.Model {
   datasetName?: string;
   /**
    * @remarks
-   * The fluster IDs.
+   * The list of figure cluster IDs.
    */
   figureClusterIds?: string[];
   /**
    * @remarks
-   * The story files.
+   * The list of files included in the story.
    */
   files?: File[];
   /**
    * @remarks
-   * The ID of the story object.
+   * The story object ID.
    * 
    * @example
    * id1
@@ -67,7 +67,7 @@ export class Story extends $dara.Model {
   objectId?: string;
   /**
    * @remarks
-   * The type of the object.
+   * The story object type.
    * 
    * @example
    * story
@@ -75,7 +75,7 @@ export class Story extends $dara.Model {
   objectType?: string;
   /**
    * @remarks
-   * The ID of the owner to which the story belongs.
+   * The ID of the story owner.
    * 
    * @example
    * 102321002****
@@ -83,7 +83,7 @@ export class Story extends $dara.Model {
   ownerId?: string;
   /**
    * @remarks
-   * The name of the project.
+   * The project name.
    * 
    * @example
    * immtest
@@ -91,7 +91,7 @@ export class Story extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The time when the story ends.
+   * The end time of the story.
    * 
    * @example
    * 2022-01-14T10:17:18.102700407+08:00
@@ -99,7 +99,7 @@ export class Story extends $dara.Model {
   storyEndTime?: string;
   /**
    * @remarks
-   * The name of the story.
+   * The story name.
    * 
    * @example
    * name1
@@ -107,7 +107,7 @@ export class Story extends $dara.Model {
   storyName?: string;
   /**
    * @remarks
-   * The time when the story starts.
+   * The start time of the story.
    * 
    * @example
    * 2022-01-14T10:17:18.102700407+08:00
@@ -115,7 +115,7 @@ export class Story extends $dara.Model {
   storyStartTime?: string;
   /**
    * @remarks
-   * The subtype of the story.
+   * The story subtype.
    * 
    * @example
    * ImportantPerson
@@ -131,7 +131,7 @@ export class Story extends $dara.Model {
   storyType?: string;
   /**
    * @remarks
-   * The time when the story was updated.
+   * The update time of the story.
    * 
    * @example
    * 2022-01-14T10:17:18.102700407+08:00

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Clip extends $dara.Model {
   /**
    * @remarks
-   * The time range of the event clip
+   * The time range of the event snippet.
    */
   timeRange?: number[];
   static names(): { [key: string]: string } {
