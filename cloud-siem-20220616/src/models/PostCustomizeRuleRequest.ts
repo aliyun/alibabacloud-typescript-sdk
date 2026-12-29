@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PostCustomizeRuleRequest extends $dara.Model {
   /**
    * @remarks
-   * The threat type.
+   * The type of the threat.
    * 
    * @example
    * WEBSHELL
@@ -13,7 +13,7 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   alertType?: string;
   /**
    * @remarks
-   * The Medusa code of the threat type.
+   * The Medusa code for the threat type.
    * 
    * @example
    * ${siem_rule_type_process_abnormal_command}
@@ -21,7 +21,7 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   alertTypeMds?: string;
   /**
    * @remarks
-   * The ATT\\&CK technique.
+   * The MITRE ATT&CK attack techniques associated with the custom rule.
    * 
    * @example
    * T1595.002 Vulnerability Scanning
@@ -29,7 +29,7 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   attCk?: string;
   /**
    * @remarks
-   * The extended information for event generation. This parameter is returned only when EventTransferType is set to allToSingle. The value indicates the length and unit of the alert aggregation window.
+   * The extended information for event generation. This field has a value only when EventTransferType is set to allToSingle. It specifies the cycle length and cycle unit of the alert aggregation window.
    * 
    * @example
    * {"time":"1","unit":"MINUTE"}
@@ -38,10 +38,8 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether to convert alerts into events. Valid values:
-   * 
-   * - 0: no
-   * 
-   * - 1: yes
+   * - 0: Do not convert.
+   * - 1: Convert.
    * 
    * @example
    * 1
@@ -49,13 +47,10 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   eventTransferSwitch?: number;
   /**
    * @remarks
-   * The event generation method. Valid values:
-   * 
-   * - default: the default method
-   * 
-   * - singleToSingle: An event is generated for each alert.
-   * 
-   * - allToSingle: An event is generated for all alerts in a period.
+   * The method used to generate events. Valid values:
+   * - default: Default built-in method.
+   * - singleToSingle: Generate one event for each alert.
+   * - allToSingle: Generate one event for all alerts within a cycle.
    * 
    * @example
    * allToSingle
@@ -71,7 +66,7 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The log source of the rule.
+   * The log source corresponding to the rule.
    * 
    * @example
    * cloud_siem_aegis_sas_alert
@@ -79,7 +74,7 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   logSource?: string;
   /**
    * @remarks
-   * The Medusa code of the log source.
+   * The Medusa code for the log source corresponding to the rule.
    * 
    * @example
    * ${sas.cloudsiem.prod.cloud_siem_aegis_sas_alert}
@@ -87,7 +82,7 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   logSourceMds?: string;
   /**
    * @remarks
-   * The log type of the rule.
+   * The log type corresponding to the rule.
    * 
    * @example
    * ALERT_ACTIVITY
@@ -95,7 +90,7 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   logType?: string;
   /**
    * @remarks
-   * The Medusa code of the log type.
+   * The Medusa code for the log type corresponding to the rule.
    * 
    * @example
    * ${security_event_config.event_name.webshellName_clientav}
@@ -111,11 +106,9 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   queryCycle?: string;
   /**
    * @remarks
-   * The region where the data management center of Threat Analysis is located. Select the region where your assets are located. Valid values:
-   * 
-   * - cn-hangzhou: assets in the Chinese mainland and China (Hong Kong)
-   * 
-   * - ap-southeast-1: assets outside China
+   * The region of the data management center for Threat Analysis. You must select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+   * - ap-southeast-1: Assets are located outside China.
    * 
    * @example
    * cn-hangzhou
@@ -123,7 +116,7 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID that is used to switch the administrator\\"s perspective to a member\\"s perspective.
+   * The ID of the user whose perspective the administrator switches to.
    * 
    * @example
    * 113091674488****
@@ -131,11 +124,9 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   roleFor?: number;
   /**
    * @remarks
-   * The view type.
-   * 
-   * - 0: the view of the current Alibaba Cloud account.
-   * 
-   * - 1: the view of all accounts that are managed by the administrator.
+   * The view type. Valid values:
+   * - 0: Current Alibaba Cloud account view.
+   * - 1: View of all accounts under the enterprise.
    * 
    * @example
    * 1
@@ -143,7 +134,7 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   roleType?: number;
   /**
    * @remarks
-   * The query condition of the rule. The value is a JSON string.
+   * The JSON string of the query conditions for the rule.
    * 
    * @example
    * [[{"not":false,"left":"alert_name","operator":"=","right":"WEBSHELL"}]]
@@ -159,7 +150,7 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   ruleDesc?: string;
   /**
    * @remarks
-   * The fields that are used to group logs. The value is a JSON array.
+   * The log aggregation fields in JSON array format.
    * 
    * @example
    * ["asset_id"]
@@ -175,7 +166,7 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The threshold configuration of the rule. The value is a JSON string.
+   * The JSON string of the threshold configuration for the rule.
    * 
    * @example
    * {"aggregateFunction":"count","aggregateFunctionName":"count","field":"activity_name","operator":"&lt;=","value":1}
@@ -184,12 +175,9 @@ export class PostCustomizeRuleRequest extends $dara.Model {
   /**
    * @remarks
    * The threat level. Valid values:
-   * 
-   * - serious: high
-   * 
-   * - suspicious: medium
-   * 
-   * - remind: low
+   * - serious: High-risk.
+   * - suspicious: Medium-risk.
+   * - remind: Low-risk.
    * 
    * @example
    * remind

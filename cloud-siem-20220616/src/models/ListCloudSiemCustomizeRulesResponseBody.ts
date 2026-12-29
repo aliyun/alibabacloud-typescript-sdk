@@ -79,7 +79,7 @@ export class ListCloudSiemCustomizeRulesResponseBodyDataResponseData extends $da
   aliuid?: number;
   /**
    * @remarks
-   * The ATT\\&CK attack technique.
+   * The ATT\&CK attack technique.
    * 
    * @example
    * T1595.002 Vulnerability Scanning

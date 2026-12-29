@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCustomizeRuleTestRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the custom rule.
+   * The custom rule ID. Before calling this operation, call PostCustomizeRuleTest to submit a analog data test and set the rule to the analog data test state where Status is 10.
    * 
    * @example
    * 123456789
@@ -13,11 +13,9 @@ export class DescribeCustomizeRuleTestRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The region of the Data Management center for Threat Analysis. Select a region based on where your assets are located. Valid values:
-   * 
-   * - cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).
-   * 
-   * - ap-southeast-1: Your assets are in regions outside the Chinese mainland.
+   * The region where the data management center of Threat Analysis is located. Select the region of the management center based on the region of your assets. Valid values:
+   * - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+   * - ap-southeast-1: Assets are located outside China.
    * 
    * @example
    * cn-hangzhou
@@ -25,7 +23,7 @@ export class DescribeCustomizeRuleTestRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID of the member account to which the administrator switches.
+   * The ID of the user whose perspective the administrator switches to.
    * 
    * @example
    * 113091674488****
@@ -33,11 +31,9 @@ export class DescribeCustomizeRuleTestRequest extends $dara.Model {
   roleFor?: number;
   /**
    * @remarks
-   * The view type.
-   * 
-   * - 0: The view of the current Alibaba Cloud account.
-   * 
-   * - 1: The view of all accounts within the enterprise.
+   * The view type. Valid values:
+   * - 0: view of the current Alibaba Cloud account
+   * - 1: view of all accounts in the enterprise
    * 
    * @example
    * 1

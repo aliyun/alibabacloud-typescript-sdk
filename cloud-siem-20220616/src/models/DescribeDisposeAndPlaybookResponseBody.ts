@@ -13,7 +13,7 @@ export class DescribeDisposeAndPlaybookResponseBodyDataPageInfo extends $dara.Mo
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of entries per page.
    * 
    * @example
    * 10
@@ -55,7 +55,7 @@ export class DescribeDisposeAndPlaybookResponseBodyDataPageInfo extends $dara.Mo
 export class DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the playbook is available. Valid values:
+   * Indicates whether the playbook is available. Valid values:
    * 
    * - 1: Available.
    * - 0: Unavailable.
@@ -82,12 +82,15 @@ export class DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList 
   displayName?: string;
   /**
    * @remarks
-   * The processing status.
+   * The handling status.
+   * 
+   * @example
+   * 200
    */
   disposeStatus?: string;
   /**
    * @remarks
-   * The processing error message.
+   * The error message for the handling operation.
    * 
    * @example
    * DisposalEntity failed which description is Aegis Quarantine File , return_info failed which description is Check Aegis Process Result , [ERROR DETAIL] *******.php:file not found
@@ -103,7 +106,7 @@ export class DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList 
   name?: string;
   /**
    * @remarks
-   * The playbook opcode, which corresponds to the recommended playbook opcode for processing the entity.
+   * The playbook opcode, which corresponds to the recommended playbook opcode for handling the entity.
    * 
    * @example
    * 7
@@ -111,10 +114,10 @@ export class DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList 
   opCode?: string;
   /**
    * @remarks
-   * Specifies whether the one-click processing for the event is selected by default. Valid values:
+   * Indicates whether one-click event handling is selected by default. Valid values:
    * 
    * - 2: Selected. 
-   * - 1: Displayed but not selected.
+   * - 1: Displayed only.
    * 
    * @example
    * 2
@@ -122,7 +125,7 @@ export class DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList 
   opLevel?: string;
   /**
    * @remarks
-   * The list of parameters and the corresponding parameter attributes of the playbook.
+   * The parameter list of the playbook and the corresponding parameter properties.
    */
   paramConfig?: any[];
   /**
@@ -137,8 +140,8 @@ export class DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList 
    * @remarks
    * The code indicating why the playbook is unavailable. Valid values:
    * 
-   * - PARAM_INVALID: The input parameters are invalid. 
-   * - NO_INGESTION: The corresponding service is not connected.
+   * - PARAM_INVALID: Invalid input parameters. 
+   * - NO_INGESTION: The corresponding product is not integrated.
    * 
    * @example
    * PARAM_INVALID
@@ -154,7 +157,7 @@ export class DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList 
   uuid?: string;
   /**
    * @remarks
-   * Specifies whether the playbook is a WAF playbook. Valid values:
+   * Indicates whether the playbook is a WAF playbook. Valid values:
    * 
    * - true: Yes.
    * - false: No.
@@ -222,7 +225,7 @@ export class DescribeDisposeAndPlaybookResponseBodyDataResponseData extends $dar
   alertNum?: number;
   /**
    * @remarks
-   * The object to be processed.
+   * The target object.
    * 
    * @example
    * 192.168.*.*
@@ -248,11 +251,11 @@ export class DescribeDisposeAndPlaybookResponseBodyDataResponseData extends $dar
    * @remarks
    * The entity type. Valid values:
    * - ip: IP address.
-   * - domain: Domain name.
+   * - domain: domain name.
    * - url: URL.
-   * - process: Process.
-   * - file: File.
-   * - host: Host.
+   * - process: process.
+   * - file: file.
+   * - host: host.
    * 
    * @example
    * ip
@@ -271,12 +274,12 @@ export class DescribeDisposeAndPlaybookResponseBodyDataResponseData extends $dar
    * The key-value pairs of opcode and opLevel.
    * 
    * @example
-   * {"key":"{\\"7\\",\\"2\\"}"}
+   * {"key":"{\"7\",\"2\"}"}
    */
   opcodeMap?: { [key: string]: string };
   /**
    * @remarks
-   * The recommended playbook code for processing the entity.
+   * The recommended playbook code for entity handling.
    * 
    * @example
    * [1,3]
@@ -284,18 +287,18 @@ export class DescribeDisposeAndPlaybookResponseBodyDataResponseData extends $dar
   opcodeSet?: string[];
   /**
    * @remarks
-   * The list of playbooks that can process the entity.
+   * The list of playbooks that can handle the entity.
    * 
    * @example
-   * [{"name":"Security Center-ECS security","code":"1"}]
+   * [{"name":"Security Center-ECS Security","code":"1"}]
    */
   playbookList?: DescribeDisposeAndPlaybookResponseBodyDataResponseDataPlaybookList[];
   /**
    * @remarks
-   * The processing scope and the list of user IDs that can be processed.
+   * The handling scope, which is a list of user IDs available for handling.
    * 
    * @example
-   * 176618589410****
+   * ["[127608589417****]"]
    */
   scope?: any[];
   static names(): { [key: string]: string } {
@@ -355,7 +358,7 @@ export class DescribeDisposeAndPlaybookResponseBodyDataResponseData extends $dar
 export class DescribeDisposeAndPlaybookResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether an available playbook for processing exists.
+   * Indicates whether an available handling playbook exists.
    */
   available?: boolean;
   /**
@@ -413,7 +416,58 @@ export class DescribeDisposeAndPlaybookResponseBody extends $dara.Model {
    * The response data.
    * 
    * @example
-   * 123456
+   * {
+   *   "PageInfo": {
+   *     "CurrentPage": 1,
+   *     "PageSize": 10,
+   *     "TotalCount": 100
+   *   },
+   *   "ResponseData": [
+   *     {
+   *       "EntityId": 0,
+   *       "EntityType": "ip",
+   *       "OpcodeMap": {
+   *         "key": "{\"7\",\"2\"}"
+   *       },
+   *       "OpcodeSet": [
+   *         "7"
+   *       ],
+   *       "EntityInfo": {
+   *         "file_path": "c:/www/leixi.jsp",
+   *         "file_hash": "aa0ca926ad948cd820e0a3d9a18c****",
+   *         "host_uuid": "efed2cf7-0b77-45d9-a97b-d2cf246b****",
+   *         "malware_type": "${aliyun.siem.sas.alert_tag.webshell}",
+   *         "host_name": "launch-advisor-2023****"
+   *       },
+   *       "Dispose": "192.168.*.*",
+   *       "Scope": [
+   *         "[127608589417****]"
+   *       ],
+   *       "PlaybookList": [
+   *         {
+   *           "OpCode": "7",
+   *           "OpLevel": "2",
+   *           "Description": "WafBlockIP",
+   *           "DisplayName": "WafBlockIP",
+   *           "TaskConfig": "{\"opCode\":\"3\"}",
+   *           "Name": "kill_process_isolate_file",
+   *           "Uuid": "kill_process_isolate_file",
+   *           "ParamConfig": [
+   *             "{\n\t\"ParamConfig\": [\n\t\t{\n\t\t\t\"Field\": \"dispose\",\n\t\t\t\"Necessary\": true,\n\t\t\t\"CheckField\": \"[{&quot;fieldPath&quot;:&quot;$.ip&quot;,&quot;fieldName&quot;:&quot;ip&quot;}]\"\n\t\t},\n\t\t{\n\t\t\t\"Field\": \"alert\",\n\t\t\t\"Necessary\": true,\n\t\t\t\"CheckField\": \"[{&quot;fieldPath&quot;:&quot;$.host_uuid&quot;,&quot;fieldName&quot;:&quot;host_uuid&quot;}]\"\n\t\t},\n\t\t{\n\t\t\t\"Field\": \"scope\",\n\t\t\t\"Necessary\": true,\n\t\t\t\"Value\": \"$.main_user_id\"\n\t\t},\n\t\t{\n\t\t\t\"Field\": \"startTime\",\n\t\t\t\"Necessary\": true\n\t\t},\n\t\t{\n\t\t\t\"Field\": \"endTime\",\n\t\t\t\"Necessary\": true\n\t\t}\n\t]\n}"
+   *           ],
+   *           "WafPlaybook": false,
+   *           "Available": "1",
+   *           "UnAvailableCode": "PARAM_INVALID",
+   *           "DisposeStatus": "200",
+   *           "ErrorMessage": "DisposalEntity failed which description is Aegis Quarantine File , return_info failed which description is Check Aegis Process Result , [ERROR DETAIL] *******.php:file not found"
+   *         }
+   *       ],
+   *       "AlertNum": 1,
+   *       "EntityUuid": "85ea4241-798f-4684-a876-65d4f0c3****"
+   *     }
+   *   ],
+   *   "Available": true
+   * }
    */
   data?: DescribeDisposeAndPlaybookResponseBodyData;
   /**

@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDisposeAndPlaybookRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to return only available playbooks.
+   * The alert ID.
+   * 
+   * @example
+   * sas_71e24437d2797ce8fc59692905a4****
+   */
+  alertUuid?: string;
+  /**
+   * @remarks
+   * Specifies whether to return only available remediation playbooks.
    */
   availableOnly?: boolean;
   /**
@@ -29,7 +37,7 @@ export class DescribeDisposeAndPlaybookRequest extends $dara.Model {
   entityType?: string;
   /**
    * @remarks
-   * The UUID of the entity.
+   * The entity UUID.
    * 
    * @example
    * 85ea4241-798f-4684-a876-65d4f0c3****
@@ -37,7 +45,7 @@ export class DescribeDisposeAndPlaybookRequest extends $dara.Model {
   entityUuid?: string;
   /**
    * @remarks
-   * The list of entity UUIDs. Separate multiple UUIDs with commas (,).
+   * The list of entity UUIDs. Separate multiple UUIDs with commas.
    * 
    * @example
    * 6c740667-80b2-476d-8924-2e706feb****,6c740667-80b2-476d-8924-2e706feb****
@@ -45,7 +53,7 @@ export class DescribeDisposeAndPlaybookRequest extends $dara.Model {
   entityUuidList?: string;
   /**
    * @remarks
-   * The UUID of the incident.
+   * The incident UUID.
    * 
    * @example
    * 85ea4241-798f-4684-a876-65d4f0c3****
@@ -61,7 +69,7 @@ export class DescribeDisposeAndPlaybookRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+   * The region where the data management center of Threat Analysis is located. You must select the region based on the location of your assets. Valid values:
    * - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
    * - ap-southeast-1: Assets are located outside China.
    * 
@@ -71,7 +79,7 @@ export class DescribeDisposeAndPlaybookRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the user whose view the administrator switches to.
+   * The ID of the user whose perspective the administrator switches to.
    * 
    * @example
    * 113091674488****
@@ -80,8 +88,9 @@ export class DescribeDisposeAndPlaybookRequest extends $dara.Model {
   /**
    * @remarks
    * The view type. Valid values:
-   * - 0: Current Alibaba Cloud account view.
-   * - 1: View of all accounts in the enterprise.
+   * 
+   * - 0: The view of the current Alibaba Cloud account.
+   * - 1: The view of all accounts in the enterprise.
    * 
    * @example
    * 1
@@ -89,6 +98,7 @@ export class DescribeDisposeAndPlaybookRequest extends $dara.Model {
   roleType?: number;
   static names(): { [key: string]: string } {
     return {
+      alertUuid: 'AlertUuid',
       availableOnly: 'AvailableOnly',
       currentPage: 'CurrentPage',
       entityType: 'EntityType',
@@ -104,6 +114,7 @@ export class DescribeDisposeAndPlaybookRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      alertUuid: 'string',
       availableOnly: 'boolean',
       currentPage: 'number',
       entityType: 'string',

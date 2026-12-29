@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The threat type.
+   * The type of the threat.
    * 
    * @example
    * WEBSHELL
@@ -13,7 +13,7 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   alertType?: string;
   /**
    * @remarks
-   * The Medusa code of the threat type.
+   * The Medusa code for the threat type.
    * 
    * @example
    * ${siem_rule_type_process_abnormal_command}
@@ -21,7 +21,7 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   alertTypeMds?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account that is used to purchase Threat Analysis.
+   * The Alibaba Cloud account ID that purchased the threat analysis product.
    * 
    * @example
    * 127608589417****
@@ -29,7 +29,7 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   aliuid?: number;
   /**
    * @remarks
-   * The ATT\\&CK attack technique.
+   * The ATT&CK additional field for the alert.
    * 
    * @example
    * T1595.002 Vulnerability Scanning
@@ -37,15 +37,15 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   attCk?: string;
   /**
    * @remarks
-   * The data type of the condition field in the automated response rule.
+   * The data type of the condition field for the automated response rule.
    * 
    * @example
-   * varchar
+   * 0
    */
   dataType?: number;
   /**
    * @remarks
-   * The extended information for event generation. This parameter is returned only when EventTransferType is set to allToSingle. The value indicates the length and unit of the alert aggregation window. You must unescape the HTML escape characters.
+   * The extended information for event generation. This field has a value only when EventTransferType is set to allToSingle. It specifies the period length and unit of the alert aggregation window. HTML escape characters must be unescaped.
    * 
    * @example
    * {&quot;time&quot;:&quot;1&quot;,&quot;unit&quot;:&quot;MINUTE&quot;}
@@ -53,11 +53,9 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   eventTransferExt?: string;
   /**
    * @remarks
-   * Indicates whether alerts are converted into events. Valid values:
-   * 
-   * - 0: no
-   * 
-   * - 1: yes
+   * Specifies whether to convert alerts into events. Valid values:
+   * - 0: Do not convert.
+   * - 1: Convert.
    * 
    * @example
    * 1
@@ -65,13 +63,10 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   eventTransferSwitch?: number;
   /**
    * @remarks
-   * The event generation method. Valid values:
-   * 
-   * - default: the default method
-   * 
-   * - singleToSingle: An event is generated for each alert.
-   * 
-   * - allToSingle: An event is generated for all alerts in a period.
+   * The method used to generate events. Valid values:
+   * - default: Default built-in method.
+   * - singleToSingle: Generate one event for each alert.
+   * - allToSingle: Generate one event for all alerts within a cycle.
    * 
    * @example
    * allToSingle
@@ -103,7 +98,7 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The log source of the rule.
+   * The log source corresponding to the rule.
    * 
    * @example
    * cloud_siem_aegis_sas_alert
@@ -111,7 +106,7 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   logSource?: string;
   /**
    * @remarks
-   * The Medusa code of the log source.
+   * The Medusa code of the log source associated with the rule.
    * 
    * @example
    * ${sas.cloudsiem.prod.cloud_siem_aegis_sas_alert}
@@ -119,7 +114,7 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   logSourceMds?: string;
   /**
    * @remarks
-   * The log type of the rule.
+   * The log type corresponding to the rule.
    * 
    * @example
    * ALERT_ACTIVITY
@@ -127,7 +122,7 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   logType?: string;
   /**
    * @remarks
-   * The Medusa code of the log type.
+   * The Medusa code for the log type corresponding to the rule.
    * 
    * @example
    * ${security_event_config.event_name.webshellName_clientav}
@@ -135,7 +130,7 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   logTypeMds?: string;
   /**
    * @remarks
-   * The length of the rule window. You must unescape the HTML escape characters.
+   * The length of the rule window. HTML escape characters must be unescaped.
    * 
    * @example
    * {&quot;time&quot;:&quot;1&quot;,&quot;unit&quot;:&quot;HOUR&quot;}
@@ -143,7 +138,7 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   queryCycle?: string;
   /**
    * @remarks
-   * The query condition of the rule in the JSON format. You must unescape the HTML escape characters.
+   * The JSON-formatted rule query conditions. HTML escape characters must be unescaped.
    * 
    * @example
    * [[{&quot;not&quot;:false,&quot;left&quot;:&quot;alert_name&quot;,&quot;operator&quot;:&quot;=&quot;,&quot;right&quot;:&quot;WEBSHELL&quot;}]]
@@ -159,7 +154,7 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   ruleDesc?: string;
   /**
    * @remarks
-   * The fields that are used to group logs. The value is a JSON array. You must unescape the HTML escape characters.
+   * The JSON array of log aggregation fields. HTML escape characters must be unescaped.
    * 
    * @example
    * [&quot;asset_id&quot;]
@@ -175,7 +170,7 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   ruleName?: string;
   /**
    * @remarks
-   * The threshold configuration of the rule in the JSON format. You must unescape the HTML escape characters.
+   * The JSON-formatted rule threshold configuration. HTML escape characters must be unescaped.
    * 
    * @example
    * {&quot;aggregateFunction&quot;:&quot;count&quot;,&quot;aggregateFunctionName&quot;:&quot;count&quot;,&quot;field&quot;:&quot;activity_name&quot;,&quot;operator&quot;:&quot;&lt;=&quot;,&quot;value&quot;:1}
@@ -184,10 +179,8 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The rule type. Valid values:
-   * 
-   * - predefine: predefined
-   * 
-   * - customize: custom
+   * - predefine: Predefined.
+   * - customize: Custom.
    * 
    * @example
    * customize
@@ -195,17 +188,12 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   ruleType?: string;
   /**
    * @remarks
-   * The status of the rule. Valid values:
-   * 
-   * - 0: initial
-   * 
-   * - 10: testing with simulated data
-   * 
-   * - 15: testing with business data
-   * 
-   * - 20: test with business data ends
-   * 
-   * - 100: published
+   * The rule status. Valid values:
+   * - 0: Initial status.
+   * - 10: Simulated data testing.
+   * - 15: Analog data testing in progress.
+   * - 20: Analog data testing completed.
+   * - 100: Rule online.
    * 
    * @example
    * 0
@@ -214,12 +202,9 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The threat level. Valid values:
-   * 
-   * - serious: high
-   * 
-   * - suspicious: medium
-   * 
-   * - remind: low
+   * - serious: High-risk.
+   * - suspicious: Medium-risk.
+   * - remind: Low-risk.
    * 
    * @example
    * remind
@@ -295,7 +280,7 @@ export class PostCustomizeRuleResponseBodyData extends $dara.Model {
 export class PostCustomizeRuleResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The status code of the request.
    * 
    * @example
    * 200
@@ -303,7 +288,7 @@ export class PostCustomizeRuleResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    * 
    * @example
    * 123456
@@ -311,7 +296,7 @@ export class PostCustomizeRuleResponseBody extends $dara.Model {
   data?: PostCustomizeRuleResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The response message.
    * 
    * @example
    * success
@@ -319,7 +304,7 @@ export class PostCustomizeRuleResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 9AAA9ED9-78F4-5021-86DC-D51C7511****
@@ -327,11 +312,9 @@ export class PostCustomizeRuleResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - true: The request was successful.
-   * 
-   * - false: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

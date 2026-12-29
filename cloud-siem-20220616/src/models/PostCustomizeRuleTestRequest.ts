@@ -13,11 +13,9 @@ export class PostCustomizeRuleTestRequest extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The region where the Data Management center of threat analysis is located. Select the region based on the region where your assets are located. Valid values:
-   * 
-   * - cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).
-   * 
-   * - ap-southeast-1: Your assets are in regions outside China.
+   * The region of the data management center for Threat Analysis. Select the region based on the region of your assets. Valid values:
+   * - cn-hangzhou: Assets are in the Chinese mainland and Hong Kong (China).
+   * - ap-southeast-1: Assets are outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -25,7 +23,7 @@ export class PostCustomizeRuleTestRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID of the member that the administrator wants to impersonate to view data.
+   * The ID of the user whose perspective the administrator switches to.
    * 
    * @example
    * 113091674488****
@@ -33,11 +31,9 @@ export class PostCustomizeRuleTestRequest extends $dara.Model {
   roleFor?: number;
   /**
    * @remarks
-   * The view type.
-   * 
-   * - 0: the view of the current Alibaba Cloud account.
-   * 
-   * - 1: the view of all accounts in the enterprise.
+   * The view type. Valid values:
+   * - 0: Current Alibaba Cloud account view.
+   * - 1: All accounts in the enterprise view.
    * 
    * @example
    * 1
@@ -45,7 +41,7 @@ export class PostCustomizeRuleTestRequest extends $dara.Model {
   roleType?: number;
   /**
    * @remarks
-   * The simulated data for the test. This parameter is required only when TestType is set to simulate.
+   * The simulated test data. Specify this parameter only when the test type is simulate.
    * 
    * @example
    * [{"key1":"value1","key2":"value2","key3":"value3","key4":"value4","key5":"value5"}]
@@ -54,10 +50,8 @@ export class PostCustomizeRuleTestRequest extends $dara.Model {
   /**
    * @remarks
    * The test type. Valid values:
-   * 
-   * - simulate: tests the rule with simulated data
-   * 
-   * - business: tests the rule with business data
+   * - simulate: Impersonation data test.
+   * - business: Business data test.
    * 
    * @example
    * simulate

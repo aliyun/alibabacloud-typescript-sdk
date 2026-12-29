@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCustomizeRuleTestResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The ID of the custom rule.
+   * The custom rule ID.
    * 
    * @example
    * 123456789
@@ -13,7 +13,7 @@ export class DescribeCustomizeRuleTestResponseBodyData extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The historical data of the simulated test case.
+   * The historical test case data for simulation.
    * 
    * @example
    * [{"key1":"value1","key2":"value2","key3":"value3","key4":"value4","key5":"value5"}]
@@ -21,17 +21,12 @@ export class DescribeCustomizeRuleTestResponseBodyData extends $dara.Model {
   simulateData?: string;
   /**
    * @remarks
-   * The status of the rule. Valid values:
-   * 
-   * - 0: initial
-   * 
-   * - 10: simulated data test
-   * 
-   * - 15: real-time data test in progress
-   * 
-   * - 20: real-time data test complete
-   * 
-   * - 100: published
+   * The rule status. Valid values:
+   * - 0: Initial state.
+   * - 10: Simulated data testing.
+   * - 15: Analog data testing in progress.
+   * - 20: Analog data testing completed.
+   * - 100: Rule online.
    * 
    * @example
    * 0
@@ -65,7 +60,7 @@ export class DescribeCustomizeRuleTestResponseBodyData extends $dara.Model {
 export class DescribeCustomizeRuleTestResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code returned.
+   * The request status code.
    * 
    * @example
    * 200
@@ -73,7 +68,7 @@ export class DescribeCustomizeRuleTestResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The data returned.
+   * The response data.
    * 
    * @example
    * 123456
@@ -81,7 +76,7 @@ export class DescribeCustomizeRuleTestResponseBody extends $dara.Model {
   data?: DescribeCustomizeRuleTestResponseBodyData;
   /**
    * @remarks
-   * The returned message.
+   * The response message.
    * 
    * @example
    * success
@@ -97,11 +92,9 @@ export class DescribeCustomizeRuleTestResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - true: The request was successful.
-   * 
-   * - false: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

@@ -5,39 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateWhiteRuleListRequest extends $dara.Model {
   /**
    * @remarks
-   * The alert whitelist rule. This is a JSON object.
+   * The alert whitelist rule. Encode the following content as a JSON string.
+   * 
+   * - To update an existing rule, set WhiteRuleId to the ID of the existing rule and set Expression to a single expression object. You can use the Expression object returned by DescribeWhiteRuleList and retain the capitalization of fields such as Logic and Conditions.
+   * - To create a rule, set WhiteRuleId to 0 and set Expression to an array of rule objects. The expression field of each rule object contains an expression object.
    * 
    * This parameter is required.
    * 
    * @example
-   * [
-   *       {
-   *             "alertName": "webshell",
-   *             "alertNameId": "webshell",
-   *             "alertType": "command",
-   *             "alertTypeId": "command",
-   *             "expression": {
-   *                   "status": 1,
-   *                   "conditions": [
-   *                         {
-   *                               "isNot": false,
-   *                               "left": {
-   *                                     "value": "file_path"
-   *                               },
-   *                               "operator": "gt",
-   *                               "right": {
-   *                                     "value": "cp"
-   *                               }
-   *                         }
-   *                   ]
-   *             }
-   *       }
-   * ]
+   * {"Logic":"1","Conditions":[{"ItemId":1,"Operator":"=","IsNot":false,"Left":{"Value":"ip","IsVar":true},"Right":{"Value":"192.0.2.1","IsVar":false,"Type":"String"}}]}
    */
   expression?: string;
   /**
    * @remarks
-   * The global unique ID of the event.
+   * The globally unique ID of the incident.
    * 
    * @example
    * 85ea4241-798f-4684-a876-65d4f0c3****
@@ -45,11 +26,10 @@ export class UpdateWhiteRuleListRequest extends $dara.Model {
   incidentUuid?: string;
   /**
    * @remarks
-   * The region of the Data Management center for threat analysis. Select a region for the Data Management center based on the region of your assets. Valid values:
+   * The region where the data management center for Threat Analysis is located. Select the region of the management center based on the region where your assets are located. Valid values:
    * 
-   * - cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).
-   * 
-   * - ap-southeast-1: Your assets are outside China.
+   * - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+   * - ap-southeast-1: Assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -57,7 +37,7 @@ export class UpdateWhiteRuleListRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID of the member. This parameter is used when an administrator switches to the perspective of a member.
+   * The ID of the user whose perspective the administrator switches to.
    * 
    * @example
    * 113091674488****
@@ -65,11 +45,10 @@ export class UpdateWhiteRuleListRequest extends $dara.Model {
   roleFor?: number;
   /**
    * @remarks
-   * The view type.
+   * The view type. Valid values:
    * 
    * - 0: The view of the current Alibaba Cloud account.
-   * 
-   * - 1: The view of all accounts that belong to the enterprise.
+   * - 1: The view of all accounts in the enterprise.
    * 
    * @example
    * 1

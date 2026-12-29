@@ -6,10 +6,8 @@ export class EnableServiceForCloudSiemResponseBody extends $dara.Model {
   /**
    * @remarks
    * The return value. Valid values:
-   * 
-   * - true: The service is enabled.
-   * 
-   * - false: The service failed to be enabled.
+   * - true: The authorization is granted.
+   * - false: The authorization fails to be granted.
    * 
    * @example
    * true
@@ -17,7 +15,7 @@ export class EnableServiceForCloudSiemResponseBody extends $dara.Model {
   data?: boolean;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 6276D891-*****-55B2-87B9-74D413F7****

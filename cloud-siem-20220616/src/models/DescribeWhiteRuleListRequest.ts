@@ -13,7 +13,7 @@ export class DescribeWhiteRuleListRequest extends $dara.Model {
   alertName?: string;
   /**
    * @remarks
-   * The alerting type.
+   * The alerting Alarm Metric.
    * 
    * @example
    * scan
@@ -39,7 +39,7 @@ export class DescribeWhiteRuleListRequest extends $dara.Model {
   incidentUuid?: string;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: 100.
+   * The number of entries per page. The maximum value is 100.
    * 
    * This parameter is required.
    * 
@@ -51,7 +51,7 @@ export class DescribeWhiteRuleListRequest extends $dara.Model {
    * @remarks
    * The region where the data management center of Threat Analysis is located. You must select the region of the management center based on the region where your assets are located. Valid values:
    * - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
-   * - ap-southeast-1: Assets are located outside China.
+   * - ap-southeast-1: Assets are located in regions outside China.
    * 
    * @example
    * cn-hangzhou
@@ -59,7 +59,7 @@ export class DescribeWhiteRuleListRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the user whose perspective the administrator switches to.
+   * The ID of the user whose view the administrator switches to.
    * 
    * @example
    * 113091674488****
@@ -68,8 +68,9 @@ export class DescribeWhiteRuleListRequest extends $dara.Model {
   /**
    * @remarks
    * The view type. Valid values:
-   * - 0: the view of the current Alibaba Cloud account
-   * - 1: the view of all accounts in the enterprise
+   * 
+   * - 0: The view of the current Alibaba Cloud account.
+   * - 1: The view of all accounts in the enterprise.
    * 
    * @example
    * 1

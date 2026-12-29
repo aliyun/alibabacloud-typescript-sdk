@@ -5,11 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class EnableServiceForCloudSiemRequest extends $dara.Model {
   /**
    * @remarks
-   * The region of the Data Management center for threat analysis. Select a region based on where your assets are located. Valid values:
-   * 
-   * - cn-hangzhou: Your assets are in the Chinese mainland or China (Hong Kong).
-   * 
-   * - ap-southeast-1: Your assets are in a region outside China.
+   * The region of the data management center for Threat Detection and Response. Select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+   * - ap-southeast-1: Assets are located outside China.
    * 
    * @example
    * cn-hangzhou

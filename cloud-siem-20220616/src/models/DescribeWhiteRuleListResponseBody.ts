@@ -13,7 +13,7 @@ export class DescribeWhiteRuleListResponseBodyDataPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of records per page.
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class DescribeWhiteRuleListResponseBodyDataPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of records.
    * 
    * @example
    * 100
@@ -56,9 +56,8 @@ export class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditio
   /**
    * @remarks
    * Specifies whether the left value is a variable. Valid values:
-   * 
-   * - true: Variable.
-   * - false: Constant.
+   * - true: variable
+   * - false: constant
    * 
    * @example
    * true
@@ -66,7 +65,7 @@ export class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditio
   isVar?: boolean;
   /**
    * @remarks
-   * The remark.
+   * The remarks.
    * 
    * @example
    * length
@@ -74,18 +73,17 @@ export class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditio
   modifier?: string;
   /**
    * @remarks
-   * The key-value pair for the remark.
+   * The key-value pairs of the remarks.
    * 
    * @example
-   * {"key":"{\\"tage\\":\\"description\\"}"}
+   * {"key":"{\"tage\":\"description\"}"}
    */
   modifierParam?: { [key: string]: any };
   /**
    * @remarks
    * Specifies whether the left value is a constant. Valid values:
-   * 
-   * - true: Yes.
-   * - false: No.
+   * - true: yes
+   * - false: no
    * 
    * @example
    * false
@@ -135,9 +133,8 @@ export class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditio
   /**
    * @remarks
    * Specifies whether the right value is a constant or a runtime variable that obtains its value from the runtime context. Valid values:
-   * 
-   * - true: Runtime variable.
-   * - false: Constant.
+   * - true: runtime variable
+   * - false: constant
    * 
    * @example
    * false
@@ -145,7 +142,7 @@ export class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditio
   isVar?: boolean;
   /**
    * @remarks
-   * The remark.
+   * The remarks.
    * 
    * @example
    * length
@@ -153,10 +150,10 @@ export class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditio
   modifier?: string;
   /**
    * @remarks
-   * The key-value pair for the remark.
+   * The key-value pairs of the remarks.
    * 
    * @example
-   * {"key":"{\\"tage\\":\\"description\\"}"}
+   * {"key":"{\"tage\":\"description\"}"}
    */
   modifierParam?: { [key: string]: any };
   /**
@@ -211,9 +208,8 @@ export class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditio
   /**
    * @remarks
    * Specifies whether to negate the result. Valid values:
-   * 
-   * - true: Negated.
-   * - false: Not negated.
+   * - true: negated
+   * - false: not negated
    * 
    * @example
    * false
@@ -234,14 +230,13 @@ export class DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditio
   left?: DescribeWhiteRuleListResponseBodyDataResponseDataExpressionConditionsLeft;
   /**
    * @remarks
-   * The aggregation method for dispatch rule conditions. Valid values:
-   * 
-   * - `=`: Equal to.
-   * - `<>`: Not equal to.
-   * - `in`: Included in.
-   * - `not in`: Not included in.
-   * - `REGEXP`: Matches the regular expression.
-   * - `NOT REGEXP`: Does not match the regular expression.
+   * The operator for the dispatch rule conditions. Valid values:
+   * - `=`: equal to
+   * - `<>`: not equal to
+   * - `in`: contains
+   * - `not in`: does not contain
+   * - `REGEXP`: matches the regular expression
+   * - `NOT REGEXP`: does not match the regular expression
    * 
    * @example
    * REGEXP
@@ -338,7 +333,7 @@ export class DescribeWhiteRuleListResponseBodyDataResponseData extends $dara.Mod
   alertName?: string;
   /**
    * @remarks
-   * The identifier of the alert name.
+   * The alert name identifier.
    * 
    * @example
    * Try SNMP weak password
@@ -362,7 +357,7 @@ export class DescribeWhiteRuleListResponseBodyDataResponseData extends $dara.Mod
   alertTypeId?: string;
   /**
    * @remarks
-   * The UUID of the alert.
+   * The alert UUID.
    * 
    * @example
    * sas_71e24437d2797ce8fc59692905a4****
@@ -381,12 +376,12 @@ export class DescribeWhiteRuleListResponseBodyDataResponseData extends $dara.Mod
    * The rule set in JSON array format.
    * 
    * @example
-   * [{"conditions":[{"isNot":false,"itemId":0,"left":{"value":"host_uuid.host_name"},"operator":"containsString","right":{"value":"Cloud-MCH"}}]}]
+   * {"Logic":"1","Conditions":[{"ItemId":1,"Operator":"=","IsNot":false,"Left":{"Value":"ip","IsVar":true},"Right":{"Value":"192.0.2.1","IsVar":false,"Type":"String"}}]}
    */
   expression?: DescribeWhiteRuleListResponseBodyDataResponseDataExpression;
   /**
    * @remarks
-   * The time when the rule was created.
+   * The creation time.
    * 
    * @example
    * 2021-01-06 16:37:29
@@ -394,7 +389,7 @@ export class DescribeWhiteRuleListResponseBodyDataResponseData extends $dara.Mod
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the rule was updated.
+   * The update time.
    * 
    * @example
    * 2021-01-06 16:37:29
@@ -419,8 +414,8 @@ export class DescribeWhiteRuleListResponseBodyDataResponseData extends $dara.Mod
   /**
    * @remarks
    * The enabled status of the rule. Valid values:
-   * - 1: Enabled.
-   * - 0: Disabled.
+   * - 1: enabled
+   * - 0: disabled
    * 
    * @example
    * 1
@@ -525,7 +520,7 @@ export class DescribeWhiteRuleListResponseBodyData extends $dara.Model {
 export class DescribeWhiteRuleListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the request.
+   * The request status code.
    * 
    * @example
    * 200
@@ -533,15 +528,15 @@ export class DescribeWhiteRuleListResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The data returned in the response.
+   * The response data.
    * 
    * @example
-   * 123456
+   * {"PageInfo":{"CurrentPage":1,"PageSize":10,"TotalCount":0},"ResponseData":[]}
    */
   data?: DescribeWhiteRuleListResponseBodyData;
   /**
    * @remarks
-   * The message returned for the request.
+   * The response message.
    * 
    * @example
    * success
@@ -558,8 +553,8 @@ export class DescribeWhiteRuleListResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * - true: Successful.
-   * - false: Failed.
+   * - true: successful
+   * - false: failed
    * 
    * @example
    * true

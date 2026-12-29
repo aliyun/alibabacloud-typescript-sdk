@@ -31,7 +31,7 @@ export class GetStorageResponseBodyData extends $dara.Model {
    * @remarks
    * The storage region.
    * 
-   * If the Data Management hub is in the **cn-hangzhou** region, the default value of **Region** is \\`cn-shanghai\\`. If the Data Management hub is in the **ap-southeast-1** region, the default value of **Region** is \\`ap-southeast-1\\`.
+   * If the Data Management hub is in the **cn-hangzhou** region, the default value of **Region** is \`cn-shanghai\`. If the Data Management hub is in the **ap-southeast-1** region, the default value of **Region** is \`ap-southeast-1\`.
    * 
    * @example
    * cn-shanghai

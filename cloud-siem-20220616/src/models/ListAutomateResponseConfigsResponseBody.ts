@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAutomateResponseConfigsResponseBodyDataPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The current page number.
+   * The number of the current page.
    * 
    * @example
    * 1
@@ -55,7 +55,7 @@ export class ListAutomateResponseConfigsResponseBodyDataPageInfo extends $dara.M
 export class ListAutomateResponseConfigsResponseBodyDataResponseData extends $dara.Model {
   /**
    * @remarks
-   * The action configuration of the automated response rule, in JSON array format.
+   * The action configuration of the automated response rule in JSON array format.
    * 
    * @example
    * [
@@ -69,10 +69,10 @@ export class ListAutomateResponseConfigsResponseBodyDataResponseData extends $da
   actionConfig?: string;
   /**
    * @remarks
-   * The types of the actions. Multiple values are separated by commas. Valid values:
+   * The type of the action. Multiple values are separated by commas. Valid values:
    * - **doPlaybook**: Execute a playbook.
    * - **changeEventStatus**: Change the event status.
-   * - **changeThreatLevel**: Change the event threat level.
+   * - **changeThreatLevel**: Change the threat level of the event.
    * 
    * @example
    * doPlaybook,changeEventStatus
@@ -80,7 +80,7 @@ export class ListAutomateResponseConfigsResponseBodyDataResponseData extends $da
   actionType?: string;
   /**
    * @remarks
-   * The ID of the primary Alibaba Cloud account associated with the SIEM rule.
+   * The ID of the primary account associated with the SIEM rule.
    * 
    * @example
    * 127608589417****
@@ -106,7 +106,7 @@ export class ListAutomateResponseConfigsResponseBodyDataResponseData extends $da
   dataType?: number;
   /**
    * @remarks
-   * The cause of the automated response rule, in JSON format.
+   * The trigger condition of the automated response rule, in JSON format.
    * 
    * @example
    * [{"left":{"value":"alert_name"},"operator":"containsString","right":{"value":"webshell_online"}}]
@@ -122,7 +122,7 @@ export class ListAutomateResponseConfigsResponseBodyDataResponseData extends $da
   gmtCreate?: string;
   /**
    * @remarks
-   * The time when the rule was last modified.
+   * The time when the rule was modified.
    * 
    * @example
    * 2021-01-06 16:37:29
@@ -139,6 +139,7 @@ export class ListAutomateResponseConfigsResponseBodyDataResponseData extends $da
   /**
    * @remarks
    * The type of the response rule. Valid values:
+   * 
    * - preset: Predefined.
    * - custom: Custom.
    * 
@@ -271,12 +272,12 @@ export class ListAutomateResponseConfigsResponseBody extends $dara.Model {
    * The data returned in the response.
    * 
    * @example
-   * 123456
+   * {"PageInfo":{"CurrentPage":1,"PageSize":10,"TotalCount":0},"ResponseData":[]}
    */
   data?: ListAutomateResponseConfigsResponseBodyData;
   /**
    * @remarks
-   * The message returned for the request.
+   * The message returned in the response.
    * 
    * @example
    * success

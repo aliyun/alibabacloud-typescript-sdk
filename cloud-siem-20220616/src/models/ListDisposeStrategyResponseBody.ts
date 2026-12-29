@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListDisposeStrategyResponseBodyDataGroupsGroupMeta extends $dara.Model {
   /**
    * @remarks
-   * The group information.
+   * The information about the group.
+   * 
+   * @example
+   * {"entityType":"process"}
    */
   groupInfo?: any;
   static names(): { [key: string]: string } {
@@ -32,7 +35,7 @@ export class ListDisposeStrategyResponseBodyDataGroupsGroupMeta extends $dara.Mo
 export class ListDisposeStrategyResponseBodyDataGroups extends $dara.Model {
   /**
    * @remarks
-   * The number of failed response records in the group.
+   * The number of failed handling records in the group.
    * 
    * @example
    * 2
@@ -40,7 +43,7 @@ export class ListDisposeStrategyResponseBodyDataGroups extends $dara.Model {
   failedCount?: number;
   /**
    * @remarks
-   * The first occurrence time of the response records in the group.
+   * The first occurrence time of the handling records in the group. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 0
@@ -56,7 +59,7 @@ export class ListDisposeStrategyResponseBodyDataGroups extends $dara.Model {
   groupBy?: string;
   /**
    * @remarks
-   * The grouping key value.
+   * The grouping key.
    * 
    * @example
    * fedcba9876543210fedcba9876543210
@@ -64,7 +67,7 @@ export class ListDisposeStrategyResponseBodyDataGroups extends $dara.Model {
   groupKey?: string;
   /**
    * @remarks
-   * The group metadata.
+   * The metadata of the group.
    */
   groupMeta?: ListDisposeStrategyResponseBodyDataGroupsGroupMeta;
   /**
@@ -77,12 +80,15 @@ export class ListDisposeStrategyResponseBodyDataGroups extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The group title.
+   * The title of the group.
+   * 
+   * @example
+   * Automatic response rule
    */
   groupTitle?: string;
   /**
    * @remarks
-   * The last occurrence time of handling records in the group.
+   * The last occurrence time of the handling records in the group. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 0
@@ -90,7 +96,7 @@ export class ListDisposeStrategyResponseBodyDataGroups extends $dara.Model {
   lastOccurrenceTime?: number;
   /**
    * @remarks
-   * The latest modification time of handling records in the group.
+   * The latest modification time of the handling records in the group. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 0
@@ -98,7 +104,7 @@ export class ListDisposeStrategyResponseBodyDataGroups extends $dara.Model {
   latestModifiedTime?: number;
   /**
    * @remarks
-   * The number of in-progress response records in the group.
+   * The number of running response records in the group.
    * 
    * @example
    * 2
@@ -177,7 +183,7 @@ export class ListDisposeStrategyResponseBodyDataPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of records per page.
+   * The number of entries returned per page.
    * 
    * @example
    * 10
@@ -185,7 +191,7 @@ export class ListDisposeStrategyResponseBodyDataPageInfo extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The total number of records.
+   * The total number of entries.
    * 
    * @example
    * 100
@@ -227,7 +233,7 @@ export class ListDisposeStrategyResponseBodyDataResponseData extends $dara.Model
   alertName?: string;
   /**
    * @remarks
-   * The alert UUID.
+   * The UUID of the alert.
    * 
    * @example
    * sas_71e24437d2797ce8fc59692905a4****
@@ -235,7 +241,7 @@ export class ListDisposeStrategyResponseBodyDataResponseData extends $dara.Model
   alertUuid?: string;
   /**
    * @remarks
-   * The ID of the SIEM primary account associated with the policy.
+   * The ID of the primary account associated with the policy in Security Information and Event Management (SIEM).
    * 
    * @example
    * 127608589417****
@@ -243,9 +249,9 @@ export class ListDisposeStrategyResponseBodyDataResponseData extends $dara.Model
   aliuid?: number;
   /**
    * @remarks
-   * The status of the policy. Valid values:
-   * - 0: invalid
-   * - 1: valid
+   * The policy status. Valid values:
+   * - 0: Invalid.
+   * - 1: Valid.
    * 
    * @example
    * 0
@@ -269,10 +275,10 @@ export class ListDisposeStrategyResponseBodyDataResponseData extends $dara.Model
   entityId?: number;
   /**
    * @remarks
-   * The type of the entity. Valid values:
-   * - ip: IP address
-   * - process: process
-   * - file: file
+   * The entity type. Valid values:
+   * - ip: IP address.
+   * - process: Process.
+   * - file: File.
    * 
    * @example
    * ip
@@ -296,7 +302,7 @@ export class ListDisposeStrategyResponseBodyDataResponseData extends $dara.Model
   errorMessage?: string;
   /**
    * @remarks
-   * The end time of the task. Format: YYYY-MM-DD HH:mm:ss.
+   * The end time of the task. The time is in the YYYY-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2021-08-10 21:34:07
@@ -312,7 +318,7 @@ export class ListDisposeStrategyResponseBodyDataResponseData extends $dara.Model
   gmtCreate?: string;
   /**
    * @remarks
-   * The update time.
+   * The modification time.
    * 
    * @example
    * 2021-01-06 16:37:29
@@ -336,7 +342,7 @@ export class ListDisposeStrategyResponseBodyDataResponseData extends $dara.Model
   incidentName?: string;
   /**
    * @remarks
-   * The globally unique UUID of the incident.
+   * The globally unique identifier (UUID) of the incident.
    * 
    * @example
    * 85ea4241-798f-4684-a876-65d4f0c3****
@@ -352,12 +358,12 @@ export class ListDisposeStrategyResponseBodyDataResponseData extends $dara.Model
   playbookName?: string;
   /**
    * @remarks
-   * The type of the playbook. Valid values:
-   * - system: manual response
-   * - custom: event-triggered playbook
-   * - custom_alert: alert-triggered playbook
-   * - soar-manual: manually run playbook
-   * - soar-mdr: MDR-run playbook
+   * The playbook type. Valid values:
+   * - system: Manual response.
+   * - custom: Event-triggered playbook.
+   * - custom_alert: Alert-triggered playbook.
+   * - soar-manual: Manually run playbook.
+   * - soar-mdr: MDR-run playbook.
    * 
    * @example
    * system
@@ -376,7 +382,7 @@ export class ListDisposeStrategyResponseBodyDataResponseData extends $dara.Model
    * The response scope.
    * 
    * @example
-   * [{ aliUid: 1766185894104675 }]
+   * ["[{ aliUid: 176618589410**** }]"]
    */
   scope?: any[];
   /**
@@ -390,10 +396,10 @@ export class ListDisposeStrategyResponseBodyDataResponseData extends $dara.Model
   /**
    * @remarks
    * The playbook invocation status. Valid values:
-   * - 200: successful
-   * - 10: deleted
-   * - 5: failed
-   * - 0: initial status
+   * - 200: Successful.
+   * - 10: Deleted.
+   * - 5: Failed.
+   * - 0: Initial status.
    * 
    * @example
    * 10
@@ -409,7 +415,7 @@ export class ListDisposeStrategyResponseBodyDataResponseData extends $dara.Model
   subAliuid?: number;
   /**
    * @remarks
-   * The playbook trigger parameters in JSON format.
+   * The parameters used to trigger the playbook in JSON format.
    * 
    * @example
    * {
@@ -588,15 +594,71 @@ export class ListDisposeStrategyResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The response data.
+   * The data returned in the response.
    * 
    * @example
-   * 123456
+   * {
+   *   "PageInfo": {
+   *     "CurrentPage": 1,
+   *     "PageSize": 10,
+   *     "TotalCount": 100
+   *   },
+   *   "ResponseData": [
+   *     {
+   *       "Id": 123,
+   *       "GmtCreate": "2021-01-06 16:37:29",
+   *       "GmtModified": "2021-01-06 16:37:29",
+   *       "Aliuid": 0,
+   *       "SubAliuid": 0,
+   *       "IncidentName": "Multiple type of alerts, including Miner Network, Command line download and run malicious files, Backdoor Process, etc",
+   *       "Scope": [
+   *         "[{ aliUid: 176618589410**** }]"
+   *       ],
+   *       "IncidentUuid": "85ea4241-798f-4684-a876-65d4f0c3****",
+   *       "AlertUuid": "sas_71e24437d2797ce8fc59692905a4****",
+   *       "SophonTaskId": "577bbf90-a770-44a7-8154-586aa2d3****",
+   *       "PlaybookName": "WafBlockIP",
+   *       "PlaybookUuid": "system_aliyun_clb_process_book",
+   *       "PlaybookType": "system",
+   *       "TaskUrl": "{\"playbookUuid\":\"system_aliyun_aegis_stop_container_book\",\"requestUuid\":\"e8924356-448b-4301-aee9-*******\"}",
+   *       "EntityId": 123456789,
+   *       "Entity": [
+   *         "[{\"ip\":\"1.1.XX.XX\"}]"
+   *       ],
+   *       "EntityType": "ip",
+   *       "TaskParam": "{\n      \"file\": {\n            \"op_code\": \"2\",\n            \"file_path\": \"/root/alert0913/a886.jsp\",\n            \"entity_type\": \"file\",\n            \"entity_name\": \"a886.jsp\",\n            \"file_name\": \"a886.jsp\",\n            \"file_owner\": \"USER:,GROUP:\",\n            \"hash_value\": \"5def10c9a4287d0920d86b42420b20b0\",\n            \"op_level\": \"2\",\n            \"entity_id\": \"/root/alert0913/a886.jsp\",\n            \"host_uuid\": {\n                  \"entity_type\": \"host\",\n                  \"entity_name\": \"N/A\",\n                  \"is_comprised\": \"1\",\n                  \"os_type\": \"linux\",\n                  \"entity_id\": \"5f58ef67-8803-4314-8d67-c87dc92b****\",\n                  \"host_uuid\": \"5f58ef67-8803-4314-8d67-c87dc92b****\",\n                  \"host_name\": \"N/A\"\n            },\n            \"malware_type\": \"${aliyun.siem.sas.alert_tag.webshell}\"\n      },\n      \"_sys_siem\": {\n            \"cloudCode\": \"aliyun\",\n            \"alertId\": \"89416745494****\"\n      },\n      \"scope\": [\n            {\n                  \"aliUid\": 1766185894104****\n            }\n      ]\n}",
+   *       "ErrorMessage": "DisposalEntity failed which description is Aegis Quarantine File , return_info failed which description is Check Aegis Process Result , [ERROR DETAIL] *******.php:file not found",
+   *       "FinishTime": "2021-08-10 21:34:07",
+   *       "EffectiveStatus": 0,
+   *       "Status": 10,
+   *       "AlertName": "Try SNMP weak password",
+   *       "ErrorCode": "python.Internal.Params"
+   *     }
+   *   ],
+   *   "Groups": [
+   *     {
+   *       "GroupBy": "Strategy",
+   *       "GroupKey": "fedcba9876543210fedcba9876543210",
+   *       "GroupName": "Automatic response rule",
+   *       "TotalCount": 10,
+   *       "SuccessCount": 6,
+   *       "RunningCount": 2,
+   *       "FailedCount": 2,
+   *       "FirstOccurrenceTime": 0,
+   *       "LastOccurrenceTime": 0,
+   *       "LatestModifiedTime": 0,
+   *       "GroupTitle": "Automatic response rule",
+   *       "GroupMeta": {
+   *         "GroupInfo": "{\"entityType\":\"process\"}"
+   *       }
+   *     }
+   *   ]
+   * }
    */
   data?: ListDisposeStrategyResponseBodyData;
   /**
    * @remarks
-   * The response message.
+   * The message returned for the request.
    * 
    * @example
    * success
@@ -613,8 +675,8 @@ export class ListDisposeStrategyResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * - true: successful
-   * - false: failed
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

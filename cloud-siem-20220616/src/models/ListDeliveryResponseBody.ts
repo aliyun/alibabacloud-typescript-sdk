@@ -85,7 +85,7 @@ export class ListDeliveryResponseBodyDataProductListLogList extends $dara.Model 
   logNameEn?: string;
   /**
    * @remarks
-   * The language code of the log, which is used to display multilingual names.
+   * The log language code used to display multilingual names.
    * 
    * @example
    * ${sas.cloudsiem.prod.cloud_siem_aegis_crack_from_beaver}
@@ -94,8 +94,8 @@ export class ListDeliveryResponseBodyDataProductListLogList extends $dara.Model 
   /**
    * @remarks
    * The log delivery status. Valid values:
-   * - true: Delivery is in progress.  
-   * - false: Delivery is disabled.
+   * - true: Delivering.  
+   * - false: Delivery disabled.
    * 
    * @example
    * true
@@ -155,7 +155,7 @@ export class ListDeliveryResponseBodyDataProductList extends $dara.Model {
   logList?: ListDeliveryResponseBodyDataProductListLogList[];
   /**
    * @remarks
-   * The list of logs that have categories. For example, Security Center has groups such as host and network. The group information is the key, and the logs included in the group are the value.
+   * The list of logs that have categories. For example, Security Center has groups such as host and network. The group information is the key, and the logs contained in the group are the value.
    * 
    * @example
    * {"key":[{"LogCode":"cloud_siem_config_log","LogName":"audit log","LogNameEn":"audit log","LogNameKey":"${sas.cloudsiem.prod.cloud_siem_aegis_crack_from_beaver}","Status":true,"CanOperateOrNot":true,"Topic":"sas_login_event","ExtraParameters":[{"Key":"flag","Value":"value"}]}]}
@@ -236,7 +236,7 @@ export class ListDeliveryResponseBodyDataProductList extends $dara.Model {
 export class ListDeliveryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The URL for dashboard display on the log analysis page.
+   * The URL for dashboard display on the Log Analysis page.
    * 
    * @example
    * https://sls4service.console.aliyun.com/lognext/project/aliyun-cloudsiem-data-127608589417****-cn-shanghai
@@ -255,7 +255,7 @@ export class ListDeliveryResponseBodyData extends $dara.Model {
   displaySwitchOrNot?: boolean;
   /**
    * @remarks
-   * The name of the Logstore on the user side of Threat Analysis. Format: cloud_siem.
+   * The name of the user-side Logstore for Threat Analysis. Format: cloud_siem.
    * 
    * @example
    * cloud-siem
@@ -268,7 +268,7 @@ export class ListDeliveryResponseBodyData extends $dara.Model {
   productList?: ListDeliveryResponseBodyDataProductList[];
   /**
    * @remarks
-   * The name of the Log Service project on the user side of Threat Analysis. Format: aliyun-cloudsiem-data-${aliUid}-${region}.
+   * The name of the user-side Simple Log Service project for Threat Analysis. Format: aliyun-cloudsiem-data-${aliUid}-${region}.
    * 
    * @example
    * aliyun-cloudsiem-data-127608589417****-cn-shanghai
@@ -276,7 +276,7 @@ export class ListDeliveryResponseBodyData extends $dara.Model {
   projectName?: string;
   /**
    * @remarks
-   * The URL for query and analysis on the log analysis page.
+   * The URL for query and analysis on the Log Analysis page.
    * 
    * @example
    * https://sls4service.console.aliyun.com/lognext/project/aliyun-cloudsiem-data-127608589417****-cn-shanghai

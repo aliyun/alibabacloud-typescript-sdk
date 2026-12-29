@@ -13,7 +13,7 @@ export class ListCloudSiemPredefinedRulesRequest extends $dara.Model {
   alertType?: string;
   /**
    * @remarks
-   * The ATT\\&CK technique.
+   * The ATT\&CK technique.
    * 
    * @example
    * T1595.002 Vulnerability Scanning

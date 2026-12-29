@@ -85,7 +85,7 @@ export class ListCloudSiemCustomizeRulesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID that is used to switch the administrator\\"s view to the view of a member.
+   * The user ID that is used to switch the administrator\"s view to the view of a member.
    * 
    * @example
    * 113091674488****

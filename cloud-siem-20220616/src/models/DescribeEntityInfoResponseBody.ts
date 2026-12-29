@@ -13,7 +13,7 @@ export class DescribeEntityInfoResponseBodyData extends $dara.Model {
   entityId?: number;
   /**
    * @remarks
-   * The entity information.
+   * The information about the entity.
    * 
    * @example
    * {"location": "xian", "net_connect_dir": "in", "malware_type": "${aliyun.siem.sas.alert_tag.login_unusual_account}"}
@@ -21,13 +21,13 @@ export class DescribeEntityInfoResponseBodyData extends $dara.Model {
   entityInfo?: { [key: string]: any };
   /**
    * @remarks
-   * The entity type. Valid values:
+   * The type of the entity. Valid values:
    * - ip: IP address
-   * - domain: Domain name
+   * - domain: domain name
    * - url: URL
-   * - process: Process
-   * - file: File
-   * - host: Host
+   * - process: process
+   * - file: file
+   * - host: host
    * 
    * @example
    * ip
@@ -97,12 +97,12 @@ export class DescribeEntityInfoResponseBody extends $dara.Model {
    * The response data.
    * 
    * @example
-   * 123456
+   * {"EntityType":"ip"}
    */
   data?: DescribeEntityInfoResponseBodyData;
   /**
    * @remarks
-   * The response message.
+   * The message returned for the request.
    * 
    * @example
    * success
@@ -110,7 +110,7 @@ export class DescribeEntityInfoResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 9AAA9ED9-78F4-5021-86DC-D51C7511****
@@ -118,9 +118,9 @@ export class DescribeEntityInfoResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * - true: successful
-   * - false: failed
+   * Indicates whether the request was successful. Valid values:
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

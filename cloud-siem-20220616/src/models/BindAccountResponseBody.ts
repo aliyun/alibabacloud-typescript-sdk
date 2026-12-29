@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class BindAccountResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of added account bindings.
+   * The number of account bindings added.
    * 
    * @example
    * 1
@@ -35,7 +35,7 @@ export class BindAccountResponseBodyData extends $dara.Model {
 export class BindAccountResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The specific content returned by the Threat Analysis service.
+   * The specific content returned by the threat analysis service.
    */
   data?: BindAccountResponseBodyData;
   /**

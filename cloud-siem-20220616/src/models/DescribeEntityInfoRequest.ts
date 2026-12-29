@@ -13,7 +13,7 @@ export class DescribeEntityInfoRequest extends $dara.Model {
   entityId?: number;
   /**
    * @remarks
-   * The feature value of the entity. You can use this parameter to perform a fuzzy search for handled entities.
+   * The feature value of the entity. You can use this parameter to perform a fuzzy search for the entity to be handled.
    * 
    * @example
    * test22.php
@@ -48,8 +48,9 @@ export class DescribeEntityInfoRequest extends $dara.Model {
   /**
    * @remarks
    * The view type. Valid values:
-   * - 0: the view of the current Alibaba Cloud account
-   * - 1: the view of all accounts in the enterprise
+   * 
+   * - 0: the view of the current Alibaba Cloud account.
+   * - 1: the view of all accounts in the enterprise.
    * 
    * @example
    * 1

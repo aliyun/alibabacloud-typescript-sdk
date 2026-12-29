@@ -75,7 +75,7 @@ export class GetEntitiyStatResponseBodyData extends $dara.Model {
 export class GetEntitiyStatResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code of the request.
+   * The status code.
    * 
    * @example
    * 200
@@ -86,7 +86,15 @@ export class GetEntitiyStatResponseBody extends $dara.Model {
    * The response data.
    * 
    * @example
-   * 123456
+   * [
+   *   {
+   *     "EntityType": "ip",
+   *     "EntityNum": 3,
+   *     "EntityUuid": "5cde2118666ffda40783ebd7cec9a60a",
+   *     "IncidentNum": 1,
+   *     "AlertNum": 1
+   *   }
+   * ]
    */
   data?: GetEntitiyStatResponseBodyData[];
   /**
@@ -107,9 +115,9 @@ export class GetEntitiyStatResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * - true: The request is successful.
-   * - false: The request fails.
+   * Indicates whether the request was successful. Valid values:
+   * - true: The request was successful.
+   * - false: The request failed.
    * 
    * @example
    * true

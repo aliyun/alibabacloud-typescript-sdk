@@ -17,7 +17,7 @@ export class DescribeCustomizeRuleCountRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The user ID of a member. An administrator can use this ID to switch to the member\\"s perspective.
+   * The user ID of a member. An administrator can use this ID to switch to the member\"s perspective.
    * 
    * @example
    * 113091674488****

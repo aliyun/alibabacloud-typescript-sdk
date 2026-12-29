@@ -13,7 +13,7 @@ export class DescribeAlertsCountResponseBodyData extends $dara.Model {
   all?: number;
   /**
    * @remarks
-   * The counts by severity level.
+   * The count for each severity level.
    * 
    * @example
    * {"key":12}
@@ -21,7 +21,7 @@ export class DescribeAlertsCountResponseBodyData extends $dara.Model {
   countMap?: { [key: string]: number };
   /**
    * @remarks
-   * The number of high-risk alerts.
+   * The number of high-severity alerts.
    * 
    * @example
    * 25
@@ -29,7 +29,7 @@ export class DescribeAlertsCountResponseBodyData extends $dara.Model {
   high?: number;
   /**
    * @remarks
-   * The number of low-risk alerts.
+   * The number of low-severity alerts.
    * 
    * @example
    * 25
@@ -37,7 +37,7 @@ export class DescribeAlertsCountResponseBodyData extends $dara.Model {
   low?: number;
   /**
    * @remarks
-   * The number of medium-risk alerts.
+   * The number of medium-severity alerts.
    * 
    * @example
    * 25
@@ -45,7 +45,7 @@ export class DescribeAlertsCountResponseBodyData extends $dara.Model {
   medium?: number;
   /**
    * @remarks
-   * The number of connected products.
+   * The number of onboarded products.
    * 
    * @example
    * 3
@@ -96,15 +96,15 @@ export class DescribeAlertsCountResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The return value of the request.
+   * The response data.
    * 
    * @example
-   * 123456
+   * {"High":25,"Medium":25,"Low":25,"All":75,"ProductNum":3}
    */
   data?: DescribeAlertsCountResponseBodyData;
   /**
    * @remarks
-   * The response message.
+   * The message returned by the request.
    * 
    * @example
    * success
@@ -121,8 +121,8 @@ export class DescribeAlertsCountResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * - true: The request is successful.
-   * - false: The request fails.
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

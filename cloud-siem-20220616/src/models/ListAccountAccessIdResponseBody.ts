@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAccountAccessIdResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The bound AccessKeyId.
+   * The bound AccessKey ID.
    * 
    * @example
    * ABCXXXXXXXX
@@ -13,7 +13,7 @@ export class ListAccountAccessIdResponseBodyData extends $dara.Model {
   accessId?: string;
   /**
    * @remarks
-   * The MD5 value of the multi-cloud AccessKeyId.
+   * The MD5 hash value of the multi-cloud AccessKey ID.
    * 
    * @example
    * abcXXXXXXXX
@@ -29,7 +29,7 @@ export class ListAccountAccessIdResponseBodyData extends $dara.Model {
   accountId?: string;
   /**
    * @remarks
-   * The account information of the multi-cloud AccessKeyId. The format is Alibaba Cloud account ID|Alibaba Cloud account name|multi-cloud AccessKeyId.
+   * The account information to which the multi-cloud AccessKey ID belongs. The format is Alibaba Cloud account ID|Alibaba Cloud account name|multi-cloud AccessKey ID.
    * 
    * @example
    * 123xxxxxx|xxxx|ABCXXXXX
@@ -37,9 +37,9 @@ export class ListAccountAccessIdResponseBodyData extends $dara.Model {
   accountStr?: string;
   /**
    * @remarks
-   * Indicates whether the AccessKeyId is bound to threat detection and response. Valid values:
-   *  - 0: Not bound.
-   *  - 1: Bound.
+   * Indicates whether the AccessKey ID is bound to CTDR. Valid values:
+   * - 0: Not bound.
+   * - 1: Bound.
    * 
    * @example
    * 1
@@ -47,7 +47,7 @@ export class ListAccountAccessIdResponseBodyData extends $dara.Model {
   bound?: number;
   /**
    * @remarks
-   * The code of the multi-cloud provider.
+   * The multi-cloud code.
    * 
    * @example
    * hcloud
@@ -55,10 +55,10 @@ export class ListAccountAccessIdResponseBodyData extends $dara.Model {
   cloudCode?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID that corresponds to the multi-cloud AccessKeyId.
+   * The Alibaba Cloud account ID corresponding to the multi-cloud AccessKey ID.
    * 
    * @example
-   * ABCXXXXXXXX
+   * 123456
    */
   subUserId?: number;
   static names(): { [key: string]: string } {
@@ -110,7 +110,7 @@ export class ListAccountAccessIdResponseBody extends $dara.Model {
   data?: ListAccountAccessIdResponseBodyData[];
   /**
    * @remarks
-   * The returned message description.
+   * The returned message.
    * 
    * @example
    * success
@@ -126,9 +126,9 @@ export class ListAccountAccessIdResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * - true: Successful.
-   * - false: Failed.
+   * Indicates whether the request is successful. Valid values:
+   * - true: The request is successful.
+   * - false: The request fails.
    * 
    * @example
    * true

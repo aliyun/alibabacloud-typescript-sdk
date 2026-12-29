@@ -71,9 +71,9 @@ export class GetEntitiyStatRequest extends $dara.Model {
   isAsset?: string;
   /**
    * @remarks
-   * The sort order of the incident list. Valid values:
-   * - desc: Descending order.
-   * - asc: Ascending order.
+   * The sort order of the event list. Valid values:
+   * - desc: descending order
+   * - asc: ascending order
    * 
    * @example
    * desc
@@ -81,9 +81,9 @@ export class GetEntitiyStatRequest extends $dara.Model {
   isMalwareEntity?: string;
   /**
    * @remarks
-   * The region of the data management center for Threat Analysis. Select the region based on where your assets are located. Valid values:
-   * - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
-   * - ap-southeast-1: Assets are located outside China.
+   * The region where the data management center of Threat Analysis is deployed. Select the region of the management center based on the region where your assets reside. Valid values:
+   * - cn-hangzhou: Assets reside in the Chinese mainland and Hong Kong (China).
+   * - ap-southeast-1: Assets reside outside China.
    * 
    * @example
    * cn-hangzhou
@@ -99,7 +99,11 @@ export class GetEntitiyStatRequest extends $dara.Model {
   roleFor?: number;
   /**
    * @remarks
-   * The role type. Valid values: 0 (single-account logon), 1 (global view), 2 (switched view), and 3 (local view).
+   * The role type. Valid values:
+   * - 0: single-account logon
+   * - 1: global view
+   * - 2: switched view
+   * - 3: local view
    * 
    * @example
    * 1
@@ -107,7 +111,7 @@ export class GetEntitiyStatRequest extends $dara.Model {
   roleType?: number;
   /**
    * @remarks
-   * The tags of the entity. The format is a JSON array string: \\"[{\\"tagKey1\\":\\"tagValue1\\"},{\\"tagKey2\\":\\"tagValue2\\"}]\\".
+   * The tags of the entity. The value must be a JSON array string in the following format: "[{\"tagKey1\":\"tagValue1\"},{\"tagKey2\":\"tagValue2\"}]".
    * 
    * @example
    * sys:agent:dispose

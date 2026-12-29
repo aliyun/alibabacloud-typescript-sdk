@@ -41,7 +41,7 @@ export class ModifyDataSourceLogRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * [{"LogCode":"cloud_siem_qcloud_waf_alert_log","LogParas":"[{\\"ParaCode\\":\\"api_name\\",\\"ParaValue\\":\\"GetAttackDownloadRecords\\"}]"}]
+   * [{"LogCode":"cloud_siem_qcloud_waf_alert_log","LogParas":"[{\"ParaCode\":\"api_name\",\"ParaValue\":\"GetAttackDownloadRecords\"}]"}]
    */
   dataSourceInstanceLogs?: string;
   /**

@@ -27,7 +27,7 @@ export class DescribeCloudSiemAssetsCounterRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The UID of the member. An administrator can use this parameter to switch to the member\\"s view.
+   * The UID of the member. An administrator can use this parameter to switch to the member\"s view.
    * 
    * @example
    * 113091674488****

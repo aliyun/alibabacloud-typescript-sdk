@@ -77,7 +77,7 @@ export class GetDataStorageResponseBodyDataNormalizationLogViews extends $dara.M
    * JSON Array ["key":"product_code", "value":"ctdr"]
    * 
    * @example
-   * [{\\"SCHEMA\\":\\"AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY\\"}]
+   * [{\"SCHEMA\":\"AZURE_ACTIVE_DIRECTORY_AUDIT_ACTIVITY\"}]
    */
   logSearchConditions?: string;
   /**
@@ -204,7 +204,7 @@ export class GetDataStorageResponseBodyDataSasLogStores extends $dara.Model {
    * JSON Array ["key":"product_code", "value":"ctdr"]
    * 
    * @example
-   * [{\\"__topic__\\":\\"sas-net-block\\"}]
+   * [{\"__topic__\":\"sas-net-block\"}]
    */
   logSearchConditions?: string;
   /**
@@ -320,7 +320,7 @@ export class GetDataStorageResponseBodyData extends $dara.Model {
    * The details of storage used by the user for log management.
    * 
    * @example
-   * {\\"purchasedHotStorageCapacity\\":1000,\\"usedHotStorageCapacity\\":4.2,\\"usedHotStorageCapacityDetail\\":{\\"ap-southeast-1\\":4.2,\\"cn-shenzhen\\":0.0,\\"cn-shanghai\\":0.0}}
+   * {\"purchasedHotStorageCapacity\":1000,\"usedHotStorageCapacity\":4.2,\"usedHotStorageCapacityDetail\":{\"ap-southeast-1\":4.2,\"cn-shenzhen\":0.0,\"cn-shanghai\":0.0}}
    */
   dataStorageUsedCapacityDetail?: string;
   /**

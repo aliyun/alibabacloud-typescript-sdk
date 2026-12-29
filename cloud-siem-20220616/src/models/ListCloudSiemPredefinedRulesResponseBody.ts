@@ -63,7 +63,7 @@ export class ListCloudSiemPredefinedRulesResponseBodyDataResponseData extends $d
   alertType?: string;
   /**
    * @remarks
-   * The ATT\\&CK technique.
+   * The ATT\&CK technique.
    * 
    * @example
    * T1595.002 Vulnerability Scanning

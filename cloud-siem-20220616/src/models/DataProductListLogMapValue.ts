@@ -71,7 +71,7 @@ export class DataProductListLogMapValue extends $dara.Model {
   logNameEn?: string;
   /**
    * @remarks
-   * The language code of the log, which is used to display multilingual names.
+   * The log language code used to display multilingual names.
    * 
    * @example
    * ${sas.cloudsiem.prod.cloud_siem_aegis_crack_from_beaver}
@@ -80,8 +80,8 @@ export class DataProductListLogMapValue extends $dara.Model {
   /**
    * @remarks
    * The log delivery status. Valid values:
-   * - true: Delivery is in progress.  
-   * - false: Delivery is disabled.
+   * - true: Delivering.  
+   * - false: Delivery disabled.
    * 
    * @example
    * true

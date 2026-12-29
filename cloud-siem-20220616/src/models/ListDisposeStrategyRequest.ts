@@ -6,11 +6,14 @@ export class ListDisposeStrategyRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the alert.
+   * 
+   * @example
+   * sas_71e24437d2797ce8fc59692905a4****
    */
   alertUuid?: string;
   /**
    * @remarks
-   * The number of the current page. The value must be greater than or equal to 1.
+   * The page number of the current page. The value must be greater than or equal to 1.
    * 
    * This parameter is required.
    * 
@@ -20,9 +23,9 @@ export class ListDisposeStrategyRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The status of the policy. Valid values:
-   * - 0: invalid
-   * - 1: valid
+   * The policy status. Valid values:
+   * - 0: Invalid.
+   * - 1: Valid.
    * 
    * @example
    * 0
@@ -40,7 +43,7 @@ export class ListDisposeStrategyRequest extends $dara.Model {
   endTime?: number;
   /**
    * @remarks
-   * The identity value of the entity. You can use this parameter to perform a fuzzy search for response entities.
+   * The identity value of the entity. You can perform a fuzzy search for the entity to be handled.
    * 
    * @example
    * test22.php
@@ -48,10 +51,10 @@ export class ListDisposeStrategyRequest extends $dara.Model {
   entityIdentity?: string;
   /**
    * @remarks
-   * The type of the entity. Valid values:
-   * - ip: IP address
-   * - process: process
-   * - file: file
+   * The entity type. Valid values:
+   * - ip: IP address.
+   * - process: Process.
+   * - file: File.
    * 
    * @example
    * ip
@@ -72,7 +75,7 @@ export class ListDisposeStrategyRequest extends $dara.Model {
   groupBy?: string;
   /**
    * @remarks
-   * The grouping key value.
+   * The grouping key.
    * 
    * @example
    * 0123456789abcdef0123456789abcdef
@@ -89,18 +92,24 @@ export class ListDisposeStrategyRequest extends $dara.Model {
   /**
    * @remarks
    * The maximum number of records to return in a single query.
+   * 
+   * @example
+   * 10
    */
   maxResults?: number;
   /**
    * @remarks
-   * The token used to query the next page.
+   * The pagination token for the next page.
+   * 
+   * @example
+   * AAAAAGrq****
    */
   nextToken?: string;
   /**
    * @remarks
    * The sort order. Valid values:
-   * - desc: descending order
-   * - asc: ascending order
+   * - desc: Descending order.
+   * - asc: Ascending order.
    * 
    * @example
    * desc
@@ -108,10 +117,10 @@ export class ListDisposeStrategyRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The field used for sorting. Valid values:
-   * - GmtModified: sort by update time
-   * - GmtCreate: sort by creation time
-   * - FinishTime: sort by policy end time
+   * The sort field. Valid values:
+   * - GmtModified: Sort by update time.
+   * - GmtCreate: Sort by creation time.
+   * - FinishTime: Sort by policy end time.
    * 
    * @example
    * GmtModified
@@ -137,12 +146,12 @@ export class ListDisposeStrategyRequest extends $dara.Model {
   playbookName?: string;
   /**
    * @remarks
-   * The type of the playbook. Valid values:
-   * - system: manual response
-   * - custom: event-triggered playbook
-   * - custom_alert: alert-triggered playbook
-   * - soar-manual: manually run playbook
-   * - soar-mdr: MDR-run playbook
+   * The playbook type. Valid values:
+   * - system: Manual response.
+   * - custom: Event-triggered playbook.
+   * - custom_alert: Alert-triggered playbook.
+   * - soar-manual: Manually run playbook.
+   * - soar-mdr: MDR-run playbook.
    * 
    * @example
    * system
@@ -166,9 +175,9 @@ export class ListDisposeStrategyRequest extends $dara.Model {
   queryMode?: string;
   /**
    * @remarks
-   * The region where the data management center of Cloud Threat Detection and Response (CTDR) is located. You must select the region of the management center based on the region where your assets reside. Valid values:
-   * - cn-hangzhou: assets reside in the Chinese mainland and Hong Kong (China)
-   * - ap-southeast-1: assets reside in regions outside China
+   * The region where the data management center of Threat Analysis and Response is located. You must select the region of the management center based on the region where your assets are located. Valid values:
+   * - cn-hangzhou: Assets are located in the Chinese mainland and Hong Kong (China).
+   * - ap-southeast-1: Assets are located outside the Chinese mainland.
    * 
    * @example
    * cn-hangzhou
@@ -177,11 +186,14 @@ export class ListDisposeStrategyRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the response rule.
+   * 
+   * @example
+   * 709276
    */
   responseRuleId?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the member whose perspective the administrator switches to.
+   * The Alibaba Cloud account ID of the member whose view the administrator switches to.
    * 
    * @example
    * 113091674488****
@@ -189,10 +201,9 @@ export class ListDisposeStrategyRequest extends $dara.Model {
   roleFor?: number;
   /**
    * @remarks
-   * The type of the view. Valid values:
-   * 
-   * - 0: view of the current Alibaba Cloud account
-   * - 1: view of all accounts in the enterprise
+   * The view type. Valid values:
+   * - 0: Current Alibaba Cloud account view.
+   * - 1: View of all accounts in the enterprise.
    * 
    * @example
    * 1
@@ -227,6 +238,9 @@ export class ListDisposeStrategyRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the response policy.
+   * 
+   * @example
+   * 577bbf90-a770-44a7-8154-586aa2d3****
    */
   strategyId?: string;
   static names(): { [key: string]: string } {
