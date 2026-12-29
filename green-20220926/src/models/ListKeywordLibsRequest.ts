@@ -22,7 +22,8 @@ export class ListKeywordLibsRequest extends $dara.Model {
   /**
    * @remarks
    * The library code.
-   * - desensitize: Desensitization library
+   * 
+   * - desensitize: desensitization keyword library.
    * 
    * @example
    * desensitize

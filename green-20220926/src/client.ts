@@ -5363,7 +5363,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of keyword libraries.
+   * Lists keyword libraries.
    * 
    * @param request - ListKeywordLibsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5402,7 +5402,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of keyword libraries.
+   * Lists keyword libraries.
    * 
    * @param request - ListKeywordLibsRequest
    * @returns ListKeywordLibsResponse
@@ -6956,7 +6956,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Edits a keyword library.
+   * Updates a keyword library.
    * 
    * @param request - UpdateKeywordLibRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6965,6 +6965,18 @@ export default class Client extends OpenApi {
   async updateKeywordLibWithOptions(request: $_model.UpdateKeywordLibRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateKeywordLibResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.distanceEnabled)) {
+      query["DistanceEnabled"] = request.distanceEnabled;
+    }
+
+    if (!$dara.isNull(request.distanceValue)) {
+      query["DistanceValue"] = request.distanceValue;
+    }
+
+    if (!$dara.isNull(request.matchMode)) {
+      query["MatchMode"] = request.matchMode;
+    }
+
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
     }
@@ -7001,7 +7013,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Edits a keyword library.
+   * Updates a keyword library.
    * 
    * @param request - UpdateKeywordLibRequest
    * @returns UpdateKeywordLibResponse

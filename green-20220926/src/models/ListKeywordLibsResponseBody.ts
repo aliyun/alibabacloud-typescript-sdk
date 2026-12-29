@@ -5,7 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class ListKeywordLibsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The modification time.
+   * Specifies whether to enable the distance limit for combined words.
+   */
+  distanceEnabled?: boolean;
+  /**
+   * @remarks
+   * The distance between combined words, which is the maximum number of characters allowed between keywords in a combined word (&). Valid values: 1 to 20000. If the distance limit is enabled but not explicitly set, the default value is 20. If the distance limit is disabled, the value is null.
+   * 
+   * @example
+   * 20
+   */
+  distanceValue?: number;
+  /**
+   * @remarks
+   * The update time.
    * 
    * @example
    * 2022-11-30 16:30:29
@@ -21,7 +34,7 @@ export class ListKeywordLibsResponseBodyData extends $dara.Model {
   keywordCount?: string;
   /**
    * @remarks
-   * The ID of the library.
+   * The library ID.
    * 
    * @example
    * custom_xxxxx
@@ -29,7 +42,7 @@ export class ListKeywordLibsResponseBodyData extends $dara.Model {
   libId?: string;
   /**
    * @remarks
-   * The name of the library.
+   * The library name.
    * 
    * @example
    * Test
@@ -37,7 +50,15 @@ export class ListKeywordLibsResponseBodyData extends $dara.Model {
   libName?: string;
   /**
    * @remarks
-   * The preprocessing list of the library. If ServiceCode is not specified or not configured, an empty array is returned.
+   * The match mode. A value of sentence indicates an exact match, where a hit occurs only when the text exactly matches the keyword. A value of contain indicates a partial match, where a hit occurs when the text contains the keyword. Default value: contain.
+   * 
+   * @example
+   * contain
+   */
+  matchMode?: string;
+  /**
+   * @remarks
+   * The library preprocessing list. If ServiceCode is not specified or not configured, an empty array is returned.
    */
   preprocessList?: string[];
   /**
@@ -50,7 +71,7 @@ export class ListKeywordLibsResponseBodyData extends $dara.Model {
   serviceCodes?: string;
   /**
    * @remarks
-   * The UID.
+   * The Alibaba Cloud account UID.
    * 
    * @example
    * 19964*****086772
@@ -58,10 +79,13 @@ export class ListKeywordLibsResponseBodyData extends $dara.Model {
   uid?: string;
   static names(): { [key: string]: string } {
     return {
+      distanceEnabled: 'DistanceEnabled',
+      distanceValue: 'DistanceValue',
       gmtModified: 'GmtModified',
       keywordCount: 'KeywordCount',
       libId: 'LibId',
       libName: 'LibName',
+      matchMode: 'MatchMode',
       preprocessList: 'PreprocessList',
       serviceCodes: 'ServiceCodes',
       uid: 'Uid',
@@ -70,10 +94,13 @@ export class ListKeywordLibsResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      distanceEnabled: 'boolean',
+      distanceValue: 'number',
       gmtModified: 'string',
       keywordCount: 'string',
       libId: 'string',
       libName: 'string',
+      matchMode: 'string',
       preprocessList: { 'type': 'array', 'itemType': 'string' },
       serviceCodes: 'string',
       uid: 'string',

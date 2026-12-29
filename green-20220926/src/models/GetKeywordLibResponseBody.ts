@@ -5,6 +5,19 @@ import * as $dara from '@darabonba/typescript';
 export class GetKeywordLibResponseBodyData extends $dara.Model {
   /**
    * @remarks
+   * Indicates whether the word distance limit for combined words is enabled.
+   */
+  distanceEnabled?: boolean;
+  /**
+   * @remarks
+   * The word distance for combined words, which is the maximum number of characters allowed between keywords in a combined word (&). Valid values: 1 to 20000. The default value is 20 when the word distance feature is enabled but not explicitly configured. The value is null when the feature is disabled.
+   * 
+   * @example
+   * 20
+   */
+  distanceValue?: number;
+  /**
+   * @remarks
    * The last modification time.
    * 
    * @example
@@ -29,7 +42,7 @@ export class GetKeywordLibResponseBodyData extends $dara.Model {
   libId?: string;
   /**
    * @remarks
-   * The name of the keyword library.
+   * The name of the library.
    * 
    * @example
    * Test keyword library
@@ -37,12 +50,20 @@ export class GetKeywordLibResponseBodyData extends $dara.Model {
   libName?: string;
   /**
    * @remarks
-   * The preprocessing list of the keyword library. If ServiceCode is not specified or no preprocessing is configured, an empty array is returned.
+   * The match mode. sentence indicates exact match, where a hit occurs when the text is exactly identical to the keyword. contain indicates partial match, where a hit occurs when the text contains the keyword. The default value is contain.
+   * 
+   * @example
+   * contain
+   */
+  matchMode?: string;
+  /**
+   * @remarks
+   * The preprocessing list of the library. An empty array is returned if ServiceCode is not provided or no preprocessing is configured.
    */
   preprocessList?: string[];
   /**
    * @remarks
-   * The ID of the Alibaba Cloud account.
+   * The ID of the primary account.
    * 
    * @example
    * 1825457112123838
@@ -50,10 +71,13 @@ export class GetKeywordLibResponseBodyData extends $dara.Model {
   uid?: string;
   static names(): { [key: string]: string } {
     return {
+      distanceEnabled: 'DistanceEnabled',
+      distanceValue: 'DistanceValue',
       gmtModified: 'GmtModified',
       keywordCount: 'KeywordCount',
       libId: 'LibId',
       libName: 'LibName',
+      matchMode: 'MatchMode',
       preprocessList: 'PreprocessList',
       uid: 'Uid',
     };
@@ -61,10 +85,13 @@ export class GetKeywordLibResponseBodyData extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      distanceEnabled: 'boolean',
+      distanceValue: 'number',
       gmtModified: 'string',
       keywordCount: 'string',
       libId: 'string',
       libName: 'string',
+      matchMode: 'string',
       preprocessList: { 'type': 'array', 'itemType': 'string' },
       uid: 'string',
     };
@@ -114,7 +141,7 @@ export class GetKeywordLibResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * The success indicator.
    * 
    * @example
    * True

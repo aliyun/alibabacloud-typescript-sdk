@@ -5,7 +5,20 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateKeywordLibRequest extends $dara.Model {
   /**
    * @remarks
-   * The keyword library ID.
+   * Specifies whether to enable the distance limit for combined words. If this parameter is not specified, the configuration is not modified.
+   */
+  distanceEnabled?: boolean;
+  /**
+   * @remarks
+   * The distance between combined words, which is the maximum number of characters allowed between keywords in a combined word (&). Valid values: 1 to 20000. This parameter takes effect only when DistanceEnabled is set to true. If this parameter is not specified, the configuration is not modified.
+   * 
+   * @example
+   * 20
+   */
+  distanceValue?: number;
+  /**
+   * @remarks
+   * The ID of the keyword library.
    * 
    * @example
    * custom_6.2193748597
@@ -13,12 +26,20 @@ export class UpdateKeywordLibRequest extends $dara.Model {
   libId?: string;
   /**
    * @remarks
-   * The keyword library name.
+   * The name of the keyword library.
    * 
    * @example
-   * TestLibrary.
+   * Test library
    */
   libName?: string;
+  /**
+   * @remarks
+   * The matching mode of the keyword library. A value of sentence indicates exact match, where a hit occurs only when the text is exactly the same as the keyword. A value of contain indicates inclusion match, where a hit occurs when the text contains the keyword. If this parameter is not specified, the configuration is not modified. The default value is contain.
+   * 
+   * @example
+   * contain
+   */
+  matchMode?: string;
   /**
    * @remarks
    * The region ID.
@@ -29,9 +50,9 @@ export class UpdateKeywordLibRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The keyword library code.
+   * The tenant code.
    * 
-   * - desensitize: desensitization keyword library
+   * - desensitize: desensitization library.
    * 
    * @example
    * desensitize
@@ -39,8 +60,11 @@ export class UpdateKeywordLibRequest extends $dara.Model {
   tenantCode?: string;
   static names(): { [key: string]: string } {
     return {
+      distanceEnabled: 'DistanceEnabled',
+      distanceValue: 'DistanceValue',
       libId: 'LibId',
       libName: 'LibName',
+      matchMode: 'MatchMode',
       regionId: 'RegionId',
       tenantCode: 'TenantCode',
     };
@@ -48,8 +72,11 @@ export class UpdateKeywordLibRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      distanceEnabled: 'boolean',
+      distanceValue: 'number',
       libId: 'string',
       libName: 'string',
+      matchMode: 'string',
       regionId: 'string',
       tenantCode: 'string',
     };
