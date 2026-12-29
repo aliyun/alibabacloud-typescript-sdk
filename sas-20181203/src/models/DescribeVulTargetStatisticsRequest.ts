@@ -3,6 +3,7 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribeVulTargetStatisticsRequest extends $dara.Model {
+  resourceDirectoryAccountId?: string;
   /**
    * @remarks
    * The type of the vulnerability to query. Valid values:
@@ -18,12 +19,14 @@ export class DescribeVulTargetStatisticsRequest extends $dara.Model {
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'string',
       type: 'string',
     };
   }

@@ -76,12 +76,12 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   /**
    * @remarks
    * The asset type. Valid values:  
-   * - **0**: Elastic Compute Service (ECS) server
-   * - **1**: Server Load Balancer (SLB)
+   * - **0**: ECS instance
+   * - **1**: SLB instance
    * - **2**: NAT gateway
-   * - **3**: RDS database
-   * - **4**: MongoDB database
-   * - **5**: Redis database
+   * - **3**: ApsaraDB RDS instance
+   * - **4**: ApsaraDB for MongoDB instance
+   * - **5**: ApsaraDB for Redis instance
    * - **6**: Container image
    * - **7**: Container
    * 
@@ -99,7 +99,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   authModifyTime?: number;
   /**
    * @remarks
-   * The authorization version of the asset. Valid values:
+   * The authorization edition of the asset. Valid values:
    * 
    * - **1**: Free Edition (unauthorized)
    * - **6**: Anti-virus Edition
@@ -124,10 +124,10 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   bind?: boolean;
   /**
    * @remarks
-   * The status of the Security Center agent. Valid values:  
-   * - **pause**: Protection paused.
-   * - **online**: Protected.
-   * - **offline**: Unprotected.
+   * The status of the agent. Valid values:  
+   * - **pause**: protection paused
+   * - **online**: protected
+   * - **offline**: unprotected
    * 
    * @example
    * online
@@ -137,11 +137,11 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
    * @remarks
    * The sub-status of the agent on the instance. Valid values:
    * 
-   * - **online**: Online. This indicates that the Security Center agent on the asset is **enabled**.
-   * - **offline**: Offline. This indicates that the Security Center agent on the asset is **disabled**.
-   * - **pause**: Paused. This indicates that the Security Center agent on the asset is **paused for protection**.
-   * - **uninstalled**: Uninstalled. This indicates that the Security Center agent is **not installed** on the asset.
-   * - **stopped**: Stopped. This indicates that the server where the asset resides is **shut down**.
+   * - **online**: Online, which indicates that the agent is **enabled**.
+   * - **offline**: Offline, which indicates that the agent is **disabled**.
+   * - **pause**: Paused, which indicates that the agent protection is **paused**.
+   * - **uninstalled**: Uninstalled, which indicates that the agent is **not installed**.
+   * - **stopped**: Stopped, which indicates that the server is **shut down**.
    * 
    * @example
    * online
@@ -149,7 +149,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   clientSubStatus?: string;
   /**
    * @remarks
-   * The version of the Security Center agent.
+   * The version of the agent.
    * 
    * @example
    * 2.0.0
@@ -253,7 +253,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   ip?: string;
   /**
    * @remarks
-   * The IP addresses of the server.
+   * The list of IP addresses of the server.
    */
   ipList?: string[];
   /**
@@ -295,7 +295,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   os?: string;
   /**
    * @remarks
-   * The bit version of the operating system on the server.
+   * The bit length of the server operating system version.
    * 
    * @example
    * Linux 64bit
@@ -360,7 +360,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   /**
    * @remarks
    * The name of the account to which the AccessKey pair belongs.
-   * > This parameter is returned only for third-party host assets. If the value of this parameter is empty, it is not returned.
+   * > This parameter is returned only for third-party host assets. If the value is empty, this parameter is not returned.
    * 
    * @example
    * test
@@ -368,7 +368,7 @@ export class GetAssetDetailByUuidResponseBodyAssetDetail extends $dara.Model {
   vendorAuthAlias?: string;
   /**
    * @remarks
-   * The instance ID of the VPC-connected instance where the server resides.
+   * The ID of the VPC where the server resides.
    * 
    * @example
    * vpc-bp1fs3bwonlfq503w****

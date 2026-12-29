@@ -15,6 +15,7 @@ export class ModifyAssetImportantRequest extends $dara.Model {
    * 0
    */
   importantCode?: number;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of server UUIDs. Separate multiple UUIDs with commas (,).
@@ -27,6 +28,7 @@ export class ModifyAssetImportantRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       importantCode: 'ImportantCode',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuidList: 'UuidList',
     };
   }
@@ -34,6 +36,7 @@ export class ModifyAssetImportantRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       importantCode: 'number',
+      resourceDirectoryAccountId: 'number',
       uuidList: 'string',
     };
   }

@@ -14,15 +14,18 @@ export class GetCheckSaleRequest extends $dara.Model {
    * cn-hangzhou
    */
   regionId?: string;
+  resourceDirectoryAccountId?: number;
   static names(): { [key: string]: string } {
     return {
       regionId: 'RegionId',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       regionId: 'string',
+      resourceDirectoryAccountId: 'number',
     };
   }
 

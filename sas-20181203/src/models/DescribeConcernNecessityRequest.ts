@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeConcernNecessityRequest extends $dara.Model {
   /**
    * @remarks
-   * The language of the request and response messages. Valid values:
+   * The language of the request and response.
    * - **zh**: Chinese.
    * - **en**: English.
    * 
@@ -13,15 +13,26 @@ export class DescribeConcernNecessityRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: string;
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'string',
     };
   }
 

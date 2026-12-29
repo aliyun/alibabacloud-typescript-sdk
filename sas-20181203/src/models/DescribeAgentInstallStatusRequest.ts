@@ -13,6 +13,7 @@ export class DescribeAgentInstallStatusRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The IP address of the access source.
@@ -35,6 +36,7 @@ export class DescribeAgentInstallStatusRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       uuids: 'Uuids',
     };
@@ -43,6 +45,7 @@ export class DescribeAgentInstallStatusRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       uuids: 'string',
     };

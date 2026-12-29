@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * The policy type. Valid values:
+   * The type of the policy. Valid values:
    * 
    * - **custom**: custom policy.
    * - **common**: standard policy.
@@ -18,7 +18,7 @@ export class ModifyStrategyRequest extends $dara.Model {
   customType?: string;
   /**
    * @remarks
-   * The cycle of the baseline check. Valid values:
+   * The cycle for the baseline check. Valid values:
    * 
    * - **1**: Every 1 day.
    * - **3**: Every 3 days.
@@ -35,14 +35,14 @@ export class ModifyStrategyRequest extends $dara.Model {
    * @remarks
    * The start time of the baseline check. Valid values:
    * 
-   * - **0**: The baseline check starts between 00:00 and 06:00.
-   * - **6**: The baseline check starts between 06:00 and 12:00.
-   * - **12**: The baseline check starts between 12:00 and 18:00.
-   * - **18**: The baseline check starts between 18:00 and 24:00.
+   * - **0**: The baseline check starts at 00:00 and ends at 06:00.
+   * - **6**: The baseline check starts at 06:00 and ends at 12:00.
+   * - **12**: The baseline check starts at 12:00 and ends at 18:00.
+   * - **18**: The baseline check starts at 18:00 and ends at 24:00.
    * 
    * > This parameter is deprecated.
    * 
-   * The value indicates the start hour of the daily check period, in hours.
+   * This value indicates the start hour of the daily check period, in hours.
    * 
    * @example
    * 18
@@ -50,7 +50,7 @@ export class ModifyStrategyRequest extends $dara.Model {
   cycleStartTime?: string;
   /**
    * @remarks
-   * The end time of the policy execution. Format: hh:mm:ss.
+   * The end time of the policy execution. The format is hh:mm:ss.
    * 
    * This parameter is required.
    * 
@@ -60,7 +60,7 @@ export class ModifyStrategyRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The ID of the baseline check policy.
+   * The ID of the baseline policy.
    * 
    * @example
    * 245
@@ -78,19 +78,28 @@ export class ModifyStrategyRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The custom configuration of baseline check items. The value is in JSON format and contains the following parameters:
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the parameter.
    * 
-   * - **typeName**: The baseline name.
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: string;
+  /**
+   * @remarks
+   * The custom configurations for baseline check items. The value is in JSON format and includes the following parameters:
+   * 
+   * - **typeName**: The name of the baseline.
    * - **checkDetails**: The check details. The value is in JSON format.
    * 
    *     - **checkId**: The ID of the check item.
-   *     - **rules**: The policy configuration. The value is in JSON format.
+   *     - **rules**: The policy configurations. The value is in JSON format.
    * 
    *         - **ruleId**: The ID of the policy configuration.
-   *         - **paramList**: The collection of policy parameter settings. The value is in JSON format.
+   *         - **paramList**: The policy parameter configurations. The value is in JSON format.
    * 
-   *             - **paramName**: The parameter name.
-   *             - **value**: The parameter settings value.
+   *             - **paramName**: The name of the parameter.
+   *             - **value**: The value of the parameter settings.
    * 
    * @example
    * [{"typeName":"hc_centos_6_custom","checkDetails":[{"checkId":4,"rules":[{"ruleId":"pass_min_days_login_defs.must.cus","paramList":[{"paramName":"range_val","value":"7"}]}]}]}]
@@ -98,7 +107,7 @@ export class ModifyStrategyRequest extends $dara.Model {
   riskCustomParams?: string;
   /**
    * @remarks
-   * The subtype of the check item. You can call the [DescribeRiskType](~~DescribeRiskType~~) operation to obtain the subtype.
+   * The subtype of the check item. You can call the [DescribeRiskType](~~DescribeRiskType~~) operation to obtain the value.
    * 
    * This parameter is required.
    * 
@@ -108,7 +117,7 @@ export class ModifyStrategyRequest extends $dara.Model {
   riskSubTypeName?: string;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The source IP address.
    * 
    * @example
    * 192.168.X.X
@@ -116,7 +125,7 @@ export class ModifyStrategyRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The start time of the policy execution. Format: hh:mm:ss.
+   * The start time of the policy execution. The format is hh:mm:ss.
    * 
    * This parameter is required.
    * 
@@ -128,8 +137,8 @@ export class ModifyStrategyRequest extends $dara.Model {
    * @remarks
    * The scan method of the policy. Valid values:
    * 
-   * - **groupId**: group-based scan.
-   * - **uuid**: asset-based scan.
+   * - **groupId**: group scan.
+   * - **uuid**: asset scan.
    * 
    * This parameter is required.
    * 
@@ -145,6 +154,7 @@ export class ModifyStrategyRequest extends $dara.Model {
       endTime: 'EndTime',
       id: 'Id',
       name: 'Name',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       riskCustomParams: 'RiskCustomParams',
       riskSubTypeName: 'RiskSubTypeName',
       sourceIp: 'SourceIp',
@@ -161,6 +171,7 @@ export class ModifyStrategyRequest extends $dara.Model {
       endTime: 'string',
       id: 'string',
       name: 'string',
+      resourceDirectoryAccountId: 'string',
       riskCustomParams: 'string',
       riskSubTypeName: 'string',
       sourceIp: 'string',

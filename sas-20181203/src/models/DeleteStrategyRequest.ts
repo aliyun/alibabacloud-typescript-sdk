@@ -24,6 +24,7 @@ export class DeleteStrategyRequest extends $dara.Model {
    * zh
    */
   lang?: string;
+  resourceDirectoryAccountId?: string;
   /**
    * @remarks
    * The source IP address.
@@ -36,6 +37,7 @@ export class DeleteStrategyRequest extends $dara.Model {
     return {
       id: 'Id',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -44,6 +46,7 @@ export class DeleteStrategyRequest extends $dara.Model {
     return {
       id: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'string',
       sourceIp: 'string',
     };
   }

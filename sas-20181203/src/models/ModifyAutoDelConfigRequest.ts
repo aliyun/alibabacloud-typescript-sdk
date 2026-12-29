@@ -15,15 +15,18 @@ export class ModifyAutoDelConfigRequest extends $dara.Model {
    * 30
    */
   days?: number;
+  resourceDirectoryAccountId?: string;
   static names(): { [key: string]: string } {
     return {
       days: 'Days',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       days: 'number',
+      resourceDirectoryAccountId: 'string',
     };
   }
 

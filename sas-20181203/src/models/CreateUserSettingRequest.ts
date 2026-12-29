@@ -21,6 +21,15 @@ export class CreateUserSettingRequest extends $dara.Model {
   invalidWarningKeepDays?: number;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder. The ID is an Alibaba Cloud account ID.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: string;
+  /**
+   * @remarks
    * The source IP address.
    * 
    * @example
@@ -31,6 +40,7 @@ export class CreateUserSettingRequest extends $dara.Model {
     return {
       alertLevels: 'AlertLevels',
       invalidWarningKeepDays: 'InvalidWarningKeepDays',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -39,6 +49,7 @@ export class CreateUserSettingRequest extends $dara.Model {
     return {
       alertLevels: 'string',
       invalidWarningKeepDays: 'number',
+      resourceDirectoryAccountId: 'string',
       sourceIp: 'string',
     };
   }

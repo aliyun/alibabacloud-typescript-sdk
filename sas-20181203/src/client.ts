@@ -522,6 +522,10 @@ export default class Client extends OpenApi {
       query["Regions"] = request.regions;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.secretId)) {
       query["SecretId"] = request.secretId;
     }
@@ -1541,10 +1545,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a tag to assets.
+   * Adds asset tags by UUID.
    * 
    * @remarks
-   * Security Center provides asset importance tags and custom tags. You can call the AddTagWithUuid operation to add only a custom tag to assets.
+   * Asset tags are divided into asset importance tags and custom tags. When you call this operation, only custom tags bound to assets are supported.
    * 
    * @param request - AddTagWithUuidRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1553,6 +1557,10 @@ export default class Client extends OpenApi {
   async addTagWithUuidWithOptions(request: $_model.AddTagWithUuidRequest, runtime: $dara.RuntimeOptions): Promise<$_model.AddTagWithUuidResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.tagName)) {
       query["TagName"] = request.tagName;
     }
@@ -1579,10 +1587,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a tag to assets.
+   * Adds asset tags by UUID.
    * 
    * @remarks
-   * Security Center provides asset importance tags and custom tags. You can call the AddTagWithUuid operation to add only a custom tag to assets.
+   * Asset tags are divided into asset importance tags and custom tags. When you call this operation, only custom tags bound to assets are supported.
    * 
    * @param request - AddTagWithUuidRequest
    * @returns AddTagWithUuidResponse
@@ -1612,6 +1620,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.region)) {
       query["Region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.sourceIp)) {
@@ -2095,7 +2107,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Connects servers to a proxy server. After you create a cluster and deploy the proxy server, you can add servers as clients to the proxy cluster to protect the servers by using Security Center through the proxy.
+   * Onboards servers to a proxy cluster. After you create a cluster and deploy proxy servers, you can add servers as clients to the proxy cluster to protect the servers by using Security Center through the proxy.
    * 
    * @param request - BindHybridProxyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2106,6 +2118,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.clusterName)) {
       query["ClusterName"] = request.clusterName;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.yundunUuids)) {
@@ -2130,7 +2146,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Connects servers to a proxy server. After you create a cluster and deploy the proxy server, you can add servers as clients to the proxy cluster to protect the servers by using Security Center through the proxy.
+   * Onboards servers to a proxy cluster. After you create a cluster and deploy proxy servers, you can add servers as clients to the proxy cluster to protect the servers by using Security Center through the proxy.
    * 
    * @param request - BindHybridProxyRequest
    * @returns BindHybridProxyResponse
@@ -4051,7 +4067,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an epoch scan node, including image scans, emergency vulnerability scanning, and virus scans.
+   * Creates a periodic scan task, including image scanning, emergency vulnerability scanning, and virus scanning.
    * 
    * @param request - CreateCycleTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4086,6 +4102,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.periodUnit)) {
       query["PeriodUnit"] = request.periodUnit;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.source)) {
@@ -4126,7 +4146,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an epoch scan node, including image scans, emergency vulnerability scanning, and virus scans.
+   * Creates a periodic scan task, including image scanning, emergency vulnerability scanning, and virus scanning.
    * 
    * @param request - CreateCycleTaskRequest
    * @returns CreateCycleTaskResponse
@@ -7204,6 +7224,10 @@ export default class Client extends OpenApi {
       query["InvalidWarningKeepDays"] = request.invalidWarningKeepDays;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
@@ -8397,6 +8421,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.configId)) {
       query["ConfigId"] = request.configId;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -9992,6 +10020,10 @@ export default class Client extends OpenApi {
       query["Lang"] = request.lang;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
@@ -10074,7 +10106,7 @@ export default class Client extends OpenApi {
    * Deletes the custom tags bound to assets.
    * 
    * @remarks
-   * Asset tags are categorized into importance tags and custom tags. This operation only deletes custom tags bound to assets and does not support deleting importance tags.
+   * Asset tags are classified into asset importance tags and custom tags. When you call this operation, you can only delete custom tags bound to assets. Asset importance tags cannot be deleted.
    * 
    * @param request - DeleteTagWithUuidRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10083,6 +10115,10 @@ export default class Client extends OpenApi {
   async deleteTagWithUuidWithOptions(request: $_model.DeleteTagWithUuidRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteTagWithUuidResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.tagName)) {
       query["TagName"] = request.tagName;
     }
@@ -10112,7 +10148,7 @@ export default class Client extends OpenApi {
    * Deletes the custom tags bound to assets.
    * 
    * @remarks
-   * Asset tags are categorized into importance tags and custom tags. This operation only deletes custom tags bound to assets and does not support deleting importance tags.
+   * Asset tags are classified into asset importance tags and custom tags. When you call this operation, you can only delete custom tags bound to assets. Asset importance tags cannot be deleted.
    * 
    * @param request - DeleteTagWithUuidRequest
    * @returns DeleteTagWithUuidResponse
@@ -10800,6 +10836,10 @@ export default class Client extends OpenApi {
       query["Lang"] = request.lang;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
@@ -11112,7 +11152,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of all server groups.
+   * Queries the information about all server groups.
    * 
    * @param request - DescribeAllGroupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11123,6 +11163,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -11143,7 +11187,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of all server groups.
+   * Queries the information about all server groups.
    * 
    * @param request - DescribeAllGroupsRequest
    * @returns DescribeAllGroupsResponse
@@ -13633,7 +13677,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of categories for client issue diagnostics.
+   * Retrieves the list of client issue diagnostic categories.
    * 
    * @param request - DescribeClientProblemTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13644,6 +13688,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -13664,7 +13712,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of categories for client issue diagnostics.
+   * Retrieves the list of client issue diagnostic categories.
    * 
    * @param request - DescribeClientProblemTypeRequest
    * @returns DescribeClientProblemTypeResponse
@@ -13831,6 +13879,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.status)) {
@@ -14568,7 +14620,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the remediation necessity of vulnerabilities of concern.
+   * Queries the necessity of fixing concerned vulnerabilities.
    * 
    * @param request - DescribeConcernNecessityRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14579,6 +14631,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -14599,7 +14655,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the remediation necessity of vulnerabilities of concern.
+   * Queries the necessity of fixing concerned vulnerabilities.
    * 
    * @param request - DescribeConcernNecessityRequest
    * @returns DescribeConcernNecessityResponse
@@ -15701,6 +15757,10 @@ export default class Client extends OpenApi {
       query["Lang"] = request.lang;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
@@ -15734,7 +15794,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of general scheduled tasks, including image scans, emergency vulnerability scanning, and virus scanning.
+   * Queries the list of general scheduled nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
    * 
    * @param request - DescribeCycleTaskListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15753,6 +15813,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.taskName)) {
@@ -15781,7 +15845,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of general scheduled tasks, including image scans, emergency vulnerability scanning, and virus scanning.
+   * Queries the list of general scheduled nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
    * 
    * @param request - DescribeCycleTaskListRequest
    * @returns DescribeCycleTaskListResponse
@@ -20977,6 +21041,10 @@ export default class Client extends OpenApi {
       query["Lang"] = request.lang;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
@@ -21206,7 +21274,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configuration of unusual logon detection rules for servers.
+   * Queries the configurations of unusual logon detection rules for servers.
    * 
    * @param request - DescribeLoginBaseConfigsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -21221,6 +21289,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.target)) {
@@ -21249,7 +21321,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configuration of unusual logon detection rules for servers.
+   * Queries the configurations of unusual logon detection rules for servers.
    * 
    * @param request - DescribeLoginBaseConfigsRequest
    * @returns DescribeLoginBaseConfigsResponse
@@ -23019,7 +23091,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the middleware types for Asset Fingerprints.
+   * Queries the middleware types in Asset Fingerprints.
    * 
    * @param request - DescribePropertyTypeScaItemRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23040,6 +23112,10 @@ export default class Client extends OpenApi {
       query["PageSize"] = request.pageSize;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -23058,7 +23134,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the middleware types for Asset Fingerprints.
+   * Queries the middleware types in Asset Fingerprints.
    * 
    * @param request - DescribePropertyTypeScaItemRequest
    * @returns DescribePropertyTypeScaItemResponse
@@ -24012,7 +24088,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries baseline types.
+   * Queries the baseline types.
    * 
    * @param request - DescribeRiskTypeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24023,6 +24099,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.source)) {
@@ -24051,7 +24131,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries baseline types.
+   * Queries the baseline types.
    * 
    * @param request - DescribeRiskTypeRequest
    * @returns DescribeRiskTypeResponse
@@ -24216,7 +24296,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the O&M plug-in status list.
+   * Queries the status list of O&M plugins.
    * 
    * @param request - DescribeSasPmAgentListRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -24227,6 +24307,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.uuids)) {
@@ -24251,7 +24335,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the O&M plug-in status list.
+   * Queries the status list of O&M plugins.
    * 
    * @param request - DescribeSasPmAgentListRequest
    * @returns DescribeSasPmAgentListResponse
@@ -25457,7 +25541,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries baseline check strategies.
+   * Queries baseline check policies.
    * 
    * @param request - DescribeStrategyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25472,6 +25556,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.sourceIp)) {
@@ -25500,7 +25588,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries baseline check strategies.
+   * Queries baseline check policies.
    * 
    * @param request - DescribeStrategyRequest
    * @returns DescribeStrategyResponse
@@ -25526,6 +25614,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.sourceIp)) {
@@ -25619,7 +25711,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about the assets to which the baseline check policy is applied.
+   * Queries the information about the assets to which a baseline check policy is applied.
    * 
    * @param request - DescribeStrategyTargetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -25630,6 +25722,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.config)) {
       query["Config"] = request.config;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.sourceIp)) {
@@ -25658,7 +25754,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about the assets to which the baseline check policy is applied.
+   * Queries the information about the assets to which a baseline check policy is applied.
    * 
    * @param request - DescribeStrategyTargetRequest
    * @returns DescribeStrategyTargetResponse
@@ -25718,6 +25814,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.sourceIp)) {
@@ -26542,6 +26642,10 @@ export default class Client extends OpenApi {
       query["Config"] = request.config;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.type)) {
       query["Type"] = request.type;
     }
@@ -27223,7 +27327,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves user-defined configurations for baseline checks.
+   * Retrieves the custom configurations for baseline checks.
    * 
    * @param request - DescribeUserSettingRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27232,6 +27336,10 @@ export default class Client extends OpenApi {
   async describeUserSettingWithOptions(request: $_model.DescribeUserSettingRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeUserSettingResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
@@ -27254,7 +27362,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves user-defined configurations for baseline checks.
+   * Retrieves the custom configurations for baseline checks.
    * 
    * @param request - DescribeUserSettingRequest
    * @returns DescribeUserSettingResponse
@@ -27815,7 +27923,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the vulnerability management configurations.
+   * Queries the vulnerability management configuration information.
    * 
    * @param request - DescribeVulConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27824,6 +27932,10 @@ export default class Client extends OpenApi {
   async describeVulConfigWithOptions(request: $_model.DescribeVulConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVulConfigResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
@@ -27850,7 +27962,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the vulnerability management configurations.
+   * Queries the vulnerability management configuration information.
    * 
    * @param request - DescribeVulConfigRequest
    * @returns DescribeVulConfigResponse
@@ -27968,7 +28080,7 @@ export default class Client extends OpenApi {
    * Queries the progress of a vulnerability export task.
    * 
    * @remarks
-   * A download link is returned when the status of the export task is success.
+   * Returns a download link when the export task status is success.
    * 
    * @param request - DescribeVulExportInfoRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28006,7 +28118,7 @@ export default class Client extends OpenApi {
    * Queries the progress of a vulnerability export task.
    * 
    * @remarks
-   * A download link is returned when the status of the export task is success.
+   * Returns a download link when the export task status is success.
    * 
    * @param request - DescribeVulExportInfoRequest
    * @returns DescribeVulExportInfoResponse
@@ -28331,7 +28443,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configurations of the vulnerability scan feature for a server.
+   * Retrieves the vulnerability switch configuration for a single server.
    * 
    * @param request - DescribeVulTargetConfigRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28340,6 +28452,10 @@ export default class Client extends OpenApi {
   async describeVulTargetConfigWithOptions(request: $_model.DescribeVulTargetConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVulTargetConfigResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.type)) {
       query["Type"] = request.type;
     }
@@ -28366,7 +28482,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the configurations of the vulnerability scan feature for a server.
+   * Retrieves the vulnerability switch configuration for a single server.
    * 
    * @param request - DescribeVulTargetConfigRequest
    * @returns DescribeVulTargetConfigResponse
@@ -28386,6 +28502,10 @@ export default class Client extends OpenApi {
   async describeVulTargetStatisticsWithOptions(request: $_model.DescribeVulTargetStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DescribeVulTargetStatisticsResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.type)) {
       query["Type"] = request.type;
     }
@@ -31909,6 +32029,10 @@ export default class Client extends OpenApi {
       query["Lang"] = request.lang;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.sourceIp)) {
       query["SourceIp"] = request.sourceIp;
     }
@@ -32443,6 +32567,98 @@ export default class Client extends OpenApi {
   async getAttackPathWhitelist(request: $_model.GetAttackPathWhitelistRequest): Promise<$_model.GetAttackPathWhitelistResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getAttackPathWhitelistWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the billing statistics information for attack surface analysis. Returns the total number of assets and billable assets (AssetTotal) based on the specified query scenarios, and the daily trend of excess usage calculated by asset count (PostPaidTrendLicense) or credit quota (PostPaidTrendCredits). Supports querying multiple scenarios simultaneously.
+   * 
+   * @param request - GetAttackSurfaceBillingStatisticsRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAttackSurfaceBillingStatisticsResponse
+   */
+  async getAttackSurfaceBillingStatisticsWithOptions(request: $_model.GetAttackSurfaceBillingStatisticsRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAttackSurfaceBillingStatisticsResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.endDate)) {
+      query["EndDate"] = request.endDate;
+    }
+
+    if (!$dara.isNull(request.scene)) {
+      query["Scene"] = request.scene;
+    }
+
+    if (!$dara.isNull(request.startDate)) {
+      query["StartDate"] = request.startDate;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAttackSurfaceBillingStatistics",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAttackSurfaceBillingStatisticsResponse>(await this.callApi(params, req, runtime), new $_model.GetAttackSurfaceBillingStatisticsResponse({}));
+  }
+
+  /**
+   * Queries the billing statistics information for attack surface analysis. Returns the total number of assets and billable assets (AssetTotal) based on the specified query scenarios, and the daily trend of excess usage calculated by asset count (PostPaidTrendLicense) or credit quota (PostPaidTrendCredits). Supports querying multiple scenarios simultaneously.
+   * 
+   * @param request - GetAttackSurfaceBillingStatisticsRequest
+   * @returns GetAttackSurfaceBillingStatisticsResponse
+   */
+  async getAttackSurfaceBillingStatistics(request: $_model.GetAttackSurfaceBillingStatisticsRequest): Promise<$_model.GetAttackSurfaceBillingStatisticsResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getAttackSurfaceBillingStatisticsWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the attack surface analysis billing configuration of the current Alibaba Cloud account, including the instance status, version, authorization quota, credit quota, and elastic switch of the upfront instance, and the pay-as-you-go instance information. When a resource folder (RD) member is billed by the purchaser, the billing type and actual billing account information are returned.
+   * 
+   * @param request - GetAttackSurfaceConfigRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetAttackSurfaceConfigResponse
+   */
+  async getAttackSurfaceConfigWithOptions(request: $_model.GetAttackSurfaceConfigRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetAttackSurfaceConfigResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetAttackSurfaceConfig",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetAttackSurfaceConfigResponse>(await this.callApi(params, req, runtime), new $_model.GetAttackSurfaceConfigResponse({}));
+  }
+
+  /**
+   * Queries the attack surface analysis billing configuration of the current Alibaba Cloud account, including the instance status, version, authorization quota, credit quota, and elastic switch of the upfront instance, and the pay-as-you-go instance information. When a resource folder (RD) member is billed by the purchaser, the billing type and actual billing account information are returned.
+   * 
+   * @param request - GetAttackSurfaceConfigRequest
+   * @returns GetAttackSurfaceConfigResponse
+   */
+  async getAttackSurfaceConfig(request: $_model.GetAttackSurfaceConfigRequest): Promise<$_model.GetAttackSurfaceConfigResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getAttackSurfaceConfigWithOptions(request, runtime);
   }
 
   /**
@@ -33121,6 +33337,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.regionId)) {
       query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -35617,7 +35837,7 @@ export default class Client extends OpenApi {
    * Queries the Security Center client installation code for a specified asset by UUID.
    * 
    * @remarks
-   * Before you begin: The UUID must belong to an existing third-party cloud vendor asset under the current account. You can invoke the DescribeCloudCenterInstances operation to query the asset. The Vendor parameter of the asset cannot be ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke the AddInstallCode operation in advance. If the asset does not have a valid installation code, the system automatically creates and returns one.
+   * Prerequisites: The Uuid must belong to an existing third-party cloud provider asset under the current account. You can query this by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system automatically creates and returns it.
    * 
    * @param request - GetInstallCodeForUuidRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -35626,6 +35846,10 @@ export default class Client extends OpenApi {
   async getInstallCodeForUuidWithOptions(request: $_model.GetInstallCodeForUuidRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetInstallCodeForUuidResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.uuid)) {
       query["Uuid"] = request.uuid;
     }
@@ -35651,7 +35875,7 @@ export default class Client extends OpenApi {
    * Queries the Security Center client installation code for a specified asset by UUID.
    * 
    * @remarks
-   * Before you begin: The UUID must belong to an existing third-party cloud vendor asset under the current account. You can invoke the DescribeCloudCenterInstances operation to query the asset. The Vendor parameter of the asset cannot be ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS instances or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke the AddInstallCode operation in advance. If the asset does not have a valid installation code, the system automatically creates and returns one.
+   * Prerequisites: The Uuid must belong to an existing third-party cloud provider asset under the current account. You can query this by invoking the DescribeCloudCenterInstances operation, where the Vendor is not ALIYUN, OUT, or IDC. This operation does not support Alibaba Cloud ECS or on-premises IDC/OUT assets. If you pass the UUID of such an asset, the system returns IllegalParameter. The installation code is generated based on the vendor, operating system, and group of the asset. You do not need to invoke AddInstallCode in advance. If the asset does not have a valid installation code, the system automatically creates and returns it.
    * 
    * @param request - GetInstallCodeForUuidRequest
    * @returns GetInstallCodeForUuidResponse
@@ -36107,6 +36331,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.pageSize)) {
       query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -37517,6 +37745,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -38990,6 +39222,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.installCode)) {
       query["InstallCode"] = request.installCode;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.yundunUuids)) {
@@ -44172,6 +44408,10 @@ export default class Client extends OpenApi {
   async listInstanceCatalogWithOptions(request: $_model.ListInstanceCatalogRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListInstanceCatalogResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.allType)) {
+      query["AllType"] = request.allType;
+    }
+
     if (!$dara.isNull(request.lang)) {
       query["Lang"] = request.lang;
     }
@@ -44186,6 +44426,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.requirementIds)) {
       query["RequirementIds"] = request.requirementIds;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.standardIds)) {
@@ -45510,6 +45754,10 @@ export default class Client extends OpenApi {
     }
 
     let query = { };
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.typesShrink)) {
       query["Types"] = request.typesShrink;
     }
@@ -47675,7 +47923,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures a scan cycle for application vulnerabilities.
+   * Configures the settings for the application vulnerability scanning epoch.
    * 
    * @param request - ModifyAppVulScanCycleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -47686,6 +47934,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.cycle)) {
       query["Cycle"] = request.cycle;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -47706,7 +47958,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures a scan cycle for application vulnerabilities.
+   * Configures the settings for the application vulnerability scanning epoch.
    * 
    * @param request - ModifyAppVulScanCycleRequest
    * @returns ModifyAppVulScanCycleResponse
@@ -47766,9 +48018,9 @@ export default class Client extends OpenApi {
    * Modifies an asset group.
    * 
    * @remarks
-   * This operation modifies the group of one or more servers. You can use this operation to change the group to which one or more servers belong. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group of a server.
-   * ### QPS limit
-   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+   * This operation modifies the group of one or more servers. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group to which servers belong.
+   * ### QPS limits
+   * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
    * 
    * @param request - ModifyAssetGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -47779,6 +48031,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.groupId)) {
       query["GroupId"] = request.groupId;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.sourceIp)) {
@@ -47810,9 +48066,9 @@ export default class Client extends OpenApi {
    * Modifies an asset group.
    * 
    * @remarks
-   * This operation modifies the group of one or more servers. You can use this operation to change the group to which one or more servers belong. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group of a server.
-   * ### QPS limit
-   * The QPS limit for a single user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Make API calls at a reasonable rate.
+   * This operation modifies the group of one or more servers. After you create a group by calling the [CreateOrUpdateAssetGroup](~~CreateOrUpdateAssetGroup~~) operation, you can call this operation to change the group to which servers belong.
+   * ### QPS limits
+   * The QPS limit per user is 10 calls per second. If the limit is exceeded, API calls are throttled, which may affect your services. Call this operation at a reasonable frequency.
    * 
    * @param request - ModifyAssetGroupRequest
    * @returns ModifyAssetGroupResponse
@@ -47834,6 +48090,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.importantCode)) {
       query["ImportantCode"] = request.importantCode;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.uuidList)) {
@@ -47866,6 +48126,52 @@ export default class Client extends OpenApi {
   async modifyAssetImportant(request: $_model.ModifyAssetImportantRequest): Promise<$_model.ModifyAssetImportantResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyAssetImportantWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies the master switch for elastic metering of an Attack Surface Management (ASM) instance. The system automatically distinguishes between subscription and pay-as-you-go instances based on the instance ID prefix, where pay-as-you-go instances use the asm-postpaid- prefix. Enabling the switch starts elastic metering billing, and disabling it stops the billing. If unreleased subscription instances exist, you cannot enable the metering switch for pay-as-you-go instances.
+   * 
+   * @param request - ModifyAttackSurfacePaidSwitchRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyAttackSurfacePaidSwitchResponse
+   */
+  async modifyAttackSurfacePaidSwitchWithOptions(request: $_model.ModifyAttackSurfacePaidSwitchRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyAttackSurfacePaidSwitchResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.instanceId)) {
+      query["InstanceId"] = request.instanceId;
+    }
+
+    if (!$dara.isNull(request.totalSwitch)) {
+      query["TotalSwitch"] = request.totalSwitch;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyAttackSurfacePaidSwitch",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyAttackSurfacePaidSwitchResponse>(await this.callApi(params, req, runtime), new $_model.ModifyAttackSurfacePaidSwitchResponse({}));
+  }
+
+  /**
+   * Modifies the master switch for elastic metering of an Attack Surface Management (ASM) instance. The system automatically distinguishes between subscription and pay-as-you-go instances based on the instance ID prefix, where pay-as-you-go instances use the asm-postpaid- prefix. Enabling the switch starts elastic metering billing, and disabling it stops the billing. If unreleased subscription instances exist, you cannot enable the metering switch for pay-as-you-go instances.
+   * 
+   * @param request - ModifyAttackSurfacePaidSwitchRequest
+   * @returns ModifyAttackSurfacePaidSwitchResponse
+   */
+  async modifyAttackSurfacePaidSwitch(request: $_model.ModifyAttackSurfacePaidSwitchRequest): Promise<$_model.ModifyAttackSurfacePaidSwitchResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyAttackSurfacePaidSwitchWithOptions(request, runtime);
   }
 
   /**
@@ -47950,6 +48256,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.days)) {
       query["Days"] = request.days;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -48780,6 +49090,10 @@ export default class Client extends OpenApi {
       query["ConcernNecessity"] = request.concernNecessity;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     let req = new $OpenApiUtil.OpenApiRequest({
       query: OpenApiUtil.query(query),
     });
@@ -49193,7 +49507,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the execution epoch of periodic nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
+   * Modifies the execution cycle of periodic tasks, including image scanning, emergency vulnerability scanning, and virus scanning.
    * 
    * @param request - ModifyCycleTaskRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -49224,6 +49538,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.periodUnit)) {
       query["PeriodUnit"] = request.periodUnit;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.targetEndTime)) {
@@ -49260,7 +49578,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the execution epoch of periodic nodes, including image scanning, emergency vulnerability scanning, and virus scanning.
+   * Modifies the execution cycle of periodic tasks, including image scanning, emergency vulnerability scanning, and virus scanning.
    * 
    * @param request - ModifyCycleTaskRequest
    * @returns ModifyCycleTaskResponse
@@ -49268,6 +49586,48 @@ export default class Client extends OpenApi {
   async modifyCycleTask(request: $_model.ModifyCycleTaskRequest): Promise<$_model.ModifyCycleTaskResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.modifyCycleTaskWithOptions(request, runtime);
+  }
+
+  /**
+   * Invokes the ModifyDeleteVulWhitelist operation to remove a vulnerability whitelist from the whitelist. After the vulnerability is removed from the whitelist, Security Center resumes detection and alerting for it.
+   * 
+   * @param request - ModifyDeleteVulWhitelistRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ModifyDeleteVulWhitelistResponse
+   */
+  async modifyDeleteVulWhitelistWithOptions(request: $_model.ModifyDeleteVulWhitelistRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyDeleteVulWhitelistResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.whitelist)) {
+      query["Whitelist"] = request.whitelist;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ModifyDeleteVulWhitelist",
+      version: "2018-12-03",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ModifyDeleteVulWhitelistResponse>(await this.callApi(params, req, runtime), new $_model.ModifyDeleteVulWhitelistResponse({}));
+  }
+
+  /**
+   * Invokes the ModifyDeleteVulWhitelist operation to remove a vulnerability whitelist from the whitelist. After the vulnerability is removed from the whitelist, Security Center resumes detection and alerting for it.
+   * 
+   * @param request - ModifyDeleteVulWhitelistRequest
+   * @returns ModifyDeleteVulWhitelistResponse
+   */
+  async modifyDeleteVulWhitelist(request: $_model.ModifyDeleteVulWhitelistRequest): Promise<$_model.ModifyDeleteVulWhitelistResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.modifyDeleteVulWhitelistWithOptions(request, runtime);
   }
 
   /**
@@ -49719,7 +50079,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the transfer time configuration of an image registry.
+   * Modifies the transmission time configuration of an image registry.
    * 
    * @param request - ModifyImageRegistryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -49738,6 +50098,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.registryHostIp)) {
       query["RegistryHostIp"] = request.registryHostIp;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     let body : {[key: string ]: any} = { };
@@ -49776,7 +50140,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the transfer time configuration of an image registry.
+   * Modifies the transmission time configuration of an image registry.
    * 
    * @param request - ModifyImageRegistryRequest
    * @returns ModifyImageRegistryResponse
@@ -51344,7 +51708,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a baseline check policy.
+   * Modifies the baseline check policy.
    * 
    * @param request - ModifyStrategyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -51375,6 +51739,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.name)) {
       query["Name"] = request.name;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.riskCustomParams)) {
@@ -51415,7 +51783,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies a baseline check policy.
+   * Modifies the baseline check policy.
    * 
    * @param request - ModifyStrategyRequest
    * @returns ModifyStrategyResponse
@@ -51437,6 +51805,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.config)) {
       query["Config"] = request.config;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.sourceIp)) {
@@ -51702,6 +52074,10 @@ export default class Client extends OpenApi {
       query["DryRun"] = request.dryRun;
     }
 
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
+    }
+
     if (!$dara.isNull(request.type)) {
       query["Type"] = request.type;
     }
@@ -51746,6 +52122,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.config)) {
       query["Config"] = request.config;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.target)) {
@@ -52708,6 +53088,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.region)) {
       query["Region"] = request.region;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.uuids)) {
@@ -56724,6 +57108,10 @@ export default class Client extends OpenApi {
     let query = { };
     if (!$dara.isNull(request.clusterName)) {
       query["ClusterName"] = request.clusterName;
+    }
+
+    if (!$dara.isNull(request.resourceDirectoryAccountId)) {
+      query["ResourceDirectoryAccountId"] = request.resourceDirectoryAccountId;
     }
 
     if (!$dara.isNull(request.yundunUuids)) {

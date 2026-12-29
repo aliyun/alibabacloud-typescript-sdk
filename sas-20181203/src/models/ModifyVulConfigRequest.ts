@@ -33,6 +33,7 @@ export class ModifyVulConfigRequest extends $dara.Model {
    * - false: Performs the actual operation.
    */
   dryRun?: boolean;
+  resourceDirectoryAccountId?: string;
   /**
    * @remarks
    * The type of vulnerability to modify. Valid values:
@@ -54,6 +55,7 @@ export class ModifyVulConfigRequest extends $dara.Model {
       clientToken: 'ClientToken',
       config: 'Config',
       dryRun: 'DryRun',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -63,6 +65,7 @@ export class ModifyVulConfigRequest extends $dara.Model {
       clientToken: 'string',
       config: 'string',
       dryRun: 'boolean',
+      resourceDirectoryAccountId: 'string',
       type: 'string',
     };
   }

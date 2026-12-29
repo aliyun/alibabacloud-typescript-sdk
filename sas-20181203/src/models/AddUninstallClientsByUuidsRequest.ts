@@ -27,6 +27,7 @@ export class AddUninstallClientsByUuidsRequest extends $dara.Model {
    * cn-hangzhou
    */
   region?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
@@ -52,6 +53,7 @@ export class AddUninstallClientsByUuidsRequest extends $dara.Model {
       callMethod: 'CallMethod',
       feedback: 'Feedback',
       region: 'Region',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       uuids: 'Uuids',
     };
@@ -62,6 +64,7 @@ export class AddUninstallClientsByUuidsRequest extends $dara.Model {
       callMethod: 'string',
       feedback: 'string',
       region: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       uuids: 'string',
     };

@@ -15,6 +15,15 @@ export class DescribeRiskTypeRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: string;
+  /**
+   * @remarks
    * The data source. Valid values:
    * - **default**: server baseline
    * - **agentless**: agentless baseline
@@ -34,6 +43,7 @@ export class DescribeRiskTypeRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       source: 'Source',
       sourceIp: 'SourceIp',
     };
@@ -42,6 +52,7 @@ export class DescribeRiskTypeRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'string',
       source: 'string',
       sourceIp: 'string',
     };

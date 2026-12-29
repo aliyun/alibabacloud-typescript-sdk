@@ -5,7 +5,16 @@ import * as $dara from '@darabonba/typescript';
 export class AddTagWithUuidRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the tag.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The tag name.
    * 
    * This parameter is required.
    * 
@@ -15,9 +24,8 @@ export class AddTagWithUuidRequest extends $dara.Model {
   tagName?: string;
   /**
    * @remarks
-   * The UUIDs of the servers. Separate multiple UUIDs with commas (,).
-   * 
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to query the UUIDs of servers.
+   * The list of server UUIDs. Separate multiple UUIDs with commas (,).
+   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * @example
    * 71f5313e-4355-4c59-86d1-557dda7b****,71f5313e-4355-4c59-86d1-557dda7b****
@@ -25,6 +33,7 @@ export class AddTagWithUuidRequest extends $dara.Model {
   uuidList?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       tagName: 'TagName',
       uuidList: 'UuidList',
     };
@@ -32,6 +41,7 @@ export class AddTagWithUuidRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       tagName: 'string',
       uuidList: 'string',
     };

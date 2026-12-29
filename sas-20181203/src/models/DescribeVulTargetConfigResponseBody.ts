@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVulTargetConfigResponseBodyTargetConfigs extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the vulnerability scan feature is enabled for the server.
+   * The vulnerability switch for the server. Valid values:
    * 
-   * *   **off**: disabled
-   * *   **on**: enabled
+   * - **off**: disabled
+   * - **on**: enabled
    * 
    * @example
    * on
@@ -16,10 +16,10 @@ export class DescribeVulTargetConfigResponseBodyTargetConfigs extends $dara.Mode
   config?: string;
   /**
    * @remarks
-   * Indicates whether the vulnerability scan feature is enabled for all servers. Valid values:
+   * The global switch. Valid values:
    * 
-   * *   **off**: disabled
-   * *   **on**: enabled
+   * - **off**: disabled
+   * - **on**: enabled
    * 
    * @example
    * on
@@ -27,12 +27,12 @@ export class DescribeVulTargetConfigResponseBodyTargetConfigs extends $dara.Mode
   overAllConfig?: string;
   /**
    * @remarks
-   * The type of the vulnerability. Valid values:
+   * The type of vulnerability to query. Valid values:
    * 
-   * *   **cve**: Linux software vulnerability
-   * *   **sys**: Windows system vulnerability
-   * *   **cms**: Web-CMS vulnerability
-   * *   **emg**: urgent vulnerability
+   * - **cve**: Linux software vulnerability
+   * - **sys**: Windows system vulnerability
+   * - **cms**: Web-CMS vulnerability
+   * - **emg**: emergency vulnerability
    * 
    * @example
    * cve
@@ -74,12 +74,12 @@ export class DescribeVulTargetConfigResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * An array that consists of the configurations.
+   * The list of server vulnerability configurations.
    */
   targetConfigs?: DescribeVulTargetConfigResponseBodyTargetConfigs[];
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of returned results.
    * 
    * @example
    * 1

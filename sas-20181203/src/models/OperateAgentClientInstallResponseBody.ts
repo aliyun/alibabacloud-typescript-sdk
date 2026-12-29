@@ -55,7 +55,7 @@ export class OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList 
 export class OperateAgentClientInstallResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The result of the agent installation request.
+   * The result of the request to install the agent.
    */
   aegisCelintInstallResposeList?: OperateAgentClientInstallResponseBodyAegisCelintInstallResposeList[];
   /**

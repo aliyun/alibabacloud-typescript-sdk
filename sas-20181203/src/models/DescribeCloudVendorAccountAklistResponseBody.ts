@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKsAuthModules extends $dara.Model {
   /**
    * @remarks
-   * The error message of the module.
+   * The exception message of the module.
    * 
    * @example
    * ak_domain_error
@@ -45,7 +45,7 @@ export class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKsAu
    * - **0**: In use.
    * - **1**: Abnormal.
    * - **2**: Validating.
-   * - **3**: Validation timed out.
+   * - **3**: Validation timeout.
    * 
    * @example
    * 0
@@ -70,12 +70,12 @@ export class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKsAu
   /**
    * @remarks
    * The accessed state of log audit. Valid values:
-   * - **init**: Initializing.
-   * - **verify**: Verifying.
-   * - **enable**: Enabled.
-   * - **disable**: Disabled.
+   * - **init**: Initialization.
+   * - **verify**: authenticate.
+   * - **enable**: Active.
+   * - **disable**: Inactive.
    * - **error**: Abnormal.
-   * - **timeout**: Verification timed out.
+   * - **timeout**: authenticate timeout.
    * 
    * @example
    * enable
@@ -145,7 +145,7 @@ export class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs e
    * @remarks
    * The account ID.
    * 
-   * > The account ID of the connected cloud provider.
+   * > The account ID of the connected cloud vendor.
    * 
    * @example
    * azure_demo_1
@@ -155,8 +155,8 @@ export class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs e
    * @remarks
    * The extended information.
    * 
-   * > Used to record the extended information of different providers.
-   * > Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and zprivate_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the provider is **OracleCloud**, this parameter contains the following keys: **fingerprint**, which indicates the fingerprint; **tenancy**, which indicates the tenant; and **domain**, which indicates the region to which the connected account belongs.
+   * > This parameter records the extended information for different vendors.
+   * > Google Cloud is connected through a service account. ExtendInfo stores the service key file in JSON format, excluding the private_key_id and private_key fields. The file contains the following fields: type, project_id, client_email, client_id, auth_uri, token_uri, auth_provider_x509_cert_url, client_x509_cert_url, and universe_domain. When the vendor is **OracleCloud**, this parameter contains the following keys: **fingerprint** for the fingerprint, **tenancy** for the tenant, and **domain** for the region to which the connected account belongs.
    * 
    * @example
    * {"domain":"global","fingerprint":"c0:f4:******","tenancy":"ocid1.tenancy.*****"}
@@ -164,7 +164,7 @@ export class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs e
   extendInfo?: string;
   /**
    * @remarks
-   * The error message of the AK.
+   * The exception message of the AK.
    * 
    * @example
    * The IAM user is forbidden in the currently selected region
@@ -172,7 +172,7 @@ export class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs e
   message?: string;
   /**
    * @remarks
-   * The ID of the AK parameter.
+   * The secret ID of the AK.
    * 
    * @example
    * S3D6c4O***
@@ -184,7 +184,7 @@ export class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs e
    * - **0**: In use.
    * - **1**: Abnormal.
    * - **2**: Validating.
-   * - **3**: Validation timed out.
+   * - **3**: Validation timeout.
    * 
    * @example
    * 0
@@ -202,9 +202,9 @@ export class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs e
   status?: number;
   /**
    * @remarks
-   * The cloud asset provider. Valid values:
+   * The cloud asset vendor. Valid values:
    * - **Tencent**: Tencent Cloud.
-   * - **HUAWEICLOUD**: HUAWEI CLOUD.
+   * - **HUAWEICLOUD**: Huawei Cloud.
    * - **Azure**: Azure.
    * - **AWS**: AWS.
    * - **VOLCENGINE**: Volcengine.
@@ -217,7 +217,7 @@ export class DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs e
    * - **BaiduCloud**: Baidu AI Cloud.
    * - **WIZ**: Wiz.
    * - **OracleCloud**: Oracle Cloud.
-   * - **StateCloud**: CTYun.
+   * - **StateCloud**: e-Surfing Cloud.
    * 
    * @example
    * Tencent
@@ -358,7 +358,7 @@ export class DescribeCloudVendorAccountAKListResponseBodyPageInfo extends $dara.
 export class DescribeCloudVendorAccountAKListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of AKs.
+   * The list of AK information.
    */
   cloudVendorAccountAKs?: DescribeCloudVendorAccountAKListResponseBodyCloudVendorAccountAKs[];
   /**

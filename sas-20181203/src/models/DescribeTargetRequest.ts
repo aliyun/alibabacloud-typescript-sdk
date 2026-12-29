@@ -18,6 +18,15 @@ export class DescribeTargetRequest extends $dara.Model {
   config?: string;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: string;
+  /**
+   * @remarks
    * The query type. Set the value to vul.
    * 
    * @example
@@ -27,6 +36,7 @@ export class DescribeTargetRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       config: 'Config',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
     };
   }
@@ -34,6 +44,7 @@ export class DescribeTargetRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       config: 'string',
+      resourceDirectoryAccountId: 'string',
       type: 'string',
     };
   }

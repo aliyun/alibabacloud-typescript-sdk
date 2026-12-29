@@ -17,6 +17,7 @@ export class ModifyVulTargetRequest extends $dara.Model {
    * {\"vulType\":\"sys\"}
    */
   config?: string;
+  resourceDirectoryAccountId?: string;
   /**
    * @remarks
    * The operation target. This parameter is in JSON format and contains the following fields:
@@ -34,6 +35,7 @@ export class ModifyVulTargetRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       config: 'Config',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       target: 'Target',
     };
   }
@@ -41,6 +43,7 @@ export class ModifyVulTargetRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       config: 'string',
+      resourceDirectoryAccountId: 'string',
       target: 'string',
     };
   }

@@ -5,6 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVulConfigRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the member account in the Resource Directory (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: string;
+  /**
+   * @remarks
    * The source IP address of the request.
    * 
    * @example
@@ -17,11 +26,11 @@ export class DescribeVulConfigRequest extends $dara.Model {
    * - **cve**: Linux software vulnerability
    * - **sys**: Windows system vulnerability
    * - **cms**: Web-CMS vulnerability
-   * - **app**: Application vulnerability (web scanner)
-   * - **emg**: Emergency vulnerability
-   * - **scanMode**: Show actual risk vulnerabilities
-   * - **imageVulClean**: Vulnerability retention period
-   * - **yum**: Prioritize Alibaba Cloud repositories for vulnerability fixing
+   * - **app**: application vulnerability (web scanner)
+   * - **emg**: emergency vulnerability
+   * - **scanMode**: display real-risk vulnerabilities
+   * - **imageVulClean**: vulnerability retention period
+   * - **yum**: prioritize Alibaba Cloud repositories for vulnerability fixing
    * 
    * @example
    * cve
@@ -29,6 +38,7 @@ export class DescribeVulConfigRequest extends $dara.Model {
   type?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       type: 'Type',
     };
@@ -36,6 +46,7 @@ export class DescribeVulConfigRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'string',
       sourceIp: 'string',
       type: 'string',
     };

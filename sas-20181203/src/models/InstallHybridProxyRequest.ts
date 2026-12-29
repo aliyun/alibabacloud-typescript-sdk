@@ -23,6 +23,7 @@ export class InstallHybridProxyRequest extends $dara.Model {
    * Z9c8SA
    */
   installCode?: string;
+  resourceDirectoryAccountId?: number;
   /**
    * @remarks
    * The list of UUIDs for the proxy machines.
@@ -34,6 +35,7 @@ export class InstallHybridProxyRequest extends $dara.Model {
     return {
       clusterName: 'ClusterName',
       installCode: 'InstallCode',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       yundunUuids: 'YundunUuids',
     };
   }
@@ -42,6 +44,7 @@ export class InstallHybridProxyRequest extends $dara.Model {
     return {
       clusterName: 'string',
       installCode: 'string',
+      resourceDirectoryAccountId: 'number',
       yundunUuids: { 'type': 'array', 'itemType': 'string' },
     };
   }

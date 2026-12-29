@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetModuleConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number of the current page in a paging query.
+   * The page number of the current page for a paged query during paging.
    * 
    * @example
    * 1
@@ -13,16 +13,25 @@ export class GetModuleConfigRequest extends $dara.Model {
   currentPage?: string;
   /**
    * @remarks
-   * The number of asset fingerprint entries for account assets to return on each page in a paging query. Default value: **10**, which indicates that 10 entries are returned on each page.
+   * The Settings for the number of asset fingerprint entries to return on each page for a paged query during paging. Default value: **10**, which indicates that 10 asset fingerprint entries are displayed on each page.
    * 
    * @example
    * 10
    */
   pageSize?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account). You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: string;
   static names(): { [key: string]: string } {
     return {
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
@@ -30,6 +39,7 @@ export class GetModuleConfigRequest extends $dara.Model {
     return {
       currentPage: 'string',
       pageSize: 'string',
+      resourceDirectoryAccountId: 'string',
     };
   }
 

@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class OperateAgentClientInstallRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).
+   * The IDs of the server instances on which you want to install the Security Center agent. Separate multiple instance IDs with commas (,).
    * 
-   * > You must specify either **InstanceIds** or **Uuids** to successfully call this operation. If you specify **InstanceIds**, you must also specify **Region** and **Os**.
+   * > You must specify either **InstanceIds** or **Uuids** to call this operation. If you specify **InstanceIds**, you must also specify **Region** and **Os**.
    * 
    * @example
    * i-uf6j8vq9l4r5ntht****
@@ -39,15 +39,15 @@ export class OperateAgentClientInstallRequest extends $dara.Model {
    * @remarks
    * The region where the server resides. Valid values include but are not limited to:
    * 
-   * - cn-hangzhou: China (Hangzhou)
+   * - cn-hangzhou: Hangzhou
    * 
-   * - cn-beijing: China (Beijing)
+   * - cn-beijing: Beijing
    * 
-   * - cn-shanghai: China (Shanghai)
+   * - cn-shanghai: Shanghai
    * 
-   * - cn-zhangjiakou: China (Zhangjiakou)
+   * - cn-zhangjiakou: Zhangjiakou
    * 
-   * - cn-shenzhen: China (Shenzhen)
+   * - cn-shenzhen: Shenzhen
    * 
    * @example
    * cn-hangzhou
@@ -55,9 +55,18 @@ export class OperateAgentClientInstallRequest extends $dara.Model {
   region?: string;
   /**
    * @remarks
-   * The list of UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
    * 
-   * > You must specify either **InstanceIds** or **Uuids** to successfully call this operation.
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The UUIDs of the servers on which you want to install the agent. Separate multiple UUIDs with commas (,).
+   * 
+   * > You must specify either **InstanceIds** or **Uuids** to call this operation.
    * 
    * @example
    * 1587bedb-fdb4-48c4-9330-************
@@ -69,6 +78,7 @@ export class OperateAgentClientInstallRequest extends $dara.Model {
       lang: 'Lang',
       os: 'Os',
       region: 'Region',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       uuids: 'Uuids',
     };
   }
@@ -79,6 +89,7 @@ export class OperateAgentClientInstallRequest extends $dara.Model {
       lang: 'string',
       os: 'string',
       region: 'string',
+      resourceDirectoryAccountId: 'number',
       uuids: 'string',
     };
   }

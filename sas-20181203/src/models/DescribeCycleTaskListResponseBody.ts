@@ -14,8 +14,8 @@ export class DescribeCycleTaskListResponseBodyCycleScheduleResponseList extends 
   /**
    * @remarks
    * Specifies whether the task is enabled. Valid values:
-   * - **1**: enabled
-   * - **0**: disabled
+   * - **1**: enabled.
+   * - **0**: disabled.
    * 
    * @example
    * 1
@@ -64,8 +64,8 @@ export class DescribeCycleTaskListResponseBodyCycleScheduleResponseList extends 
   /**
    * @remarks
    * The unit of the scan period. Valid values:
-   * - **day**: day
-   * - **hour**: hour
+   * - **day**: day.
+   * - **hour**: hour.
    * 
    * @example
    * day
@@ -73,7 +73,7 @@ export class DescribeCycleTaskListResponseBodyCycleScheduleResponseList extends 
   periodUnit?: string;
   /**
    * @remarks
-   * The end time of the task, in hours.
+   * The end time of the task (in hours).
    * 
    * @example
    * 7
@@ -81,7 +81,7 @@ export class DescribeCycleTaskListResponseBodyCycleScheduleResponseList extends 
   targetEndTime?: number;
   /**
    * @remarks
-   * The start time of the task, in hours.
+   * The start time of the task (in hours).
    * 
    * @example
    * 0
@@ -149,7 +149,7 @@ export class DescribeCycleTaskListResponseBodyCycleScheduleResponseList extends 
 export class DescribeCycleTaskListResponseBodyPageInfo extends $dara.Model {
   /**
    * @remarks
-   * The number of entries returned on the current page for a paging query.
+   * The number of entries returned on the current page in a paging query.
    * 
    * @example
    * 9
@@ -157,7 +157,7 @@ export class DescribeCycleTaskListResponseBodyPageInfo extends $dara.Model {
   count?: number;
   /**
    * @remarks
-   * The page number of the current page for a paging query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -165,7 +165,7 @@ export class DescribeCycleTaskListResponseBodyPageInfo extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries returned on each page for a paging query.
+   * The maximum number of entries returned per page in a paging query.
    * 
    * @example
    * 20

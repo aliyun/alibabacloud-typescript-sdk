@@ -26,7 +26,16 @@ export class DescribeStrategyDetailRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The IP address of the access source.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: string;
+  /**
+   * @remarks
+   * The source IP address.
    * 
    * @example
    * 192.168.XX.XX
@@ -36,6 +45,7 @@ export class DescribeStrategyDetailRequest extends $dara.Model {
     return {
       id: 'Id',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
     };
   }
@@ -44,6 +54,7 @@ export class DescribeStrategyDetailRequest extends $dara.Model {
     return {
       id: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'string',
       sourceIp: 'string',
     };
   }

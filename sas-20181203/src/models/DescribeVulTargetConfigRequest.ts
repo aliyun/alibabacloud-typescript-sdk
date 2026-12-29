@@ -5,12 +5,21 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeVulTargetConfigRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the vulnerability. Valid values:
+   * The ID of the resource folder member accounts (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
-   * *   **cve**: Linux software vulnerability
-   * *   **sys**: Windows system vulnerability
-   * *   **cms**: Web-CMS vulnerability
-   * *   **emg**: urgent vulnerability
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The type of vulnerability to query. Valid values:
+   * 
+   * - **cve**: Linux software vulnerability
+   * - **sys**: Windows system vulnerability
+   * - **cms**: Web-CMS vulnerability
+   * - **emg**: emergency vulnerability
    * 
    * @example
    * cve
@@ -26,6 +35,7 @@ export class DescribeVulTargetConfigRequest extends $dara.Model {
   uuid?: string;
   static names(): { [key: string]: string } {
     return {
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       type: 'Type',
       uuid: 'Uuid',
     };
@@ -33,6 +43,7 @@ export class DescribeVulTargetConfigRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      resourceDirectoryAccountId: 'number',
       type: 'string',
       uuid: 'string',
     };

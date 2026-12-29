@@ -15,6 +15,7 @@ export class ModifyStrategyTargetRequest extends $dara.Model {
    * {"strategyId":8070645}
    */
   config?: string;
+  resourceDirectoryAccountId?: string;
   /**
    * @remarks
    * The source IP address.
@@ -53,6 +54,7 @@ export class ModifyStrategyTargetRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       config: 'Config',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       target: 'Target',
       type: 'Type',
@@ -62,6 +64,7 @@ export class ModifyStrategyTargetRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       config: 'string',
+      resourceDirectoryAccountId: 'string',
       sourceIp: 'string',
       target: 'string',
       type: 'string',

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddCloudVendorAccountAKResponseBodyDataAuthModules extends $dara.Model {
   /**
    * @remarks
-   * The module exception information.
+   * The module exception message.
    * 
    * @example
    * ak_domain_error
@@ -13,11 +13,11 @@ export class AddCloudVendorAccountAKResponseBodyDataAuthModules extends $dara.Mo
   message?: string;
   /**
    * @remarks
-   * The module code. Valid values:
-   * - **HOST**: Host.
-   * - **CSPM**: Cloud product configuration check.
-   * - **SIEM**: Cloud SIEM.
-   * - **TRIAL**: Log audit.
+   * The code of the module. Valid values:
+   * - **HOST**: host
+   * - **CSPM**: cloud product configuration check
+   * - **SIEM**: CloudSiem
+   * - **TRIAL**: log audit
    * 
    * @example
    * HOST
@@ -42,10 +42,10 @@ export class AddCloudVendorAccountAKResponseBodyDataAuthModules extends $dara.Mo
   /**
    * @remarks
    * The module status. Valid values:
-   * - **0**: In use.
-   * - **1**: Usage exception.
-   * - **2**: Validity verification in progress.
-   * - **3**: Validity verification timed out.
+   * - **0**: in use
+   * - **1**: abnormal
+   * - **2**: validating
+   * - **3**: validation timed out
    * 
    * @example
    * 0
@@ -53,7 +53,7 @@ export class AddCloudVendorAccountAKResponseBodyDataAuthModules extends $dara.Mo
   moduleServiceStatus?: number;
   /**
    * @remarks
-   * The description of the associated permissions for the module.
+   * The description of the associate permissions for the module.
    * 
    * @example
    * Read permission of the cloud server or virtual machine
@@ -93,10 +93,10 @@ export class AddCloudVendorAccountAKResponseBodyDataAuthModules extends $dara.Mo
 export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The AK type. Valid values:
+   * The AccessKey type. Valid values:
    * 
-   * - **primary**: Primary account.
-   * - **sub**: Sub-account.
+   * - **primary**: primary account
+   * - **sub**: sub-account
    * 
    * @example
    * sub
@@ -104,7 +104,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   akType?: string;
   /**
    * @remarks
-   * The unique ID of the AK.
+   * The unique ID of the AccessKey.
    * 
    * @example
    * 2158
@@ -112,7 +112,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   authId?: number;
   /**
    * @remarks
-   * The list of modules associated with the AK.
+   * The list of modules associated with the AccessKey.
    */
   authModules?: AddCloudVendorAccountAKResponseBodyDataAuthModules[];
   /**
@@ -127,7 +127,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   ctdrCloudUserId?: string;
   /**
    * @remarks
-   * The AK exception information.
+   * The AccessKey exception message.
    * 
    * @example
    * The IAM user is forbidden in the currently selected region
@@ -135,7 +135,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The AK parameter ID.
+   * The AccessKey ID.
    * 
    * @example
    * AE6SLd****
@@ -143,11 +143,11 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   secretId?: string;
   /**
    * @remarks
-   * The usage status of the AK. Valid values:
-   * - **0**: In use.
-   * - **1**: Usage exception.
-   * - **2**: Validity verification in progress.
-   * - **3**: Validity verification timed out.
+   * The usage status of the AccessKey. Valid values:
+   * - **0**: in use
+   * - **1**: abnormal
+   * - **2**: validating
+   * - **3**: validation timed out
    * 
    * @example
    * 0
@@ -155,9 +155,9 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   serviceStatus?: number;
   /**
    * @remarks
-   * The AK status. Valid values:
-   * - **0**: Enabled.
-   * - **1**: Disabled.
+   * The AccessKey status. Valid values:
+   * - **0**: enabled
+   * - **1**: disabled
    * 
    * @example
    * 0
@@ -166,21 +166,21 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The cloud asset vendor. Valid values:
-   * - **Tencent**: Tencent Cloud.
-   * - **HUAWEICLOUD**: Huawei Cloud.
-   * - **Azure**: Azure.
-   * - **AWS**: AWS.
-   * - **VOLCENGINE**: Volcengine.
-   * - **google**: Google Cloud.
-   * - **CHAITIN**: Chaitin Tech.
-   * - **FORTINET**: Fortinet.
-   * - **THREATBOOK**: ThreatBook.
-   * - **KingsoftCloud**: Kingsoft Cloud.
-   * - **UCloud**: UCloud.
-   * - **BaiduCloud**: Baidu AI Cloud.
-   * - **WIZ**: Wiz.
-   * - **OracleCloud**: Oracle Cloud.
-   * - **StateCloud**: e-Surfing Cloud.
+   * - **Tencent**: Tencent Cloud
+   * - **HUAWEICLOUD**: Huawei Cloud
+   * - **Azure**: Azure
+   * - **AWS**: AWS
+   * - **VOLCENGINE**: Volcengine
+   * - **google**: Google Cloud
+   * - **CHAITIN**: Chaitin Tech
+   * - **FORTINET**: Fortinet
+   * - **THREATBOOK**: ThreatBook
+   * - **KingsoftCloud**: Kingsoft Cloud
+   * - **UCloud**: UCloud
+   * - **BaiduCloud**: Baidu AI Cloud
+   * - **WIZ**: Wiz
+   * - **OracleCloud**: Oracle Cloud
+   * - **StateCloud**: e-Surfing Cloud
    * 
    * @example
    * Tencent
@@ -188,8 +188,8 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
   vendor?: string;
   /**
    * @remarks
-   * The name of the AK account.
-   * >This parameter is used to identify the account information to which the third-party host assets belong.
+   * The name of the AccessKey account.
+   * >This parameter is used to identify the account to which the third-party host assets belong.
    * 
    * @example
    * test
@@ -240,7 +240,7 @@ export class AddCloudVendorAccountAKResponseBodyData extends $dara.Model {
 export class AddCloudVendorAccountAKResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The added AK information.
+   * The added AccessKey information.
    */
   data?: AddCloudVendorAccountAKResponseBodyData;
   /**

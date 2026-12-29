@@ -15,6 +15,15 @@ export class GetAssetDetailByUuidRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * > Call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
    * 
    * @example
@@ -24,7 +33,7 @@ export class GetAssetDetailByUuidRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the asset to query.
-   * > You can call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain the value of this parameter.
+   * > Call the [DescribeCloudCenterInstances](~~DescribeCloudCenterInstances~~) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 
@@ -35,6 +44,7 @@ export class GetAssetDetailByUuidRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       uuid: 'Uuid',
     };
@@ -43,6 +53,7 @@ export class GetAssetDetailByUuidRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       lang: 'string',
+      resourceDirectoryAccountId: 'number',
       sourceIp: 'string',
       uuid: 'string',
     };

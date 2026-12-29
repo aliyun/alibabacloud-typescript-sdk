@@ -6,8 +6,8 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSu
   /**
    * @remarks
    * Indicates whether the plug-in is enabled. Valid values:
-   * - **true**: enabled
-   * - **false**: disabled
+   * - **true**: Enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true
@@ -17,10 +17,10 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSu
    * @remarks
    * The authorization and binding information of the plug-in. Valid values:
    * 
-   * - **authorized**: authorized
-   * - **unauthorized**: unauthorized
-   * - **unbind**: unbound
-   * - **nonsupport**: not supported
+   * - **authorized**: Authorized.
+   * - **unauthorized**: Unauthorized.
+   * - **unbind**: Unbound.
+   * - **nonsupport**: Not supported.
    * 
    * @example
    * authorized
@@ -29,8 +29,8 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSu
   /**
    * @remarks
    * Indicates whether the configuration is global. Valid values:
-   * - **true**: yes
-   * - **false**: no
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -40,9 +40,9 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigListAegisSu
    * @remarks
    * The name of the plugin type. Valid values:
    * 
-   * - **alihips**: executes virus and trojan protection features
-   * - **alisecguard**: executes attack prevention features
-   * - **alinet**: protects servers against network-side attacks
+   * - **alihips**: Executes virus and trojan protection features.
+   * - **alisecguard**: Executes attack prevention features.
+   * - **alinet**: Defends against network-side attacks on the server.
    * 
    * @example
    * alisecguard
@@ -84,8 +84,8 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extend
   /**
    * @remarks
    * The runtime mode last reported by the plug-in. Valid values:
-   * - **1**: eBPF mode
-   * - **0**: kernel driver mode
+   * - **1**: eBPF mode.
+   * - **0**: Kernel driver mode.
    * 
    * If this field is not returned, the runtime mode has not been reported.
    * 
@@ -105,9 +105,9 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extend
    * @remarks
    * The name of the plugin type. Valid values:
    * 
-   * - **alihips**: executes virus and trojan protection features
-   * - **alisecguard**: executes attack prevention features
-   * - **alinet**: protects servers against network-side attacks
+   * - **alihips**: Executes virus and trojan protection features.
+   * - **alisecguard**: Executes attack prevention features.
+   * - **alinet**: Defends against network-side attacks on the server.
    * 
    * @example
    * alisecguard
@@ -116,8 +116,8 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extend
   /**
    * @remarks
    * Indicates whether the plug-in is installed. Valid values:
-   * - **true**: installed
-   * - **false**: not installed
+   * - **true**: Installed.
+   * - **false**: Not installed.
    * 
    * @example
    * true
@@ -126,8 +126,8 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extend
   /**
    * @remarks
    * Indicates whether the plug-in is online. Valid values:
-   * - **true**: online
-   * - **false**: offline
+   * - **true**: Online.
+   * - **false**: Offline.
    * 
    * @example
    * true
@@ -135,7 +135,7 @@ export class ListPluginForUuidResponseBodyAegisUuidTargetPluginConfigList extend
   pluginOnlineStatus?: boolean;
   /**
    * @remarks
-   * The version of the plug-in.
+   * The plug-in version.
    * 
    * @example
    * 00_10
@@ -193,7 +193,7 @@ export class ListPluginForUuidResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The detailed information of the error code.
+   * The detailed information about the error code.
    * 
    * @example
    * successful

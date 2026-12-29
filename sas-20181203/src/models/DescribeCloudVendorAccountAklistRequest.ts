@@ -40,6 +40,15 @@ export class DescribeCloudVendorAccountAKListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The status of the AK. Valid values:
    * 
    * - **0**: Enabled.
@@ -51,7 +60,7 @@ export class DescribeCloudVendorAccountAKListRequest extends $dara.Model {
   status?: number;
   /**
    * @remarks
-   * The username of the sub-account of the cloud provider to which the AK belongs.
+   * The username of the sub-account of the cloud vendor to which the AK belongs.
    * 
    * @example
    * AlibabaCloud_***
@@ -59,9 +68,9 @@ export class DescribeCloudVendorAccountAKListRequest extends $dara.Model {
   subAccountName?: string;
   /**
    * @remarks
-   * The cloud asset provider. Valid values:
+   * The cloud asset vendor. Valid values:
    * - **Tencent**: Tencent Cloud.
-   * - **HUAWEICLOUD**: HUAWEI CLOUD.
+   * - **HUAWEICLOUD**: Huawei Cloud.
    * - **Azure**: Azure.
    * - **AWS**: AWS.
    * - **VOLCENGINE**: Volcengine.
@@ -74,7 +83,7 @@ export class DescribeCloudVendorAccountAKListRequest extends $dara.Model {
    * - **BaiduCloud**: Baidu AI Cloud.
    * - **WIZ**: Wiz.
    * - **OracleCloud**: Oracle Cloud.
-   * - **StateCloud**: CTYun.
+   * - **StateCloud**: e-Surfing Cloud.
    * 
    * @example
    * VOLCENGINE
@@ -94,6 +103,7 @@ export class DescribeCloudVendorAccountAKListRequest extends $dara.Model {
       currentPage: 'CurrentPage',
       lang: 'Lang',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       status: 'Status',
       subAccountName: 'SubAccountName',
       vendor: 'Vendor',
@@ -107,6 +117,7 @@ export class DescribeCloudVendorAccountAKListRequest extends $dara.Model {
       currentPage: 'number',
       lang: 'string',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       status: 'number',
       subAccountName: 'string',
       vendor: 'string',

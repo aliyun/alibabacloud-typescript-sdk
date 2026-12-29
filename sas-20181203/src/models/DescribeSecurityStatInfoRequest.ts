@@ -15,8 +15,8 @@ export class DescribeSecurityStatInfoRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The ID of the member accounts (Alibaba Cloud account) in the resource folder.
-   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
    * 
    * @example
    * 127608589417****
@@ -24,7 +24,7 @@ export class DescribeSecurityStatInfoRequest extends $dara.Model {
   resourceDirectoryAccountId?: string;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The source IP address.
    * 
    * @example
    * 1.2.XX.XX

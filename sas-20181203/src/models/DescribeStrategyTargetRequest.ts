@@ -15,6 +15,15 @@ export class DescribeStrategyTargetRequest extends $dara.Model {
   config?: string;
   /**
    * @remarks
+   * The ID of the member accounts in the resource folder, which is an Alibaba Cloud account.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: string;
+  /**
+   * @remarks
    * The source IP address.
    * 
    * @example
@@ -34,6 +43,7 @@ export class DescribeStrategyTargetRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       config: 'Config',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       type: 'Type',
     };
@@ -42,6 +52,7 @@ export class DescribeStrategyTargetRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       config: 'string',
+      resourceDirectoryAccountId: 'string',
       sourceIp: 'string',
       type: 'string',
     };

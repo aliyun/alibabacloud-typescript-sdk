@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeStrategyRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the strategies to query. Valid values:
+   * The type of the policies to query. Valid values:
    * 
-   * - **common**: standard strategy
-   * - **custom**: custom strategy
+   * - **common**: standard policy
+   * - **custom**: custom policy
    * 
    * @example
    * custom
@@ -27,7 +27,16 @@ export class DescribeStrategyRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The source IP address of the request.
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: string;
+  /**
+   * @remarks
+   * The source IP address.
    * 
    * @example
    * 1.2.X.X
@@ -35,7 +44,7 @@ export class DescribeStrategyRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The IDs of the strategies to query. Separate multiple IDs with commas (,).
+   * The IDs of the policies to query. Separate multiple IDs with commas (,).
    * 
    * @example
    * 8164248
@@ -45,6 +54,7 @@ export class DescribeStrategyRequest extends $dara.Model {
     return {
       customType: 'CustomType',
       lang: 'Lang',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       sourceIp: 'SourceIp',
       strategyIds: 'StrategyIds',
     };
@@ -54,6 +64,7 @@ export class DescribeStrategyRequest extends $dara.Model {
     return {
       customType: 'string',
       lang: 'string',
+      resourceDirectoryAccountId: 'string',
       sourceIp: 'string',
       strategyIds: 'string',
     };

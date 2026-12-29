@@ -14,15 +14,18 @@ export class ModifyConcernNecessityRequest extends $dara.Model {
    * asap,nntf
    */
   concernNecessity?: string;
+  resourceDirectoryAccountId?: string;
   static names(): { [key: string]: string } {
     return {
       concernNecessity: 'ConcernNecessity',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       concernNecessity: 'string',
+      resourceDirectoryAccountId: 'string',
     };
   }
 

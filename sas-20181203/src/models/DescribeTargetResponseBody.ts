@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeTargetResponseBodyTargets extends $dara.Model {
   /**
    * @remarks
-   * The flag. This field can be empty.
+   * The flag, which can be empty.
    * 
    * @example
    * del
@@ -13,7 +13,7 @@ export class DescribeTargetResponseBodyTargets extends $dara.Model {
   flag?: string;
   /**
    * @remarks
-   * The target, which is the UUID of the server or the ID of the server group.
+   * The target, which is the server UUID or server group ID.
    * 
    * @example
    * 5c5f0169-3527-40a2-b5ff-0bc1db8f****
@@ -23,8 +23,8 @@ export class DescribeTargetResponseBodyTargets extends $dara.Model {
    * @remarks
    * The target type. Valid values:
    * 
-   * - **uuid**: add a single asset
-   * - **groupId**: add a server group
+   * - **uuid**: single asset
+   * - **groupId**: server group
    * 
    * @example
    * uuid
@@ -66,12 +66,12 @@ export class DescribeTargetResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The machine settings corresponding to the vulnerability type.
+   * The machine settings for the vulnerability type.
    */
   targets?: DescribeTargetResponseBodyTargets[];
   /**
    * @remarks
-   * The total number of queried machine configurations.
+   * The total number of machine configurations returned.
    * 
    * @example
    * 10

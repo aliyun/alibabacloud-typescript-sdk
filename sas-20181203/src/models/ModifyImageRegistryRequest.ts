@@ -13,7 +13,7 @@ export class ModifyImageRegistryRequest extends $dara.Model {
   domainName?: string;
   /**
    * @remarks
-   * The ID of the image registry. You can call the [PageImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation to obtain the ID.
+   * The ID of the image registry. You can obtain the image registry ID by calling the [PageImageRegistry](https://help.aliyun.com/document_detail/471986.html) operation.
    * 
    * @example
    * 390103286
@@ -45,6 +45,15 @@ export class ModifyImageRegistryRequest extends $dara.Model {
   registryHostIp?: string;
   /**
    * @remarks
+   * The ID of the member account in the resource folder (Alibaba Cloud account).
+   * > You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
    * The number of images scanned per hour.
    * 
    * @example
@@ -66,6 +75,7 @@ export class ModifyImageRegistryRequest extends $dara.Model {
       password: 'Password',
       port: 'Port',
       registryHostIp: 'RegistryHostIp',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       transPerHour: 'TransPerHour',
       userName: 'UserName',
     };
@@ -78,6 +88,7 @@ export class ModifyImageRegistryRequest extends $dara.Model {
       password: 'string',
       port: 'number',
       registryHostIp: 'string',
+      resourceDirectoryAccountId: 'number',
       transPerHour: 'number',
       userName: 'string',
     };

@@ -6,7 +6,7 @@ export class DescribeCycleTaskListRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the configuration.
-   * > You can obtain this parameter by calling the [CreateCycleTask](~~CreateCycleTask~~) operation.
+   * > You can call the [CreateCycleTask](~~CreateCycleTask~~) operation to obtain this parameter.
    * 
    * @example
    * f93b6ee24cfd0aad44b897ad5051****
@@ -14,7 +14,7 @@ export class DescribeCycleTaskListRequest extends $dara.Model {
   configId?: string;
   /**
    * @remarks
-   * The page number of the current page for a paging query.
+   * The page number of the current page in a paging query.
    * 
    * @example
    * 1
@@ -22,7 +22,7 @@ export class DescribeCycleTaskListRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The maximum number of entries to return on each page for a paging query. Default value: 20.
+   * The maximum number of entries to return on each page in a paging query. Default value: 20.
    * 
    * @example
    * 20
@@ -30,9 +30,18 @@ export class DescribeCycleTaskListRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The task name. Valid values:
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The node name. Valid values:
    * - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
-   * - **IMAGE_SCAN**: image scan.
+   * - **IMAGE_SCAN**: image scanning.
    * - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
    * 
    * @example
@@ -41,9 +50,9 @@ export class DescribeCycleTaskListRequest extends $dara.Model {
   taskName?: string;
   /**
    * @remarks
-   * The task type. Valid values:
+   * The node type. Valid values:
    * - **VIRUS_VUL_SCHEDULE_SCAN**: virus scanning.
-   * - **IMAGE_SCAN**: image scan.
+   * - **IMAGE_SCAN**: image scanning.
    * - **EMG_VUL_SCHEDULE_SCAN**: emergency vulnerability scanning.
    * 
    * @example
@@ -55,6 +64,7 @@ export class DescribeCycleTaskListRequest extends $dara.Model {
       configId: 'ConfigId',
       currentPage: 'CurrentPage',
       pageSize: 'PageSize',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       taskName: 'TaskName',
       taskType: 'TaskType',
     };
@@ -65,6 +75,7 @@ export class DescribeCycleTaskListRequest extends $dara.Model {
       configId: 'string',
       currentPage: 'number',
       pageSize: 'number',
+      resourceDirectoryAccountId: 'number',
       taskName: 'string',
       taskType: 'string',
     };

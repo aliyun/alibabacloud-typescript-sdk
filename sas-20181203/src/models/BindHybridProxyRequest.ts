@@ -15,7 +15,16 @@ export class BindHybridProxyRequest extends $dara.Model {
   clusterName?: string;
   /**
    * @remarks
-   * The UUIDs of the servers connected to the proxy.
+   * The ID of the member accounts in the resource folder. The member accounts are Alibaba Cloud accounts.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to query the value of this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
+  resourceDirectoryAccountId?: number;
+  /**
+   * @remarks
+   * The UUIDs of the machines to connect to the proxy.
    * 
    * This parameter is required.
    */
@@ -23,6 +32,7 @@ export class BindHybridProxyRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       clusterName: 'ClusterName',
+      resourceDirectoryAccountId: 'ResourceDirectoryAccountId',
       yundunUuids: 'YundunUuids',
     };
   }
@@ -30,6 +40,7 @@ export class BindHybridProxyRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       clusterName: 'string',
+      resourceDirectoryAccountId: 'number',
       yundunUuids: { 'type': 'array', 'itemType': 'string' },
     };
   }

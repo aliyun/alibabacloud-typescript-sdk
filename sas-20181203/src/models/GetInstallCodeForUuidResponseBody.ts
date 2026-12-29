@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetInstallCodeForUuidResponseBodyInstallCode extends $dara.Model {
   /**
    * @remarks
-   * The verification code used to manually install the Security Center client.
+   * The verification code for manually installing the Security Center client.
    * 
    * @example
    * AK1W**
@@ -14,7 +14,7 @@ export class GetInstallCodeForUuidResponseBodyInstallCode extends $dara.Model {
   /**
    * @remarks
    * The expiration date of the installation verification code. The value is a 13-digit timestamp.
-   * > The installation verification code can be used only within its validity period. An expired installation verification code cannot be used.
+   * > The installation verification code can only be used within its validity period. Expired verification codes cannot be used.
    * 
    * @example
    * 1723860871689
@@ -90,7 +90,7 @@ export class GetInstallCodeForUuidResponseBodyInstallCode extends $dara.Model {
 export class GetInstallCodeForUuidResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The status code returned by the API.
+   * The status code of the operation.
    * 
    * @example
    * 200
@@ -128,8 +128,8 @@ export class GetInstallCodeForUuidResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status of the query result. Valid values:
-   * - **true**: The query is successful.
-   * - **false**: The query fails.
+   * - **true**: Success
+   * - **false**: Failure
    * 
    * @example
    * true
