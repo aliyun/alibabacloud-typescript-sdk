@@ -4562,7 +4562,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
+   * Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
    * 
    * @param request - ListAgenticGlobalSqlExecutionHistoriesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -4597,6 +4597,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.page)) {
       query["Page"] = request.page;
+    }
+
+    if (!$dara.isNull(request.protectedObjectInvolved)) {
+      query["ProtectedObjectInvolved"] = request.protectedObjectInvolved;
     }
 
     if (!$dara.isNull(request.scenario)) {
@@ -4637,7 +4641,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SQL execution history within the current tenant, sorted in descending order by execution start time. Only AGENT_QUERY and WORKFLOW_QUERY scenarios are included.
+   * Queries the SQL execution history within the current tenant and returns the results in descending order of execution start time. Only AGENT_QUERY and WORKFLOW_QUERY are included.
    * 
    * @param request - ListAgenticGlobalSqlExecutionHistoriesRequest
    * @returns ListAgenticGlobalSqlExecutionHistoriesResponse
@@ -4751,6 +4755,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.page)) {
       query["Page"] = request.page;
+    }
+
+    if (!$dara.isNull(request.protectedObjectInvolved)) {
+      query["ProtectedObjectInvolved"] = request.protectedObjectInvolved;
     }
 
     if (!$dara.isNull(request.scenario)) {

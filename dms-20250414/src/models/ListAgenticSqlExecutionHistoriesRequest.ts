@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgenticSqlExecutionHistoriesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own executions and those of their agents, while an agent queries only its own executions. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.
+   * The ID of the executor. User IDs start with usr_, and agent IDs start with agt_. If you do not specify this parameter, a user queries their own history and the history of their agents, while an agent queries only its own history. If you specify this parameter, exact matching is applied, and the value must be the ID of the current user or an agent owned by the current user.
    * 
    * @example
    * usr_10001
@@ -45,7 +45,7 @@ export class ListAgenticSqlExecutionHistoriesRequest extends $dara.Model {
   databaseUuid?: string;
   /**
    * @remarks
-   * The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default value is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
+   * The end time of the query. Format: yyyy-MM-dd HH:mm:ss. If you do not specify this parameter, the default end time is the current time. If the format cannot be parsed or the end time is earlier than the start time, the request fails.
    * 
    * @example
    * 2026-06-01 00:00:00
@@ -61,7 +61,18 @@ export class ListAgenticSqlExecutionHistoriesRequest extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The execution scenario for exact matching. Valid values: AGENT_QUERY, which indicates that an agent directly executes the SQL statement, and WORKFLOW_QUERY, which indicates that the SQL statement is asynchronously executed through a workflow. If you do not specify this parameter, both scenarios are queried.
+   * Specifies whether to return only the execution history that involves protected objects. Valid values:
+   * - true: Returns only records that involve sensitive data.
+   * - false: Returns only records that explicitly do not involve sensitive data.
+   * If you do not specify this parameter, no filtering is applied. Standard row-level authorization is not considered as involving sensitive data.
+   */
+  protectedObjectInvolved?: boolean;
+  /**
+   * @remarks
+   * The execution scenario for exact matching. Valid values:
+   * - AGENT_QUERY: The agent directly executes the SQL statement.
+   * - WORKFLOW_QUERY: The SQL statement is asynchronously executed through a workflow.
+   * If you do not specify this parameter, both scenarios are queried.
    * 
    * @example
    * AGENT_QUERY
@@ -77,7 +88,7 @@ export class ListAgenticSqlExecutionHistoriesRequest extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The keyword for fuzzy matching based on the original SQL statement.
+   * The keyword for fuzzy matching against the original SQL statement.
    * 
    * @example
    * SELECT
@@ -108,6 +119,7 @@ export class ListAgenticSqlExecutionHistoriesRequest extends $dara.Model {
       databaseUuid: 'DatabaseUuid',
       endTime: 'EndTime',
       page: 'Page',
+      protectedObjectInvolved: 'ProtectedObjectInvolved',
       scenario: 'Scenario',
       size: 'Size',
       sqlKeyword: 'SqlKeyword',
@@ -125,6 +137,7 @@ export class ListAgenticSqlExecutionHistoriesRequest extends $dara.Model {
       databaseUuid: 'string',
       endTime: 'string',
       page: 'number',
+      protectedObjectInvolved: 'boolean',
       scenario: 'string',
       size: 'number',
       sqlKeyword: 'string',

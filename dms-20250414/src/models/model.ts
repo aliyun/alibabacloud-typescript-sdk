@@ -99,8 +99,14 @@ export { GetWorkspaceCodePublishSettingResponseBodyDataRepos } from './GetWorksp
 export { GetWorkspaceCodePublishSettingResponseBodyData } from './GetWorkspaceCodePublishSettingResponseBody';
 export { GetWorkspaceQuotaResponseBodyData } from './GetWorkspaceQuotaResponseBody';
 export { ListAgenticDataSourcesResponseBodyData } from './ListAgenticDataSourcesResponseBody';
+export { ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns } from './ListAgenticGlobalSqlExecutionHistoriesResponseBody';
+export { ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows } from './ListAgenticGlobalSqlExecutionHistoriesResponseBody';
+export { ListAgenticGlobalSqlExecutionHistoriesResponseBodyDataProtectedObjects } from './ListAgenticGlobalSqlExecutionHistoriesResponseBody';
 export { ListAgenticGlobalSqlExecutionHistoriesResponseBodyData } from './ListAgenticGlobalSqlExecutionHistoriesResponseBody';
 export { ListAgenticSecurityPoliciesResponseBodyData } from './ListAgenticSecurityPoliciesResponseBody';
+export { ListAgenticSqlExecutionHistoriesResponseBodyDataProtectedObjectsColumns } from './ListAgenticSqlExecutionHistoriesResponseBody';
+export { ListAgenticSqlExecutionHistoriesResponseBodyDataProtectedObjectsRows } from './ListAgenticSqlExecutionHistoriesResponseBody';
+export { ListAgenticSqlExecutionHistoriesResponseBodyDataProtectedObjects } from './ListAgenticSqlExecutionHistoriesResponseBody';
 export { ListAgenticSqlExecutionHistoriesResponseBodyData } from './ListAgenticSqlExecutionHistoriesResponseBody';
 export { ListAirflowsResponseBodyRootList } from './ListAirflowsResponseBody';
 export { ListAirflowsResponseBodyRoot } from './ListAirflowsResponseBody';
