@@ -221,7 +221,7 @@ export class GetQuotaUtilizationOverviewResponseBody extends $dara.Model {
   errorMsg?: string;
   /**
    * @remarks
-   * The data generation time or statistical date. For general quotas, the time is in UTC and formatted as yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\". For API rate limits, the format is yyyy-MM-dd.
+   * The data generation time or statistical date. For general quotas, the time is in UTC and formatted as yyyy-MM-dd\"T\"HH:mm:ss\"Z\". For API rate limits, the format is yyyy-MM-dd.
    * 
    * @example
    * 2026-10-21T07:30:10Z

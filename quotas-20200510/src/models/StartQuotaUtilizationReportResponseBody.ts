@@ -29,7 +29,7 @@ export class StartQuotaUtilizationReportResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The UTC time when the next refresh can be initiated, in the yyyy-MM-dd\\"T\\"HH:mm:ss\\"Z\\" format, such as 2026-10-26T08:00:00Z. This parameter is returned when a task is not submitted due to refresh limits. This parameter is empty when a task is successfully submitted.
+   * The UTC time when the next refresh can be initiated, in the yyyy-MM-dd\"T\"HH:mm:ss\"Z\" format, such as 2026-10-26T08:00:00Z. This parameter is returned when a task is not submitted due to refresh limits. This parameter is empty when a task is successfully submitted.
    * 
    * @example
    * 2026-10-26T08:00:00Z

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class WithdrawQuotaApplicationRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the quota application.
+   * The ID of the quota increase application.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class WithdrawQuotaApplicationRequest extends $dara.Model {
   applicationId?: string;
   /**
    * @remarks
-   * The reason for withdrawing the quota increase request.
+   * The reason for withdrawing the quota increase application.
    * 
    * @example
    * DesireValue is wrong

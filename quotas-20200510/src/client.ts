@@ -714,6 +714,48 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * 获取配额申请流程信息
+   * 
+   * @param request - GetQuotaApplicationProgressInfoRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetQuotaApplicationProgressInfoResponse
+   */
+  async getQuotaApplicationProgressInfoWithOptions(request: $_model.GetQuotaApplicationProgressInfoRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetQuotaApplicationProgressInfoResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.applicationId)) {
+      body["ApplicationId"] = request.applicationId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetQuotaApplicationProgressInfo",
+      version: "2020-05-10",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetQuotaApplicationProgressInfoResponse>(await this.callApi(params, req, runtime), new $_model.GetQuotaApplicationProgressInfoResponse({}));
+  }
+
+  /**
+   * 获取配额申请流程信息
+   * 
+   * @param request - GetQuotaApplicationProgressInfoRequest
+   * @returns GetQuotaApplicationProgressInfoResponse
+   */
+  async getQuotaApplicationProgressInfo(request: $_model.GetQuotaApplicationProgressInfoRequest): Promise<$_model.GetQuotaApplicationProgressInfoResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getQuotaApplicationProgressInfoWithOptions(request, runtime);
+  }
+
+  /**
    * Queries the status of the quota template.
    * 
    * @remarks
@@ -1857,7 +1899,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Withdraws a quota application.
+   * Withdraws a quota increase application.
    * 
    * @param request - WithdrawQuotaApplicationRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1892,7 +1934,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Withdraws a quota application.
+   * Withdraws a quota increase application.
    * 
    * @param request - WithdrawQuotaApplicationRequest
    * @returns WithdrawQuotaApplicationResponse

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class WithdrawQuotaApplicationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the quota application.
+   * The ID of the quota increase application.
    * 
    * @example
    * d314d6ae-867d-484c-9009-3d421a80****
@@ -21,9 +21,9 @@ export class WithdrawQuotaApplicationResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Specifies whether the call is successful. Valid values:
+   * Indicates whether the call is successful. Valid values:
    * - true: The call is successful.
-   * - false: The call fails.
+   * - false: The call failed.
    * 
    * @example
    * true
