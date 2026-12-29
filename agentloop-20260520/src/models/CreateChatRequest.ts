@@ -61,7 +61,7 @@ export class CreateChatRequestMessages extends $dara.Model {
   messageId?: string;
   /**
    * @remarks
-   * The role of the sender. Set this parameter to user when sending a user message.
+   * The role of the sender. Set this parameter to user when sending user messages.
    * 
    * @example
    * user
@@ -111,7 +111,7 @@ export class CreateChatRequestMessages extends $dara.Model {
 export class CreateChatRequest extends $dara.Model {
   /**
    * @remarks
-   * The action type. Set to create to send a new message (default), reconnect to reconnect to a running conversation, stop to stop generation, or interact to submit interaction results and continue execution.
+   * The operation type. create sends a new message (default), reconnect reconnects to a running conversation, stop stops generation, and interact submits interaction results and continues execution.
    * 
    * @example
    * create
@@ -119,7 +119,7 @@ export class CreateChatRequest extends $dara.Model {
   action?: string;
   /**
    * @remarks
-   * **[Deprecated]** Use name.
+   * **[Deprecated]** Use name instead.
    * 
    * @example
    * agentloop_bot
@@ -127,7 +127,7 @@ export class CreateChatRequest extends $dara.Model {
   digitalEmployeeName?: string;
   /**
    * @remarks
-   * The messages to be sent in this request. When the action is create, you must pass at least one user text message. For other actions, you do not need to send messages repeatedly.
+   * The messages to be sent in this request. At least one user text message must be provided when the action is create. You do not need to resend messages for other operations.
    * 
    * @example
    * [{"role":"user","contents":[{"type":"text","value":"List the datasets in the current workspace"}]}]
@@ -135,7 +135,7 @@ export class CreateChatRequest extends $dara.Model {
   messages?: CreateChatRequestMessages[];
   /**
    * @remarks
-   * The business name of the Loopie assistant. Currently, set this parameter to agentloop_bot, which must be the same as the name used when creating the conversation.
+   * The business name of the Loopie assistant. Currently, this parameter is fixed to agentloop_bot and must be the same as the name used when creating the session.
    * 
    * @example
    * agentloop_bot
@@ -143,7 +143,7 @@ export class CreateChatRequest extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The conversation ID. Required when using a global assistant.
+   * The session ID. Required when using the global assistant.
    * 
    * @example
    * thread-abc123
@@ -151,7 +151,7 @@ export class CreateChatRequest extends $dara.Model {
   threadId?: string;
   /**
    * @remarks
-   * The conversation variables. This parameter can be omitted for regular conversations. The server automatically uses the workspace and region bound to the conversation. If you specify agentspace or region, they must match the conversation. Otherwise, a 403 error is returned. When the action is interact, pass the interaction results serialized as a JSON string through userInteractive.
+   * The conversation variables. This parameter can be omitted for regular conversations. The server automatically uses the workspace and region bound to the session. If you specify agentspace or region, the values must match those of the session. Otherwise, a 403 error is returned. When the action is interact, pass the interaction result serialized as a JSON string by using userInteractive.
    * 
    * @example
    * {"agentspace":"demo-space","region":"cn-beijing"}

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListLoopieArtifactsResponseBodyArtifacts extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the item is a folder. A value of true indicates a folder, and a value of false indicates a file.
+   * Indicates whether the item is a directory. A value of true indicates a directory, and a value of false indicates a file.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class ListLoopieArtifactsResponseBodyArtifacts extends $dara.Model {
   isDirectory?: boolean;
   /**
    * @remarks
-   * The last modified time of the file. An empty string may be returned for a folder.
+   * The last modified time of the file. An empty string may be returned for a directory.
    * 
    * @example
    * 2026-12-01T08:05:00Z
@@ -21,7 +21,7 @@ export class ListLoopieArtifactsResponseBodyArtifacts extends $dara.Model {
   lastModified?: string;
   /**
    * @remarks
-   * The relative path of the file or folder. When downloading a file, pass the file path as artifactPath.
+   * The relative path of the file or directory. When downloading a file, pass the file path as the artifactPath parameter.
    * 
    * @example
    * threads/thread-abc123/report.md
@@ -65,7 +65,7 @@ export class ListLoopieArtifactsResponseBodyArtifacts extends $dara.Model {
 export class ListLoopieArtifactsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of files and subdirectories in the current folder.
+   * The list of files and subdirectories in the current directory.
    * 
    * @example
    * [{"path":"threads/thread-abc123/report.md","size":2048,"lastModified":"2026-12-01T08:05:00Z","isDirectory":false}]
@@ -73,7 +73,7 @@ export class ListLoopieArtifactsResponseBody extends $dara.Model {
   artifacts?: ListLoopieArtifactsResponseBodyArtifacts[];
   /**
    * @remarks
-   * The maximum number of files and folders to return per page.
+   * The maximum number of files and directories to return per page.
    * 
    * @example
    * 20
@@ -81,7 +81,7 @@ export class ListLoopieArtifactsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next page. If this parameter is not returned or is empty, the last page is reached.
+   * The pagination token for the next page. If this parameter is not returned or is empty, it indicates that the last page is reached.
    * 
    * @example
    * token-example-002

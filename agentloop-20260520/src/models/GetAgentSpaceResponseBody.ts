@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentSpaceResponseBodyMseNamespace extends $dara.Model {
   /**
    * @remarks
-   * The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that you select and attach an existing namespace when creating the AgentSpace.
+   * The attach type of the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.
    * 
    * @example
    * AutoCreated
@@ -158,6 +158,14 @@ export class GetAgentSpaceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
+   * The ID of the resource group.
+   * 
+   * @example
+   * rg-acfmzmhzoaad5oq
+   */
+  resourceGroupId?: string;
+  /**
+   * @remarks
    * The name of the Simple Log Service project.
    * 
    * @example
@@ -192,6 +200,7 @@ export class GetAgentSpaceResponseBody extends $dara.Model {
       mseNamespace: 'mseNamespace',
       regionId: 'regionId',
       requestId: 'requestId',
+      resourceGroupId: 'resourceGroupId',
       slsProject: 'slsProject',
       tags: 'tags',
       updateTime: 'updateTime',
@@ -208,6 +217,7 @@ export class GetAgentSpaceResponseBody extends $dara.Model {
       mseNamespace: GetAgentSpaceResponseBodyMseNamespace,
       regionId: 'string',
       requestId: 'string',
+      resourceGroupId: 'string',
       slsProject: 'string',
       tags: { 'type': 'array', 'itemType': GetAgentSpaceResponseBodyTags },
       updateTime: 'string',

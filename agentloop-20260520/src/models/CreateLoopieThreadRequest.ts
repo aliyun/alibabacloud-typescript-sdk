@@ -53,7 +53,7 @@ export class CreateLoopieThreadRequest extends $dara.Model {
   agentspace?: string;
   /**
    * @remarks
-   * The attributes of the session. For a global assistant session, you must set agentspace to the name of the AgentSpace, entry_type to global_assistant, and business_region to the ID of the region where your business is located.
+   * The session attributes. For a global assistant session, you must set agentspace to the name of the AgentSpace, entry_type to global_assistant, and business_region to the ID of the region where your business is located.
    * 
    * @example
    * {"agentspace":"demo-space","entry_type":"global_assistant","business_region":"cn-beijing"}

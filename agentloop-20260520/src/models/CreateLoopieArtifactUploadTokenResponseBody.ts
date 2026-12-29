@@ -29,7 +29,7 @@ export class CreateLoopieArtifactUploadTokenResponseBody extends $dara.Model {
   dir?: string;
   /**
    * @remarks
-   * The expiration time of the upload credential. The value is a UNIX timestamp in seconds.
+   * The expiration time of the upload credential, which is a UNIX timestamp in seconds.
    * 
    * @example
    * 1796115900

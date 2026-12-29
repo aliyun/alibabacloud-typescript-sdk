@@ -13,7 +13,7 @@ export class CreateLoopieThreadResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The ID of the new session. Pass this value when you call CreateChat to send messages.
+   * The ID of the new session. Pass this value when you call CreateChat to send a message.
    * 
    * @example
    * thread-abc123

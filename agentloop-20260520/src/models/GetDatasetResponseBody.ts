@@ -5,51 +5,81 @@ import { IndexKey } from "./IndexKey";
 
 export class GetDatasetResponseBodyAttribution extends $dara.Model {
   /**
+   * @remarks
+   * The author or publisher of the dataset.
+   * 
    * @example
    * Datacurve AI
    */
   author?: string;
   /**
+   * @remarks
+   * The ID of the source entry in the data marketplace.
+   * 
    * @example
    * deepswe
    */
   catalogId?: string;
   /**
+   * @remarks
+   * The SPDX identifier of the open-source license.
+   * 
    * @example
    * Apache-2.0
    */
   license?: string;
   /**
+   * @remarks
+   * The full text of the open-source license.
+   * 
    * @example
    * Apache License, Version 2.0
    */
   licenseText?: string;
   /**
+   * @remarks
+   * The name of the source dataset.
+   * 
    * @example
    * DeepSWE
    */
   name?: string;
   /**
+   * @remarks
+   * The content of the open-source attribution notice.
+   * 
    * @example
    * DeepSWE by Datacurve AI, licensed under Apache-2.0
    */
   notice?: string;
   /**
+   * @remarks
+   * The version identifier of the source dataset.
+   * 
    * @example
    * 2026-12-21
    */
   releaseId?: string;
   /**
+   * @remarks
+   * The SHA-256 checksum of the source data package.
+   * 
    * @example
    * 0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
    */
   sha256?: string;
   /**
+   * @remarks
+   * The URL of the upstream open-source repository.
+   * 
    * @example
    * https://github.com/datacurve-ai/deep-swe
    */
   sourceUrl?: string;
   /**
+   * @remarks
+   * The variant identifier of the source dataset.
+   * 
    * @example
    * sample-20
    */
@@ -104,12 +134,12 @@ export class GetDatasetResponseBody extends $dara.Model {
   agentSpace?: string;
   /**
    * @remarks
-   * 复制自数据广场时的开源许可证与来源归属快照信息。
+   * The snapshot information of the open-source license and source attribution when copied from the data marketplace.
    */
   attribution?: GetDatasetResponseBodyAttribution;
   /**
    * @remarks
-   * The time when the resource was created in RFC 3339 format.
+   * The time when the resource was created, in RFC 3339 format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 
@@ -161,7 +191,7 @@ export class GetDatasetResponseBody extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * D17DE39E-6C62-50E3-9EB7-FDE41BB0D43D
@@ -197,7 +227,7 @@ export class GetDatasetResponseBody extends $dara.Model {
   ttlDays?: number;
   /**
    * @remarks
-   * The time when the resource was last updated in RFC 3339 format.
+   * The time when the resource was last updated, in RFC 3339 format.
    * 
    * Use the UTC time format: yyyy-MM-ddTHH:mm:ssZ
    * 

@@ -45,7 +45,7 @@ export class ListLoopieThreadsResponseBodyThreadsVariables extends $dara.Model {
 export class ListLoopieThreadsResponseBodyThreads extends $dara.Model {
   /**
    * @remarks
-   * The session attributes. For global assistant sessions, the entry_type is global_assistant. The agentspace and business_region attributes represent the business workspace and region, respectively.
+   * The session attributes. For global assistant sessions, the entry_type attribute is global_assistant. The agentspace and business_region attributes indicate the business workspace and region, respectively.
    * 
    * @example
    * {"agentspace":"demo-space","entry_type":"global_assistant","business_region":"cn-beijing"}
@@ -93,7 +93,7 @@ export class ListLoopieThreadsResponseBodyThreads extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The project and workspace information associated with the session.
+   * The information about the project and workspace associated with the session.
    * 
    * @example
    * {"project":"demo-project","workspace":"demo-workspace"}
@@ -101,7 +101,7 @@ export class ListLoopieThreadsResponseBodyThreads extends $dara.Model {
   variables?: ListLoopieThreadsResponseBodyThreadsVariables;
   /**
    * @remarks
-   * The session version number. The server generates this value when creating or updating a session. It may be a 19-digit integer. Read it as a 64-bit signed integer.
+   * The session version number. The server generates this value when creating or updating a session. The value may be a 19-digit integer. Read this value as a 64-bit signed integer.
    * 
    * @example
    * 1796112300000000000

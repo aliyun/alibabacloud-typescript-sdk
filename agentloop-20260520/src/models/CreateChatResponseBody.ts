@@ -21,7 +21,7 @@ export class CreateChatResponseBodyMessages extends $dara.Model {
   artifacts?: { [key: string]: any }[];
   /**
    * @remarks
-   * The current call ID.
+   * The ID of the current call.
    * 
    * @example
    * call-abc123
@@ -29,15 +29,15 @@ export class CreateChatResponseBodyMessages extends $dara.Model {
   callId?: string;
   /**
    * @remarks
-   * The list of message contents. Read the value field in segments where the type is text to obtain the text.
+   * The list of message contents. Read the value field in the fragment where type is text to obtain the text.
    * 
    * @example
-   * [{"type":"text","value":"There is a dataset in the current workspace."}]
+   * [{"type":"text","value":"There is one dataset in the current workspace."}]
    */
   contents?: { [key: string]: any }[];
   /**
    * @remarks
-   * The supplementary description of the message. This field may not be returned.
+   * The supplementary description of the message, which may not be returned.
    * 
    * @example
    * Query completed
@@ -53,7 +53,7 @@ export class CreateChatResponseBodyMessages extends $dara.Model {
   events?: { [key: string]: any }[];
   /**
    * @remarks
-   * The parent call ID.
+   * The ID of the parent call.
    * 
    * @example
    * call-parent-01
@@ -69,7 +69,7 @@ export class CreateChatResponseBodyMessages extends $dara.Model {
   role?: string;
   /**
    * @remarks
-   * The legacy message sequence number. This field may not be returned. Process messages in the order they arrive.
+   * The legacy message sequence number, which may not be returned. Process messages in the order they arrive.
    * 
    * @example
    * 1
@@ -77,7 +77,7 @@ export class CreateChatResponseBodyMessages extends $dara.Model {
   seq?: number;
   /**
    * @remarks
-   * The message timestamp as a string in nanoseconds.
+   * The message timestamp, represented as a string in nanoseconds.
    * 
    * @example
    * 1796112000000000000
@@ -93,7 +93,7 @@ export class CreateChatResponseBodyMessages extends $dara.Model {
   tools?: { [key: string]: any }[];
   /**
    * @remarks
-   * The message type. This field may not be returned. Determine the content type based on the type field in contents.
+   * The message type, which may not be returned. Determine the content type based on the type field in contents.
    * 
    * @example
    * message
@@ -170,15 +170,15 @@ export class CreateChatResponseBodyMessages extends $dara.Model {
 export class CreateChatResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The messages contained in the current event. The text may be partial, so you must continue to read subsequent events.
+   * The messages contained in the current event. It may contain only partial text, so you must continue to read subsequent events.
    * 
    * @example
-   * [{"role":"assistant","version":"v0.1.0","contents":[{"type":"text","value":"There is a dataset in the current workspace."}]}]
+   * [{"role":"assistant","version":"v0.1.0","contents":[{"type":"text","value":"There is one dataset in the current workspace."}]}]
    */
   messages?: CreateChatResponseBodyMessages[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the current request.
    * 
    * @example
    * 7B6B5D4C-3F28-4AE2-9BCF-98B4A7A3C211

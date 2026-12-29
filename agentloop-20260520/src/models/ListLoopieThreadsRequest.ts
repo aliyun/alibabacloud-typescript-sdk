@@ -29,7 +29,7 @@ export class ListLoopieThreadsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Omit this parameter in the first query. In subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.
+   * The pagination token. Omit this parameter in the first query. For subsequent queries, pass the nextToken value from the previous response and keep the filter conditions unchanged.
    * 
    * @example
    * token-example-001

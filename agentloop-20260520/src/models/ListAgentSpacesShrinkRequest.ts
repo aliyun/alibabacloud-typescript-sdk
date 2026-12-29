@@ -37,7 +37,15 @@ export class ListAgentSpacesShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * Filters only active AgentSpaces in the current region. Multiple conditions are combined with AND, and keys must be unique. Omitting the value matches the existence of the key, and an empty character string is an exact match for an empty value. An empty array is equivalent to not using label filtering and retains the original cross-region resources.
+   * The resource group ID.
+   * 
+   * @example
+   * rg-aek6mczl453i6ny
+   */
+  resourceGroupId?: string;
+  /**
+   * @remarks
+   * Filters only active AgentSpaces in the current region. Multiple conditions are combined with the AND operator, and keys cannot be repeated. If the value is omitted, the filter matches the existence of the key. An empty character string is an exact match for an empty value. An empty array is equivalent to not using tag filtering and retains the original cross-region resources.
    * 
    * @example
    * [{"key":"env","value":"test"}]
@@ -49,6 +57,7 @@ export class ListAgentSpacesShrinkRequest extends $dara.Model {
       maxResults: 'maxResults',
       nextToken: 'nextToken',
       regionId: 'regionId',
+      resourceGroupId: 'resourceGroupId',
       tagShrink: 'tag',
     };
   }
@@ -59,6 +68,7 @@ export class ListAgentSpacesShrinkRequest extends $dara.Model {
       maxResults: 'number',
       nextToken: 'string',
       regionId: 'string',
+      resourceGroupId: 'string',
       tagShrink: 'string',
     };
   }

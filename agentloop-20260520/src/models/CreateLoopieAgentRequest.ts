@@ -4,11 +4,17 @@ import * as $dara from '@darabonba/typescript';
 
 export class CreateLoopieAgentRequest extends $dara.Model {
   /**
+   * @remarks
+   * The description of the agent. The existing description is not updated when you repeatedly create the agent.
+   * 
    * @example
-   * AgentLoop 全局助手
+   * AgentLoop global assistant
    */
   description?: string;
   /**
+   * @remarks
+   * The business name of the Loopie assistant. This parameter is required. Set this parameter to agentloop_bot.
+   * 
    * @example
    * agentloop_bot
    */

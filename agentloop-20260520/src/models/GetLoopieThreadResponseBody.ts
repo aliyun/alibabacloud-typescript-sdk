@@ -45,7 +45,7 @@ export class GetLoopieThreadResponseBodyVariables extends $dara.Model {
 export class GetLoopieThreadResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The session attributes. For a global assistant session, the entry_type is global_assistant. The agentspace and business_region represent the business space and region, respectively.
+   * The thread attributes. For a global assistant thread, the entry_type is global_assistant. The agentspace and business_region fields represent the business workspace and region, respectively.
    * 
    * @example
    * {"agentspace":"demo-space","entry_type":"global_assistant","business_region":"cn-beijing"}
@@ -53,7 +53,7 @@ export class GetLoopieThreadResponseBody extends $dara.Model {
   attributes?: { [key: string]: string };
   /**
    * @remarks
-   * The time when the session was created.
+   * The time when the thread was created.
    * 
    * @example
    * 2026-12-01T08:00:00Z
@@ -69,7 +69,7 @@ export class GetLoopieThreadResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The session status, such as active or archived. The status of a completed session may be archived. This field can be empty if it is not set.
+   * The thread status, such as active or archived. The status of a thread with completed conversations may be archived. If the status is not set, this field may be empty.
    * 
    * @example
    * active
@@ -77,7 +77,7 @@ export class GetLoopieThreadResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The session ID.
+   * The thread ID.
    * 
    * @example
    * thread-abc123
@@ -85,7 +85,7 @@ export class GetLoopieThreadResponseBody extends $dara.Model {
   threadId?: string;
   /**
    * @remarks
-   * The session title.
+   * The thread title.
    * 
    * @example
    * Query dataset
@@ -93,7 +93,7 @@ export class GetLoopieThreadResponseBody extends $dara.Model {
   title?: string;
   /**
    * @remarks
-   * The time when the session was last updated.
+   * The time when the thread was last updated.
    * 
    * @example
    * 2026-12-01T08:05:00Z
@@ -101,7 +101,7 @@ export class GetLoopieThreadResponseBody extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
-   * The project and workspace information associated with the session.
+   * The project and workspace information associated with the thread.
    * 
    * @example
    * {"project":"demo-project","workspace":"demo-workspace"}
@@ -109,7 +109,7 @@ export class GetLoopieThreadResponseBody extends $dara.Model {
   variables?: GetLoopieThreadResponseBodyVariables;
   /**
    * @remarks
-   * The session version number. The server generates this value when a session is created or updated. It may be a 19-digit integer. Read this value as a 64-bit signed integer.
+   * The thread version number. The server generates this value when a thread is created or updated. The value may be a 19-digit integer. Read this value as a 64-bit signed integer.
    * 
    * @example
    * 1796112300000000000

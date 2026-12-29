@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentSpacesResponseBodyAgentSpacesMseNamespace extends $dara.Model {
   /**
    * @remarks
-   * The attach method for the MSE namespace. AutoCreated indicates automatic creation by AgentLoop. UserSelected indicates that an existing namespace is selected and attached when the AgentSpace is created.
+   * The binding method of the MSE namespace. AutoCreated indicates that the namespace is automatically created by AgentLoop. UserSelected indicates that an existing namespace is selected and bound during the creation of the AgentSpace.
    * 
    * @example
    * AutoCreated
@@ -142,6 +142,14 @@ export class ListAgentSpacesResponseBodyAgentSpaces extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
+   * The resource group ID.
+   * 
+   * @example
+   * rg-aek65sd6g6cmnhi
+   */
+  resourceGroupId?: string;
+  /**
+   * @remarks
    * The name of the Simple Log Service project.
    * 
    * @example
@@ -150,7 +158,7 @@ export class ListAgentSpacesResponseBodyAgentSpaces extends $dara.Model {
   slsProject?: string;
   /**
    * @remarks
-   * Returns only AgentSpace tags that are active in the current region and match the local instance. An empty array is returned when it is confirmed that no tags exist. This field is omitted for entries in other regions, inactive entries, or entries that do not match the local instance. Omission of this field does not indicate the absence of tags.
+   * Returns only the tags of AgentSpaces that are active in the current region and match the local instance. The value is an empty array if it is confirmed that no tags exist. This field is omitted for entries in other regions, inactive entries, or entries that do not match the local instance. The omission of this field does not indicate the absence of tags.
    * 
    * @example
    * [{"key":"env","value":"test"}]
@@ -174,6 +182,7 @@ export class ListAgentSpacesResponseBodyAgentSpaces extends $dara.Model {
       description: 'description',
       mseNamespace: 'mseNamespace',
       regionId: 'regionId',
+      resourceGroupId: 'resourceGroupId',
       slsProject: 'slsProject',
       tags: 'tags',
       updateTime: 'updateTime',
@@ -188,6 +197,7 @@ export class ListAgentSpacesResponseBodyAgentSpaces extends $dara.Model {
       description: 'string',
       mseNamespace: ListAgentSpacesResponseBodyAgentSpacesMseNamespace,
       regionId: 'string',
+      resourceGroupId: 'string',
       slsProject: 'string',
       tags: { 'type': 'array', 'itemType': ListAgentSpacesResponseBodyAgentSpacesTags },
       updateTime: 'string',
@@ -212,7 +222,7 @@ export class ListAgentSpacesResponseBodyAgentSpaces extends $dara.Model {
 export class ListAgentSpacesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The AgentSpaces information.
+   * The AgentSpace information.
    */
   agentSpaces?: ListAgentSpacesResponseBodyAgentSpaces[];
   /**
@@ -225,7 +235,7 @@ export class ListAgentSpacesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. This parameter is empty if no next page exists.
+   * The pagination token. This parameter is empty if there is no next page.
    * 
    * @example
    * b5754ef15c784abc8696d82790d2985c
