@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TicketPageQueryProductRequest extends $dara.Model {
   /**
    * @remarks
-   * The account number of the distributor.
+   * The distributor account.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class TicketPageQueryProductRequest extends $dara.Model {
   pageNo?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The page size.
    * 
    * @example
    * 10
@@ -31,7 +31,7 @@ export class TicketPageQueryProductRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the scenic spot.
+   * The scenic spot ID.
    * 
    * @example
    * 123456

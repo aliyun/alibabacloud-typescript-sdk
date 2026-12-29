@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRuleAllUnusedList extends $dara.Model {
   /**
    * @remarks
-   * The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
+   * The journey usage type to which the refund rule applies. Valid values: 0: fully unused; 1: partially used
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   type?: number;
   /**
    * @remarks
-   * The unit of time: day/hour.
+   * The time unit: day/hour
    * 
    * @example
    * hour
@@ -21,7 +21,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   timeUnit?: string;
   /**
    * @remarks
-   * The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+   * The start of the refund time range to which the refund rule applies. Unit: days or hours
    * 
    * @example
    * 36
@@ -29,7 +29,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleStartTime?: number;
   /**
    * @remarks
-   * The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+   * The end of the refund time range to which the refund rule applies. Unit: days or hours
    * 
    * @example
    * 12
@@ -37,7 +37,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleEndTime?: number;
   /**
    * @remarks
-   * Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
+   * Indicates whether the ticket can be refunded X to Y hours (days) before departure
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   canRefund?: boolean;
   /**
    * @remarks
-   * The refund handling fee within X-Y hours (days) before departure.
+   * The refund handling fee X to Y hours (days) before departure
    * 
    * @example
    * 200
@@ -53,7 +53,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   refundFee?: number;
   /**
    * @remarks
-   * Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
+   * Indicates whether the tax is fully refundable X to Y hours (days) before departure
    * 
    * @example
    * true
@@ -61,7 +61,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   canReturnAllTax?: boolean;
   /**
    * @remarks
-   * The partially refundable tax amount within X-Y hours (days) before departure.
+   * The partially refundable tax amount X to Y hours (days) before departure
    * 
    * @example
    * 100
@@ -105,7 +105,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
 export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRulePartUnusedList extends $dara.Model {
   /**
    * @remarks
-   * The trip usage type to which the refund rule applies. Valid values: 0: entire trip unused; 1: partially unused.
+   * The journey usage type to which the refund rule applies. Valid values: 0: fully unused; 1: partially used
    * 
    * @example
    * 0
@@ -113,7 +113,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   type?: number;
   /**
    * @remarks
-   * The unit of time: day/hour.
+   * The time unit: day/hour
    * 
    * @example
    * hour
@@ -121,7 +121,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   timeUnit?: string;
   /**
    * @remarks
-   * The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+   * The start of the refund time range to which the refund rule applies. Unit: days or hours
    * 
    * @example
    * 36
@@ -129,7 +129,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleStartTime?: number;
   /**
    * @remarks
-   * The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+   * The end of the refund time range to which the refund rule applies. Unit: days or hours
    * 
    * @example
    * 12
@@ -137,7 +137,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleEndTime?: number;
   /**
    * @remarks
-   * Indicates whether the ticket can be refunded within X-Y hours (days) before departure.
+   * Indicates whether the ticket can be refunded X to Y hours (days) before departure
    * 
    * @example
    * true
@@ -145,7 +145,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   canRefund?: boolean;
   /**
    * @remarks
-   * The refund handling fee within X-Y hours (days) before departure.
+   * The refund handling fee X to Y hours (days) before departure
    * 
    * @example
    * 200
@@ -153,7 +153,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   refundFee?: number;
   /**
    * @remarks
-   * Indicates whether the full tax amount can be refunded within X-Y hours (days) before departure.
+   * Indicates whether the tax is fully refundable X to Y hours (days) before departure
    * 
    * @example
    * true
@@ -161,7 +161,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   canReturnAllTax?: boolean;
   /**
    * @remarks
-   * The partially refundable tax amount within X-Y hours (days) before departure.
+   * The partially refundable tax amount X to Y hours (days) before departure
    * 
    * @example
    * 100
@@ -205,7 +205,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
 export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleInUnusedList extends $dara.Model {
   /**
    * @remarks
-   * The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
+   * The journey usage type to which the change rule applies. Valid values: 2: unused outbound trip; 3: unused return trip
    * 
    * @example
    * 2
@@ -213,7 +213,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   type?: number;
   /**
    * @remarks
-   * The unit of time: day/hour.
+   * The time unit: day/hour
    * 
    * @example
    * hour
@@ -221,7 +221,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   timeUnit?: string;
   /**
    * @remarks
-   * The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+   * The start of the refund time range to which the refund rule applies. Unit: days or hours
    * 
    * @example
    * 36
@@ -229,7 +229,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleStartTime?: number;
   /**
    * @remarks
-   * The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+   * The end of the refund time range to which the refund rule applies. Unit: days or hours
    * 
    * @example
    * 12
@@ -237,7 +237,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleEndTime?: number;
   /**
    * @remarks
-   * Indicates whether the ticket can be changed within X-Y hours (days) before departure.
+   * Indicates whether the ticket can be changed X to Y hours (days) before departure
    * 
    * @example
    * true
@@ -245,7 +245,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   canChange?: boolean;
   /**
    * @remarks
-   * The change fee within X-Y hours (days) before departure.
+   * The change fee X to Y hours (days) before departure
    * 
    * @example
    * 100
@@ -285,7 +285,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
 export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleOutUnusedList extends $dara.Model {
   /**
    * @remarks
-   * The trip usage type to which the change rule applies. Valid values: 2: outbound trip unused; 3: return trip unused.
+   * The journey usage type to which the change rule applies. Valid values: 2: unused outbound trip; 3: unused return trip
    * 
    * @example
    * 2
@@ -293,7 +293,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   type?: number;
   /**
    * @remarks
-   * The unit of time: day/hour.
+   * The time unit: day/hour
    * 
    * @example
    * hour
@@ -301,7 +301,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   timeUnit?: string;
   /**
    * @remarks
-   * The start time of the refund time range to which the refund rule applies. Unit: day/hour.
+   * The start of the refund time range to which the refund rule applies. Unit: days or hours
    * 
    * @example
    * 36
@@ -309,7 +309,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleStartTime?: number;
   /**
    * @remarks
-   * The end time of the refund time range to which the refund rule applies. Unit: day/hour.
+   * The end of the refund time range to which the refund rule applies. Unit: days or hours
    * 
    * @example
    * 12
@@ -317,7 +317,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   ruleEndTime?: number;
   /**
    * @remarks
-   * Indicates whether the ticket can be changed within X-Y hours (days) before departure.
+   * Indicates whether the ticket can be changed X to Y hours (days) before departure
    * 
    * @example
    * true
@@ -325,7 +325,7 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
   canChange?: boolean;
   /**
    * @remarks
-   * The change fee within X-Y hours (days) before departure.
+   * The change fee X to Y hours (days) before departure
    * 
    * @example
    * 100
@@ -365,22 +365,22 @@ export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapVa
 export class DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValue extends $dara.Model {
   /**
    * @remarks
-   * The refund rules for the entirely unused trip.
+   * The refund rules for a fully unused journey
    */
   refundRuleAllUnusedList?: DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRuleAllUnusedList[];
   /**
    * @remarks
-   * The refund rules for the partially unused trip.
+   * The refund rules for a partially used journey
    */
   refundRulePartUnusedList?: DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueRefundRulePartUnusedList[];
   /**
    * @remarks
-   * The change rules for the unused return trip.
+   * The change rules for an unused return trip
    */
   changeRuleInUnusedList?: DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleInUnusedList[];
   /**
    * @remarks
-   * The change rules for the unused outbound trip.
+   * The change rules for an unused outbound trip
    */
   changeRuleOutUnusedList?: DataSolutionSegmentRefundChangeRuleMappingListRefundChangeRuleMapValueChangeRuleOutUnusedList[];
   static names(): { [key: string]: string } {

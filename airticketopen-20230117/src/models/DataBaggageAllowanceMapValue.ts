@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DataBaggageAllowanceMapValue extends $dara.Model {
   /**
    * @remarks
-   * The number of checked baggage pieces.
+   * The number of pieces of checked baggage
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   baggageAmount?: number;
   /**
    * @remarks
-   * The weight of checked baggage.
+   * The weight of checked baggage
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   baggageWeight?: number;
   /**
    * @remarks
-   * The unit of the weight of checked baggage.
+   * The unit of weight for checked baggage.
    * 
    * @example
    * KG
@@ -29,7 +29,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   baggageWeightUnit?: string;
   /**
    * @remarks
-   * Indicates whether the weight applies to all checked baggage.
+   * Indicates whether this is the weight of all checked baggage
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   isAllWeight?: boolean;
   /**
    * @remarks
-   * The number of carry-on baggage pieces.
+   * The number of pieces of carry-on baggage
    * 
    * @example
    * 1
@@ -45,7 +45,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   carryOnAmount?: number;
   /**
    * @remarks
-   * The weight of carry-on baggage.
+   * The weight of carry-on baggage
    * 
    * @example
    * 5
@@ -53,7 +53,7 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   carryOnWeight?: number;
   /**
    * @remarks
-   * The unit of the weight of carry-on baggage.
+   * The unit of weight for carry-on baggage.
    * 
    * @example
    * KG
@@ -61,48 +61,72 @@ export class DataBaggageAllowanceMapValue extends $dara.Model {
   carryOnWeightUnit?: string;
   /**
    * @remarks
-   * Indicates whether the weight applies to all carry-on baggage.
+   * Indicates whether this is the weight of all carry-on baggage
    * 
    * @example
    * true
    */
   isAllCarryOnWeight?: boolean;
   /**
+   * @remarks
+   * The length limit for carry-on baggage in centimeters.
+   * 
    * @example
    * 55
    */
   carryLength?: number;
   /**
+   * @remarks
+   * The width limit for carry-on baggage in centimeters.
+   * 
    * @example
    * 40
    */
   carryWidth?: number;
   /**
+   * @remarks
+   * The height limit for carry-on baggage in centimeters.
+   * 
    * @example
    * 20
    */
   carryHeight?: number;
   /**
+   * @remarks
+   * The sum of the length, width, and height limits for carry-on baggage in centimeters.
+   * 
    * @example
    * 115
    */
   carrySumOfLengthWidthHeight?: number;
   /**
+   * @remarks
+   * The length limit for checked baggage in centimeters.
+   * 
    * @example
    * 60
    */
   length?: number;
   /**
+   * @remarks
+   * The width limit for checked baggage in centimeters.
+   * 
    * @example
    * 40
    */
   width?: number;
   /**
+   * @remarks
+   * The height limit for checked baggage in centimeters.
+   * 
    * @example
    * 60
    */
   height?: number;
   /**
+   * @remarks
+   * The sum of the length, width, and height limits for checked baggage in centimeters.
+   * 
    * @example
    * 200
    */

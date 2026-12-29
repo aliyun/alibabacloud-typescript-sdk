@@ -85,7 +85,7 @@ export class ChangeApplyRequestChangedJourneysSegmentList extends $dara.Model {
   arriveTerminal?: string;
   /**
    * @remarks
-   * (Deprecated) The arrival date and time of the flight. The value is a UTC timestamp.
+   * (This attribute is deprecated) The arrival date and time of the flight, in UTC timestamp.
    * 
    * @example
    * 1677232999000
@@ -93,7 +93,7 @@ export class ChangeApplyRequestChangedJourneysSegmentList extends $dara.Model {
   arriveTime?: number;
   /**
    * @remarks
-   * (Required) The arrival date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
+   * (Required) The arrival date and time of the flight (the travel time of the flight), in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2024-03-20 12:30:00
@@ -128,10 +128,6 @@ export class ChangeApplyRequestChangedJourneysSegmentList extends $dara.Model {
   /**
    * @remarks
    * The departure date (for example, yyyyMMdd).
-   * [_single.params.changed_journeys.items.segment_list.items.departure_time.desc](Deprecated) The departure date and time of the flight, in UTC timestamp.
-   * [_single.params.changed_journeys.items.segment_list.items.departure_time_str.desc](Required) The departure date and time of the flight, in local travel time. Format: yyyy-MM-dd HH:mm:ss.
-   * [_single.params.changed_journeys.items.segment_list.items.arrive_time.desc](Deprecated) The arrival date and time of the flight, in UTC timestamp.
-   * [_single.params.changed_journeys.items.segment_list.items.arrive_time_str.desc](Required) The arrival date and time of the flight, in local travel time. Format: yyyy-MM-dd HH:mm:ss.
    * 
    * This parameter is required.
    * 
@@ -149,7 +145,7 @@ export class ChangeApplyRequestChangedJourneysSegmentList extends $dara.Model {
   departureTerminal?: string;
   /**
    * @remarks
-   * (Deprecated) The departure date of the flight. The value is a UTC timestamp.
+   * (This attribute is deprecated) The departure date of the flight, in UTC timestamp.
    * 
    * @example
    * 1677232998000
@@ -157,7 +153,7 @@ export class ChangeApplyRequestChangedJourneysSegmentList extends $dara.Model {
   departureTime?: number;
   /**
    * @remarks
-   * (Required) The departure date and time of the flight. Format: yyyy-MM-dd HH:mm:ss.
+   * (Required) The departure date and time of the flight (the travel time of the flight), in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2024-03-20 09:30:00

@@ -713,7 +713,7 @@ export default class Client extends OpenApi {
    * Collects lowest-price flight information.
    * 
    * @remarks
-   * Collects lowest-price flight information.
+   * The data collection for low-cost flight information.
    * 
    * @param tmpReq - CollectFlightLowestPriceRequest
    * @param headers - CollectFlightLowestPriceHeaders
@@ -768,7 +768,7 @@ export default class Client extends OpenApi {
    * Collects lowest-price flight information.
    * 
    * @remarks
-   * Collects lowest-price flight information.
+   * The data collection for low-cost flight information.
    * 
    * @param request - CollectFlightLowestPriceRequest
    * @returns CollectFlightLowestPriceResponse
@@ -1042,7 +1042,7 @@ export default class Client extends OpenApi {
    * Queries luggage through-check information for an itinerary.
    * 
    * @remarks
-   * Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.
+   * Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.
    * 
    * @param tmpReq - LuggageDirectRequest
    * @param headers - LuggageDirectHeaders
@@ -1097,7 +1097,7 @@ export default class Client extends OpenApi {
    * Queries luggage through-check information for an itinerary.
    * 
    * @remarks
-   * Queries luggage through-check information for an itinerary. Provide itinerary information as input, and the API returns whether luggage through-check is supported for the itinerary. Luggage through-check applies to transfer and stopover scenarios.
+   * Queries baggage through-check information for an itinerary. The operation takes itinerary details as input and returns whether the itinerary supports baggage through-check. Baggage through-check applies to transit and stopover scenarios.
    * 
    * @param request - LuggageDirectRequest
    * @returns LuggageDirectResponse
@@ -1945,7 +1945,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries ticket products by paging.
+   * Performs a paging query of ticket products.
    * 
    * @param request - TicketPageQueryProductRequest
    * @param headers - map
@@ -1990,7 +1990,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries ticket products by paging.
+   * Performs a paging query of ticket products.
    * 
    * @param request - TicketPageQueryProductRequest
    * @returns TicketPageQueryProductResponse
@@ -4250,6 +4250,725 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.searchHotelListWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * 创建预订·验价预占
+   * 
+   * @param tmpReq - TravelokaBookRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TravelokaBookResponse
+   */
+  async travelokaBookWithOptions(tmpReq: $_model.TravelokaBookRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.TravelokaBookResponse> {
+    tmpReq.validate();
+    let request = new $_model.TravelokaBookShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.childrenAges)) {
+      request.childrenAgesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.childrenAges, "childrenAges", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.contact)) {
+      request.contactShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.contact, "contact", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.guests)) {
+      request.guestsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.guests, "guests", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.roomSpecs)) {
+      request.roomSpecsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.roomSpecs, "roomSpecs", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.checkInDate)) {
+      body["checkInDate"] = request.checkInDate;
+    }
+
+    if (!$dara.isNull(request.checkOutDate)) {
+      body["checkOutDate"] = request.checkOutDate;
+    }
+
+    if (!$dara.isNull(request.childrenAgesShrink)) {
+      body["childrenAges"] = request.childrenAgesShrink;
+    }
+
+    if (!$dara.isNull(request.contactShrink)) {
+      body["contact"] = request.contactShrink;
+    }
+
+    if (!$dara.isNull(request.guestsShrink)) {
+      body["guests"] = request.guestsShrink;
+    }
+
+    if (!$dara.isNull(request.numAdults)) {
+      body["numAdults"] = request.numAdults;
+    }
+
+    if (!$dara.isNull(request.numChildren)) {
+      body["numChildren"] = request.numChildren;
+    }
+
+    if (!$dara.isNull(request.numRooms)) {
+      body["numRooms"] = request.numRooms;
+    }
+
+    if (!$dara.isNull(request.providerHotelId)) {
+      body["providerHotelId"] = request.providerHotelId;
+    }
+
+    if (!$dara.isNull(request.roomSpecsShrink)) {
+      body["roomSpecs"] = request.roomSpecsShrink;
+    }
+
+    if (!$dara.isNull(request.specialRequest)) {
+      body["specialRequest"] = request.specialRequest;
+    }
+
+    if (!$dara.isNull(request.uniqueId)) {
+      body["uniqueId"] = request.uniqueId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "travelokaBook",
+      version: "2023-01-17",
+      protocol: "HTTPS",
+      pathname: `/traveloka/book`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TravelokaBookResponse>(await this.callApi(params, req, runtime), new $_model.TravelokaBookResponse({}));
+  }
+
+  /**
+   * 创建预订·验价预占
+   * 
+   * @param request - TravelokaBookRequest
+   * @returns TravelokaBookResponse
+   */
+  async travelokaBook(request: $_model.TravelokaBookRequest): Promise<$_model.TravelokaBookResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.travelokaBookWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * 预订摘要
+   * 
+   * @param request - TravelokaBookingSummaryRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TravelokaBookingSummaryResponse
+   */
+  async travelokaBookingSummaryWithOptions(request: $_model.TravelokaBookingSummaryRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.TravelokaBookingSummaryResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.availabilityToken)) {
+      body["availabilityToken"] = request.availabilityToken;
+    }
+
+    if (!$dara.isNull(request.bookingToken)) {
+      body["bookingToken"] = request.bookingToken;
+    }
+
+    if (!$dara.isNull(request.issuanceId)) {
+      body["issuanceId"] = request.issuanceId;
+    }
+
+    if (!$dara.isNull(request.uniqueId)) {
+      body["uniqueId"] = request.uniqueId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "travelokaBookingSummary",
+      version: "2023-01-17",
+      protocol: "HTTPS",
+      pathname: `/traveloka/booking-summary`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TravelokaBookingSummaryResponse>(await this.callApi(params, req, runtime), new $_model.TravelokaBookingSummaryResponse({}));
+  }
+
+  /**
+   * 预订摘要
+   * 
+   * @param request - TravelokaBookingSummaryRequest
+   * @returns TravelokaBookingSummaryResponse
+   */
+  async travelokaBookingSummary(request: $_model.TravelokaBookingSummaryRequest): Promise<$_model.TravelokaBookingSummaryResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.travelokaBookingSummaryWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * 批量房型搜索
+   * 
+   * @param tmpReq - TravelokaBulkRoomListRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TravelokaBulkRoomListResponse
+   */
+  async travelokaBulkRoomListWithOptions(tmpReq: $_model.TravelokaBulkRoomListRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.TravelokaBulkRoomListResponse> {
+    tmpReq.validate();
+    let request = new $_model.TravelokaBulkRoomListShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.childrenAges)) {
+      request.childrenAgesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.childrenAges, "childrenAges", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.providerHotelIds)) {
+      request.providerHotelIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.providerHotelIds, "providerHotelIds", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.rateTypes)) {
+      request.rateTypesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.rateTypes, "rateTypes", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.cache)) {
+      body["cache"] = request.cache;
+    }
+
+    if (!$dara.isNull(request.cheapestOnly)) {
+      body["cheapestOnly"] = request.cheapestOnly;
+    }
+
+    if (!$dara.isNull(request.checkInDate)) {
+      body["checkInDate"] = request.checkInDate;
+    }
+
+    if (!$dara.isNull(request.checkOutDate)) {
+      body["checkOutDate"] = request.checkOutDate;
+    }
+
+    if (!$dara.isNull(request.childrenAgesShrink)) {
+      body["childrenAges"] = request.childrenAgesShrink;
+    }
+
+    if (!$dara.isNull(request.currency)) {
+      body["currency"] = request.currency;
+    }
+
+    if (!$dara.isNull(request.hotelRatePlanType)) {
+      body["hotelRatePlanType"] = request.hotelRatePlanType;
+    }
+
+    if (!$dara.isNull(request.locale)) {
+      body["locale"] = request.locale;
+    }
+
+    if (!$dara.isNull(request.numAdults)) {
+      body["numAdults"] = request.numAdults;
+    }
+
+    if (!$dara.isNull(request.numChildren)) {
+      body["numChildren"] = request.numChildren;
+    }
+
+    if (!$dara.isNull(request.numRooms)) {
+      body["numRooms"] = request.numRooms;
+    }
+
+    if (!$dara.isNull(request.providerHotelIdsShrink)) {
+      body["providerHotelIds"] = request.providerHotelIdsShrink;
+    }
+
+    if (!$dara.isNull(request.rateTypesShrink)) {
+      body["rateTypes"] = request.rateTypesShrink;
+    }
+
+    if (!$dara.isNull(request.sourceMarket)) {
+      body["sourceMarket"] = request.sourceMarket;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "travelokaBulkRoomList",
+      version: "2023-01-17",
+      protocol: "HTTPS",
+      pathname: `/traveloka/bulk-room-list`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TravelokaBulkRoomListResponse>(await this.callApi(params, req, runtime), new $_model.TravelokaBulkRoomListResponse({}));
+  }
+
+  /**
+   * 批量房型搜索
+   * 
+   * @param request - TravelokaBulkRoomListRequest
+   * @returns TravelokaBulkRoomListResponse
+   */
+  async travelokaBulkRoomList(request: $_model.TravelokaBulkRoomListRequest): Promise<$_model.TravelokaBulkRoomListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.travelokaBulkRoomListWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * 取消预订
+   * 
+   * @param tmpReq - TravelokaCancelRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TravelokaCancelResponse
+   */
+  async travelokaCancelWithOptions(tmpReq: $_model.TravelokaCancelRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.TravelokaCancelResponse> {
+    tmpReq.validate();
+    let request = new $_model.TravelokaCancelShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.hotelBooking)) {
+      request.hotelBookingShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.hotelBooking, "hotelBooking", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.hotelBookingShrink)) {
+      body["hotelBooking"] = request.hotelBookingShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "travelokaCancel",
+      version: "2023-01-17",
+      protocol: "HTTPS",
+      pathname: `/traveloka/cancel`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TravelokaCancelResponse>(await this.callApi(params, req, runtime), new $_model.TravelokaCancelResponse({}));
+  }
+
+  /**
+   * 取消预订
+   * 
+   * @param request - TravelokaCancelRequest
+   * @returns TravelokaCancelResponse
+   */
+  async travelokaCancel(request: $_model.TravelokaCancelRequest): Promise<$_model.TravelokaCancelResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.travelokaCancelWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * 酒店列表搜索
+   * 
+   * @param tmpReq - TravelokaHotelListRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TravelokaHotelListResponse
+   */
+  async travelokaHotelListWithOptions(tmpReq: $_model.TravelokaHotelListRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.TravelokaHotelListResponse> {
+    tmpReq.validate();
+    let request = new $_model.TravelokaHotelListShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.childrenAges)) {
+      request.childrenAgesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.childrenAges, "childrenAges", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.providerHotelIds)) {
+      request.providerHotelIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.providerHotelIds, "providerHotelIds", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.rateTypes)) {
+      request.rateTypesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.rateTypes, "rateTypes", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.cache)) {
+      body["cache"] = request.cache;
+    }
+
+    if (!$dara.isNull(request.checkInDate)) {
+      body["checkInDate"] = request.checkInDate;
+    }
+
+    if (!$dara.isNull(request.checkOutDate)) {
+      body["checkOutDate"] = request.checkOutDate;
+    }
+
+    if (!$dara.isNull(request.childrenAgesShrink)) {
+      body["childrenAges"] = request.childrenAgesShrink;
+    }
+
+    if (!$dara.isNull(request.currency)) {
+      body["currency"] = request.currency;
+    }
+
+    if (!$dara.isNull(request.hotelRatePlanType)) {
+      body["hotelRatePlanType"] = request.hotelRatePlanType;
+    }
+
+    if (!$dara.isNull(request.locale)) {
+      body["locale"] = request.locale;
+    }
+
+    if (!$dara.isNull(request.numAdults)) {
+      body["numAdults"] = request.numAdults;
+    }
+
+    if (!$dara.isNull(request.numChildren)) {
+      body["numChildren"] = request.numChildren;
+    }
+
+    if (!$dara.isNull(request.numRooms)) {
+      body["numRooms"] = request.numRooms;
+    }
+
+    if (!$dara.isNull(request.providerHotelIdsShrink)) {
+      body["providerHotelIds"] = request.providerHotelIdsShrink;
+    }
+
+    if (!$dara.isNull(request.rateTypesShrink)) {
+      body["rateTypes"] = request.rateTypesShrink;
+    }
+
+    if (!$dara.isNull(request.sourceMarket)) {
+      body["sourceMarket"] = request.sourceMarket;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "travelokaHotelList",
+      version: "2023-01-17",
+      protocol: "HTTPS",
+      pathname: `/traveloka/hotel-list`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TravelokaHotelListResponse>(await this.callApi(params, req, runtime), new $_model.TravelokaHotelListResponse({}));
+  }
+
+  /**
+   * 酒店列表搜索
+   * 
+   * @param request - TravelokaHotelListRequest
+   * @returns TravelokaHotelListResponse
+   */
+  async travelokaHotelList(request: $_model.TravelokaHotelListRequest): Promise<$_model.TravelokaHotelListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.travelokaHotelListWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * 静态数据导入V2
+   * 
+   * @param tmpReq - TravelokaHotelOperationV2Request
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TravelokaHotelOperationV2Response
+   */
+  async travelokaHotelOperationV2WithOptions(tmpReq: $_model.TravelokaHotelOperationV2Request, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.TravelokaHotelOperationV2Response> {
+    tmpReq.validate();
+    let request = new $_model.TravelokaHotelOperationV2ShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.countryISOs)) {
+      request.countryISOsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.countryISOs, "countryISOs", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.fields)) {
+      request.fieldsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.fields, "fields", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.providerHotelIds)) {
+      request.providerHotelIdsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.providerHotelIds, "providerHotelIds", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.countryISOsShrink)) {
+      body["countryISOs"] = request.countryISOsShrink;
+    }
+
+    if (!$dara.isNull(request.fieldsShrink)) {
+      body["fields"] = request.fieldsShrink;
+    }
+
+    if (!$dara.isNull(request.from)) {
+      body["from"] = request.from;
+    }
+
+    if (!$dara.isNull(request.lastUpdateTime)) {
+      body["lastUpdateTime"] = request.lastUpdateTime;
+    }
+
+    if (!$dara.isNull(request.locale)) {
+      body["locale"] = request.locale;
+    }
+
+    if (!$dara.isNull(request.providerHotelIdsShrink)) {
+      body["providerHotelIds"] = request.providerHotelIdsShrink;
+    }
+
+    if (!$dara.isNull(request.to)) {
+      body["to"] = request.to;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "travelokaHotelOperationV2",
+      version: "2023-01-17",
+      protocol: "HTTPS",
+      pathname: `/traveloka/hotel-operation-v2`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TravelokaHotelOperationV2Response>(await this.callApi(params, req, runtime), new $_model.TravelokaHotelOperationV2Response({}));
+  }
+
+  /**
+   * 静态数据导入V2
+   * 
+   * @param request - TravelokaHotelOperationV2Request
+   * @returns TravelokaHotelOperationV2Response
+   */
+  async travelokaHotelOperationV2(request: $_model.TravelokaHotelOperationV2Request): Promise<$_model.TravelokaHotelOperationV2Response> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.travelokaHotelOperationV2WithOptions(request, headers, runtime);
+  }
+
+  /**
+   * 出票确认·正式创单
+   * 
+   * @param tmpReq - TravelokaIssueRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TravelokaIssueResponse
+   */
+  async travelokaIssueWithOptions(tmpReq: $_model.TravelokaIssueRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.TravelokaIssueResponse> {
+    tmpReq.validate();
+    let request = new $_model.TravelokaIssueShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.hotelBooking)) {
+      request.hotelBookingShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.hotelBooking, "hotelBooking", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.hotelBookingShrink)) {
+      body["hotelBooking"] = request.hotelBookingShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "travelokaIssue",
+      version: "2023-01-17",
+      protocol: "HTTPS",
+      pathname: `/traveloka/issue`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TravelokaIssueResponse>(await this.callApi(params, req, runtime), new $_model.TravelokaIssueResponse({}));
+  }
+
+  /**
+   * 出票确认·正式创单
+   * 
+   * @param request - TravelokaIssueRequest
+   * @returns TravelokaIssueResponse
+   */
+  async travelokaIssue(request: $_model.TravelokaIssueRequest): Promise<$_model.TravelokaIssueResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.travelokaIssueWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * 出票状态检查
+   * 
+   * @param request - TravelokaIssueCheckRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TravelokaIssueCheckResponse
+   */
+  async travelokaIssueCheckWithOptions(request: $_model.TravelokaIssueCheckRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.TravelokaIssueCheckResponse> {
+    request.validate();
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.uniqueId)) {
+      body["uniqueId"] = request.uniqueId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "travelokaIssueCheck",
+      version: "2023-01-17",
+      protocol: "HTTPS",
+      pathname: `/traveloka/issue-check`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TravelokaIssueCheckResponse>(await this.callApi(params, req, runtime), new $_model.TravelokaIssueCheckResponse({}));
+  }
+
+  /**
+   * 出票状态检查
+   * 
+   * @param request - TravelokaIssueCheckRequest
+   * @returns TravelokaIssueCheckResponse
+   */
+  async travelokaIssueCheck(request: $_model.TravelokaIssueCheckRequest): Promise<$_model.TravelokaIssueCheckResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.travelokaIssueCheckWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * 房型列表搜索
+   * 
+   * @param tmpReq - TravelokaRoomListRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns TravelokaRoomListResponse
+   */
+  async travelokaRoomListWithOptions(tmpReq: $_model.TravelokaRoomListRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.TravelokaRoomListResponse> {
+    tmpReq.validate();
+    let request = new $_model.TravelokaRoomListShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.childrenAges)) {
+      request.childrenAgesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.childrenAges, "childrenAges", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.rateTypes)) {
+      request.rateTypesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.rateTypes, "rateTypes", "json");
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accountNo)) {
+      body["AccountNo"] = request.accountNo;
+    }
+
+    if (!$dara.isNull(request.availabilityToken)) {
+      body["availabilityToken"] = request.availabilityToken;
+    }
+
+    if (!$dara.isNull(request.cache)) {
+      body["cache"] = request.cache;
+    }
+
+    if (!$dara.isNull(request.checkInDate)) {
+      body["checkInDate"] = request.checkInDate;
+    }
+
+    if (!$dara.isNull(request.checkOutDate)) {
+      body["checkOutDate"] = request.checkOutDate;
+    }
+
+    if (!$dara.isNull(request.childrenAgesShrink)) {
+      body["childrenAges"] = request.childrenAgesShrink;
+    }
+
+    if (!$dara.isNull(request.currency)) {
+      body["currency"] = request.currency;
+    }
+
+    if (!$dara.isNull(request.locale)) {
+      body["locale"] = request.locale;
+    }
+
+    if (!$dara.isNull(request.numAdults)) {
+      body["numAdults"] = request.numAdults;
+    }
+
+    if (!$dara.isNull(request.numChildren)) {
+      body["numChildren"] = request.numChildren;
+    }
+
+    if (!$dara.isNull(request.numRooms)) {
+      body["numRooms"] = request.numRooms;
+    }
+
+    if (!$dara.isNull(request.providerHotelId)) {
+      body["providerHotelId"] = request.providerHotelId;
+    }
+
+    if (!$dara.isNull(request.providerHotelRoomId)) {
+      body["providerHotelRoomId"] = request.providerHotelRoomId;
+    }
+
+    if (!$dara.isNull(request.rateTypesShrink)) {
+      body["rateTypes"] = request.rateTypesShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "travelokaRoomList",
+      version: "2023-01-17",
+      protocol: "HTTPS",
+      pathname: `/traveloka/room-list`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.TravelokaRoomListResponse>(await this.callApi(params, req, runtime), new $_model.TravelokaRoomListResponse({}));
+  }
+
+  /**
+   * 房型列表搜索
+   * 
+   * @param request - TravelokaRoomListRequest
+   * @returns TravelokaRoomListResponse
+   */
+  async travelokaRoomList(request: $_model.TravelokaRoomListRequest): Promise<$_model.TravelokaRoomListResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.travelokaRoomListWithOptions(request, headers, runtime);
   }
 
   /**

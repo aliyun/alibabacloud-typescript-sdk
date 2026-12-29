@@ -11,6 +11,10 @@ export class ChangeDetailListOfOrderNumResponseBodyDataListChangeFeeDetailsChang
    * 50
    */
   serviceFee?: number;
+  /**
+   * @remarks
+   * The Suez change service fee.
+   */
   suezServiceFee?: number;
   /**
    * @remarks
@@ -1401,6 +1405,9 @@ export class ChangeDetailListOfOrderNumResponseBodyData extends $dara.Model {
 
 export class ChangeDetailListOfOrderNumResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The request ID.
+   * 
    * @example
    * 51593418-8C73-5E47-8BA8-3F1D4A00CC0B
    */

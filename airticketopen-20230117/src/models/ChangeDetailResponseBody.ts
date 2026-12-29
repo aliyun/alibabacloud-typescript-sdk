@@ -11,6 +11,10 @@ export class ChangeDetailResponseBodyDataChangeFeeDetailsChangeFee extends $dara
    * 50
    */
   serviceFee?: number;
+  /**
+   * @remarks
+   * The Suez rescheduling service fee.
+   */
   suezServiceFee?: number;
   /**
    * @remarks

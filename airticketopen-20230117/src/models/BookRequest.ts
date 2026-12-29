@@ -131,25 +131,7 @@ export class BookRequestPassengerAncillaryPurchaseMapListPassengerListCredential
   credentialNum?: string;
   /**
    * @remarks
-   * The credential type. Valid values:
-   * - 0: ID card
-   * - 1: Passport
-   * - 2: Student ID card
-   * - 3: Military ID card
-   * - 4: Home Return Permit
-   * - 5: Mainland Travel Permit for Taiwan Residents
-   * - 6: Exit-Entry Permit for Hong Kong and Macao
-   * - 7: International seafarer
-   * - 8: Foreign permanent resident ID card
-   * - 10: Police officer ID card
-   * - 11: Soldier ID card
-   * - 12: Travel permit to Taiwan
-   * - 13: Entry permit for Taiwan
-   * - 14: Household register
-   * - 15: Birth certificate
-   * - 16: Driver\"s license
-   * - 17: Residence permit for Hong Kong and Macao residents
-   * - 18: Residence permit for Taiwan residents
+   * The credential type. Valid values: 1: Passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Mainland Travel Permit for Taiwan Residents; 19: No credential; 20: Local ID card.
    * 
    * @example
    * 1
@@ -369,7 +351,7 @@ export class BookRequestPassengerListCredential extends $dara.Model {
   credentialNum?: string;
   /**
    * @remarks
-   * The credential type. Valid values: 0: ID card; 1: passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Exit-Entry Permit for Travelling to and from Taiwan; 19: no document.
+   * The credential type. Valid values: 1: Passport; 4: Home Return Permit; 5: Mainland Travel Permit for Taiwan Residents; 6: Exit-Entry Permit for Travelling to and from Hong Kong and Macao; 12: Mainland Travel Permit for Taiwan Residents; 19: No credential; 20: Local ID card.
    * 
    * @example
    * 1

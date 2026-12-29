@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TicketQueryProductResponseBodyDataProductBuyRuleAheadBuyTimePointRule extends $dara.Model {
   /**
    * @remarks
-   * The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+   * The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleAheadBuyTimePointRu
   offsetDayOfTime?: string;
   /**
    * @remarks
-   * The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+   * The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
    * 
    * @example
    * 1
@@ -75,7 +75,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleAheadBuyTimePointRu
 export class TicketQueryProductResponseBodyDataProductBuyRuleContactRuleContactFieldRule extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the ID document is required.
+   * Specifies whether the certificate is required.
    * 
    * @example
    * true
@@ -83,7 +83,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleContactRuleContactF
   certificate?: boolean;
   /**
    * @remarks
-   * The supported ID document types. Valid values: 1: ID card, 2: passport, 3: student ID, 4: military ID, 5: Home Return Permit, 6: Mainland Travel Permit for Taiwan Residents, 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao, 8: International Seafarer Certificate, 9: Foreign Permanent Resident ID Card, 10: police officer ID, 11: soldier ID, 12: Exit-Entry Permit for Travelling to Taiwan, 13: Exit-Entry Permit for Taiwan, 14: household register, 15: birth certificate, 16: driver\"s license, 17: Residence Permit for Hong Kong and Macao Residents, 18: Residence Permit for Taiwan Residents, 1000: other.
+   * The supported certificate types. Valid values: 1: ID card. 2: passport. 3: student ID card. 4: military ID card. 5: Home Return Permit. 6: Mainland Travel Permit for Taiwan Residents. 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 8: international seafarer certificate. 9: foreign permanent resident ID card. 10: police officer certificate. 11: soldier certificate. 12: travel permit to Taiwan. 13: entry permit to Taiwan. 14: household register. 15: birth certificate. 16: driver\"s license. 17: residence permit for Hong Kong and Macao residents. 18: residence permit for Taiwan residents. 1000: other.
    * 
    * @example
    * [1, 2]
@@ -107,7 +107,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleContactRuleContactF
   email?: boolean;
   /**
    * @remarks
-   * Specifies whether the first name in English is required.
+   * Specifies whether the last name in English is required.
    * 
    * @example
    * false
@@ -115,7 +115,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleContactRuleContactF
   firstName?: boolean;
   /**
    * @remarks
-   * Specifies whether the last name in English is required.
+   * Specifies whether the first name in English is required.
    * 
    * @example
    * false
@@ -123,7 +123,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleContactRuleContactF
   lastName?: boolean;
   /**
    * @remarks
-   * Specifies whether the mobile number is required.
+   * Specifies whether the mobile phone number is required.
    * 
    * @example
    * true
@@ -328,7 +328,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRulePerOrderBuyQuantity
 export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdLimitRules extends $dara.Model {
   /**
    * @remarks
-   * The base time type for age calculation. Valid values: 1: order date, 2: travel date.
+   * The base time type for age calculation. Valid values: 1: order placement date. 2: travel date.
    * 
    * @example
    * 2
@@ -336,7 +336,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdLi
   ageBaseTimeType?: number;
   /**
    * @remarks
-   * The age calculation method. Valid values: 1: by birthday, 2: by year.
+   * The age calculation method. Valid values: 1: by birthday. 2: by year.
    * 
    * @example
    * 1
@@ -344,7 +344,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdLi
   ageCalculateType?: number;
   /**
    * @remarks
-   * The maximum age for the limit range. A value of null indicates no limit.
+   * The maximum age in the limit range. A null value indicates no limit.
    * 
    * @example
    * 65
@@ -352,7 +352,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdLi
   ageMax?: number;
   /**
    * @remarks
-   * The minimum age for the limit range. A value of null indicates no limit.
+   * The minimum age in the limit range. A null value indicates no limit.
    * 
    * @example
    * 18
@@ -360,7 +360,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdLi
   ageMin?: number;
   /**
    * @remarks
-   * The crowd name.
+   * The name of the crowd.
    * 
    * @example
    * Adult ticket
@@ -398,7 +398,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdLi
 export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleCrowdQuantityLimits extends $dara.Model {
   /**
    * @remarks
-   * The crowd name.
+   * The name of the crowd.
    * 
    * @example
    * Adult ticket
@@ -446,7 +446,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravele
   birthday?: boolean;
   /**
    * @remarks
-   * Specifies whether the ID document is required.
+   * Specifies whether the certificate is required.
    * 
    * @example
    * true
@@ -454,7 +454,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravele
   certificate?: boolean;
   /**
    * @remarks
-   * The supported ID document types. Valid values: 1: ID card, 2: passport, 3: student ID, 4: military ID, 5: Home Return Permit, 6: Mainland Travel Permit for Taiwan Residents, 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao, 8: International Seafarer Certificate, 9: Foreign Permanent Resident ID Card, 10: police officer ID, 11: soldier ID, 12: Exit-Entry Permit for Travelling to Taiwan, 13: Exit-Entry Permit for Taiwan, 14: household register, 15: birth certificate, 16: driver\"s license, 17: Residence Permit for Hong Kong and Macao Residents, 18: Residence Permit for Taiwan Residents, 1000: other.
+   * The supported certificate types. Valid values: 1: ID card. 2: passport. 3: student ID card. 4: military ID card. 5: Home Return Permit. 6: Mainland Travel Permit for Taiwan Residents. 7: Exit-Entry Permit for Travelling to and from Hong Kong and Macao. 8: international seafarer certificate. 9: foreign permanent resident ID card. 10: police officer certificate. 11: soldier certificate. 12: travel permit to Taiwan. 13: entry permit to Taiwan. 14: household register. 15: birth certificate. 16: driver\"s license. 17: residence permit for Hong Kong and Macao residents. 18: residence permit for Taiwan residents. 1000: other.
    * 
    * @example
    * [1, 2]
@@ -478,7 +478,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravele
   email?: boolean;
   /**
    * @remarks
-   * Specifies whether the traveler first name in English is required.
+   * Specifies whether the traveler last name in English is required.
    * 
    * @example
    * false
@@ -494,7 +494,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravele
   gender?: boolean;
   /**
    * @remarks
-   * Specifies whether the traveler last name in English is required.
+   * Specifies whether the traveler first name in English is required.
    * 
    * @example
    * false
@@ -502,7 +502,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravele
   lastName?: boolean;
   /**
    * @remarks
-   * Specifies whether the traveler mobile number is required.
+   * Specifies whether the traveler mobile phone number is required.
    * 
    * @example
    * true
@@ -594,7 +594,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRule extend
   travelerFieldRule?: TicketQueryProductResponseBodyDataProductBuyRuleTravelerRuleTravelerFieldRule;
   /**
    * @remarks
-   * The dimension for filling in traveler information. Valid values: 1: order dimension, 2: copy dimension.
+   * The dimension for filling in traveler information. Valid values: 1: order dimension. 2: item dimension.
    * 
    * @example
    * 2
@@ -651,7 +651,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRuleTravelerRule extend
 export class TicketQueryProductResponseBodyDataProductBuyRule extends $dara.Model {
   /**
    * @remarks
-   * The advance purchase time rule.
+   * The advance purchase time point rule.
    */
   aheadBuyTimePointRule?: TicketQueryProductResponseBodyDataProductBuyRuleAheadBuyTimePointRule;
   /**
@@ -666,7 +666,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRule extends $dara.Mode
   crossOrderBuyQuantityLimitRules?: TicketQueryProductResponseBodyDataProductBuyRuleCrossOrderBuyQuantityLimitRules[];
   /**
    * @remarks
-   * The per-order purchase quantity limit rule.
+   * The purchase quantity limit rule per order.
    */
   perOrderBuyQuantityLimitRule?: TicketQueryProductResponseBodyDataProductBuyRulePerOrderBuyQuantityLimitRule;
   /**
@@ -721,7 +721,7 @@ export class TicketQueryProductResponseBodyDataProductBuyRule extends $dara.Mode
 export class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesFrom extends $dara.Model {
   /**
    * @remarks
-   * The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+   * The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
    * 
    * @example
    * 1
@@ -745,7 +745,7 @@ export class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules
   offsetDayOfTime?: string;
   /**
    * @remarks
-   * The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+   * The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
    * 
    * @example
    * 1
@@ -791,7 +791,7 @@ export class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules
 export class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesTo extends $dara.Model {
   /**
    * @remarks
-   * The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+   * The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
    * 
    * @example
    * 1
@@ -815,7 +815,7 @@ export class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules
   offsetDayOfTime?: string;
   /**
    * @remarks
-   * The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+   * The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
    * 
    * @example
    * 1
@@ -861,7 +861,7 @@ export class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules
 export class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules extends $dara.Model {
   /**
    * @remarks
-   * The fee value. The semantics are determined by FeeType.
+   * The fee value. The meaning is determined by feeType.
    * 
    * @example
    * 0.2056
@@ -869,7 +869,7 @@ export class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules
   fee?: number;
   /**
    * @remarks
-   * The fee base. Valid values: 1: Single ticket. 2: Order.
+   * The fee base. Valid values: 1: Single ticket, 2: Order.
    * 
    * @example
    * 1
@@ -877,7 +877,7 @@ export class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules
   feeBase?: number;
   /**
    * @remarks
-   * The refund fee type. Valid values: 1: Percentage. 2: Fixed amount.
+   * The refund fee type. Valid values: 1: Percentage, 2: Fixed amount.
    * 
    * @example
    * 1
@@ -885,12 +885,12 @@ export class TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules
   feeType?: number;
   /**
    * @remarks
-   * The start time of the stage. A value of null indicates no limit.
+   * The tier start time. A value of null indicates no limit.
    */
   from?: TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesFrom;
   /**
    * @remarks
-   * The end time of the stage. A value of null indicates no limit.
+   * The tier end time. A value of null indicates no limit.
    */
   to?: TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRulesTo;
   static names(): { [key: string]: string } {
@@ -936,7 +936,7 @@ export class TicketQueryProductResponseBodyDataProductRefundRule extends $dara.M
   refundStageRules?: TicketQueryProductResponseBodyDataProductRefundRuleRefundStageRules[];
   /**
    * @remarks
-   * The refund type. Valid values: 1: Refundable at any time. 2: Conditionally refundable. 3: Non-refundable.
+   * The refund type. Valid values: 1: Anytime, 2: Conditional, 3: Non-refundable.
    * 
    * @example
    * 2
@@ -1009,7 +1009,7 @@ export class TicketQueryProductResponseBodyDataProductSellerAgent extends $dara.
   agentName?: string;
   /**
    * @remarks
-   * The store type. Valid values: 1: Self-operated. 2: Official flagship. 3: Third-party. A value of null indicates empty.
+   * The store type. Valid values: 1: Self-operated, 2: Official flagship, 3: Third-party. A value of null indicates empty.
    * 
    * @example
    * 1
@@ -1094,7 +1094,7 @@ export class TicketQueryProductResponseBodyDataProductSpu extends $dara.Model {
    * The primary type name.
    * 
    * @example
-   * Admission ticket
+   * Ticket
    */
   primaryTypeName?: string;
   /**
@@ -1102,7 +1102,7 @@ export class TicketQueryProductResponseBodyDataProductSpu extends $dara.Model {
    * The reservation details.
    * 
    * @example
-   * Ticket tier calendar details
+   * Ticket level calendar details
    */
   reserveDetail?: string;
   /**
@@ -1110,7 +1110,7 @@ export class TicketQueryProductResponseBodyDataProductSpu extends $dara.Model {
    * The reservation title.
    * 
    * @example
-   * Ticket tier calendar description
+   * Ticket level calendar description
    */
   reserveTitle?: string;
   /**
@@ -1118,7 +1118,7 @@ export class TicketQueryProductResponseBodyDataProductSpu extends $dara.Model {
    * The secondary type name.
    * 
    * @example
-   * Main admission ticket
+   * First-entry ticket
    */
   secondaryTypeName?: string;
   /**
@@ -1134,7 +1134,7 @@ export class TicketQueryProductResponseBodyDataProductSpu extends $dara.Model {
    * The charge item name.
    * 
    * @example
-   * 1-Day Ticket
+   * 1-day ticket
    */
   spuName?: string;
   static names(): { [key: string]: string } {
@@ -1174,7 +1174,7 @@ export class TicketQueryProductResponseBodyDataProductTicketKind extends $dara.M
    * The description.
    * 
    * @example
-   * Applicable to visitors aged 18 to 59, inclusive
+   * Applicable to visitors aged 18 (inclusive) to 59 (inclusive)
    */
   description?: string;
   /**
@@ -1221,7 +1221,7 @@ export class TicketQueryProductResponseBodyDataProductTicketKind extends $dara.M
 export class TicketQueryProductResponseBodyDataProductUseRuleEffectTimePointRule extends $dara.Model {
   /**
    * @remarks
-   * The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+   * The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
    * 
    * @example
    * 1
@@ -1245,7 +1245,7 @@ export class TicketQueryProductResponseBodyDataProductUseRuleEffectTimePointRule
   offsetDayOfTime?: string;
   /**
    * @remarks
-   * The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+   * The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
    * 
    * @example
    * 1
@@ -1374,10 +1374,10 @@ export class TicketQueryProductResponseBodyDataProductUseRuleEntryWithVoucherRul
 export class TicketQueryProductResponseBodyDataProductUseRulePickupsRule extends $dara.Model {
   /**
    * @remarks
-   * The list of ticket pickup addresses.
+   * The list of ticket collection addresses.
    * 
    * @example
-   * Visitor center of the scenic area
+   * Scenic area visitor center
    */
   pickupsAddress?: string;
   /**
@@ -1385,7 +1385,7 @@ export class TicketQueryProductResponseBodyDataProductUseRulePickupsRule extends
    * The supplementary information for the voucher.
    * 
    * @example
-   * Pick up tickets with an SMS message
+   * Collect tickets with SMS
    */
   voucherRemark?: string;
   /**
@@ -1427,7 +1427,7 @@ export class TicketQueryProductResponseBodyDataProductUseRulePickupsRule extends
 export class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleFrom extends $dara.Model {
   /**
    * @remarks
-   * The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+   * The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
    * 
    * @example
    * 1
@@ -1451,7 +1451,7 @@ export class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleF
   offsetDayOfTime?: string;
   /**
    * @remarks
-   * The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+   * The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
    * 
    * @example
    * 1
@@ -1497,7 +1497,7 @@ export class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleF
 export class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleTo extends $dara.Model {
   /**
    * @remarks
-   * The anchor type. Valid values: 1: fixed time, 2: selected travel date, 3: ticketing time, 4: validity expiration date.
+   * The anchor type. Valid values: 1: fixed time. 2: selected travel date. 3: ticketing time. 4: expiration date.
    * 
    * @example
    * 1
@@ -1521,7 +1521,7 @@ export class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleT
   offsetDayOfTime?: string;
   /**
    * @remarks
-   * The offset unit. An empty value indicates no offset. Valid values: 1: days, 2: hours, 3: minutes.
+   * The offset unit. An empty value indicates no offset. Valid values: 1: days. 2: hours. 3: minutes.
    * 
    * @example
    * 1
@@ -1567,7 +1567,7 @@ export class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRuleT
 export class TicketQueryProductResponseBodyDataProductUseRuleValidityPeriodRule extends $dara.Model {
   /**
    * @remarks
-   * The available days of the week. Valid values: 1 to 7, where 1 represents Monday and 7 represents Sunday.
+   * The available days of the week. Valid values: 1: Monday ... 7: Sunday.
    * 
    * @example
    * [1, 2, 3, 4, 5, 6, 7]
@@ -1659,7 +1659,7 @@ export class TicketQueryProductResponseBodyDataProductUseRule extends $dara.Mode
   entryTimePeriods?: TicketQueryProductResponseBodyDataProductUseRuleEntryTimePeriods[];
   /**
    * @remarks
-   * The entry method. Valid values: 1: Ticket pickup. 2: Voucher.
+   * The entry method. Valid values: 1: Ticket collection. 2: Voucher.
    * 
    * @example
    * 1
@@ -1667,7 +1667,7 @@ export class TicketQueryProductResponseBodyDataProductUseRule extends $dara.Mode
   entryType?: number;
   /**
    * @remarks
-   * The entry rules for using a voucher.
+   * The rules for entering with a voucher.
    */
   entryWithVoucherRule?: TicketQueryProductResponseBodyDataProductUseRuleEntryWithVoucherRule;
   /**
@@ -1691,12 +1691,12 @@ export class TicketQueryProductResponseBodyDataProductUseRule extends $dara.Mode
    * The other precautions.
    * 
    * @example
-   * Bring a valid identity document
+   * Bring a valid ID card
    */
   otherNote?: string;
   /**
    * @remarks
-   * The ticket pickup rules.
+   * The ticket collection rules.
    */
   pickupsRule?: TicketQueryProductResponseBodyDataProductUseRulePickupsRule;
   /**
@@ -1776,23 +1776,26 @@ export class TicketQueryProductResponseBodyDataProduct extends $dara.Model {
   buyRule?: TicketQueryProductResponseBodyDataProductBuyRule;
   /**
    * @remarks
-   * The supplementary description of cost inclusions.
+   * The supplementary description of included fees.
    * 
    * @example
-   * Includes one main admission ticket for the scenic spot
+   * Includes one general admission ticket to the scenic spot
    */
   costIncludeRemark?: string;
   /**
    * @remarks
-   * The ticket issuance guarantee period in minutes.
+   * The ticket issuance guarantee time in minutes.
    * 
    * @example
    * 120
    */
   deliverGuaranteeMinutes?: number;
   /**
+   * @remarks
+   * The product description.
+   * 
    * @example
-   * 西湖游船成人票，含茶点
+   * West Lake cruise adult ticket, including refreshments
    */
   description?: string;
   /**
@@ -1805,7 +1808,7 @@ export class TicketQueryProductResponseBodyDataProduct extends $dara.Model {
   images?: string[];
   /**
    * @remarks
-   * The invoice issuer type. Valid values: 1: Ali Travel. 2: Merchant.
+   * The invoice issuer type. Valid values: 1: Alitrip. 2: Merchant.
    * 
    * @example
    * 2
