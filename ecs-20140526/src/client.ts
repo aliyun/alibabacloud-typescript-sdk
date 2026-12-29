@@ -3134,9 +3134,9 @@ export default class Client extends OpenApi {
    * Creates an auto provisioning group.
    * 
    * @remarks
-   * - Auto provisioning is a solution that uses spot instances and pay-as-you-go instances to quickly deploy an instance cluster. It supports one-click deployment of instance clusters across billing methods, zones, and instance families. For more information, see [Use the auto provisioning group API to batch create ECS instances](https://help.aliyun.com/document_detail/200772.html).
-   * - Auto provisioning uses auto provisioning groups for scheduling and maintenance of compute resources. You can use auto provisioning groups to stably provide computing power and mitigate the instability caused by the reclamation mechanism of spot instances.
-   * - The auto provisioning feature is free of charge. However, you are billed for the instance resources created by using auto provisioning groups. For more information, see [Billing of spot instances](https://help.aliyun.com/document_detail/52088.html) and [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
+   * - Auto provisioning is a solution that uses spot instances and pay-as-you-go instances to quickly deploy instance clusters. It supports one-click deployment of instance clusters across billing methods, zones, and instance families. For more information, see [Use the auto provisioning group API to batch create ECS instances](https://help.aliyun.com/document_detail/200772.html).
+   * - Auto provisioning uses auto provisioning groups for scheduling and maintenance of compute resources. You can use auto provisioning groups to stably provide computing power and mitigate the instability caused by the revoke mechanism of spot instances.
+   * - Auto provisioning is a free feature, but you are billed for the instance resources created by using auto provisioning groups. For more information, see [Billing of spot instances](https://help.aliyun.com/document_detail/52088.html) and [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
    * - If you specify both a launch template (LaunchTemplateId) and launch configurations (LaunchConfiguration.*), the system preferentially uses the launch template.
    * 
    * @param tmpReq - CreateAutoProvisioningGroupRequest
@@ -3321,9 +3321,9 @@ export default class Client extends OpenApi {
    * Creates an auto provisioning group.
    * 
    * @remarks
-   * - Auto provisioning is a solution that uses spot instances and pay-as-you-go instances to quickly deploy an instance cluster. It supports one-click deployment of instance clusters across billing methods, zones, and instance families. For more information, see [Use the auto provisioning group API to batch create ECS instances](https://help.aliyun.com/document_detail/200772.html).
-   * - Auto provisioning uses auto provisioning groups for scheduling and maintenance of compute resources. You can use auto provisioning groups to stably provide computing power and mitigate the instability caused by the reclamation mechanism of spot instances.
-   * - The auto provisioning feature is free of charge. However, you are billed for the instance resources created by using auto provisioning groups. For more information, see [Billing of spot instances](https://help.aliyun.com/document_detail/52088.html) and [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
+   * - Auto provisioning is a solution that uses spot instances and pay-as-you-go instances to quickly deploy instance clusters. It supports one-click deployment of instance clusters across billing methods, zones, and instance families. For more information, see [Use the auto provisioning group API to batch create ECS instances](https://help.aliyun.com/document_detail/200772.html).
+   * - Auto provisioning uses auto provisioning groups for scheduling and maintenance of compute resources. You can use auto provisioning groups to stably provide computing power and mitigate the instability caused by the revoke mechanism of spot instances.
+   * - Auto provisioning is a free feature, but you are billed for the instance resources created by using auto provisioning groups. For more information, see [Billing of spot instances](https://help.aliyun.com/document_detail/52088.html) and [Pay-as-you-go](https://help.aliyun.com/document_detail/40653.html).
    * - If you specify both a launch template (LaunchTemplateId) and launch configurations (LaunchConfiguration.*), the system preferentially uses the launch template.
    * 
    * @param request - CreateAutoProvisioningGroupRequest
@@ -5057,32 +5057,32 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an Elastic Compute Service (ECS) instance. You can create a subscription or pay-as-you-go instance and configure various parameters to customize the instance.
+   * Creates a subscription or pay-as-you-go Elastic Compute Service (ECS) instance. You can configure various parameters to customize the instance based on your requirements.
    * 
    * @remarks
    * > This operation is no longer updated. Use the [RunInstances](https://help.aliyun.com/document_detail/2679677.html) operation instead.
    * <props="china">
-   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.**
+   * **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.**
    * <props="intl">
-   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.**
-   * This operation is asynchronous. After a create instance request is sent, the instance ID is returned. The instance is not created immediately. You must call the [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) operation to query the instance information. If the returned status is Stopped, the instance is created. Then, you can call the [StartInstance](https://help.aliyun.com/document_detail/2679679.html) operation to start the instance.
+   * **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.**
+   * This operation is asynchronous. After you send a successful request to create an instance, the system returns the instance ID. The instance is not created immediately. You must call the [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) operation to query the instance information. If the returned status is `Stopped`, the instance is created. Then, you can call the [StartInstance](https://help.aliyun.com/document_detail/2679679.html) operation to start the instance.
    * ### Before you begin
    * <props="china">
-   * - Make sure that your account has passed real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-   * - Creating an instance incurs fees. Make sure that you understand the billing methods of Elastic Compute Service. For more information, see [Billing overview](https://help.aliyun.com/document_detail/25398.html).
+   * - Make sure that your account has passed real-name verification. For more information, see [Account real-name verification](https://help.aliyun.com/document_detail/48263.html).
+   * - Creating an instance incurs resource fees. Make sure that you understand the billing methods of Elastic Compute Service. For more information, see [Billing overview](https://help.aliyun.com/document_detail/25398.html).
    *     
    * - Make sure that the total number of instances or vCPUs across all instance types does not exceed the system quota. For more information, see [Quota Center](https://quotas.console.aliyun.com/products/ecs/quotas).
-   * - Before you create an instance in a virtual private cloud (VPC), [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding region.
+   * - Before creating a VPC-type instance, [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding Alibaba Cloud region.
    * ### Precautions
-   * - When you call this operation, the system does not send notifications (such as text messages, emails, or internal messages) upon successful instance creation.
+   * - When you invoke this operation, the system does not send notifications (including text messages, emails, and internal messages) upon successful instance creation.
    * - If the billing method of the instance is subscription (`PrePaid`), available coupons are used by default during payment.
-   * - If the instance memory is 512 MiB, you cannot use Windows Server images except for the Semi-Annual Channel images. If the instance memory is 4 GiB or larger, you cannot use 32-bit operating system images.
-   * - Instances created by using this operation are not assigned public IP addresses. If the public bandwidth is greater than 0, you can call the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to assign a public IP address. If the public bandwidth is 0, you must call the [ModifyInstanceNetworkSpec](https://help.aliyun.com/document_detail/2679879.html) operation to adjust the bandwidth and then call the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to assign a public IP address.
-   * > In a single region, the total peak public bandwidth billed by fixed bandwidth for a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
-   * ### Usage notes
-   * - **Instance type selection**: Refer to [instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to view the performance data of the target instance type. You can also refer to [Instance type selection and configuration](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance type.
-   * - **Inventory query**: Call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to check the available resources in a specified region or zone.
-   * - **Custom data**: If the instance meets the limits for using [instance user data](https://help.aliyun.com/document_detail/49121.html), you can pass the UserData parameter. When you send an API request, the UserData parameter is not encrypted. Do not pass confidential information such as passwords and private keys in plaintext. If you must pass such information, encrypt the information, use Base64 encoding, and then pass it. Decrypt the information inside the instance before use.
+   * - If the instance memory is 512 MiB, you cannot use Windows Server images except for the Semi-Annual Channel. If the instance memory is 4 GiB or larger, you cannot use 32-bit operating system images.
+   * - Instances created by using this operation are not assigned an Internet IP address. If the public bandwidth is greater than 0, you can invoke the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to assign an Internet IP address. If the public bandwidth is 0, you must invoke the [ModifyInstanceNetworkSpec](https://help.aliyun.com/document_detail/2679879.html) operation to adjust the bandwidth and then invoke the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to assign an Internet IP address.
+   * > In a single region, the total peak Internet bandwidth billed by fixed bandwidth for a single Alibaba Cloud account is limited. For more information, see [Internet bandwidth limits](~~25412#BandwidthQuota~~).
+   * ### Recommendations
+   * - **Instance type selection**: See [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to view the performance data of the target instance family. You can also see [Instance type selection](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance family.
+   * - **Inventory query**: Invoke the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to view the active resources in a specified region or zone.
+   * - **Custom data**: If the instance meets the limits for using [instance user data](https://help.aliyun.com/document_detail/49121.html), you can pass in user data. When you send an API request, the UserData Settings are not encrypted. Do not pass in confidential information in plaintext, such as passwords and private keys. If you must pass in such information, encrypt the information, use Base64 encoding, and then pass it in. Perform decryption inside the instance before use.
    * 
    * @param request - CreateInstanceRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5357,32 +5357,32 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an Elastic Compute Service (ECS) instance. You can create a subscription or pay-as-you-go instance and configure various parameters to customize the instance.
+   * Creates a subscription or pay-as-you-go Elastic Compute Service (ECS) instance. You can configure various parameters to customize the instance based on your requirements.
    * 
    * @remarks
    * > This operation is no longer updated. Use the [RunInstances](https://help.aliyun.com/document_detail/2679677.html) operation instead.
    * <props="china">
-   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.**
+   * **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.**
    * <props="intl">
-   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.**
-   * This operation is asynchronous. After a create instance request is sent, the instance ID is returned. The instance is not created immediately. You must call the [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) operation to query the instance information. If the returned status is Stopped, the instance is created. Then, you can call the [StartInstance](https://help.aliyun.com/document_detail/2679679.html) operation to start the instance.
+   * **Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.**
+   * This operation is asynchronous. After you send a successful request to create an instance, the system returns the instance ID. The instance is not created immediately. You must call the [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) operation to query the instance information. If the returned status is `Stopped`, the instance is created. Then, you can call the [StartInstance](https://help.aliyun.com/document_detail/2679679.html) operation to start the instance.
    * ### Before you begin
    * <props="china">
-   * - Make sure that your account has passed real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-   * - Creating an instance incurs fees. Make sure that you understand the billing methods of Elastic Compute Service. For more information, see [Billing overview](https://help.aliyun.com/document_detail/25398.html).
+   * - Make sure that your account has passed real-name verification. For more information, see [Account real-name verification](https://help.aliyun.com/document_detail/48263.html).
+   * - Creating an instance incurs resource fees. Make sure that you understand the billing methods of Elastic Compute Service. For more information, see [Billing overview](https://help.aliyun.com/document_detail/25398.html).
    *     
    * - Make sure that the total number of instances or vCPUs across all instance types does not exceed the system quota. For more information, see [Quota Center](https://quotas.console.aliyun.com/products/ecs/quotas).
-   * - Before you create an instance in a virtual private cloud (VPC), [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding region.
+   * - Before creating a VPC-type instance, [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding Alibaba Cloud region.
    * ### Precautions
-   * - When you call this operation, the system does not send notifications (such as text messages, emails, or internal messages) upon successful instance creation.
+   * - When you invoke this operation, the system does not send notifications (including text messages, emails, and internal messages) upon successful instance creation.
    * - If the billing method of the instance is subscription (`PrePaid`), available coupons are used by default during payment.
-   * - If the instance memory is 512 MiB, you cannot use Windows Server images except for the Semi-Annual Channel images. If the instance memory is 4 GiB or larger, you cannot use 32-bit operating system images.
-   * - Instances created by using this operation are not assigned public IP addresses. If the public bandwidth is greater than 0, you can call the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to assign a public IP address. If the public bandwidth is 0, you must call the [ModifyInstanceNetworkSpec](https://help.aliyun.com/document_detail/2679879.html) operation to adjust the bandwidth and then call the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to assign a public IP address.
-   * > In a single region, the total peak public bandwidth billed by fixed bandwidth for a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
-   * ### Usage notes
-   * - **Instance type selection**: Refer to [instance families](https://help.aliyun.com/document_detail/25378.html) or call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to view the performance data of the target instance type. You can also refer to [Instance type selection and configuration](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance type.
-   * - **Inventory query**: Call the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to check the available resources in a specified region or zone.
-   * - **Custom data**: If the instance meets the limits for using [instance user data](https://help.aliyun.com/document_detail/49121.html), you can pass the UserData parameter. When you send an API request, the UserData parameter is not encrypted. Do not pass confidential information such as passwords and private keys in plaintext. If you must pass such information, encrypt the information, use Base64 encoding, and then pass it. Decrypt the information inside the instance before use.
+   * - If the instance memory is 512 MiB, you cannot use Windows Server images except for the Semi-Annual Channel. If the instance memory is 4 GiB or larger, you cannot use 32-bit operating system images.
+   * - Instances created by using this operation are not assigned an Internet IP address. If the public bandwidth is greater than 0, you can invoke the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to assign an Internet IP address. If the public bandwidth is 0, you must invoke the [ModifyInstanceNetworkSpec](https://help.aliyun.com/document_detail/2679879.html) operation to adjust the bandwidth and then invoke the [AllocatePublicIpAddress](https://help.aliyun.com/document_detail/25544.html) operation to assign an Internet IP address.
+   * > In a single region, the total peak Internet bandwidth billed by fixed bandwidth for a single Alibaba Cloud account is limited. For more information, see [Internet bandwidth limits](~~25412#BandwidthQuota~~).
+   * ### Recommendations
+   * - **Instance type selection**: See [instance family](https://help.aliyun.com/document_detail/25378.html) or invoke the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to view the performance data of the target instance family. You can also see [Instance type selection](https://help.aliyun.com/document_detail/58291.html) to learn how to select an instance family.
+   * - **Inventory query**: Invoke the [DescribeAvailableResource](https://help.aliyun.com/document_detail/66186.html) operation to view the active resources in a specified region or zone.
+   * - **Custom data**: If the instance meets the limits for using [instance user data](https://help.aliyun.com/document_detail/49121.html), you can pass in user data. When you send an API request, the UserData Settings are not encrypted. Do not pass in confidential information in plaintext, such as passwords and private keys. If you must pass in such information, encrypt the information, use Base64 encoding, and then pass it in. Perform decryption inside the instance before use.
    * 
    * @param request - CreateInstanceRequest
    * @returns CreateInstanceResponse
@@ -16547,14 +16547,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of instances based on specified request conditions and retrieves the details of the instances.
+   * Queries a list of instances based on specified conditions and retrieves the details of the instances.
    * 
    * @remarks
    * ### Before you begin
-   * - When you call API operations by using the Alibaba Cloud CLI, the values of request parameters of different data types must meet the format requirements. For more information, see [CLI parameter format description](https://help.aliyun.com/document_detail/110340.html).
-   * ### Usage notes
-   * - Send a dry run request by using the DryRun parameter to check parameter validity and authorization status.
-   * - When performing a paged query for the first page, simply set `MaxResults` to limit the number of returned entries. The `NextToken` value in the response is used as the token to query the next page. When performing a paged query for subsequent pages, set the `NextToken` parameter to the `NextToken` value obtained from the previous response, and set `MaxResults` to limit the number of returned entries.
+   * - When you call API operations by using Alibaba Cloud CLI, the values of request parameters of different data types must meet the format requirements. For more information, see [Format description of CLI parameters](https://help.aliyun.com/document_detail/110340.html).
+   * ### Recommendations
+   * - You can send a dry run request by using the DryRun request parameter to check the parameter validity and authorization status.
+   * - When you perform a paged query for the first page, you only need to set `MaxResults` to limit the number of entries to return. The `NextToken` value in the response is used as the token to query the next page. When you perform a paged query for subsequent pages, set the `NextToken` parameter to the `NextToken` value obtained from the previous response, and set `MaxResults` to limit the number of entries to return.
    * 
    * @param request - DescribeInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16749,14 +16749,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of instances based on specified request conditions and retrieves the details of the instances.
+   * Queries a list of instances based on specified conditions and retrieves the details of the instances.
    * 
    * @remarks
    * ### Before you begin
-   * - When you call API operations by using the Alibaba Cloud CLI, the values of request parameters of different data types must meet the format requirements. For more information, see [CLI parameter format description](https://help.aliyun.com/document_detail/110340.html).
-   * ### Usage notes
-   * - Send a dry run request by using the DryRun parameter to check parameter validity and authorization status.
-   * - When performing a paged query for the first page, simply set `MaxResults` to limit the number of returned entries. The `NextToken` value in the response is used as the token to query the next page. When performing a paged query for subsequent pages, set the `NextToken` parameter to the `NextToken` value obtained from the previous response, and set `MaxResults` to limit the number of returned entries.
+   * - When you call API operations by using Alibaba Cloud CLI, the values of request parameters of different data types must meet the format requirements. For more information, see [Format description of CLI parameters](https://help.aliyun.com/document_detail/110340.html).
+   * ### Recommendations
+   * - You can send a dry run request by using the DryRun request parameter to check the parameter validity and authorization status.
+   * - When you perform a paged query for the first page, you only need to set `MaxResults` to limit the number of entries to return. The `NextToken` value in the response is used as the token to query the next page. When you perform a paged query for subsequent pages, set the `NextToken` parameter to the `NextToken` value obtained from the previous response, and set `MaxResults` to limit the number of entries to return.
    * 
    * @param request - DescribeInstancesRequest
    * @returns DescribeInstancesResponse
@@ -20794,10 +20794,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the warm-up information of snapshots, such as the warm-up status, warm-up retention period, and the number of concurrent disk creations.
+   * Queries the prefetch information of snapshots, such as the snapshot prefetch status, prefetch retention period, and the number of disks that can be concurrently created.
    * 
    * @remarks
-   * Before calling this operation, read [Snapshot warm-up](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch) carefully.
+   * Read [Snapshot prefetch](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch) carefully before you call this operation.
    * 
    * @param request - DescribeSnapshotWarmupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -20852,10 +20852,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the warm-up information of snapshots, such as the warm-up status, warm-up retention period, and the number of concurrent disk creations.
+   * Queries the prefetch information of snapshots, such as the snapshot prefetch status, prefetch retention period, and the number of disks that can be concurrently created.
    * 
    * @remarks
-   * Before calling this operation, read [Snapshot warm-up](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch) carefully.
+   * Read [Snapshot prefetch](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch) carefully before you call this operation.
    * 
    * @param request - DescribeSnapshotWarmupsRequest
    * @returns DescribeSnapshotWarmupsResponse
@@ -23205,10 +23205,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables the snapshot prefetching capability in a specified zone. After the prefetching capability is disabled, you can no longer use the snapshot to create cloud disks with lossless performance.
+   * Disables the snapshot prefetching capability in a specified zone. After the prefetching capability is disabled, you can no longer use the snapshot to create cloud disks without performance loss.
    * 
    * @remarks
-   * *Make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch#19df2edbaan40) and [pricing](https://www.aliyun.com/price/product#/ecs/detail/vm) of snapshot prefetching before you call this operation.**
+   * *Make sure that you fully understand the [billing method](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch#19df2edbaan40) and [pricing](https://www.aliyun.com/price/product#/ecs/detail/vm) of snapshot prefetching before you call this operation.**
    * Before you call this operation, read [Snapshot prefetching](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch) carefully.
    * 
    * @param request - DisableSnapshotWarmupRequest
@@ -23256,10 +23256,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables the snapshot prefetching capability in a specified zone. After the prefetching capability is disabled, you can no longer use the snapshot to create cloud disks with lossless performance.
+   * Disables the snapshot prefetching capability in a specified zone. After the prefetching capability is disabled, you can no longer use the snapshot to create cloud disks without performance loss.
    * 
    * @remarks
-   * *Make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch#19df2edbaan40) and [pricing](https://www.aliyun.com/price/product#/ecs/detail/vm) of snapshot prefetching before you call this operation.**
+   * *Make sure that you fully understand the [billing method](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch#19df2edbaan40) and [pricing](https://www.aliyun.com/price/product#/ecs/detail/vm) of snapshot prefetching before you call this operation.**
    * Before you call this operation, read [Snapshot prefetching](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch) carefully.
    * 
    * @param request - DisableSnapshotWarmupRequest
@@ -23511,10 +23511,10 @@ export default class Client extends OpenApi {
    * Enables snapshot prefetching in multiple specified zones. After the snapshot is prefetched, you can use it to create disks with lossless performance in the specified zones.
    * 
    * @remarks
-   * *Make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch#19df2edbaan40) and [pricing](https://www.aliyun.com/price/product#/ecs/detail/vm) of snapshot prefetching before you call this operation.**
+   * *Before you call this operation, make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch#19df2edbaan40) and [pricing](https://www.aliyun.com/price/product#/ecs/detail/vm) of snapshot prefetching.**
    * Before you call this operation, read [Snapshot prefetching](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch) carefully.
    * When you call this operation, take note of the following items:
-   * - To modify the prefetching configuration of a snapshot in a zone, you can call this operation again.
+   * - If you need to adjust the prefetching configuration of a snapshot in a zone, you can call this operation again to adjust the configuration.
    * 
    * @param request - EnableSnapshotWarmupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -23572,10 +23572,10 @@ export default class Client extends OpenApi {
    * Enables snapshot prefetching in multiple specified zones. After the snapshot is prefetched, you can use it to create disks with lossless performance in the specified zones.
    * 
    * @remarks
-   * *Make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch#19df2edbaan40) and [pricing](https://www.aliyun.com/price/product#/ecs/detail/vm) of snapshot prefetching before you call this operation.**
+   * *Before you call this operation, make sure that you fully understand the [billing methods](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch#19df2edbaan40) and [pricing](https://www.aliyun.com/price/product#/ecs/detail/vm) of snapshot prefetching.**
    * Before you call this operation, read [Snapshot prefetching](https://www.alibabacloud.com/help/en/ecs/user-guide/public-preview-snapshot-prefetch) carefully.
    * When you call this operation, take note of the following items:
-   * - To modify the prefetching configuration of a snapshot in a zone, you can call this operation again.
+   * - If you need to adjust the prefetching configuration of a snapshot in a zone, you can call this operation again to adjust the configuration.
    * 
    * @param request - EnableSnapshotWarmupRequest
    * @returns EnableSnapshotWarmupResponse
@@ -26770,25 +26770,25 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the category of a disk or the ESSD performance level of an enterprise SSD disk (not a standard SSD). You cannot change the category of a regional Enterprise SSD (ESSD), basic disk, elastic ephemeral disk, or local disk.
+   * Modifies the category of a disk or the performance level (PL) of an enterprise SSD. You cannot modify the category of regional Enterprise SSD (ESSD), basic disks, elastic ephemeral disks, or local disks.
    * 
    * @remarks
    * <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/disk/detail) of disks.
-   * Change the specifications during off-peak hours to minimize the impact on your business.
+   * To minimize the impact on your business, perform the modification during off-peak hours.
    * When you call this operation, take note of the following items:
-   * - Modify the ESSD performance level of an enterprise SSD disk (not a standard SSD):
-   *     - You can only upgrade the performance level (PL) of a subscription enterprise SSD disk (not a standard SSD).
-   *     - You can upgrade or lower the performance level (PL) of a pay-as-you-go enterprise SSD disk (not a standard SSD), but you cannot downgrade to PL0.
-   *     - The enterprise SSD disk (not a standard SSD) must be in the **In use** (In_use) or **Available to attach** (Available) state.
-   *     - If the enterprise SSD disk (not a standard SSD) is attached to an ECS instance, the instance must be in the **Running** (Running) or **Stopped** (Stopped) state. The instance cannot be expired or have overdue payments.
-   *     - The ESSD performance level of an enterprise SSD disk (not a standard SSD) is limited by its capacity. If you cannot upgrade the performance level (PL), resize the disk ([ResizeDisk](https://help.aliyun.com/document_detail/25522.html)) and try again. For more information, see [enterprise SSDs](https://help.aliyun.com/document_detail/122389.html).
-   * - For precautions on changing the category of a disk, see [Change the category of a disk](~~161980#section_s4a_to0_1jx~~).
-   * - For the upgrade or downgrade support of different disk categories, see [Disk categories that support upgrade or downgrade](~~161980#eb8bb54032nho~~).
-   * <props="china">* Disks with the multi-attach attribute enabled do not support specification changes.
-   * After the specifications of a disk are changed, the billing changes as follows:
-   * - Pay-as-you-go disks: Billed based on the new disk category.
-   * - Subscription disks: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old specifications and the remaining days (from 00:00 the next day to the end of the validity period).
-   * For more information about disk billing, see [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
+   * - Modify the performance level (PL) of an enterprise SSD:
+   *     - You can only upgrade the performance level (PL) of a subscription enterprise SSD.
+   *     - You can upgrade or downgrade the performance level (PL) of a pay-as-you-go enterprise SSD, but you cannot downgrade it to PL0.
+   *     - The enterprise SSD must be in the **In Use** (In_use) or **Available** (not attached) state.
+   *     - If the enterprise SSD is attached to an ECS instance, the instance must be in the **Running** (Running) or **Stopped** (Stopped) state. The instance cannot be expired or have overdue payments.
+   *     - The ESSD performance level is limited by its capacity. If you cannot upgrade the performance level, you can expand the disk ([ResizeDisk](https://help.aliyun.com/document_detail/25522.html)) and try again. For more information, see [enterprise SSD](https://help.aliyun.com/document_detail/122389.html).
+   * - For precautions on modifying the category of a disk, see [Modify the category of a disk](~~161980#section_s4a_to0_1jx~~).
+   * - For the disk categories that support upgrade or downgrade, see [Disk categories that support upgrade or downgrade](~~161980#eb8bb54032nho~~).
+   * <props="china">* Disks for which the multi-attach attribute is enabled do not support disk upgrade or downgrade.
+   * After a cloud disk is modified, the billing changes are as follows:
+   * - Pay-as-you-go cloud disks: Billed based on the new cloud disk category.
+   * - Subscription cloud disks: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).
+   * For more information about cloud disk billing, see [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
    * 
    * @param request - ModifyDiskSpecRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -26859,25 +26859,25 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the category of a disk or the ESSD performance level of an enterprise SSD disk (not a standard SSD). You cannot change the category of a regional Enterprise SSD (ESSD), basic disk, elastic ephemeral disk, or local disk.
+   * Modifies the category of a disk or the performance level (PL) of an enterprise SSD. You cannot modify the category of regional Enterprise SSD (ESSD), basic disks, elastic ephemeral disks, or local disks.
    * 
    * @remarks
    * <props="china">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/disk/detail) of disks.
-   * Change the specifications during off-peak hours to minimize the impact on your business.
+   * To minimize the impact on your business, perform the modification during off-peak hours.
    * When you call this operation, take note of the following items:
-   * - Modify the ESSD performance level of an enterprise SSD disk (not a standard SSD):
-   *     - You can only upgrade the performance level (PL) of a subscription enterprise SSD disk (not a standard SSD).
-   *     - You can upgrade or lower the performance level (PL) of a pay-as-you-go enterprise SSD disk (not a standard SSD), but you cannot downgrade to PL0.
-   *     - The enterprise SSD disk (not a standard SSD) must be in the **In use** (In_use) or **Available to attach** (Available) state.
-   *     - If the enterprise SSD disk (not a standard SSD) is attached to an ECS instance, the instance must be in the **Running** (Running) or **Stopped** (Stopped) state. The instance cannot be expired or have overdue payments.
-   *     - The ESSD performance level of an enterprise SSD disk (not a standard SSD) is limited by its capacity. If you cannot upgrade the performance level (PL), resize the disk ([ResizeDisk](https://help.aliyun.com/document_detail/25522.html)) and try again. For more information, see [enterprise SSDs](https://help.aliyun.com/document_detail/122389.html).
-   * - For precautions on changing the category of a disk, see [Change the category of a disk](~~161980#section_s4a_to0_1jx~~).
-   * - For the upgrade or downgrade support of different disk categories, see [Disk categories that support upgrade or downgrade](~~161980#eb8bb54032nho~~).
-   * <props="china">* Disks with the multi-attach attribute enabled do not support specification changes.
-   * After the specifications of a disk are changed, the billing changes as follows:
-   * - Pay-as-you-go disks: Billed based on the new disk category.
-   * - Subscription disks: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old specifications and the remaining days (from 00:00 the next day to the end of the validity period).
-   * For more information about disk billing, see [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
+   * - Modify the performance level (PL) of an enterprise SSD:
+   *     - You can only upgrade the performance level (PL) of a subscription enterprise SSD.
+   *     - You can upgrade or downgrade the performance level (PL) of a pay-as-you-go enterprise SSD, but you cannot downgrade it to PL0.
+   *     - The enterprise SSD must be in the **In Use** (In_use) or **Available** (not attached) state.
+   *     - If the enterprise SSD is attached to an ECS instance, the instance must be in the **Running** (Running) or **Stopped** (Stopped) state. The instance cannot be expired or have overdue payments.
+   *     - The ESSD performance level is limited by its capacity. If you cannot upgrade the performance level, you can expand the disk ([ResizeDisk](https://help.aliyun.com/document_detail/25522.html)) and try again. For more information, see [enterprise SSD](https://help.aliyun.com/document_detail/122389.html).
+   * - For precautions on modifying the category of a disk, see [Modify the category of a disk](~~161980#section_s4a_to0_1jx~~).
+   * - For the disk categories that support upgrade or downgrade, see [Disk categories that support upgrade or downgrade](~~161980#eb8bb54032nho~~).
+   * <props="china">* Disks for which the multi-attach attribute is enabled do not support disk upgrade or downgrade.
+   * After a cloud disk is modified, the billing changes are as follows:
+   * - Pay-as-you-go cloud disks: Billed based on the new cloud disk category.
+   * - Subscription cloud disks: Within the billing cycle, the supplementary fee is calculated based on the price difference between the new and old configurations and the remaining days (from 00:00 the next day to the end of the validity period).
+   * For more information about cloud disk billing, see [Block storage billing](https://help.aliyun.com/document_detail/179022.html).
    * 
    * @param request - ModifyDiskSpecRequest
    * @returns ModifyDiskSpecResponse
@@ -27718,10 +27718,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the attributes of an ECS instance, including the password, instance name, hostname, security groups, MTU, and user data.
+   * Modifies the property of an ECS instance, such as the password, instance name, hostname, security group, MTU, and user data.
    * 
    * @remarks
-   * This operation is not supported for instances that are locked for security reasons. For more information, see [Impact of resource security locks on API operations](https://help.aliyun.com/document_detail/25695.html).
+   * This operation is not supported for instances that are locked for security reasons. For more information, see [Impact of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
    * 
    * @param request - ModifyInstanceAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -27828,10 +27828,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the attributes of an ECS instance, including the password, instance name, hostname, security groups, MTU, and user data.
+   * Modifies the property of an ECS instance, such as the password, instance name, hostname, security group, MTU, and user data.
    * 
    * @remarks
-   * This operation is not supported for instances that are locked for security reasons. For more information, see [Impact of resource security locks on API operations](https://help.aliyun.com/document_detail/25695.html).
+   * This operation is not supported for instances that are locked for security reasons. For more information, see [Impact of resource security locks on API calls](https://help.aliyun.com/document_detail/25695.html).
    * 
    * @param request - ModifyInstanceAttributeRequest
    * @returns ModifyInstanceAttributeResponse
@@ -28748,16 +28748,16 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * <props="china">
-   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of Elastic Compute Service (ECS).**
+   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.**
    * <props="intl">
    * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.**
-   * Before you [change the instance type of a pay-as-you-go instance](https://help.aliyun.com/document_detail/60051.html), you can call the [DescribeResourcesModification](https://help.aliyun.com/document_detail/66187.html) operation to query the instance types to which the current instance can be changed.
+   * Before you [change the instance type of a pay-as-you-go instance](https://help.aliyun.com/document_detail/60051.html), you can call [DescribeResourcesModification](https://help.aliyun.com/document_detail/66187.html) to query the instance types to which the instance can be changed.
    * **Precautions**
-   * - Your account must not have overdue payments.
-   * - Each time you call this operation, you can modify only one configuration item. Specifically, you can either modify the instance type or adjust the public bandwidth in a single call.
-   * - The instance must be in the **Running** (`Running`) or **Stopped** (`Stopped`) state when you adjust the public bandwidth. The modification takes effect immediately.
-   * - The instance must be in the **Stopped** (`Stopped`) state when you modify the instance type. The modification takes effect after you [start the instance](https://help.aliyun.com/document_detail/25441.html).
-   * > In a single region, the sum of the peak public bandwidth values of all instances that use the pay-by-bandwidth billing method within a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
+   * - Your account must have no overdue payments.
+   * - You can modify only one configuration item each time you invoke the operation. Specifically, you can either change the instance type or adjust the public bandwidth in a single invocation.
+   * - The instance status must be **Running** (`Running`) or **Stopped** (`Stopped`) to adjust the public bandwidth. The modification takes effect immediately.
+   * - The instance status must be **Stopped** (`Stopped`) to change the instance type. The modification takes effect after you [start the instance](https://help.aliyun.com/document_detail/25441.html).
+   * > In a single region, the sum of the peak public bandwidth values of all instances that use the pay-by-bandwidth billing method under a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
    * 
    * @param request - ModifyInstanceSpecRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -28852,16 +28852,16 @@ export default class Client extends OpenApi {
    * 
    * @remarks
    * <props="china">
-   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of Elastic Compute Service (ECS).**
+   * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.**
    * <props="intl">
    * **Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.**
-   * Before you [change the instance type of a pay-as-you-go instance](https://help.aliyun.com/document_detail/60051.html), you can call the [DescribeResourcesModification](https://help.aliyun.com/document_detail/66187.html) operation to query the instance types to which the current instance can be changed.
+   * Before you [change the instance type of a pay-as-you-go instance](https://help.aliyun.com/document_detail/60051.html), you can call [DescribeResourcesModification](https://help.aliyun.com/document_detail/66187.html) to query the instance types to which the instance can be changed.
    * **Precautions**
-   * - Your account must not have overdue payments.
-   * - Each time you call this operation, you can modify only one configuration item. Specifically, you can either modify the instance type or adjust the public bandwidth in a single call.
-   * - The instance must be in the **Running** (`Running`) or **Stopped** (`Stopped`) state when you adjust the public bandwidth. The modification takes effect immediately.
-   * - The instance must be in the **Stopped** (`Stopped`) state when you modify the instance type. The modification takes effect after you [start the instance](https://help.aliyun.com/document_detail/25441.html).
-   * > In a single region, the sum of the peak public bandwidth values of all instances that use the pay-by-bandwidth billing method within a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
+   * - Your account must have no overdue payments.
+   * - You can modify only one configuration item each time you invoke the operation. Specifically, you can either change the instance type or adjust the public bandwidth in a single invocation.
+   * - The instance status must be **Running** (`Running`) or **Stopped** (`Stopped`) to adjust the public bandwidth. The modification takes effect immediately.
+   * - The instance status must be **Stopped** (`Stopped`) to change the instance type. The modification takes effect after you [start the instance](https://help.aliyun.com/document_detail/25441.html).
+   * > In a single region, the sum of the peak public bandwidth values of all instances that use the pay-by-bandwidth billing method under a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
    * 
    * @param request - ModifyInstanceSpecRequest
    * @returns ModifyInstanceSpecResponse
@@ -34764,33 +34764,33 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates multiple ECS instances in a batch. This operation supports automatic startup, public IP address allocation, and automatic release time configuration.
+   * Creates one or more ECS instances in a batch, and supports automatic startup, public IP address allocation, and automatic release time configuration.
    * 
    * @remarks
    * <props="china">
-   * Creating instances incurs fees. Billable items include [instance types](https://help.aliyun.com/document_detail/25398.html), [images](https://help.aliyun.com/document_detail/179021.html), [block storage](https://help.aliyun.com/document_detail/179022.html), and [public bandwidth](https://help.aliyun.com/document_detail/25411.html). Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of Elastic Compute Service (ECS).
-   * <props="intl">Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.
-   * This operation is asynchronous. After a request to create instances is sent, the instance IDs are returned. However, the instances are not immediately created and started. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance status. If the returned status is Running, the instances are created and started.
+   * Creating an instance incurs fees. Billable items include [instance types](https://help.aliyun.com/document_detail/25398.html), [images](https://help.aliyun.com/document_detail/179021.html), [block storage](https://help.aliyun.com/document_detail/179022.html), and [public bandwidth](https://help.aliyun.com/document_detail/25411.html). Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.
+   * <props="intl">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.
+   * This operation is asynchronous. After a create instance request is sent, the instance ID is returned. However, the instance is not immediately created and started. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance information. If the returned status is Running, the instance is created and started.
    * ### Before you begin
    * <props="china">
    * - Make sure that your account has passed real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-   * - If the resource inventory is insufficient to create the instances, Alibaba Cloud immediately sends an instance creation failure event (SystemFailure.Delete). You can call [DescribeInstanceHistoryEvents](https://help.aliyun.com/document_detail/2679897.html) to check whether an instance creation failure event exists. For more information, see [Instance creation failure events](https://help.aliyun.com/document_detail/2545990.html).
+   * - If the resource inventory is insufficient to create the instance, Alibaba Cloud immediately sends an instance creation failure event (SystemFailure.Delete). You can call [DescribeInstanceHistoryEvents](https://help.aliyun.com/document_detail/2679897.html) to check whether an instance creation failure event exists. For more information, see [Instance creation failure events](https://help.aliyun.com/document_detail/2545990.html).
    * - Make sure that the total number of instances or vCPUs across all instance types does not exceed the system quota. For more information, see [Quota Center](https://quotas.console.aliyun.com/products/ecs/quotas).
-   * - Before creating a VPC-type instance, [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding Alibaba Cloud region.
+   * - Before you create a VPC-type instance, [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding Alibaba Cloud region.
    * ### Precautions
    * - If the billing method of the instance is subscription (`PrePaid`), available coupons are used by default during payment.
    * - A single request can create up to 100 instances. To create more than 100 instances, we recommend that you invoke multiple requests in batches or concurrently.
    * - If the value of the `InternetMaxBandwidthOut` parameter is greater than 0, a public IP address is automatically allocated to the instance.
    * > In a single region, the sum of the peak public bandwidth values of all instances that use the pay-by-bandwidth billing method within a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
-   * ### Best practices
-   * - **Testing scenarios**: You can use the setting `DryRun=true` to send a dry run request.
-   * - **Releasing instances**: You can use the `AutoReleaseTime` parameter to specify an automatic release time for the instance, or invoke the [DeleteInstances](https://help.aliyun.com/document_detail/2679710.html) operation for manual release.
-   * - **Management and retrieve**: We recommend that you specify tags (`Tag.N.Key` and `Tag.N.Value`) for instances launched in each batch, and add sequential suffixes (`UniqueSuffix`) to hostnames (`HostName`) and instance names (`InstanceName`). For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+   * ### Usage suggestions
+   * - **Test scenarios**: You can send a dry run request by setting `DryRun` to true.
+   * - **Release instances**: You can set the automatic release time of an instance by using the `AutoReleaseTime` parameter, or invoke the [DeleteInstances](https://help.aliyun.com/document_detail/2679710.html) operation for manual release of the instance.
+   * - **Management and retrieval**: We recommend that you specify tags (`Tag.N.Key` and `Tag.N.Value`) for instances created in each batch, and add sequential suffixes (`UniqueSuffix`) to hostnames (`HostName`) and instance names (`InstanceName`). For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
    * - **Launch templates**: Instance launch templates save you the trouble of entering a large number of configuration parameters each time you create an instance. You can invoke the [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) operation to create a launch template, and then specify `LaunchTemplateId` and `LaunchTemplateVersion` in the `RunInstances` request to use the launch template.
-   * - **Disabling hyper-threading**: In memory-intensive business scenarios, you can use the setting `CpuOptions.ThreadsPerCore=1` to shutdown hyper-threading and increase the memory ratio.
-   * - **Enabling jumbo frames**: You can specify `NetworkOptions.EnableJumboFrame=true` to enable the jumbo frame attribute during instance creation. For more information, see [MTU of ECS instances](https://help.aliyun.com/document_detail/200512.html).
+   * - **Shutdown hyper-threading**: In memory-intensive business scenarios, you can set `CpuOptions.ThreadsPerCore` to 1 to shutdown hyper-threading and increase the memory-to-vCPU ratio.
+   * - **Enable jumbo frames**: You can set `NetworkOptions.EnableJumboFrame` to true to enable the jumbo frame attribute when you create an instance. For more information, see [MTU of ECS instances](https://help.aliyun.com/document_detail/200512.html).
    * ## Sample requests
-   * Assume that you want to create ECS instances in the China (Hangzhou) region. You want to use a specific image, instance type, security group, and vSwitch, configure a system disk and data disks of specific sizes, and allocate a public IP address and set an instance name and password. The relevant request parameters are configured as follows:
+   * Assume that you want to create ECS instances in the China (Hangzhou) region. You want to use a specific image, instance type, security group, and vSwitch, configure a system disk and data disks of specific sizes, allocate a public IP address, and set the instance name and password. The request parameters are configured as follows:
    * ```
    * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
    * ImageId:"aliyun_3_x64_20G_alibase_20221102.vhd", // Set the image ID.
@@ -34798,24 +34798,24 @@ export default class Client extends OpenApi {
    * SecurityGroupId:"sg-bp150uqocpf9jj70****", // Set the security group ID.
    * VSwitchId:"vsw-bp1qo7s91cbch5i4l****", // Set the vSwitch ID.
    * SystemDisk:{
-   *   Category:"cloud_essd", // Set the system disk category to ESSD.
+   *   Category:"cloud_essd", // Set the system disk category to enterprise SSD.
    *   Size:40, // Set the system disk size to 40 GiB.
    * },
    * DataDisk:[
    *   {
-   *     Category:"cloud_essd", // Set the data disk category to ESSD.
+   *     Category:"cloud_essd", // Set the data disk category to enterprise SSD.
    *     Size:100, // Set the data disk size to 100 GiB.
    *   }
    * ],
-   * HostName:"ECS-test", // Set the instance hostname.
-   * Password:"ECS@test1234", // Set the instance logon password.
+   * HostName:"ECS-test", // Set the hostname of the instance.
+   * Password:"ECS@test1234", // Set the logon password of the instance.
    * InternetMaxBandwidthOut:10 // Set the outbound public bandwidth to 10 Mbit/s.
    * ```
    * Based on the preceding configurations, create instances of different types:
    * <details>
    * <summary>Example: Create five subscription instances with auto-renewal enabled</summary>
    * ```
-   * Amount:5, // Set the number of instances to 5.
+   * Amount:5, // Set the number of instances to create to 5.
    * InstanceChargeType:"PrePaid", // Set the billing method to subscription.
    * PeriodUnit:"Month", // Set the billing cycle unit to Month.
    * Period:1, // Set the billing cycle to 1 month.
@@ -34826,32 +34826,32 @@ export default class Client extends OpenApi {
    * <details>
    * <summary>Example: Create 10 pay-as-you-go instances</summary>
    * ```
-   * Amount:10, // Set the number of instances to 10.
+   * Amount:10, // Set the number of instances to create to 10.
    * InstanceChargeType:"PostPaid", // Set the billing method to pay-as-you-go.
-   * SpotStrategy:"NoSpot" // Default value. Normal pay-as-you-go instances.
+   * SpotStrategy:"NoSpot" // Default value. Normal pay-as-you-go instance.
    * ```
    * </details>
    * <details>
    * <summary>Example: Create 20 spot instances and configure the bidding policy and protection period</summary>
    * ```
-   * Amount:20, // Set the number of instances to 20.
+   * Amount:20, // Set the number of instances to create to 20.
    * InstanceChargeType:"PostPaid",
    * SpotStrategy:"SpotAsPriceGo", // Set the bidding policy for spot instances to automatically bid based on the marketplace price.
    * SpotDuration:1 // Set the protection period of the spot instances to 1 hour.
    * ```
    * </details>
-   * Assume that you have created a launch template by invoking the [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) operation and now want to use the template to create ECS instances in the China (Hangzhou) region. Example:
+   * Assume that you have created an instance launch template by invoking the [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) operation and now want to use the template to create ECS instances in the China (Hangzhou) region. Example:
    * <details>
-   * <summary>Example: Create 10 ECS instances based on a launch template</summary>
+   * <summary>Example: Create 10 ECS instances based on an instance launch template</summary>
    * ```
    * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
-   * Amount:10, // Set the number of instances to 10.
+   * Amount:10, // Set the number of instances to create to 10.
    * LaunchTemplateId:"lt-bp14xczpoxvb6rre****" // Set the launch template ID.
    * ```
    * </details>
-   * >Notice: If both instance parameters and template parameters are specified, the instance parameters take precedence. For example, if the billing method in the template is subscription and `InstanceChargeType` is set to `PostPaid`, the created instances are pay-as-you-go instances.</notice>
+   * >Notice: If both instance parameters and template parameters are specified, the instance parameters take precedence. For example, if the billing method in the template is subscription and `InstanceChargeType` is set to `PostPaid`, a pay-as-you-go instance is created.</notice>
    * <details>
-   * <summary>Example: Create one instance by using a full image (a full image that includes both the system disk and data disks)</summary>
+   * <summary>Example: Create one instance by using a full image (a whole-instance image that includes the system disk and data disks)</summary>
    * ```
    * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
    * ImageId = m-bp13ohd32cvzpq9e****, // Custom image ID
@@ -34863,7 +34863,7 @@ export default class Client extends OpenApi {
    * DataDisk.1.Device = /dev/xvdb, // Set the attach point of the data disk included in the full image.
    * DataDisk.1.Size = 50, // Set the size of the data disk included in the full image.
    * DataDisk.1.Category = cloud_essd, // Set the category of the data disk included in the full image.
-   * DataDisk.2.Device = /dev/xvdc, // Set the attach point of the new data disk. If you want to use the new data disk to replace the data disk included in the full image, you can set DataDisk.1.Device = /dev/xvdb (the default attach point of the data disk in the full image).
+   * DataDisk.2.Device = /dev/xvdc, // Set the attach point of the new data disk. If you want to use the new data disk to replace the data disk included in the full image, you can set `DataDisk.1.Device` to `/dev/xvdb` (the default attach point of the data disk in the full image).
    * DataDisk.2.Size = 70, // Set the size of the new data disk.
    * DataDisk.2.Category = cloud_auto, // Set the category of the new data disk.
    * ```
@@ -35214,33 +35214,33 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates multiple ECS instances in a batch. This operation supports automatic startup, public IP address allocation, and automatic release time configuration.
+   * Creates one or more ECS instances in a batch, and supports automatic startup, public IP address allocation, and automatic release time configuration.
    * 
    * @remarks
    * <props="china">
-   * Creating instances incurs fees. Billable items include [instance types](https://help.aliyun.com/document_detail/25398.html), [images](https://help.aliyun.com/document_detail/179021.html), [block storage](https://help.aliyun.com/document_detail/179022.html), and [public bandwidth](https://help.aliyun.com/document_detail/25411.html). Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of Elastic Compute Service (ECS).
-   * <props="intl">Before calling this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.
-   * This operation is asynchronous. After a request to create instances is sent, the instance IDs are returned. However, the instances are not immediately created and started. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance status. If the returned status is Running, the instances are created and started.
+   * Creating an instance incurs fees. Billable items include [instance types](https://help.aliyun.com/document_detail/25398.html), [images](https://help.aliyun.com/document_detail/179021.html), [block storage](https://help.aliyun.com/document_detail/179022.html), and [public bandwidth](https://help.aliyun.com/document_detail/25411.html). Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of ECS.
+   * <props="intl">Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/zh/pricing-calculator#/commodity/vm_intl) of ECS.
+   * This operation is asynchronous. After a create instance request is sent, the instance ID is returned. However, the instance is not immediately created and started. You can call [DescribeInstanceStatus](https://help.aliyun.com/document_detail/2679688.html) to query the instance information. If the returned status is Running, the instance is created and started.
    * ### Before you begin
    * <props="china">
    * - Make sure that your account has passed real-name verification. For more information, see [Real-name verification](https://help.aliyun.com/document_detail/48263.html).
-   * - If the resource inventory is insufficient to create the instances, Alibaba Cloud immediately sends an instance creation failure event (SystemFailure.Delete). You can call [DescribeInstanceHistoryEvents](https://help.aliyun.com/document_detail/2679897.html) to check whether an instance creation failure event exists. For more information, see [Instance creation failure events](https://help.aliyun.com/document_detail/2545990.html).
+   * - If the resource inventory is insufficient to create the instance, Alibaba Cloud immediately sends an instance creation failure event (SystemFailure.Delete). You can call [DescribeInstanceHistoryEvents](https://help.aliyun.com/document_detail/2679897.html) to check whether an instance creation failure event exists. For more information, see [Instance creation failure events](https://help.aliyun.com/document_detail/2545990.html).
    * - Make sure that the total number of instances or vCPUs across all instance types does not exceed the system quota. For more information, see [Quota Center](https://quotas.console.aliyun.com/products/ecs/quotas).
-   * - Before creating a VPC-type instance, [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding Alibaba Cloud region.
+   * - Before you create a VPC-type instance, [create a VPC](https://help.aliyun.com/document_detail/65430.html) in the corresponding Alibaba Cloud region.
    * ### Precautions
    * - If the billing method of the instance is subscription (`PrePaid`), available coupons are used by default during payment.
    * - A single request can create up to 100 instances. To create more than 100 instances, we recommend that you invoke multiple requests in batches or concurrently.
    * - If the value of the `InternetMaxBandwidthOut` parameter is greater than 0, a public IP address is automatically allocated to the instance.
    * > In a single region, the sum of the peak public bandwidth values of all instances that use the pay-by-bandwidth billing method within a single Alibaba Cloud account is limited. For more information, see [Public bandwidth limits](~~25412#BandwidthQuota~~).
-   * ### Best practices
-   * - **Testing scenarios**: You can use the setting `DryRun=true` to send a dry run request.
-   * - **Releasing instances**: You can use the `AutoReleaseTime` parameter to specify an automatic release time for the instance, or invoke the [DeleteInstances](https://help.aliyun.com/document_detail/2679710.html) operation for manual release.
-   * - **Management and retrieve**: We recommend that you specify tags (`Tag.N.Key` and `Tag.N.Value`) for instances launched in each batch, and add sequential suffixes (`UniqueSuffix`) to hostnames (`HostName`) and instance names (`InstanceName`). For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
+   * ### Usage suggestions
+   * - **Test scenarios**: You can send a dry run request by setting `DryRun` to true.
+   * - **Release instances**: You can set the automatic release time of an instance by using the `AutoReleaseTime` parameter, or invoke the [DeleteInstances](https://help.aliyun.com/document_detail/2679710.html) operation for manual release of the instance.
+   * - **Management and retrieval**: We recommend that you specify tags (`Tag.N.Key` and `Tag.N.Value`) for instances created in each batch, and add sequential suffixes (`UniqueSuffix`) to hostnames (`HostName`) and instance names (`InstanceName`). For more information, see [Batch configure sequential instance names or hostnames](https://help.aliyun.com/document_detail/196048.html).
    * - **Launch templates**: Instance launch templates save you the trouble of entering a large number of configuration parameters each time you create an instance. You can invoke the [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) operation to create a launch template, and then specify `LaunchTemplateId` and `LaunchTemplateVersion` in the `RunInstances` request to use the launch template.
-   * - **Disabling hyper-threading**: In memory-intensive business scenarios, you can use the setting `CpuOptions.ThreadsPerCore=1` to shutdown hyper-threading and increase the memory ratio.
-   * - **Enabling jumbo frames**: You can specify `NetworkOptions.EnableJumboFrame=true` to enable the jumbo frame attribute during instance creation. For more information, see [MTU of ECS instances](https://help.aliyun.com/document_detail/200512.html).
+   * - **Shutdown hyper-threading**: In memory-intensive business scenarios, you can set `CpuOptions.ThreadsPerCore` to 1 to shutdown hyper-threading and increase the memory-to-vCPU ratio.
+   * - **Enable jumbo frames**: You can set `NetworkOptions.EnableJumboFrame` to true to enable the jumbo frame attribute when you create an instance. For more information, see [MTU of ECS instances](https://help.aliyun.com/document_detail/200512.html).
    * ## Sample requests
-   * Assume that you want to create ECS instances in the China (Hangzhou) region. You want to use a specific image, instance type, security group, and vSwitch, configure a system disk and data disks of specific sizes, and allocate a public IP address and set an instance name and password. The relevant request parameters are configured as follows:
+   * Assume that you want to create ECS instances in the China (Hangzhou) region. You want to use a specific image, instance type, security group, and vSwitch, configure a system disk and data disks of specific sizes, allocate a public IP address, and set the instance name and password. The request parameters are configured as follows:
    * ```
    * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
    * ImageId:"aliyun_3_x64_20G_alibase_20221102.vhd", // Set the image ID.
@@ -35248,24 +35248,24 @@ export default class Client extends OpenApi {
    * SecurityGroupId:"sg-bp150uqocpf9jj70****", // Set the security group ID.
    * VSwitchId:"vsw-bp1qo7s91cbch5i4l****", // Set the vSwitch ID.
    * SystemDisk:{
-   *   Category:"cloud_essd", // Set the system disk category to ESSD.
+   *   Category:"cloud_essd", // Set the system disk category to enterprise SSD.
    *   Size:40, // Set the system disk size to 40 GiB.
    * },
    * DataDisk:[
    *   {
-   *     Category:"cloud_essd", // Set the data disk category to ESSD.
+   *     Category:"cloud_essd", // Set the data disk category to enterprise SSD.
    *     Size:100, // Set the data disk size to 100 GiB.
    *   }
    * ],
-   * HostName:"ECS-test", // Set the instance hostname.
-   * Password:"ECS@test1234", // Set the instance logon password.
+   * HostName:"ECS-test", // Set the hostname of the instance.
+   * Password:"ECS@test1234", // Set the logon password of the instance.
    * InternetMaxBandwidthOut:10 // Set the outbound public bandwidth to 10 Mbit/s.
    * ```
    * Based on the preceding configurations, create instances of different types:
    * <details>
    * <summary>Example: Create five subscription instances with auto-renewal enabled</summary>
    * ```
-   * Amount:5, // Set the number of instances to 5.
+   * Amount:5, // Set the number of instances to create to 5.
    * InstanceChargeType:"PrePaid", // Set the billing method to subscription.
    * PeriodUnit:"Month", // Set the billing cycle unit to Month.
    * Period:1, // Set the billing cycle to 1 month.
@@ -35276,32 +35276,32 @@ export default class Client extends OpenApi {
    * <details>
    * <summary>Example: Create 10 pay-as-you-go instances</summary>
    * ```
-   * Amount:10, // Set the number of instances to 10.
+   * Amount:10, // Set the number of instances to create to 10.
    * InstanceChargeType:"PostPaid", // Set the billing method to pay-as-you-go.
-   * SpotStrategy:"NoSpot" // Default value. Normal pay-as-you-go instances.
+   * SpotStrategy:"NoSpot" // Default value. Normal pay-as-you-go instance.
    * ```
    * </details>
    * <details>
    * <summary>Example: Create 20 spot instances and configure the bidding policy and protection period</summary>
    * ```
-   * Amount:20, // Set the number of instances to 20.
+   * Amount:20, // Set the number of instances to create to 20.
    * InstanceChargeType:"PostPaid",
    * SpotStrategy:"SpotAsPriceGo", // Set the bidding policy for spot instances to automatically bid based on the marketplace price.
    * SpotDuration:1 // Set the protection period of the spot instances to 1 hour.
    * ```
    * </details>
-   * Assume that you have created a launch template by invoking the [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) operation and now want to use the template to create ECS instances in the China (Hangzhou) region. Example:
+   * Assume that you have created an instance launch template by invoking the [CreateLaunchTemplate](https://help.aliyun.com/document_detail/2679729.html) operation and now want to use the template to create ECS instances in the China (Hangzhou) region. Example:
    * <details>
-   * <summary>Example: Create 10 ECS instances based on a launch template</summary>
+   * <summary>Example: Create 10 ECS instances based on an instance launch template</summary>
    * ```
    * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
-   * Amount:10, // Set the number of instances to 10.
+   * Amount:10, // Set the number of instances to create to 10.
    * LaunchTemplateId:"lt-bp14xczpoxvb6rre****" // Set the launch template ID.
    * ```
    * </details>
-   * >Notice: If both instance parameters and template parameters are specified, the instance parameters take precedence. For example, if the billing method in the template is subscription and `InstanceChargeType` is set to `PostPaid`, the created instances are pay-as-you-go instances.</notice>
+   * >Notice: If both instance parameters and template parameters are specified, the instance parameters take precedence. For example, if the billing method in the template is subscription and `InstanceChargeType` is set to `PostPaid`, a pay-as-you-go instance is created.</notice>
    * <details>
-   * <summary>Example: Create one instance by using a full image (a full image that includes both the system disk and data disks)</summary>
+   * <summary>Example: Create one instance by using a full image (a whole-instance image that includes the system disk and data disks)</summary>
    * ```
    * RegionId:"cn-hangzhou", // Set the region to China (Hangzhou).
    * ImageId = m-bp13ohd32cvzpq9e****, // Custom image ID
@@ -35313,7 +35313,7 @@ export default class Client extends OpenApi {
    * DataDisk.1.Device = /dev/xvdb, // Set the attach point of the data disk included in the full image.
    * DataDisk.1.Size = 50, // Set the size of the data disk included in the full image.
    * DataDisk.1.Category = cloud_essd, // Set the category of the data disk included in the full image.
-   * DataDisk.2.Device = /dev/xvdc, // Set the attach point of the new data disk. If you want to use the new data disk to replace the data disk included in the full image, you can set DataDisk.1.Device = /dev/xvdb (the default attach point of the data disk in the full image).
+   * DataDisk.2.Device = /dev/xvdc, // Set the attach point of the new data disk. If you want to use the new data disk to replace the data disk included in the full image, you can set `DataDisk.1.Device` to `/dev/xvdb` (the default attach point of the data disk in the full image).
    * DataDisk.2.Size = 70, // Set the size of the new data disk.
    * DataDisk.2.Category = cloud_auto, // Set the category of the new data disk.
    * ```

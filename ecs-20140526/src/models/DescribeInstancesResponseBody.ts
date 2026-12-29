@@ -58,8 +58,40 @@ export class DescribeInstancesResponseBodyInstancesInstanceClockOptions extends 
   }
 }
 
+export class DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms extends $dara.Model {
+  allowedCpuPlatform?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      allowedCpuPlatform: 'AllowedCpuPlatform',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      allowedCpuPlatform: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.allowedCpuPlatform)) {
+      $dara.Model.validateArray(this.allowedCpuPlatform);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeInstancesResponseBodyInstancesInstanceCpuOptions extends $dara.Model {
+  allowedCpuPlatforms?: DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms;
   coreCount?: number;
+  /**
+   * @example
+   * intel
+   */
+  cpuPlatform?: string;
   enableVISST?: boolean;
   enableVRDT?: boolean;
   /**
@@ -73,7 +105,9 @@ export class DescribeInstancesResponseBodyInstancesInstanceCpuOptions extends $d
   turboMode?: string;
   static names(): { [key: string]: string } {
     return {
+      allowedCpuPlatforms: 'AllowedCpuPlatforms',
       coreCount: 'CoreCount',
+      cpuPlatform: 'CpuPlatform',
       enableVISST: 'EnableVISST',
       enableVRDT: 'EnableVRDT',
       nestedVirtualization: 'NestedVirtualization',
@@ -86,7 +120,9 @@ export class DescribeInstancesResponseBodyInstancesInstanceCpuOptions extends $d
 
   static types(): { [key: string]: any } {
     return {
+      allowedCpuPlatforms: DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms,
       coreCount: 'number',
+      cpuPlatform: 'string',
       enableVISST: 'boolean',
       enableVRDT: 'boolean',
       nestedVirtualization: 'string',
@@ -98,6 +134,9 @@ export class DescribeInstancesResponseBodyInstancesInstanceCpuOptions extends $d
   }
 
   validate() {
+    if(this.allowedCpuPlatforms && typeof (this.allowedCpuPlatforms as any).validate === 'function') {
+      (this.allowedCpuPlatforms as any).validate();
+    }
     super.validate();
   }
 
@@ -1238,7 +1277,7 @@ export class DescribeInstancesResponseBody extends $dara.Model {
   instances?: DescribeInstancesResponseBodyInstances;
   /**
    * @remarks
-   * The query token returned by the current call.
+   * The pagination token returned by this call.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -1272,7 +1311,7 @@ export class DescribeInstancesResponseBody extends $dara.Model {
    * @remarks
    * The total number of instances queried.
    * 
-   * > When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is meaningless.
+   * > When you use the MaxResults and NextToken parameters for paging, the returned value of the TotalCount parameter is invalid.
    * 
    * @example
    * 1

@@ -420,6 +420,8 @@ export { DescribeImagesResponseBodyImagesImage } from './DescribeImagesResponseB
 export { DescribeImagesResponseBodyImages } from './DescribeImagesResponseBody';
 export { DescribeInstanceAttachmentAttributesResponseBodyInstancesInstance } from './DescribeInstanceAttachmentAttributesResponseBody';
 export { DescribeInstanceAttachmentAttributesResponseBodyInstances } from './DescribeInstanceAttachmentAttributesResponseBody';
+export { DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms } from './DescribeInstanceAttributeResponseBody';
+export { DescribeInstanceAttributeResponseBodyCpuOptions } from './DescribeInstanceAttributeResponseBody';
 export { DescribeInstanceAttributeResponseBodyDedicatedHostAttribute } from './DescribeInstanceAttributeResponseBody';
 export { DescribeInstanceAttributeResponseBodyEipAddress } from './DescribeInstanceAttributeResponseBody';
 export { DescribeInstanceAttributeResponseBodyInnerIpAddress } from './DescribeInstanceAttributeResponseBody';
@@ -493,6 +495,7 @@ export { DescribeInstancesRequestFilter } from './DescribeInstancesRequest';
 export { DescribeInstancesRequestTag } from './DescribeInstancesRequest';
 export { DescribeInstancesResponseBodyInstancesInstanceAdditionalInfo } from './DescribeInstancesResponseBody';
 export { DescribeInstancesResponseBodyInstancesInstanceClockOptions } from './DescribeInstancesResponseBody';
+export { DescribeInstancesResponseBodyInstancesInstanceCpuOptionsAllowedCpuPlatforms } from './DescribeInstancesResponseBody';
 export { DescribeInstancesResponseBodyInstancesInstanceCpuOptions } from './DescribeInstancesResponseBody';
 export { DescribeInstancesResponseBodyInstancesInstanceDedicatedHostAttribute } from './DescribeInstancesResponseBody';
 export { DescribeInstancesResponseBodyInstancesInstanceDedicatedInstanceAttribute } from './DescribeInstancesResponseBody';

@@ -15,11 +15,11 @@ export class ModifyInstanceAttributeRequestCpuOptions extends $dara.Model {
   core?: number;
   /**
    * @remarks
-   * The number of CPU threads. The number of vCPUs of the ECS instance = the value of CpuOptions.Core × the value of CpuOptions.ThreadsPerCore.
+   * The number of threads per core. The number of vCPUs of the ECS instance is calculated by using the following formula: Number of vCPUs = Value of CpuOptions.Core × Value of CpuOptions.ThreadsPerCore.
    * 
-   * - If CpuOptions.ThreadsPerCore is set to 1, CPU hyper-threading is disabled.
+   * - A value of 1 for CpuOptions.ThreadsPerCore indicates that CPU hyper-threading is disabled.
    * 
-   * - Only specific instance types support the configuration of the number of CPU threads.
+   * - Only specific instance types support the configuration of the number of threads per core.
    * 
    * <props="china">Valid values and default value: See [Customize CPU options](https://help.aliyun.com/document_detail/145895.html).
    * 
@@ -31,20 +31,28 @@ export class ModifyInstanceAttributeRequestCpuOptions extends $dara.Model {
    * @remarks
    * The CPU topology type of the instance. Valid values:
    * 
-   * - ContinuousCoreToHTMapping: The hyper-threads (HTs) of the same core in the CPU topology of the instance are contiguous.
-   * - DiscreteCoreToHTMapping: The HTs of the same core in the CPU topology of the instance are discrete.
+   * - ContinuousCoreToHTMapping: In the CPU topology of the instance, the hyper-threads (HTs) of the same core are continuous.
+   * - DiscreteCoreToHTMapping: The HTs of the same core are discrete.
    * 
    * Default value: none.
    * 
-   * When you use this parameter, take note of the following items:
+   * Take note of the following item when you use this parameter:
    * - The instance must be in the Stopped state.
    * 
-   * > Only a specific instance family supports this parameter. For more information about the supported instance family, see [View and modify the CPU topology structure](https://help.aliyun.com/document_detail/2636059.html).
+   * > Only specific instance types support this parameter. For more information about the supported instance types, see [View and modify the CPU topology structure](https://help.aliyun.com/document_detail/2636059.html).
    * 
    * @example
    * DiscreteCoreToHTMapping
    */
   topologyType?: string;
+  /**
+   * @remarks
+   * The list of allowed CPU platforms. This field is valid only for cross-platform instance types, which currently include only e instances.
+   * 
+   * @example
+   * ["intel"]
+   */
+  allowedCpuPlatforms?: string[];
   /**
    * @remarks
    * > This parameter is in invitational preview and is not available.
@@ -58,6 +66,7 @@ export class ModifyInstanceAttributeRequestCpuOptions extends $dara.Model {
       core: 'Core',
       threadsPerCore: 'ThreadsPerCore',
       topologyType: 'TopologyType',
+      allowedCpuPlatforms: 'AllowedCpuPlatforms',
       nestedVirtualization: 'NestedVirtualization',
     };
   }
@@ -67,11 +76,15 @@ export class ModifyInstanceAttributeRequestCpuOptions extends $dara.Model {
       core: 'number',
       threadsPerCore: 'number',
       topologyType: 'string',
+      allowedCpuPlatforms: { 'type': 'array', 'itemType': 'string' },
       nestedVirtualization: 'string',
     };
   }
 
   validate() {
+    if(Array.isArray(this.allowedCpuPlatforms)) {
+      $dara.Model.validateArray(this.allowedCpuPlatforms);
+    }
     super.validate();
   }
 
@@ -83,7 +96,7 @@ export class ModifyInstanceAttributeRequestCpuOptions extends $dara.Model {
 export class ModifyInstanceAttributeRequestPrivateDnsNameOptions extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable or disable the resolution of instance ID-based domain names to IPv6 addresses. Valid values:
+   * Specifies whether to enable the resolution of instance ID-based domain names to IPv6 addresses. Valid values:
    *  
    * - true: enables the resolution.
    * - false: disables the resolution.
@@ -96,7 +109,7 @@ export class ModifyInstanceAttributeRequestPrivateDnsNameOptions extends $dara.M
   enableInstanceIdDnsAAAARecord?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable or disable the resolution of instance ID-based domain names to IPv4 addresses. Valid values:
+   * Specifies whether to enable the resolution of instance ID-based domain names to IPv4 addresses. Valid values:
    *  
    * - true: enables the resolution.
    * - false: disables the resolution.
@@ -109,7 +122,7 @@ export class ModifyInstanceAttributeRequestPrivateDnsNameOptions extends $dara.M
   enableInstanceIdDnsARecord?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable or disable the resolution of IP-based domain names to IPv4 addresses. Valid values:
+   * Specifies whether to enable the resolution of IP-based domain names to IPv4 addresses. Valid values:
    * - true: enables the resolution.
    * - false: disables the resolution.
    * 
@@ -121,7 +134,7 @@ export class ModifyInstanceAttributeRequestPrivateDnsNameOptions extends $dara.M
   enableIpDnsARecord?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable or disable the reverse resolution of IPv4 addresses to IP-based domain names. Valid values:
+   * Specifies whether to enable the reverse resolution of IPv4 addresses to IP-based domain names. Valid values:
    * - true: enables the resolution.
    * - false: disables the resolution.
    * 
@@ -135,7 +148,7 @@ export class ModifyInstanceAttributeRequestPrivateDnsNameOptions extends $dara.M
    * @remarks
    * The hostname type. Valid values:
    * 
-   * - Custom: custom.
+   * - Custom: custom hostname.
    * - IpBased: IP-based hostname.
    * - InstanceIdBased: instance ID-based hostname.
    * 
@@ -231,9 +244,9 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   creditSpecification?: string;
   /**
    * @remarks
-   * The release protection property of the instance. Specifies whether the instance can be released from the ECS console or by calling the [DeleteInstance](https://help.aliyun.com/document_detail/25507.html) operation.
+   * The release protection attribute of the instance. Specifies whether the instance can be released from the ECS console or by calling the [DeleteInstance](https://help.aliyun.com/document_detail/25507.html) operation.
    * 
-   * > This property applies only to pay-as-you-go instances. It only restricts manual release operations and does not take effect on system release operations.
+   * > This attribute applies only to pay-as-you-go instances and restricts only manual release operations. It does not take effect on system release operations.
    * 
    * @example
    * false
@@ -241,7 +254,7 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   deletionProtection?: boolean;
   /**
    * @remarks
-   * The description of the instance. The description must be 2 to 256 characters in length and can contain letters and Chinese characters. It cannot start with http:// or https://.
+   * The instance description. The description must be 2 to 256 characters in length and can contain letters and Chinese characters. It cannot start with http:// or https://.
    * 
    * @example
    * testInstanceDescription
@@ -249,16 +262,16 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to enable the Jumbo Frame communication mode for the MTU of the instance. Valid values:
+   * Specifies whether to enable the Jumbo Frame communication mode for the instance MTU. Valid values:
    * 
    * - true: enables the Jumbo Frame communication mode.
    * - false: disables the Jumbo Frame communication mode.
    * 
-   * When you use this parameter, take note of the following items:
+   * Take note of the following items when you use this parameter:
    * - The instance must be in the Running or Stopped state.
    * - The instance must be an ECS instance in a virtual private cloud (VPC).
-   * - After the Jumbo Frame feature is enabled, the MTU value of the instance is changed to 8500. After the feature is disabled, the MTU value is rolled back to 1500.
-   * Only specific instance types support the Jumbo Frame feature. For more information, see [MTU of ECS instances](https://help.aliyun.com/document_detail/200512.html).
+   * - After you enable the Jumbo Frame feature, the MTU value of the instance is changed to 8500. After you disable the feature, the MTU value is rolled back to 1500.
+   * Only specific instance types support the Jumbo Frame feature. For more information, see [ECS instance MTU](https://help.aliyun.com/document_detail/200512.html).
    * 
    * @example
    * false
@@ -266,7 +279,7 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   enableJumboFrame?: boolean;
   /**
    * @remarks
-   * Specifies whether to enable or disable VPC network traffic encryption. Valid values:
+   * Specifies whether to enable VPC network traffic encryption. Valid values:
    * 
    * - true: enables VPC network traffic encryption.
    * - false: disables VPC network traffic encryption.
@@ -278,14 +291,13 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   enableNetworkEncryption?: boolean;
   /**
    * @remarks
-   * The hostname of the operating system. When you use this parameter, take note of the following items:
+   * The hostname of the operating system. Take note of the following items when you use this parameter:
    * 
    * - The instance cannot be in the Pending or Starting state. Otherwise, the hostname and the /etc/hosts configuration may become invalid. You can call the [DescribeInstances](https://help.aliyun.com/document_detail/25506.html) operation to query the current state of the instance.
    * 
    * - The new hostname takes effect after you restart the instance. You can restart the instance in the ECS console (for more information, see [Restart an instance](https://help.aliyun.com/document_detail/25440.html)) or by calling the [RebootInstance](https://help.aliyun.com/document_detail/25502.html) operation. Restarting the instance from within the operating system does not take effect.
    * 
-   * 
-   * The hostname has the following limits based on the operating system:
+   * The hostname is subject to the following limits based on the operating system:
    * 
    * - Windows Server: The hostname must be 2 to 15 characters in length and can contain uppercase letters, lowercase letters, digits, and hyphens (-). It cannot start or end with a hyphen (-), contain consecutive hyphens (-), or contain only digits.
    * 
@@ -307,7 +319,7 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The name of the instance. The name must be 2 to 128 characters in length and can contain letters and Chinese characters. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
+   * The instance name. The name must be 2 to 128 characters in length and can contain letters and Chinese characters. It must start with a letter or a Chinese character and cannot start with http:// or https://. It can contain digits, colons (:), underscores (_), and hyphens (-).
    * 
    * @example
    * testInstanceName
@@ -315,10 +327,10 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   instanceName?: string;
   /**
    * @remarks
-   * The number of queues for the primary ENI. When you use this parameter, take note of the following items:
+   * The number of queues for the primary network interface controller (NIC). Take note of the following items when you use this parameter:
    * - The instance must be in the Stopped state.
-   * - The number cannot exceed the maximum number of queues per ENI allowed for the instance type. The total number of queues for all ENIs of the instance cannot exceed the total queue quota allowed for the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the maximum number of queues per ENI and the total queue quota for the instance type.
-   * - If you set this parameter to -1, the number of queues for the primary ENI is reset to the default value for the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the default number of queues for the Elastic Network Interface (ENI) of the instance type.
+   * - The value cannot exceed the maximum number of queues per NIC allowed for the instance type. The total number of queues for all NICs of the instance cannot exceed the total queue quota allowed for the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the maximum number of queues per NIC and the total queue quota for the instance type.
+   * - If you set this parameter to -1, the number of queues for the primary NIC is reset to the default value for the instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/25620.html) operation to query the default number of queues for the Elastic Network Interface (ENI) of the instance type.
    * 
    * @example
    * 8
@@ -328,7 +340,7 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: **()`~!@#$%^&*-_+=|{}[]:;\"<>,.?/**. For Windows instances, the password cannot start with a forward slash (/). When you use this parameter, take note of the following items:
+   * The password of the instance. The password must be 8 to 30 characters in length and must contain at least three of the following character types: uppercase letters, lowercase letters, digits, and special characters. Special characters include: **()`~!@#$%^&*-_+=|{}[]:;\"<>,.?/**. For Windows instances, the password cannot start with a forward slash (/). Take note of the following items when you use this parameter:
    * 
    * - The instance cannot be in the Starting state.
    * - The new password takes effect after you restart the instance. You can restart the instance in the ECS console (for more information, see [Restart an instance](https://help.aliyun.com/document_detail/25440.html)) or by calling the [RebootInstance](https://help.aliyun.com/document_detail/25502.html) operation. Restarting the instance from within the operating system does not take effect.
@@ -342,7 +354,6 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   /**
    * @remarks
    * The private domain name configuration set of the instance.
-   * 
    * 
    * For more information about private private domain resolution, see [Private private domain resolution for ECS](https://help.aliyun.com/document_detail/2844797.html).
    */
@@ -364,14 +375,14 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The IDs of the security groups to which the instance is to be added. When you use this parameter, take note of the following items:
+   * The IDs of the security groups to which the instance is to be added. Take note of the following items when you use this parameter:
    * 
-   * - The security group IDs in the array cannot be duplicate. The length of the array is subject to the quota of security groups to which the instance can be added. For more information, see [Limits](~~25412#SecurityGroupQuota1~~).
-   * - The instance is removed from its current security groups. To retain the current settings, you must add the current security group IDs to the array.
+   * - The security group IDs in the array must be unique. The length of the array is subject to the quota of security groups to which an instance can be added. For more information, see [Limits](~~25412#SecurityGroupQuota1~~).
+   * - The instance is removed from its current security groups. To retain the current settings, add the IDs of the current security groups to the array.
    * - You can change the security group type, but the specified security group list cannot contain both basic security groups and advanced security groups.
    * - The security groups and the instance must belong to the same VPC.
    * 
-   * > Changes to security groups take effect on the instance shortly after, but a slight delay may occur.
+   * > Changes to security groups take effect on the instance shortly, but a slight delay may occur.
    * 
    * @example
    * ["sg-bp15ed6xe1yxeycg7o****"]
@@ -379,12 +390,12 @@ export class ModifyInstanceAttributeRequest extends $dara.Model {
   securityGroupIds?: string[];
   /**
    * @remarks
-   * The user data of the instance. Encode the user data in Base64 before you pass it in. When you use this parameter, take note of the following items:
+   * The user data of the instance. Encode the user data in Base64 before passing it in. Take note of the following items when you use this parameter:
    * 
    * - The instance must meet the limits on user data. For more information, see [Generate instance user data](https://help.aliyun.com/document_detail/49121.html).
-   * - After you restart the instance, the new user data is displayed on the instance, but the data is not executed.
+   * - After you restart the instance, the new user data is displayed on the instance but is not executed.
    * 
-   * > Before encoding, the size of the raw data cannot exceed 32 KB. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the data, encode it in Base64, and then pass it in. Decrypt the data in the same way within the instance.
+   * > The size of the raw data cannot exceed 32 KB before encoding. Do not pass sensitive information such as passwords and private keys in plaintext. If you must pass sensitive information, encrypt the information, encode it in Base64, and then pass it in. Decrypt the information in the same way within the instance.
    * 
    * @example
    * ZWNobyBoZWxsbyBlY3Mh

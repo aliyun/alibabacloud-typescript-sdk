@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSnapshotWarmupsResponseBodySnapshotWarmups extends $dara.Model {
   /**
    * @remarks
-   * The available number of concurrent creations of performance-preserved cloud disks from the warmed-up snapshot.
+   * The number of performance-preserved disks that can be concurrently created from the prefetched snapshot in a single operation.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DescribeSnapshotWarmupsResponseBodySnapshotWarmups extends $dara.Mo
   availablePerformancePreservedCount?: number;
   /**
    * @remarks
-   * The time when the warm-up disabling was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
+   * The time when the prefetch disabling was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. The time is in UTC.
    * 
    * @example
    * 2026-06-20T10:01:00Z
@@ -21,7 +21,7 @@ export class DescribeSnapshotWarmupsResponseBodySnapshotWarmups extends $dara.Mo
   disabledTime?: string;
   /**
    * @remarks
-   * The time when the warm-up disabling started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
+   * The time when the prefetch disabling started. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. The time is in UTC.
    * 
    * @example
    * 2026-06-20T10:00:00Z
@@ -29,7 +29,7 @@ export class DescribeSnapshotWarmupsResponseBodySnapshotWarmups extends $dara.Mo
   disablingTime?: string;
   /**
    * @remarks
-   * The time when the warm-up was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
+   * The time when the prefetch was completed. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. The time is in UTC.
    * 
    * @example
    * 2026-06-20T08:01:00Z
@@ -37,7 +37,7 @@ export class DescribeSnapshotWarmupsResponseBodySnapshotWarmups extends $dara.Mo
   enabledTime?: string;
   /**
    * @remarks
-   * The time when the warm-up was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard, and the time is displayed in UTC.
+   * The time when the prefetch was enabled. The time is displayed in the yyyy-MM-ddTHH:mm:ssZ format in accordance with the [ISO 8601](https://www.alibabacloud.com/help/en/ecs/developer-reference/iso-8601-time-format) standard. The time is in UTC.
    * 
    * @example
    * 2026-06-20T08:00:00Z
@@ -45,7 +45,7 @@ export class DescribeSnapshotWarmupsResponseBodySnapshotWarmups extends $dara.Mo
   enablingTime?: string;
   /**
    * @remarks
-   * The maximum number of concurrent creations of performance-preserved cloud disks from the warmed-up snapshot.
+   * The maximum number of performance-preserved disks that can be concurrently created from the prefetched snapshot in a single operation.
    * 
    * @example
    * 200
@@ -53,7 +53,7 @@ export class DescribeSnapshotWarmupsResponseBodySnapshotWarmups extends $dara.Mo
   maxConcurrencyCreateDiskCount?: number;
   /**
    * @remarks
-   * The warm-up retention period.
+   * The retention period of the snapshot prefetch.
    * 
    * @example
    * 2
@@ -61,7 +61,7 @@ export class DescribeSnapshotWarmupsResponseBodySnapshotWarmups extends $dara.Mo
   retentionHours?: number;
   /**
    * @remarks
-   * The snapshot ID.
+   * The ID of the snapshot.
    * 
    * @example
    * s-bp15ed6xe1yxeycg7****
@@ -69,7 +69,7 @@ export class DescribeSnapshotWarmupsResponseBodySnapshotWarmups extends $dara.Mo
   snapshotId?: string;
   /**
    * @remarks
-   * The warm-up status.
+   * The prefetch status.
    * 
    * @example
    * Enabled
@@ -77,7 +77,7 @@ export class DescribeSnapshotWarmupsResponseBodySnapshotWarmups extends $dara.Mo
   status?: string;
   /**
    * @remarks
-   * The zone ID.
+   * The ID of the zone.
    * 
    * @example
    * cn-hangzhou-h
@@ -133,7 +133,7 @@ export class DescribeSnapshotWarmupsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token. Set the value to the NextToken value returned from the previous API call.
+   * The query token. Set the value to the `NextToken` value returned from the previous API call.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a****
@@ -141,7 +141,7 @@ export class DescribeSnapshotWarmupsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3****
@@ -149,7 +149,7 @@ export class DescribeSnapshotWarmupsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The snapshot warm-up information.
+   * The snapshot prefetch information.
    */
   snapshotWarmups?: DescribeSnapshotWarmupsResponseBodySnapshotWarmups[];
   static names(): { [key: string]: string } {

@@ -7,7 +7,7 @@ export class ModifyDiskSpecResponseBody extends $dara.Model {
    * @remarks
    * The ID of the generated order.
    * 
-   * > This parameter is returned only when you change the specifications of a subscription disk.
+   * > This parameter is returned only when you modify a subscription cloud disk.
    * 
    * @example
    * 20413515388****
@@ -23,9 +23,9 @@ export class ModifyDiskSpecResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The task ID of the disk specification change.
+   * The ID of the disk upgrade or downgrade task.
    * 
-   * > This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD disk (not a standard SSD).
+   * > This parameter is not returned if you only modify the performance level (PL) of an enterprise SSD.
    * 
    * @example
    * t-bp67acfmxazb4p****

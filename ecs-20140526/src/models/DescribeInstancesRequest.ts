@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeInstancesRequestFilter extends $dara.Model {
   /**
    * @remarks
-   * The filter key used to query resources. The value must be `CreationStartTime`. If you specify both `Filter.1.Key` and `Filter.1.Value`, you can query resources created after a specified point in time.
+   * The filter key used to query resources. Set the value to `CreationStartTime`. If you specify both `Filter.1.Key` and `Filter.1.Value`, you can query resources created after a specified point in time.
    * 
    * @example
    * CreationStartTime
@@ -13,7 +13,7 @@ export class DescribeInstancesRequestFilter extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The filter value used to query resources. If you specify this parameter, you must also specify the `Filter.1.Key` parameter. The value must be in the `yyyy-MM-ddTHH:mmZ` format and use the UTC+0 time zone.
+   * The filter value used to query resources. When you specify this parameter, you must also specify the `Filter.1.Key` parameter. Format: `yyyy-MM-ddTHH:mmZ`. The time is displayed in UTC.
    * 
    * @example
    * 2017-12-05T22:40Z
@@ -47,7 +47,7 @@ export class DescribeInstancesRequestTag extends $dara.Model {
    * @remarks
    * The tag key of the instance. Valid values of N: 1 to 20.
    * 
-   * If you use a single tag to filter resources, the resource count under this tag cannot exceed 1,000. If you use multiple tags to filter resources, the resource count of resources attached with all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, use the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query resources.
+   * When you use a single tag to filter resources, the number of returned resources cannot exceed 1,000. When you use multiple tags to filter resources, the number of resources attached to all the specified tags cannot exceed 1,000. If the number of resources exceeds 1,000, use the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query resources.
    * 
    * @example
    * TestKey
@@ -101,10 +101,10 @@ export class DescribeInstancesRequest extends $dara.Model {
   deviceAvailable?: boolean;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run on the request. Valid values:
+   * Specifies whether to perform a dry run on this request. Valid values:
    * 
-   * - true: sends a check request and does not query resources. The system checks whether your AccessKey pair is valid, the authorization status of the RAM user, and whether the required parameters are specified. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.  
-   * - false: sends a normal request. If the request passes the check, a 2xx HTTP status code is returned and resources are directly queried. 
+   * - true: sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, the authorization status of the Resource Access Management (RAM) user, and whether required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the DryRunOperation error code is returned.  
+   * - false: sends a normal request. If the check succeeds, the 2XX HTTP status code is returned and resources are directly queried. 
    * 
    * Default value: false.
    * 
@@ -151,12 +151,12 @@ export class DescribeInstancesRequest extends $dara.Model {
   httpPutResponseHopLimit?: number;
   /**
    * @remarks
-   * Specifies whether to forcibly use the security hardening mode (IMDSv2) to access instance metadata. Valid values:
-   * - optional: does not forcibly use the security hardening mode.
-   * - required: forcibly uses the security hardening mode. After you set this parameter to required, you cannot access instance metadata in normal mode.
+   * Specifies whether to forcibly use the security access mode (IMDSv2) to access instance metadata. Valid values:
+   * - optional: does not forcibly use the security access mode.
+   * - required: forcibly uses the security access mode. After this value is set, instance metadata cannot be accessed in normal mode.
    * 
    * Default value: optional.
-   * > For more information about the modes of accessing instance metadata, see [Access modes of instance metadata](https://help.aliyun.com/document_detail/150575.html).
+   * > For more information about the modes of accessing instance metadata, see [Modes of accessing instance metadata](https://help.aliyun.com/document_detail/150575.html).
    * 
    * @example
    * optional
@@ -172,9 +172,9 @@ export class DescribeInstancesRequest extends $dara.Model {
   imageId?: string;
   /**
    * @remarks
-   * The internal IP addresses of classic network-connected instances. This parameter takes effect only when InstanceNetworkType is set to classic. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,). 
+   * The internal IP addresses of instances in the classic network. This parameter takes effect only when InstanceNetworkType is set to classic. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,). 
    * 
-   * > - The classic network feature is retired. For more information, see [Retirement announcement](https://help.aliyun.com/document_detail/2833134.html).
+   * > - The classic network feature is retired. For more information, see [Retirement notice](https://help.aliyun.com/document_detail/2833134.html).
    * 
    * @example
    * ["10.1.1.1", "10.1.2.1", … "10.1.10.1"]
@@ -201,7 +201,7 @@ export class DescribeInstancesRequest extends $dara.Model {
   instanceIds?: string;
   /**
    * @remarks
-   * The instance name. Wildcard characters (*) are supported for fuzzy search.
+   * The instance name. You can use the asterisk (*) wildcard for fuzzy search.
    * 
    * @example
    * Test
@@ -212,7 +212,7 @@ export class DescribeInstancesRequest extends $dara.Model {
    * The network type of the instance. Valid values:
    * 
    * - vpc: VPC.
-   * - classic: classic network. The classic network feature is retired. For more information, see [Retirement announcement](https://help.aliyun.com/document_detail/2833134.html).
+   * - classic: classic network. The classic network feature is retired. For more information, see [Retirement notice](https://help.aliyun.com/document_detail/2833134.html).
    * 
    * @example
    * vpc
@@ -251,8 +251,8 @@ export class DescribeInstancesRequest extends $dara.Model {
    * @remarks
    * Specifies whether the instance is I/O optimized. Valid values:
    * 
-   * - true: Yes.
-   * - false: No.
+   * - true: yes.
+   * - false: no.
    * 
    * @example
    * true
@@ -260,7 +260,7 @@ export class DescribeInstancesRequest extends $dara.Model {
   ioOptimized?: boolean;
   /**
    * @remarks
-   * The IPv6 address specified for the Elastic Network Interface (ENI).
+   * The IPv6 address specified for the elastic network interface (ENI).
    * 
    * **if can be null:**
    * false
@@ -294,9 +294,9 @@ export class DescribeInstancesRequest extends $dara.Model {
   lockReason?: string;
   /**
    * @remarks
-   * The number of entries per page in a paged query. Maximum value: 100.
+   * The number of rows per page in a paged query. Maximum value: 100.
    * 
-   * Default values:
+   * Default value:
    * 
    * - If this parameter is not specified or the specified value is less than 10, the default value is 10.
    * - If the specified value is greater than 100, the default value is 100.
@@ -315,7 +315,7 @@ export class DescribeInstancesRequest extends $dara.Model {
   needSaleCycle?: boolean;
   /**
    * @remarks
-   * The pagination token. The value is the `NextToken` parameter value returned from the previous API call.
+   * The query token. Set the value to the `NextToken` value returned from the previous API call.
    * 
    * @example
    * caeba0bbb2be03f84eb48b699f0a4883
@@ -325,7 +325,7 @@ export class DescribeInstancesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * > This parameter will soon be retired. We recommend that you use NextToken and MaxResults to complete paged query operations.
+   * > This parameter will be deprecated soon. We recommend that you use NextToken and MaxResults to perform paged queries.
    * 
    * @example
    * 1
@@ -333,7 +333,7 @@ export class DescribeInstancesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * > This parameter will soon be retired. We recommend that you use NextToken and MaxResults to complete paged query operations.
+   * > This parameter will be deprecated soon. We recommend that you use NextToken and MaxResults to perform paged queries.
    * 
    * @example
    * 10
@@ -341,7 +341,7 @@ export class DescribeInstancesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The private IP addresses of VPC-connected instances. This parameter takes effect only when InstanceNetworkType is set to vpc. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,).
+   * The private IP addresses of instances in a VPC. This parameter takes effect only when InstanceNetworkType is set to vpc. The value can be a JSON array that consists of up to 100 IP addresses. Separate multiple IP addresses with commas (,).
    * 
    * @example
    * ["172.16.1.1", "172.16.2.1", … "172.16.10.1"]
@@ -400,7 +400,7 @@ export class DescribeInstancesRequest extends $dara.Model {
    * - Pending: The instance is being created.
    * - Running: The instance is running.
    * - Starting: The instance is starting.
-   * - Stopping: The instance is being stopped.
+   * - Stopping: The instance is stopping.
    * - Stopped: The instance is stopped.
    * 
    * @example

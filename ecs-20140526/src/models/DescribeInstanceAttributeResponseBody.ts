@@ -2,6 +2,68 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms extends $dara.Model {
+  allowedCpuPlatform?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      allowedCpuPlatform: 'AllowedCpuPlatform',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      allowedCpuPlatform: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.allowedCpuPlatform)) {
+      $dara.Model.validateArray(this.allowedCpuPlatform);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class DescribeInstanceAttributeResponseBodyCpuOptions extends $dara.Model {
+  allowedCpuPlatforms?: DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms;
+  /**
+   * @remarks
+   * The actual CPU platform on which the instance is running, such as intel. This parameter is valid only for instances of cross-platform instance types, which currently include only e instances.
+   * 
+   * @example
+   * intel
+   */
+  cpuPlatform?: string;
+  static names(): { [key: string]: string } {
+    return {
+      allowedCpuPlatforms: 'AllowedCpuPlatforms',
+      cpuPlatform: 'CpuPlatform',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      allowedCpuPlatforms: DescribeInstanceAttributeResponseBodyCpuOptionsAllowedCpuPlatforms,
+      cpuPlatform: 'string',
+    };
+  }
+
+  validate() {
+    if(this.allowedCpuPlatforms && typeof (this.allowedCpuPlatforms as any).validate === 'function') {
+      (this.allowedCpuPlatforms as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeInstanceAttributeResponseBodyDedicatedHostAttribute extends $dara.Model {
   /**
    * @remarks
@@ -53,7 +115,7 @@ export class DescribeInstanceAttributeResponseBodyEipAddress extends $dara.Model
   allocationId?: string;
   /**
    * @remarks
-   * The public bandwidth limit of the EIP. Unit: Mbit/s.
+   * The Internet bandwidth limit of the EIP. Unit: Mbit/s.
    * 
    * @example
    * 8
@@ -66,7 +128,7 @@ export class DescribeInstanceAttributeResponseBodyEipAddress extends $dara.Model
    * - PayByBandwidth: Pay-by-bandwidth.
    * - PayByTraffic: Pay-by-traffic.
    * 
-   * > In the **pay-by-traffic** pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** pattern.
+   * > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
    * 
    * @example
    * PayByTraffic
@@ -138,7 +200,7 @@ export class DescribeInstanceAttributeResponseBodyNetworkOptions extends $dara.M
    * @remarks
    * The bandwidth weight.
    * 
-   * The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weights for the current instance type.
+   * The supported values vary by instance type. You can call the [DescribeInstanceTypes](https://help.aliyun.com/document_detail/2679699.html) operation to query the supported bandwidth weight values for the current instance type.
    * 
    * @example
    * Vpc-L1
@@ -146,7 +208,7 @@ export class DescribeInstanceAttributeResponseBodyNetworkOptions extends $dara.M
   bandwidthWeighting?: string;
   /**
    * @remarks
-   * Specifies whether the jumbo frame feature is enabled for the instance. Valid values:
+   * Indicates whether the jumbo frame feature is enabled for the instance. Valid values:
    * 
    * - true: Enabled.
    * 
@@ -160,7 +222,7 @@ export class DescribeInstanceAttributeResponseBodyNetworkOptions extends $dara.M
   enableJumboFrame?: boolean;
   /**
    * @remarks
-   * Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
+   * Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
    * 
    * - true: Enabled.
    * - false: Disabled.
@@ -298,7 +360,7 @@ export class DescribeInstanceAttributeResponseBodySecurityGroupIds extends $dara
 export class DescribeInstanceAttributeResponseBodySecurityOptions extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether UEFI Secure Boot is enabled.
+   * Indicates whether UEFI Secure Boot is enabled.
    * 
    * @example
    * false
@@ -411,7 +473,7 @@ export class DescribeInstanceAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
    * The ID of the cluster to which the instance belongs.
-   * > This parameter will be deprecated. To improve compatibility, use other parameters instead.
+   * > This parameter is about to be deprecated. To improve compatibility, use other parameters.
    * 
    * @example
    * cls-bp67acfmxazb4p****
@@ -427,6 +489,11 @@ export class DescribeInstanceAttributeResponseBody extends $dara.Model {
   cpu?: number;
   /**
    * @remarks
+   * The CPU options.
+   */
+  cpuOptions?: DescribeInstanceAttributeResponseBodyCpuOptions;
+  /**
+   * @remarks
    * The time when the instance was created. The time is displayed in UTC and follows the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. For more information, see [ISO 8601](https://help.aliyun.com/document_detail/25696.html).
    * 
    * @example
@@ -435,10 +502,10 @@ export class DescribeInstanceAttributeResponseBody extends $dara.Model {
   creationTime?: string;
   /**
    * @remarks
-   * The operating pattern of the burstable instance. Valid values:
+   * The running mode of the burstable instance. Valid values:
    * 
-   * - Standard: Standard pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~). 
-   * - Unlimited: Unlimited pattern. For more information about instance performance, see [performance schema](~~59977#section-svb-w9d-dju~~).
+   * - Standard: Standard mode. For more information about instance performance, see [Performance schema](~~59977#section-svb-w9d-dju~~). 
+   * - Unlimited: Unlimited mode. For more information about instance performance, see [Performance schema](~~59977#section-svb-w9d-dju~~).
    * 
    * @example
    * Standard
@@ -459,12 +526,12 @@ export class DescribeInstanceAttributeResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The Elastic IP Address (EIP) binding information.
+   * The EIP information.
    */
   eipAddress?: DescribeInstanceAttributeResponseBodyEipAddress;
   /**
    * @remarks
-   * Specifies whether the jumbo frame feature is enabled for the ECS instance. Valid values:
+   * Indicates whether the jumbo frame feature is enabled for the ECS instance. Valid values:
    * 
    * - true: Enabled.
    * 
@@ -478,7 +545,7 @@ export class DescribeInstanceAttributeResponseBody extends $dara.Model {
   enableJumboFrame?: boolean;
   /**
    * @remarks
-   * Specifies whether VPC network traffic encryption is enabled for the instance. Valid values:
+   * Indicates whether VPC network traffic encryption is enabled for the instance. Valid values:
    * 
    * - true: Enabled.
    * - false: Disabled.
@@ -565,7 +632,7 @@ export class DescribeInstanceAttributeResponseBody extends $dara.Model {
    * - PayByBandwidth: Pay-by-bandwidth.
    * - PayByTraffic: Pay-by-traffic.
    * 
-   * > In the **pay-by-traffic** pattern, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** pattern.
+   * > In the **pay-by-traffic** mode, the peak inbound and outbound bandwidth values are upper limits and are not guaranteed. During resource contention, the peak bandwidth may be limited. If your business requires guaranteed bandwidth, use the **pay-by-bandwidth** mode.
    * 
    * @example
    * PayByTraffic
@@ -664,7 +731,7 @@ export class DescribeInstanceAttributeResponseBody extends $dara.Model {
    * 
    * - KeepCharging: The instance continues to be billed after it is stopped, and inventory resources are reserved for you.
    * - StopCharging: The instance is not billed after it is stopped. After the instance is stopped, resources such as vCPUs, memory, and public IP addresses are released. Whether the instance can be successfully restarted depends on the availability of resources in the current region.
-   * - Not-applicable: The instance does not support the economical mode.
+   * - Not-applicable: The instance does not support economical mode.
    * 
    * @example
    * KeepCharging
@@ -673,7 +740,7 @@ export class DescribeInstanceAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
    * The VLAN ID of the instance.
-   * > This parameter will be deprecated. To improve compatibility, use other parameters instead.
+   * > This parameter is about to be deprecated. To improve compatibility, use other parameters.
    * 
    * @example
    * 10
@@ -696,6 +763,7 @@ export class DescribeInstanceAttributeResponseBody extends $dara.Model {
     return {
       clusterId: 'ClusterId',
       cpu: 'Cpu',
+      cpuOptions: 'CpuOptions',
       creationTime: 'CreationTime',
       creditSpecification: 'CreditSpecification',
       dedicatedHostAttribute: 'DedicatedHostAttribute',
@@ -737,6 +805,7 @@ export class DescribeInstanceAttributeResponseBody extends $dara.Model {
     return {
       clusterId: 'string',
       cpu: 'number',
+      cpuOptions: DescribeInstanceAttributeResponseBodyCpuOptions,
       creationTime: 'string',
       creditSpecification: 'string',
       dedicatedHostAttribute: DescribeInstanceAttributeResponseBodyDedicatedHostAttribute,
@@ -775,6 +844,9 @@ export class DescribeInstanceAttributeResponseBody extends $dara.Model {
   }
 
   validate() {
+    if(this.cpuOptions && typeof (this.cpuOptions as any).validate === 'function') {
+      (this.cpuOptions as any).validate();
+    }
     if(this.dedicatedHostAttribute && typeof (this.dedicatedHostAttribute as any).validate === 'function') {
       (this.dedicatedHostAttribute as any).validate();
     }
