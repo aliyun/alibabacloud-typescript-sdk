@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResult extends $dara.Model {
   /**
    * @remarks
-   * The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
+   * The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
    * 
    * @example
    * 90
@@ -96,11 +96,12 @@ export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDe
   result?: MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDetailResult[];
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The moderation suggestion.
+   * 
    * - block: Block.
    * - pass: Pass.
-   * - watch: Monitor.
-   * - mask: Redact.
+   * - watch: Watch.
+   * - mask: Mask.
    * 
    * @example
    * block
@@ -112,7 +113,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetailsDe
    * - contentModeration: Content compliance detection.
    * - promptAttack: Prompt attack detection.
    * - sensitiveData: Sensitive content detection.
-   * - modelHallucination: Model hallucination detection.
+   * - modelHallucination: Model hallucination.
    * - maliciousFile: Malicious file detection.
    * 
    * @example
@@ -173,11 +174,12 @@ export class MultiModalGuardAsyncResultResponseBodyDataAudioResultSliceDetails e
   startTime?: number;
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The moderation suggestion.
+   * 
    * - block: Block.
    * - pass: Pass.
-   * - watch: Monitor.
-   * - mask: Redact.
+   * - watch: Watch.
+   * - mask: Mask.
    * 
    * @example
    * block
@@ -286,7 +288,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataAudioResult extends $dara
 export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult extends $dara.Model {
   /**
    * @remarks
-   * The confidence score. The value ranges from 0 to 100 and is accurate to two decimal places.
+   * The confidence score. Valid values: 0 to 100. The score is accurate to two decimal places.
    * 
    * @example
    * 80
@@ -377,11 +379,12 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail e
   result?: MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetailResult[];
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The moderation suggestion.
+   * 
    * - block: Block.
    * - pass: Pass.
-   * - watch: Monitor.
-   * - mask: Redact.
+   * - watch: Watch.
+   * - mask: Mask.
    * 
    * @example
    * watch
@@ -393,7 +396,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFramesDetail e
    * - contentModeration: Content compliance detection.
    * - promptAttack: Prompt attack detection.
    * - sensitiveData: Sensitive content detection.
-   * - modelHallucination: Model hallucination detection.
+   * - modelHallucination: Model hallucination.
    * - maliciousFile: Malicious file detection.
    * 
    * @example
@@ -454,7 +457,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames extends
   errorMsg?: string;
   /**
    * @remarks
-   * The frame offset.
+   * The frame capture position.
    * 
    * @example
    * 1.5
@@ -462,11 +465,12 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResultFrames extends
   offset?: number;
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The moderation suggestion.
+   * 
    * - block: Block.
    * - pass: Pass.
-   * - watch: Monitor.
-   * - mask: Redact.
+   * - watch: Watch.
+   * - mask: Mask.
    * 
    * @example
    * block
@@ -540,11 +544,12 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResult extends $dara
   sliceNum?: number;
   /**
    * @remarks
-   * The moderation suggestion. Valid values:
+   * The moderation suggestion.
+   * 
    * - block: Block.
    * - pass: Pass.
-   * - watch: Monitor.
-   * - mask: Redact.
+   * - watch: Watch.
+   * - mask: Mask.
    * 
    * @example
    * pass
@@ -578,6 +583,106 @@ export class MultiModalGuardAsyncResultResponseBodyDataFrameResult extends $dara
   }
 }
 
+export class MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments extends $dara.Model {
+  /**
+   * @remarks
+   * The end frame number of the redaction segment.
+   * 
+   * @example
+   * 883
+   */
+  endFrame?: number;
+  /**
+   * @remarks
+   * The end time of the redaction segment in seconds.
+   * 
+   * @example
+   * 29.0
+   */
+  endTime?: number;
+  /**
+   * @remarks
+   * The ID of the redaction segment.
+   * 
+   * @example
+   * seg_0001
+   */
+  segmentId?: string;
+  /**
+   * @remarks
+   * The start frame number of the redaction segment.
+   * 
+   * @example
+   * 853
+   */
+  startFrame?: number;
+  /**
+   * @remarks
+   * The start time of the redaction segment in seconds.
+   * 
+   * @example
+   * 28.0
+   */
+  startTime?: number;
+  static names(): { [key: string]: string } {
+    return {
+      endFrame: 'EndFrame',
+      endTime: 'EndTime',
+      segmentId: 'SegmentId',
+      startFrame: 'StartFrame',
+      startTime: 'StartTime',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      endFrame: 'number',
+      endTime: 'number',
+      segmentId: 'string',
+      startFrame: 'number',
+      startTime: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo extends $dara.Model {
+  /**
+   * @remarks
+   * The frames per second (FPS) of the video.
+   * 
+   * @example
+   * 30
+   */
+  fps?: number;
+  static names(): { [key: string]: string } {
+    return {
+      fps: 'Fps',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      fps: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class MultiModalGuardAsyncResultResponseBodyDataRedactResult extends $dara.Model {
   /**
    * @remarks
@@ -587,6 +692,11 @@ export class MultiModalGuardAsyncResultResponseBodyDataRedactResult extends $dar
    * faceBlur
    */
   processType?: string;
+  /**
+   * @remarks
+   * The list of specific time periods for masking. If the storage budget is exceeded, the earlier prefixes are retained.
+   */
+  redactionSegments?: MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments[];
   /**
    * @remarks
    * The name of the OSS bucket that stores the redacted object.
@@ -621,7 +731,7 @@ export class MultiModalGuardAsyncResultResponseBodyDataRedactResult extends $dar
   resultUrl?: string;
   /**
    * @remarks
-   * The source URL before redaction.
+   * The URL before redaction.
    * 
    * @example
    * https://XX
@@ -635,31 +745,46 @@ export class MultiModalGuardAsyncResultResponseBodyDataRedactResult extends $dar
    * success
    */
   status?: string;
+  /**
+   * @remarks
+   * The media information of the redacted output. This field is returned only when the measured frame rate is valid.
+   */
+  video?: MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo;
   static names(): { [key: string]: string } {
     return {
       processType: 'ProcessType',
+      redactionSegments: 'RedactionSegments',
       resultOssBucketName: 'ResultOssBucketName',
       resultOssObjectName: 'ResultOssObjectName',
       resultOssRegionId: 'ResultOssRegionId',
       resultUrl: 'ResultUrl',
       sourceUrl: 'SourceUrl',
       status: 'Status',
+      video: 'Video',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
       processType: 'string',
+      redactionSegments: { 'type': 'array', 'itemType': MultiModalGuardAsyncResultResponseBodyDataRedactResultRedactionSegments },
       resultOssBucketName: 'string',
       resultOssObjectName: 'string',
       resultOssRegionId: 'string',
       resultUrl: 'string',
       sourceUrl: 'string',
       status: 'string',
+      video: MultiModalGuardAsyncResultResponseBodyDataRedactResultVideo,
     };
   }
 
   validate() {
+    if(Array.isArray(this.redactionSegments)) {
+      $dara.Model.validateArray(this.redactionSegments);
+    }
+    if(this.video && typeof (this.video as any).validate === 'function') {
+      (this.video as any).validate();
+    }
     super.validate();
   }
 
@@ -671,12 +796,12 @@ export class MultiModalGuardAsyncResultResponseBodyDataRedactResult extends $dar
 export class MultiModalGuardAsyncResultResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The segmented results of audio moderation.
+   * The audio moderation segment results.
    */
   audioResult?: MultiModalGuardAsyncResultResponseBodyDataAudioResult;
   /**
    * @remarks
-   * The value of dataId passed in the API request. If this parameter is not passed in the request, this field is not returned.
+   * The value of the dataId parameter passed in the API request. This field is not returned if the parameter is not passed in the request.
    * 
    * @example
    * data1234
@@ -702,11 +827,12 @@ export class MultiModalGuardAsyncResultResponseBodyData extends $dara.Model {
   redactResult?: MultiModalGuardAsyncResultResponseBodyDataRedactResult;
   /**
    * @remarks
-   * The suggestion. Valid values:
+   * The suggestion.
+   * 
    * - block: Block.
    * - pass: Pass.
-   * - watch: Monitor.
-   * - mask: Redact.
+   * - watch: Watch.
+   * - mask: Mask.
    * 
    * @example
    * pass

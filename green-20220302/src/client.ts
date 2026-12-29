@@ -1053,10 +1053,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the asynchronous results of AI security guardrails for multimodal content, supporting audio and video modalities.
+   * Queries the asynchronous results of multimodal AI safety guardrails, supporting audio and video modalities.
    * 
    * @remarks
-   * If the API involves fees, add the bold text "**Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the XXX product before you call this API operation.**" as the first sentence.
+   * If the API involves charges, add the bold text "**Make sure that you fully understand the billing methods and pricing of the XXX service before you call this API.**" as the first sentence, where "pricing" is a hyperlink to https://www.aliyun.com/price/product#/ecs/detail.
    * 
    * @param request - MultiModalGuardAsyncResultRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1091,10 +1091,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the asynchronous results of AI security guardrails for multimodal content, supporting audio and video modalities.
+   * Queries the asynchronous results of multimodal AI safety guardrails, supporting audio and video modalities.
    * 
    * @remarks
-   * If the API involves fees, add the bold text "**Make sure that you fully understand the billing methods and [pricing](https://www.aliyun.com/price/product#/ecs/detail) of the XXX product before you call this API operation.**" as the first sentence.
+   * If the API involves charges, add the bold text "**Make sure that you fully understand the billing methods and pricing of the XXX service before you call this API.**" as the first sentence, where "pricing" is a hyperlink to https://www.aliyun.com/price/product#/ecs/detail.
    * 
    * @param request - MultiModalGuardAsyncResultRequest
    * @returns MultiModalGuardAsyncResultResponse
