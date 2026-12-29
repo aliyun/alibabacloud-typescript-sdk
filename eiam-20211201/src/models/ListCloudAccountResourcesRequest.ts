@@ -23,7 +23,15 @@ export class ListCloudAccountResourcesRequest extends $dara.Model {
   cloudAccountResourceEntityType?: string;
   /**
    * @remarks
-   * Fuzzy matches the resource name. This is equivalent to LIKE \"%value%\".
+   * The list of CMDB resource IDs. You can specify 1 to 100 CMDB resource IDs. The results are intersected with other filter conditions.
+   * 
+   * @example
+   * ["car_mkv7rgt4d7i4u7zqtzev2mxxxx"]
+   */
+  cloudAccountResourceIds?: string[];
+  /**
+   * @remarks
+   * The keyword used for fuzzy matching the resource name. This is equivalent to the LIKE \"%value%\" condition.
    * 
    * @example
    * sso
@@ -31,7 +39,7 @@ export class ListCloudAccountResourcesRequest extends $dara.Model {
   cloudAccountResourceNameContains?: string;
   /**
    * @remarks
-   * Matches resources by the prefix of the resource name.
+   * The prefix of the resource name used for matching.
    * 
    * @example
    * eiam-
@@ -49,7 +57,7 @@ export class ListCloudAccountResourcesRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The maximum number of entries per page for paging in a paged query. Default value: 20. Maximum value: 100.
+   * The maximum number of entries to return per page in a paging query. Default value: 20. Maximum value: 100.
    * 
    * @example
    * 20
@@ -67,6 +75,7 @@ export class ListCloudAccountResourcesRequest extends $dara.Model {
     return {
       cloudAccountId: 'CloudAccountId',
       cloudAccountResourceEntityType: 'CloudAccountResourceEntityType',
+      cloudAccountResourceIds: 'CloudAccountResourceIds',
       cloudAccountResourceNameContains: 'CloudAccountResourceNameContains',
       cloudAccountResourceNamePrefix: 'CloudAccountResourceNamePrefix',
       instanceId: 'InstanceId',
@@ -79,6 +88,7 @@ export class ListCloudAccountResourcesRequest extends $dara.Model {
     return {
       cloudAccountId: 'string',
       cloudAccountResourceEntityType: 'string',
+      cloudAccountResourceIds: { 'type': 'array', 'itemType': 'string' },
       cloudAccountResourceNameContains: 'string',
       cloudAccountResourceNamePrefix: 'string',
       instanceId: 'string',
@@ -88,6 +98,9 @@ export class ListCloudAccountResourcesRequest extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.cloudAccountResourceIds)) {
+      $dara.Model.validateArray(this.cloudAccountResourceIds);
+    }
     super.validate();
   }
 

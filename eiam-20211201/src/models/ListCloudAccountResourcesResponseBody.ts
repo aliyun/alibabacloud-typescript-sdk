@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCloudAccountResourcesResponseBodyCloudAccountResourcesCloudAccountResourceMeta extends $dara.Model {
   /**
    * @remarks
-   * The JSON document of the Tencent Cloud CAM policy. This is returned only for Tencent Cloud accounts.
+   * The JSON string of the Tencent Cloud CAM policy document. Returned only for Tencent Cloud accounts.
    * 
    * @example
    * {"Version":"1","Statement":[]}
@@ -13,7 +13,7 @@ export class ListCloudAccountResourcesResponseBodyCloudAccountResourcesCloudAcco
   camPolicyDocument?: string;
   /**
    * @remarks
-   * The type of the Tencent Cloud CAM policy. Valid values: qcs and local. This is returned only for Tencent Cloud accounts.
+   * The type of the Tencent Cloud CAM policy. Valid values: qcs, local. Returned only for Tencent Cloud accounts.
    * 
    * @example
    * qcs
@@ -21,7 +21,7 @@ export class ListCloudAccountResourcesResponseBodyCloudAccountResourcesCloudAcco
   camPolicyType?: string;
   /**
    * @remarks
-   * The JSON document of the AWS IAM policy. This is returned only for AWS cloud accounts.
+   * The JSON string of the AWS IAM policy document. Returned only for AWS cloud accounts.
    * 
    * @example
    * {"Version":"2012-10-17","Statement":[]}
@@ -29,7 +29,7 @@ export class ListCloudAccountResourcesResponseBodyCloudAccountResourcesCloudAcco
   iamPolicyDocument?: string;
   /**
    * @remarks
-   * The type of the AWS IAM policy. Valid values: aws and local. This is returned only for AWS cloud accounts.
+   * The type of the AWS IAM policy. Valid values: aws, local. Returned only for AWS cloud accounts.
    * 
    * @example
    * aws
@@ -37,7 +37,7 @@ export class ListCloudAccountResourcesResponseBodyCloudAccountResourcesCloudAcco
   iamPolicyType?: string;
   /**
    * @remarks
-   * The JSON document of the RAM policy. This is returned only by the Get API operation.
+   * The JSON string of the RAM policy document. This is returned only by the Get operation.
    * 
    * @example
    * {"Version":"1","Statement":[]}
@@ -45,7 +45,7 @@ export class ListCloudAccountResourcesResponseBodyCloudAccountResourcesCloudAcco
   ramPolicyDocument?: string;
   /**
    * @remarks
-   * The type of the RAM policy. Valid values: system and custom.
+   * The type of the RAM policy. Valid values: system, custom.
    * 
    * @example
    * custom
@@ -85,6 +85,17 @@ export class ListCloudAccountResourcesResponseBodyCloudAccountResourcesCloudAcco
 export class ListCloudAccountResourcesResponseBodyCloudAccountResources extends $dara.Model {
   /**
    * @remarks
+   * Returned only for RAM users. Valid values:
+   * - active: At least one AccessKey is enabled.
+   * - inactive: No AccessKey is enabled, or no AccessKey exists.
+   * - unknown: The status cannot be confirmed.
+   * 
+   * @example
+   * active
+   */
+  accessKeyStatus?: string;
+  /**
+   * @remarks
    * The ID of the cloud account to which the resource belongs.
    * 
    * @example
@@ -93,7 +104,7 @@ export class ListCloudAccountResourcesResponseBodyCloudAccountResources extends 
   cloudAccountId?: string;
   /**
    * @remarks
-   * The identifier of the resource entity, which is a unique remote identifier.
+   * The unique identifier of the resource entity on the remote end.
    * 
    * @example
    * System:AliyunIntelligentcockpitReadOnlyAccessexample
@@ -154,6 +165,7 @@ export class ListCloudAccountResourcesResponseBodyCloudAccountResources extends 
   updateTime?: number;
   static names(): { [key: string]: string } {
     return {
+      accessKeyStatus: 'AccessKeyStatus',
       cloudAccountId: 'CloudAccountId',
       cloudAccountResourceEntityId: 'CloudAccountResourceEntityId',
       cloudAccountResourceEntityType: 'CloudAccountResourceEntityType',
@@ -168,6 +180,7 @@ export class ListCloudAccountResourcesResponseBodyCloudAccountResources extends 
 
   static types(): { [key: string]: any } {
     return {
+      accessKeyStatus: 'string',
       cloudAccountId: 'string',
       cloudAccountResourceEntityId: 'string',
       cloudAccountResourceEntityType: 'string',
@@ -200,7 +213,7 @@ export class ListCloudAccountResourcesResponseBody extends $dara.Model {
   cloudAccountResources?: ListCloudAccountResourcesResponseBodyCloudAccountResources[];
   /**
    * @remarks
-   * The maximum number of entries per page for paging in a paged query.
+   * The maximum number of entries returned per page in a paging query.
    * 
    * @example
    * 20
@@ -208,7 +221,7 @@ export class ListCloudAccountResourcesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token returned in the current call. You can use this token for the next paginated query.
+   * The pagination token returned in the current call. You can use this token to query the next page.
    * 
    * @example
    * NTxxxexample
@@ -224,7 +237,7 @@ export class ListCloudAccountResourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of entries.
    * 
    * @example
    * 100

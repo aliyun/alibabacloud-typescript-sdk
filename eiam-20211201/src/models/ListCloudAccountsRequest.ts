@@ -6,6 +6,7 @@ export class ListCloudAccountsRequestFilter extends $dara.Model {
   /**
    * @remarks
    * The name of the filter field. Valid values:
+   * 
    * - CloudAccountId: the ID of the cloud account.
    * - CloudAccountExternalId: the external unique identifier of the cloud account.
    * - CloudAccountVendorType: the type of the cloud account.
@@ -16,7 +17,7 @@ export class ListCloudAccountsRequestFilter extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The list of values for the filter field.
+   * The values of the filter field.
    */
   value?: string[];
   static names(): { [key: string]: string } {
@@ -48,7 +49,7 @@ export class ListCloudAccountsRequestFilter extends $dara.Model {
 export class ListCloudAccountsRequest extends $dara.Model {
   /**
    * @remarks
-   * The health status of the cloud account. Valid values: healthy, unhealthy, and unknown. If omitted, this condition is not applied and is intersected with other conditions.
+   * The health status of the cloud account.
    * 
    * @example
    * healthy
@@ -56,7 +57,7 @@ export class ListCloudAccountsRequest extends $dara.Model {
   cloudAccountHealth?: string;
   /**
    * @remarks
-   * The prefix of the cloud account name. Matches by name prefix. Wildcards are treated as literal characters. If omitted, this condition is not applied and is intersected with other conditions.
+   * The prefix of the cloud account name.
    * 
    * @example
    * prod
@@ -80,7 +81,9 @@ export class ListCloudAccountsRequest extends $dara.Model {
   /**
    * @remarks
    * The maximum number of entries per page.
+   * 
    * - If this parameter is not specified, the default value is 20.
+   * 
    * - The maximum value is 100.
    * 
    * @example
@@ -90,7 +93,8 @@ export class ListCloudAccountsRequest extends $dara.Model {
   /**
    * @remarks
    * The token that specifies the starting position of the next page.
-   * - If this parameter is not specified, the query starts from the first page by default.
+   * 
+   * - If this parameter is not specified, the query starts from the first page.
    * 
    * @example
    * NTxxxxxexample
@@ -98,7 +102,7 @@ export class ListCloudAccountsRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The privilege status. Valid values: enabled and disabled. If omitted, this condition is not applied and is intersected with other conditions.
+   * The privilege status.
    * 
    * @example
    * enabled

@@ -45,12 +45,12 @@ export class ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckRe
 export class ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckResult extends $dara.Model {
   /**
    * @remarks
-   * The error cause. This field is returned only when the health check status is unhealthy.
+   * The error reason. This field returns a value when the health check status is unhealthy.
    */
   errorReason?: ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckResultErrorReason;
   /**
    * @remarks
-   * The time of the last health check. The value is a UNIX timestamp in milliseconds.
+   * The last check time. The value is a UNIX timestamp in milliseconds.
    * 
    * @example
    * 1649830226000
@@ -59,8 +59,8 @@ export class ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckRe
   /**
    * @remarks
    * The health check result of the cloud account. Valid values:
-   * - success: success
-   * - failed: failed
+   * - success: Success
+   * - failed: Failure
    * 
    * @example
    * success
@@ -105,7 +105,7 @@ export class ListCloudAccountsResponseBodyCloudAccountsPrivilegeHostingError ext
   errorCode?: string;
   /**
    * @remarks
-   * The error message of the failure.
+   * The failure message.
    * 
    * @example
    * test message
@@ -134,6 +134,46 @@ export class ListCloudAccountsResponseBodyCloudAccountsPrivilegeHostingError ext
   }
 }
 
+export class ListCloudAccountsResponseBodyCloudAccountsUserSsoError extends $dara.Model {
+  /**
+   * @remarks
+   * The error code.
+   * 
+   * @example
+   * UserSso.PrepareFailed
+   */
+  code?: string;
+  /**
+   * @remarks
+   * The error reason.
+   * 
+   * @example
+   * Failed to prepare the user SSO application. Retry preparation.
+   */
+  message?: string;
+  static names(): { [key: string]: string } {
+    return {
+      code: 'Code',
+      message: 'Message',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      code: 'string',
+      message: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
   /**
    * @remarks
@@ -146,9 +186,9 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
   /**
    * @remarks
    * The health status of the cloud account. Valid values:
-   * - healthy: healthy
-   * - unhealthy: unhealthy
-   * - unknown: unknown
+   * - healthy: Healthy
+   * - unhealthy: Unhealthy
+   * - unknown: Unknown
    * 
    * @example
    * healthy
@@ -161,7 +201,7 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
   cloudAccountHealthCheckResult?: ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckResult;
   /**
    * @remarks
-   * The ID of the cloud account.
+   * The cloud account ID.
    * 
    * @example
    * ca_01kmegjc11qa1txxxxx
@@ -169,7 +209,7 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
   cloudAccountId?: string;
   /**
    * @remarks
-   * The name of the cloud account.
+   * The cloud account name.
    * 
    * @example
    * cloud_accout_xxxx
@@ -177,7 +217,7 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
   cloudAccountName?: string;
   /**
    * @remarks
-   * The name of the identity provider.
+   * The identity provider name.
    * 
    * @example
    * idaas-eiam-oidc-provider
@@ -185,9 +225,9 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
   cloudAccountProviderName?: string;
   /**
    * @remarks
-   * The site of the cloud account. Valid values:
-   * - china_mainland: the Chinese mainland
-   * - global: global
+   * The cloud account site. Valid values:
+   * - china_mainland: The Chinese mainland
+   * - global: Global
    * 
    * @example
    * china_mainland
@@ -195,8 +235,9 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
   cloudAccountSite?: string;
   /**
    * @remarks
-   * The type of the cloud account. Valid values:
-   * - alibaba_cloud: Alibaba Cloud.
+   * The cloud account type. Valid values:
+   * 
+   * - alibaba_cloud: Alibaba Cloud
    * 
    * @example
    * alibaba_cloud
@@ -212,7 +253,7 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The description of the cloud account.
+   * The cloud account description.
    * 
    * @example
    * cloud_accout_description
@@ -228,7 +269,7 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The list of IDs of the associated privilege applications.
+   * The list of associated privilege application IDs.
    */
   privilegeApplicationIds?: string[];
   /**
@@ -238,13 +279,13 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
   privilegeHostingError?: ListCloudAccountsResponseBodyCloudAccountsPrivilegeHostingError;
   /**
    * @remarks
-   * The hosting status of the cloud account. Default value: hosting_unmanaged. Valid values:
+   * The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:
    * - hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.
-   * - hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before it enters the final state.
-   * - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the relevant permission templates and hosting bindings have taken effect.
+   * - hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete before entering the final state.
+   * - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.
    * - hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.
-   * - hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before it enters the final state.
-   * - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate removal again.
+   * - hosting_removing: Removing. The task to remove hosting is submitted and being executed asynchronously. Wait for the removal process to complete before entering the final state.
+   * - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.
    * 
    * @example
    * hosting_unmanaged
@@ -252,9 +293,9 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
   privilegeHostingState?: string;
   /**
    * @remarks
-   * The status of the privilege switch. Valid values:
-   * - enabled: Enabled. The resource is in effect and can be used normally.
-   * - disabled: Disabled. The resource is deactivated and no longer takes effect. You can re-enable it to restore the resource.
+   * The privilege switch status. Valid values:
+   * - enabled: Enabled. The resource is in the active state and can be used normally.
+   * - disabled: Disabled. The resource is in the stopped state and no longer takes effect. You can re-enable it to restore the resource.
    * 
    * @example
    * enabled
@@ -268,6 +309,19 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
    * 1649830227000
    */
   updateTime?: number;
+  /**
+   * @remarks
+   * The user SSO operation error.
+   */
+  userSsoError?: ListCloudAccountsResponseBodyCloudAccountsUserSsoError;
+  /**
+   * @remarks
+   * The user SSO accessed state.
+   * 
+   * @example
+   * prepare_failed
+   */
+  userSsoStatus?: string;
   static names(): { [key: string]: string } {
     return {
       cloudAccountExternalId: 'CloudAccountExternalId',
@@ -286,6 +340,8 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
       privilegeHostingState: 'PrivilegeHostingState',
       privilegeStatus: 'PrivilegeStatus',
       updateTime: 'UpdateTime',
+      userSsoError: 'UserSsoError',
+      userSsoStatus: 'UserSsoStatus',
     };
   }
 
@@ -307,6 +363,8 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
       privilegeHostingState: 'string',
       privilegeStatus: 'string',
       updateTime: 'number',
+      userSsoError: ListCloudAccountsResponseBodyCloudAccountsUserSsoError,
+      userSsoStatus: 'string',
     };
   }
 
@@ -319,6 +377,9 @@ export class ListCloudAccountsResponseBodyCloudAccounts extends $dara.Model {
     }
     if(this.privilegeHostingError && typeof (this.privilegeHostingError as any).validate === 'function') {
       (this.privilegeHostingError as any).validate();
+    }
+    if(this.userSsoError && typeof (this.userSsoError as any).validate === 'function') {
+      (this.userSsoError as any).validate();
     }
     super.validate();
   }
@@ -336,7 +397,7 @@ export class ListCloudAccountsResponseBody extends $dara.Model {
   cloudAccounts?: ListCloudAccountsResponseBodyCloudAccounts[];
   /**
    * @remarks
-   * The number of entries per page in paging.
+   * The number of entries to return per page during paging in a paged query.
    * 
    * @example
    * 20
@@ -344,7 +405,7 @@ export class ListCloudAccountsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token returned for the next query.
+   * The pagination token returned by the current request.
    * 
    * @example
    * NTxxxexample
@@ -360,7 +421,7 @@ export class ListCloudAccountsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of items.
    * 
    * @example
    * 100

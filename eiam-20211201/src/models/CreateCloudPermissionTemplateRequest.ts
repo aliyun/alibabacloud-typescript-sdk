@@ -21,7 +21,7 @@ export class CreateCloudPermissionTemplateRequestApplicableScope extends $dara.M
   organizationalUnitIds?: string[];
   /**
    * @remarks
-   * The type of the applicable scope. Valid values: global and custom.
+   * The type of the application scope. Valid values: global and custom.
    * 
    * @example
    * global
@@ -29,7 +29,7 @@ export class CreateCloudPermissionTemplateRequestApplicableScope extends $dara.M
   scopeType?: string;
   /**
    * @remarks
-   * The list of user IDs.
+   * The list of account IDs.
    * 
    * @example
    * ["user_d6sbsuumeta4h66ec3il7yxxxx"]
@@ -104,7 +104,7 @@ export class CreateCloudPermissionTemplateRequestCloudAccountResources extends $
 export class CreateCloudPermissionTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether users are allowed to apply for the permission template. Default value: true.
+   * Specifies whether to allow users to apply for the permission template. Default value: true.
    * 
    * @example
    * true
@@ -117,7 +117,7 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
   applicableScope?: CreateCloudPermissionTemplateRequestApplicableScope;
   /**
    * @remarks
-   * The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this feature is enabled, confirmed high-risk policies are rejected.
+   * The approval exemption configuration for the template. Valid values: enabled and disabled. Default value: disabled. When this parameter is set to enabled, confirmed high-risk policies are rejected.
    * 
    * @example
    * disabled
@@ -184,7 +184,15 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The maximum session duration of the role, in seconds. For human users, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine users, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value for human users: 7200. Default value for machine users: 43200.
+   * The permission entity type. A value of cloud_account_role indicates a cloud role, and a value of cloud_account_user_group indicates a RAM user group. Default value: cloud_account_role.
+   * 
+   * @example
+   * cloud_account_user_group
+   */
+  permissionEntityType?: string;
+  /**
+   * @remarks
+   * This parameter is ignored for user group templates. Unit: seconds. For human roles, this parameter specifies the SSO session duration and the upper limit of the cloud role. For machine roles, this parameter specifies the upper limit of the STS role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200 for human roles and 43200 for machine roles.
    * 
    * @example
    * 43200
@@ -192,7 +200,7 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
   roleMaxSessionDurationSeconds?: number;
   /**
    * @remarks
-   * The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.
+   * This parameter is ignored for user group templates. Unit: seconds. This parameter applies only to machine templates and cannot be greater than the maximum session duration of the role. Valid values: 3600 to 43200. The value must be a multiple of 60. Default value: 7200.
    * 
    * @example
    * 7200
@@ -210,6 +218,7 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
       cloudPermissionTemplateUsageType: 'CloudPermissionTemplateUsageType',
       description: 'Description',
       instanceId: 'InstanceId',
+      permissionEntityType: 'PermissionEntityType',
       roleMaxSessionDurationSeconds: 'RoleMaxSessionDurationSeconds',
       stsTokenDefaultDurationSeconds: 'StsTokenDefaultDurationSeconds',
     };
@@ -227,6 +236,7 @@ export class CreateCloudPermissionTemplateRequest extends $dara.Model {
       cloudPermissionTemplateUsageType: 'string',
       description: 'string',
       instanceId: 'string',
+      permissionEntityType: 'string',
       roleMaxSessionDurationSeconds: 'number',
       stsTokenDefaultDurationSeconds: 'number',
     };

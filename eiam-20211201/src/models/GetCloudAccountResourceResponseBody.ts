@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccountResourceMeta extends $dara.Model {
   /**
    * @remarks
-   * The Tencent Cloud CAM policy document in JSON format. This parameter is returned only for Tencent Cloud accounts.
+   * The JSON string of the Tencent Cloud CAM policy document. Returned only for Tencent Cloud accounts.
    * 
    * @example
    * {"Version":"1","Statement":[]}
@@ -13,7 +13,7 @@ export class GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccount
   camPolicyDocument?: string;
   /**
    * @remarks
-   * The Tencent Cloud CAM policy type. Valid values: qcs and local. This parameter is returned only for Tencent Cloud accounts.
+   * The Tencent Cloud CAM policy type. Valid values: qcs, local. Returned only for Tencent Cloud accounts.
    * 
    * @example
    * qcs
@@ -21,7 +21,7 @@ export class GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccount
   camPolicyType?: string;
   /**
    * @remarks
-   * The AWS IAM policy document in JSON format. This parameter is returned only for AWS cloud accounts.
+   * The JSON string of the AWS IAM policy document. Returned only for AWS cloud accounts.
    * 
    * @example
    * {"Version":"2012-10-17","Statement":[]}
@@ -29,7 +29,7 @@ export class GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccount
   iamPolicyDocument?: string;
   /**
    * @remarks
-   * The AWS IAM policy type. Valid values: aws and local. This parameter is returned only for AWS cloud accounts.
+   * The AWS IAM policy type. Valid values: aws, local. Returned only for AWS cloud accounts.
    * 
    * @example
    * aws
@@ -37,7 +37,7 @@ export class GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccount
   iamPolicyType?: string;
   /**
    * @remarks
-   * The RAM policy document in JSON format. This parameter is returned only by the Get operation.
+   * The JSON string of the RAM policy document. Returned only by the Get operation.
    * 
    * @example
    * {"Version":"1","Statement":[]}
@@ -45,7 +45,7 @@ export class GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccount
   ramPolicyDocument?: string;
   /**
    * @remarks
-   * The RAM policy type. Valid values: system and custom.
+   * The RAM policy type. Valid values: system, custom.
    * 
    * @example
    * custom
@@ -85,6 +85,17 @@ export class GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccount
 export class GetCloudAccountResourceResponseBodyCloudAccountResource extends $dara.Model {
   /**
    * @remarks
+   * Returned only for RAM users. Valid values:
+   * - active: At least one access key is enabled.
+   * - inactive: No access keys are enabled, including the case where no access keys exist.
+   * - unknown: The status cannot be confirmed.
+   * 
+   * @example
+   * active
+   */
+  accessKeyStatus?: string;
+  /**
+   * @remarks
    * The cloud account ID.
    * 
    * @example
@@ -93,7 +104,7 @@ export class GetCloudAccountResourceResponseBodyCloudAccountResource extends $da
   cloudAccountId?: string;
   /**
    * @remarks
-   * The unique remote identifier of the resource entity.
+   * The resource entity identifier, which is a unique identifier on the remote end.
    * 
    * @example
    * System:AliyunIntelligentcockpitReadOnlyAccess
@@ -154,6 +165,7 @@ export class GetCloudAccountResourceResponseBodyCloudAccountResource extends $da
   updateTime?: number;
   static names(): { [key: string]: string } {
     return {
+      accessKeyStatus: 'AccessKeyStatus',
       cloudAccountId: 'CloudAccountId',
       cloudAccountResourceEntityId: 'CloudAccountResourceEntityId',
       cloudAccountResourceEntityType: 'CloudAccountResourceEntityType',
@@ -168,6 +180,7 @@ export class GetCloudAccountResourceResponseBodyCloudAccountResource extends $da
 
   static types(): { [key: string]: any } {
     return {
+      accessKeyStatus: 'string',
       cloudAccountId: 'string',
       cloudAccountResourceEntityId: 'string',
       cloudAccountResourceEntityType: 'string',

@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope extends $dara.Model {
   /**
    * @remarks
-   * The list of specified group IDs. This parameter has a value when ScopeType is set to custom.
+   * The list of specified group IDs. This parameter has a value only when ScopeType is set to custom.
    */
   groupIds?: string[];
   /**
    * @remarks
-   * The list of specified organizational unit IDs. This parameter has a value when ScopeType is set to custom.
+   * The list of specified organizational unit IDs. This parameter has a value only when ScopeType is set to custom.
    */
   organizationalUnitIds?: string[];
   /**
@@ -23,7 +23,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApp
   scopeType?: string;
   /**
    * @remarks
-   * The list of specified user IDs. This parameter has a value when ScopeType is set to custom.
+   * The list of specified user IDs. This parameter has a value only when ScopeType is set to custom.
    */
   userIds?: string[];
   static names(): { [key: string]: string } {
@@ -76,7 +76,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesClo
    * The name of the creator.
    * 
    * @example
-   * John Doe
+   * Zhang San
    */
   creatorName?: string;
   /**
@@ -115,7 +115,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesClo
 export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateInitResult extends $dara.Model {
   /**
    * @remarks
-   * The error code returned when initialization fails.
+   * The error code returned when the initialization fails.
    * 
    * @example
    * CloudPermissionTemplate.AsyncInitError
@@ -123,10 +123,10 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesClo
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned when initialization fails.
+   * The error message returned when the initialization fails.
    * 
    * @example
-   * Failed to initialize the permission template. Try again later
+   * The permission template initialization failed. Try again later
    */
   errorMessage?: string;
   /**
@@ -165,7 +165,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesClo
 export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether users are allowed to apply for the template.
+   * Specifies whether users are allowed to apply for the permission template.
    */
   allowRequest?: boolean;
   /**
@@ -175,7 +175,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
   applicableScope?: ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope;
   /**
    * @remarks
-   * The approval exemption configuration of the saved template. Valid values: enabled and disabled. For existing templates that are not configured, disabled is returned to maintain consistency with the details.
+   * Specifies whether the template is exempt from approval.
    * 
    * @example
    * disabled
@@ -183,7 +183,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
   approvalExemptStatus?: string;
   /**
    * @remarks
-   * The ID of the associated cloud account.
+   * The ID of the cloud account to which the template belongs.
    * 
    * @example
    * ca_01kmegjc11qa1txxxxx
@@ -217,7 +217,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
   cloudPermissionTemplateName?: string;
   /**
    * @remarks
-   * The ID of the application to which the exclusive template belongs. This parameter is empty for shared templates.
+   * The ID of the application that owns the exclusive template. This parameter is empty for shared templates.
    * 
    * @example
    * user_01kexamplexxxx
@@ -289,7 +289,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
   permissionEntityId?: string;
   /**
    * @remarks
-   * The type of the permission entity. Fixed value: cloud_account_role.
+   * The type of the permission entity. Valid value: cloud_account_role.
    * 
    * @example
    * cloud_account_role
@@ -297,7 +297,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
   permissionEntityType?: string;
   /**
    * @remarks
-   * The maximum session duration of the role, in seconds. For human users, it is the SSO session duration and the cloud role limit. For machine users, it is the STS role limit. This parameter may not be returned if it is not configured.
+   * The maximum session duration of the role.
    * 
    * @example
    * 43200
@@ -313,7 +313,7 @@ export class ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplates ex
   status?: string;
   /**
    * @remarks
-   * The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+   * The default validity duration of the Security Token Service (STS) token for applications.
    * 
    * @example
    * 7200
@@ -415,7 +415,7 @@ export class ListCloudPermissionTemplatesResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token returned by the current call for the next paged query.
+   * The pagination token returned by the current call. Use this token to retrieve the next page.
    * 
    * @example
    * NTxxxexample

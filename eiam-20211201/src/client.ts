@@ -1889,6 +1889,10 @@ export default class Client extends OpenApi {
       query["InstanceId"] = request.instanceId;
     }
 
+    if (!$dara.isNull(request.permissionEntityType)) {
+      query["PermissionEntityType"] = request.permissionEntityType;
+    }
+
     if (!$dara.isNull(request.roleMaxSessionDurationSeconds)) {
       query["RoleMaxSessionDurationSeconds"] = request.roleMaxSessionDurationSeconds;
     }
@@ -12081,7 +12085,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.
+   * Queries the cloud account resource list with paging.
    * 
    * @param request - ListCloudAccountResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12096,6 +12100,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.cloudAccountResourceEntityType)) {
       query["CloudAccountResourceEntityType"] = request.cloudAccountResourceEntityType;
+    }
+
+    if (!$dara.isNull(request.cloudAccountResourceIds)) {
+      query["CloudAccountResourceIds"] = request.cloudAccountResourceIds;
     }
 
     if (!$dara.isNull(request.cloudAccountResourceNameContains)) {
@@ -12136,7 +12144,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Invokes ListCloudAccountResources to perform a paged query for cloud account resources with paging.
+   * Queries the cloud account resource list with paging.
    * 
    * @param request - ListCloudAccountResourcesRequest
    * @returns ListCloudAccountResourcesResponse
@@ -12209,7 +12217,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of one or more cloud roles by using paging.
+   * Queries the information of one or more cloud account roles by using paging.
    * 
    * @param request - ListCloudAccountRolesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12268,7 +12276,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of one or more cloud roles by using paging.
+   * Queries the information of one or more cloud account roles by using paging.
    * 
    * @param request - ListCloudAccountRolesRequest
    * @returns ListCloudAccountRolesResponse
@@ -12279,7 +12287,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about one or more cloud accounts by using paging.
+   * Queries the information of one or more cloud accounts by using paging.
    * 
    * @param request - ListCloudAccountsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12334,7 +12342,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about one or more cloud accounts by using paging.
+   * Queries the information of one or more cloud accounts by using paging.
    * 
    * @param request - ListCloudAccountsRequest
    * @returns ListCloudAccountsResponse
@@ -12345,7 +12353,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of one or more permission templates by using a paged query. This operation supports paging.
+   * Queries the information of one or more permission templates by paging.
    * 
    * @param request - ListCloudPermissionTemplatesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -12412,7 +12420,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information of one or more permission templates by using a paged query. This operation supports paging.
+   * Queries the information of one or more permission templates by paging.
    * 
    * @param request - ListCloudPermissionTemplatesRequest
    * @returns ListCloudPermissionTemplatesResponse

@@ -81,9 +81,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudP
   creatorName?: string;
   /**
    * @remarks
-   * The type of the creator. Valid values:
-   * - idaas_admin: Created by an administrator.
-   * - idaas_user: Created by a user.
+   * The type of the creator. Valid values: idaas_admin and idaas_user.
    * 
    * @example
    * idaas_user
@@ -117,7 +115,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudP
 export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudPermissionTemplateInitResult extends $dara.Model {
   /**
    * @remarks
-   * The error code returned when the initialization fails.
+   * The error code returned when initialization fails.
    * 
    * @example
    * CloudPermissionTemplate.AsyncInitError
@@ -125,7 +123,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudP
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned when the initialization fails.
+   * The error message returned when initialization fails.
    * 
    * @example
    * server error
@@ -167,7 +165,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateCloudP
 export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether users are allowed to apply for the permission template.
+   * Specifies whether users are allowed to apply.
    * 
    * @example
    * true
@@ -180,7 +178,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
   applicableScope?: GetCloudPermissionTemplateResponseBodyCloudPermissionTemplateApplicableScope;
   /**
    * @remarks
-   * The approval exemption status for the template. Valid values: enabled and disabled. Default value: disabled.
+   * The approval exemption status of the template. Valid values: enabled and disabled. Default value: disabled.
    * 
    * @example
    * disabled
@@ -188,7 +186,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
   approvalExemptStatus?: string;
   /**
    * @remarks
-   * The ID of the cloud account.
+   * The ID of the cloud account to which the template belongs.
    * 
    * @example
    * ca_01kq1us6frlbo3rr8m216vj3bkak2
@@ -309,7 +307,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
   permissionEntityType?: string;
   /**
    * @remarks
-   * The maximum session duration of the role, in seconds. For human users, it specifies the upper limit for the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit for the STS role session duration. This parameter may not be returned if it is not configured.
+   * The maximum session duration of the role, in seconds. For human users, it specifies the upper limit of the role SSO session duration and the cloud role session duration. For machine users, it specifies the upper limit of the STS role session duration. This parameter may not be returned if it is not configured.
    * 
    * @example
    * 43200
@@ -325,7 +323,7 @@ export class GetCloudPermissionTemplateResponseBodyCloudPermissionTemplate exten
   status?: string;
   /**
    * @remarks
-   * The default validity duration of the STS token for machine users, in seconds. This parameter applies only to machine user templates and must not exceed the maximum role session duration. This parameter may not be returned if it is not configured.
+   * The default validity period of the STS token for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. This parameter may not be returned if it is not configured.
    * 
    * @example
    * 7200

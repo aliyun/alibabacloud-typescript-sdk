@@ -29,7 +29,7 @@ export class UpdateCloudPermissionTemplateRequestApplicableScope extends $dara.M
   scopeType?: string;
   /**
    * @remarks
-   * The list of user IDs.
+   * The list of account IDs.
    * 
    * @example
    * ["user_d6sbsuumeta4h66ec3il7yxxxx"]
@@ -74,7 +74,7 @@ export class UpdateCloudPermissionTemplateRequestApplicableScope extends $dara.M
 export class UpdateCloudPermissionTemplateRequestCloudAccountResources extends $dara.Model {
   /**
    * @remarks
-   * The ID of the cloud account resource.
+   * The cloud account resource ID.
    * 
    * @example
    * car_01lap4os3aaerckla05vftnsl8edo
@@ -104,7 +104,7 @@ export class UpdateCloudPermissionTemplateRequestCloudAccountResources extends $
 export class UpdateCloudPermissionTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether users are allowed to apply for the permission template.
+   * Specifies whether users can apply for the permissions.
    * 
    * @example
    * true
@@ -117,7 +117,7 @@ export class UpdateCloudPermissionTemplateRequest extends $dara.Model {
   applicableScope?: UpdateCloudPermissionTemplateRequestApplicableScope;
   /**
    * @remarks
-   * Specifies whether to exempt the template from approval. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can be exempted from approval. Disabling this feature does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.
+   * The approval exemption switch for the template. Valid values: enabled and disabled. If this parameter is not specified, the original value is retained. Only templates created by administrators can have this switch enabled. Disabling this switch does not restrict the creator type. When you enable or maintain the approval exemption and replace policies, the target policies cannot contain confirmed high-risk policies.
    * 
    * @example
    * disabled
@@ -125,7 +125,7 @@ export class UpdateCloudPermissionTemplateRequest extends $dara.Model {
   approvalExemptStatus?: string;
   /**
    * @remarks
-   * The client token that is used to ensure idempotence.
+   * The idempotency token.
    * 
    * @example
    * client-token-example
@@ -148,7 +148,7 @@ export class UpdateCloudPermissionTemplateRequest extends $dara.Model {
   cloudAccountResources?: UpdateCloudPermissionTemplateRequestCloudAccountResources[];
   /**
    * @remarks
-   * The ID of the permission template.
+   * The permission template ID.
    * 
    * This parameter is required.
    * 
@@ -184,7 +184,7 @@ export class UpdateCloudPermissionTemplateRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The maximum session duration of the role, in seconds. For human users, this is the upper limit for role SSO session duration and cloud role session duration. For machine users, this is the upper limit for Security Token Service (STS) role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. If this parameter is not specified, the original value is retained.
+   * For human users: the maximum session duration of the role. For machine users: the maximum validity period of the Security Token Service (STS) token.
    * 
    * @example
    * 43200
@@ -192,7 +192,7 @@ export class UpdateCloudPermissionTemplateRequest extends $dara.Model {
   roleMaxSessionDurationSeconds?: number;
   /**
    * @remarks
-   * The default validity period of STS tokens for machine users, in seconds. This parameter applies only to machine user templates and cannot be greater than the maximum role session duration. Valid values: 3600 to 43200. The value must be a multiple of 60. If this parameter is not specified, the original value is retained.
+   * The default validity period of the STS token for machine users.
    * 
    * @example
    * 7200

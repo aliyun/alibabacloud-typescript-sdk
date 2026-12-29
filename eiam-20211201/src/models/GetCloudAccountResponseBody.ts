@@ -45,7 +45,7 @@ export class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResul
 export class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult extends $dara.Model {
   /**
    * @remarks
-   * The error cause. This field returns a value when the health check status is unhealthy.
+   * The error reason. This field returns a value when the health check status is unhealthy.
    */
   errorReason?: GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResultErrorReason;
   /**
@@ -60,8 +60,8 @@ export class GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResul
    * @remarks
    * The health check result of the cloud account. Valid values:
    * 
-   * - success: Succeeded.
-   * - failed: Failed.
+   * - success: Success
+   * - failed: Failed
    * 
    * @example
    * success
@@ -225,6 +225,46 @@ export class GetCloudAccountResponseBodyCloudAccountPrivilegeHostingError extend
   }
 }
 
+export class GetCloudAccountResponseBodyCloudAccountUserSsoError extends $dara.Model {
+  /**
+   * @remarks
+   * The error code.
+   * 
+   * @example
+   * UserSso.PrepareFailed
+   */
+  code?: string;
+  /**
+   * @remarks
+   * The error cause.
+   * 
+   * @example
+   * Failed to prepare the user SSO application. Retry preparation.
+   */
+  message?: string;
+  static names(): { [key: string]: string } {
+    return {
+      code: 'Code',
+      message: 'Message',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      code: 'string',
+      message: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   /**
    * @remarks
@@ -237,9 +277,9 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   /**
    * @remarks
    * The health status of the cloud account. Valid values:
-   * - healthy: Healthy.
-   * - unhealthy: Unhealthy.
-   * - unknown: Unknown.
+   * - healthy: Healthy
+   * - unhealthy: Unhealthy
+   * - unknown: Unknown
    * 
    * @example
    * healthy
@@ -287,8 +327,8 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   /**
    * @remarks
    * The cloud account site. Valid values:
-   * - china_mainland: The Chinese mainland.
-   * - global: Global.
+   * - china_mainland: The Chinese mainland
+   * - global: Global
    * 
    * @example
    * china_mainland
@@ -298,7 +338,7 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
    * @remarks
    * The cloud account type. Valid values:
    * 
-   * - alibaba_cloud: Alibaba Cloud.
+   * - alibaba_cloud: Alibaba Cloud
    * 
    * @example
    * alibaba_cloud
@@ -314,7 +354,7 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   createTime?: number;
   /**
    * @remarks
-   * The description of the cloud account.
+   * The cloud account description.
    * 
    * @example
    * cloud_accout_description
@@ -342,11 +382,11 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
    * @remarks
    * The hosting state of the cloud account. Default value: hosting_unmanaged. Valid values:
    * - hosting_unmanaged: Unmanaged. The cloud account has not initiated hosting and is in the initial state.
-   * - hosting_pending: Hosting. The hosting task has been submitted and is being executed asynchronously. Wait for the hosting process to complete before entering the final state.
+   * - hosting_pending: Hosting. The hosting task is submitted and being executed asynchronously. Wait for the hosting process to complete to enter the final state.
    * - hosting_completed: Hosting completed. The hosting process of the cloud account is executed successfully, and the related permission templates and hosting bindings have taken effect.
    * - hosting_failed: Hosting failed. The hosting process encounters an exception. You can view the cause of the failure and initiate hosting again.
-   * - hosting_removing: Removing. The task to remove hosting has been submitted and is being executed asynchronously. Wait for the removal process to complete before entering the final state.
-   * - hosting_remove_failed: Removal failed. The removal process encounters an exception. You can view the cause of the failure and initiate the removal again.
+   * - hosting_removing: Removing. The task to remove hosting is submitted and being executed asynchronously. Wait for the removal process to complete to enter the final state.
+   * - hosting_remove_failed: Removal failed. The process to remove hosting encounters an exception. You can view the cause of the failure and initiate removal again.
    * 
    * @example
    * hosting_unmanaged
@@ -355,8 +395,8 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
   /**
    * @remarks
    * The privilege switch status. Valid values:
-   * - enabled: Enabled. The resource is in the effective state and can be used normally.
-   * - disabled: Disabled. The resource is in the disabled state and no longer takes effect. You can re-enable it to restore it.
+   * - enabled: Enabled. The resource is in an active state and can be used normally.
+   * - disabled: Disabled. The resource is in a stopped state and no longer takes effect. You can re-enable it to restore the resource.
    * 
    * @example
    * enabled
@@ -370,6 +410,19 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
    * 1649830227000
    */
   updateTime?: number;
+  /**
+   * @remarks
+   * The user SSO operation error.
+   */
+  userSsoError?: GetCloudAccountResponseBodyCloudAccountUserSsoError;
+  /**
+   * @remarks
+   * The user SSO accessed state. Valid values: init (Not prepared), preparing (Preparing), prepared (Prepared), prepare_failed (Preparation failed), enabling (Enabling), enabled (Enabled), enable_failed (Enabling failed), disabled (Disabled), rolling_back (In backoff), and rollback_failed (Backoff failed). Call GetCloudAccount to query the asynchronous result.
+   * 
+   * @example
+   * prepare_failed
+   */
+  userSsoStatus?: string;
   static names(): { [key: string]: string } {
     return {
       cloudAccountExternalId: 'CloudAccountExternalId',
@@ -390,6 +443,8 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
       privilegeHostingState: 'PrivilegeHostingState',
       privilegeStatus: 'PrivilegeStatus',
       updateTime: 'UpdateTime',
+      userSsoError: 'UserSsoError',
+      userSsoStatus: 'UserSsoStatus',
     };
   }
 
@@ -413,6 +468,8 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
       privilegeHostingState: 'string',
       privilegeStatus: 'string',
       updateTime: 'number',
+      userSsoError: GetCloudAccountResponseBodyCloudAccountUserSsoError,
+      userSsoStatus: 'string',
     };
   }
 
@@ -431,6 +488,9 @@ export class GetCloudAccountResponseBodyCloudAccount extends $dara.Model {
     }
     if(this.privilegeHostingError && typeof (this.privilegeHostingError as any).validate === 'function') {
       (this.privilegeHostingError as any).validate();
+    }
+    if(this.userSsoError && typeof (this.userSsoError as any).validate === 'function') {
+      (this.userSsoError as any).validate();
     }
     super.validate();
   }

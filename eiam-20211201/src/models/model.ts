@@ -113,6 +113,7 @@ export { GetCloudAccountResponseBodyCloudAccountCloudAccountHealthCheckResult } 
 export { GetCloudAccountResponseBodyCloudAccountCloudAccountOwner } from './GetCloudAccountResponseBody';
 export { GetCloudAccountResponseBodyCloudAccountCloudAccountProviderConfig } from './GetCloudAccountResponseBody';
 export { GetCloudAccountResponseBodyCloudAccountPrivilegeHostingError } from './GetCloudAccountResponseBody';
+export { GetCloudAccountResponseBodyCloudAccountUserSsoError } from './GetCloudAccountResponseBody';
 export { GetCloudAccountResponseBodyCloudAccount } from './GetCloudAccountResponseBody';
 export { GetCloudAccountResourceResponseBodyCloudAccountResourceCloudAccountResourceMeta } from './GetCloudAccountResourceResponseBody';
 export { GetCloudAccountResourceResponseBodyCloudAccountResource } from './GetCloudAccountResourceResponseBody';
@@ -324,6 +325,7 @@ export { ListCloudAccountsRequestFilter } from './ListCloudAccountsRequest';
 export { ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckResultErrorReason } from './ListCloudAccountsResponseBody';
 export { ListCloudAccountsResponseBodyCloudAccountsCloudAccountHealthCheckResult } from './ListCloudAccountsResponseBody';
 export { ListCloudAccountsResponseBodyCloudAccountsPrivilegeHostingError } from './ListCloudAccountsResponseBody';
+export { ListCloudAccountsResponseBodyCloudAccountsUserSsoError } from './ListCloudAccountsResponseBody';
 export { ListCloudAccountsResponseBodyCloudAccounts } from './ListCloudAccountsResponseBody';
 export { ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesApplicableScope } from './ListCloudPermissionTemplatesResponseBody';
 export { ListCloudPermissionTemplatesResponseBodyCloudPermissionTemplatesCloudPermissionTemplateCreator } from './ListCloudPermissionTemplatesResponseBody';
