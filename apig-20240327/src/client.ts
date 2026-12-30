@@ -2416,8 +2416,16 @@ export default class Client extends OpenApi {
     }
 
     let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.billingMode)) {
+      body["billingMode"] = request.billingMode;
+    }
+
     if (!$dara.isNull(request.callStrategy)) {
       body["callStrategy"] = request.callStrategy;
+    }
+
+    if (!$dara.isNull(request.credit)) {
+      body["credit"] = request.credit;
     }
 
     if (!$dara.isNull(request.fallbackTargets)) {
@@ -5811,7 +5819,7 @@ export default class Client extends OpenApi {
    * Retrieves a consumer authorization rule.
    * 
    * @remarks
-   * This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
+   * *[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
    * 
    * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
    * 
@@ -5841,7 +5849,7 @@ export default class Client extends OpenApi {
    * Retrieves a consumer authorization rule.
    * 
    * @remarks
-   * This operation is deprecated. To query an authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
+   * *[Deprecated]** This operation is deprecated. To query a single authorization rule for a specified consumer, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Pass the consumerId from the original path as a query parameter and set groupByApi to false. The new operation does not support direct queries by consumerAuthorizationRuleId. Use pageNumber and pageSize for pagination, and match the target rule by consumerAuthorizationRuleId in the data.items array of each page.
    * 
    * @deprecated OpenAPI GetConsumerAuthorizationRule is deprecated
    * @returns GetConsumerAuthorizationRuleResponse
@@ -6659,7 +6667,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the HTTP API information.
+   * Retrieves HTTP API information.
    * 
    * @remarks
    * Retrieves the details of a specified HTTP API, including basic information and configurations.
@@ -6695,7 +6703,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the HTTP API information.
+   * Retrieves HTTP API information.
    * 
    * @remarks
    * Retrieves the details of a specified HTTP API, including basic information and configurations.
@@ -7178,7 +7186,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a plugin attachment.
+   * Queries a plug-in attachment.
    * 
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7203,7 +7211,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a plugin attachment.
+   * Queries a plug-in attachment.
    * @returns GetPluginAttachmentResponse
    */
   async getPluginAttachment(pluginAttachmentId: string): Promise<$_model.GetPluginAttachmentResponse> {
@@ -8675,7 +8683,7 @@ export default class Client extends OpenApi {
    * Retrieves a list of consumer authorization rules.
    * 
    * @remarks
-   * This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
+   * This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.
    * 
    * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
    * 
@@ -8721,7 +8729,7 @@ export default class Client extends OpenApi {
    * Retrieves a list of consumer authorization rules.
    * 
    * @remarks
-   * This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Replace consumerId in the original path with a query parameter of the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items and the total number of entries from data.totalSize.
+   * This operation is deprecated. To query the list of consumer authorization rules, use QueryConsumerAuthorizationRules (GET /v1/authorization-rules) instead. Change consumerId in the original path to a query parameter with the same name, and use pageNumber and pageSize for pagination. Read the authorization rules for the current page from data.items, and read the total number of entries from data.totalSize.
    * 
    * @deprecated OpenAPI ListConsumerAuthorizationRules is deprecated
    * 
@@ -10637,7 +10645,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
+   * Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
    * 
    * @param request - ListLogicalModelsRequest
    * @param headers - map
@@ -10682,7 +10690,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of logical models under a specified gateway. This operation supports keyword filtering and token-based pagination with maxResults and nextToken.
+   * Queries the logical models under a specified gateway. Supports keyword filtering and token-based pagination with maxResults and nextToken.
    * 
    * @param request - ListLogicalModelsRequest
    * @returns ListLogicalModelsResponse
@@ -12720,7 +12728,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Previews the impact of modifying a logical model.
+   * Simulates the impact of modifying a logical model.
    * 
    * @param request - PreviewLogicalModelUpdateRequest
    * @param headers - map
@@ -12730,8 +12738,16 @@ export default class Client extends OpenApi {
   async previewLogicalModelUpdateWithOptions(logicalModelId: string, request: $_model.PreviewLogicalModelUpdateRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.PreviewLogicalModelUpdateResponse> {
     request.validate();
     let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.billingMode)) {
+      body["billingMode"] = request.billingMode;
+    }
+
     if (!$dara.isNull(request.callStrategy)) {
       body["callStrategy"] = request.callStrategy;
+    }
+
+    if (!$dara.isNull(request.credit)) {
+      body["credit"] = request.credit;
     }
 
     if (!$dara.isNull(request.fallbackTargets)) {
@@ -12777,7 +12793,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Previews the impact of modifying a logical model.
+   * Simulates the impact of modifying a logical model.
    * 
    * @param request - PreviewLogicalModelUpdateRequest
    * @returns PreviewLogicalModelUpdateResponse
@@ -12834,7 +12850,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries consumer authorization rules.
+   * Queries the consumer authorization rules.
    * 
    * @param request - QueryConsumerAuthorizationRulesRequest
    * @param headers - map
@@ -12923,7 +12939,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries consumer authorization rules.
+   * Queries the consumer authorization rules.
    * 
    * @param request - QueryConsumerAuthorizationRulesRequest
    * @returns QueryConsumerAuthorizationRulesResponse
@@ -15271,8 +15287,16 @@ export default class Client extends OpenApi {
     }
 
     let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.billingMode)) {
+      body["billingMode"] = request.billingMode;
+    }
+
     if (!$dara.isNull(request.callStrategy)) {
       body["callStrategy"] = request.callStrategy;
+    }
+
+    if (!$dara.isNull(request.credit)) {
+      body["credit"] = request.credit;
     }
 
     if (!$dara.isNull(request.fallbackTargets)) {

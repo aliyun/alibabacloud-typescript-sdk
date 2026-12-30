@@ -6,7 +6,7 @@ import { HttpApiApiInfo } from "./HttpApiApiInfo";
 export class GetHttpApiResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code. Ok is returned if the request is successful.
+   * The response status code. Ok is returned when the request is successful.
    * 
    * @example
    * Ok
@@ -19,7 +19,7 @@ export class GetHttpApiResponseBody extends $dara.Model {
   data?: HttpApiApiInfo;
   /**
    * @remarks
-   * The response message that indicates the request processing result.
+   * The response message that describes the request processing result.
    * 
    * @example
    * success
@@ -27,7 +27,7 @@ export class GetHttpApiResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID used to track this call.
+   * The request ID used to track the call.
    * 
    * @example
    * 8FA9BB94-915B-5299-A694-49FCC7F5DD00

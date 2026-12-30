@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListLogicalModelsResponseBodyDataItemsAvailablePaths extends $dara.Model {
   /**
    * @remarks
-   * The conversion target path. This parameter is set to /v1/chat/completions only when the new version of Messages conversion is used.
+   * The target path for conversion. This field is set to /v1/chat/completions only when the new Messages conversion is used.
    * 
    * @example
    * /v1/chat/completions
@@ -52,6 +52,66 @@ export class ListLogicalModelsResponseBodyDataItemsAvailablePaths extends $dara.
   }
 }
 
+export class ListLogicalModelsResponseBodyDataItemsCredit extends $dara.Model {
+  /**
+   * @remarks
+   * The unit price per million cache hit tokens, in credits. The value cannot be less than 0.
+   * 
+   * @example
+   * 3
+   */
+  cacheCost?: number;
+  /**
+   * @remarks
+   * The unit price per million input tokens, in credits. Cache hits are billed based on cacheCost. The value cannot be less than 0.
+   * 
+   * @example
+   * 17
+   */
+  inputCost?: number;
+  /**
+   * @remarks
+   * The unit price per million output tokens, in credits. The value cannot be less than 0.
+   * 
+   * @example
+   * 23
+   */
+  outputCost?: number;
+  /**
+   * @remarks
+   * The pricing type. Valid value: fixed, which indicates that credits are deducted based on a fixed unit price.
+   * 
+   * @example
+   * fixed
+   */
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      cacheCost: 'cacheCost',
+      inputCost: 'inputCost',
+      outputCost: 'outputCost',
+      type: 'type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      cacheCost: 'number',
+      inputCost: 'number',
+      outputCost: 'number',
+      type: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListLogicalModelsResponseBodyDataItemsDeployment extends $dara.Model {
   /**
    * @remarks
@@ -63,7 +123,7 @@ export class ListLogicalModelsResponseBodyDataItemsDeployment extends $dara.Mode
   operationId?: string;
   /**
    * @remarks
-   * The object configuration version.
+   * The configuration version of the object.
    * 
    * @example
    * 1
@@ -71,7 +131,7 @@ export class ListLogicalModelsResponseBodyDataItemsDeployment extends $dara.Mode
   revision?: number;
   /**
    * @remarks
-   * The configuration delivery status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This status is independent of the API release status.
+   * The configuration deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This status is unrelated to the API release status.
    * 
    * @example
    * Succeeded
@@ -137,7 +197,7 @@ export class ListLogicalModelsResponseBodyDataItemsFallbackTargets extends $dara
 export class ListLogicalModelsResponseBodyDataItemsMeta extends $dara.Model {
   /**
    * @remarks
-   * The minimum input token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.
+   * The minimum input token limit when all primary targets declare it. This field is not returned if any target is unknown.
    * 
    * @example
    * 128000
@@ -145,7 +205,7 @@ export class ListLogicalModelsResponseBodyDataItemsMeta extends $dara.Model {
   maxInputTokens?: number;
   /**
    * @remarks
-   * The minimum output token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.
+   * The minimum output token limit when all primary targets declare it. This field is not returned if any target is unknown.
    * 
    * @example
    * 16384
@@ -153,7 +213,7 @@ export class ListLogicalModelsResponseBodyDataItemsMeta extends $dara.Model {
   maxOutputTokens?: number;
   /**
    * @remarks
-   * The minimum total token limit when all primary targets declare the limit. This parameter is not returned if the limit of any target is unknown.
+   * The minimum total token limit when all primary targets declare it. This field is not returned if any target is unknown.
    * 
    * @example
    * 16384
@@ -207,7 +267,7 @@ export class ListLogicalModelsResponseBodyDataItemsMeta extends $dara.Model {
 export class ListLogicalModelsResponseBodyDataItemsSlotsComplex extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+   * The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -239,7 +299,7 @@ export class ListLogicalModelsResponseBodyDataItemsSlotsComplex extends $dara.Mo
 export class ListLogicalModelsResponseBodyDataItemsSlotsSimple extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+   * The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -271,7 +331,7 @@ export class ListLogicalModelsResponseBodyDataItemsSlotsSimple extends $dara.Mod
 export class ListLogicalModelsResponseBodyDataItemsSlotsStandard extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source card within the same instance. The ID starts with msc-. VMs or service overrides are not supported.
+   * The ID of the actual source card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -359,7 +419,7 @@ export class ListLogicalModelsResponseBodyDataItemsSlots extends $dara.Model {
 export class ListLogicalModelsResponseBodyDataItemsTargets extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source model card within the same instance. The ID starts with msc-. Virtual machines (VMs) or service overrides are not supported.
+   * The ID of the actual source model card within the same instance. The ID starts with msc-. VM or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -369,7 +429,7 @@ export class ListLogicalModelsResponseBodyDataItemsTargets extends $dara.Model {
   modelCardId?: string;
   /**
    * @remarks
-   * The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for the Mapping policy.
+   * The weight. It must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.
    * 
    * This parameter is required.
    * 
@@ -408,7 +468,15 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   availablePaths?: ListLogicalModelsResponseBodyDataItemsAvailablePaths[];
   /**
    * @remarks
-   * The call strategy. This parameter is returned only for the Auto policy. Valid values: balanced, cheap, fast, and quality. This parameter can be omitted. If omitted, the default strategy is balanced. This parameter is not returned for the Mapping and Weighted policies.
+   * The billing basis for FinOps credits. Logical applies unified pricing based on the entry. Actual applies pricing based on the actual executed model. The default value for creation is Actual. If omitted during an update, the original configuration is retained.
+   * 
+   * @example
+   * Logical
+   */
+  billingMode?: string;
+  /**
+   * @remarks
+   * The call strategy returned only for Auto. Valid values: balanced, cheap, fast, and quality. This field can be omitted. If omitted, the default strategy is balanced. This field is not returned for Mapping or Weighted.
    * 
    * @example
    * balanced
@@ -416,12 +484,17 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   callStrategy?: string;
   /**
    * @remarks
-   * The configuration delivery record. A successful API response only indicates that the request is accepted and does not mean that the configuration has taken effect.
+   * The credit configuration, which is provided only for Logical. It specifies the credits per million tokens for input, output, and cache hits. All three fields are required and can be zero.
+   */
+  credit?: ListLogicalModelsResponseBodyDataItemsCredit;
+  /**
+   * @remarks
+   * The configuration delivery record. A successful API response only indicates that the request is accepted, not that the configuration has taken effect.
    */
   deployment?: ListLogicalModelsResponseBodyDataItemsDeployment;
   /**
    * @remarks
-   * The ordered fallback targets. A maximum of 5 fallback targets are supported. The targets are deduplicated by the actual card ID. This parameter can be an empty array.
+   * The ordered fallback targets. A maximum of 5 targets are supported. They are deduplicated by the actual card ID and can be an empty array.
    */
   fallbackTargets?: ListLogicalModelsResponseBodyDataItemsFallbackTargets[];
   /**
@@ -442,7 +515,7 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The logical model ID. The ID starts with vm-.
+   * The logical model ID, which starts with vm-.
    * 
    * @example
    * vm-xxxxxxxx
@@ -450,12 +523,12 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   logicalModelId?: string;
   /**
    * @remarks
-   * The aggregated information about the capabilities of the primary targets.
+   * The aggregated information of the primary target capabilities.
    */
   meta?: ListLogicalModelsResponseBodyDataItemsMeta;
   /**
    * @remarks
-   * The client logical call name. The name must be encoded in UTF-8, up to 256 bytes in length, and cannot contain spaces or slashes, or start with auto.
+   * The client logical call name. It supports up to 256 bytes in UTF-8, must not contain spaces or slashes, and must not start with auto.
    * 
    * @example
    * chat-entry
@@ -463,12 +536,12 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Specifies whether activation is required. This parameter is returned only for the Auto policy. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. This parameter is omitted if the read operation fails or the status is unknown. This parameter is omitted for the Mapping and Weighted policies.
+   * Returned only for Auto. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. This field is omitted if the read operation fails or the status is unknown. This field is also omitted for Mapping or Weighted.
    */
   requiresActivation?: boolean;
   /**
    * @remarks
-   * The response model type. If the value is Actual, the public name of the actual model is returned. If the value is Logical, the entry name of the logical model is returned.
+   * The response model type. Actual returns the public name of the actual model. Logical returns the entry name of the logical model.
    * 
    * @example
    * Logical
@@ -476,7 +549,7 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   responseModel?: string;
   /**
    * @remarks
-   * The object version number. The initial value is 1 upon creation and increments with each successful update.
+   * The object version number. It is set to 1 upon creation and increments with each successful update.
    * 
    * @example
    * 1
@@ -484,7 +557,7 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   revision?: number;
   /**
    * @remarks
-   * The routing policy. Valid values: Mapping, Weighted, and Auto. If the value is Auto, the targets parameter must be an empty array and the slots parameter is required.
+   * The routing policy. Valid values: Mapping, Weighted, or Auto. If Auto is specified, targets must be an empty array and slots is required.
    * 
    * @example
    * Mapping
@@ -492,17 +565,17 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   routingPolicy?: string;
   /**
    * @remarks
-   * The slots. This parameter is returned only for the Auto policy. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This parameter is omitted for the Mapping and Weighted policies.
+   * The slots. This field is returned only for Auto. Each of the simple, standard, and complex slots contains 1 to 3 source cards. The three slots are globally deduplicated by modelCardId. This field is omitted for Mapping and Weighted.
    */
   slots?: ListLogicalModelsResponseBodyDataItemsSlots;
   /**
    * @remarks
-   * The primary targets. For the Mapping policy, exactly one target is allowed. For the Weighted policy, the sum of the original relative weights must be greater than 0. For the Auto policy, this must be an empty array.
+   * The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, it must be an empty array.
    */
   targets?: ListLogicalModelsResponseBodyDataItemsTargets[];
   /**
    * @remarks
-   * The last modification time. The time is in the ISO 8601 (RFC 3339) format and in the UTC time zone, such as 2026-05-15T10:00:00Z.
+   * The last modification time in ISO 8601 (RFC 3339) format in the UTC time zone, such as 2026-05-15T10:00:00Z.
    * 
    * @example
    * 2026-05-15T10:00:00Z
@@ -511,7 +584,9 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       availablePaths: 'availablePaths',
+      billingMode: 'billingMode',
       callStrategy: 'callStrategy',
+      credit: 'credit',
       deployment: 'deployment',
       fallbackTargets: 'fallbackTargets',
       features: 'features',
@@ -532,7 +607,9 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       availablePaths: { 'type': 'array', 'itemType': ListLogicalModelsResponseBodyDataItemsAvailablePaths },
+      billingMode: 'string',
       callStrategy: 'string',
+      credit: ListLogicalModelsResponseBodyDataItemsCredit,
       deployment: ListLogicalModelsResponseBodyDataItemsDeployment,
       fallbackTargets: { 'type': 'array', 'itemType': ListLogicalModelsResponseBodyDataItemsFallbackTargets },
       features: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
@@ -553,6 +630,9 @@ export class ListLogicalModelsResponseBodyDataItems extends $dara.Model {
   validate() {
     if(Array.isArray(this.availablePaths)) {
       $dara.Model.validateArray(this.availablePaths);
+    }
+    if(this.credit && typeof (this.credit as any).validate === 'function') {
+      (this.credit as any).validate();
     }
     if(this.deployment && typeof (this.deployment as any).validate === 'function') {
       (this.deployment as any).validate();
@@ -588,7 +668,7 @@ export class ListLogicalModelsResponseBodyData extends $dara.Model {
   items?: ListLogicalModelsResponseBodyDataItems[];
   /**
    * @remarks
-   * The maximum number of entries returned for the current request.
+   * The maximum number of entries returned in this request.
    * 
    * @example
    * 10
@@ -596,7 +676,7 @@ export class ListLogicalModelsResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The cursor token for querying the next page. This parameter is not returned if no more data is available.
+   * The cursor token for querying the next page. This field is not returned when no more data is available.
    * 
    * @example
    * next-token-xxxxxxxx
@@ -604,7 +684,7 @@ export class ListLogicalModelsResponseBodyData extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of items.
    * 
    * @example
    * 10

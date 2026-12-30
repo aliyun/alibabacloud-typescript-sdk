@@ -10,7 +10,7 @@ import { ResourceInfo } from "./ResourceInfo";
 export class GetPluginAttachmentResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the plugin is enabled.
+   * Indicates whether the plug-in is enabled.
    * 
    * @example
    * true
@@ -33,7 +33,7 @@ export class GetPluginAttachmentResponseBodyData extends $dara.Model {
   parentResourceInfo?: ParentResourceInfo;
   /**
    * @remarks
-   * The ID of the plugin attachment.
+   * The ID of the plug-in attachment.
    * 
    * @example
    * pa-d05f1tmm1hku195dd8j0
@@ -41,12 +41,12 @@ export class GetPluginAttachmentResponseBodyData extends $dara.Model {
   pluginAttachmentId?: string;
   /**
    * @remarks
-   * The plugin class information.
+   * The plug-in class information.
    */
   pluginClassInfo?: PluginClassInfo;
   /**
    * @remarks
-   * The Base64-encoded content of the original plugin configuration.
+   * The Base64-encoded content of the original plug-in configuration.
    * 
    * @example
    * cHJlcGVuZDoKLSByb2xlOiBzeXN0ZW0KICBjb250ZW50OiDor7fkvb/nlKjoi7Hor63lm57nrZTpl67popgKYXBwZW5kOgotIHJvbGU6IHVzZXIKICBjb250ZW50OiDmr4/mrKHlm57nrZTlrozpl67popjvvIzlsJ3or5Xov5vooYzlj43pl64K
@@ -54,7 +54,7 @@ export class GetPluginAttachmentResponseBodyData extends $dara.Model {
   pluginConfig?: string;
   /**
    * @remarks
-   * The ID of the plugin.
+   * The ID of the plug-in.
    * 
    * @example
    * pl-cvo8ub6m1hkvgv03r3k0

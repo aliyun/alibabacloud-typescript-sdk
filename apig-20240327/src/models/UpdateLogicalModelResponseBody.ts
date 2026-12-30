@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateLogicalModelResponseBodyDataAvailablePaths extends $dara.Model {
   /**
    * @remarks
-   * Populated with /v1/chat/completions only during the conversion of new Messages.
+   * Populated with /v1/chat/completions only during the new Messages conversion.
    * 
    * @example
    * /v1/chat/completions
@@ -52,10 +52,70 @@ export class UpdateLogicalModelResponseBodyDataAvailablePaths extends $dara.Mode
   }
 }
 
+export class UpdateLogicalModelResponseBodyDataCredit extends $dara.Model {
+  /**
+   * @remarks
+   * The unit price per million cache hit tokens, in credits. The value cannot be less than 0.
+   * 
+   * @example
+   * 3
+   */
+  cacheCost?: number;
+  /**
+   * @remarks
+   * The unit price per million input tokens, in credits. Cached tokens are billed based on cacheCost. The value cannot be less than 0.
+   * 
+   * @example
+   * 17
+   */
+  inputCost?: number;
+  /**
+   * @remarks
+   * The unit price per million output tokens, in credits. The value cannot be less than 0.
+   * 
+   * @example
+   * 23
+   */
+  outputCost?: number;
+  /**
+   * @remarks
+   * The pricing type. Valid values: fixed. This value indicates that credits are deducted based on a fixed unit price.
+   * 
+   * @example
+   * fixed
+   */
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      cacheCost: 'cacheCost',
+      inputCost: 'inputCost',
+      outputCost: 'outputCost',
+      type: 'type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      cacheCost: 'number',
+      inputCost: 'number',
+      outputCost: 'number',
+      type: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class UpdateLogicalModelResponseBodyDataDeployment extends $dara.Model {
   /**
    * @remarks
-   * The deployment ID for the current shared configuration.
+   * The ID of the current shared configuration delivery.
    * 
    * @example
    * op-d00000000000000000000
@@ -63,7 +123,7 @@ export class UpdateLogicalModelResponseBodyDataDeployment extends $dara.Model {
   operationId?: string;
   /**
    * @remarks
-   * The version of the object configuration.
+   * The configuration revision of the object.
    * 
    * @example
    * 1
@@ -71,7 +131,7 @@ export class UpdateLogicalModelResponseBodyDataDeployment extends $dara.Model {
   revision?: number;
   /**
    * @remarks
-   * The deployment status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed. This is not the API release status.
+   * The deployment status. This is not the API publishing status. Valid values: Pending, Running, Succeeded, PartiallyFailed, and Failed.
    * 
    * @example
    * Succeeded
@@ -137,7 +197,7 @@ export class UpdateLogicalModelResponseBodyDataFallbackTargets extends $dara.Mod
 export class UpdateLogicalModelResponseBodyDataMeta extends $dara.Model {
   /**
    * @remarks
-   * The minimum value when all primary targets are known. Otherwise, it is omitted.
+   * The minimum value when all primary targets are known. Otherwise, this field is omitted.
    * 
    * @example
    * 32768
@@ -145,7 +205,7 @@ export class UpdateLogicalModelResponseBodyDataMeta extends $dara.Model {
   maxInputTokens?: number;
   /**
    * @remarks
-   * The minimum value when all primary targets are known. Otherwise, it is omitted.
+   * The minimum value when all primary targets are known. Otherwise, this field is omitted.
    * 
    * @example
    * 8192
@@ -153,7 +213,7 @@ export class UpdateLogicalModelResponseBodyDataMeta extends $dara.Model {
   maxOutputTokens?: number;
   /**
    * @remarks
-   * The minimum value when all primary targets are known. Otherwise, it is omitted.
+   * The minimum value when all primary targets are known. Otherwise, this field is omitted.
    * 
    * @example
    * 40960
@@ -207,7 +267,7 @@ export class UpdateLogicalModelResponseBodyDataMeta extends $dara.Model {
 export class UpdateLogicalModelResponseBodyDataSlotsComplex extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
+   * The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -239,7 +299,7 @@ export class UpdateLogicalModelResponseBodyDataSlotsComplex extends $dara.Model 
 export class UpdateLogicalModelResponseBodyDataSlotsSimple extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
+   * The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -271,7 +331,7 @@ export class UpdateLogicalModelResponseBodyDataSlotsSimple extends $dara.Model {
 export class UpdateLogicalModelResponseBodyDataSlotsStandard extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
+   * The ID of the actual source card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -303,21 +363,21 @@ export class UpdateLogicalModelResponseBodyDataSlotsStandard extends $dara.Model
 export class UpdateLogicalModelResponseBodyDataSlots extends $dara.Model {
   /**
    * @remarks
-   * The complex slot. This slot requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+   * The complex slot. You can specify 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
    * 
    * This parameter is required.
    */
   complex?: UpdateLogicalModelResponseBodyDataSlotsComplex[];
   /**
    * @remarks
-   * The simple slot. This slot requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+   * The simple slot. You can specify 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
    * 
    * This parameter is required.
    */
   simple?: UpdateLogicalModelResponseBodyDataSlotsSimple[];
   /**
    * @remarks
-   * The standard slot. This slot requires 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
+   * The standard slot. You can specify 1 to 3 source cards. The three slots are globally deduplicated by modelCardId.
    * 
    * This parameter is required.
    */
@@ -359,7 +419,7 @@ export class UpdateLogicalModelResponseBodyDataSlots extends $dara.Model {
 export class UpdateLogicalModelResponseBodyDataTargets extends $dara.Model {
   /**
    * @remarks
-   * The ID of the actual source model card in the same instance. The ID starts with msc-. Virtual machines or service overrides are not supported.
+   * The ID of the actual source model card in the same instance. The ID starts with msc-. VM or service overrides are not supported.
    * 
    * This parameter is required.
    * 
@@ -369,7 +429,7 @@ export class UpdateLogicalModelResponseBodyDataTargets extends $dara.Model {
   modelCardId?: string;
   /**
    * @remarks
-   * The weight. The value must be an integer from 0 to 10000 and is saved as the original value. A value of 0 is allowed for Mapping.
+   * The weight. Valid values: integers from 0 to 10000. The original value is saved. For Mapping, 0 is allowed.
    * 
    * This parameter is required.
    * 
@@ -408,7 +468,15 @@ export class UpdateLogicalModelResponseBodyData extends $dara.Model {
   availablePaths?: UpdateLogicalModelResponseBodyDataAvailablePaths[];
   /**
    * @remarks
-   * Returned in the new version of Auto mode as balanced, cheap, fast, or quality. It can be omitted for legacy configurations while the base name remains balanced. Omitted for Mapping and Weighted.
+   * The billing basis for FinOps credits. Logical applies unified pricing based on the entry. Actual applies pricing based on the actual executed model. The default value for creation is Actual. If this parameter is omitted during an update, the original configuration is retained.
+   * 
+   * @example
+   * Logical
+   */
+  billingMode?: string;
+  /**
+   * @remarks
+   * Returned in the new Auto mode as balanced, cheap, fast, or quality. Omitted in legacy configurations where the base name remains balanced. Omitted for Mapping and Weighted modes.
    * 
    * @example
    * balanced
@@ -416,17 +484,22 @@ export class UpdateLogicalModelResponseBodyData extends $dara.Model {
   callStrategy?: string;
   /**
    * @remarks
-   * The independent configuration deployment corresponding to the save intent. Acceptance does not indicate that it has taken effect.
+   * The credit configuration. This parameter is provided only when billingMode is set to Logical. You must specify the credits per million tokens for input, output, and cache hits. Zero is allowed.
+   */
+  credit?: UpdateLogicalModelResponseBodyDataCredit;
+  /**
+   * @remarks
+   * The independent configuration delivery corresponding to the save intent. Acceptance does not indicate that the configuration has taken effect.
    */
   deployment?: UpdateLogicalModelResponseBodyDataDeployment;
   /**
    * @remarks
-   * The ordered fallback targets. You can specify up to 5 fallback targets. The targets are deduplicated by actual card ID. This parameter can be an empty array.
+   * The ordered fallback targets. You can specify up to 5 targets. The targets are deduplicated by actual card ID. This parameter can be an empty array.
    */
   fallbackTargets?: UpdateLogicalModelResponseBodyDataFallbackTargets[];
   /**
    * @remarks
-   * The intersection of boolean features for the primary targets.
+   * The intersection of Boolean features for the primary targets.
    * 
    * @example
    * {"nativeStreaming":true}
@@ -455,7 +528,7 @@ export class UpdateLogicalModelResponseBodyData extends $dara.Model {
   meta?: UpdateLogicalModelResponseBodyDataMeta;
   /**
    * @remarks
-   * The client logical call name. The value can be up to 256 bytes in UTF-8 encoding, must not contain spaces or slashes, and must not start with auto.
+   * The client logical call name. The name can be up to 256 bytes in UTF-8 encoding, must not contain spaces or slashes, and must not start with auto.
    * 
    * @example
    * beta-chat
@@ -463,12 +536,12 @@ export class UpdateLogicalModelResponseBodyData extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * Returned only in Auto mode. The value is true if the AI Credits Router commodity is not activated, and false if it is activated. It is omitted if the read fails or is unknown, or for Mapping and Weighted.
+   * Indicates whether activation is required. This field is returned only for Auto. The value is true if the AI Credits Router service is not activated, and false if it is activated. This field is omitted if the read operation fails, the status is unknown, or the routing type is Mapping or Weighted.
    */
   requiresActivation?: boolean;
   /**
    * @remarks
-   * The response model. Actual returns the public name of the actual model, and Logical returns the entry name, including SSE.
+   * The response model. Actual returns the public name of the actual model. Logical returns the entry name, including SSE.
    * 
    * @example
    * Actual
@@ -476,7 +549,7 @@ export class UpdateLogicalModelResponseBodyData extends $dara.Model {
   responseModel?: string;
   /**
    * @remarks
-   * The revision number. It is set to 1 upon creation and incremented upon each successful update.
+   * The revision number. It is set to 1 upon creation and increments upon each successful update.
    * 
    * @example
    * 1
@@ -492,17 +565,17 @@ export class UpdateLogicalModelResponseBodyData extends $dara.Model {
   routingPolicy?: string;
   /**
    * @remarks
-   * Returned only in Auto mode. Includes 1 to 3 source cards for each of simple, standard, and complex. The three slots are globally deduplicated by modelCardId. Omitted for Mapping and Weighted.
+   * Returned only in Auto mode. Includes one to three source cards for simple, standard, and complex models. The three slots are globally deduplicated by modelCardId. Omitted for Mapping and Weighted modes.
    */
   slots?: UpdateLogicalModelResponseBodyDataSlots;
   /**
    * @remarks
-   * The primary targets. For Mapping, exactly one item is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.
+   * The primary targets. For Mapping, exactly one target is allowed. For Weighted, the sum of original relative weights must be greater than 0. For Auto, this must be an empty array.
    */
   targets?: UpdateLogicalModelResponseBodyDataTargets[];
   /**
    * @remarks
-   * The business modification time. It is not advanced during dry runs. The time is formatted in ISO 8601 (RFC 3339) in the UTC time zone, such as 2026-11-12T00:00:00Z.
+   * The business update time. Dry runs do not advance this time. The format is ISO 8601 (RFC 3339) in UTC, such as 2026-11-12T00:00:00Z.
    * 
    * @example
    * 2026-11-12T00:00:00Z
@@ -511,7 +584,9 @@ export class UpdateLogicalModelResponseBodyData extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       availablePaths: 'availablePaths',
+      billingMode: 'billingMode',
       callStrategy: 'callStrategy',
+      credit: 'credit',
       deployment: 'deployment',
       fallbackTargets: 'fallbackTargets',
       features: 'features',
@@ -532,7 +607,9 @@ export class UpdateLogicalModelResponseBodyData extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       availablePaths: { 'type': 'array', 'itemType': UpdateLogicalModelResponseBodyDataAvailablePaths },
+      billingMode: 'string',
       callStrategy: 'string',
+      credit: UpdateLogicalModelResponseBodyDataCredit,
       deployment: UpdateLogicalModelResponseBodyDataDeployment,
       fallbackTargets: { 'type': 'array', 'itemType': UpdateLogicalModelResponseBodyDataFallbackTargets },
       features: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
@@ -553,6 +630,9 @@ export class UpdateLogicalModelResponseBodyData extends $dara.Model {
   validate() {
     if(Array.isArray(this.availablePaths)) {
       $dara.Model.validateArray(this.availablePaths);
+    }
+    if(this.credit && typeof (this.credit as any).validate === 'function') {
+      (this.credit as any).validate();
     }
     if(this.deployment && typeof (this.deployment as any).validate === 'function') {
       (this.deployment as any).validate();
@@ -583,7 +663,7 @@ export class UpdateLogicalModelResponseBodyData extends $dara.Model {
 export class UpdateLogicalModelResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code. Ok is returned upon success, and a specific business error code is returned upon failure.
+   * The response status code. Returns Ok on success and a specific business error code on failure.
    * 
    * @example
    * Ok
@@ -604,7 +684,7 @@ export class UpdateLogicalModelResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID generated by the system to locate the call.
+   * The request ID generated by the system to trace the call.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E

@@ -61,6 +61,7 @@ export { HiMarketOidcConfigIdentityMapping } from './HiMarketOidcConfig';
 export { HiMarketPortalDeployConfigSaeConfig } from './HiMarketPortalDeployConfig';
 export { HiMarketProductRefConfigApigRefConfig } from './HiMarketProductRefConfig';
 export { HttpApiApiInfoEnvironmentsGatewayInfo } from './HttpApiApiInfo';
+export { HttpApiApiInfoEnvironmentsPublishedDomains } from './HttpApiApiInfo';
 export { HttpApiApiInfoEnvironmentsServiceConfigs } from './HttpApiApiInfo';
 export { HttpApiApiInfoEnvironmentsSubDomains } from './HttpApiApiInfo';
 export { HttpApiApiInfoEnvironments } from './HttpApiApiInfo';
@@ -90,6 +91,7 @@ export { HttpDubboTranscoderMethodMapList } from './HttpDubboTranscoder';
 export { HttpRouteDfpConfig } from './HttpRoute';
 export { HttpRouteDomainInfos } from './HttpRoute';
 export { HttpRouteEnvironmentInfoGatewayInfo } from './HttpRoute';
+export { HttpRouteEnvironmentInfoPublishedDomains } from './HttpRoute';
 export { HttpRouteEnvironmentInfoSubDomains } from './HttpRoute';
 export { HttpRouteEnvironmentInfo } from './HttpRoute';
 export { HttpRouteMcpServerInfoMcpRouteConfig } from './HttpRoute';
@@ -209,6 +211,7 @@ export { CreateHttpApiRouteRequestBackendConfig } from './CreateHttpApiRouteRequ
 export { CreateHttpApiRouteRequestDfpConfig } from './CreateHttpApiRouteRequest';
 export { CreateHttpApiRouteRequestMcpRouteConfig } from './CreateHttpApiRouteRequest';
 export { CreateHttpApiRouteResponseBodyData } from './CreateHttpApiRouteResponseBody';
+export { CreateLogicalModelRequestCredit } from './CreateLogicalModelRequest';
 export { CreateLogicalModelRequestFallbackTargets } from './CreateLogicalModelRequest';
 export { CreateLogicalModelRequestSlotsComplex } from './CreateLogicalModelRequest';
 export { CreateLogicalModelRequestSlotsSimple } from './CreateLogicalModelRequest';
@@ -216,6 +219,7 @@ export { CreateLogicalModelRequestSlotsStandard } from './CreateLogicalModelRequ
 export { CreateLogicalModelRequestSlots } from './CreateLogicalModelRequest';
 export { CreateLogicalModelRequestTargets } from './CreateLogicalModelRequest';
 export { CreateLogicalModelResponseBodyDataAvailablePaths } from './CreateLogicalModelResponseBody';
+export { CreateLogicalModelResponseBodyDataCredit } from './CreateLogicalModelResponseBody';
 export { CreateLogicalModelResponseBodyDataDeployment } from './CreateLogicalModelResponseBody';
 export { CreateLogicalModelResponseBodyDataFallbackTargets } from './CreateLogicalModelResponseBody';
 export { CreateLogicalModelResponseBodyDataMeta } from './CreateLogicalModelResponseBody';
@@ -392,6 +396,7 @@ export { GetGatewayWebsocketUsageResponseBodyData } from './GetGatewayWebsocketU
 export { GetHiMarketConsumerResponseBodyData } from './GetHiMarketConsumerResponseBody';
 export { GetHiMarketConsumerCredentialResponseBodyData } from './GetHiMarketConsumerCredentialResponseBody';
 export { GetLogicalModelResponseBodyDataAvailablePaths } from './GetLogicalModelResponseBody';
+export { GetLogicalModelResponseBodyDataCredit } from './GetLogicalModelResponseBody';
 export { GetLogicalModelResponseBodyDataDeployment } from './GetLogicalModelResponseBody';
 export { GetLogicalModelResponseBodyDataFallbackTargets } from './GetLogicalModelResponseBody';
 export { GetLogicalModelResponseBodyDataMeta } from './GetLogicalModelResponseBody';
@@ -572,6 +577,7 @@ export { ListInstallableGatewaysResponseBodyData } from './ListInstallableGatewa
 export { ListK8sClusterSourcesResponseBodyDataItems } from './ListK8sClusterSourcesResponseBody';
 export { ListK8sClusterSourcesResponseBodyData } from './ListK8sClusterSourcesResponseBody';
 export { ListLogicalModelsResponseBodyDataItemsAvailablePaths } from './ListLogicalModelsResponseBody';
+export { ListLogicalModelsResponseBodyDataItemsCredit } from './ListLogicalModelsResponseBody';
 export { ListLogicalModelsResponseBodyDataItemsDeployment } from './ListLogicalModelsResponseBody';
 export { ListLogicalModelsResponseBodyDataItemsFallbackTargets } from './ListLogicalModelsResponseBody';
 export { ListLogicalModelsResponseBodyDataItemsMeta } from './ListLogicalModelsResponseBody';
@@ -660,6 +666,7 @@ export { PreviewAiModelSourceModelEndpointsResponseBodyDataItemsReferences } fro
 export { PreviewAiModelSourceModelEndpointsResponseBodyDataItemsRemoved } from './PreviewAiModelSourceModelEndpointsResponseBody';
 export { PreviewAiModelSourceModelEndpointsResponseBodyDataItems } from './PreviewAiModelSourceModelEndpointsResponseBody';
 export { PreviewAiModelSourceModelEndpointsResponseBodyData } from './PreviewAiModelSourceModelEndpointsResponseBody';
+export { PreviewLogicalModelUpdateRequestCredit } from './PreviewLogicalModelUpdateRequest';
 export { PreviewLogicalModelUpdateRequestFallbackTargets } from './PreviewLogicalModelUpdateRequest';
 export { PreviewLogicalModelUpdateRequestSlotsComplex } from './PreviewLogicalModelUpdateRequest';
 export { PreviewLogicalModelUpdateRequestSlotsSimple } from './PreviewLogicalModelUpdateRequest';
@@ -731,6 +738,7 @@ export { UpdateHttpApiRouteRequestBackendConfigServices } from './UpdateHttpApiR
 export { UpdateHttpApiRouteRequestBackendConfig } from './UpdateHttpApiRouteRequest';
 export { UpdateHttpApiRouteRequestDfpConfig } from './UpdateHttpApiRouteRequest';
 export { UpdateHttpApiRouteRequestMcpRouteConfig } from './UpdateHttpApiRouteRequest';
+export { UpdateLogicalModelRequestCredit } from './UpdateLogicalModelRequest';
 export { UpdateLogicalModelRequestFallbackTargets } from './UpdateLogicalModelRequest';
 export { UpdateLogicalModelRequestSlotsComplex } from './UpdateLogicalModelRequest';
 export { UpdateLogicalModelRequestSlotsSimple } from './UpdateLogicalModelRequest';
@@ -738,6 +746,7 @@ export { UpdateLogicalModelRequestSlotsStandard } from './UpdateLogicalModelRequ
 export { UpdateLogicalModelRequestSlots } from './UpdateLogicalModelRequest';
 export { UpdateLogicalModelRequestTargets } from './UpdateLogicalModelRequest';
 export { UpdateLogicalModelResponseBodyDataAvailablePaths } from './UpdateLogicalModelResponseBody';
+export { UpdateLogicalModelResponseBodyDataCredit } from './UpdateLogicalModelResponseBody';
 export { UpdateLogicalModelResponseBodyDataDeployment } from './UpdateLogicalModelResponseBody';
 export { UpdateLogicalModelResponseBodyDataFallbackTargets } from './UpdateLogicalModelResponseBody';
 export { UpdateLogicalModelResponseBodyDataMeta } from './UpdateLogicalModelResponseBody';

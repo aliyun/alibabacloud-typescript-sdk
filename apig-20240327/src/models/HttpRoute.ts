@@ -135,6 +135,66 @@ export class HttpRouteEnvironmentInfoGatewayInfo extends $dara.Model {
   }
 }
 
+export class HttpRouteEnvironmentInfoPublishedDomains extends $dara.Model {
+  /**
+   * @remarks
+   * The domain name ID. This field is not returned when it cannot be mapped to an existing domain name record.
+   * 
+   * @example
+   * d-xxx
+   */
+  domainId?: string;
+  /**
+   * @remarks
+   * The domain name.
+   * 
+   * @example
+   * www.example.com
+   */
+  name?: string;
+  /**
+   * @remarks
+   * The network type. Valid values: Internet and Intranet. This field is returned only for the default domain names of the environment.
+   * 
+   * @example
+   * Internet
+   */
+  networkType?: string;
+  /**
+   * @remarks
+   * The access protocol. Valid values: HTTP and HTTPS.
+   * 
+   * @example
+   * HTTPS
+   */
+  protocol?: string;
+  static names(): { [key: string]: string } {
+    return {
+      domainId: 'domainId',
+      name: 'name',
+      networkType: 'networkType',
+      protocol: 'protocol',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      domainId: 'string',
+      name: 'string',
+      networkType: 'string',
+      protocol: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class HttpRouteEnvironmentInfoSubDomains extends $dara.Model {
   /**
    * @remarks
@@ -227,12 +287,17 @@ export class HttpRouteEnvironmentInfo extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The list of default second-level domain names for the environment.
+   * The actually published domain names of the current route. This field is returned only for HTTP and WebSocket API routes. An empty array indicates that no domain names are published. If this field is not returned, it indicates that the information cannot be obtained.
+   */
+  publishedDomains?: HttpRouteEnvironmentInfoPublishedDomains[];
+  /**
+   * @remarks
+   * The list of default second-level domain names of the environment.
    */
   subDomains?: HttpRouteEnvironmentInfoSubDomains[];
   /**
    * @remarks
-   * Specifies whether to show only the default domain names of the environment that have been successfully published. If this parameter is set to true and no default domain name is returned, it indicates that no default entry has been published. If this parameter is not returned, the original semantics of candidate domain names for the environment are used.
+   * Specifies whether to display only the successfully published default domain names of the environment. If set to true, the absence of a default domain name indicates that no default entry is currently published. If this field is not returned, the original semantics of environment candidate domain names apply.
    * 
    * @example
    * true
@@ -244,6 +309,7 @@ export class HttpRouteEnvironmentInfo extends $dara.Model {
       environmentId: 'environmentId',
       gatewayInfo: 'gatewayInfo',
       name: 'name',
+      publishedDomains: 'publishedDomains',
       subDomains: 'subDomains',
       subDomainsPublished: 'subDomainsPublished',
     };
@@ -255,6 +321,7 @@ export class HttpRouteEnvironmentInfo extends $dara.Model {
       environmentId: 'string',
       gatewayInfo: HttpRouteEnvironmentInfoGatewayInfo,
       name: 'string',
+      publishedDomains: { 'type': 'array', 'itemType': HttpRouteEnvironmentInfoPublishedDomains },
       subDomains: { 'type': 'array', 'itemType': HttpRouteEnvironmentInfoSubDomains },
       subDomainsPublished: 'boolean',
     };
@@ -263,6 +330,9 @@ export class HttpRouteEnvironmentInfo extends $dara.Model {
   validate() {
     if(this.gatewayInfo && typeof (this.gatewayInfo as any).validate === 'function') {
       (this.gatewayInfo as any).validate();
+    }
+    if(Array.isArray(this.publishedDomains)) {
+      $dara.Model.validateArray(this.publishedDomains);
     }
     if(Array.isArray(this.subDomains)) {
       $dara.Model.validateArray(this.subDomains);
@@ -334,7 +404,7 @@ export class HttpRouteMcpServerInfo extends $dara.Model {
   importInstanceId?: string;
   /**
    * @remarks
-   * The Nacos MCP server identifier.
+   * The Nacos MCP server ID.
    * 
    * @example
    * mcp-002
@@ -350,7 +420,7 @@ export class HttpRouteMcpServerInfo extends $dara.Model {
   importNamespace?: string;
   /**
    * @remarks
-   * The MCP routing information.
+   * The MCP route information.
    */
   mcpRouteConfig?: HttpRouteMcpServerInfoMcpRouteConfig;
   /**
@@ -411,12 +481,20 @@ export class HttpRoute extends $dara.Model {
   builtin?: string;
   /**
    * @remarks
-   * The creation time. Unit: milliseconds.
+   * The creation time, in milliseconds.
    * 
    * @example
    * 1726649310593
    */
   createTimestamp?: number;
+  /**
+   * @remarks
+   * The reason for the last deployment failure.
+   * 
+   * @example
+   * service not found
+   */
+  deployErrorMessage?: string;
   /**
    * @remarks
    * The deployment status.
@@ -435,7 +513,7 @@ export class HttpRoute extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The ExtProc service selection actually mounted for fixed dynamic forwarding routes. This field is not returned when there is no matching binding.
+   * The ExtProc service selection mounted to the fixed dynamic forwarding route. This field is not returned when there is no matching binding.
    */
   dfpConfig?: HttpRouteDfpConfig;
   /**
@@ -450,7 +528,7 @@ export class HttpRoute extends $dara.Model {
   environmentInfo?: HttpRouteEnvironmentInfo;
   /**
    * @remarks
-   * The route publish status.
+   * The routing publish status.
    */
   gatewayStatus?: { [key: string]: string };
   /**
@@ -473,12 +551,12 @@ export class HttpRoute extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect upon the next successful publish.
+   * The saved inline policies returned by GetHttpApiRoute and ListHttpApiRoutes. Draft modifications take effect after the next successful publication.
    */
   policyConfigs?: HttpApiPolicyConfigs[];
   /**
    * @remarks
-   * The version of the current policy list returned by GetHttpApiRoute. You can pass this value to expectedPolicyRevision when updating.
+   * The version of the current policy list returned by GetHttpApiRoute. Pass this value to expectedPolicyRevision when updating.
    * 
    * @example
    * 4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945
@@ -494,7 +572,7 @@ export class HttpRoute extends $dara.Model {
   routeId?: string;
   /**
    * @remarks
-   * The update time. Unit: milliseconds.
+   * The update time, in milliseconds.
    * 
    * @example
    * 1726819895636
@@ -505,6 +583,7 @@ export class HttpRoute extends $dara.Model {
       backend: 'backend',
       builtin: 'builtin',
       createTimestamp: 'createTimestamp',
+      deployErrorMessage: 'deployErrorMessage',
       deployStatus: 'deployStatus',
       description: 'description',
       dfpConfig: 'dfpConfig',
@@ -526,6 +605,7 @@ export class HttpRoute extends $dara.Model {
       backend: Backend,
       builtin: 'string',
       createTimestamp: 'number',
+      deployErrorMessage: 'string',
       deployStatus: 'string',
       description: 'string',
       dfpConfig: HttpRouteDfpConfig,

@@ -9,7 +9,7 @@ export class ImportHttpApiResponseBodyDataDryRunInfoFailureComponents extends $d
    * The error message.
    * 
    * @example
-   * The data structure definition is incorrect
+   * Invalid data structure definition
    */
   errorMessage?: string;
   /**
@@ -136,7 +136,7 @@ export class ImportHttpApiResponseBodyDataDryRunInfoFailureRoutes extends $dara.
 export class ImportHttpApiResponseBodyDataDryRunInfoSuccessComponents extends $dara.Model {
   /**
    * @remarks
-   * The action to be performed after the dry run.
+   * The action to perform after the dry run.
    * - Create: Create.
    * - Update: Update.
    * 
@@ -178,7 +178,7 @@ export class ImportHttpApiResponseBodyDataDryRunInfoSuccessComponents extends $d
 export class ImportHttpApiResponseBodyDataDryRunInfoSuccessOperations extends $dara.Model {
   /**
    * @remarks
-   * The action to be performed after the dry run.
+   * The action to perform after the dry run.
    * - Create: Create.
    * - Update: Update.
    * 
@@ -280,7 +280,7 @@ export class ImportHttpApiResponseBodyDataDryRunInfoSuccessRoutes extends $dara.
 export class ImportHttpApiResponseBodyDataDryRunInfo extends $dara.Model {
   /**
    * @remarks
-   * The error messages. If the error messages are not empty, the API cannot be imported successfully.
+   * The error messages. If this field is not empty, the API cannot be imported successfully.
    */
   errorMessages?: string[];
   /**
@@ -300,7 +300,7 @@ export class ImportHttpApiResponseBodyDataDryRunInfo extends $dara.Model {
   failureOperations?: ImportHttpApiResponseBodyDataDryRunInfoFailureOperations[];
   /**
    * @remarks
-   * The list of failed routes.
+   * The list of routes that failed to be imported.
    */
   failureRoutes?: ImportHttpApiResponseBodyDataDryRunInfoFailureRoutes[];
   /**
@@ -323,12 +323,12 @@ export class ImportHttpApiResponseBodyDataDryRunInfo extends $dara.Model {
   successOperations?: ImportHttpApiResponseBodyDataDryRunInfoSuccessOperations[];
   /**
    * @remarks
-   * The list of successfully imported routes.
+   * The list of routes that were successfully imported.
    */
   successRoutes?: ImportHttpApiResponseBodyDataDryRunInfoSuccessRoutes[];
   /**
    * @remarks
-   * The warning messages. If the warning messages are not empty, some operations or data structures may fail to import.
+   * The warning messages. If this field is not empty, some operations or data structures may fail to be imported.
    */
   warningMessages?: string[];
   static names(): { [key: string]: string } {

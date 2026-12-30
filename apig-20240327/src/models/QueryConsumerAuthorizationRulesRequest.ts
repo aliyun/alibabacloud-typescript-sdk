@@ -13,7 +13,7 @@ export class QueryConsumerAuthorizationRulesRequest extends $dara.Model {
   apiNameLike?: string;
   /**
    * @remarks
-   * The consumer group ID. If specified, the authorization rules of this consumer group are queried. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.
+   * The consumer group ID. If specified, the authorization rules of the consumer group are queried. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
    * 
    * @example
    * csg-8c13d2b4f8a1
@@ -21,7 +21,7 @@ export class QueryConsumerAuthorizationRulesRequest extends $dara.Model {
   consumerGroupId?: string;
   /**
    * @remarks
-   * The consumer group name for fuzzy match.
+   * The consumer group name for fuzzy search.
    * 
    * @example
    * team
@@ -29,7 +29,7 @@ export class QueryConsumerAuthorizationRulesRequest extends $dara.Model {
   consumerGroupNameLike?: string;
   /**
    * @remarks
-   * The consumer ID. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.
+   * The consumer ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
    * 
    * @example
    * cs-ct21c16m1hkp64hk6qmg
@@ -63,7 +63,7 @@ export class QueryConsumerAuthorizationRulesRequest extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * Specifies whether to group by API.
+   * Specifies whether to group the results by API.
    * 
    * @example
    * true
@@ -87,7 +87,7 @@ export class QueryConsumerAuthorizationRulesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The parent resource ID. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.
+   * The parent resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
    * 
    * @example
    * ha-cn-li942gy8p01
@@ -95,7 +95,7 @@ export class QueryConsumerAuthorizationRulesRequest extends $dara.Model {
   parentResourceId?: string;
   /**
    * @remarks
-   * The principal type. Valid values: Consumer and ConsumerGroup.
+   * The principal type. Valid values: Consumer, ConsumerGroup.
    * 
    * @example
    * ConsumerGroup
@@ -103,7 +103,7 @@ export class QueryConsumerAuthorizationRulesRequest extends $dara.Model {
   principalType?: string;
   /**
    * @remarks
-   * The resource ID. You must specify at least one of the following parameters as a query condition: resourceId, parentResourceId, consumerId, and consumerGroupId.
+   * The resource ID. At least one of the resourceId, parentResourceId, consumerId, and consumerGroupId parameters must be specified as a query condition.
    * 
    * @example
    * ha-cn-li942gy8p03
@@ -119,7 +119,7 @@ export class QueryConsumerAuthorizationRulesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The service source type.
+   * The service source types.
    * 
    * @example
    * K8S

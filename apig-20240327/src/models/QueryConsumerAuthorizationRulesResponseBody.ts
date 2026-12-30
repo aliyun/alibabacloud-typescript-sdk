@@ -52,7 +52,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItemsResourceInfo ex
 export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.Model {
   /**
    * @remarks
-   * The API details.
+   * The API information.
    */
   apiInfo?: HttpApiApiInfo;
   /**
@@ -86,7 +86,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
   consumerId?: string;
   /**
    * @remarks
-   * The consumer details.
+   * The consumer information.
    */
   consumerInfo?: ConsumerInfo;
   /**
@@ -99,7 +99,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
   createTimestamp?: number;
   /**
    * @remarks
-   * The publication status of the API in the current environment.
+   * The publish status of the API in the current environment.
    * 
    * @example
    * {}
@@ -112,7 +112,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
   environmentInfo?: EnvironmentInfo;
   /**
    * @remarks
-   * The expiration mode. Valid values: LongTerm and ShortTerm.
+   * The expiration mode. Valid values: LongTerm, ShortTerm.
    * 
    * @example
    * ShortTerm
@@ -141,7 +141,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
   gatewayInfo?: GatewayInfo;
   /**
    * @remarks
-   * The principal type. Valid values: Consumer and ConsumerGroup.
+   * The principal type. Valid values: Consumer, ConsumerGroup.
    * 
    * @example
    * ConsumerGroup
@@ -157,7 +157,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
   resourceId?: string;
   /**
    * @remarks
-   * The resource details.
+   * The resource information.
    */
   resourceInfo?: QueryConsumerAuthorizationRulesResponseBodyDataItemsResourceInfo;
   /**
@@ -252,7 +252,7 @@ export class QueryConsumerAuthorizationRulesResponseBodyDataItems extends $dara.
 export class QueryConsumerAuthorizationRulesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of consumer rules.
+   * The consumer rules.
    */
   items?: QueryConsumerAuthorizationRulesResponseBodyDataItems[];
   /**
