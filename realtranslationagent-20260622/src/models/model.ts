@@ -1,5 +1,6 @@
 export { CancelTranslationTaskResponseBodyData } from './CancelTranslationTaskResponseBody';
 export { GetOriginalFileUrlResponseBodyData } from './GetOriginalFileUrlResponseBody';
+export { GetSubtitleUploadCredentialResponseBodyData } from './GetSubtitleUploadCredentialResponseBody';
 export { GetTranslatedFileUrlResponseBodyData } from './GetTranslatedFileUrlResponseBody';
 export { GetTranslationTaskResponseBodyDataConfigVideoOutput } from './GetTranslationTaskResponseBody';
 export { GetTranslationTaskResponseBodyDataConfig } from './GetTranslationTaskResponseBody';
@@ -20,6 +21,9 @@ export { CancelTranslationTaskResponse } from './CancelTranslationTaskResponse';
 export { GetOriginalFileUrlRequest } from './GetOriginalFileUrlRequest';
 export { GetOriginalFileUrlResponseBody } from './GetOriginalFileUrlResponseBody';
 export { GetOriginalFileUrlResponse } from './GetOriginalFileUrlResponse';
+export { GetSubtitleUploadCredentialRequest } from './GetSubtitleUploadCredentialRequest';
+export { GetSubtitleUploadCredentialResponseBody } from './GetSubtitleUploadCredentialResponseBody';
+export { GetSubtitleUploadCredentialResponse } from './GetSubtitleUploadCredentialResponse';
 export { GetTranslatedFileUrlRequest } from './GetTranslatedFileUrlRequest';
 export { GetTranslatedFileUrlResponseBody } from './GetTranslatedFileUrlResponseBody';
 export { GetTranslatedFileUrlResponse } from './GetTranslatedFileUrlResponse';

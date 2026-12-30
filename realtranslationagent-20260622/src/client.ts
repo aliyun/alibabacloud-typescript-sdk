@@ -8,10 +8,15 @@ import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 import * as $_model from './models/model';
 export * from './models/model';
 
+function _readPackageVersion() {
+  return require('../package.json').version;
+}
+
 export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    const _endpointSource = this._endpoint;
     this._productId = "RealTranslationAgent";
     let gatewayClient = new GatewayClient();
     this._spi = gatewayClient;
@@ -21,6 +26,31 @@ export default class Client extends OpenApi {
     };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("realtranslationagent", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
+    if (!(this as any)._attributeMap) {
+      (this as any)._attributeMap = {};
+    }
+    if (!(this as any)._attributeMap.key) {
+      (this as any)._attributeMap.key = {};
+    }
+    {
+      let productVersion = 'u';
+      try {
+        const installedVersion = _readPackageVersion();
+        const versionMatch = new RegExp("^v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?$").exec(installedVersion);
+        if (versionMatch && versionMatch.slice(1, 4).every(part => Number.isSafeInteger(Number(part)))) {
+          productVersion = versionMatch[0].replace(/^v/, '');
+        }
+      } catch (_) {
+      }
+      (this as any)._attributeMap.key["productVersion"] = productVersion;
+    }
+    if (!this._endpoint) {
+      (this as any)._attributeMap.key["endpointSource"] = "u";
+    } else if (this._endpoint !== _endpointSource) {
+      (this as any)._attributeMap.key["endpointSource"] = "l";
+    } else {
+      (this as any)._attributeMap.key["endpointSource"] = "p";
+    }
   }
 
   async _postOSSObject(bucketName: string, form: {[key: string]: any}, runtime: $dara.RuntimeOptions): Promise<{[key: string]: any}> {
@@ -226,6 +256,54 @@ export default class Client extends OpenApi {
   async getOriginalFileUrl(request: $_model.GetOriginalFileUrlRequest): Promise<$_model.GetOriginalFileUrlResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.getOriginalFileUrlWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves the upload credentials for user-provided subtitles of a video task.
+   * 
+   * @param request - GetSubtitleUploadCredentialRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetSubtitleUploadCredentialResponse
+   */
+  async getSubtitleUploadCredentialWithOptions(request: $_model.GetSubtitleUploadCredentialRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetSubtitleUploadCredentialResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.APIKey)) {
+      query["APIKey"] = request.APIKey;
+    }
+
+    let body : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.taskId)) {
+      body["TaskId"] = request.taskId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(body),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetSubtitleUploadCredential",
+      version: "2026-06-22",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetSubtitleUploadCredentialResponse>(await this.callApi(params, req, runtime), new $_model.GetSubtitleUploadCredentialResponse({}));
+  }
+
+  /**
+   * Retrieves the upload credentials for user-provided subtitles of a video task.
+   * 
+   * @param request - GetSubtitleUploadCredentialRequest
+   * @returns GetSubtitleUploadCredentialResponse
+   */
+  async getSubtitleUploadCredential(request: $_model.GetSubtitleUploadCredentialRequest): Promise<$_model.GetSubtitleUploadCredentialResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getSubtitleUploadCredentialWithOptions(request, runtime);
   }
 
   /**
