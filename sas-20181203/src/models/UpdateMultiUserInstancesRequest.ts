@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary extends $dara.Model {
   /**
    * @remarks
-   * The number of core authorizations allocated to the member.
+   * The number of authorized cores allocated to the member.
    * 
    * @example
    * 6
@@ -13,7 +13,7 @@ export class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary extend
   coreCount?: number;
   /**
    * @remarks
-   * The number of ECS instance authorizations allocated to the member.
+   * The number of authorized instances allocated to the member.
    * 
    * @example
    * 3
@@ -27,7 +27,7 @@ export class UpdateMultiUserInstancesRequestMemberInstancesVersionSummary extend
    * - **5**: Premium Edition
    * - **6**: Anti-virus Edition    
    * - **7**: Ultimate Edition   
-   * - **8**: Multi-edition   
+   * - **8**: Multiple editions   
    * - **10**: Value-added services only
    * 
    * @example
@@ -79,9 +79,8 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   /**
    * @remarks
    * The billing method. Valid values:
-   * - **PREPAID**: subscription.
-   * - **POSTPAID**: pay-as-you-go.
-   * Default value: POSTPAID.
+   * - **PREPAID**: subscription
+   * - **POSTPAID** (default): pay-as-you-go
    * 
    * @example
    * PREPAID
@@ -121,7 +120,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   imageScanCapacity?: number;
   /**
    * @remarks
-   * The Security Center instance ID purchased by the member accounts.
+   * The instance ID of the Security Center purchased by the member accounts.
    * 
    * @example
    * sas-p0anpb26my69
@@ -140,7 +139,15 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   optType?: string;
   /**
    * @remarks
-   * The number of application protection authorizations allocated to the member. Unit: authorizations per month.
+   * The synthetic order ID pre-registered by the frontend for custom binding during new purchases. This is not a real transaction order ID. If you specify this parameter, the system uses it and skips the default binding. If you do not specify this parameter, the backend generates an ID and performs the default binding.
+   * 
+   * @example
+   * 123
+   */
+  orderId?: number;
+  /**
+   * @remarks
+   * The application protection quota allocated to the member. Unit: quotas per month.
    * 
    * @example
    * 0
@@ -182,7 +189,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   threatAnalysisCapacity?: number;
   /**
    * @remarks
-   * The log ingestion traffic for Cloud Threat Detection and Response (CTDR) allocated to the member. Unit: GB per day.
+   * The log ingestion traffic for Cloud Threat Detection and Response allocated to the member. Unit: GB per day.
    * 
    * @example
    * 0
@@ -190,7 +197,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
   threatAnalysisFlow?: number;
   /**
    * @remarks
-   * The Security Center edition to be bound. Valid values:  
+   * The Security Center edition to bind. Valid values:  
    * - **1**: Free Edition 
    * - **3**: Enterprise Edition
    * - **5**: Premium Edition
@@ -225,6 +232,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
       imageScanCapacity: 'ImageScanCapacity',
       instanceId: 'InstanceId',
       optType: 'OptType',
+      orderId: 'OrderId',
       raspCapacity: 'RaspCapacity',
       sdkCapacity: 'SdkCapacity',
       slsCapacity: 'SlsCapacity',
@@ -248,6 +256,7 @@ export class UpdateMultiUserInstancesRequestMemberInstances extends $dara.Model 
       imageScanCapacity: 'number',
       instanceId: 'string',
       optType: 'string',
+      orderId: 'number',
       raspCapacity: 'number',
       sdkCapacity: 'number',
       slsCapacity: 'number',
@@ -281,7 +290,7 @@ export class UpdateMultiUserInstancesRequest extends $dara.Model {
   /**
    * @remarks
    * The ID of the member accounts in the resource folder (Alibaba Cloud account).
-   * > You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to retrieve this parameter.
+   * >You can invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
    * 
    * @example
    * 127608589417****

@@ -8,10 +8,15 @@ import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 import * as $_model from './models/model';
 export * from './models/model';
 
+function _readPackageVersion() {
+  return require('../package.json').version;
+}
+
 export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    const _endpointSource = this._endpoint;
     this._productId = "Sas";
     let gatewayClient = new GatewayClient();
     this._spi = gatewayClient;
@@ -59,6 +64,31 @@ export default class Client extends OpenApi {
     };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("sas", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
+    if (!(this as any)._attributeMap) {
+      (this as any)._attributeMap = {};
+    }
+    if (!(this as any)._attributeMap.key) {
+      (this as any)._attributeMap.key = {};
+    }
+    {
+      let productVersion = 'u';
+      try {
+        const installedVersion = _readPackageVersion();
+        const versionMatch = new RegExp("^v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?$").exec(installedVersion);
+        if (versionMatch && versionMatch.slice(1, 4).every(part => Number.isSafeInteger(Number(part)))) {
+          productVersion = versionMatch[0].replace(/^v/, '');
+        }
+      } catch (_) {
+      }
+      (this as any)._attributeMap.key["productVersion"] = productVersion;
+    }
+    if (!this._endpoint) {
+      (this as any)._attributeMap.key["endpointSource"] = "u";
+    } else if (this._endpoint !== _endpointSource) {
+      (this as any)._attributeMap.key["endpointSource"] = "l";
+    } else {
+      (this as any)._attributeMap.key["endpointSource"] = "p";
+    }
   }
 
 
@@ -1601,7 +1631,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds servers from which you want to uninstall the Security Center agent.
+   * Adds the client uninstallation instance name.
    * 
    * @param request - AddUninstallClientsByUuidsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1652,7 +1682,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds servers from which you want to uninstall the Security Center agent.
+   * Adds the client uninstallation instance name.
    * 
    * @param request - AddUninstallClientsByUuidsRequest
    * @returns AddUninstallClientsByUuidsResponse
@@ -39580,7 +39610,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the assets for agentless scanning.
+   * Queries agentless scan assets.
    * 
    * @remarks
    * Queries the list of assets for agentless scanning.
@@ -39650,7 +39680,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the assets for agentless scanning.
+   * Queries agentless scan assets.
    * 
    * @remarks
    * Queries the list of assets for agentless scanning.
@@ -51513,6 +51543,10 @@ export default class Client extends OpenApi {
       query["AutoBind"] = request.autoBind;
     }
 
+    if (!$dara.isNull(request.autoOpenServerless)) {
+      query["AutoOpenServerless"] = request.autoOpenServerless;
+    }
+
     if (!$dara.isNull(request.bindAll)) {
       query["BindAll"] = request.bindAll;
     }
@@ -51523,6 +51557,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.bindAssetType)) {
       query["BindAssetType"] = request.bindAssetType;
+    }
+
+    if (!$dara.isNull(request.bindTemplateIdList)) {
+      query["BindTemplateIdList"] = request.bindTemplateIdList;
     }
 
     if (!$dara.isNull(request.bindUuidList)) {
@@ -51563,6 +51601,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.unBindAppList)) {
       query["UnBindAppList"] = request.unBindAppList;
+    }
+
+    if (!$dara.isNull(request.unBindTemplateIdList)) {
+      query["UnBindTemplateIdList"] = request.unBindTemplateIdList;
     }
 
     if (!$dara.isNull(request.unBindUuidList)) {
@@ -59493,7 +59535,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the allocation of authorizations in multi-account authorization management.
+   * Modifies the authorization allocation in multi-account authorization management.
    * 
    * @param request - UpdateMultiUserInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -59528,7 +59570,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the allocation of authorizations in multi-account authorization management.
+   * Modifies the authorization allocation in multi-account authorization management.
    * 
    * @param request - UpdateMultiUserInstancesRequest
    * @returns UpdateMultiUserInstancesResponse

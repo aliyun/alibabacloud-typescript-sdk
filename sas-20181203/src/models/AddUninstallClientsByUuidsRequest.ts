@@ -13,7 +13,7 @@ export class AddUninstallClientsByUuidsRequest extends $dara.Model {
   callMethod?: string;
   /**
    * @remarks
-   * The feedback.
+   * The feedback information.
    * 
    * @example
    * reinstall
@@ -21,16 +21,24 @@ export class AddUninstallClientsByUuidsRequest extends $dara.Model {
   feedback?: string;
   /**
    * @remarks
-   * The region in which the server resides.
+   * The region where the server is located.
    * 
    * @example
    * cn-hangzhou
    */
   region?: string;
+  /**
+   * @remarks
+   * The ID of the member accounts in the resource folder (Alibaba Cloud account).
+   * > Invoke the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * 
+   * @example
+   * 127608589417****
+   */
   resourceDirectoryAccountId?: number;
   /**
    * @remarks
-   * The source IP address of the request. You do not need to specify this parameter. It is automatically obtained by the system.
+   * The source IP address of the request. You do not need to specify this parameter. The system automatically obtains the value.
    * 
    * @example
    * 1.2.XXX.XXX
@@ -38,9 +46,8 @@ export class AddUninstallClientsByUuidsRequest extends $dara.Model {
   sourceIp?: string;
   /**
    * @remarks
-   * The UUID of the server that you want to unbind. Separate multiple UUIDs with commas (,).
-   * 
-   * >  You can call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to query the UUIDs of servers.
+   * The UUIDs of the non-Alibaba Cloud servers to unbind. Separate multiple UUIDs with commas (,).
+   * > Call the [DescribeCloudCenterInstances](https://help.aliyun.com/document_detail/141932.html) operation to obtain this parameter.
    * 
    * This parameter is required.
    * 

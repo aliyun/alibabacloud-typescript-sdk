@@ -14,7 +14,7 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
   /**
    * @remarks
    * The instance type. Valid values:
-   * - **SERVERLESS**: Serverless assets.
+   * - **SERVERLESS**: Serverless asset.
    * 
    * @example
    * SERVERLESS
@@ -22,10 +22,10 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
   authItem?: string;
   /**
    * @remarks
-   * Specifies whether to enable automatic binding. Valid values:
+   * Specifies whether to enable auto-binding. Valid values:
    * 
-   * - **0**: Disabled.
-   * - **1**: Enabled.
+   * - **0**: disabled.
+   * - **1**: enabled.
    * 
    * @example
    * 1
@@ -33,10 +33,15 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
   autoBind?: number;
   /**
    * @remarks
+   * A value of true indicates that the pay-as-you-go and Serverless modules are automatically enabled before binding. This may incur fees and requires customer confirmation. In FUNCTION mode, enabling may be triggered even if there are no pods, as long as valid function bindings exist. Other modes require valid assets to be bound. Unbinding only does not trigger enabling. If this parameter is not specified or is set to false, the original behavior is maintained. This parameter cannot be used together with PreBind=1. If ServerlessOpening is returned, retry the binding later.
+   */
+  autoOpenServerless?: boolean;
+  /**
+   * @remarks
    * Specifies whether to bind all assets. Default value: **false**. Valid values:
    * 
-   * - **true**: Yes.
-   * - **false**: No.
+   * - **true**: yes.
+   * - **false**: no.
    * 
    * @example
    * false
@@ -51,9 +56,9 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
   bindAppList?: string[];
   /**
    * @remarks
-   * The Asset Type to operate. Valid values:
-   * - **INSTANCE**: Instance.
-   * - **APP**: Application.
+   * The asset type to operate. Valid values:
+   * - **INSTANCE**: instance.
+   * - **APP**: application.
    * 
    * This parameter is required when you manage Serverless asset authorizations.
    * 
@@ -63,12 +68,17 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
   bindAssetType?: string;
   /**
    * @remarks
+   * Specifies the MicroSandbox template IDs for TEMPLATE mode or the Function Compute (FC) function IDs of the current account for FUNCTION mode. Each ID can be up to 64 characters in length. You can bind a function even if it has no running instances. Subsequent instances inherit the authorization based on the AutoBind rule.
+   */
+  bindTemplateIdList?: string[];
+  /**
+   * @remarks
    * The list of asset UUIDs to bind.
    */
   bindUuidList?: string[];
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request. Different requests must use different tokens. The token can contain only ASCII characters and cannot exceed 64 characters in length.
+   * The client token that is used to ensure the idempotence of the request. You must use different tokens for different requests. The token can contain only ASCII characters and cannot exceed 64 characters in length.
    * 
    * @example
    * 02fb3da4-130e-11e9-8e44-0016e04115b
@@ -76,8 +86,8 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * Specifies the conditions for searching assets. The value must be in JSON format and is case-sensitive.
-   * > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address of the asset. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
+   * Specifies the conditions for searching assets. This parameter is in JSON format. Pay attention to the case sensitivity when entering the parameter.
+   * > You can search for assets by using conditions such as the instance ID, instance name, VPC ID, region, and public IP address. You can call the [DescribeCriteria](~~DescribeCriteria~~) operation to query the supported search conditions.
    * 
    * @example
    * [{"name":"vulStatus","value":"YES","logicalExp":"AND"}]
@@ -85,14 +95,14 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
   criteria?: string;
   /**
    * @remarks
-   * Specifies whether to only precheck the request. A value of true indicates that only the request is prechecked and no actual operation is performed. A value of false indicates that the request is executed. Default value: false.
+   * Specifies whether to only precheck the request. Valid values: true: only prechecks the request and does not perform the actual operation. false: performs the actual operation.
    */
   dryRun?: boolean;
   /**
    * @remarks
    * Specifies the logical relationship among multiple search conditions. Valid values:
-   * - **OR**: The conditions have an OR relationship.
-   * - **AND**: The conditions have an AND relationship.
+   * - **OR**: indicates the logical **OR** relationship among multiple conditions.
+   * - **AND**: indicates the logical **AND** relationship among multiple conditions.
    * 
    * @example
    * OR
@@ -100,7 +110,7 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
   logicalExp?: string;
   /**
    * @remarks
-   * The NTM version code used for pre-binding.
+   * The NTM version code for pre-binding.
    * 
    * @example
    * level2
@@ -108,13 +118,13 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
   ntmVersion?: string;
   /**
    * @remarks
-   * Specifies whether to perform a pre-binding operation. Valid values:
+   * Specifies whether to perform a pre-bind operation. Valid values:
    * 
-   * - **0**: No.
-   * - **1**: Yes.
+   * - **0**: no.
+   * - **1**: yes.
    * 
    * 
-   * > After you enable pre-binding, the system automatically binds the corresponding version of authorizations to the specified server after the purchase is completed.
+   * > After pre-binding is enabled, the system automatically binds the corresponding version of authorizations to the specified server after the purchase is completed.
    * 
    * @example
    * 1
@@ -122,7 +132,7 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
   preBind?: number;
   /**
    * @remarks
-   * The ID of the pre-binding order.
+   * The ID of the pre-bind order.
    * 
    * @example
    * 233016**0482
@@ -145,6 +155,11 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
   unBindAppList?: string[];
   /**
    * @remarks
+   * Specifies the MicroSandbox template IDs to unbind and deactivate the corresponding continuous binding rules when BindAssetType is set to TEMPLATE. For FUNCTION mode, specifies the FC function IDs of the current customer. Each ID can be up to 64 characters in length. This unbinds the matched pods and stops subsequent authorization inheritance.
+   */
+  unBindTemplateIdList?: string[];
+  /**
+   * @remarks
    * The list of asset UUIDs to unbind.
    */
   unBindUuidList?: string[];
@@ -153,9 +168,11 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
       appCriteria: 'AppCriteria',
       authItem: 'AuthItem',
       autoBind: 'AutoBind',
+      autoOpenServerless: 'AutoOpenServerless',
       bindAll: 'BindAll',
       bindAppList: 'BindAppList',
       bindAssetType: 'BindAssetType',
+      bindTemplateIdList: 'BindTemplateIdList',
       bindUuidList: 'BindUuidList',
       clientToken: 'ClientToken',
       criteria: 'Criteria',
@@ -166,6 +183,7 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
       preBindOrderId: 'PreBindOrderId',
       resourceDirectoryUid: 'ResourceDirectoryUid',
       unBindAppList: 'UnBindAppList',
+      unBindTemplateIdList: 'UnBindTemplateIdList',
       unBindUuidList: 'UnBindUuidList',
     };
   }
@@ -175,9 +193,11 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
       appCriteria: 'string',
       authItem: 'string',
       autoBind: 'number',
+      autoOpenServerless: 'boolean',
       bindAll: 'boolean',
       bindAppList: { 'type': 'array', 'itemType': 'string' },
       bindAssetType: 'string',
+      bindTemplateIdList: { 'type': 'array', 'itemType': 'string' },
       bindUuidList: { 'type': 'array', 'itemType': 'string' },
       clientToken: 'string',
       criteria: 'string',
@@ -188,6 +208,7 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
       preBindOrderId: 'number',
       resourceDirectoryUid: 'number',
       unBindAppList: { 'type': 'array', 'itemType': 'string' },
+      unBindTemplateIdList: { 'type': 'array', 'itemType': 'string' },
       unBindUuidList: { 'type': 'array', 'itemType': 'string' },
     };
   }
@@ -196,11 +217,17 @@ export class ModifyServerlessAuthToMachineRequest extends $dara.Model {
     if(Array.isArray(this.bindAppList)) {
       $dara.Model.validateArray(this.bindAppList);
     }
+    if(Array.isArray(this.bindTemplateIdList)) {
+      $dara.Model.validateArray(this.bindTemplateIdList);
+    }
     if(Array.isArray(this.bindUuidList)) {
       $dara.Model.validateArray(this.bindUuidList);
     }
     if(Array.isArray(this.unBindAppList)) {
       $dara.Model.validateArray(this.unBindAppList);
+    }
+    if(Array.isArray(this.unBindTemplateIdList)) {
+      $dara.Model.validateArray(this.unBindTemplateIdList);
     }
     if(Array.isArray(this.unBindUuidList)) {
       $dara.Model.validateArray(this.unBindUuidList);
