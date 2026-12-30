@@ -50,7 +50,7 @@ export class UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchUrlAccess
   allowMethods?: string[];
   /**
    * @remarks
-   * The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part in the request, excluding the protocol, domain name, and query parameters.
+   * The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part of the request, excluding the protocol, domain name, and query parameters.
    */
   urls?: string[];
   static names(): { [key: string]: string } {
@@ -113,7 +113,7 @@ export class UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch extends 
   downloadAuditStatus?: string;
   /**
    * @remarks
-   * The effective port ranges for Layer 7 access, which are the intersection of the ports specified in this request and the port ranges already configured for the internal access application. An empty set is returned when Status is set to **Disabled**.
+   * The effective port ranges for Layer 7 access, which are the intersection of the ports specified in this request and the configured port ranges of the internal access application. If Status is set to **Disabled**, an empty set is returned.
    */
   portRanges?: UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchPortRanges[];
   /**
@@ -146,7 +146,23 @@ export class UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch extends 
   timeoutSec?: number;
   /**
    * @remarks
-   * The URL access whitelist rules for the application. This parameter takes effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when the request path and the method meet any group of rules at the same time. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by an access policy.
+   * The URL list type of the application. Allow indicates a whitelist, which allows only requests that match any rule group. Block indicates a blacklist, which blocks only requests that match any rule group. If no valid rules exist, access is not restricted.
+   * 
+   * @example
+   * Allow
+   */
+  urlAccessMode?: string;
+  /**
+   * @remarks
+   * The maximum number of paths that the current tenant can configure in each URL rule group. Default value: 20. Exact paths and wildcard paths are counted together. A value of 0 indicates that only request methods can be configured.
+   * 
+   * @example
+   * 20
+   */
+  urlAccessPathLimit?: number;
+  /**
+   * @remarks
+   * The URL access whitelist rules for the application. This parameter takes effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when both the request path and the method match any rule group. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by the access policy.
    */
   urlAccessPaths?: UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchUrlAccessPaths[];
   /**
@@ -161,7 +177,7 @@ export class UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch extends 
   userMarkStatus?: string;
   /**
    * @remarks
-   * The host bypass prevention switch. Valid values:
+   * The host anti-bypass switch. Valid values:
    * - **Enabled**: Enabled.
    * - **Disabled**: Disabled.
    * 
@@ -178,6 +194,8 @@ export class UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch extends 
       srcIpMarkStatus: 'SrcIpMarkStatus',
       status: 'Status',
       timeoutSec: 'TimeoutSec',
+      urlAccessMode: 'UrlAccessMode',
+      urlAccessPathLimit: 'UrlAccessPathLimit',
       urlAccessPaths: 'UrlAccessPaths',
       userMarkStatus: 'UserMarkStatus',
       zeroTrustStatus: 'ZeroTrustStatus',
@@ -193,6 +211,8 @@ export class UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch extends 
       srcIpMarkStatus: 'string',
       status: 'string',
       timeoutSec: 'number',
+      urlAccessMode: 'string',
+      urlAccessPathLimit: 'number',
       urlAccessPaths: { 'type': 'array', 'itemType': UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchUrlAccessPaths },
       userMarkStatus: 'string',
       zeroTrustStatus: 'string',

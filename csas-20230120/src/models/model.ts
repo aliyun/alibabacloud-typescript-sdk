@@ -419,6 +419,9 @@ export { UpdatePrivateAccessApplicationRequestPortalDisplay } from './UpdatePriv
 export { UpdatePrivateAccessApplicationShrinkRequestPortRanges } from './UpdatePrivateAccessApplicationShrinkRequest';
 export { UpdatePrivateAccessApplicationL7SwitchRequestPortRanges } from './UpdatePrivateAccessApplicationL7switchRequest';
 export { UpdatePrivateAccessApplicationL7SwitchRequestUrlAccessPaths } from './UpdatePrivateAccessApplicationL7switchRequest';
+export { UpdatePrivateAccessApplicationL7SwitchRequestUrlAccessPathsV2 } from './UpdatePrivateAccessApplicationL7switchRequest';
+export { UpdatePrivateAccessApplicationL7SwitchShrinkRequestPortRanges } from './UpdatePrivateAccessApplicationL7switchShrinkRequest';
+export { UpdatePrivateAccessApplicationL7SwitchShrinkRequestUrlAccessPaths } from './UpdatePrivateAccessApplicationL7switchShrinkRequest';
 export { UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchPortRanges } from './UpdatePrivateAccessApplicationL7switchResponseBody';
 export { UpdatePrivateAccessApplicationL7SwitchResponseBodyL7SwitchUrlAccessPaths } from './UpdatePrivateAccessApplicationL7switchResponseBody';
 export { UpdatePrivateAccessApplicationL7SwitchResponseBodyL7Switch } from './UpdatePrivateAccessApplicationL7switchResponseBody';
@@ -1126,6 +1129,7 @@ export { UpdatePrivateAccessApplicationShrinkRequest } from './UpdatePrivateAcce
 export { UpdatePrivateAccessApplicationResponseBody } from './UpdatePrivateAccessApplicationResponseBody';
 export { UpdatePrivateAccessApplicationResponse } from './UpdatePrivateAccessApplicationResponse';
 export { UpdatePrivateAccessApplicationL7SwitchRequest } from './UpdatePrivateAccessApplicationL7switchRequest';
+export { UpdatePrivateAccessApplicationL7SwitchShrinkRequest } from './UpdatePrivateAccessApplicationL7switchShrinkRequest';
 export { UpdatePrivateAccessApplicationL7SwitchResponseBody } from './UpdatePrivateAccessApplicationL7switchResponseBody';
 export { UpdatePrivateAccessApplicationL7SwitchResponse } from './UpdatePrivateAccessApplicationL7switchResponse';
 export { UpdatePrivateAccessPolicyRequest } from './UpdatePrivateAccessPolicyRequest';

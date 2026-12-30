@@ -8,10 +8,15 @@ import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 import * as $_model from './models/model';
 export * from './models/model';
 
+function _readPackageVersion() {
+  return require('../package.json').version;
+}
+
 export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    const _endpointSource = this._endpoint;
     this._productId = "csas";
     let gatewayClient = new GatewayClient();
     this._spi = gatewayClient;
@@ -22,6 +27,31 @@ export default class Client extends OpenApi {
     };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("csas", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
+    if (!(this as any)._attributeMap) {
+      (this as any)._attributeMap = {};
+    }
+    if (!(this as any)._attributeMap.key) {
+      (this as any)._attributeMap.key = {};
+    }
+    {
+      let productVersion = 'u';
+      try {
+        const installedVersion = _readPackageVersion();
+        const versionMatch = new RegExp("^v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?$").exec(installedVersion);
+        if (versionMatch && versionMatch.slice(1, 4).every(part => Number.isSafeInteger(Number(part)))) {
+          productVersion = versionMatch[0].replace(/^v/, '');
+        }
+      } catch (_) {
+      }
+      (this as any)._attributeMap.key["productVersion"] = productVersion;
+    }
+    if (!this._endpoint) {
+      (this as any)._attributeMap.key["endpointSource"] = "u";
+    } else if (this._endpoint !== _endpointSource) {
+      (this as any)._attributeMap.key["endpointSource"] = "l";
+    } else {
+      (this as any)._attributeMap.key["endpointSource"] = "p";
+    }
   }
 
 
@@ -7632,7 +7662,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the Layer 7 switches for internal access applications.
+   * Queries the Layer 7 switches for internal access applications in batches.
    * 
    * @param request - ListPrivateAccessApplicationL7SwitchesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7659,7 +7689,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the Layer 7 switches for internal access applications.
+   * Queries the Layer 7 switches for internal access applications in batches.
    * 
    * @param request - ListPrivateAccessApplicationL7SwitchesRequest
    * @returns ListPrivateAccessApplicationL7SwitchesResponse
@@ -10880,12 +10910,18 @@ export default class Client extends OpenApi {
   /**
    * Updates the Layer 7 switch for an internal access application.
    * 
-   * @param request - UpdatePrivateAccessApplicationL7SwitchRequest
+   * @param tmpReq - UpdatePrivateAccessApplicationL7SwitchRequest
    * @param runtime - runtime options for this request RuntimeOptions
    * @returns UpdatePrivateAccessApplicationL7SwitchResponse
    */
-  async updatePrivateAccessApplicationL7SwitchWithOptions(request: $_model.UpdatePrivateAccessApplicationL7SwitchRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdatePrivateAccessApplicationL7SwitchResponse> {
-    request.validate();
+  async updatePrivateAccessApplicationL7SwitchWithOptions(tmpReq: $_model.UpdatePrivateAccessApplicationL7SwitchRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdatePrivateAccessApplicationL7SwitchResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdatePrivateAccessApplicationL7SwitchShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.urlAccessPathsV2)) {
+      request.urlAccessPathsV2Shrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.urlAccessPathsV2, "UrlAccessPathsV2", "json");
+    }
+
     let body : {[key: string ]: any} = { };
     if (!$dara.isNull(request.applicationId)) {
       body["ApplicationId"] = request.applicationId;
@@ -10916,8 +10952,16 @@ export default class Client extends OpenApi {
       body["TimeoutSec"] = request.timeoutSec;
     }
 
+    if (!$dara.isNull(request.urlAccessMode)) {
+      body["UrlAccessMode"] = request.urlAccessMode;
+    }
+
     if (!$dara.isNull(request.urlAccessPaths)) {
       bodyFlat["UrlAccessPaths"] = request.urlAccessPaths;
+    }
+
+    if (!$dara.isNull(request.urlAccessPathsV2Shrink)) {
+      body["UrlAccessPathsV2"] = request.urlAccessPathsV2Shrink;
     }
 
     if (!$dara.isNull(request.userMarkStatus)) {

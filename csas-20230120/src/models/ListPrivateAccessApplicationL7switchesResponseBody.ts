@@ -13,7 +13,7 @@ export class ListPrivateAccessApplicationL7SwitchesResponseBodyL7SwitchesPortRan
   begin?: number;
   /**
    * @remarks
-   * The end port. Must be greater than or equal to the start port.
+   * The end port. The value must be greater than or equal to the start port.
    * 
    * @example
    * 24
@@ -50,7 +50,7 @@ export class ListPrivateAccessApplicationL7SwitchesResponseBodyL7SwitchesUrlAcce
   allowMethods?: string[];
   /**
    * @remarks
-   * The list of URL paths allowed for access in this group. The list must contain at least 1 path and up to 20 paths. This parameter matches the path part in the request, excluding the protocol, domain name, and query parameters.
+   * The list of URL paths allowed for access in this group. The list must contain at least 1 path and at most 20 paths. The paths match the path part in the request, excluding the protocol, domain name, and query parameters.
    */
   urls?: string[];
   static names(): { [key: string]: string } {
@@ -103,7 +103,7 @@ export class ListPrivateAccessApplicationL7SwitchesResponseBodyL7Switches extend
   devTagMarkStatus?: string;
   /**
    * @remarks
-   * The sensitive application download audit switch. Valid values:
+   * The download audit switch for sensitive applications. Valid values:
    * - **Enabled**: Enabled.
    * - **Disabled**: Disabled.
    * 
@@ -146,7 +146,23 @@ export class ListPrivateAccessApplicationL7SwitchesResponseBodyL7Switches extend
   timeoutSec?: number;
   /**
    * @remarks
-   * The URL access whitelist rules for the application. These rules take effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when the request path and method meet any group of rules at the same time. Otherwise, the request is blocked. Passing the URL check does not allow requests that are already blocked by an access policy.
+   * The URL list type of the application. Allow indicates a whitelist, which allows only requests that match any rule group. Block indicates a blacklist, which blocks only requests that match any rule group. Access is not restricted when no valid rules exist.
+   * 
+   * @example
+   * Allow
+   */
+  urlAccessMode?: string;
+  /**
+   * @remarks
+   * The maximum number of paths that the current tenant can configure in each URL rule group. Default value: 20. Exact paths and wildcard paths are counted together. A value of 0 indicates that only request methods can be configured.
+   * 
+   * @example
+   * 20
+   */
+  urlAccessPathLimit?: number;
+  /**
+   * @remarks
+   * The URL access whitelist rules of the application. These rules take effect only when Status is set to Enabled. An empty value indicates that URLs and request methods are not restricted. A request passes the URL check only when the request path and the method simultaneously meet any rule group. Otherwise, the request is blocked. Passing the URL check does not allow requests that have already been blocked by the access policy.
    */
   urlAccessPaths?: ListPrivateAccessApplicationL7SwitchesResponseBodyL7SwitchesUrlAccessPaths[];
   /**
@@ -178,6 +194,8 @@ export class ListPrivateAccessApplicationL7SwitchesResponseBodyL7Switches extend
       srcIpMarkStatus: 'SrcIpMarkStatus',
       status: 'Status',
       timeoutSec: 'TimeoutSec',
+      urlAccessMode: 'UrlAccessMode',
+      urlAccessPathLimit: 'UrlAccessPathLimit',
       urlAccessPaths: 'UrlAccessPaths',
       userMarkStatus: 'UserMarkStatus',
       zeroTrustStatus: 'ZeroTrustStatus',
@@ -193,6 +211,8 @@ export class ListPrivateAccessApplicationL7SwitchesResponseBodyL7Switches extend
       srcIpMarkStatus: 'string',
       status: 'string',
       timeoutSec: 'number',
+      urlAccessMode: 'string',
+      urlAccessPathLimit: 'number',
       urlAccessPaths: { 'type': 'array', 'itemType': ListPrivateAccessApplicationL7SwitchesResponseBodyL7SwitchesUrlAccessPaths },
       userMarkStatus: 'string',
       zeroTrustStatus: 'string',

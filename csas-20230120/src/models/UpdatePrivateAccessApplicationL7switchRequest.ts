@@ -50,7 +50,47 @@ export class UpdatePrivateAccessApplicationL7SwitchRequestUrlAccessPaths extends
   allowMethods?: string[];
   /**
    * @remarks
-   * The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part in the request, excluding the protocol, domain name, and query parameters.
+   * The list of URL paths allowed for access in this group. You must specify at least 1 path and up to 20 paths. The paths match the path part of the request, excluding the protocol, domain name, and query parameters.
+   */
+  urls?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      allowMethods: 'AllowMethods',
+      urls: 'Urls',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      allowMethods: { 'type': 'array', 'itemType': 'string' },
+      urls: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.allowMethods)) {
+      $dara.Model.validateArray(this.allowMethods);
+    }
+    if(Array.isArray(this.urls)) {
+      $dara.Model.validateArray(this.urls);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdatePrivateAccessApplicationL7SwitchRequestUrlAccessPathsV2 extends $dara.Model {
+  /**
+   * @remarks
+   * The list of HTTP request methods to match in this group. A whitelist allows only matched requests, and a blacklist blocks matched requests. If only paths are specified, all request methods are matched. If both paths and request methods are empty, this group is ignored.
+   */
+  allowMethods?: string[];
+  /**
+   * @remarks
+   * The list of URL paths in this group. The number of paths in each group cannot exceed the value of UrlAccessPathLimit, and you can specify up to 20 wildcard paths. If only request methods are specified, all paths are matched.
    */
   urls?: string[];
   static names(): { [key: string]: string } {
@@ -113,7 +153,7 @@ export class UpdatePrivateAccessApplicationL7SwitchRequest extends $dara.Model {
   downloadAuditStatus?: string;
   /**
    * @remarks
-   * The port ranges for the internal access application. Multiple port ranges cannot be duplicate or overlap. You can specify up to 50 port ranges. This parameter takes effect and is verified only when Status is set to **Enabled**. If this parameter is not specified or an empty set is specified, the default ports 80, 443, 8080, and 465 are used. The effective ports are the intersection of the ports specified in this request and the port ranges already configured for the internal access application.
+   * The port ranges for the internal access application. Multiple port ranges must not be duplicated or overlap. You can specify up to 50 port ranges. This parameter takes effect and is verified only when Status is set to **Enabled**. If this parameter is not specified or an empty set is specified when Status is set to **Enabled**, the default ports 80, 443, 8080, and 465 are used. The effective ports are the intersection of the ports specified in this request and the configured port ranges of the internal access application.
    */
   portRanges?: UpdatePrivateAccessApplicationL7SwitchRequestPortRanges[];
   /**
@@ -132,7 +172,7 @@ export class UpdatePrivateAccessApplicationL7SwitchRequest extends $dara.Model {
    * - **Enabled**: Enabled.
    * - **Disabled**: Disabled.
    * 
-   * When the value is **Disabled**, PortRanges is neither verified nor saved.
+   * When this parameter is set to **Disabled**, PortRanges is neither verified nor saved.
    * 
    * @example
    * Enabled
@@ -148,9 +188,22 @@ export class UpdatePrivateAccessApplicationL7SwitchRequest extends $dara.Model {
   timeoutSec?: number;
   /**
    * @remarks
-   * The URL access whitelist rules for the application. You can specify up to 20 rule groups. The size cannot exceed 2,048 bytes after JSON serialization. This parameter takes effect only when Status is set to Enabled. A request passes the URL check only when its path and method meet any group of rules at the same time; otherwise, the request is blocked. Requests that are already blocked by access policies are not allowed even if they pass the URL check. If this parameter is not specified or an empty array is specified, the original rules are cleared. The rules are also cleared when Status is set to Disabled.
+   * The URL list type of the application, which takes effect for all rule groups. Allow indicates a whitelist, which allows only requests that match any rule group. Block indicates a blacklist, which blocks only requests that match any rule group. If no valid rules exist, access is not restricted. If this parameter is not specified, the original list type is retained. For the first configuration, the default value is Allow.
+   * 
+   * @example
+   * Allow
+   */
+  urlAccessMode?: string;
+  /**
+   * @remarks
+   * The URL access whitelist rules for the application. You can specify up to 20 rule groups. The size of the JSON-serialized string cannot exceed 2,048 bytes. This parameter takes effect only when Status is set to Enabled. A request passes the URL check only when both the path and the method match any rule group. Otherwise, the request is blocked. Requests that are already blocked by access policies are not allowed even if they pass the URL check. If this parameter is not specified or an empty array is specified, the original rules are cleared. The rules are also cleared when Status is set to Disabled.
    */
   urlAccessPaths?: UpdatePrivateAccessApplicationL7SwitchRequestUrlAccessPaths[];
+  /**
+   * @remarks
+   * The list of URL access rule groups for the application, committed as a JSON array. You can specify up to 20 groups. This parameter takes effect only when application access hardening is enabled. A request matches a rule group only when both the request path and the request method meet the conditions of the same group. Do not specify this parameter and UrlAccessPaths at the same time. If you specify an empty array, omit both path parameters, or disable application access hardening, the original rules are cleared.
+   */
+  urlAccessPathsV2?: UpdatePrivateAccessApplicationL7SwitchRequestUrlAccessPathsV2[];
   /**
    * @remarks
    * The user marking switch. Required. Valid values:
@@ -163,7 +216,7 @@ export class UpdatePrivateAccessApplicationL7SwitchRequest extends $dara.Model {
   userMarkStatus?: string;
   /**
    * @remarks
-   * The host bypass prevention switch. Required. Valid values:
+   * The host anti-bypass switch. Required. Valid values:
    * - **Enabled**: Enabled.
    * - **Disabled**: Disabled.
    * 
@@ -180,7 +233,9 @@ export class UpdatePrivateAccessApplicationL7SwitchRequest extends $dara.Model {
       srcIpMarkStatus: 'SrcIpMarkStatus',
       status: 'Status',
       timeoutSec: 'TimeoutSec',
+      urlAccessMode: 'UrlAccessMode',
       urlAccessPaths: 'UrlAccessPaths',
+      urlAccessPathsV2: 'UrlAccessPathsV2',
       userMarkStatus: 'UserMarkStatus',
       zeroTrustStatus: 'ZeroTrustStatus',
     };
@@ -195,7 +250,9 @@ export class UpdatePrivateAccessApplicationL7SwitchRequest extends $dara.Model {
       srcIpMarkStatus: 'string',
       status: 'string',
       timeoutSec: 'number',
+      urlAccessMode: 'string',
       urlAccessPaths: { 'type': 'array', 'itemType': UpdatePrivateAccessApplicationL7SwitchRequestUrlAccessPaths },
+      urlAccessPathsV2: { 'type': 'array', 'itemType': UpdatePrivateAccessApplicationL7SwitchRequestUrlAccessPathsV2 },
       userMarkStatus: 'string',
       zeroTrustStatus: 'string',
     };
@@ -207,6 +264,9 @@ export class UpdatePrivateAccessApplicationL7SwitchRequest extends $dara.Model {
     }
     if(Array.isArray(this.urlAccessPaths)) {
       $dara.Model.validateArray(this.urlAccessPaths);
+    }
+    if(Array.isArray(this.urlAccessPathsV2)) {
+      $dara.Model.validateArray(this.urlAccessPathsV2);
     }
     super.validate();
   }
