@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeLogAutoScalePolicyResponseBody extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether automatic log expansion is enabled. Valid values:
+   * Indicates whether automatic capacity expansion for logs is enabled. Valid values:
    * 
    * - **true**: enabled.
    * 
@@ -25,7 +25,7 @@ export class DescribeLogAutoScalePolicyResponseBody extends $dara.Model {
   expandMaxCapacityTB?: number;
   /**
    * @remarks
-   * The log capacity increased per expansion. Unit: TB.
+   * The log capacity increment for each expansion. Unit: TB.
    * 
    * @example
    * 0.1
@@ -33,7 +33,7 @@ export class DescribeLogAutoScalePolicyResponseBody extends $dara.Model {
   expandStepTB?: number;
   /**
    * @remarks
-   * The log usage threshold that triggers expansion. Unit: %.
+   * The log usage threshold that triggers capacity expansion. Unit: percentage.
    * 
    * @example
    * 95

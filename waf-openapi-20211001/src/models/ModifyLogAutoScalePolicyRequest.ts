@@ -20,7 +20,7 @@ export class ModifyLogAutoScalePolicyRequest extends $dara.Model {
    * @remarks
    * The maximum log storage capacity for automatic scaling. Unit: TB. Valid values: 0.1 to 500. The value can be rounded to one decimal place. This parameter is required when **ExpandEnabled** is set to **true**.
    * 
-   * > Automatic scaling stops when the capacity of the Logstore reaches or exceeds the upper limit.
+   * > Automatic scaling stops when the capacity of the Logstore reaches or exceeds the specified upper limit.
    * 
    * @example
    * 30
@@ -28,7 +28,7 @@ export class ModifyLogAutoScalePolicyRequest extends $dara.Model {
   expandMaxCapacityTB?: number;
   /**
    * @remarks
-   * The log storage capacity increment per scaling. Unit: TB. Valid values: 0.1 to 10. The value can be rounded to one decimal place. This parameter is required when **ExpandEnabled** is set to **true**.
+   * The log storage capacity increment for each scaling event. Unit: TB. Valid values: 0.1 to 10. The value can be rounded to one decimal place. This parameter is required when **ExpandEnabled** is set to **true**.
    * 
    * @example
    * 0.1
@@ -36,7 +36,7 @@ export class ModifyLogAutoScalePolicyRequest extends $dara.Model {
   expandStepTB?: number;
   /**
    * @remarks
-   * The log usage threshold that triggers automatic scaling. Unit: percent. Valid values: 50 to 95. This parameter is required when **ExpandEnabled** is set to **true**.
+   * The log usage threshold that triggers automatic scaling. Unit: percentage. Valid values: 50 to 95. This parameter is required when **ExpandEnabled** is set to **true**.
    * 
    * @example
    * 70

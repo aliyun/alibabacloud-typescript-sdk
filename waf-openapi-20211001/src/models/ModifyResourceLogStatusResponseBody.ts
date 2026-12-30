@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyResourceLogStatusResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 7C55A3E5-638A-5D6E-9A2F-C3CE5A677EC5
@@ -13,11 +13,11 @@ export class ModifyResourceLogStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The log enabling status of the protected object. Valid values:
+   * The enabling status of logging for the protected object. Valid values:
    * 
    * - **true**: Enabled.
    * 
-   * - **false**: Not enabled.
+   * - **false**: Disabled.
    * 
    * @example
    * true

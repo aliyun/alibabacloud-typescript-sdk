@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ModifyTemplateResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * CF708F2F-FFB0-54D4-B1E0-B84A7CEB****

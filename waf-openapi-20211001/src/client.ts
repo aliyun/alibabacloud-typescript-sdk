@@ -8,10 +8,15 @@ import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 import * as $_model from './models/model';
 export * from './models/model';
 
+function _readPackageVersion() {
+  return require('../package.json').version;
+}
+
 export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    const _endpointSource = this._endpoint;
     this._productId = "waf-openapi";
     let gatewayClient = new GatewayClient();
     this._spi = gatewayClient;
@@ -44,6 +49,31 @@ export default class Client extends OpenApi {
     };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("waf-openapi", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
+    if (!(this as any)._attributeMap) {
+      (this as any)._attributeMap = {};
+    }
+    if (!(this as any)._attributeMap.key) {
+      (this as any)._attributeMap.key = {};
+    }
+    {
+      let productVersion = 'u';
+      try {
+        const installedVersion = _readPackageVersion();
+        const versionMatch = new RegExp("^v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?$").exec(installedVersion);
+        if (versionMatch && versionMatch.slice(1, 4).every(part => Number.isSafeInteger(Number(part)))) {
+          productVersion = versionMatch[0].replace(/^v/, '');
+        }
+      } catch (_) {
+      }
+      (this as any)._attributeMap.key["productVersion"] = productVersion;
+    }
+    if (!this._endpoint) {
+      (this as any)._attributeMap.key["endpointSource"] = "u";
+    } else if (this._endpoint !== _endpointSource) {
+      (this as any)._attributeMap.key["endpointSource"] = "l";
+    } else {
+      (this as any)._attributeMap.key["endpointSource"] = "p";
+    }
   }
 
 
@@ -286,7 +316,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Copies the current mitigation template and generates a new mitigation template.
+   * Copies the current protection template and generates a new protection template.
    * 
    * @param request - CopyDefenseTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -295,6 +325,10 @@ export default class Client extends OpenApi {
   async copyDefenseTemplateWithOptions(request: $_model.CopyDefenseTemplateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CopyDefenseTemplateResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
     if (!$dara.isNull(request.dryRun)) {
       query["DryRun"] = request.dryRun;
     }
@@ -333,7 +367,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Copies the current mitigation template and generates a new mitigation template.
+   * Copies the current protection template and generates a new protection template.
    * 
    * @param request - CopyDefenseTemplateRequest
    * @returns CopyDefenseTemplateResponse
@@ -792,7 +826,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a web core protection rule.
+   * Creates a core web protection rule.
    * 
    * @param request - CreateDefenseRuleRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -801,6 +835,10 @@ export default class Client extends OpenApi {
   async createDefenseRuleWithOptions(request: $_model.CreateDefenseRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDefenseRuleResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
     if (!$dara.isNull(request.defenseScene)) {
       query["DefenseScene"] = request.defenseScene;
     }
@@ -861,7 +899,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a web core protection rule.
+   * Creates a core web protection rule.
    * 
    * @param request - CreateDefenseRuleRequest
    * @returns CreateDefenseRuleResponse
@@ -881,6 +919,10 @@ export default class Client extends OpenApi {
   async createDefenseTemplateWithOptions(request: $_model.CreateDefenseTemplateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CreateDefenseTemplateResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
     if (!$dara.isNull(request.defenseScene)) {
       query["DefenseScene"] = request.defenseScene;
     }
@@ -2141,6 +2183,10 @@ export default class Client extends OpenApi {
   async deleteDefenseRuleWithOptions(request: $_model.DeleteDefenseRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteDefenseRuleResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
     if (!$dara.isNull(request.defenseType)) {
       query["DefenseType"] = request.defenseType;
     }
@@ -2273,6 +2319,10 @@ export default class Client extends OpenApi {
   async deleteDefenseTemplateWithOptions(request: $_model.DeleteDefenseTemplateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteDefenseTemplateResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
     if (!$dara.isNull(request.dryRun)) {
       query["DryRun"] = request.dryRun;
     }
@@ -9172,10 +9222,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+   * Queries the automatic log capacity expansion policy for the pay-as-you-go billing method.
    * 
    * @remarks
-   * Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+   * Before you call this operation, make sure that the Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
    * 
    * @param request - DescribeLogAutoScalePolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -9214,10 +9264,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the automatic expansion policy for the log storage capacity of the pay-as-you-go billing method.
+   * Queries the automatic log capacity expansion policy for the pay-as-you-go billing method.
    * 
    * @remarks
-   * Before calling this operation, ensure that the WAF instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is true, Log Service is enabled. If Log Service is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+   * Before you call this operation, make sure that the Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
    * 
    * @param request - DescribeLogAutoScalePolicyRequest
    * @returns DescribeLogAutoScalePolicyResponse
@@ -14517,6 +14567,10 @@ export default class Client extends OpenApi {
   async modifyDefenseRuleWithOptions(request: $_model.ModifyDefenseRuleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyDefenseRuleResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
     if (!$dara.isNull(request.defenseScene)) {
       query["DefenseScene"] = request.defenseScene;
     }
@@ -14649,7 +14703,7 @@ export default class Client extends OpenApi {
    * Modifies the status of a protection rule.
    * 
    * @remarks
-   * Before calling this operation, make sure that you have created a protection rule by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
+   * Before you call this operation, ensure that a protection rule has been created by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
    * 
    * @param request - ModifyDefenseRuleStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -14658,6 +14712,10 @@ export default class Client extends OpenApi {
   async modifyDefenseRuleStatusWithOptions(request: $_model.ModifyDefenseRuleStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyDefenseRuleStatusResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
     if (!$dara.isNull(request.defenseType)) {
       query["DefenseType"] = request.defenseType;
     }
@@ -14719,7 +14777,7 @@ export default class Client extends OpenApi {
    * Modifies the status of a protection rule.
    * 
    * @remarks
-   * Before calling this operation, make sure that you have created a protection rule by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
+   * Before you call this operation, ensure that a protection rule has been created by calling the [CreateDefenseRule](https://help.aliyun.com/document_detail/461421.html) operation.
    * 
    * @param request - ModifyDefenseRuleStatusRequest
    * @returns ModifyDefenseRuleStatusResponse
@@ -14801,6 +14859,10 @@ export default class Client extends OpenApi {
   async modifyDefenseTemplateWithOptions(request: $_model.ModifyDefenseTemplateRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyDefenseTemplateResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
     if (!$dara.isNull(request.description)) {
       query["Description"] = request.description;
     }
@@ -14871,6 +14933,10 @@ export default class Client extends OpenApi {
   async modifyDefenseTemplateStatusWithOptions(request: $_model.ModifyDefenseTemplateStatusRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ModifyDefenseTemplateStatusResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
     if (!$dara.isNull(request.dryRun)) {
       query["DryRun"] = request.dryRun;
     }
@@ -15720,10 +15786,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+   * Modifies the automatic scaling policy for the log storage capacity of an instance that uses the pay-as-you-go billing method.
    * 
    * @remarks
-   * Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+   * Before you call this operation, make sure that your Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the log analysis feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the log analysis feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
    * 
    * @param request - ModifyLogAutoScalePolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -15778,10 +15844,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Modifies the automatic scaling policy for the log storage capacity of the pay-as-you-go billing method.
+   * Modifies the automatic scaling policy for the log storage capacity of an instance that uses the pay-as-you-go billing method.
    * 
    * @remarks
-   * Before calling this operation, make sure that the WAF instance is a pay-as-you-go instance and the Log Service feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance is a pay-as-you-go instance. If the instance is not a pay-as-you-go instance, this operation is not supported. In this case, purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the Log Service feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
+   * Before you call this operation, make sure that your Web Application Firewall (WAF) instance uses the pay-as-you-go billing method and the log analysis feature is enabled. You can call the [DescribeInstance](https://help.aliyun.com/document_detail/433756.html) operation to query the instance details. If the returned Edition parameter is set to default_version, the instance uses the pay-as-you-go billing method. If the instance does not use the pay-as-you-go billing method, this operation is not supported, and you must purchase a new WAF instance. If the returned Details.LogService parameter is set to true, the log analysis feature is enabled. If the feature is not enabled, log on to the WAF console and upgrade the instance to enable the feature.
    * 
    * @param request - ModifyLogAutoScalePolicyRequest
    * @returns ModifyLogAutoScalePolicyResponse
@@ -16217,6 +16283,10 @@ export default class Client extends OpenApi {
     }
 
     let query = { };
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
+    }
+
     if (!$dara.isNull(request.dryRun)) {
       query["DryRun"] = request.dryRun;
     }
@@ -16278,7 +16348,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Associates or disassociates protected resources with or from a protection template.
+   * Binds or unbinds protection resources to or from a protection template.
    * 
    * @param request - ModifyTemplateResourcesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16297,6 +16367,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.bindResources)) {
       query["BindResources"] = request.bindResources;
+    }
+
+    if (!$dara.isNull(request.clientToken)) {
+      query["ClientToken"] = request.clientToken;
     }
 
     if (!$dara.isNull(request.dryRun)) {
@@ -16349,7 +16423,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Associates or disassociates protected resources with or from a protection template.
+   * Binds or unbinds protection resources to or from a protection template.
    * 
    * @param request - ModifyTemplateResourcesRequest
    * @returns ModifyTemplateResourcesResponse
