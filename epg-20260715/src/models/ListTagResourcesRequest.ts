@@ -45,7 +45,7 @@ export class ListTagResourcesRequestTag extends $dara.Model {
 export class ListTagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries to return per page when paging through a paged query. Valid values: 1 to 1000. Default value: 20.
+   * The maximum number of entries to return per page in a paging query. Valid values: 1 to 1000. Default value: 20.
    * 
    * @example
    * 10

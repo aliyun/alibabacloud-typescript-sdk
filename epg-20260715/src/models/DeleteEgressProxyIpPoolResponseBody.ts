@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteEgressProxyIpPoolResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 01A05ABB-C838-53FE-A5BB-D8475117BE6D

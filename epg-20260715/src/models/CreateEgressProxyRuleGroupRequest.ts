@@ -5,23 +5,23 @@ import * as $dara from '@darabonba/typescript';
 export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponseConditions extends $dara.Model {
   /**
    * @remarks
-   * The key of the matching condition. The value must match the phase of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:
+   * The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:
    * 
-   * - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
+   * - **request:SourceIp**: The source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
    * 
-   * - **request:DestinationDomain**: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
+   * - **request:DestinationDomain**: The destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
    * 
-   * - **request:Http:Uri**: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Http:Uri**: The URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
    * 
-   * - **request:Http:Method**: the HTTP request method. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Http:Method**: The HTTP request method. Used with string operators. Supported in the PreRequest phase.
    * 
-   * - **request:Http:UserAgent**: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Http:UserAgent**: The User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
    * 
-   * - **request:Http:ContentType**: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Http:ContentType**: The Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
    * 
-   * - **request:Http:Header**: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.
+   * - **request:Http:Header**: The HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.
    * 
-   * - **request:Protocol**: the request protocol. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Protocol**: The request protocol. Used with string operators. Supported in the PreRequest phase.
    * 
    * This parameter is required.
    * 
@@ -33,41 +33,41 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponseCondit
    * @remarks
    * The operator of the matching condition. It must be used with a condition key (ConditionKey). Valid values:
    * 
-   * - **StringEquals**: exact string match.
+   * - **StringEquals**: The string exactly matches.
    * 
-   * - **StringNotEquals**: string inequality.
+   * - **StringNotEquals**: The string does not match.
    * 
-   * - **StringEqualsIgnoreCase**: case-insensitive exact string match.
+   * - **StringEqualsIgnoreCase**: The string exactly matches regardless of case.
    * 
-   * - **StringNotEqualsIgnoreCase**: case-insensitive string inequality.
+   * - **StringNotEqualsIgnoreCase**: The string does not match regardless of case.
    * 
-   * - **StringPrefixMatch**: string prefix match.
+   * - **StringPrefixMatch**: The string prefix matches.
    * 
-   * - **StringPrefixMatchIgnoreCase**: case-insensitive string prefix match.
+   * - **StringPrefixMatchIgnoreCase**: The string prefix matches regardless of case.
    * 
-   * - **StringPrefixNotMatch**: string prefix mismatch.
+   * - **StringPrefixNotMatch**: The string prefix does not match.
    * 
-   * - **StringPrefixNotMatchIgnoreCase**: case-insensitive string prefix mismatch.
+   * - **StringPrefixNotMatchIgnoreCase**: The string prefix does not match regardless of case.
    * 
-   * - **StringSuffixMatch**: string suffix match.
+   * - **StringSuffixMatch**: The string suffix matches.
    * 
-   * - **StringSuffixMatchIgnoreCase**: case-insensitive string suffix match.
+   * - **StringSuffixMatchIgnoreCase**: The string suffix matches regardless of case.
    * 
-   * - **StringSuffixNotMatch**: string suffix mismatch.
+   * - **StringSuffixNotMatch**: The string suffix does not match.
    * 
-   * - **StringSuffixNotMatchIgnoreCase**: case-insensitive string suffix mismatch.
+   * - **StringSuffixNotMatchIgnoreCase**: The string suffix does not match regardless of case.
    * 
-   * - **StringRegexMatch**: string regular expression match.
+   * - **StringRegexMatch**: The string matches the regular expression.
    * 
-   * - **StringRegexNotMatch**: string regular expression mismatch.
+   * - **StringRegexNotMatch**: The string does not match the regular expression.
    * 
-   * - **StringWildcardMatch**: string wildcard match.
+   * - **StringWildcardMatch**: The string matches the wildcard.
    * 
-   * - **StringWildcardMatchIgnoreCase**: case-insensitive string wildcard match.
+   * - **StringWildcardMatchIgnoreCase**: The string matches the wildcard regardless of case.
    * 
-   * - **StringWildcardNotMatch**: string wildcard mismatch.
+   * - **StringWildcardNotMatch**: The string does not match the wildcard.
    * 
-   * - **StringWildcardNotMatchIgnoreCase**: case-insensitive string wildcard mismatch.
+   * - **StringWildcardNotMatchIgnoreCase**: The string does not match the wildcard regardless of case.
    * 
    * - **IpAddress**: The source IP address belongs to the specified IP address or CIDR block.
    * 
@@ -119,9 +119,9 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponse exten
    * @remarks
    * The action to perform on the matched traffic after the rule is hit. Valid values:
    * 
-   * - **Allow**: allows the traffic that matches the rule.
+   * - **Allow**: Allows the traffic that matches the rule.
    * 
-   * - **Deny**: denies the traffic that matches the rule.
+   * - **Deny**: Blocks the traffic that matches the rule.
    * 
    * This parameter is required.
    * 
@@ -131,14 +131,14 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponse exten
   action?: string;
   /**
    * @remarks
-   * The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.
+   * The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator cannot be duplicated within the same rule.
    * 
    * This parameter is required.
    */
   conditions?: CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponseConditions[];
   /**
    * @remarks
-   * The description of the egress rule. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+   * The description of the egress rule. The value must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
    * 
    * @example
    * testEpg
@@ -146,7 +146,7 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponse exten
   description?: string;
   /**
    * @remarks
-   * The name of the egress rule. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+   * The name of the egress rule. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
    * 
    * This parameter is required.
    * 
@@ -156,7 +156,7 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponse exten
   egressProxyRuleName?: string;
   /**
    * @remarks
-   * The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. The priority must be unique within the same phase of a rule group.
+   * The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules cannot be duplicated.
    * 
    * This parameter is required.
    * 
@@ -199,23 +199,23 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponse exten
 export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDnsConditions extends $dara.Model {
   /**
    * @remarks
-   * The key of the matching condition. The value must match the phase of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:
+   * The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:
    * 
-   * - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
+   * - **request:SourceIp**: The source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
    * 
-   * - **request:DestinationDomain**: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
+   * - **request:DestinationDomain**: The destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
    * 
-   * - **request:Http:Uri**: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Http:Uri**: The URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
    * 
-   * - **request:Http:Method**: the HTTP request method. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Http:Method**: The HTTP request method. Used with string operators. Supported in the PreRequest phase.
    * 
-   * - **request:Http:UserAgent**: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Http:UserAgent**: The User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
    * 
-   * - **request:Http:ContentType**: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Http:ContentType**: The Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
    * 
-   * - **request:Http:Header**: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.
+   * - **request:Http:Header**: The HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.
    * 
-   * - **request:Protocol**: the request protocol. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Protocol**: The request protocol. Used with string operators. Supported in the PreRequest phase.
    * 
    * This parameter is required.
    * 
@@ -227,41 +227,41 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDnsConditions e
    * @remarks
    * The operator of the matching condition. It must be used with a condition key (ConditionKey). Valid values:
    * 
-   * - **StringEquals**: exact string match.
+   * - **StringEquals**: The string exactly matches.
    * 
-   * - **StringNotEquals**: string inequality.
+   * - **StringNotEquals**: The string does not match.
    * 
-   * - **StringEqualsIgnoreCase**: case-insensitive exact string match.
+   * - **StringEqualsIgnoreCase**: The string exactly matches regardless of case.
    * 
-   * - **StringNotEqualsIgnoreCase**: case-insensitive string inequality.
+   * - **StringNotEqualsIgnoreCase**: The string does not match regardless of case.
    * 
-   * - **StringPrefixMatch**: string prefix match.
+   * - **StringPrefixMatch**: The string prefix matches.
    * 
-   * - **StringPrefixMatchIgnoreCase**: case-insensitive string prefix match.
+   * - **StringPrefixMatchIgnoreCase**: The string prefix matches regardless of case.
    * 
-   * - **StringPrefixNotMatch**: string prefix mismatch.
+   * - **StringPrefixNotMatch**: The string prefix does not match.
    * 
-   * - **StringPrefixNotMatchIgnoreCase**: case-insensitive string prefix mismatch.
+   * - **StringPrefixNotMatchIgnoreCase**: The string prefix does not match regardless of case.
    * 
-   * - **StringSuffixMatch**: string suffix match.
+   * - **StringSuffixMatch**: The string suffix matches.
    * 
-   * - **StringSuffixMatchIgnoreCase**: case-insensitive string suffix match.
+   * - **StringSuffixMatchIgnoreCase**: The string suffix matches regardless of case.
    * 
-   * - **StringSuffixNotMatch**: string suffix mismatch.
+   * - **StringSuffixNotMatch**: The string suffix does not match.
    * 
-   * - **StringSuffixNotMatchIgnoreCase**: case-insensitive string suffix mismatch.
+   * - **StringSuffixNotMatchIgnoreCase**: The string suffix does not match regardless of case.
    * 
-   * - **StringRegexMatch**: string regular expression match.
+   * - **StringRegexMatch**: The string matches the regular expression.
    * 
-   * - **StringRegexNotMatch**: string regular expression mismatch.
+   * - **StringRegexNotMatch**: The string does not match the regular expression.
    * 
-   * - **StringWildcardMatch**: string wildcard match.
+   * - **StringWildcardMatch**: The string matches the wildcard.
    * 
-   * - **StringWildcardMatchIgnoreCase**: case-insensitive string wildcard match.
+   * - **StringWildcardMatchIgnoreCase**: The string matches the wildcard regardless of case.
    * 
-   * - **StringWildcardNotMatch**: string wildcard mismatch.
+   * - **StringWildcardNotMatch**: The string does not match the wildcard.
    * 
-   * - **StringWildcardNotMatchIgnoreCase**: case-insensitive string wildcard mismatch.
+   * - **StringWildcardNotMatchIgnoreCase**: The string does not match the wildcard regardless of case.
    * 
    * - **IpAddress**: The source IP address belongs to the specified IP address or CIDR block.
    * 
@@ -313,9 +313,9 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns extends $da
    * @remarks
    * The action to perform on the matched traffic after the rule is hit. Valid values:
    * 
-   * - **Allow**: allows the traffic that matches the rule.
+   * - **Allow**: Allows the traffic that matches the rule.
    * 
-   * - **Deny**: denies the traffic that matches the rule.
+   * - **Deny**: Blocks the traffic that matches the rule.
    * 
    * This parameter is required.
    * 
@@ -325,7 +325,7 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns extends $da
   action?: string;
   /**
    * @remarks
-   * The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.
+   * The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator cannot be duplicated within the same rule.
    * 
    * This parameter is required.
    */
@@ -340,7 +340,7 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns extends $da
   description?: string;
   /**
    * @remarks
-   * The name of the egress rule. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+   * The name of the egress rule. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
    * 
    * This parameter is required.
    * 
@@ -350,7 +350,7 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns extends $da
   egressProxyRuleName?: string;
   /**
    * @remarks
-   * The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. The priority must be unique within the same phase of a rule group.
+   * The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules cannot be duplicated.
    * 
    * This parameter is required.
    * 
@@ -393,23 +393,23 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns extends $da
 export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequestConditions extends $dara.Model {
   /**
    * @remarks
-   * The key of the matching condition. The value must match the phase of the rule and be used with an operator (ConditionOperator) of the corresponding category. Valid values:
+   * The key of the matching condition. The value must match the effective phase of the rule and be used with the corresponding category of operator (ConditionOperator). Valid values:
    * 
-   * - **request:SourceIp**: the source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
+   * - **request:SourceIp**: The source IP address of the request. Used with IP address operators. Supported in the PreDns and PreRequest phases.
    * 
-   * - **request:DestinationDomain**: the destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
+   * - **request:DestinationDomain**: The destination domain name of the request. Used with string operators. Supported in the PreDns and PreRequest phases.
    * 
-   * - **request:Http:Uri**: the URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Http:Uri**: The URI of the HTTP request. Used with string operators. Supported in the PreRequest phase.
    * 
-   * - **request:Http:Method**: the HTTP request method. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Http:Method**: The HTTP request method. Used with string operators. Supported in the PreRequest phase.
    * 
-   * - **request:Http:UserAgent**: the User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Http:UserAgent**: The User-Agent of the HTTP request. Used with string operators. Supported in the PreRequest phase.
    * 
-   * - **request:Http:ContentType**: the Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Http:ContentType**: The Content-Type of the HTTP request. Used with string operators. Supported in the PreRequest phase.
    * 
-   * - **request:Http:Header**: the HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.
+   * - **request:Http:Header**: The HTTP request header. Used with string operators. Supported in the PreRequest phase. When you use this key, append the header name to the key in the format of request:Http:Header/<HeaderName>.
    * 
-   * - **request:Protocol**: the request protocol. Used with string operators. Supported in the PreRequest phase.
+   * - **request:Protocol**: The request protocol. Used with string operators. Supported in the PreRequest phase.
    * 
    * This parameter is required.
    * 
@@ -421,41 +421,41 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequestConditio
    * @remarks
    * The operator of the matching condition. It must be used with a condition key (ConditionKey). Valid values:
    * 
-   * - **StringEquals**: exact string match.
+   * - **StringEquals**: The string exactly matches.
    * 
-   * - **StringNotEquals**: string inequality.
+   * - **StringNotEquals**: The string does not match.
    * 
-   * - **StringEqualsIgnoreCase**: case-insensitive exact string match.
+   * - **StringEqualsIgnoreCase**: The string exactly matches regardless of case.
    * 
-   * - **StringNotEqualsIgnoreCase**: case-insensitive string inequality.
+   * - **StringNotEqualsIgnoreCase**: The string does not match regardless of case.
    * 
-   * - **StringPrefixMatch**: string prefix match.
+   * - **StringPrefixMatch**: The string prefix matches.
    * 
-   * - **StringPrefixMatchIgnoreCase**: case-insensitive string prefix match.
+   * - **StringPrefixMatchIgnoreCase**: The string prefix matches regardless of case.
    * 
-   * - **StringPrefixNotMatch**: string prefix mismatch.
+   * - **StringPrefixNotMatch**: The string prefix does not match.
    * 
-   * - **StringPrefixNotMatchIgnoreCase**: case-insensitive string prefix mismatch.
+   * - **StringPrefixNotMatchIgnoreCase**: The string prefix does not match regardless of case.
    * 
-   * - **StringSuffixMatch**: string suffix match.
+   * - **StringSuffixMatch**: The string suffix matches.
    * 
-   * - **StringSuffixMatchIgnoreCase**: case-insensitive string suffix match.
+   * - **StringSuffixMatchIgnoreCase**: The string suffix matches regardless of case.
    * 
-   * - **StringSuffixNotMatch**: string suffix mismatch.
+   * - **StringSuffixNotMatch**: The string suffix does not match.
    * 
-   * - **StringSuffixNotMatchIgnoreCase**: case-insensitive string suffix mismatch.
+   * - **StringSuffixNotMatchIgnoreCase**: The string suffix does not match regardless of case.
    * 
-   * - **StringRegexMatch**: string regular expression match.
+   * - **StringRegexMatch**: The string matches the regular expression.
    * 
-   * - **StringRegexNotMatch**: string regular expression mismatch.
+   * - **StringRegexNotMatch**: The string does not match the regular expression.
    * 
-   * - **StringWildcardMatch**: string wildcard match.
+   * - **StringWildcardMatch**: The string matches the wildcard.
    * 
-   * - **StringWildcardMatchIgnoreCase**: case-insensitive string wildcard match.
+   * - **StringWildcardMatchIgnoreCase**: The string matches the wildcard regardless of case.
    * 
-   * - **StringWildcardNotMatch**: string wildcard mismatch.
+   * - **StringWildcardNotMatch**: The string does not match the wildcard.
    * 
-   * - **StringWildcardNotMatchIgnoreCase**: case-insensitive string wildcard mismatch.
+   * - **StringWildcardNotMatchIgnoreCase**: The string does not match the wildcard regardless of case.
    * 
    * - **IpAddress**: The source IP address belongs to the specified IP address or CIDR block.
    * 
@@ -507,9 +507,9 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest extends
    * @remarks
    * The action to perform on the matched traffic after the rule is hit. Valid values:
    * 
-   * - **Allow**: allows the traffic that matches the rule.
+   * - **Allow**: Allows the traffic that matches the rule.
    * 
-   * - **Deny**: denies the traffic that matches the rule.
+   * - **Deny**: Blocks the traffic that matches the rule.
    * 
    * This parameter is required.
    * 
@@ -519,7 +519,7 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest extends
   action?: string;
   /**
    * @remarks
-   * The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator must be unique within the same rule.
+   * The list of matching conditions for the rule. Each condition consists of a condition key (ConditionKey), an operator (ConditionOperator), and condition values (ConditionValues). The combination of a condition key and an operator cannot be duplicated within the same rule.
    * 
    * This parameter is required.
    */
@@ -534,7 +534,7 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest extends
   description?: string;
   /**
    * @remarks
-   * The name of the egress rule. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+   * The name of the egress rule. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
    * 
    * This parameter is required.
    * 
@@ -544,7 +544,7 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest extends
   egressProxyRuleName?: string;
   /**
    * @remarks
-   * The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. The priority must be unique within the same phase of a rule group.
+   * The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority. Within the same phase of a rule group, the priority of rules cannot be duplicated.
    * 
    * This parameter is required.
    * 
@@ -587,17 +587,17 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest extends
 export class CreateEgressProxyRuleGroupRequestEgressProxyRules extends $dara.Model {
   /**
    * @remarks
-   * The list of rules in the PostResponse phase (after the response is returned).
+   * The list of rules for the PostResponse phase (after the response is returned).
    */
   postResponse?: CreateEgressProxyRuleGroupRequestEgressProxyRulesPostResponse[];
   /**
    * @remarks
-   * The list of rules for the Pre-DNS stage (before DNS resolution).
+   * The list of rules for the PreDns phase (before DNS resolution).
    */
   preDns?: CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns[];
   /**
    * @remarks
-   * The list of rules in the PreRequest stage, which is executed before the request is forwarded.
+   * The list of rules for the PreRequest stage (before request forwarding).
    */
   preRequest?: CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest[];
   static names(): { [key: string]: string } {
@@ -625,6 +625,76 @@ export class CreateEgressProxyRuleGroupRequestEgressProxyRules extends $dara.Mod
     }
     if(Array.isArray(this.preRequest)) {
       $dara.Model.validateArray(this.preRequest);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the upstream proxy. When UpstreamProxies is specified, this ID must be provided for each list item.
+   * 
+   * @example
+   * epus-bp1ab2cd3ef4gh****
+   */
+  egressProxyUpstreamId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      egressProxyUpstreamId: 'EgressProxyUpstreamId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      egressProxyUpstreamId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateEgressProxyRuleGroupRequestForwardPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * Required when ForwardPolicy is specified. Direct indicates direct forwarding, and UpstreamProxy indicates forwarding through an upstream proxy.
+   * 
+   * @example
+   * Direct
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * The list of associated upstream proxies. This parameter is required when Mode is set to UpstreamProxy and must not be specified when Mode is set to Direct.
+   */
+  upstreamProxies?: CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies[];
+  static names(): { [key: string]: string } {
+    return {
+      mode: 'Mode',
+      upstreamProxies: 'UpstreamProxies',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      mode: 'string',
+      upstreamProxies: { 'type': 'array', 'itemType': CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.upstreamProxies)) {
+      $dara.Model.validateArray(this.upstreamProxies);
     }
     super.validate();
   }
@@ -679,9 +749,9 @@ export class CreateEgressProxyRuleGroupRequest extends $dara.Model {
    * @remarks
    * The client token that is used to ensure the idempotence of the request.
    * 
-   * You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
+   * You can use the client to generate the value, but you must ensure that it is unique among different requests. The ClientToken parameter can contain only ASCII characters.
    * 
-   * > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
+   * > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the ClientToken. The RequestId of each API request is different.
    * 
    * @example
    * 5A2CFF0E-5718-45B5-9D4D-70B******
@@ -689,7 +759,7 @@ export class CreateEgressProxyRuleGroupRequest extends $dara.Model {
   clientToken?: string;
   /**
    * @remarks
-   * The description of the egress rule group. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+   * The description of the egress rule group. It must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
    * 
    * @example
    * testEpg
@@ -697,11 +767,11 @@ export class CreateEgressProxyRuleGroupRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run. Valid values:
+   * Specifies whether to perform only a dry run on the request. Valid values:
    * 
-   * - **true**: sends a dry run request and does not create the rule group. The system checks whether required parameters are specified, the request format is valid, and service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+   * - **true**: The system checks the request without creating the rule group. The system checks whether the required parameters are specified, the request format, and the service limits. If the request fails the check, the corresponding error is returned. If the request passes the check, the DryRunOperation error code is returned.
    * 
-   * - **false** (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
+   * - **false** (default): The system sends a normal request. If the request passes the check, an HTTP 2xx status code is returned and the operation is performed.
    * 
    * @example
    * true
@@ -717,7 +787,7 @@ export class CreateEgressProxyRuleGroupRequest extends $dara.Model {
   egressProxyIpPoolId?: string;
   /**
    * @remarks
-   * The name of the egress rule group. The name must be 2 to 128 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+   * The name of the egress rule group. The name must be 2 to 128 characters in length, and must start with a letter or Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
    * 
    * This parameter is required.
    * 
@@ -727,9 +797,14 @@ export class CreateEgressProxyRuleGroupRequest extends $dara.Model {
   egressProxyRuleGroupName?: string;
   /**
    * @remarks
-   * The list of egress rules grouped by phase (PreDns, PreRequest, and PostResponse).
+   * The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).
    */
   egressProxyRules?: CreateEgressProxyRuleGroupRequestEgressProxyRules;
+  /**
+   * @remarks
+   * The forwarding policy.
+   */
+  forwardPolicy?: CreateEgressProxyRuleGroupRequestForwardPolicy;
   /**
    * @remarks
    * The ID of the resource group.
@@ -751,6 +826,7 @@ export class CreateEgressProxyRuleGroupRequest extends $dara.Model {
       egressProxyIpPoolId: 'EgressProxyIpPoolId',
       egressProxyRuleGroupName: 'EgressProxyRuleGroupName',
       egressProxyRules: 'EgressProxyRules',
+      forwardPolicy: 'ForwardPolicy',
       resourceGroupId: 'ResourceGroupId',
       tag: 'Tag',
     };
@@ -764,6 +840,7 @@ export class CreateEgressProxyRuleGroupRequest extends $dara.Model {
       egressProxyIpPoolId: 'string',
       egressProxyRuleGroupName: 'string',
       egressProxyRules: CreateEgressProxyRuleGroupRequestEgressProxyRules,
+      forwardPolicy: CreateEgressProxyRuleGroupRequestForwardPolicy,
       resourceGroupId: 'string',
       tag: { 'type': 'array', 'itemType': CreateEgressProxyRuleGroupRequestTag },
     };
@@ -772,6 +849,9 @@ export class CreateEgressProxyRuleGroupRequest extends $dara.Model {
   validate() {
     if(this.egressProxyRules && typeof (this.egressProxyRules as any).validate === 'function') {
       (this.egressProxyRules as any).validate();
+    }
+    if(this.forwardPolicy && typeof (this.forwardPolicy as any).validate === 'function') {
+      (this.forwardPolicy as any).validate();
     }
     if(Array.isArray(this.tag)) {
       $dara.Model.validateArray(this.tag);

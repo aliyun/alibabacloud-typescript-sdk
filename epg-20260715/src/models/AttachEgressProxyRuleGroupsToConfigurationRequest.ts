@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AttachEgressProxyRuleGroupsToConfigurationRequestEgressProxyRuleGroups extends $dara.Model {
   /**
    * @remarks
-   * The ID of the egress proxy rule group.
+   * The ID of the egress rule group.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class AttachEgressProxyRuleGroupsToConfigurationRequestEgressProxyRuleGro
   egressProxyRuleGroupId?: string;
   /**
    * @remarks
-   * The priority of the egress proxy rule group in the egress proxy configuration. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+   * The priority of the egress rule group in the egress configuration. Valid values: 1 to 1000. A smaller value indicates a higher priority.
    * 
    * This parameter is required.
    * 
@@ -49,11 +49,9 @@ export class AttachEgressProxyRuleGroupsToConfigurationRequestEgressProxyRuleGro
 export class AttachEgressProxyRuleGroupsToConfigurationRequest extends $dara.Model {
   /**
    * @remarks
-   * The client token that is used to ensure the idempotence of the request.
+   * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, and you must ensure that the value is unique among different requests. The client token can contain only ASCII characters.
    * 
-   * You can use the client to generate the value, but you must ensure that it is unique among different requests. The client token can contain only ASCII characters.
-   * 
-   * > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
+   * > Note If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
    * 
    * @example
    * 5A2CFF0E-5718-45B5-9D4D-70B******
@@ -61,11 +59,11 @@ export class AttachEgressProxyRuleGroupsToConfigurationRequest extends $dara.Mod
   clientToken?: string;
   /**
    * @remarks
-   * Specifies whether to perform only a dry run. Valid values:
+   * Specifies whether to perform only a dry run on the request. Valid values:
    * 
-   * - **true**: performs a dry run and does not attach the egress proxy rule groups. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
+   * - **true**: performs a dry run and does not attach the egress rule groups. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
    * 
-   * - **false** (default): sends a normal request. If the request passes the check, the system returns an HTTP 2xx status code and performs the operation.
+   * - **false** (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
    * 
    * @example
    * false
@@ -73,7 +71,7 @@ export class AttachEgressProxyRuleGroupsToConfigurationRequest extends $dara.Mod
   dryRun?: boolean;
   /**
    * @remarks
-   * The ID of the egress proxy configuration.
+   * The ID of the egress configuration.
    * 
    * This parameter is required.
    * 
@@ -83,7 +81,7 @@ export class AttachEgressProxyRuleGroupsToConfigurationRequest extends $dara.Mod
   egressProxyConfigurationId?: string;
   /**
    * @remarks
-   * The list of egress proxy rule group references to be attached to the egress proxy configuration.
+   * The list of egress rule group references to be attached to the egress configuration.
    * 
    * This parameter is required.
    */

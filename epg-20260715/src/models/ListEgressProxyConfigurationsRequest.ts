@@ -55,7 +55,7 @@ export class ListEgressProxyConfigurationsRequest extends $dara.Model {
   egressProxyConfigurationNames?: string[];
   /**
    * @remarks
-   * The maximum number of entries to return per page during paging in a paged query. Valid values: 0 to 1000. Default value: 20.
+   * The maximum number of entries to return per page for paging. Valid values: 0 to 1000. Default value: 20.
    * 
    * @example
    * 10
@@ -63,10 +63,9 @@ export class ListEgressProxyConfigurationsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. Valid values:
-   * 
-   * - Leave this parameter empty for the first query or when no next query is required.
-   * - If a next query is required, set this parameter to the value of NextToken returned from the previous API call.
+   * The token used to query the next page of results. Valid values:
+   * - Leave this parameter empty for the first query or when no subsequent query is required.
+   * - If a subsequent query is required, set this parameter to the NextToken value returned from the previous API call.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -82,7 +81,7 @@ export class ListEgressProxyConfigurationsRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The number of entries to skip during paging in a paged query. The value must be greater than or equal to 0. Default value: 0.
+   * The number of entries to skip for paging. The value must be greater than or equal to 0. Default value: 0.
    * 
    * @example
    * 0
@@ -96,7 +95,7 @@ export class ListEgressProxyConfigurationsRequest extends $dara.Model {
    * 
    * - **Available**: The egress proxy configuration is available.
    * 
-   * - **Configuring**: The specifications of the egress proxy configuration are being changed.
+   * - **Configuring**: The egress proxy configuration is being modified.
    * 
    * @example
    * Available

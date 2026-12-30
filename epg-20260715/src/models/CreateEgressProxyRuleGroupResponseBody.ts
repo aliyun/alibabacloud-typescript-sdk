@@ -13,7 +13,7 @@ export class CreateEgressProxyRuleGroupResponseBodyEgressProxyRulesPostResponse 
   egressProxyRuleId?: string;
   /**
    * @remarks
-   * The priority of the egress proxy rule in the stage to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+   * The priority of the egress proxy rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
    * 
    * @example
    * 1
@@ -53,7 +53,7 @@ export class CreateEgressProxyRuleGroupResponseBodyEgressProxyRulesPreDns extend
   egressProxyRuleId?: string;
   /**
    * @remarks
-   * The priority of the egress proxy rule in the stage to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+   * The priority of the egress proxy rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
    * 
    * @example
    * 1
@@ -93,7 +93,7 @@ export class CreateEgressProxyRuleGroupResponseBodyEgressProxyRulesPreRequest ex
   egressProxyRuleId?: string;
   /**
    * @remarks
-   * The priority of the egress proxy rule in the stage to which it belongs. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+   * The priority of the egress proxy rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
    * 
    * @example
    * 1
@@ -125,17 +125,17 @@ export class CreateEgressProxyRuleGroupResponseBodyEgressProxyRulesPreRequest ex
 export class CreateEgressProxyRuleGroupResponseBodyEgressProxyRules extends $dara.Model {
   /**
    * @remarks
-   * The list of rules in the PostResponse stage, which is executed after the response is returned.
+   * The list of rules in the PostResponse stage. This stage is executed after a response is returned.
    */
   postResponse?: CreateEgressProxyRuleGroupResponseBodyEgressProxyRulesPostResponse[];
   /**
    * @remarks
-   * The list of rules in the PreDns stage, which is executed before DNS resolution.
+   * The list of rules in the PreDns stage. This stage is executed before DNS resolution.
    */
   preDns?: CreateEgressProxyRuleGroupResponseBodyEgressProxyRulesPreDns[];
   /**
    * @remarks
-   * The list of rules in the PreRequest stage, which is executed before the request is forwarded.
+   * The list of rules in the PreRequest stage. This stage is executed before request forwarding.
    */
   preRequest?: CreateEgressProxyRuleGroupResponseBodyEgressProxyRulesPreRequest[];
   static names(): { [key: string]: string } {
@@ -172,6 +172,76 @@ export class CreateEgressProxyRuleGroupResponseBodyEgressProxyRules extends $dar
   }
 }
 
+export class CreateEgressProxyRuleGroupResponseBodyForwardPolicyUpstreamProxies extends $dara.Model {
+  /**
+   * @remarks
+   * The ID of the upstream proxy.
+   * 
+   * @example
+   * epus-bp1ab2cd3ef4gh****
+   */
+  egressProxyUpstreamId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      egressProxyUpstreamId: 'EgressProxyUpstreamId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      egressProxyUpstreamId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class CreateEgressProxyRuleGroupResponseBodyForwardPolicy extends $dara.Model {
+  /**
+   * @remarks
+   * The forwarding mode. Valid values: Direct: Direct forwarding. UpstreamProxy: Forwarding through an upstream proxy.
+   * 
+   * @example
+   * Direct
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * The list of associated upstream proxies.
+   */
+  upstreamProxies?: CreateEgressProxyRuleGroupResponseBodyForwardPolicyUpstreamProxies[];
+  static names(): { [key: string]: string } {
+    return {
+      mode: 'Mode',
+      upstreamProxies: 'UpstreamProxies',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      mode: 'string',
+      upstreamProxies: { 'type': 'array', 'itemType': CreateEgressProxyRuleGroupResponseBodyForwardPolicyUpstreamProxies },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.upstreamProxies)) {
+      $dara.Model.validateArray(this.upstreamProxies);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateEgressProxyRuleGroupResponseBody extends $dara.Model {
   /**
    * @remarks
@@ -183,12 +253,17 @@ export class CreateEgressProxyRuleGroupResponseBody extends $dara.Model {
   egressProxyRuleGroupId?: string;
   /**
    * @remarks
-   * The list of egress rules grouped by phase (PreDns, PreRequest, and PostResponse).
+   * The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).
    */
   egressProxyRules?: CreateEgressProxyRuleGroupResponseBodyEgressProxyRules;
   /**
    * @remarks
-   * The request ID.
+   * The forwarding policy.
+   */
+  forwardPolicy?: CreateEgressProxyRuleGroupResponseBodyForwardPolicy;
+  /**
+   * @remarks
+   * The ID of the request.
    * 
    * @example
    * 019F3A67-2D1B-537B-B08D-B2DEB69E8E8B
@@ -198,6 +273,7 @@ export class CreateEgressProxyRuleGroupResponseBody extends $dara.Model {
     return {
       egressProxyRuleGroupId: 'EgressProxyRuleGroupId',
       egressProxyRules: 'EgressProxyRules',
+      forwardPolicy: 'ForwardPolicy',
       requestId: 'RequestId',
     };
   }
@@ -206,6 +282,7 @@ export class CreateEgressProxyRuleGroupResponseBody extends $dara.Model {
     return {
       egressProxyRuleGroupId: 'string',
       egressProxyRules: CreateEgressProxyRuleGroupResponseBodyEgressProxyRules,
+      forwardPolicy: CreateEgressProxyRuleGroupResponseBodyForwardPolicy,
       requestId: 'string',
     };
   }
@@ -213,6 +290,9 @@ export class CreateEgressProxyRuleGroupResponseBody extends $dara.Model {
   validate() {
     if(this.egressProxyRules && typeof (this.egressProxyRules as any).validate === 'function') {
       (this.egressProxyRules as any).validate();
+    }
+    if(this.forwardPolicy && typeof (this.forwardPolicy as any).validate === 'function') {
+      (this.forwardPolicy as any).validate();
     }
     super.validate();
   }

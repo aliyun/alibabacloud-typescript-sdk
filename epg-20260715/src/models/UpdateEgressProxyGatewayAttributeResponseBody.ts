@@ -4,6 +4,9 @@ import * as $dara from '@darabonba/typescript';
 
 export class UpdateEgressProxyGatewayAttributeResponseBody extends $dara.Model {
   /**
+   * @remarks
+   * The ID of the request.
+   * 
    * @example
    * 01A05AC2-567F-5BB5-8F2D-436C4BE402E3
    */

@@ -70,7 +70,7 @@ export class ListTagResourcesResponseBodyTagResources extends $dara.Model {
 export class ListTagResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries returned for the current request.
+   * The maximum number of entries returned in the current request.
    * 
    * @example
    * 10

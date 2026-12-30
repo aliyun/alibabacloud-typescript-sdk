@@ -4,13 +4,19 @@ import * as $dara from '@darabonba/typescript';
 
 export class ListEgressProxyIpPoolsRequestTag extends $dara.Model {
   /**
+   * @remarks
+   * The tag key. The key can be up to 128 characters in length, and cannot start with `aliyun` or `acs:`. It cannot contain `http://` or `https://`.
+   * 
    * @example
-   * apitest_msgkey_20260529101130_key_1780020691018
+   * testKey
    */
   key?: string;
   /**
+   * @remarks
+   * The tag value. The value can be up to 256 characters in length, and cannot contain `http://` or `https://`.
+   * 
    * @example
-   * 1770104466
+   * testValue
    */
   value?: string;
   static names(): { [key: string]: string } {
@@ -37,29 +43,60 @@ export class ListEgressProxyIpPoolsRequestTag extends $dara.Model {
 }
 
 export class ListEgressProxyIpPoolsRequest extends $dara.Model {
+  /**
+   * @remarks
+   * Filters by egress proxy gateway ID.
+   */
   egressProxyGatewayIds?: string[];
+  /**
+   * @remarks
+   * Filters by egress proxy IP pool ID.
+   */
   egressProxyIpPoolIds?: string[];
+  /**
+   * @remarks
+   * Filters by egress proxy IP pool name.
+   */
   egressProxyIpPoolNames?: string[];
   /**
+   * @remarks
+   * The maximum number of entries to return per page during paging. Valid values: 1 to 1000. Default value: 20.
+   * 
    * @example
    * 12
    */
   maxResults?: number;
   /**
+   * @remarks
+   * The token for the next query. Valid values:
+   * 
+   * - For the first query or when no next query is required, leave this parameter empty.
+   * - If a next query is required, set this parameter to the NextToken value returned from the previous API call.
+   * 
    * @example
-   * a8cfe419acc68a35e0b5e8707e68181f
+   * FFmyTO70tTpLG6I3FmYAXG****
    */
   nextToken?: string;
   /**
+   * @remarks
+   * The number of entries to skip during paging. Default value: 0.
+   * 
    * @example
    * 1
    */
   skip?: number;
   /**
+   * @remarks
+   * Filters by the status of the egress proxy IP pool.
+   * 
    * @example
-   * Active
+   * Available
    */
   status?: string;
+  /**
+   * @remarks
+   * Filters by tag.
+   */
   tag?: ListEgressProxyIpPoolsRequestTag[];
   static names(): { [key: string]: string } {
     return {

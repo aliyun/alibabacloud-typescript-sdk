@@ -13,7 +13,7 @@ export class CreateEgressProxyRulesResponseBodyEgressProxyRulesPostResponse exte
   egressProxyRuleId?: string;
   /**
    * @remarks
-   * The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+   * The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.
    * 
    * @example
    * 10
@@ -53,7 +53,7 @@ export class CreateEgressProxyRulesResponseBodyEgressProxyRulesPreDns extends $d
   egressProxyRuleId?: string;
   /**
    * @remarks
-   * The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+   * The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.
    * 
    * @example
    * 1
@@ -93,7 +93,7 @@ export class CreateEgressProxyRulesResponseBodyEgressProxyRulesPreRequest extend
   egressProxyRuleId?: string;
   /**
    * @remarks
-   * The priority of the egress rule within its stage. Valid values: 1 to 1000. A smaller value indicates a higher priority.
+   * The priority of the egress rule within its phase. Valid values: 1 to 1000. A smaller value indicates a higher priority.
    * 
    * @example
    * 10
@@ -130,12 +130,12 @@ export class CreateEgressProxyRulesResponseBodyEgressProxyRules extends $dara.Mo
   postResponse?: CreateEgressProxyRulesResponseBodyEgressProxyRulesPostResponse[];
   /**
    * @remarks
-   * The list of rules for the pre-DNS stage (before DNS resolution).
+   * The list of rules for the PreDns phase (before DNS resolution).
    */
   preDns?: CreateEgressProxyRulesResponseBodyEgressProxyRulesPreDns[];
   /**
    * @remarks
-   * The list of rules in the PreRequest stage (before request forwarding).
+   * The list of rules for the PreRequest stage (before request forwarding).
    */
   preRequest?: CreateEgressProxyRulesResponseBodyEgressProxyRulesPreRequest[];
   static names(): { [key: string]: string } {
@@ -175,7 +175,7 @@ export class CreateEgressProxyRulesResponseBodyEgressProxyRules extends $dara.Mo
 export class CreateEgressProxyRulesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of egress rules grouped by effective phase (PreDns, PreRequest, or PostResponse).
+   * The list of egress rules grouped by effective phase (PreDns, PreRequest, and PostResponse).
    */
   egressProxyRules?: CreateEgressProxyRulesResponseBodyEgressProxyRules;
   /**

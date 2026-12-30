@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AttachEgressProxyRuleGroupsToConfigurationResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 11E669F9-B301-575C-AB02-C54E41ADFA4B

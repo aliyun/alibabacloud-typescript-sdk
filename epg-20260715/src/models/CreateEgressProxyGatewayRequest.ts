@@ -214,11 +214,11 @@ export class CreateEgressProxyGatewayRequest extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Specifies whether to only precheck the request. Valid values:
+   * Specifies whether to perform a dry run. Valid values:
    * 
-   * - **true**: prechecks the request without creating the egress proxy gateway instance. The system checks whether required parameters are specified, the request format, and service limits. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
+   * - **true**: performs a dry run and does not create the egress proxy gateway instance. The system checks whether required parameters are specified, the request format is valid, and the service limits are met. If the request fails the dry run, an error message is returned. If the request passes the dry run, the DryRunOperation error code is returned.
    * 
-   * - **false** (default): sends the request. If the request passes the precheck, the HTTP 2xx status code is returned and the operation is performed.
+   * - **false** (default): sends a normal request. If the request passes the dry run, an HTTP 2xx status code is returned and the operation is performed.
    * 
    * @example
    * true
@@ -226,7 +226,7 @@ export class CreateEgressProxyGatewayRequest extends $dara.Model {
   dryRun?: boolean;
   /**
    * @remarks
-   * The ID of the egress proxy configuration that is associated with the egress proxy gateway instance.
+   * The ID of the egress proxy configuration associated with the egress proxy gateway instance.
    * 
    * This parameter is required.
    * 
@@ -250,14 +250,14 @@ export class CreateEgressProxyGatewayRequest extends $dara.Model {
    * @remarks
    * The listener configurations of the egress proxy gateway instance.
    * 
-   * Listeners in the same gateway instance cannot use the same port.
+   * Listeners in the same gateway instance cannot use duplicate ports.
    * 
    * This parameter is required.
    */
   listenerProperties?: CreateEgressProxyGatewayRequestListenerProperties[];
   /**
    * @remarks
-   * The ID of the resource group.
+   * The resource group ID.
    * 
    * @example
    * rg-gw80bb6a94f835db****

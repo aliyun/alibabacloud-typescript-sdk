@@ -6,8 +6,9 @@ export class DescribeZonesRequest extends $dara.Model {
   /**
    * @remarks
    * The supported languages. Valid values:
+   * 
    * - **zh-CN**: Chinese
-   * - **en-US**: English (default)
+   * - **en-US** (default): English
    * - **ja**: Japanese
    * 
    * @example

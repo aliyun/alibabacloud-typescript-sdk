@@ -53,7 +53,7 @@ export class ListEgressProxyConfigurationsResponseBodyEgressProxyConfigurations 
   createTime?: string;
   /**
    * @remarks
-   * The description of the egress proxy configuration. The description must be 2 to 256 characters in length, and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
+   * The description of the egress proxy configuration. The description must be 2 to 256 characters in length and can contain Chinese characters, letters, digits, hyphens (-), forward slashes (/), periods (.), and underscores (_).
    * 
    * @example
    * testEpg
@@ -69,7 +69,7 @@ export class ListEgressProxyConfigurationsResponseBodyEgressProxyConfigurations 
   egressProxyConfigurationId?: string;
   /**
    * @remarks
-   * The name of the egress proxy configuration. The name must be 2 to 128 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-).
+   * The name of the egress proxy configuration. The name must be 2 to 128 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).
    * 
    * @example
    * testEpg
@@ -91,7 +91,7 @@ export class ListEgressProxyConfigurationsResponseBodyEgressProxyConfigurations 
    * 
    * - **Available**: The egress proxy configuration is available.
    * 
-   * - **Configuring**: The specifications of the egress proxy configuration are being changed.
+   * - **Configuring**: The egress proxy configuration is being modified.
    * 
    * @example
    * Available
@@ -146,7 +146,7 @@ export class ListEgressProxyConfigurationsResponseBody extends $dara.Model {
   egressProxyConfigurations?: ListEgressProxyConfigurationsResponseBodyEgressProxyConfigurations[];
   /**
    * @remarks
-   * The maximum number of entries returned for the current request.
+   * The maximum number of entries returned for this request.
    * 
    * @example
    * 10
@@ -154,10 +154,10 @@ export class ListEgressProxyConfigurationsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. Valid values:
+   * The token used to query the next page of results. Valid values:
    * 
-   * - If NextToken is empty, no next query is required.
-   * - If NextToken is returned, the value indicates the token for the next query.
+   * - If NextToken is empty, no subsequent query is required.
+   * - If NextToken has a value, the value is the token used to start the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****

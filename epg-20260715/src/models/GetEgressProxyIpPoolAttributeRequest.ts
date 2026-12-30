@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetEgressProxyIpPoolAttributeRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the egress proxy IP pool.
+   * 
    * This parameter is required.
    * 
    * @example

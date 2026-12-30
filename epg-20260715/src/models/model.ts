@@ -17,11 +17,15 @@ export { CreateEgressProxyRuleGroupRequestEgressProxyRulesPreDns } from './Creat
 export { CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequestConditions } from './CreateEgressProxyRuleGroupRequest';
 export { CreateEgressProxyRuleGroupRequestEgressProxyRulesPreRequest } from './CreateEgressProxyRuleGroupRequest';
 export { CreateEgressProxyRuleGroupRequestEgressProxyRules } from './CreateEgressProxyRuleGroupRequest';
+export { CreateEgressProxyRuleGroupRequestForwardPolicyUpstreamProxies } from './CreateEgressProxyRuleGroupRequest';
+export { CreateEgressProxyRuleGroupRequestForwardPolicy } from './CreateEgressProxyRuleGroupRequest';
 export { CreateEgressProxyRuleGroupRequestTag } from './CreateEgressProxyRuleGroupRequest';
 export { CreateEgressProxyRuleGroupResponseBodyEgressProxyRulesPostResponse } from './CreateEgressProxyRuleGroupResponseBody';
 export { CreateEgressProxyRuleGroupResponseBodyEgressProxyRulesPreDns } from './CreateEgressProxyRuleGroupResponseBody';
 export { CreateEgressProxyRuleGroupResponseBodyEgressProxyRulesPreRequest } from './CreateEgressProxyRuleGroupResponseBody';
 export { CreateEgressProxyRuleGroupResponseBodyEgressProxyRules } from './CreateEgressProxyRuleGroupResponseBody';
+export { CreateEgressProxyRuleGroupResponseBodyForwardPolicyUpstreamProxies } from './CreateEgressProxyRuleGroupResponseBody';
+export { CreateEgressProxyRuleGroupResponseBodyForwardPolicy } from './CreateEgressProxyRuleGroupResponseBody';
 export { CreateEgressProxyRulesRequestEgressProxyRulesPostResponseConditions } from './CreateEgressProxyRulesRequest';
 export { CreateEgressProxyRulesRequestEgressProxyRulesPostResponse } from './CreateEgressProxyRulesRequest';
 export { CreateEgressProxyRulesRequestEgressProxyRulesPreDnsConditions } from './CreateEgressProxyRulesRequest';
@@ -41,6 +45,7 @@ export { GetEgressProxyConfigurationAttributeResponseBodyTags } from './GetEgres
 export { GetEgressProxyGatewayAttributeResponseBodyListenerProperties } from './GetEgressProxyGatewayAttributeResponseBody';
 export { GetEgressProxyGatewayAttributeResponseBodyTags } from './GetEgressProxyGatewayAttributeResponseBody';
 export { GetEgressProxyGatewayAttributeResponseBodyTlsInterceptProperties } from './GetEgressProxyGatewayAttributeResponseBody';
+export { GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus } from './GetEgressProxyGatewayAttributeResponseBody';
 export { GetEgressProxyGatewayAttributeResponseBodyZoneMappings } from './GetEgressProxyGatewayAttributeResponseBody';
 export { GetEgressProxyIpPoolAttributeResponseBodyTags } from './GetEgressProxyIpPoolAttributeResponseBody';
 export { GetEgressProxyIpPoolAttributeResponseBodyZoneMappingsIpAddresses } from './GetEgressProxyIpPoolAttributeResponseBody';
@@ -52,6 +57,8 @@ export { GetEgressProxyRuleGroupAttributeResponseBodyEgressProxyRulesPreDns } fr
 export { GetEgressProxyRuleGroupAttributeResponseBodyEgressProxyRulesPreRequestConditions } from './GetEgressProxyRuleGroupAttributeResponseBody';
 export { GetEgressProxyRuleGroupAttributeResponseBodyEgressProxyRulesPreRequest } from './GetEgressProxyRuleGroupAttributeResponseBody';
 export { GetEgressProxyRuleGroupAttributeResponseBodyEgressProxyRules } from './GetEgressProxyRuleGroupAttributeResponseBody';
+export { GetEgressProxyRuleGroupAttributeResponseBodyForwardPolicyUpstreamProxies } from './GetEgressProxyRuleGroupAttributeResponseBody';
+export { GetEgressProxyRuleGroupAttributeResponseBodyForwardPolicy } from './GetEgressProxyRuleGroupAttributeResponseBody';
 export { GetEgressProxyRuleGroupAttributeResponseBodyTags } from './GetEgressProxyRuleGroupAttributeResponseBody';
 export { ListEgressProxyConfigurationsRequestTag } from './ListEgressProxyConfigurationsRequest';
 export { ListEgressProxyConfigurationsResponseBodyEgressProxyConfigurationsTags } from './ListEgressProxyConfigurationsResponseBody';
@@ -63,6 +70,8 @@ export { ListEgressProxyIpPoolsRequestTag } from './ListEgressProxyIpPoolsReques
 export { ListEgressProxyIpPoolsResponseBodyEgressProxyIpPoolsTags } from './ListEgressProxyIpPoolsResponseBody';
 export { ListEgressProxyIpPoolsResponseBodyEgressProxyIpPools } from './ListEgressProxyIpPoolsResponseBody';
 export { ListEgressProxyRuleGroupsRequestTag } from './ListEgressProxyRuleGroupsRequest';
+export { ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicyUpstreamProxies } from './ListEgressProxyRuleGroupsResponseBody';
+export { ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsForwardPolicy } from './ListEgressProxyRuleGroupsResponseBody';
 export { ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroupsTags } from './ListEgressProxyRuleGroupsResponseBody';
 export { ListEgressProxyRuleGroupsResponseBodyEgressProxyRuleGroups } from './ListEgressProxyRuleGroupsResponseBody';
 export { ListTagResourcesRequestTag } from './ListTagResourcesRequest';
@@ -75,6 +84,9 @@ export { UpdateEgressProxyConfigurationAttributeRequestEgressProxyRuleGroups } f
 export { UpdateEgressProxyGatewayAttributeRequestAddListenerProperties } from './UpdateEgressProxyGatewayAttributeRequest';
 export { UpdateEgressProxyGatewayAttributeRequestRemoveListenerProperties } from './UpdateEgressProxyGatewayAttributeRequest';
 export { UpdateEgressProxyGatewayAttributeRequestTlsInterceptProperties } from './UpdateEgressProxyGatewayAttributeRequest';
+export { UpdateEgressProxyRuleGroupAttributeRequestForwardPolicyAddUpstreamProxies } from './UpdateEgressProxyRuleGroupAttributeRequest';
+export { UpdateEgressProxyRuleGroupAttributeRequestForwardPolicyRemoveUpstreamProxies } from './UpdateEgressProxyRuleGroupAttributeRequest';
+export { UpdateEgressProxyRuleGroupAttributeRequestForwardPolicy } from './UpdateEgressProxyRuleGroupAttributeRequest';
 export { UpdateEgressProxyRulesAttributeRequestEgressProxyRulesAddConditions } from './UpdateEgressProxyRulesAttributeRequest';
 export { UpdateEgressProxyRulesAttributeRequestEgressProxyRulesRemoveConditions } from './UpdateEgressProxyRulesAttributeRequest';
 export { UpdateEgressProxyRulesAttributeRequestEgressProxyRules } from './UpdateEgressProxyRulesAttributeRequest';

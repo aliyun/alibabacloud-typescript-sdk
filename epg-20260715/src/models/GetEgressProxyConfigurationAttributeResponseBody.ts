@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetEgressProxyConfigurationAttributeResponseBodyDefaultRulePhaseActions extends $dara.Model {
   /**
    * @remarks
-   * The default action executed in the PostResponse phase (after a response is returned) when traffic does not match any rules. This phase only supports the value **Allow** (default), which indicates that the traffic is allowed.
+   * The default action executed in the PostResponse phase (after the response is returned) when traffic does not match any rules. This phase only supports the **Allow** value, which allows the traffic. This is the default value.
    * 
    * @example
    * Allow
@@ -15,9 +15,9 @@ export class GetEgressProxyConfigurationAttributeResponseBodyDefaultRulePhaseAct
    * @remarks
    * The default action executed in the PreDns phase (before DNS resolution) when traffic does not match any rules. Valid values:
    * 
-   * - **Allow** (default): allows the traffic.
+   * - **Allow**: Allows the traffic. This is the default value.
    * 
-   * - **Deny**: denies the traffic.
+   * - **Deny**: Denies the traffic.
    * 
    * @example
    * Allow
@@ -25,11 +25,11 @@ export class GetEgressProxyConfigurationAttributeResponseBodyDefaultRulePhaseAct
   preDns?: string;
   /**
    * @remarks
-   * The default action executed in the PreRequest phase (before a request is forwarded) when traffic does not match any rules. Valid values:
+   * The default action executed in the PreRequest phase (before request forwarding) when traffic does not match any rules. Valid values:
    * 
-   * - **Allow** (default): allows the traffic.
+   * - **Allow**: Allows the traffic. This is the default value.
    * 
-   * - **Deny**: denies the traffic.
+   * - **Deny**: Denies the traffic.
    * 
    * @example
    * Allow
@@ -103,7 +103,7 @@ export class GetEgressProxyConfigurationAttributeResponseBodyRuleGroups extends 
 export class GetEgressProxyConfigurationAttributeResponseBodyTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+   * The tag key. The key can be up to 128 characters in length. It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * @example
    * testKey
@@ -143,7 +143,7 @@ export class GetEgressProxyConfigurationAttributeResponseBodyTags extends $dara.
 export class GetEgressProxyConfigurationAttributeResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The creation time of the egress proxy configuration. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
+   * The time when the egress proxy configuration was created. The time is displayed in UTC in the yyyy-MM-ddTHH:mm:ssZ format.
    * 
    * @example
    * 2026-02-02T02:20:24Z

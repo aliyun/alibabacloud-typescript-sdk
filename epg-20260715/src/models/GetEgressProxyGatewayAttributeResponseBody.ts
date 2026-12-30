@@ -48,7 +48,7 @@ export class GetEgressProxyGatewayAttributeResponseBodyListenerProperties extend
 export class GetEgressProxyGatewayAttributeResponseBodyTags extends $dara.Model {
   /**
    * @remarks
-   * The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs: and cannot contain http:// or https://.
+   * The tag key. The key can be up to 128 characters in length. It cannot start with aliyun or acs:, and cannot contain http:// or https://.
    * 
    * @example
    * testKey
@@ -128,14 +128,49 @@ export class GetEgressProxyGatewayAttributeResponseBodyTlsInterceptProperties ex
   }
 }
 
+export class GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus extends $dara.Model {
+  /**
+   * @remarks
+   * The health check status of the private IPv4 address. A value of Healthy indicates that the address is healthy. A value of Unhealthy indicates that the address is unhealthy.
+   * 
+   * @example
+   * Healthy
+   */
+  privateIpv4HcStatus?: string;
+  static names(): { [key: string]: string } {
+    return {
+      privateIpv4HcStatus: 'PrivateIpv4HcStatus',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      privateIpv4HcStatus: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetEgressProxyGatewayAttributeResponseBodyZoneMappings extends $dara.Model {
   /**
    * @remarks
-   * The zone status. Valid values:
+   * The health check status of the gateway private IP address in the zone.
+   */
+  hcStatus?: GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus;
+  /**
+   * @remarks
+   * The status of the zone. Valid values:
    * 
    * - **Provisioning**: The zone is being created.
    * - **Available**: The zone is available.
-   * - **Configuring**: The zone is being reconfigured.
+   * - **Configuring**: The zone configuration is being changed.
    * 
    * @example
    * Available
@@ -159,6 +194,7 @@ export class GetEgressProxyGatewayAttributeResponseBodyZoneMappings extends $dar
   zoneId?: string;
   static names(): { [key: string]: string } {
     return {
+      hcStatus: 'HcStatus',
       status: 'Status',
       vSwitchId: 'VSwitchId',
       zoneId: 'ZoneId',
@@ -167,6 +203,7 @@ export class GetEgressProxyGatewayAttributeResponseBodyZoneMappings extends $dar
 
   static types(): { [key: string]: any } {
     return {
+      hcStatus: GetEgressProxyGatewayAttributeResponseBodyZoneMappingsHcStatus,
       status: 'string',
       vSwitchId: 'string',
       zoneId: 'string',
@@ -174,6 +211,9 @@ export class GetEgressProxyGatewayAttributeResponseBodyZoneMappings extends $dar
   }
 
   validate() {
+    if(this.hcStatus && typeof (this.hcStatus as any).validate === 'function') {
+      (this.hcStatus as any).validate();
+    }
     super.validate();
   }
 
@@ -201,7 +241,7 @@ export class GetEgressProxyGatewayAttributeResponseBody extends $dara.Model {
   defaultEgressProxyIpPoolId?: string;
   /**
    * @remarks
-   * The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain Chinese characters and English letters. It can also contain digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
+   * The description of the egress proxy gateway instance. The description must be 2 to 256 characters in length and can contain letters, Chinese characters, digits, commas (,), periods (.), semicolons (;), forward slashes (/), at signs (@), underscores (_), and hyphens (-).
    * 
    * @example
    * testEpg
@@ -233,7 +273,7 @@ export class GetEgressProxyGatewayAttributeResponseBody extends $dara.Model {
   egressProxyGatewayId?: string;
   /**
    * @remarks
-   * The name of the egress proxy gateway. The name must be 2 to 128 characters in length and can contain English letters and Chinese characters. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-).
+   * The name of the egress proxy gateway. The name must be 2 to 128 characters in length and can contain letters, Chinese characters, digits, periods (.), underscores (_), and hyphens (-). It must start with a letter or a Chinese character.
    * 
    * @example
    * testEpg
@@ -254,7 +294,7 @@ export class GetEgressProxyGatewayAttributeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The resource group ID.
+   * The ID of the resource group.
    * 
    * @example
    * rg-aek2zye42m****
@@ -266,7 +306,7 @@ export class GetEgressProxyGatewayAttributeResponseBody extends $dara.Model {
    * 
    * - **Provisioning**: The instance is being created.
    * - **Active**: The instance is running.
-   * - **Configuring**: The instance is being reconfigured.
+   * - **Configuring**: Upgrade/Downgrade in progress.
    * - **Inactive**: The instance is stopped.
    * 
    * @example

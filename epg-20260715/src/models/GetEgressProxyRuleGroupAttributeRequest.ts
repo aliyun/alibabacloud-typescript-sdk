@@ -5,6 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class GetEgressProxyRuleGroupAttributeRequest extends $dara.Model {
   /**
    * @remarks
+   * The ID of the egress proxy rule group.
+   * 
    * This parameter is required.
    * 
    * @example
