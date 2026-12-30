@@ -8,16 +8,46 @@ import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 import * as $_model from './models/model';
 export * from './models/model';
 
+function _readPackageVersion() {
+  return require('../package.json').version;
+}
+
 export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    const _endpointSource = this._endpoint;
     this._productId = "ModelStudio";
     let gatewayClient = new GatewayClient();
     this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("modelstudio", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
+    if (!(this as any)._attributeMap) {
+      (this as any)._attributeMap = {};
+    }
+    if (!(this as any)._attributeMap.key) {
+      (this as any)._attributeMap.key = {};
+    }
+    {
+      let productVersion = 'u';
+      try {
+        const installedVersion = _readPackageVersion();
+        const versionMatch = new RegExp("^v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?$").exec(installedVersion);
+        if (versionMatch && versionMatch.slice(1, 4).every(part => Number.isSafeInteger(Number(part)))) {
+          productVersion = versionMatch[0].replace(/^v/, '');
+        }
+      } catch (_) {
+      }
+      (this as any)._attributeMap.key["productVersion"] = productVersion;
+    }
+    if (!this._endpoint) {
+      (this as any)._attributeMap.key["endpointSource"] = "u";
+    } else if (this._endpoint !== _endpointSource) {
+      (this as any)._attributeMap.key["endpointSource"] = "l";
+    } else {
+      (this as any)._attributeMap.key["endpointSource"] = "p";
+    }
   }
 
 
@@ -2063,6 +2093,65 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries budget details.
+   * 
+   * @param tmpReq - QueryPayAsYouGoQuotaRuleRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns QueryPayAsYouGoQuotaRuleResponse
+   */
+  async queryPayAsYouGoQuotaRuleWithOptions(tmpReq: $_model.QueryPayAsYouGoQuotaRuleRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.QueryPayAsYouGoQuotaRuleResponse> {
+    tmpReq.validate();
+    let request = new $_model.QueryPayAsYouGoQuotaRuleShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.accSubObjValues)) {
+      request.accSubObjValuesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.accSubObjValues, "accSubObjValues", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accSubObjType)) {
+      query["accSubObjType"] = request.accSubObjType;
+    }
+
+    if (!$dara.isNull(request.accSubObjValuesShrink)) {
+      query["accSubObjValues"] = request.accSubObjValuesShrink;
+    }
+
+    if (!$dara.isNull(request.billTime)) {
+      query["billTime"] = request.billTime;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "QueryPayAsYouGoQuotaRule",
+      version: "2026-02-10",
+      protocol: "HTTPS",
+      pathname: `/modelstudio/budget/queryPayAsYouGoQuotaRule`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.QueryPayAsYouGoQuotaRuleResponse>(await this.callApi(params, req, runtime), new $_model.QueryPayAsYouGoQuotaRuleResponse({}));
+  }
+
+  /**
+   * Queries budget details.
+   * 
+   * @param request - QueryPayAsYouGoQuotaRuleRequest
+   * @returns QueryPayAsYouGoQuotaRuleResponse
+   */
+  async queryPayAsYouGoQuotaRule(request: $_model.QueryPayAsYouGoQuotaRuleRequest): Promise<$_model.QueryPayAsYouGoQuotaRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.queryPayAsYouGoQuotaRuleWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Removes organization members. Before removal, checks whether the member holds a seat. If the member holds a seat, the removal is rejected.
    * 
    * @param request - RemoveOrganizationMemberRequest
@@ -2244,6 +2333,77 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.rotateTokenPlanKeyWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates a budget.
+   * 
+   * @param tmpReq - SetPayAsYouGoQuotaRuleRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SetPayAsYouGoQuotaRuleResponse
+   */
+  async setPayAsYouGoQuotaRuleWithOptions(tmpReq: $_model.SetPayAsYouGoQuotaRuleRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.SetPayAsYouGoQuotaRuleResponse> {
+    tmpReq.validate();
+    let request = new $_model.SetPayAsYouGoQuotaRuleShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.accSubObjValues)) {
+      request.accSubObjValuesShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.accSubObjValues, "accSubObjValues", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.accSubObjType)) {
+      query["accSubObjType"] = request.accSubObjType;
+    }
+
+    if (!$dara.isNull(request.accSubObjValuesShrink)) {
+      query["accSubObjValues"] = request.accSubObjValuesShrink;
+    }
+
+    if (!$dara.isNull(request.alertStatus)) {
+      query["alertStatus"] = request.alertStatus;
+    }
+
+    if (!$dara.isNull(request.alertThresholdAmount)) {
+      query["alertThresholdAmount"] = request.alertThresholdAmount;
+    }
+
+    if (!$dara.isNull(request.status)) {
+      query["status"] = request.status;
+    }
+
+    if (!$dara.isNull(request.thresholdAmount)) {
+      query["thresholdAmount"] = request.thresholdAmount;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SetPayAsYouGoQuotaRule",
+      version: "2026-02-10",
+      protocol: "HTTPS",
+      pathname: `/modelstudio/budget/setPayAsYouGoQuotaRule`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SetPayAsYouGoQuotaRuleResponse>(await this.callApi(params, req, runtime), new $_model.SetPayAsYouGoQuotaRuleResponse({}));
+  }
+
+  /**
+   * Creates a budget.
+   * 
+   * @param request - SetPayAsYouGoQuotaRuleRequest
+   * @returns SetPayAsYouGoQuotaRuleResponse
+   */
+  async setPayAsYouGoQuotaRule(request: $_model.SetPayAsYouGoQuotaRuleRequest): Promise<$_model.SetPayAsYouGoQuotaRuleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.setPayAsYouGoQuotaRuleWithOptions(request, headers, runtime);
   }
 
   /**

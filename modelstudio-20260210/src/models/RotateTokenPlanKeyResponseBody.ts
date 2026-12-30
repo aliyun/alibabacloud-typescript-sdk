@@ -12,6 +12,9 @@ export class RotateTokenPlanKeyResponseBodyData extends $dara.Model {
    */
   apiKeyId?: string;
   /**
+   * @remarks
+   * The key type. Valid values: MAIN (primary key) and DERIVED (derived key).
+   * 
    * @example
    * MAIN
    */
@@ -25,6 +28,9 @@ export class RotateTokenPlanKeyResponseBodyData extends $dara.Model {
    */
   maskedApiKey?: string;
   /**
+   * @remarks
+   * The ID of the primary seat API key corresponding to the derived key. This parameter is empty for a primary key.
+   * 
    * @example
    * 123456
    */

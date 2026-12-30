@@ -22,8 +22,11 @@ export class CreateTokenPlanKeyRequest extends $dara.Model {
    */
   description?: string;
   /**
+   * @remarks
+   * The name of the API key. If this parameter is omitted or left blank, the default API key is used.
+   * 
    * @example
-   * 默认API Key
+   * Default API key
    */
   name?: string;
   static names(): { [key: string]: string } {

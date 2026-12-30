@@ -28,6 +28,9 @@ export class CreateTokenPlanKeyResponseBodyData extends $dara.Model {
    */
   description?: string;
   /**
+   * @remarks
+   * The key type. Valid values: MAIN: primary key. DERIVED: derived key.
+   * 
    * @example
    * MAIN
    */
@@ -41,11 +44,17 @@ export class CreateTokenPlanKeyResponseBodyData extends $dara.Model {
    */
   maskedApiKey?: string;
   /**
+   * @remarks
+   * The name of the API key.
+   * 
    * @example
-   * 默认API Key
+   * Default API key
    */
   name?: string;
   /**
+   * @remarks
+   * The ID of the primary seat key corresponding to the derived key. This field is empty for primary keys.
+   * 
    * @example
    * 12345
    */

@@ -39,16 +39,20 @@ export class ListOrganizationMembersResponseBodyDataPackLimitInfo extends $dara.
    * @remarks
    * Indicates whether a quota limit exists for the shared usage package.
    * 
+   * Example values: true/false.
+   * 
    * @example
-   * true/false
+   * true
    */
   hasShareLimit?: boolean;
   /**
    * @remarks
    * Indicates whether the quota is currently available.
    * 
+   * Example values: true/false.
+   * 
    * @example
-   * true/false
+   * true
    */
   isAvailable?: boolean;
   /**
@@ -318,6 +322,9 @@ export class ListOrganizationMembersResponseBodyData extends $dara.Model {
    */
   accountName?: string;
   /**
+   * @remarks
+   * The total number of undeleted enabled primary and derived keys by member accounts in the current environment without an increase in workspace filtering.
+   * 
    * @example
    * 1
    */
