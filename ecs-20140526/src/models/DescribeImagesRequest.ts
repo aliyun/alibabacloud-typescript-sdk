@@ -10,7 +10,7 @@ export class DescribeImagesRequestFilter extends $dara.Model {
    * - When this parameter is set to `CreationStartTime`, you can query the resources created after the specified point in time (`Filter.N.Value`).
    * - When this parameter is set to `CreationEndTime`, you can query the resources created before the specified point in time (`Filter.N.Value`).
    * - When this parameter is set to `NetworkType`, you can query the resources of the specified network type.
-   * - When this parameter is set to `CpuOnlineUpgrade`, `CpuOnlineDowngrade`, `MemoryOnlineUpgrade`, or `MemoryOnlineDowngrade`, you can query the hot-plug support status of the CPU or memory for the specified image.
+   * - When this parameter is set to any of the following values: `CpuOnlineUpgrade`, `CpuOnlineDowngrade`, `MemoryOnlineUpgrade`, and `MemoryOnlineDowngrade`, you can query whether the specified image supports CPU or memory hot-plugging.
    * 
    * Default value: null.
    * 
@@ -22,7 +22,7 @@ export class DescribeImagesRequestFilter extends $dara.Model {
    * @remarks
    * The filter value used when querying resources.
    * - When `Filter.N.Key` is set to `CreationStartTime` or `CreationEndTime`, the format is `yyyy-MM-ddTHH:mmZ`. The time is displayed in UTC+0.
-   * - When `Filter.N.Key` is set to `NetworkType`, you can specify the network type with values such as `vpc` and `classic`.
+   * - When `Filter.N.Key` is set to `NetworkType`, valid values for the network type include `vpc` and `classic`.
    * 
    * - When `Filter.N.Key` is set to `CpuOnlineUpgrade`, `CpuOnlineDowngrade`, `MemoryOnlineUpgrade`, or `MemoryOnlineDowngrade`, valid values are `supported` and `unsupported`.
    * 
@@ -55,12 +55,45 @@ export class DescribeImagesRequestFilter extends $dara.Model {
   }
 }
 
+export class DescribeImagesRequestInstanceOptions extends $dara.Model {
+  /**
+   * @remarks
+   * The CPU platform on which the instance runs. This parameter is valid only for instances of cross-platform instance types. Valid values:
+   * 
+   * - intel
+   * - amd
+   */
+  cpuPlatform?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      cpuPlatform: 'CpuPlatform',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      cpuPlatform: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.cpuPlatform)) {
+      $dara.Model.validateArray(this.cpuPlatform);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class DescribeImagesRequestTag extends $dara.Model {
   /**
    * @remarks
    * The tag key of the image. Valid values of N: 1 to 20.
    * 
-   * When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of resources that are attached to all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, call the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
+   * When you use a single tag to filter resources, the resource count under the tag cannot exceed 1,000. When you use multiple tags to filter resources, the resource count of queried resources that attach all the specified tags cannot exceed 1,000. If the resource count exceeds 1,000, use the [ListTagResources](https://help.aliyun.com/document_detail/110425.html) operation to query the resources.
    * 
    * @example
    * TestKey
@@ -100,10 +133,10 @@ export class DescribeImagesRequestTag extends $dara.Model {
 export class DescribeImagesRequest extends $dara.Model {
   /**
    * @remarks
-   * The scenario in which the image is used. Valid values:
+   * The scenario where the image is used. Valid values:
    * 
-   * - CreateEcs (default): Create an instance.
-   * - ChangeOS: Replace the system disk or operating system.
+   * - CreateEcs (default): Creates an instance.
+   * - ChangeOS: Replaces the system disk or operating system.
    * 
    * @example
    * CreateEcs
@@ -123,10 +156,10 @@ export class DescribeImagesRequest extends $dara.Model {
   architecture?: string;
   /**
    * @remarks
-   * Specifies whether to only perform a dry run for this request.
+   * Specifies whether to only perform a dry run on this request.
    *          
-   * - true: Sends a check request and does not query resources. The check items include whether the AccessKey pair is valid, whether the Resource Access Management (RAM) user has authorization, and whether the required parameters are specified. If the check fails, the corresponding error is returned. If the check succeeds, the error code DryRunOperation is returned.  
-   * - false: Sends a normal request. If the check succeeds, a 2XX HTTP status code is returned and resources are directly queried. 
+   * - true: Sends a check request and does not query resources. Check items include whether the AccessKey pair is valid, the authorization of the Resource Access Management (RAM) user, and whether required parameters are specified. If the check fails, an error is returned. If the check succeeds, the DryRunOperation error code is returned.  
+   * - false: Sends a normal request. If the check succeeds, the 2XX HTTP status code is returned and resources are queried. 
    * 
    * Default value: false.
    * 
@@ -144,7 +177,7 @@ export class DescribeImagesRequest extends $dara.Model {
    * The name of the image family. You can set this parameter to filter images that belong to the specified image family when you query images.
    * 
    * Default value: null.
-   * > For information about the image families associated with official Alibaba Cloud images, see [Overview of public images](https://help.aliyun.com/document_detail/108393.html).
+   * > For information about the image family associated with official Alibaba Cloud images, see [Overview of public images](https://help.aliyun.com/document_detail/108393.html).
    * 
    * @example
    * hangzhou-daily-update
@@ -157,9 +190,9 @@ export class DescribeImagesRequest extends $dara.Model {
    * <details>
    * <summary>Naming conventions for image IDs</summary>
    * 
-   * - Public images: Named based on the operating system version, architecture, language, and release date. For example, the image ID for the 64-bit English version of Windows Server 2008 R2 Enterprise Edition is win2008r2_64_ent_sp1_en-us_40G_alibase_20190318.vhd.
+   * - Public images: named after the operating system version, architecture, language, and release date. For example, the image ID for the 64-bit English version of Windows Server 2008 R2 Enterprise Edition is win2008r2_64_ent_sp1_en-us_40G_alibase_20190318.vhd.
    * 
-   * - Custom images, shared images, Alibaba Cloud Marketplace images, and community images: The image ID starts with the letter m.
+   * - Custom images, shared images, Alibaba Cloud Marketplace images, and community images: start with the letter m.
    * 
    * </details>
    * 
@@ -179,12 +212,12 @@ export class DescribeImagesRequest extends $dara.Model {
    * @remarks
    * The source of the image. Valid values:
    * 
-   * - system: Images provided by Alibaba Cloud that are not published in Alibaba Cloud Marketplace. This is different from the concept of public images in the console.
+   * - system: Public images provided by Alibaba Cloud that are not published in Alibaba Cloud Marketplace. This is different from the concept of public images in the console.
    * - self: Custom images that you created.
-   * - others: Shared images and community images. Shared images are images that are directly shared with you by other Alibaba Cloud users. Community images are custom images that are publicly shared by any Alibaba Cloud user. Take note of the following items:
-   *     - When you search for community images, you must set IsPublic to true.
-   *     - When you search for shared images, you must set IsPublic to false or leave it empty.
-   * - marketplace: Images published by Alibaba Cloud or third-party independent software vendors (ISVs) in Alibaba Cloud Marketplace. These images must be purchased together with ECS instances. Check the billing details of Alibaba Cloud Marketplace images.
+   * - others: Shared images that are directly shared with you by other Alibaba Cloud users, and community images that are custom images made fully public and shared by any Alibaba Cloud user. Note the following:
+   *     - When you search for community images, IsPublic must be set to true.
+   *     - When you search for shared images, IsPublic must be set to false or left empty.
+   * - marketplace: Images published in Alibaba Cloud Marketplace by Alibaba Cloud or third-party independent software vendors (ISVs). These images must be purchased together with ECS instances. Check the billing details of Alibaba Cloud Marketplace images.
    * 
    * Default value: null.
    * 
@@ -196,7 +229,7 @@ export class DescribeImagesRequest extends $dara.Model {
   imageOwnerAlias?: string;
   /**
    * @remarks
-   * The Alibaba Cloud account ID of the image. This parameter takes effect only when you query shared images and community images.
+   * The Alibaba Cloud account ID to which the image belongs. This parameter takes effect only when you query shared images and community images.
    * 
    * @example
    * 20169351435666****
@@ -204,7 +237,12 @@ export class DescribeImagesRequest extends $dara.Model {
   imageOwnerId?: number;
   /**
    * @remarks
-   * The instance type for which you want to query available images.
+   * The instance-related filter parameters used when querying images.
+   */
+  instanceOptions?: DescribeImagesRequestInstanceOptions;
+  /**
+   * @remarks
+   * The instance type for which available images are queried.
    * 
    * @example
    * ecs.g5.large
@@ -214,8 +252,8 @@ export class DescribeImagesRequest extends $dara.Model {
    * @remarks
    * Specifies whether to query published community images. Valid values:
    * 
-   * - true: Queries published community images. When you set this parameter to true, you must set ImageOwnerAlias to others.
-   * - false: Queries image types other than community images. The specific image types depend on the value of the ImageOwnerAlias parameter.
+   * - true: Queries published community images. When you set this parameter to true, ImageOwnerAlias must be set to others.
+   * - false: Queries image types other than community images. The specific image types are subject to the value of the ImageOwnerAlias parameter.
    * 
    * Default value: false.
    * 
@@ -254,7 +292,7 @@ export class DescribeImagesRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The page number of the image list.
+   * The page number of the image resources.
    * 
    * Starting value: 1.
    * 
@@ -278,7 +316,7 @@ export class DescribeImagesRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The region ID of the image. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the most recent region list.
+   * The region ID of the image. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/25609.html) operation to query the latest list of Alibaba Cloud regions.
    * 
    * This parameter is required.
    * 
@@ -319,15 +357,15 @@ export class DescribeImagesRequest extends $dara.Model {
    * The status of the images to query. Valid values:
    * 
    * - Creating: The image is being created.
-   * - Waiting: The image is queued for multiple tasks.
-   * - Available: The image is available for use.
-   * - UnAvailable: The image is unavailable for use.
+   * - Waiting: The image creation task is queued.
+   * - Available: The image is available.
+   * - UnAvailable: The image is unavailable.
    * - CreateFailed: The image failed to be created.
    * - Deprecated: The image is deprecated.
-   * - ALL: all statuses.
+   * - ALL: all image states.
    * 
-   * Default value: Available. The Status parameter is required and has no default value only when the Usable parameter is used.
-   * > This parameter supports multiple specific status values at the same time. Separate the values with commas (,). When this parameter is set to ALL, images in all statuses are queried. ALL cannot be used together with other status values.
+   * Default value: Available. This parameter is required and has no default value only when Usable is used.
+   * > This parameter supports multiple specific status values at the same time, separated by commas (,). When the parameter is set to ALL, images in all states can be queried. ALL cannot be used together with other status values.
    * 
    * @example
    * Available
@@ -341,7 +379,7 @@ export class DescribeImagesRequest extends $dara.Model {
   /**
    * @remarks
    * Specifies whether the image is available.
-   * > An available image can be immediately used to create an instance. For more information about available scenarios, see [Image instant access](https://help.aliyun.com/document_detail/3044728.html).
+   * > An available image can be immediately used to create an instance. For more available scenarios, see [Image instant access feature](https://help.aliyun.com/document_detail/3044728.html).
    * 
    * @example
    * true
@@ -351,8 +389,8 @@ export class DescribeImagesRequest extends $dara.Model {
    * @remarks
    * Specifies whether the image is running on an ECS instance. Valid values:
    * 
-   * - instance: The image is running and is used by an ECS instance.
-   * - none: The image is idle and is not used by any ECS instance.
+   * - instance: The image is running and used by an ECS instance.
+   * - none: The image is idle and not used by any ECS instance.
    * 
    * @example
    * instance
@@ -369,6 +407,7 @@ export class DescribeImagesRequest extends $dara.Model {
       imageName: 'ImageName',
       imageOwnerAlias: 'ImageOwnerAlias',
       imageOwnerId: 'ImageOwnerId',
+      instanceOptions: 'InstanceOptions',
       instanceType: 'InstanceType',
       isPublic: 'IsPublic',
       isSupportCloudinit: 'IsSupportCloudinit',
@@ -402,6 +441,7 @@ export class DescribeImagesRequest extends $dara.Model {
       imageName: 'string',
       imageOwnerAlias: 'string',
       imageOwnerId: 'number',
+      instanceOptions: DescribeImagesRequestInstanceOptions,
       instanceType: 'string',
       isPublic: 'boolean',
       isSupportCloudinit: 'boolean',
@@ -427,6 +467,9 @@ export class DescribeImagesRequest extends $dara.Model {
   validate() {
     if(Array.isArray(this.filter)) {
       $dara.Model.validateArray(this.filter);
+    }
+    if(this.instanceOptions && typeof (this.instanceOptions as any).validate === 'function') {
+      (this.instanceOptions as any).validate();
     }
     if(Array.isArray(this.tag)) {
       $dara.Model.validateArray(this.tag);

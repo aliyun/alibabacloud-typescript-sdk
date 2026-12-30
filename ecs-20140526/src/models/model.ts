@@ -406,6 +406,7 @@ export { DescribeImageSupportInstanceTypesRequestFilter } from './DescribeImageS
 export { DescribeImageSupportInstanceTypesResponseBodyInstanceTypesInstanceType } from './DescribeImageSupportInstanceTypesResponseBody';
 export { DescribeImageSupportInstanceTypesResponseBodyInstanceTypes } from './DescribeImageSupportInstanceTypesResponseBody';
 export { DescribeImagesRequestFilter } from './DescribeImagesRequest';
+export { DescribeImagesRequestInstanceOptions } from './DescribeImagesRequest';
 export { DescribeImagesRequestTag } from './DescribeImagesRequest';
 export { DescribeImagesResponseBodyImagesImageDetectionOptionsItemsItem } from './DescribeImagesResponseBody';
 export { DescribeImagesResponseBodyImagesImageDetectionOptionsItems } from './DescribeImagesResponseBody';
