@@ -21,7 +21,7 @@ export class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleA
   accessKeySecret?: string;
   /**
    * @remarks
-   * The expiration time of the token in UTC.
+   * The time when the token expires. The time is displayed in UTC.
    * 
    * @example
    * 2021-10-20T04:27:09Z
@@ -65,7 +65,7 @@ export class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleA
 export class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialAwsStsToken extends $dara.Model {
   /**
    * @remarks
-   * The access key ID.
+   * The AccessKey ID.
    * 
    * @example
    * ASIAYBGN7XJKRFOM****
@@ -73,7 +73,7 @@ export class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleA
   accessKeyId?: string;
   /**
    * @remarks
-   * The expiration time of the STS token in UTC.
+   * The time when the STS token expires. The time is displayed in UTC.
    * 
    * @example
    * 2021-10-20T04:27:09Z
@@ -89,7 +89,7 @@ export class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleA
   secretAccessKey?: string;
   /**
    * @remarks
-   * The session token of the temporary credential.
+   * The session token.
    * 
    * @example
    * FwoDYXdzEJzfSjIr5bSEsj4g7BihPWGWHz****
@@ -125,7 +125,7 @@ export class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleA
 export class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialTencentCloudStsToken extends $dara.Model {
   /**
    * @remarks
-   * The expiration time of the STS token in UTC.
+   * The time when the STS token expires. The time is displayed in UTC.
    * 
    * @example
    * 2021-10-20T04:27:09Z
@@ -133,7 +133,7 @@ export class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleA
   expiration?: string;
   /**
    * @remarks
-   * The access key ID.
+   * The AccessKey ID.
    * 
    * @example
    * AKIDq2UjXVflTbnaxpFl0RFdN9yj****
@@ -149,7 +149,7 @@ export class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleA
   tmpSecretKey?: string;
   /**
    * @remarks
-   * The session token of the temporary credential.
+   * The session token.
    * 
    * @example
    * aHv1Z6aO7sxRbV4G2vjAij50jdew5Kaa****
@@ -185,7 +185,7 @@ export class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleA
 export class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredential extends $dara.Model {
   /**
    * @remarks
-   * The expiration time of the temporary access credential for the cloud role. The value is a UNIX timestamp in seconds.
+   * The expiration time of the temporary access credentials for the cloud account role. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1767196800
@@ -194,7 +194,7 @@ export class ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleA
   /**
    * @remarks
    * The temporary identity credential (STS token) used to assume the Alibaba Cloud RAM role.
-   * > This parameter is returned only when the cloud account type associated with the cloud role is Alibaba Cloud (alibaba_cloud).
+   * > This parameter is returned only when the cloud account type associated with the cloud account role is Alibaba Cloud (alibaba_cloud).
    */
   alibabaCloudStsToken?: ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredentialAlibabaCloudStsToken;
   /**
@@ -254,12 +254,12 @@ export class ObtainCloudAccountRoleAccessCredentialResponseBody extends $dara.Mo
   cloudAccountId?: string;
   /**
    * @remarks
-   * The temporary access credential that can be used to assume the cloud role.
+   * The temporary access credentials that can be used to assume the cloud account role.
    */
   cloudAccountRoleAccessCredential?: ObtainCloudAccountRoleAccessCredentialResponseBodyCloudAccountRoleAccessCredential;
   /**
    * @remarks
-   * The business identifier of the cloud role.
+   * The business identifier of the cloud account role.
    * 
    * @example
    * acs:ram::xxx:role/role-test
@@ -267,7 +267,7 @@ export class ObtainCloudAccountRoleAccessCredentialResponseBody extends $dara.Mo
   cloudAccountRoleExternalId?: string;
   /**
    * @remarks
-   * The cloud role ID.
+   * The cloud account role ID.
    * 
    * @example
    * carole_01kmek49aqxxxx
@@ -275,7 +275,7 @@ export class ObtainCloudAccountRoleAccessCredentialResponseBody extends $dara.Mo
   cloudAccountRoleId?: string;
   /**
    * @remarks
-   * The cloud role name.
+   * The name of the cloud account role.
    * 
    * @example
    * role-test

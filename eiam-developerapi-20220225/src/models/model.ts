@@ -8,6 +8,7 @@ export { GenerateJwtAuthenticationTokenResponseBodyJwtContent } from './Generate
 export { GetUserResponseBodyCustomFields } from './GetUserResponseBody';
 export { GetUserResponseBodyGroups } from './GetUserResponseBody';
 export { GetUserResponseBodyOrganizationalUnits } from './GetUserResponseBody';
+export { ListAssumableCloudAccountRolesResponseBodyEntities } from './ListAssumableCloudAccountRolesResponseBody';
 export { ListAuthenticationTokensResponseBodyEntities } from './ListAuthenticationTokensResponseBody';
 export { ListGroupsResponseBodyData } from './ListGroupsResponseBody';
 export { ListGroupsForUserResponseBodyData } from './ListGroupsForUserResponseBody';
@@ -121,6 +122,10 @@ export { GetUserIdByUsernameResponse } from './GetUserIdByUsernameResponse';
 export { GetUserInfoHeaders } from './GetUserInfoHeaders';
 export { GetUserInfoRequest } from './GetUserInfoRequest';
 export { GetUserInfoResponse } from './GetUserInfoResponse';
+export { ListAssumableCloudAccountRolesHeaders } from './ListAssumableCloudAccountRolesHeaders';
+export { ListAssumableCloudAccountRolesRequest } from './ListAssumableCloudAccountRolesRequest';
+export { ListAssumableCloudAccountRolesResponseBody } from './ListAssumableCloudAccountRolesResponseBody';
+export { ListAssumableCloudAccountRolesResponse } from './ListAssumableCloudAccountRolesResponse';
 export { ListAuthenticationTokensHeaders } from './ListAuthenticationTokensHeaders';
 export { ListAuthenticationTokensRequest } from './ListAuthenticationTokensRequest';
 export { ListAuthenticationTokensResponseBody } from './ListAuthenticationTokensResponseBody';

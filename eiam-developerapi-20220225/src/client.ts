@@ -8,16 +8,46 @@ import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 import * as $_model from './models/model';
 export * from './models/model';
 
+function _readPackageVersion() {
+  return require('../package.json').version;
+}
+
 export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    const _endpointSource = this._endpoint;
     this._productId = "Eiam-developerapi";
     let gatewayClient = new GatewayClient();
     this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("eiam-developerapi", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
+    if (!(this as any)._attributeMap) {
+      (this as any)._attributeMap = {};
+    }
+    if (!(this as any)._attributeMap.key) {
+      (this as any)._attributeMap.key = {};
+    }
+    {
+      let productVersion = 'u';
+      try {
+        const installedVersion = _readPackageVersion();
+        const versionMatch = new RegExp("^v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?$").exec(installedVersion);
+        if (versionMatch && versionMatch.slice(1, 4).every(part => Number.isSafeInteger(Number(part)))) {
+          productVersion = versionMatch[0].replace(/^v/, '');
+        }
+      } catch (_) {
+      }
+      (this as any)._attributeMap.key["productVersion"] = productVersion;
+    }
+    if (!this._endpoint) {
+      (this as any)._attributeMap.key["endpointSource"] = "u";
+    } else if (this._endpoint !== _endpointSource) {
+      (this as any)._attributeMap.key["endpointSource"] = "l";
+    } else {
+      (this as any)._attributeMap.key["endpointSource"] = "p";
+    }
   }
 
 
@@ -1863,6 +1893,88 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.
+   * 
+   * @remarks
+   * ## Prerequisites
+   * Use an access token issued by IDaaS. The token must have the "Obtain cloud role access credentials" permission in Privileged Access Management (PAM), which corresponds to the OAuth scope `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`. The query target is determined by the token, so you do not need to pass a user ID or application ID.
+   * ## Query scope
+   * - To query only directly authorized cloud roles, omit `includePermissionTemplateRoles` or set it to `false`.
+   * - To also query cloud roles authorized through permission templates, pass `includePermissionTemplateRoles=true` on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.
+   * ## Pagination and credential exchange
+   * Do not pass `nextToken` in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the `nextToken` returned from the previous page as is. When switching the query mode, restart the query from the first page.
+   * The list may contain disabled roles. When temporary credentials are required, select an enabled target role from `entities` and pass its `cloudAccountRoleExternalId` to `ObtainCloudAccountRoleAccessCredential`. Access permissions are re-verified during credential exchange.
+   * 
+   * @param request - ListAssumableCloudAccountRolesRequest
+   * @param headers - ListAssumableCloudAccountRolesHeaders
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAssumableCloudAccountRolesResponse
+   */
+  async listAssumableCloudAccountRolesWithOptions(instanceId: string, request: $_model.ListAssumableCloudAccountRolesRequest, headers: $_model.ListAssumableCloudAccountRolesHeaders, runtime: $dara.RuntimeOptions): Promise<$_model.ListAssumableCloudAccountRolesResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.includePermissionTemplateRoles)) {
+      query["includePermissionTemplateRoles"] = request.includePermissionTemplateRoles;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    let realHeaders : {[key: string ]: string} = { };
+    if (!$dara.isNull(headers.commonHeaders)) {
+      realHeaders = headers.commonHeaders;
+    }
+
+    if (!$dara.isNull(headers.authorization)) {
+      realHeaders["Authorization"] = String(headers.authorization);
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: realHeaders,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAssumableCloudAccountRoles",
+      version: "2022-02-25",
+      protocol: "HTTPS",
+      pathname: `/v2/${$dara.URL.percentEncode(instanceId)}/cloudAccountRoles/_/actions/listAssumableCloudAccountRoles`,
+      method: "GET",
+      authType: "Anonymous",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAssumableCloudAccountRolesResponse>(await this.doROARequest(params.action, params.version, params.protocol, params.method, params.authType, params.pathname, params.bodyType, req, runtime), new $_model.ListAssumableCloudAccountRolesResponse({}));
+  }
+
+  /**
+   * Performs a paged query for cloud roles with authorization for the current user or application. You can use paging to simultaneously query roles with authorization through permission templates. This operation returns only role information and does not issue temporary access credentials.
+   * 
+   * @remarks
+   * ## Prerequisites
+   * Use an access token issued by IDaaS. The token must have the "Obtain cloud role access credentials" permission in Privileged Access Management (PAM), which corresponds to the OAuth scope `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`. The query target is determined by the token, so you do not need to pass a user ID or application ID.
+   * ## Query scope
+   * - To query only directly authorized cloud roles, omit `includePermissionTemplateRoles` or set it to `false`.
+   * - To also query cloud roles authorized through permission templates, pass `includePermissionTemplateRoles=true` on each page. Only templates that are enabled, have a usage type matching the current principal, and are associated with roles are merged. User principals correspond to human-user templates, and application principals correspond to machine-user templates. If a role has multiple authorization paths, it is deduplicated by role ID before pagination.
+   * ## Pagination and credential exchange
+   * Do not pass `nextToken` in the first request. To continue the query, keep the instance, calling principal, and query mode unchanged, and pass the `nextToken` returned from the previous page as is. When switching the query mode, restart the query from the first page.
+   * The list may contain disabled roles. When temporary credentials are required, select an enabled target role from `entities` and pass its `cloudAccountRoleExternalId` to `ObtainCloudAccountRoleAccessCredential`. Access permissions are re-verified during credential exchange.
+   * 
+   * @param request - ListAssumableCloudAccountRolesRequest
+   * @returns ListAssumableCloudAccountRolesResponse
+   */
+  async listAssumableCloudAccountRoles(instanceId: string, request: $_model.ListAssumableCloudAccountRolesRequest): Promise<$_model.ListAssumableCloudAccountRolesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers = new $_model.ListAssumableCloudAccountRolesHeaders({ });
+    return await this.listAssumableCloudAccountRolesWithOptions(instanceId, request, headers, runtime);
+  }
+
+  /**
    * Lists authentication tokens.
    * 
    * @remarks
@@ -2313,11 +2425,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves temporary access credentials for a cloud role.
+   * Retrieves the temporary access credentials for a cloud account role.
    * 
    * @remarks
-   * This API performs authentication and authorization based on an access token issued by IDaaS.
-   * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
+   * This API authenticates and authorizes requests based on an access token issued by IDaaS.
+   * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.
    * > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
    * 
    * @param request - ObtainCloudAccountRoleAccessCredentialRequest
@@ -2364,11 +2476,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves temporary access credentials for a cloud role.
+   * Retrieves the temporary access credentials for a cloud account role.
    * 
    * @remarks
-   * This API performs authentication and authorization based on an access token issued by IDaaS.
-   * Make sure that the access token passed in the request has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud role access credentials.
+   * This API authenticates and authorizes requests based on an access token issued by IDaaS.
+   * Make sure that the access token you pass has the functional authorization to access the built-in Privileged Access Management (PAM) application of IDaaS and obtain cloud account role access credentials.
    * > The corresponding scope is `urn:cloud:idaas:pam|cloud_account_role:obtain_access_credential`.
    * 
    * @param request - ObtainCloudAccountRoleAccessCredentialRequest
