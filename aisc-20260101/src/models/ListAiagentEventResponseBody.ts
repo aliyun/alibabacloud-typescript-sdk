@@ -30,14 +30,14 @@ export class ListAIAgentEventResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The type of the risky asset. Valid values:
-   * 1. rag
-   * 2. internet
-   * 3. datasets
-   * 4. tool
-   * 5. model
-   * 6. skill
-   * 7. app
-   * 8. identity
+   * - rag
+   * - internet
+   * - datasets
+   * - tool
+   * - model
+   * - skill
+   * - app
+   * - identity
    * 
    * @example
    * tool
@@ -53,7 +53,7 @@ export class ListAIAgentEventResponseBodyData extends $dara.Model {
   checkTime?: string;
   /**
    * @remarks
-   * The event processing time. The value is a UNIX timestamp in seconds.
+   * The event handling time. The value is a UNIX timestamp in seconds.
    * 
    * @example
    * 1763949968
@@ -120,12 +120,13 @@ export class ListAIAgentEventResponseBodyData extends $dara.Model {
    * The risk description.
    * 
    * @example
-   * The workflow does not have AI security guardrails enabled, which may lead to various risks such as compliance violations, prompt injection and bypass, and sensitive data leakage
+   * The workflow does not have AI security guardrails enabled, which may lead to compliance violations, prompt injection and bypass, sensitive data leakage, and other risks
    */
   riskDesc?: string;
   /**
    * @remarks
    * The risk level of the scanned alert. Valid values:
+   * 
    * - **high**: High risk.
    * - **medium**: Medium risk.
    * - **low**: Low risk.
@@ -153,11 +154,11 @@ export class ListAIAgentEventResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The event source. Valid values:
-   * 1. cspm
-   * 2. aiguard
-   * 3. SASE
-   * 4. SAS 
-   * 5. Agent-Runtime-Guard
+   * - cspm
+   * - aiguard
+   * - SASE
+   * - SAS 
+   * - Agent-Runtime-Guard
    * 
    * @example
    * SASE
@@ -166,11 +167,11 @@ export class ListAIAgentEventResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The status. Valid values:
-   * 1. unhandled: Pending.
-   * 2. handling: Processing.
-   * 3. fixed: Fixed.
-   * 4. ignored: Ignored.
-   * 5. rescanned: Rescanned.
+   * - unhandled: pending
+   * - handling: processing
+   * - fixed: fixed
+   * - ignored: ignored
+   * - rescanned: rescanned
    * 
    * @example
    * unhandled
@@ -179,12 +180,12 @@ export class ListAIAgentEventResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The cloud asset vendor. Valid values:
-   * - ** DIFY**: DIFY.
-   * - ** BAILIAN**: BAILIAN.
-   * - ** VOLCAI**: VOLCAI.
-   * - ** AGENTRUN**: AGENTRUN.
-   * - ** PAI**: PAI.
-   * - ** OpenClaw**: OpenClaw.
+   * - ** DIFY**: DIFY
+   * - ** BAILIAN**: BAILIAN
+   * - ** VOLCAI**: VOLCAI
+   * - ** AGENTRUN**: AGENTRUN
+   * - ** PAI**: PAI
+   * - ** OpenClaw**: OpenClaw
    * 
    * @example
    * DIFY
@@ -312,7 +313,7 @@ export class ListAIAgentEventResponseBodyPageInfo extends $dara.Model {
 export class ListAIAgentEventResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of returned event information.
+   * The list of returned events.
    */
   data?: ListAIAgentEventResponseBodyData[];
   /**

@@ -30,14 +30,14 @@ export class ListAIAgentEventRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the agent asset. Valid values:
-   * 1. rag
-   * 2. internet
-   * 3. datasets
-   * 4. tool
-   * 5. model
-   * 6. skill
-   * 7. app
-   * 8. identity
+   * - rag
+   * - internet
+   * - datasets
+   * - tool
+   * - model
+   * - skill
+   * - app
+   * - identity
    * 
    * @example
    * identity
@@ -53,7 +53,7 @@ export class ListAIAgentEventRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The infrastructure instance ID.
+   * The instance ID of the basic Settings.
    * 
    * @example
    * i-test
@@ -78,7 +78,8 @@ export class ListAIAgentEventRequest extends $dara.Model {
   /**
    * @remarks
    * The language of the notification message. Valid values:
-   * - **zh** (default): Chinese.
+   * 
+   * - **zh**: Chinese. This is the default value.
    * - **en**: English.
    * 
    * @example
@@ -87,7 +88,9 @@ export class ListAIAgentEventRequest extends $dara.Model {
   lang?: string;
   /**
    * @remarks
-   * The sort order. Valid values: asc for ascending order; desc for descending order.
+   * The sort order. Valid values:
+   * - asc: ascending order
+   * - desc: descending order
    * 
    * @example
    * asc
@@ -95,7 +98,7 @@ export class ListAIAgentEventRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The field used for sorting. Currently, only sorting by check time is supported.
+   * The field by which to sort the results. Currently, only sorting by check time is supported.
    * 
    * @example
    * CheckTime
@@ -111,7 +114,8 @@ export class ListAIAgentEventRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the member account in the resource directory (Alibaba Cloud account). You can call the [DescribeMonitorAccounts](~~DescribeMonitorAccounts~~) operation to obtain this parameter.
+   * The ID of the member account in the resource directory (Alibaba Cloud account).
+   * >You can call the [DescribeMonitorAccounts](https://api.aliyun.com/document/Sas/2018-12-03/DescribeMonitorAccounts) operation to obtain this parameter.
    * 
    * @example
    * 1460245082233792
@@ -120,6 +124,7 @@ export class ListAIAgentEventRequest extends $dara.Model {
   /**
    * @remarks
    * The risk level of the check item to query. Valid values:
+   * 
    * - **high**: High risk.
    * - **medium**: Medium risk.
    * - **low**: Low risk.
@@ -139,11 +144,11 @@ export class ListAIAgentEventRequest extends $dara.Model {
   /**
    * @remarks
    * The event source. Valid values:
-   * 1. cspm
-   * 2. aiguard
-   * 3. SASE
-   * 4. SAS 
-   * 5. Agent-Runtime-Guard
+   * - cspm
+   * - aiguard
+   * - SASE
+   * - SAS 
+   * - Agent-Runtime-Guard
    * 
    * @example
    * CSPM
@@ -152,11 +157,11 @@ export class ListAIAgentEventRequest extends $dara.Model {
   /**
    * @remarks
    * The event status. Valid values:
-   * 1. unhandled: Pending.
-   * 2. handling: Processing.
-   * 3. fixed: Fixed.
-   * 4. ignored: Ignored.
-   * 5. rescanned: Rescanned.
+   * - unhandled: pending
+   * - handling: processing
+   * - fixed: fixed
+   * - ignored: ignored
+   * - rescanned: rescanned
    * 
    * @example
    * fixed
@@ -170,17 +175,25 @@ export class ListAIAgentEventRequest extends $dara.Model {
   /**
    * @remarks
    * The cloud asset vendor. Valid values:
-   * - ** DIFY**: DIFY.
-   * - ** BAILIAN**: BAILIAN.
-   * - ** VOLCAI**: VOLCAI.
-   * - ** AGENTRUN**: AGENTRUN.
-   * - ** PAI**: PAI.
-   * - ** OpenClaw**: OpenClaw.
+   * - ** DIFY**: DIFY
+   * - ** BAILIAN**: BAILIAN
+   * - ** VOLCAI**: VOLCAI
+   * - ** AGENTRUN**: AGENTRUN
+   * - ** PAI**: PAI
+   * - ** OpenClaw**: OpenClaw
    * 
    * @example
    * DIFY
    */
   vendor?: string;
+  /**
+   * @remarks
+   * The ID of the workspace to which the associated agent belongs. If you specify this parameter, only events in the specified workspace are returned. If you do not specify this parameter, events are not filtered by workspace.
+   * 
+   * @example
+   * ws-0123456789abcdef
+   */
+  workspaceId?: string;
   static names(): { [key: string]: string } {
     return {
       appId: 'AppId',
@@ -202,6 +215,7 @@ export class ListAIAgentEventRequest extends $dara.Model {
       status: 'Status',
       statusList: 'StatusList',
       vendor: 'Vendor',
+      workspaceId: 'WorkspaceId',
     };
   }
 
@@ -226,6 +240,7 @@ export class ListAIAgentEventRequest extends $dara.Model {
       status: 'string',
       statusList: { 'type': 'array', 'itemType': 'string' },
       vendor: 'string',
+      workspaceId: 'string',
     };
   }
 
