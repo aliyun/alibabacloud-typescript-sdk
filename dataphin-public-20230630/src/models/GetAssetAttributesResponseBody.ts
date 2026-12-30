@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAssetAttributesResponseBodyDataAssetAttributeListAttributeList extends $dara.Model {
   /**
    * @remarks
-   * The property code.
+   * The attribute code.
    * 
    * @example
    * data_level
@@ -13,20 +13,20 @@ export class GetAssetAttributesResponseBodyDataAssetAttributeListAttributeList e
   attributeCode?: string;
   /**
    * @remarks
-   * The display name of the property.
+   * The display name of the attribute.
    * 
    * @example
-   * Data Level
+   * Data level
    */
   attributeName?: string;
   /**
    * @remarks
-   * Indicates whether the property is required.
+   * Indicates whether the attribute is required.
    */
   required?: boolean;
   /**
    * @remarks
-   * The list of property values.
+   * The list of attribute values.
    */
   values?: string[];
   static names(): { [key: string]: string } {
@@ -78,7 +78,7 @@ export class GetAssetAttributesResponseBodyDataAssetAttributeList extends $dara.
   assetType?: string;
   /**
    * @remarks
-   * The list of property values.
+   * The list of attribute values.
    */
   attributeList?: GetAssetAttributesResponseBodyDataAssetAttributeListAttributeList[];
   /**
@@ -91,7 +91,7 @@ export class GetAssetAttributesResponseBodyDataAssetAttributeList extends $dara.
   guid?: string;
   /**
    * @remarks
-   * The last modified time, in the format of yyyy-MM-dd HH:mm:ss.
+   * The last modified time, in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2026-06-01 10:30:00
@@ -132,7 +132,7 @@ export class GetAssetAttributesResponseBodyDataAssetAttributeList extends $dara.
 export class GetAssetAttributesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of asset properties.
+   * The list of asset attributes.
    */
   assetAttributeList?: GetAssetAttributesResponseBodyDataAssetAttributeList[];
   static names(): { [key: string]: string } {
@@ -183,7 +183,7 @@ export class GetAssetAttributesResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The details of the backend exception.
+   * The backend exception details.
    * 
    * @example
    * internal error
@@ -199,7 +199,7 @@ export class GetAssetAttributesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

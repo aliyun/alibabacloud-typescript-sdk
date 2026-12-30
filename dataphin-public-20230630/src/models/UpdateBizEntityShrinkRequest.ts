@@ -15,7 +15,7 @@ export class UpdateBizEntityShrinkRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the user who performs the operation.
+   * The user ID of the operator.
    * 
    * @example
    * 30001011

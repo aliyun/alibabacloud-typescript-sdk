@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAssetTopicsRequestListQuery extends $dara.Model {
   /**
    * @remarks
-   * The asset type. Valid values: TABLE, INDEX, API, DASHBOARD.
+   * The asset type. Valid values: TABLE, INDEX, API, and DASHBOARD.
    * 
    * This parameter is required.
    * 
@@ -18,7 +18,7 @@ export class ListAssetTopicsRequestListQuery extends $dara.Model {
    * The keyword for the topic name. Maximum length: 256 characters.
    * 
    * @example
-   * Core Metrics
+   * Core metrics
    */
   keyword?: string;
   /**
@@ -37,12 +37,21 @@ export class ListAssetTopicsRequestListQuery extends $dara.Model {
    * 7428337
    */
   pageSize?: number;
+  /**
+   * @remarks
+   * The topic status. If this parameter is not specified, topics in all statuses are returned. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.
+   * 
+   * @example
+   * DRAFT
+   */
+  status?: string;
   static names(): { [key: string]: string } {
     return {
       assetType: 'AssetType',
       keyword: 'Keyword',
       page: 'Page',
       pageSize: 'PageSize',
+      status: 'Status',
     };
   }
 
@@ -52,6 +61,7 @@ export class ListAssetTopicsRequestListQuery extends $dara.Model {
       keyword: 'string',
       page: 'number',
       pageSize: 'number',
+      status: 'string',
     };
   }
 

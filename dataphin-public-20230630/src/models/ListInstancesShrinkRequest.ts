@@ -7,7 +7,7 @@ export class ListInstancesShrinkRequest extends $dara.Model {
    * @remarks
    * The environment identifier. Valid values:
    * - DEV: Development environment. 
-   * - PROD (default): Production environment.
+   * - PROD: Production environment. This is the default value.
    * 
    * @example
    * PROD
@@ -30,7 +30,7 @@ export class ListInstancesShrinkRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The operator user ID.
+   * The operator ID.
    * 
    * @example
    * 30001011

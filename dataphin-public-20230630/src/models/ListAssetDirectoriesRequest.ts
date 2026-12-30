@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListAssetDirectoriesRequestListQuery extends $dara.Model {
   /**
    * @remarks
-   * The folder name keyword. Maximum length: 128 characters.
+   * The keyword for the directory name. Maximum length: 128 characters.
    * 
    * @example
-   * Core Metrics
+   * Core metrics
    */
   keyword?: string;
   /**
@@ -37,12 +37,20 @@ export class ListAssetDirectoriesRequestListQuery extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The parent folder ID. This parameter takes effect only in browse mode.
+   * The ID of the parent directory. This parameter takes effect only in browse mode.
    * 
    * @example
    * 466096149777
    */
   parentDirectoryId?: number;
+  /**
+   * @remarks
+   * The keyword scope. Default value: NAME. Valid values: NAME, NAME_AND_DESCRIPTION.
+   * 
+   * @example
+   * NAME
+   */
+  searchScope?: string;
   /**
    * @remarks
    * The topic ID.
@@ -60,6 +68,7 @@ export class ListAssetDirectoriesRequestListQuery extends $dara.Model {
       page: 'Page',
       pageSize: 'PageSize',
       parentDirectoryId: 'ParentDirectoryId',
+      searchScope: 'SearchScope',
       topicId: 'TopicId',
     };
   }
@@ -71,6 +80,7 @@ export class ListAssetDirectoriesRequestListQuery extends $dara.Model {
       page: 'number',
       pageSize: 'number',
       parentDirectoryId: 'number',
+      searchScope: 'string',
       topicId: 'number',
     };
   }
@@ -104,7 +114,7 @@ export class ListAssetDirectoriesRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the operator user.
+   * The operator user ID.
    * 
    * @example
    * 30001011

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList extends $dara.Model {
   /**
    * @remarks
-   * The condition name.
+   * The name of the condition.
    * 
    * @example
    * condition1
@@ -29,7 +29,7 @@ export class UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList exten
   enable?: boolean;
   /**
    * @remarks
-   * Specifies whether to follow the main scheduling parameters.
+   * Specifies whether to follow the primary scheduling parameters.
    * 
    * @example
    * true
@@ -37,7 +37,7 @@ export class UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList exten
   followScheduleParam?: boolean;
   /**
    * @remarks
-   * The node scheduling status after the condition is met. Valid values:
+   * The scheduling status of the node after the condition is met. Valid values:
    * - 1: Normal.
    * - 2: Paused.
    * - 3: Dry run.
@@ -48,7 +48,7 @@ export class UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList exten
   nodeStatus?: number;
   /**
    * @remarks
-   * The JSON string of the conditional expression tree. The keys use lower camel case characters and must be parsed by the invoker.
+   * The JSON string of the conditional expression tree. The key names use lower camel case characters and must be parsed by the invoker.
    * 
    * @example
    * {"type":"EXPRESSION","operator":"or"}
@@ -56,7 +56,7 @@ export class UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList exten
   scheduleConditionJson?: string;
   /**
    * @remarks
-   * The schedule time used after the condition is met.
+   * The scheduling time used after the condition is met.
    * 
    * @example
    * 01:00
@@ -180,7 +180,7 @@ export class UpdateBatchTaskRequestUpdateCommandCustomScheduleConfig extends $da
   intervalUnit?: string;
   /**
    * @remarks
-   * The scheduling cycle. Valid values:
+   * The scheduling period. Valid values:
    * - YEARLY: Yearly.
    * - MONTHLY: Monthly.
    * - WEEKLY: Weekly.
@@ -244,7 +244,7 @@ export class UpdateBatchTaskRequestUpdateCommandExecuteRerunConfig extends $dara
   customRerunInterval?: string;
   /**
    * @remarks
-   * The custom retry count.
+   * The custom number of retries.
    * 
    * @example
    * 3
@@ -411,10 +411,10 @@ export class UpdateBatchTaskRequestUpdateCommandUpStreamListDependPeriod extends
   /**
    * @remarks
    * The dependency period type. Valid values:
-   * - CURRENT_PERIOD: Current period.
-   * - LAST_PERIOD: Last period.
-   * - LAST_N_PERIOD: Last N days.
-   * - LAST_24_HOUR: Last 24 hours.
+   * - CURRENT_PERIOD: current period
+   * - LAST_PERIOD: previous period
+   * - LAST_N_PERIOD: last N days
+   * - LAST_24_HOUR: last 24 hours
    * 
    * This parameter is required.
    * 
@@ -454,10 +454,10 @@ export class UpdateBatchTaskRequestUpdateCommandUpStreamList extends $dara.Model
   /**
    * @remarks
    * The dependency strategy. Valid values:
-   * - ALL: All.
-   * - FIRST: First.
-   * - LAST: Last.
-   * - NEAR: Nearest.
+   * - ALL: all
+   * - FIRST: first
+   * - LAST: last
+   * - NEAR: nearest
    * 
    * @example
    * LAST
@@ -470,9 +470,9 @@ export class UpdateBatchTaskRequestUpdateCommandUpStreamList extends $dara.Model
   fieldList?: string[];
   /**
    * @remarks
-   * The upstream dependency node type. Valid values:
-   * - PHYSICAL: Physical node.
-   * - LOGICAL: Logical table dependency.
+   * The type of the upstream dependency node. Valid values:
+   * - PHYSICAL: physical node
+   * - LOGICAL: logical table dependency
    * 
    * @example
    * PHYSICAL
@@ -480,7 +480,7 @@ export class UpdateBatchTaskRequestUpdateCommandUpStreamList extends $dara.Model
   nodeType?: string;
   /**
    * @remarks
-   * The period difference. A value of 0 indicates a same-period dependency. A positive number indicates a dependency on the previous N periods.
+   * The period difference. A value of 0 indicates a dependency on the same period. A positive number indicates a dependency on the previous N periods.
    * 
    * This parameter is required.
    * 
@@ -565,7 +565,7 @@ export class UpdateBatchTaskRequestUpdateCommandUpStreamList extends $dara.Model
 export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   /**
    * @remarks
-   * The base schedule template ID. This parameter applies when the configuration method is set to schedule template. If this parameter is not specified and no other scheduling fields are specified, the original binding is retained.
+   * The ID of the base schedule template. This parameter applies when the configuration method is set to schedule template. If this parameter and all other schedule fields are not specified, the original binding is retained.
    * 
    * @example
    * 7305621095333696
@@ -591,12 +591,12 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   conditionScheduleEnable?: boolean;
   /**
    * @remarks
-   * The conditional scheduling configuration details. This parameter fully overwrites the existing configuration. If this parameter is not specified, the original configuration remains unchanged. This parameter is supported only for periodic tasks.
+   * The details of the conditional scheduling configurations. This parameter fully overwrites the existing configurations. If you do not specify this parameter, the original configurations remain unchanged. This parameter is supported only for periodic nodes.
    */
   conditionScheduleParamList?: UpdateBatchTaskRequestUpdateCommandConditionScheduleParamList[];
   /**
    * @remarks
-   * The conditional scheduling template ID.
+   * The ID of the conditional schedule template.
    * 
    * @example
    * 7305621095333697
@@ -604,7 +604,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   conditionScheduleTemplateId?: number;
   /**
    * @remarks
-   * The cross-node parameters, which are the output parameters declared by the current node for downstream nodes to reference. This parameter fully overwrites the existing parameters. If this parameter is not specified, the original parameters remain unchanged.
+   * The list of cross-node parameters. These are output parameters declared by the current node for downstream nodes to reference. This parameter fully overwrites the existing parameters. If you do not specify this parameter, the original parameters remain unchanged.
    */
   contextParamList?: UpdateBatchTaskRequestUpdateCommandContextParamList[];
   /**
@@ -625,12 +625,20 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   cronExpression?: string;
   /**
    * @remarks
+   * Specifies whether to use custom time points for hourly scheduling. This feature is enabled only when you explicitly set this parameter to true. Each segment represents a fixed daily time, and multiple times are separated by a vertical bar (|), such as 0 2 3 * * ?|0 6 5 * * ?. Set this parameter to false to disable the feature. Passing a multi-segment expression alone does not automatically enable this feature.
+   * 
+   * @example
+   * true
+   */
+  customCronExpression?: boolean;
+  /**
+   * @remarks
    * The custom scheduling interval configuration.
    */
   customScheduleConfig?: UpdateBatchTaskRequestUpdateCommandCustomScheduleConfig;
   /**
    * @remarks
-   * The data source catalog for database SQL tasks. This parameter takes effect only for data source types that require a catalog, such as Presto.
+   * The data source catalog for database SQL nodes. This parameter takes effect only for data source types that require a catalog, such as Presto.
    * 
    * @example
    * mysql_catalog
@@ -638,7 +646,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   dataSourceCatalog?: string;
   /**
    * @remarks
-   * The data source ID for database SQL tasks.
+   * The data source ID for database SQL nodes.
    * 
    * @example
    * 12131111
@@ -646,7 +654,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   dataSourceId?: string;
   /**
    * @remarks
-   * The data source schema for database SQL tasks. This parameter takes effect only for data source types that require a schema, such as Oracle.
+   * The data source schema for database SQL nodes. This parameter takes effect only for data source types that require a schema, such as Oracle.
    * 
    * @example
    * erp
@@ -654,7 +662,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   dataSourceSchema?: string;
   /**
    * @remarks
-   * The HTTP path in the development environment for Databricks tasks.
+   * The HTTP path in the development environment. This parameter is used for Databricks nodes.
    * 
    * @example
    * /sql/protocolv1/o/xxx
@@ -662,7 +670,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   devHttpPath?: string;
   /**
    * @remarks
-   * The schedule resource group ID for development tasks.
+   * The ID of the schedule resource group for development nodes.
    * 
    * @example
    * rg-def456
@@ -670,15 +678,15 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   devResourceGroupId?: string;
   /**
    * @remarks
-   * The list of lead developer IDs.
+   * The list of development owner IDs.
    */
   developOwnerIdList?: string[];
   /**
    * @remarks
-   * The task execution engine, such as Python tasks. Valid values:
-   * - PYTHON2_7: Python 2.7.
-   * - PYTHON3_7: Python 3.7.
-   * - PYTHON3_11: Python 3.11.
+   * The execution engine of the task, such as Python. Valid values:
+   * - PYTHON2_7
+   * - PYTHON3_7
+   * - PYTHON3_11
    * 
    * @example
    * PYTHON3_7
@@ -686,17 +694,17 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   engine?: string;
   /**
    * @remarks
-   * The failure retry configuration. If not specified, the current configuration of the node is retained. If specified, the entire configuration object is replaced.
+   * The failure retry configuration. If this parameter is not specified, the current configuration of the node is retained. If this parameter is specified, the entire configuration object is replaced.
    */
   executeRerunConfig?: UpdateBatchTaskRequestUpdateCommandExecuteRerunConfig;
   /**
    * @remarks
-   * The execution timeout configuration. If not specified, the current configuration of the node is retained. If specified, the entire configuration object is replaced.
+   * The execution timeout configuration. If this parameter is not specified, the current configuration of the node is retained. If this parameter is specified, the entire configuration object is replaced.
    */
   executeTimeOutConfig?: UpdateBatchTaskRequestUpdateCommandExecuteTimeOutConfig;
   /**
    * @remarks
-   * The ID of the node in the task directory tree.
+   * The ID of the task directory tree node.
    * 
    * This parameter is required.
    * 
@@ -724,7 +732,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The description of the node.
+   * The task description.
    * 
    * @example
    * xx test
@@ -737,7 +745,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   nodeOutputNameList?: string[];
   /**
    * @remarks
-   * The status of the node. Valid values:
+   * The node status. Valid values:
    * - 1: Normal.
    * - 2: Paused.
    * - 3: Dry run.
@@ -748,7 +756,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   nodeStatus?: number;
   /**
    * @remarks
-   * The list of O&M owner IDs. If not specified, the O&M owners are not modified.
+   * The list of O&M owner IDs. If you do not specify this parameter, the O&M owners are not modified.
    */
   opsOwnerIdList?: string[];
   /**
@@ -758,7 +766,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   paramList?: UpdateBatchTaskRequestUpdateCommandParamList[];
   /**
    * @remarks
-   * The scheduling priority of the node. Valid values: 1 to 9. A larger value indicates a lower priority.
+   * The task scheduling priority. Valid values: 1 to 9. A larger value indicates a lower priority.
    * 
    * @example
    * 1
@@ -774,7 +782,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   prodHttpPath?: string;
   /**
    * @remarks
-   * The ID of the project to which the node belongs.
+   * The ID of the project to which the task belongs.
    * 
    * This parameter is required.
    * 
@@ -784,12 +792,12 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The third-party Python packages that the node depends on.
+   * The Python third-party packages that the node depends on.
    */
   pythonModuleList?: string[];
   /**
    * @remarks
-   * The ID of the scheduling resource group for production nodes.
+   * The ID of the schedule resource group for production nodes.
    * 
    * @example
    * rg-abc123
@@ -797,12 +805,12 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The list of referenced resources, specified by resource name.
+   * The list of referenced resources by resource name.
    */
   resourceReferenceList?: string[];
   /**
    * @remarks
-   * Specifies whether to retry the node upon timeout.
+   * Specifies whether to retry upon timeout.
    * 
    * @example
    * false
@@ -810,13 +818,13 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   retryOnTimeoutEnable?: boolean;
   /**
    * @remarks
-   * The scheduling cycle. Valid values:
-   * - YEARLY
-   * - MONTHLY
-   * - WEEKLY
-   * - DAILY
-   * - HOURLY
-   * - MINUTELY
+   * The scheduling period. Valid values:
+   * - YEARLY: Yearly.
+   * - MONTHLY: Monthly.
+   * - WEEKLY: Weekly.
+   * - DAILY: Daily.
+   * - HOURLY: Hourly.
+   * - MINUTELY: Minutely.
    * 
    * @example
    * DAILY
@@ -829,7 +837,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   sparkClientInfo?: UpdateBatchTaskRequestUpdateCommandSparkClientInfo;
   /**
    * @remarks
-   * The switch for Spark dynamic resources.
+   * Specifies whether to enable dynamic resources for Spark.
    * 
    * @example
    * false
@@ -845,7 +853,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   sparkResourceEffectScope?: string;
   /**
    * @remarks
-   * The resource configuration for the Spark node. The value is a JSON string, such as {"spark.executor.memory":"2g"}.
+   * The resource configuration for the Spark task. The value is a JSON string, such as {"spark.executor.memory":"2g"}.
    * 
    * @example
    * {"spark.executor.memory":"2g"}
@@ -853,12 +861,12 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   sparkSqlResourceConfigMap?: string;
   /**
    * @remarks
-   * The list of node tag names. This parameter overwrites all existing tags. If not specified, the original tags remain unchanged.
+   * The list of task tag names. This parameter fully overwrites the existing tags. If you do not specify this parameter, the original tags remain unchanged.
    */
   taskTagList?: string[];
   /**
    * @remarks
-   * The type of the node. Valid values:
+   * The task type. Valid values:
    * - 1: Hive_SQL.
    * - 5: MaxCompute_SQL.
    * - 10: Shell.
@@ -877,7 +885,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   upStreamList?: UpdateBatchTaskRequestUpdateCommandUpStreamList[];
   /**
    * @remarks
-   * The end date of the validity period. Format: yyyy-MM-dd. This parameter must be specified together with ValidStartDate.
+   * The effective end date. Format: yyyy-MM-dd. This parameter must be specified together with ValidStartDate.
    * 
    * @example
    * 9999-12-31
@@ -885,7 +893,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
   validEndDate?: string;
   /**
    * @remarks
-   * The start date of the validity period. Format: yyyy-MM-dd. This parameter must be specified together with ValidEndDate.
+   * The effective start date. Format: yyyy-MM-dd. This parameter must be specified together with ValidEndDate.
    * 
    * @example
    * 2026-01-01
@@ -901,6 +909,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
       contextParamList: 'ContextParamList',
       cpuResource: 'CpuResource',
       cronExpression: 'CronExpression',
+      customCronExpression: 'CustomCronExpression',
       customScheduleConfig: 'CustomScheduleConfig',
       dataSourceCatalog: 'DataSourceCatalog',
       dataSourceId: 'DataSourceId',
@@ -949,6 +958,7 @@ export class UpdateBatchTaskRequestUpdateCommand extends $dara.Model {
       contextParamList: { 'type': 'array', 'itemType': UpdateBatchTaskRequestUpdateCommandContextParamList },
       cpuResource: 'string',
       cronExpression: 'string',
+      customCronExpression: 'boolean',
       customScheduleConfig: UpdateBatchTaskRequestUpdateCommandCustomScheduleConfig,
       dataSourceCatalog: 'string',
       dataSourceId: 'string',
@@ -1051,7 +1061,7 @@ export class UpdateBatchTaskRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The operator ID.
+   * The ID of the operator.
    * 
    * @example
    * 30001011

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckResourcePermissionResponseBodyResourcePermissionList extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the user has the specified resource permissions.
+   * Indicates whether the user has the specified resource permission.
    * 
    * @example
    * true

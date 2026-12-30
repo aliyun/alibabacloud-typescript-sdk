@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateBizEntityRequestUpdateCommandBizObject extends $dara.Model {
   /**
    * @remarks
+   * Specifies whether to remove the parent-child relationship. Set this parameter to true only when removing the inheritance of a common business object, and omit ParentId. Specifying both is rejected. If this parameter is omitted or set to false, the inheritance is not actively removed. Inheritance cannot be removed if a logical table is associated.
+   * 
+   * @example
+   * true
+   */
+  clearParent?: boolean;
+  /**
+   * @remarks
    * The description of the business object. The description can be up to 128 characters in length.
    * 
    * @example
@@ -13,7 +21,7 @@ export class UpdateBizEntityRequestUpdateCommandBizObject extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The display name of the business object. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores (_), and hyphens (-).
+   * The name of the business object. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores, and hyphens.
    * 
    * This parameter is required.
    * 
@@ -23,7 +31,7 @@ export class UpdateBizEntityRequestUpdateCommandBizObject extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The coded name of the business object. The name can be up to 64 characters in length and can contain only letters, digits, and underscores (_). If the ADB_PG engine is used, the coded name can be up to 40 characters in length.
+   * The code name of the business object. The name can be up to 64 characters in length and can contain only letters, digits, and underscores. For the ADB_PG engine, the code name can be up to 40 characters in length.
    * 
    * This parameter is required.
    * 
@@ -33,7 +41,7 @@ export class UpdateBizEntityRequestUpdateCommandBizObject extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the user who is the owner of the business object.
+   * The user ID of the business object owner.
    * 
    * This parameter is required.
    * 
@@ -43,7 +51,7 @@ export class UpdateBizEntityRequestUpdateCommandBizObject extends $dara.Model {
   ownerUserId?: string;
   /**
    * @remarks
-   * The ID of the parent entity inherited by the business object. Only common business objects can be configured to inherit entities, and they can only inherit online business objects.
+   * The inheritance entity information of the business object. Only common business objects can be configured with inheritance entities, and they can only inherit online business objects.
    * 
    * @example
    * 116306
@@ -51,11 +59,12 @@ export class UpdateBizEntityRequestUpdateCommandBizObject extends $dara.Model {
   parentId?: number;
   /**
    * @remarks
-   * The list of IDs of associated online business entities. If you do not specify this parameter, the original values are cleared.
+   * The list of IDs of associated online business entities. If this parameter is not specified, the original values are cleared.
    */
   refBizEntityIdList?: number[];
   static names(): { [key: string]: string } {
     return {
+      clearParent: 'ClearParent',
       description: 'Description',
       displayName: 'DisplayName',
       name: 'Name',
@@ -67,6 +76,7 @@ export class UpdateBizEntityRequestUpdateCommandBizObject extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      clearParent: 'boolean',
       description: 'string',
       displayName: 'string',
       name: 'string',
@@ -91,7 +101,7 @@ export class UpdateBizEntityRequestUpdateCommandBizObject extends $dara.Model {
 export class UpdateBizEntityRequestUpdateCommandBizProcess extends $dara.Model {
   /**
    * @remarks
-   * The list of IDs of business event activities included in the business process activity. This parameter is valid only when the current activity is a business process activity.
+   * Valid only when the current entity is a business flow activity. The list of IDs of business event activities included in the business flow activity.
    */
   bizEventEntityIdList?: number[];
   /**
@@ -104,7 +114,7 @@ export class UpdateBizEntityRequestUpdateCommandBizProcess extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The display name of the business activity. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores (_), and hyphens (-).
+   * The name of the business activity. The name can be up to 64 characters in length and can contain only Chinese characters, letters, digits, underscores, and hyphens.
    * 
    * This parameter is required.
    * 
@@ -114,7 +124,7 @@ export class UpdateBizEntityRequestUpdateCommandBizProcess extends $dara.Model {
   displayName?: string;
   /**
    * @remarks
-   * The coded name of the business activity. The name can be up to 64 characters in length and can contain only letters, digits, and underscores (_). If the ADB_PG engine is used, the coded name can be up to 40 characters in length.
+   * The code name of the business activity. The name can be up to 64 characters in length and can contain only letters, digits, and underscores. For the ADB_PG engine, the code name can be up to 40 characters in length.
    * 
    * This parameter is required.
    * 
@@ -124,7 +134,7 @@ export class UpdateBizEntityRequestUpdateCommandBizProcess extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The ID of the user who is the owner of the business activity.
+   * The user ID of the business activity owner.
    * 
    * This parameter is required.
    * 
@@ -134,12 +144,12 @@ export class UpdateBizEntityRequestUpdateCommandBizProcess extends $dara.Model {
   ownerUserId?: string;
   /**
    * @remarks
-   * The preceding business process activities of the business process activity.
+   * The preceding business flow activities of the business flow activity.
    */
   preBizProcessIdList?: number[];
   /**
    * @remarks
-   * The list of IDs of associated online business entities. If you do not specify this parameter, the original values are cleared.
+   * The list of IDs of associated online business entities. If this parameter is not specified, the original values are cleared.
    */
   refBizEntityIdList?: number[];
   static names(): { [key: string]: string } {
@@ -207,7 +217,7 @@ export class UpdateBizEntityRequestUpdateCommand extends $dara.Model {
   bizUnitId?: number;
   /**
    * @remarks
-   * The ID of the subject domain to which the business activity belongs.
+   * The ID of the data domain to which the business activity belongs.
    * 
    * This parameter is required.
    * 
@@ -217,7 +227,7 @@ export class UpdateBizEntityRequestUpdateCommand extends $dara.Model {
   dataDomainId?: number;
   /**
    * @remarks
-   * The ID of the business entity.
+   * The business entity ID.
    * 
    * This parameter is required.
    * 
@@ -227,7 +237,7 @@ export class UpdateBizEntityRequestUpdateCommand extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The type of the business entity. For more information, see the Create a business entity operation.
+   * The business entity type. Refer to the Create business entity operation.
    * 
    * This parameter is required.
    * 
@@ -285,7 +295,7 @@ export class UpdateBizEntityRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the user who performs the operation.
+   * The user ID of the operator.
    * 
    * @example
    * 30001011

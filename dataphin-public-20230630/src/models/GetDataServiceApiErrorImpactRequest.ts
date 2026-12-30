@@ -25,7 +25,7 @@ export class GetDataServiceApiErrorImpactRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the operator.
+   * The operator user ID.
    * 
    * @example
    * 30001011
@@ -33,7 +33,7 @@ export class GetDataServiceApiErrorImpactRequest extends $dara.Model {
   opUserId?: string;
   /**
    * @remarks
-   * The data service project ID.
+   * The Data Service project ID.
    * 
    * This parameter is required.
    * 

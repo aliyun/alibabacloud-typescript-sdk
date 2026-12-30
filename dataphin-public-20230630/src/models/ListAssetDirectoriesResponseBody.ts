@@ -16,7 +16,7 @@ export class ListAssetDirectoriesResponseBodyDataDirectoryListModifier extends $
    * The username.
    * 
    * @example
-   * John
+   * Zhang San
    */
   userName?: string;
   static names(): { [key: string]: string } {
@@ -45,15 +45,15 @@ export class ListAssetDirectoriesResponseBodyDataDirectoryListModifier extends $
 export class ListAssetDirectoriesResponseBodyDataDirectoryList extends $dara.Model {
   /**
    * @remarks
-   * The folder description.
+   * The directory description.
    * 
    * @example
-   * Core metrics asset folder
+   * Core metric asset directory
    */
   directoryDescription?: string;
   /**
    * @remarks
-   * The folder ID.
+   * The directory ID.
    * 
    * @example
    * 8223183275
@@ -61,10 +61,10 @@ export class ListAssetDirectoriesResponseBodyDataDirectoryList extends $dara.Mod
   directoryId?: number;
   /**
    * @remarks
-   * The folder name.
+   * The directory name.
    * 
    * @example
-   * Core Metrics
+   * Core metrics
    */
   directoryName?: string;
   /**
@@ -77,22 +77,22 @@ export class ListAssetDirectoriesResponseBodyDataDirectoryList extends $dara.Mod
   fullPath?: string;
   /**
    * @remarks
-   * The ID path from the top level to the current folder.
+   * The ID path from the top level to the current directory.
    */
   fullPathIds?: number[];
   /**
    * @remarks
-   * The name path from the top level to the current folder.
+   * The name path from the top level to the current directory.
    */
   fullPathNames?: string[];
   /**
    * @remarks
-   * Indicates whether published direct child folders exist.
+   * Indicates whether published direct child directories exist.
    */
   hasChildren?: boolean;
   /**
    * @remarks
-   * The absolute level of the folder.
+   * The absolute level of the directory.
    * 
    * @example
    * 7120213
@@ -105,7 +105,7 @@ export class ListAssetDirectoriesResponseBodyDataDirectoryList extends $dara.Mod
   modifier?: ListAssetDirectoriesResponseBodyDataDirectoryListModifier;
   /**
    * @remarks
-   * The last modified time.
+   * The last modification time. The format is YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2025-06-30 00:00:00
@@ -113,7 +113,7 @@ export class ListAssetDirectoriesResponseBodyDataDirectoryList extends $dara.Mod
   modifyTime?: string;
   /**
    * @remarks
-   * The parent folder ID.
+   * The parent directory ID.
    * 
    * @example
    * -292276281678
@@ -172,7 +172,7 @@ export class ListAssetDirectoriesResponseBodyDataDirectoryList extends $dara.Mod
 export class ListAssetDirectoriesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The folder list.
+   * The directory list.
    */
   directoryList?: ListAssetDirectoriesResponseBodyDataDirectoryList[];
   /**
@@ -193,7 +193,15 @@ export class ListAssetDirectoriesResponseBodyData extends $dara.Model {
   topicName?: string;
   /**
    * @remarks
-   * The total number of records that match the conditions.
+   * The status of the associated topic. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.
+   * 
+   * @example
+   * DRAFT
+   */
+  topicStatus?: string;
+  /**
+   * @remarks
+   * The total number of records that meet the specified conditions.
    * 
    * @example
    * -165955346599
@@ -204,6 +212,7 @@ export class ListAssetDirectoriesResponseBodyData extends $dara.Model {
       directoryList: 'DirectoryList',
       topicId: 'TopicId',
       topicName: 'TopicName',
+      topicStatus: 'TopicStatus',
       totalCount: 'TotalCount',
     };
   }
@@ -213,6 +222,7 @@ export class ListAssetDirectoriesResponseBodyData extends $dara.Model {
       directoryList: { 'type': 'array', 'itemType': ListAssetDirectoriesResponseBodyDataDirectoryList },
       topicId: 'number',
       topicName: 'string',
+      topicStatus: 'string',
       totalCount: 'number',
     };
   }
@@ -240,7 +250,7 @@ export class ListAssetDirectoriesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The paginated result of asset topic folders.
+   * The paged results of asset topic directories.
    */
   data?: ListAssetDirectoriesResponseBodyData;
   /**
@@ -269,7 +279,7 @@ export class ListAssetDirectoriesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateBizEntityResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. A value of OK indicates that the request is normal.
+   * The error code of the request. A value of OK indicates that the request is normal.
    * 
    * @example
    * OK
@@ -13,7 +13,7 @@ export class UpdateBizEntityResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code returned by the backend.
+   * The HTTP status code of the backend response.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class UpdateBizEntityResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message.
+   * The error message of the request.
    * 
    * @example
    * successful

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAssetAttributesResponseBodyDataResultList extends $dara.Model {
   /**
    * @remarks
-   * The error code returned when the update fails. This value is empty when the update succeeds.
+   * The error code returned when the update fails. This parameter is empty when the update is successful.
    * 
    * @example
    * AssetNotFound
@@ -13,7 +13,7 @@ export class UpdateAssetAttributesResponseBodyDataResultList extends $dara.Model
   errorCode?: string;
   /**
    * @remarks
-   * The error message returned when the update fails. This value is empty when the update succeeds.
+   * The error message returned when the update fails. This parameter is empty when the update is successful.
    * 
    * @example
    * Asset does not exist: odps.project_a.table_not_exist
@@ -21,7 +21,7 @@ export class UpdateAssetAttributesResponseBodyDataResultList extends $dara.Model
   errorMessage?: string;
   /**
    * @remarks
-   * The globally unique identifier (GUID) of the asset.
+   * The GUID of the asset.
    * 
    * @example
    * odps.project_a.table_orders
@@ -29,7 +29,7 @@ export class UpdateAssetAttributesResponseBodyDataResultList extends $dara.Model
   guid?: string;
   /**
    * @remarks
-   * Indicates whether the asset was updated successfully.
+   * Indicates whether the asset is successfully updated.
    */
   success?: boolean;
   static names(): { [key: string]: string } {
@@ -62,7 +62,7 @@ export class UpdateAssetAttributesResponseBodyDataResultList extends $dara.Model
 export class UpdateAssetAttributesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The number of assets that failed to be updated.
+   * The number of assets that fail to be updated.
    * 
    * @example
    * 0
@@ -70,12 +70,12 @@ export class UpdateAssetAttributesResponseBodyData extends $dara.Model {
   failCount?: number;
   /**
    * @remarks
-   * The update results for each asset.
+   * The itemized update results. A successful request does not mean that every item is successfully updated. Check the Success and ErrorCode fields by GUID.
    */
   resultList?: UpdateAssetAttributesResponseBodyDataResultList[];
   /**
    * @remarks
-   * The number of assets that were updated successfully.
+   * The number of assets that are successfully updated.
    * 
    * @example
    * 2
@@ -130,7 +130,7 @@ export class UpdateAssetAttributesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The result of updating asset property values.
+   * The result of updating the asset attribute values.
    */
   data?: UpdateAssetAttributesResponseBodyData;
   /**
@@ -143,7 +143,7 @@ export class UpdateAssetAttributesResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The backend exception details.
+   * The details of the backend exception.
    * 
    * @example
    * internal error
@@ -159,7 +159,7 @@ export class UpdateAssetAttributesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

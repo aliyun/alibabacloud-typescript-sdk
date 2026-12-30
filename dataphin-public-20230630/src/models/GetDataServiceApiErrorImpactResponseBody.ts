@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class GetDataServiceApiErrorImpactResponseBodyDataErrorApiList extends $dara.Model {
   /**
    * @remarks
+   * The API code.
+   * 
+   * @example
+   * 2012
+   */
+  apiId?: number;
+  /**
+   * @remarks
    * The name of the API.
    * 
    * @example
@@ -13,15 +21,17 @@ export class GetDataServiceApiErrorImpactResponseBodyDataErrorApiList extends $d
   apiName?: string;
   /**
    * @remarks
-   * The code of the API.
+   * The API code.
    * 
    * @example
    * 2012
+   * 
+   * @deprecated
    */
   appId?: number;
   /**
    * @remarks
-   * The number of errors for the API.
+   * The number of exceptions for the API.
    * 
    * @example
    * 100
@@ -29,6 +39,7 @@ export class GetDataServiceApiErrorImpactResponseBodyDataErrorApiList extends $d
   errorCount?: number;
   static names(): { [key: string]: string } {
     return {
+      apiId: 'ApiId',
       apiName: 'ApiName',
       appId: 'AppId',
       errorCount: 'ErrorCount',
@@ -37,6 +48,7 @@ export class GetDataServiceApiErrorImpactResponseBodyDataErrorApiList extends $d
 
   static types(): { [key: string]: any } {
     return {
+      apiId: 'number',
       apiName: 'string',
       appId: 'number',
       errorCount: 'number',
@@ -79,7 +91,7 @@ export class GetDataServiceApiErrorImpactResponseBodyDataErrorAppList extends $d
   appName?: string;
   /**
    * @remarks
-   * The number of errors for the application.
+   * The number of exceptions for the application.
    * 
    * @example
    * 10
@@ -115,12 +127,12 @@ export class GetDataServiceApiErrorImpactResponseBodyDataErrorAppList extends $d
 export class GetDataServiceApiErrorImpactResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The APIs impacted by errors.
+   * The APIs affected by exceptions.
    */
   errorApiList?: GetDataServiceApiErrorImpactResponseBodyDataErrorApiList[];
   /**
    * @remarks
-   * The applications impacted by errors.
+   * The applications affected by exceptions.
    */
   errorAppList?: GetDataServiceApiErrorImpactResponseBodyDataErrorAppList[];
   static names(): { [key: string]: string } {
@@ -155,7 +167,7 @@ export class GetDataServiceApiErrorImpactResponseBodyData extends $dara.Model {
 export class GetDataServiceApiErrorImpactResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The backend status code.
+   * The backend response code.
    * 
    * @example
    * OK
@@ -163,7 +175,7 @@ export class GetDataServiceApiErrorImpactResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The summary of invocation error impacts.
+   * The exception impact summary.
    */
   data?: GetDataServiceApiErrorImpactResponseBodyData;
   /**
@@ -176,7 +188,7 @@ export class GetDataServiceApiErrorImpactResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The backend error details.
+   * The backend exception details.
    * 
    * @example
    * internal error

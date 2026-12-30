@@ -72,7 +72,7 @@ export class ListComputeSourcesRequestListQuery extends $dara.Model {
 export class ListComputeSourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The query conditions.
+   * The search criteria.
    * 
    * This parameter is required.
    */

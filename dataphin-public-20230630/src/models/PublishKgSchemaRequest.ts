@@ -5,9 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PublishKgSchemaRequestPublishCommandDataAdjustmentPoliciesBackFillDefaultValuePolicy extends $dara.Model {
   /**
    * @remarks
-   * The default value to be backfilled for the property.
-   * 
-   * This parameter is required.
+   * The default value of the property to be backfilled.
    * 
    * @example
    * 123
@@ -16,8 +14,6 @@ export class PublishKgSchemaRequestPublishCommandDataAdjustmentPoliciesBackFillD
   /**
    * @remarks
    * The property code.
-   * 
-   * This parameter is required.
    * 
    * @example
    * name
@@ -49,14 +45,12 @@ export class PublishKgSchemaRequestPublishCommandDataAdjustmentPoliciesBackFillD
 export class PublishKgSchemaRequestPublishCommandDataAdjustmentPolicies extends $dara.Model {
   /**
    * @remarks
-   * The default value backfill policy for properties. This policy takes effect only when the policy type is BackFillDefault.
-   * 
-   * This parameter is required.
+   * The backfill property default value policy. This parameter is valid only when PolicyType is set to BackFillDefault.
    */
   backFillDefaultValuePolicy?: PublishKgSchemaRequestPublishCommandDataAdjustmentPoliciesBackFillDefaultValuePolicy;
   /**
    * @remarks
-   * The policy type. Valid value: BackFillDefault (backfills default values when a property changes from optional to required).
+   * The policy type. Valid values: BackFillDefault: backfills default values when a property changes from optional to required.
    * 
    * This parameter is required.
    * 
@@ -66,9 +60,7 @@ export class PublishKgSchemaRequestPublishCommandDataAdjustmentPolicies extends 
   policyType?: string;
   /**
    * @remarks
-   * The policy scope. Valid values: ENTITY (applies to entity types) and RELATION (applies to relationship types).
-   * 
-   * This parameter is required.
+   * The policy effective type. Valid values: ENTITY: applies to entity types. RELATION: applies to relation types.
    * 
    * @example
    * ENTITY
@@ -76,9 +68,7 @@ export class PublishKgSchemaRequestPublishCommandDataAdjustmentPolicies extends 
   type?: string;
   /**
    * @remarks
-   * The code of the entity type or relationship type.
-   * 
-   * This parameter is required.
+   * The code of the entity type or relation type.
    * 
    * @example
    * Product

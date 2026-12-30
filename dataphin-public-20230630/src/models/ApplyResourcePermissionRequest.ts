@@ -23,7 +23,7 @@ export class ApplyResourcePermissionRequestApplyCommandGrantToUsers extends $dar
   periodEnd?: string;
   /**
    * @remarks
-   * The type of the permission validity period.
+   * The permission validity period type.
    * 
    * @example
    * DAYS_30
@@ -31,7 +31,7 @@ export class ApplyResourcePermissionRequestApplyCommandGrantToUsers extends $dar
   periodType?: string;
   /**
    * @remarks
-   * The project ID of the production account. This parameter is required when the account type is PRODUCE.
+   * The project ID of the production account. Required when the account type is set to PRODUCE.
    * 
    * @example
    * 7298904510790528
@@ -76,15 +76,50 @@ export class ApplyResourcePermissionRequestApplyCommandGrantToUsers extends $dar
   }
 }
 
+export class ApplyResourcePermissionRequestApplyCommandResourceListChildren extends $dara.Model {
+  /**
+   * @remarks
+   * Required when submitting child resources of a rule.
+   * 
+   * @example
+   * 101
+   */
+  resourceId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      resourceId: 'ResourceId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      resourceId: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ApplyResourcePermissionRequestApplyCommandResourceList extends $dara.Model {
   /**
    * @remarks
-   * The list of column names specified for column-level permissions. This parameter is required when the granularity is COLUMN.
+   * The selected child resources of the rule. Required only for row-level permission applications.
+   */
+  children?: ApplyResourcePermissionRequestApplyCommandResourceListChildren[];
+  /**
+   * @remarks
+   * The list of column names specified for column-level permissions. Required when the granularity is set to COLUMN.
    */
   columnList?: string[];
   /**
    * @remarks
-   * The resource ID, which is the GUID of the table metadata.
+   * The resource ID. If you apply for row-level permissions, specify the row permission object ID. For tables, this is the table metadata GUID.
    * 
    * This parameter is required.
    * 
@@ -94,6 +129,7 @@ export class ApplyResourcePermissionRequestApplyCommandResourceList extends $dar
   resourceId?: string;
   static names(): { [key: string]: string } {
     return {
+      children: 'Children',
       columnList: 'ColumnList',
       resourceId: 'ResourceId',
     };
@@ -101,12 +137,16 @@ export class ApplyResourcePermissionRequestApplyCommandResourceList extends $dar
 
   static types(): { [key: string]: any } {
     return {
+      children: { 'type': 'array', 'itemType': ApplyResourcePermissionRequestApplyCommandResourceListChildren },
       columnList: { 'type': 'array', 'itemType': 'string' },
       resourceId: 'string',
     };
   }
 
   validate() {
+    if(Array.isArray(this.children)) {
+      $dara.Model.validateArray(this.children);
+    }
     if(Array.isArray(this.columnList)) {
       $dara.Model.validateArray(this.columnList);
     }
@@ -128,9 +168,7 @@ export class ApplyResourcePermissionRequestApplyCommand extends $dara.Model {
   grantToUsers?: ApplyResourcePermissionRequestApplyCommandGrantToUsers[];
   /**
    * @remarks
-   * The permission granularity. Valid values: TABLE (table-level permissions) and COLUMN (column-level permissions).
-   * 
-   * This parameter is required.
+   * The permission granularity. Required for table resources. Valid values: TABLE for table-level permissions, and COLUMN for column-level permissions.
    * 
    * @example
    * TABLE
@@ -145,7 +183,7 @@ export class ApplyResourcePermissionRequestApplyCommand extends $dara.Model {
   operateList?: string[];
   /**
    * @remarks
-   * The reason for the application. This parameter is required and cannot be empty or contain only whitespace characters.
+   * The reason for the application. Required. It cannot be empty or contain only whitespace characters.
    * 
    * This parameter is required.
    * 
@@ -153,6 +191,14 @@ export class ApplyResourcePermissionRequestApplyCommand extends $dara.Model {
    * test
    */
   reason?: string;
+  /**
+   * @remarks
+   * The resource environment. Required for function resources. Valid values: DEV and PROD.
+   * 
+   * @example
+   * PROD
+   */
+  resourceEnv?: string;
   /**
    * @remarks
    * The list of resources for which permissions are applied.
@@ -176,6 +222,7 @@ export class ApplyResourcePermissionRequestApplyCommand extends $dara.Model {
       granularity: 'Granularity',
       operateList: 'OperateList',
       reason: 'Reason',
+      resourceEnv: 'ResourceEnv',
       resourceList: 'ResourceList',
       resourceType: 'ResourceType',
     };
@@ -187,6 +234,7 @@ export class ApplyResourcePermissionRequestApplyCommand extends $dara.Model {
       granularity: 'string',
       operateList: { 'type': 'array', 'itemType': 'string' },
       reason: 'string',
+      resourceEnv: 'string',
       resourceList: { 'type': 'array', 'itemType': ApplyResourcePermissionRequestApplyCommandResourceList },
       resourceType: 'string',
     };

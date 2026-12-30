@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateBatchTaskResponseBodyUpdateResult extends $dara.Model {
   /**
    * @remarks
-   * The ID of the node in the task directory tree.
+   * The ID of the task directory tree node.
    * 
    * @example
    * 12113111
@@ -59,7 +59,7 @@ export class UpdateBatchTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 75DD06F8-1661-5A6E-B0A6-7E23133BDC60

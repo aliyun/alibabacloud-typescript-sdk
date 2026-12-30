@@ -2,6 +2,46 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the configuration item.
+   * 
+   * @example
+   * database
+   */
+  key?: string;
+  /**
+   * @remarks
+   * The value of the configuration item.
+   * 
+   * @example
+   * analytics
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      key: 'Key',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      key: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListComputeSourcesResponseBodyPageResultComputeSourceList extends $dara.Model {
   /**
    * @remarks
@@ -24,6 +64,11 @@ export class ListComputeSourcesResponseBodyPageResultComputeSourceList extends $
    * testPrj
    */
   bindProjectName?: string;
+  /**
+   * @remarks
+   * The effective configurations of the compute source. Requires tenant-level configuration viewing permissions. Credentials such as passwords and keys are masked. Provide the target credentials when copying.
+   */
+  configList?: ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList[];
   /**
    * @remarks
    * The creator.
@@ -117,6 +162,7 @@ export class ListComputeSourcesResponseBodyPageResultComputeSourceList extends $
       bindProject: 'BindProject',
       bindProjectId: 'BindProjectId',
       bindProjectName: 'BindProjectName',
+      configList: 'ConfigList',
       creator: 'Creator',
       creatorName: 'CreatorName',
       description: 'Description',
@@ -136,6 +182,7 @@ export class ListComputeSourcesResponseBodyPageResultComputeSourceList extends $
       bindProject: 'boolean',
       bindProjectId: 'number',
       bindProjectName: 'string',
+      configList: { 'type': 'array', 'itemType': ListComputeSourcesResponseBodyPageResultComputeSourceListConfigList },
       creator: 'string',
       creatorName: 'string',
       description: 'string',
@@ -151,6 +198,9 @@ export class ListComputeSourcesResponseBodyPageResultComputeSourceList extends $
   }
 
   validate() {
+    if(Array.isArray(this.configList)) {
+      $dara.Model.validateArray(this.configList);
+    }
     super.validate();
   }
 
@@ -162,12 +212,12 @@ export class ListComputeSourcesResponseBodyPageResultComputeSourceList extends $
 export class ListComputeSourcesResponseBodyPageResult extends $dara.Model {
   /**
    * @remarks
-   * The paginated list of compute sources.
+   * The list of compute sources.
    */
   computeSourceList?: ListComputeSourcesResponseBodyPageResultComputeSourceList[];
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of records.
    * 
    * @example
    * 68

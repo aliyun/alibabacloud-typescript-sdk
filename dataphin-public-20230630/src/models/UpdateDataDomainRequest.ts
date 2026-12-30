@@ -25,6 +25,14 @@ export class UpdateDataDomainRequestUpdateCommand extends $dara.Model {
   bizUnitId?: number;
   /**
    * @remarks
+   * Specifies whether to clear the parent relationship. If you omit this parameter or set it to false, the parent relationship is not cleared. If you set it to true, the data domain is moved to the root level. In this case, you must omit ParentId. Otherwise, the request fails.
+   * 
+   * @example
+   * true
+   */
+  clearParent?: boolean;
+  /**
+   * @remarks
    * The data domain ID.
    * 
    * This parameter is required.
@@ -73,6 +81,7 @@ export class UpdateDataDomainRequestUpdateCommand extends $dara.Model {
     return {
       abbreviation: 'Abbreviation',
       bizUnitId: 'BizUnitId',
+      clearParent: 'ClearParent',
       dataDomainId: 'DataDomainId',
       description: 'Description',
       displayName: 'DisplayName',
@@ -85,6 +94,7 @@ export class UpdateDataDomainRequestUpdateCommand extends $dara.Model {
     return {
       abbreviation: 'string',
       bizUnitId: 'number',
+      clearParent: 'boolean',
       dataDomainId: 'number',
       description: 'string',
       displayName: 'string',

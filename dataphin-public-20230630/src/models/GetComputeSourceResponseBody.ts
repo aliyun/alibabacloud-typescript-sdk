@@ -2,6 +2,46 @@
 import * as $dara from '@darabonba/typescript';
 
 
+export class GetComputeSourceResponseBodyComputeSourceInfoConfigList extends $dara.Model {
+  /**
+   * @remarks
+   * The name of the configuration item.
+   * 
+   * @example
+   * database
+   */
+  key?: string;
+  /**
+   * @remarks
+   * The value of the configuration item.
+   * 
+   * @example
+   * analytics
+   */
+  value?: string;
+  static names(): { [key: string]: string } {
+    return {
+      key: 'Key',
+      value: 'Value',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      key: 'string',
+      value: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetComputeSourceResponseBodyComputeSourceInfo extends $dara.Model {
   /**
    * @remarks
@@ -27,6 +67,11 @@ export class GetComputeSourceResponseBodyComputeSourceInfo extends $dara.Model {
    * dp_mctest
    */
   bindProjectName?: string;
+  /**
+   * @remarks
+   * The effective configurations of the compute source. Viewing these configurations requires tenant-level permissions. Credentials such as passwords and keys are masked. Provide the target credentials when copying.
+   */
+  configList?: GetComputeSourceResponseBodyComputeSourceInfoConfigList[];
   /**
    * @remarks
    * The ID of the compute source creator.
@@ -120,6 +165,7 @@ export class GetComputeSourceResponseBodyComputeSourceInfo extends $dara.Model {
       bindProject: 'BindProject',
       bindProjectId: 'BindProjectId',
       bindProjectName: 'BindProjectName',
+      configList: 'ConfigList',
       creator: 'Creator',
       creatorName: 'CreatorName',
       description: 'Description',
@@ -139,6 +185,7 @@ export class GetComputeSourceResponseBodyComputeSourceInfo extends $dara.Model {
       bindProject: 'boolean',
       bindProjectId: 'number',
       bindProjectName: 'string',
+      configList: { 'type': 'array', 'itemType': GetComputeSourceResponseBodyComputeSourceInfoConfigList },
       creator: 'string',
       creatorName: 'string',
       description: 'string',
@@ -154,6 +201,9 @@ export class GetComputeSourceResponseBodyComputeSourceInfo extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.configList)) {
+      $dara.Model.validateArray(this.configList);
+    }
     super.validate();
   }
 
@@ -165,7 +215,7 @@ export class GetComputeSourceResponseBodyComputeSourceInfo extends $dara.Model {
 export class GetComputeSourceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. OK indicates that the request is successful.
+   * The error code of the request. OK indicates that the request is successful.
    * 
    * @example
    * OK

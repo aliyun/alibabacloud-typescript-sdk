@@ -5,10 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ExecuteDDLRequestContext extends $dara.Model {
   /**
    * @remarks
-   * The current operating environment. Valid values:
-   * 
-   * - DEV: development environment.
-   * - PROD: production environment.
+   * The current operation environment. Valid values: DEV: the development environment. PROD: the production environment.
    * 
    * This parameter is required.
    * 
@@ -60,14 +57,7 @@ export class ExecuteDDLRequestDDLCommandDatasourceId extends $dara.Model {
   catalog?: string;
   /**
    * @remarks
-   * The data source category. Valid values:
-   * 
-   * - DATA_SOURCE: physical data source.
-   * - PROJECT_COMPUTE_SOURCE: compute source bound to a project.
-   * - ONE_CATALOG: compute source or data source in multi-engine mode (OneCatalog).
-   * - DATA_SET: dataset.
-   * 
-   * This parameter is optional. The system automatically infers the category based on other fields if this parameter is not specified.
+   * The data source category. Valid values: DATA_SOURCE: physical data source. PROJECT_COMPUTE_SOURCE: compute source bound to a project. ONE_CATALOG: compute source or data source in multi-engine mode (OneCatalog). DATA_SET: dataset. If this parameter is left empty, the system automatically infers the value based on other fields.
    * 
    * @example
    * DATA_SOURCE
@@ -75,7 +65,7 @@ export class ExecuteDDLRequestDDLCommandDatasourceId extends $dara.Model {
   dsCategory?: string;
   /**
    * @remarks
-   * The ID of the data source, compute source, or dataset. This parameter is optional when DsCategory is set to PROJECT_COMPUTE_SOURCE.
+   * The ID of the data source, compute source, or dataset. You do not need to specify the compute source ID for a project compute source.
    * 
    * @example
    * 123
@@ -83,10 +73,7 @@ export class ExecuteDDLRequestDDLCommandDatasourceId extends $dara.Model {
   dsId?: string;
   /**
    * @remarks
-   * The environment. Valid values:
-   * 
-   * - DEV: development environment.
-   * - PROD: production environment.
+   * The environment. Valid values: DEV: development environment. PROD: production environment.
    * 
    * @example
    * DEV
@@ -94,10 +81,7 @@ export class ExecuteDDLRequestDDLCommandDatasourceId extends $dara.Model {
   env?: string;
   /**
    * @remarks
-   * The catalog type when DsCategory is set to ONE_CATALOG. Valid values:
-   * 
-   * - COMPUTE_CLUSTER: compute cluster.
-   * - DATA_SOURCE: physical data source.
+   * The catalog type when DsCategory is set to ONE_CATALOG. Valid values: COMPUTE_CLUSTER: compute cluster. DATA_SOURCE: physical data source.
    * 
    * @example
    * COMPUTE_CLUSTER
@@ -178,11 +162,29 @@ export class ExecuteDDLRequestDDLCommand extends $dara.Model {
    * true
    */
   dropTable?: boolean;
+  /**
+   * @remarks
+   * The execution engine. Valid values: spark and hive.
+   * 
+   * @example
+   * spark
+   */
+  engine?: string;
+  /**
+   * @remarks
+   * The lakehouse table format. Valid values: hudi, iceberg, and paimon.
+   * 
+   * @example
+   * iceberg
+   */
+  tableFormat?: string;
   static names(): { [key: string]: string } {
     return {
       datasourceId: 'DatasourceId',
       ddl: 'Ddl',
       dropTable: 'DropTable',
+      engine: 'Engine',
+      tableFormat: 'TableFormat',
     };
   }
 
@@ -191,6 +193,8 @@ export class ExecuteDDLRequestDDLCommand extends $dara.Model {
       datasourceId: ExecuteDDLRequestDDLCommandDatasourceId,
       ddl: 'string',
       dropTable: 'boolean',
+      engine: 'string',
+      tableFormat: 'string',
     };
   }
 

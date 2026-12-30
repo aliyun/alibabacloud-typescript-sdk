@@ -16,7 +16,7 @@ export class ListAssetTopicsResponseBodyDataTopicListOwners extends $dara.Model 
    * The username.
    * 
    * @example
-   * John
+   * Zhang San
    */
   userName?: string;
   static names(): { [key: string]: string } {
@@ -96,7 +96,7 @@ export class ListAssetTopicsResponseBodyDataTopicListVisibleUsers extends $dara.
    * The username.
    * 
    * @example
-   * Jane
+   * Li Si
    */
   userName?: string;
   static names(): { [key: string]: string } {
@@ -133,7 +133,7 @@ export class ListAssetTopicsResponseBodyDataTopicList extends $dara.Model {
   assetType?: string;
   /**
    * @remarks
-   * The last modified time.
+   * The last modification time. Format: YYYY-MM-DD HH:mm:ss.
    * 
    * @example
    * 2025-06-30 00:00:00
@@ -144,6 +144,14 @@ export class ListAssetTopicsResponseBodyDataTopicList extends $dara.Model {
    * The topic administrators.
    */
   owners?: ListAssetTopicsResponseBodyDataTopicListOwners[];
+  /**
+   * @remarks
+   * The topic status. Valid values: DRAFT, IN_PUBLISH, and PUBLISHED.
+   * 
+   * @example
+   * DRAFT
+   */
+  status?: string;
   /**
    * @remarks
    * The topic description.
@@ -170,7 +178,7 @@ export class ListAssetTopicsResponseBodyDataTopicList extends $dara.Model {
   topicName?: string;
   /**
    * @remarks
-   * The visibility scope. Valid values: PUBLIC, SPECIFIED.
+   * The visibility scope. Valid values: PUBLIC and SPECIFIED.
    * 
    * @example
    * SPECIFIED
@@ -191,6 +199,7 @@ export class ListAssetTopicsResponseBodyDataTopicList extends $dara.Model {
       assetType: 'AssetType',
       modifyTime: 'ModifyTime',
       owners: 'Owners',
+      status: 'Status',
       topicDescription: 'TopicDescription',
       topicId: 'TopicId',
       topicName: 'TopicName',
@@ -205,6 +214,7 @@ export class ListAssetTopicsResponseBodyDataTopicList extends $dara.Model {
       assetType: 'string',
       modifyTime: 'string',
       owners: { 'type': 'array', 'itemType': ListAssetTopicsResponseBodyDataTopicListOwners },
+      status: 'string',
       topicDescription: 'string',
       topicId: 'number',
       topicName: 'string',
@@ -235,12 +245,12 @@ export class ListAssetTopicsResponseBodyDataTopicList extends $dara.Model {
 export class ListAssetTopicsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The list of topics.
+   * The topic list.
    */
   topicList?: ListAssetTopicsResponseBodyDataTopicList[];
   /**
    * @remarks
-   * The total number of records that match the query conditions.
+   * The total number of records that meet the conditions.
    * 
    * @example
    * -599403204152
@@ -296,7 +306,7 @@ export class ListAssetTopicsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The details of the backend exception.
+   * The backend exception details.
    * 
    * @example
    * internal error
@@ -312,7 +322,7 @@ export class ListAssetTopicsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    */
   success?: boolean;
   static names(): { [key: string]: string } {

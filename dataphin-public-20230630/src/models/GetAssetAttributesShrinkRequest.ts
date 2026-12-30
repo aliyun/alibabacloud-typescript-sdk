@@ -15,7 +15,7 @@ export class GetAssetAttributesShrinkRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the operator user.
+   * The user ID of the operator.
    * 
    * @example
    * 30001011
@@ -23,7 +23,7 @@ export class GetAssetAttributesShrinkRequest extends $dara.Model {
   opUserId?: string;
   /**
    * @remarks
-   * The query instruction.
+   * The query command.
    * 
    * This parameter is required.
    */

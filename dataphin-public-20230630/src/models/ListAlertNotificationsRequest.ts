@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAlertNotificationsRequestListQuery extends $dara.Model {
   /**
    * @remarks
-   * The list of alert reasons.
+   * The list of alert causes.
    */
   alertReasonList?: string[];
   /**

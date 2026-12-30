@@ -45,7 +45,7 @@ export class ApplyResourcePermissionResponseBodyData extends $dara.Model {
 export class ApplyResourcePermissionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code of the request. A value of OK indicates that the request is successful.
+   * The error code. A value of OK indicates that the request is normal.
    * 
    * @example
    * OK
@@ -66,7 +66,7 @@ export class ApplyResourcePermissionResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message of the request.
+   * The error message.
    * 
    * @example
    * successful

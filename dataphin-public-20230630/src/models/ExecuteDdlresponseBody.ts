@@ -21,7 +21,7 @@ export class ExecuteDDLResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The backend exception details.
+   * The details of the backend response exception.
    * 
    * @example
    * internal error
@@ -37,7 +37,7 @@ export class ExecuteDDLResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

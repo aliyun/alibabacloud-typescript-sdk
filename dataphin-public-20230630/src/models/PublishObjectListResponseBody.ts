@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class PublishObjectListResponseBodyPublishResult extends $dara.Model {
   /**
    * @remarks
-   * The list of pending publish record IDs.
+   * The list of submit record IDs.
    */
   submitIdList?: number[];
   static names(): { [key: string]: string } {

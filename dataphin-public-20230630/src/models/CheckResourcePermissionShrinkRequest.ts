@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckResourcePermissionShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The user resource permission check command.
+   * Checks the resource permissions of a user.
    * 
    * This parameter is required.
    */
@@ -22,7 +22,7 @@ export class CheckResourcePermissionShrinkRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the operator.
+   * The operator ID.
    * 
    * @example
    * 30001011

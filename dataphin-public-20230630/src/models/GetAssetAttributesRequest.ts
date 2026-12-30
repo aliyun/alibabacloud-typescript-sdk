@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAssetAttributesRequestQueryCommand extends $dara.Model {
   /**
    * @remarks
-   * The list of property codes to return. If this parameter is not specified, all custom properties of the asset are returned.
+   * Specifies the list of attribute codes to return. If not specified, all custom attributes of the asset are returned.
    */
   attributeCodeList?: string[];
   /**
@@ -57,7 +57,7 @@ export class GetAssetAttributesRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the operator user.
+   * The user ID of the operator.
    * 
    * @example
    * 30001011
@@ -65,7 +65,7 @@ export class GetAssetAttributesRequest extends $dara.Model {
   opUserId?: string;
   /**
    * @remarks
-   * The query instruction.
+   * The query command.
    * 
    * This parameter is required.
    */

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList extends $dara.Model {
   /**
    * @remarks
-   * The condition name.
+   * The name of the condition.
    * 
    * @example
    * workday
@@ -13,7 +13,7 @@ export class SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList
   conditionName?: string;
   /**
    * @remarks
-   * The cron expression used after a condition is matched.
+   * The CRON expression used after a condition is matched.
    * 
    * @example
    * 0 0 5 * * ?
@@ -37,7 +37,7 @@ export class SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList
   followScheduleParam?: boolean;
   /**
    * @remarks
-   * The scheduling status used after a condition is matched. Valid values:
+   * The scheduling status after a condition is matched. Valid values:
    * - 1: Normal.
    * - 2: Paused.
    * - 3: Dry run.
@@ -98,7 +98,7 @@ export class SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList
 export class SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable conditional scheduling. This parameter is required when the ConditionScheduleConfig object is passed and is verified by the backend. If this parameter is set to false, conditional scheduling is disabled and the previous configuration is cleared.
+   * Specifies whether to enable conditional scheduling. This parameter is required when the ConditionScheduleConfig object is passed and is verified by the backend. If you set this parameter to false, conditional scheduling is disabled and the existing configuration is cleared.
    * 
    * @example
    * true
@@ -106,7 +106,7 @@ export class SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig extends 
   enable?: boolean;
   /**
    * @remarks
-   * The list of custom conditions. This parameter is mutually exclusive with TemplateId. An empty list clears the previous conditions.
+   * The list of custom conditions. This parameter is mutually exclusive with TemplateId. An empty list clears the existing conditions.
    */
   paramList?: SubmitBatchTaskRequestSubmitCommandConditionScheduleConfigParamList[];
   /**
@@ -148,7 +148,7 @@ export class SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig extends 
 export class SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig extends $dara.Model {
   /**
    * @remarks
-   * The end time in the HH:mm format.
+   * The end time. Format: HH:mm.
    * 
    * This parameter is required.
    * 
@@ -169,8 +169,8 @@ export class SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig extends $da
   /**
    * @remarks
    * The interval unit. Valid values:
-   * - MINUTE: Minutes.
-   * - HOUR: Hours.
+   * - MINUTE: Minute.
+   * - HOUR: Hour.
    * 
    * This parameter is required.
    * 
@@ -180,13 +180,13 @@ export class SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig extends $da
   intervalUnit?: string;
   /**
    * @remarks
-   * The scheduling period. Valid values:
-   * - YEARLY: Yearly.
-   * - MONTHLY: Monthly.
-   * - WEEKLY: Weekly.
-   * - DAILY: Daily.
-   * - HOURLY: Hourly.
-   * - MINUTELY: Minutely.
+   * The schedule period. Valid values:
+   * - YEARLY: Year.
+   * - MONTHLY: Month.
+   * - WEEKLY: Week.
+   * - DAILY: Day.
+   * - HOURLY: Hour.
+   * - MINUTELY: Minute.
    * 
    * This parameter is required.
    * 
@@ -196,7 +196,7 @@ export class SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig extends $da
   schedulePeriod?: string;
   /**
    * @remarks
-   * The start time in the HH:mm format.
+   * The start time. Format: HH:mm.
    * 
    * This parameter is required.
    * 
@@ -236,7 +236,7 @@ export class SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig extends $da
 export class SubmitBatchTaskRequestSubmitCommandExecuteRerunConfig extends $dara.Model {
   /**
    * @remarks
-   * The custom retry interval for failures.
+   * The custom retry interval upon failure.
    * 
    * @example
    * 60
@@ -244,7 +244,7 @@ export class SubmitBatchTaskRequestSubmitCommandExecuteRerunConfig extends $dara
   customRerunInterval?: string;
   /**
    * @remarks
-   * The custom number of retries for failures.
+   * The custom number of retries upon failure.
    * 
    * @example
    * 3
@@ -326,7 +326,7 @@ export class SubmitBatchTaskRequestSubmitCommandExecuteTimeOutConfig extends $da
 export class SubmitBatchTaskRequestSubmitCommandOfflineCodeTemplateParams extends $dara.Model {
   /**
    * @remarks
-   * The parameter description.
+   * The description of the parameter.
    * 
    * @example
    * Parameter description
@@ -334,12 +334,12 @@ export class SubmitBatchTaskRequestSubmitCommandOfflineCodeTemplateParams extend
   description?: string;
   /**
    * @remarks
-   * Specifies whether encryption is enabled.
+   * Specifies whether to encrypt the parameter.
    */
   encryptEnabled?: boolean;
   /**
    * @remarks
-   * The parameter key.
+   * The key of the parameter.
    * 
    * @example
    * paramKey
@@ -457,7 +457,7 @@ export class SubmitBatchTaskRequestSubmitCommandScheduleTemplate extends $dara.M
 export class SubmitBatchTaskRequestSubmitCommandSparkClientInfo extends $dara.Model {
   /**
    * @remarks
-   * The version name of the Spark client.
+   * The name of the Spark client version.
    * 
    * This parameter is required.
    * 
@@ -498,10 +498,10 @@ export class SubmitBatchTaskRequestSubmitCommandUpStreamListDependPeriod extends
   /**
    * @remarks
    * The dependency period type. Valid values:
-   * - CURRENT_PERIOD: current period
-   * - LAST_PERIOD: last period
-   * - LAST_N_PERIOD: last N days
-   * - LAST_24_HOUR: last 24 hours
+   * - CURRENT_PERIOD: Current period.
+   * - LAST_PERIOD: Last period.
+   * - LAST_N_PERIOD: Last N days.
+   * - LAST_24_HOUR: Last 24 hours.
    * 
    * This parameter is required.
    * 
@@ -541,10 +541,10 @@ export class SubmitBatchTaskRequestSubmitCommandUpStreamList extends $dara.Model
   /**
    * @remarks
    * The dependency strategy. Valid values:
-   * - ALL: all
-   * - FIRST: first
-   * - LAST: last
-   * - NEAR: nearest
+   * - ALL: All.
+   * - FIRST: First.
+   * - LAST: Last.
+   * - NEAR: Nearest.
    * 
    * @example
    * ALL
@@ -558,8 +558,8 @@ export class SubmitBatchTaskRequestSubmitCommandUpStreamList extends $dara.Model
   /**
    * @remarks
    * The upstream dependency node type. Valid values:
-   * - PHYSICAL: physical node
-   * - LOGICAL: logical table dependency
+   * - PHYSICAL: Physical node.
+   * - LOGICAL: Logical table dependency.
    * 
    * @example
    * PHYSICAL
@@ -567,7 +567,7 @@ export class SubmitBatchTaskRequestSubmitCommandUpStreamList extends $dara.Model
   nodeType?: string;
   /**
    * @remarks
-   * The period difference. A value of 0 indicates a dependency on the same period. A positive value indicates a dependency on the previous N periods.
+   * The period difference. A value of 0 indicates a dependency on the same period. A positive number indicates a dependency on the previous N periods.
    * 
    * This parameter is required.
    * 
@@ -660,7 +660,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The code template version number.
+   * The version number of the code template.
    * 
    * @example
    * 1
@@ -668,7 +668,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   codeTemplateVersion?: number;
   /**
    * @remarks
-   * The comment for the submit operation.
+   * The comment for the submission operation.
    * 
    * This parameter is required.
    * 
@@ -678,7 +678,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   comment?: string;
   /**
    * @remarks
-   * The conditional scheduling configuration. If this parameter is not specified, the current configuration is retained. If Enable is set to false, conditional scheduling is disabled and the original conditions are cleared. This parameter is supported only for periodic tasks.
+   * The conditional scheduling configuration. If this parameter is not specified, the existing configuration is retained. If Enable is set to false, conditional scheduling is disabled and the existing conditions are cleared. This parameter is supported only for periodic nodes.
    */
   conditionScheduleConfig?: SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig;
   /**
@@ -699,12 +699,20 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   cronExpression?: string;
   /**
    * @remarks
-   * The custom scheduling interval configuration.
+   * Specifies whether to use custom time points for hourly scheduling. This feature is enabled only when this parameter is explicitly set to true. Each segment represents a fixed daily time, and multiple times are separated by a vertical bar (|), such as 0 2 3 * * ?|0 6 5 * * ?. Set this parameter to false to disable the feature. Passing a multi-segment expression alone does not automatically enable this feature.
+   * 
+   * @example
+   * true
+   */
+  customCronExpression?: boolean;
+  /**
+   * @remarks
+   * The custom schedule interval configuration.
    */
   customScheduleConfig?: SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig;
   /**
    * @remarks
-   * The task execution engine. For Python tasks, valid values:
+   * The execution engine of the task. For example, for Python tasks:
    * - PYTHON2_7
    * - PYTHON3_7
    * - PYTHON3_11
@@ -725,7 +733,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   executeTimeOutConfig?: SubmitBatchTaskRequestSubmitCommandExecuteTimeOutConfig;
   /**
    * @remarks
-   * The ID of the node in the task directory tree.
+   * The node ID in the task directory tree.
    * 
    * This parameter is required.
    * 
@@ -785,7 +793,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   offlineCodeTemplateId?: string;
   /**
    * @remarks
-   * The list of offline code template parameters.
+   * The list of parameters for the offline code template.
    */
   offlineCodeTemplateParams?: SubmitBatchTaskRequestSubmitCommandOfflineCodeTemplateParams[];
   /**
@@ -795,7 +803,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   paramList?: SubmitBatchTaskRequestSubmitCommandParamList[];
   /**
    * @remarks
-   * The task scheduling priority. Valid values: 1 to 9. A larger value indicates a lower priority.
+   * The scheduling priority of the task. Valid values: 1 to 9. A larger value indicates a lower priority.
    * 
    * @example
    * 1
@@ -803,7 +811,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   priority?: number;
   /**
    * @remarks
-   * The ID of the project to which the node belongs.
+   * The ID of the project to which the task belongs.
    * 
    * This parameter is required.
    * 
@@ -813,17 +821,17 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The list of Python third-party packages on which the node depends.
+   * The Python third-party packages that the task depends on.
    */
   pythonModuleList?: string[];
   /**
    * @remarks
-   * The list of referenced resources. Each element is a resource name. If this parameter is not specified, the resource references of the original node are used. If a list is specified, the existing references are completely replaced. An empty list clears all references.
+   * The list of referenced resources. Each element is a resource name. If this parameter is not specified, the existing resource references of the node are used. If a list is passed, the existing references are completely replaced. An empty list clears all references.
    */
   resourceReferenceList?: string[];
   /**
    * @remarks
-   * Specifies whether to enable retry on timeout. If this parameter is not specified, the current configuration of the node is retained. If this parameter is explicitly set to false, the feature is disabled.
+   * Specifies whether to enable retry on timeout. If this parameter is not specified, the current configuration of the task is retained. If this parameter is explicitly set to false, the feature is disabled.
    * 
    * @example
    * false
@@ -831,13 +839,13 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   retryOnTimeoutEnable?: boolean;
   /**
    * @remarks
-   * The scheduling period. Valid values:
-   * - YEARLY: yearly
-   * - MONTHLY: monthly
-   * - WEEKLY: weekly
-   * - DAILY: daily
-   * - HOURLY: hourly
-   * - MINUTELY: minutely
+   * The schedule period. Valid values:
+   * - YEARLY: Year.
+   * - MONTHLY: Month.
+   * - WEEKLY: Week.
+   * - DAILY: Day.
+   * - HOURLY: Hour.
+   * - MINUTELY: Minute.
    * 
    * @example
    * DAILY
@@ -845,7 +853,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   schedulePeriod?: string;
   /**
    * @remarks
-   * The basic scheduling template. If this parameter is not specified, the current template is retained. An empty object unbinds the template. This parameter is supported only for periodic nodes.
+   * The basic scheduling template. If this parameter is not specified, the current configuration is retained. If an empty object is passed, the binding is removed. This parameter is supported only for periodic tasks.
    */
   scheduleTemplate?: SubmitBatchTaskRequestSubmitCommandScheduleTemplate;
   /**
@@ -855,7 +863,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   sparkClientInfo?: SubmitBatchTaskRequestSubmitCommandSparkClientInfo;
   /**
    * @remarks
-   * Specifies whether to enable dynamic resources for Spark. If this parameter is not specified, the current configuration of the node is retained. If this parameter is explicitly set to false, the feature is disabled.
+   * The switch for Spark dynamic resources. If this parameter is not specified, the current configuration of the task is retained. If this parameter is explicitly set to false, the feature is disabled.
    * 
    * @example
    * false
@@ -863,7 +871,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   sparkDynamicResourceSwitch?: boolean;
   /**
    * @remarks
-   * The effective scope of the Spark resource configuration. ONLY_PROD indicates the production environment only. PROD_AND_DEV indicates both the production and development environments. If this parameter is not specified, the current configuration of the node is retained.
+   * The effective scope of the Spark resource configuration. ONLY_PROD indicates only the production environment. PROD_AND_DEV indicates both the production and development environments. If this parameter is not specified, the current configuration of the task is retained.
    * 
    * @example
    * ONLY_PROD
@@ -871,7 +879,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
   sparkResourceEffectScope?: string;
   /**
    * @remarks
-   * The Spark SQL resource configurations. The key is the configuration item name, and the value is a string. If this parameter is not specified, the current configurations of the node are retained. An empty map clears all configurations.
+   * The Spark SQL resource configuration. The key is the configuration item name and the value is a string. If this parameter is not specified, the existing configuration of the node is retained. If an empty map is passed, the configuration is cleared.
    */
   sparkSqlResourceConfigMap?: { [key: string]: string };
   /**
@@ -887,6 +895,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
       conditionScheduleConfig: 'ConditionScheduleConfig',
       cpuResource: 'CpuResource',
       cronExpression: 'CronExpression',
+      customCronExpression: 'CustomCronExpression',
       customScheduleConfig: 'CustomScheduleConfig',
       engine: 'Engine',
       executeRerunConfig: 'ExecuteRerunConfig',
@@ -923,6 +932,7 @@ export class SubmitBatchTaskRequestSubmitCommand extends $dara.Model {
       conditionScheduleConfig: SubmitBatchTaskRequestSubmitCommandConditionScheduleConfig,
       cpuResource: 'string',
       cronExpression: 'string',
+      customCronExpression: 'boolean',
       customScheduleConfig: SubmitBatchTaskRequestSubmitCommandCustomScheduleConfig,
       engine: 'string',
       executeRerunConfig: SubmitBatchTaskRequestSubmitCommandExecuteRerunConfig,

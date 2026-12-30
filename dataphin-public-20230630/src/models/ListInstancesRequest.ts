@@ -6,7 +6,6 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   /**
    * @remarks
    * The business type. Valid values:
-   * 
    * - SCRIPT: Script instance.
    * - LOGICAL_TABLE: Logical table.
    * 
@@ -16,7 +15,7 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   bizType?: string;
   /**
    * @remarks
-   * The business unit ID. Required when querying aggregate logical tables.
+   * The business unit ID. This parameter is required when you query aggregate logical tables.
    * 
    * @example
    * 6232322111
@@ -24,7 +23,7 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   bizUnitId?: number;
   /**
    * @remarks
-   * The workflow ID.
+   * The task flow ID.
    * 
    * @example
    * 1021
@@ -32,7 +31,7 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   flowId?: string;
   /**
    * @remarks
-   * The end business date and time. The time format must match the partition format specified by the business unit.
+   * The end business date and time. The time format must comply with the partition format specified by the business unit.
    * 
    * @example
    * 2024-05-31
@@ -40,7 +39,7 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   maxBizDate?: string;
   /**
    * @remarks
-   * The maximum instance run time.
+   * The maximum instance run time, in the YYYY-MM-DD format.
    * 
    * @example
    * 2024-05-31
@@ -48,7 +47,7 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   maxRunDate?: string;
   /**
    * @remarks
-   * The start business date and time. The time format must match the partition format specified by the business unit.
+   * The start business date and time. The time format must comply with the partition format specified by the business unit.
    * 
    * @example
    * 2024-05-30
@@ -56,7 +55,7 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   minBizDate?: string;
   /**
    * @remarks
-   * The minimum instance run time.
+   * The minimum instance run time, in the YYYY-MM-DD format.
    * 
    * @example
    * 2024-05-30
@@ -87,7 +86,7 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of records per page.
    * 
    * This parameter is required.
    * 
@@ -97,7 +96,7 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The priority. Valid values:
+   * The priorities. Valid values:
    * - HIGHEST
    * - HIGH
    * - MIDDLE
@@ -118,11 +117,11 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   /**
    * @remarks
    * The run status. Valid values:
-   * - INIT: Init.
-   * - WAIT_SUBMISSION: Waiting for submission.
-   * - WAIT_SCHEDULE: Waiting for schedule time.
+   * - INIT: Initialization.
+   * - WAIT_SUBMISSION: Waiting for commit.
+   * - WAIT_SCHEDULE: Waiting for the scheduling time.
    * - DISPATCH_BLOCKED: Throttled.
-   * - WAIT_RESOURCE: Waiting for schedule resource.
+   * - WAIT_RESOURCE: Waiting for scheduling resources.
    * - RUNNING: Running.
    * - SUCCESS: Succeeded.
    * - FAILED: Failed.
@@ -135,7 +134,7 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   schedulePaused?: boolean;
   /**
    * @remarks
-   * The scheduling period. Valid values:
+   * The scheduling periods. Valid values:
    * - YEARLY
    * - MONTHLY
    * - WEEKLY
@@ -158,15 +157,15 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   scheduleType?: string;
   /**
    * @remarks
-   * Fuzzy match by node name or exact match by node ID.
+   * The search text for fuzzy matching by node name or exact matching by node ID.
    * 
    * @example
-   * xx
+   * example-node
    */
   searchText?: string;
   /**
    * @remarks
-   * The sub-business type. Valid values:
+   * The sub-business types. Valid values:
    * - MAX_COMPUTE_SQL
    * - HIVE_SQL
    * - SHELL
@@ -177,7 +176,7 @@ export class ListInstancesRequestListQuery extends $dara.Model {
   subBizTypeList?: string[];
   /**
    * @remarks
-   * The node tag filter list. Each element is a numeric string of a node tag ID (such as "123"). Filters the instance list by node tags. If not specified or empty, no filtering is applied and all instances are returned. Multiple tags use OR logic. Invalid elements (non-numeric or overflow) are ignored.
+   * The task tag filter list. Elements are numeric strings of task tag IDs, such as "123". Filters the instance list by task tags. If this parameter is not specified or is empty, no filtering is applied and all instances are returned. If multiple tags are specified, instances matching any of the tags are returned (OR logic). Invalid elements, such as non-numeric values or values that exceed the maximum length, are ignored.
    */
   tagList?: string[];
   static names(): { [key: string]: string } {
@@ -262,7 +261,7 @@ export class ListInstancesRequest extends $dara.Model {
    * @remarks
    * The environment identifier. Valid values:
    * - DEV: Development environment. 
-   * - PROD (default): Production environment.
+   * - PROD: Production environment. This is the default value.
    * 
    * @example
    * PROD
@@ -285,7 +284,7 @@ export class ListInstancesRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The operator user ID.
+   * The operator ID.
    * 
    * @example
    * 30001011

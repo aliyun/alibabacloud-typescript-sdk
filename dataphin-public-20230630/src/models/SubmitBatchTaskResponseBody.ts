@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SubmitBatchTaskResponseBodySubmitResult extends $dara.Model {
   /**
    * @remarks
-   * The ID of the task scheduling node.
+   * The ID of the scheduling node.
    * 
    * @example
    * n_12113111
@@ -45,7 +45,7 @@ export class SubmitBatchTaskResponseBodySubmitResult extends $dara.Model {
 export class SubmitBatchTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code. OK indicates that the request is successful.
+   * The error code returned. A value of OK indicates that the request is normal.
    * 
    * @example
    * OK
@@ -61,7 +61,7 @@ export class SubmitBatchTaskResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message.
+   * The error message returned.
    * 
    * @example
    * successful
@@ -69,7 +69,7 @@ export class SubmitBatchTaskResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 75DD06F8-1661-5A6E-B0A6-7E23133BDC60

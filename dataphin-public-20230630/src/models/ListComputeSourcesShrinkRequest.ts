@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListComputeSourcesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The query conditions.
+   * The search criteria.
    * 
    * This parameter is required.
    */

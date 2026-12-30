@@ -5,7 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class PublishObjectListRequestPublishCommand extends $dara.Model {
   /**
    * @remarks
-   * The publish information. The maximum length of the string is 1,024 characters.
+   * The publish remark.
+   * 
+   * @example
+   * Publish
+   */
+  applyReason?: string;
+  /**
+   * @remarks
+   * The publish comment. The maximum string length is 1,024 characters.
    * 
    * This parameter is required.
    * 
@@ -33,13 +41,14 @@ export class PublishObjectListRequestPublishCommand extends $dara.Model {
   projectId?: number;
   /**
    * @remarks
-   * The list of pending publish record IDs to be published. The maximum number of submit IDs is 50.
+   * The list of IDs for the pending submit records to be published. A maximum of 50 submit IDs are supported.
    * 
    * This parameter is required.
    */
   submitIdList?: number[];
   static names(): { [key: string]: string } {
     return {
+      applyReason: 'ApplyReason',
       comment: 'Comment',
       openPublishApprove: 'OpenPublishApprove',
       projectId: 'ProjectId',
@@ -49,6 +58,7 @@ export class PublishObjectListRequestPublishCommand extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      applyReason: 'string',
       comment: 'string',
       openPublishApprove: 'boolean',
       projectId: 'number',
@@ -81,7 +91,7 @@ export class PublishObjectListRequest extends $dara.Model {
   opTenantId?: number;
   /**
    * @remarks
-   * The ID of the operator.
+   * The operator user ID.
    * 
    * @example
    * 30001011
