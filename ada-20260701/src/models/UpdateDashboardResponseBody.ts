@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateDashboardResponseBodyDashboard extends $dara.Model {
   /**
    * @remarks
-   * The dashboard ID.
+   * The ID of the dashboard.
    * 
    * @example
    * dash_0123456789abcdef0123456789abcdef
@@ -77,6 +77,14 @@ export class UpdateDashboardResponseBodyDashboard extends $dara.Model {
   revision?: string;
   /**
    * @remarks
+   * The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit enforced by the server). Not returned if no thumbnail has been generated. In common metadata and list queries: `READ` only reads the published version; `OWNER` and `EDIT` prioritize reading the latest version and fall back to the published version if the image is missing. In `GetDashboard(IncludeContent=true)` with a specified `DashboardVersion`, only the target snapshot is signed (no fallback if the image is missing, and `READ` can only read the published version). In `UpdateDashboard`, the response for binding a thumbnail directly signs the thumbnail bound in this request.
+   * 
+   * @example
+   * https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp
+   */
+  thumbnailUrl?: string;
+  /**
+   * @remarks
    * The display title.
    * 
    * @example
@@ -94,6 +102,7 @@ export class UpdateDashboardResponseBodyDashboard extends $dara.Model {
       permission: 'Permission',
       publishedVersion: 'PublishedVersion',
       revision: 'Revision',
+      thumbnailUrl: 'ThumbnailUrl',
       title: 'Title',
     };
   }
@@ -109,6 +118,7 @@ export class UpdateDashboardResponseBodyDashboard extends $dara.Model {
       permission: 'string',
       publishedVersion: 'string',
       revision: 'string',
+      thumbnailUrl: 'string',
       title: 'string',
     };
   }

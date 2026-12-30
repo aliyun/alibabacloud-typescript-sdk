@@ -13,10 +13,10 @@ export class GetDashboardResponseBodyDashboard extends $dara.Model {
   dashboardId?: string;
   /**
    * @remarks
-   * The description of the dashboard. It can be up to 2,000 characters in length. If not specified, an empty string is returned.
+   * The description of the dashboard. It can be up to 2,000 characters in length. If not set, an empty string is returned.
    * 
    * @example
-   * Displays the daily revenue and order trends for core channels
+   * Displays daily revenue and order trends for core channels
    */
   description?: string;
   /**
@@ -37,7 +37,7 @@ export class GetDashboardResponseBodyDashboard extends $dara.Model {
   gmtModified?: number;
   /**
    * @remarks
-   * The latest saved version number of the dashboard. The version number monotonically increases starting from 1.
+   * The latest saved version number of the dashboard, which monotonically increases starting from 1.
    * 
    * @example
    * 2
@@ -53,7 +53,7 @@ export class GetDashboardResponseBodyDashboard extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override rights of the primary account administrator), EDIT (editable), and READ (read-only).
+   * The permission level of the current caller for the dashboard. Valid values: OWNER (owner, including the override permission of the primary account administrator), EDIT (editable), and READ (read-only).
    * 
    * @example
    * OWNER
@@ -69,7 +69,7 @@ export class GetDashboardResponseBodyDashboard extends $dara.Model {
   publishedVersion?: string;
   /**
    * @remarks
-   * The concurrency control version number of the dashboard, which is an opaque string. You must pass this value as is to the ExpectedRevision parameter in subsequent write operations.
+   * The concurrency control revision of the dashboard, which is an opaque string. You must pass this value as is to ExpectedRevision when performing subsequent write operations.
    * 
    * @example
    * dash_0123456789abcdef0123456789abcdef.2
@@ -77,7 +77,15 @@ export class GetDashboardResponseBodyDashboard extends $dara.Model {
   revision?: string;
   /**
    * @remarks
-   * The display title of the dashboard. It must be 1 to 128 characters in length.
+   * The temporary signed access URL for the dashboard thumbnail (WebP image, recommended size 1200×630, no pixel size limit on the server). This field is not returned if the thumbnail has not been generated. In standard metadata and list queries, the `READ` role only reads the published version, while the `OWNER` or `EDIT` role prioritizes the latest version and falls back to the published version if the image is missing. When `DashboardVersion` is specified in `GetDashboard(IncludeContent=true)`, only the target snapshot is signed (no fallback if the image is missing, and the `READ` role can only read the published version). When a thumbnail is bound in the `UpdateDashboard` response, the bound thumbnail is directly signed.
+   * 
+   * @example
+   * https://example-bucket.oss-cn-hangzhou.aliyuncs.com/snapshot-thumbnail/demo.webp
+   */
+  thumbnailUrl?: string;
+  /**
+   * @remarks
+   * The display title of the dashboard, which is 1 to 128 characters in length.
    * 
    * @example
    * Revenue Overview Dashboard
@@ -94,6 +102,7 @@ export class GetDashboardResponseBodyDashboard extends $dara.Model {
       permission: 'Permission',
       publishedVersion: 'PublishedVersion',
       revision: 'Revision',
+      thumbnailUrl: 'ThumbnailUrl',
       title: 'Title',
     };
   }
@@ -109,6 +118,7 @@ export class GetDashboardResponseBodyDashboard extends $dara.Model {
       permission: 'string',
       publishedVersion: 'string',
       revision: 'string',
+      thumbnailUrl: 'string',
       title: 'string',
     };
   }
@@ -149,7 +159,7 @@ export class GetDashboardResponseBodyQueries extends $dara.Model {
   dialect?: string;
   /**
    * @remarks
-   * The JSON string of the execution configuration.
+   * The JSON string for the execution configuration.
    * 
    * @example
    * {"params":[],"variables":[{"name":"region","type":"STRING"}],"filterBindings":[{"filterId":"region","paramName":"region"}],"outputContract":{"mode":"STRICT","columns":[{"name":"revenue","physicalType":"DECIMAL","nullable":false,"role":"MEASURE"}]}}
@@ -245,7 +255,7 @@ export class GetDashboardResponseBodyQueries extends $dara.Model {
 export class GetDashboardResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The source of the change.
+   * The change source.
    * 
    * @example
    * MANUAL
@@ -261,7 +271,7 @@ export class GetDashboardResponseBody extends $dara.Model {
   commitMessage?: string;
   /**
    * @remarks
-   * The secure runtime payload compiled by the server, which is returned when IncludeContent=true. The payload includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.
+   * The secure runtime payload compiled by the server, which is returned when IncludeContent=true. It includes the htmlSource object, validated insight snippets, and contentHash. For the specific structure, refer to the supplementary description of response parameters.
    * 
    * @example
    * {"protocolVersion":1,"contentHash":"0123456789abcdef","htmlSource":{"html":"<!doctype html><html><head><title>Dashboard</title><script src=\"https://cdn.tailwindcss.com\"></script></head><body><main data-ada-node-id=\"root\"><h1>Revenue Overview Dashboard</h1></main></body></html>","queries":{"q_revenue_daily":{"queryId":"q_revenue_daily","allowedFields":["dt","revenue"]}}}}
@@ -269,10 +279,10 @@ export class GetDashboardResponseBody extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The dashboard metadata object, which includes the current permissions and the concurrency control version number Revision.
+   * The dashboard metadata object, including the current permission and the concurrency control revision Revision.
    * 
    * @example
-   * {"DashboardId":"dash_0123456789abcdef0123456789abcdef","Name":"revenue-dashboard","Title":"Revenue Overview Dashboard","Description":"Displays the daily revenue and order trends for core channels.","LatestVersion":"2","PublishedVersion":"1","Permission":"OWNER","Revision":"dash_0123456789abcdef0123456789abcdef.2","GmtCreate":1795140000000,"GmtModified":1795140300000}
+   * {"DashboardId":"dash_0123456789abcdef0123456789abcdef","Name":"revenue-dashboard","Title":"Revenue Overview Dashboard","Description":"Displays daily revenue and order trends for core channels.","LatestVersion":"2","PublishedVersion":"1","Permission":"OWNER","Revision":"dash_0123456789abcdef0123456789abcdef.2","GmtCreate":1795140000000,"GmtModified":1795140300000}
    */
   dashboard?: GetDashboardResponseBodyDashboard;
   /**
@@ -285,7 +295,7 @@ export class GetDashboardResponseBody extends $dara.Model {
   dataUpdateTime?: number;
   /**
    * @remarks
-   * The JSON string of the confirmed filter values.
+   * The JSON string for the confirmed filter values.
    * 
    * @example
    * {}
@@ -293,7 +303,7 @@ export class GetDashboardResponseBody extends $dara.Model {
   filterValues?: string;
   /**
    * @remarks
-   * The JSON string of the global filter definition.
+   * The JSON string for the global filter definition.
    * 
    * @example
    * {}
@@ -317,7 +327,7 @@ export class GetDashboardResponseBody extends $dara.Model {
   hasUnpublishedChanges?: boolean;
   /**
    * @remarks
-   * The JSON string of the insight slot configuration.
+   * The JSON string for the insight slot configuration.
    * 
    * @example
    * []
@@ -325,7 +335,7 @@ export class GetDashboardResponseBody extends $dara.Model {
   insightSlots?: string;
   /**
    * @remarks
-   * The current permissions.
+   * The current permission.
    * 
    * @example
    * OWNER
@@ -381,7 +391,7 @@ export class GetDashboardResponseBody extends $dara.Model {
   restoredFromVersion?: string;
   /**
    * @remarks
-   * The JSON string of the author source code.
+   * The JSON string for the author source code.
    * 
    * @example
    * {"schemaVersion":2,"changeOrigin":"MANUAL","html":"<!doctype html><html><head><title>Dashboard</title><script src=\"https://cdn.tailwindcss.com\"></script></head><body><main data-ada-node-id=\"root\"><h1>Revenue Overview Dashboard</h1></main></body></html>","descriptor":{"metadata":{"timeZone":"Asia/Shanghai","viewMode":"snapshot"},"theme":{"themeId":"operating-ledger","themeVersion":1,"colorMode":"LIGHT"},"filters":[],"queries":[],"analysis":{"modules":[]},"insightSlots":[]}}

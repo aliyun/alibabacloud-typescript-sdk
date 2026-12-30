@@ -1,6 +1,6 @@
 {
   "name": "@alicloud/ada20260701",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "description": "",
   "main": "dist/client.js",
   "scripts": {
