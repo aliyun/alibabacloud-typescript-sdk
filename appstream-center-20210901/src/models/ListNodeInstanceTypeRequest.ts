@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNodeInstanceTypeRequest extends $dara.Model {
   /**
    * @remarks
-   * The region ID of the resource. For more information about supported regions, see [Limits](https://help.aliyun.com/document_detail/426036.html).
+   * The ID of the region to which the resource belongs. For more information about supported regions, see [Limits](https://help.aliyun.com/document_detail/426036.html).
    * 
    * @example
    * cn-hangzhou
@@ -13,7 +13,7 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
   bizRegionId?: string;
   /**
    * @remarks
-   * This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
+   * The business type. This parameter is associated only when ProductType is set to WuyingModelServer and ModelId is specified. Default value: 1.
    * 
    * @example
    * 1
@@ -21,7 +21,7 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
   bizType?: number;
   /**
    * @remarks
-   * The billing method. When pay-as-you-go purchases are disabled for WUYING Model Server, purchase queries are filtered by PrePaid by default. If you specify PostPaid, an empty list is returned.
+   * The billing method.
    * 
    * @example
    * PostPaid
@@ -45,7 +45,7 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
   gpu?: number;
   /**
    * @remarks
-   * The GPU memory size. This value is applicable to GPU-accelerated cloud computers. Unit: MB.
+   * The GPU memory size. This value is meaningful for GPU-accelerated cloud desktops. Unit: MB.
    * 
    * @example
    * 2048
@@ -53,7 +53,7 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
   gpuMemory?: number;
   /**
    * @remarks
-   * The GPU model for exact match. This parameter takes effect only when you configure WUYING Model Server by model.
+   * The GPU model. Exact match is performed based on a single model. This parameter takes effect only when you configure a WUYING Model Server by model.
    * 
    * @example
    * RTX 5880
@@ -85,7 +85,7 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
   memory?: number;
   /**
    * @remarks
-   * The model ID. Specify this parameter when you configure WUYING Model Server by model.
+   * The model ID. This parameter is required when you configure a WUYING Model Server by model.
    * 
    * @example
    * demo-model
@@ -133,7 +133,7 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
   osType?: string;
   /**
    * @remarks
-   * The page number of the returned results.
+   * The page number of the query result to return.
    * 
    * This parameter is required.
    * 
@@ -143,7 +143,7 @@ export class ListNodeInstanceTypeRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 100.
+   * The number of entries to return on each page. Valid values: 1 to 100.
    * 
    * This parameter is required.
    * 

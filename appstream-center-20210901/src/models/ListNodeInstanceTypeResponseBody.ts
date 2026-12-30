@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo extends $dara.Model {
   /**
    * @remarks
-   * The default inference engine for the model under the current specification. This parameter is empty if not configured.
+   * The default inference engine of the model under the current specification. This parameter is empty when not configured.
    * 
    * @example
    * vLLM
@@ -13,7 +13,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   defaultInferenceEngine?: string;
   /**
    * @remarks
-   * The model description returned in the requested language. If the corresponding text is missing, it falls back to zh-CN.
+   * The model description returned in the requested language. This parameter falls back to zh-CN when the corresponding text is missing.
    * 
    * @example
    * Supports text generation
@@ -21,7 +21,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   description?: string;
   /**
    * @remarks
-   * The model display properties for the current specification, such as the output resolution and the reference time consumed for video generation.
+   * The model display properties for the current specification, such as the output resolution and the reference duration for video generation.
    * 
    * @example
    * {"outputResolution":"768P","evaluationTimes":"65–70"}
@@ -29,7 +29,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   displayProperties?: { [key: string]: any };
   /**
    * @remarks
-   * The reference first token latency, in seconds. This parameter is empty if not evaluated.
+   * The reference first token latency, in seconds. This parameter is empty when not evaluated.
    * 
    * @example
    * 0.5
@@ -37,7 +37,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   firstTokenLatencySeconds?: number;
   /**
    * @remarks
-   * The ID of the central image used by the model for the current specification.
+   * The ID of the central image used by the model under the current specification.
    * 
    * @example
    * m-example-image
@@ -53,7 +53,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   inputModalities?: string[];
   /**
    * @remarks
-   * The reference input processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
+   * The reference input processing speed of the entire machine, in tokens/s. This parameter is empty when not configured.
    * 
    * @example
    * 500
@@ -61,7 +61,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   machineInputTokensPerSecond?: number;
   /**
    * @remarks
-   * The reference output processing speed of the entire machine, in tokens/s. This parameter is empty if not configured.
+   * The reference output processing speed of the entire machine, in tokens/s. This parameter is empty when not configured.
    * 
    * @example
    * 70
@@ -69,7 +69,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   machineOutputTokensPerSecond?: number;
   /**
    * @remarks
-   * The default maximum context, in tokens.
+   * The default maximum context length, in tokens.
    * 
    * @example
    * 32768
@@ -77,7 +77,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   maxModelLen?: number;
   /**
    * @remarks
-   * The upper limit of the configurable maximum contextual length, in tokens. The boundary value is included.
+   * The upper limit of the configurable maximum contextual length, in tokens, including the border.
    * 
    * @example
    * 65536
@@ -85,7 +85,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   maxModelLenMax?: number;
   /**
    * @remarks
-   * The lower limit of the configurable maximum contextual length, in tokens. The boundary value is included.
+   * The lower limit of the configurable maximum contextual length, in tokens, including the border.
    * 
    * @example
    * 1024
@@ -93,7 +93,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   maxModelLenMin?: number;
   /**
    * @remarks
-   * The upper limit of the configurable maximum concurrency. The boundary value is included.
+   * The upper limit of the configurable maximum concurrency, inclusive.
    * 
    * @example
    * 16
@@ -101,7 +101,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   maxNumSeqsMax?: number;
   /**
    * @remarks
-   * The lower limit of the configurable maximum concurrency. The boundary value is included.
+   * The lower limit of the configurable maximum concurrency, inclusive.
    * 
    * @example
    * 1
@@ -133,7 +133,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerM
   outputModalities?: string[];
   /**
    * @remarks
-   * Specifies whether the current specification is recommended for the model. The default value is false if not configured.
+   * Specifies whether the model is recommended to use the current specification. The default value is false when not configured.
    * 
    * @example
    * true
@@ -248,12 +248,20 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
   cpu?: string;
   /**
    * @remarks
-   * The GPU memory capacity of a single physical card, in MB. This parameter is empty if not configured.
+   * The GPU memory capacity of a single full card, in MB. This parameter is empty when not configured.
    * 
    * @example
    * 49152
    */
   ecsGpuMemory?: number;
+  /**
+   * @remarks
+   * The fixed system cloud disk size of the instance type, in GiB. This parameter is not returned if the size is not limited.
+   * 
+   * @example
+   * 200
+   */
+  fixedSystemDiskSize?: number;
   /**
    * @remarks
    * The number of GPUs.
@@ -272,7 +280,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
   gpuMemory?: number;
   /**
    * @remarks
-   * The GPU model for specifications with optional models.
+   * The GPU model for the optional model specification.
    * 
    * @example
    * RTX 5880
@@ -280,24 +288,24 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
   gpuSpec?: string;
   /**
    * @remarks
-   * The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource simultaneously. If too many sessions are connected simultaneously, the application experience may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
+   * The maximum number of concurrent sessions, which is the number of sessions that can be connected to a single resource at the same time. If too many sessions are connected at the same time, the user experience of the application may degrade. The valid values vary based on the resource specification. The valid values for each resource specification are as follows:
    * 
-   * - appstreaming.general.2c4g: 1.
-   * - appstreaming.general.4c8g: 1 to 2.
-   * - appstreaming.general.8c16g: 1 to 4.
-   * - appstreaming.vgpu.8c16g.4g: 1 to 4.
-   * - appstreaming.vgpu.8c31g.16g: 1 to 4.
-   * - appstreaming.vgpu.14c93g.12g: 1 to 7.
-   * - appstreaming.vgpu.4c10g.2gt4: 1 to 2.
-   * - appstreaming.vgpu.4c16g.2ga10: 1 to 2.
-   * - appstreaming.vgpu.8c16g.4g: 1 to 4.
-   * - appstreaming.vgpu.8c31g.16g: 1 to 4.
-   * - appstreaming.vgpu.8c16g.4gt4: 1 to 4.
-   * - appstreaming.vgpu.8c32g.4ga10: 1 to 4.
-   * - appstreaming.vgpu.12c46g.11g28: 1 to 6.
-   * - appstreaming.vgpu.14c93g.12g: 1 to 7.
-   * - appstreaming.vgpu.16c32g.8g: 1 to 8.
-   * - appstreaming.vgpu.16c62g.8ga10: 1 to 8.
+   * - appstreaming.general.2c4g: 1
+   * - appstreaming.general.4c8g: 1 to 2
+   * - appstreaming.general.8c16g: 1 to 4
+   * - appstreaming.vgpu.8c16g.4g: 1 to 4
+   * - appstreaming.vgpu.8c31g.16g: 1 to 4
+   * - appstreaming.vgpu.14c93g.12g: 1 to 7
+   * - appstreaming.vgpu.4c10g.2gt4: 1 to 2
+   * - appstreaming.vgpu.4c16g.2ga10: 1 to 2
+   * - appstreaming.vgpu.8c16g.4g: 1 to 4
+   * - appstreaming.vgpu.8c31g.16g: 1 to 4
+   * - appstreaming.vgpu.8c16g.4gt4: 1 to 4
+   * - appstreaming.vgpu.8c32g.4ga10: 1 to 4
+   * - appstreaming.vgpu.12c46g.11g28: 1 to 6
+   * - appstreaming.vgpu.14c93g.12g: 1 to 7
+   * - appstreaming.vgpu.16c32g.8g: 1 to 8
+   * - appstreaming.vgpu.16c62g.8ga10: 1 to 8
    * 
    * @example
    * 4
@@ -332,7 +340,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
    * The name of the resource specification.
    * 
    * @example
-   * WUYING-General-purpose_4vCPU8GB
+   * Wuying-General-purpose_4vCPU8GB
    */
   nodeTypeName?: string;
   /**
@@ -345,13 +353,14 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
   requestId?: string;
   /**
    * @remarks
-   * The deployment parameters of the selected model for the current specification. This parameter is returned when a model is selected.
+   * The deployment parameters of the selected model under the current specification. This parameter is returned when a model is selected.
    */
   wuyingServerModelMetaInfo?: ListNodeInstanceTypeResponseBodyNodeInstanceTypeModelsWuyingServerModelMetaInfo;
   static names(): { [key: string]: string } {
     return {
       cpu: 'Cpu',
       ecsGpuMemory: 'EcsGpuMemory',
+      fixedSystemDiskSize: 'FixedSystemDiskSize',
       gpu: 'Gpu',
       gpuMemory: 'GpuMemory',
       gpuSpec: 'GpuSpec',
@@ -369,6 +378,7 @@ export class ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels extends $dar
     return {
       cpu: 'string',
       ecsGpuMemory: 'number',
+      fixedSystemDiskSize: 'number',
       gpu: 'string',
       gpuMemory: 'number',
       gpuSpec: 'string',
@@ -402,7 +412,7 @@ export class ListNodeInstanceTypeResponseBody extends $dara.Model {
   nodeInstanceTypeModels?: ListNodeInstanceTypeResponseBodyNodeInstanceTypeModels[];
   /**
    * @remarks
-   * The current page number of the query results.
+   * The page number of the current query results.
    * 
    * @example
    * 1
