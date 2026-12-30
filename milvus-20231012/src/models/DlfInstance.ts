@@ -4,41 +4,26 @@ import * as $dara from '@darabonba/typescript';
 
 export class DlfInstance extends $dara.Model {
   /**
-   * @remarks
-   * The DLF instance ID.
-   * 
    * @example
    * dlf-cn-xxx
    */
   instanceId?: string;
   /**
-   * @remarks
-   * The DLF instance name.
-   * 
    * @example
    * my-dlf-instance
    */
   instanceName?: string;
   /**
-   * @remarks
-   * The instance type.
-   * 
    * @example
    * DLF_2_0
    */
   instanceType?: string;
   /**
-   * @remarks
-   * The region ID.
-   * 
    * @example
    * cn-hangzhou
    */
   regionId?: string;
   /**
-   * @remarks
-   * The instance status.
-   * 
    * @example
    * RUNNING
    */

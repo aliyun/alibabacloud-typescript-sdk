@@ -45,7 +45,7 @@ export class CreateInstanceResponseBodyData extends $dara.Model {
 export class CreateInstanceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * The unique request ID.
    * 
    * @example
    * ABCD-1234-5678-EFGH

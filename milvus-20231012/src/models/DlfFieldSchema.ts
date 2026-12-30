@@ -4,81 +4,51 @@ import * as $dara from '@darabonba/typescript';
 
 export class DlfFieldSchema extends $dara.Model {
   /**
-   * @remarks
-   * The field comment.
-   * 
    * @example
    * Primary key field
    */
   comment?: string;
   /**
-   * @remarks
-   * The vector dimensions.
-   * 
    * @example
    * 128
    */
   dimension?: number;
   /**
-   * @remarks
-   * The DLF field type.
-   * 
    * @example
    * BIGINT
    */
   dlfFieldType?: string;
   /**
-   * @remarks
-   * The field name.
-   * 
    * @example
    * id
    */
   fieldName?: string;
   /**
-   * @remarks
-   * Indicates whether the field is a primary key.
-   * 
    * @example
    * true
    */
   isPrimaryKey?: boolean;
   /**
-   * @remarks
-   * Indicates whether mapping is supported.
-   * 
    * @example
    * true
    */
   isSupported?: boolean;
   /**
-   * @remarks
-   * Indicates whether the field is a vector field.
-   * 
    * @example
    * false
    */
   isVectorField?: boolean;
   /**
-   * @remarks
-   * The Milvus field type.
-   * 
    * @example
    * Int64
    */
   milvusFieldType?: string;
   /**
-   * @remarks
-   * Indicates whether the field can be null.
-   * 
    * @example
    * true
    */
   nullable?: boolean;
   /**
-   * @remarks
-   * The reason mapping is not supported.
-   * 
    * @example
    * Unsupported type
    */

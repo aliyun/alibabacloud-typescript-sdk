@@ -7,6 +7,7 @@ export { InstanceDetailTags } from './InstanceDetail';
 export { InstanceDetailVSwitchIds } from './InstanceDetail';
 export { MigrationSourceAuthInfo } from './MigrationSource';
 export { MigrationSourceEndpoint } from './MigrationSource';
+export { PriceInfoMaxPriceModules } from './PriceInfo';
 export { PriceInfoPriceModules } from './PriceInfo';
 export { PriceInfoRules } from './PriceInfo';
 export { ScalingRuleAdjustInfos } from './ScalingRule';

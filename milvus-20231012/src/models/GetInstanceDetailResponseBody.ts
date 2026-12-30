@@ -117,7 +117,7 @@ export class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList 
   zoneId?: string;
   /**
    * @remarks
-   * Specifies whether the data cloud disk is enabled.
+   * Specifies whether the data disk is enabled.
    * 
    * @example
    * true
@@ -125,7 +125,7 @@ export class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList 
   dataDiskEnabled?: boolean;
   /**
    * @remarks
-   * The capacity of the data cloud disk, in GiB.
+   * The capacity of the data disk, in GiB.
    * 
    * @example
    * 100
@@ -133,7 +133,7 @@ export class GetInstanceDetailResponseBodyDataClusterInfoMilvusResourceInfoList 
   dataDiskSize?: number;
   /**
    * @remarks
-   * The storage class of the data cloud disk.
+   * The storage class of the data disk.
    * 
    * @example
    * alicloud-disk-essd-pl1

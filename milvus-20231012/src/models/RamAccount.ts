@@ -4,33 +4,21 @@ import * as $dara from '@darabonba/typescript';
 
 export class RamAccount extends $dara.Model {
   /**
-   * @remarks
-   * Indicates whether the RAM user can be bound.
-   * 
    * @example
    * true
    */
   bindable?: boolean;
   /**
-   * @remarks
-   * The display name.
-   * 
    * @example
    * Test User
    */
   displayName?: string;
   /**
-   * @remarks
-   * The Alibaba Cloud UID.
-   * 
    * @example
    * 1234567890123456
    */
   uid?: string;
   /**
-   * @remarks
-   * The RAM username.
-   * 
    * @example
    * test-user
    */

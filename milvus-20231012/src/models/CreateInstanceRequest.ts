@@ -55,7 +55,7 @@ export class CreateInstanceRequestBackupRestoreInfo extends $dara.Model {
 export class CreateInstanceRequestComponentsDataDisk extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to enable the QueryNode data cloud disk.
+   * Specifies whether to enable the QueryNode data disk.
    * 
    * @example
    * true
@@ -71,7 +71,7 @@ export class CreateInstanceRequestComponentsDataDisk extends $dara.Model {
   performanceLevel?: string;
   /**
    * @remarks
-   * The size of the data cloud disk. Unit: GiB.
+   * The size of the data disk. Unit: GiB.
    * 
    * @example
    * 100
@@ -79,7 +79,7 @@ export class CreateInstanceRequestComponentsDataDisk extends $dara.Model {
   size?: number;
   /**
    * @remarks
-   * The storage class of the data cloud disk. Valid values: alicloud-disk-essd-pl0, alicloud-disk-essd-pl1, alicloud-disk-essd-pl2, and alicloud-disk-essd-pl3.
+   * The storage class of the data disk. Valid values: alicloud-disk-essd-pl0, alicloud-disk-essd-pl1, alicloud-disk-essd-pl2, and alicloud-disk-essd-pl3.
    * 
    * @example
    * alicloud-disk-essd-pl1
@@ -133,7 +133,7 @@ export class CreateInstanceRequestComponents extends $dara.Model {
   cuType?: string;
   /**
    * @remarks
-   * The QueryNode data cloud disk configuration. This parameter is supported only when type is set to query.
+   * The QueryNode data disk configuration. This parameter is supported only when type is set to query.
    */
   dataDisk?: CreateInstanceRequestComponentsDataDisk;
   /**

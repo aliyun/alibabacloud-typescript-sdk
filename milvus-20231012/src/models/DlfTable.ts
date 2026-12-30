@@ -4,41 +4,26 @@ import * as $dara from '@darabonba/typescript';
 
 export class DlfTable extends $dara.Model {
   /**
-   * @remarks
-   * The table description.
-   * 
    * @example
    * Test table
    */
   description?: string;
   /**
-   * @remarks
-   * The table storage location.
-   * 
    * @example
    * oss://bucket/path
    */
   location?: string;
   /**
-   * @remarks
-   * The table format.
-   * 
    * @example
    * PAIMON
    */
   tableFormat?: string;
   /**
-   * @remarks
-   * The table name.
-   * 
    * @example
    * my_table
    */
   tableName?: string;
   /**
-   * @remarks
-   * The table type.
-   * 
    * @example
    * MANAGED
    */

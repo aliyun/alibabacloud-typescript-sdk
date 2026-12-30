@@ -3,21 +3,15 @@ import * as $dara from '@darabonba/typescript';
 import { PromotionInfo } from "./PromotionInfo";
 
 
-export class PriceInfoPriceModules extends $dara.Model {
+export class PriceInfoMaxPriceModules extends $dara.Model {
   /**
-   * @remarks
-   * The original amount of the module.
-   * 
    * @example
-   * 100.0000
+   * 17.0144
    */
   originalAmount?: string;
   /**
-   * @remarks
-   * The type of the pricing module.
-   * 
    * @example
-   * worker
+   * compute
    */
   type?: string;
   static names(): { [key: string]: string } {
@@ -43,30 +37,35 @@ export class PriceInfoPriceModules extends $dara.Model {
   }
 }
 
+export class PriceInfoPriceModules extends $dara.Model {
+  originalAmount?: string;
+  type?: string;
+  static names(): { [key: string]: string } {
+    return {
+      originalAmount: 'originalAmount',
+      type: 'type',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      originalAmount: 'string',
+      type: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class PriceInfoRules extends $dara.Model {
-  /**
-   * @remarks
-   * The discount amount for the rule.
-   * 
-   * @example
-   * 20.0000
-   */
   amount?: string;
-  /**
-   * @remarks
-   * The name of the discount rule.
-   * 
-   * @example
-   * Sample discount rule
-   */
   name?: string;
-  /**
-   * @remarks
-   * The ID of the discount rule.
-   * 
-   * @example
-   * 100001
-   */
   ruleId?: string;
   static names(): { [key: string]: string } {
     return {
@@ -94,68 +93,86 @@ export class PriceInfoRules extends $dara.Model {
 }
 
 export class PriceInfo extends $dara.Model {
-  /**
-   * @remarks
-   * The currency of the price.
-   * 
-   * @example
-   * CNY
-   */
   currency?: string;
-  /**
-   * @remarks
-   * The discount amount.
-   * 
-   * @example
-   * 20.0000
-   */
   discountAmount?: string;
   /**
-   * @remarks
-   * The list of optional promotions.
-   */
-  optionalPromotions?: PromotionInfo[];
-  /**
-   * @remarks
-   * The original amount.
-   * 
    * @example
-   * 100.0000
+   * 52
    */
-  originalAmount?: string;
+  maxCu?: number;
   /**
-   * @remarks
-   * The pricing details by module.
-   */
-  priceModules?: PriceInfoPriceModules[];
-  /**
-   * @remarks
-   * The list of discount rules.
-   */
-  rules?: PriceInfoRules[];
-  /**
-   * @remarks
-   * The tax amount.
-   * 
    * @example
    * 0.0000
    */
-  taxAmount?: string;
+  maxDiscountAmount?: string;
+  /**
+   * @example
+   * 17.0144
+   */
+  maxOriginalAmount?: string;
+  maxPriceModules?: PriceInfoMaxPriceModules[];
+  /**
+   * @example
+   * 0.0000
+   */
+  maxTaxAmount?: string;
+  /**
+   * @example
+   * 17.0144
+   */
+  maxTradeAmount?: string;
+  /**
+   * @example
+   * 24
+   */
+  minCu?: number;
+  optionalPromotions?: PromotionInfo[];
+  originalAmount?: string;
+  priceModules?: PriceInfoPriceModules[];
   /**
    * @remarks
-   * The final transaction amount.
+   * 自动询价返回 UPGRADE、DOWNGRADE、MIXED、EQUAL_PRICE 或 NO_CHANGE。混合升降需拆分提交。
    * 
    * @example
-   * 80.0000
+   * UPGRADE
    */
+  resizeDirection?: string;
+  /**
+   * @remarks
+   * 按组件或计费项返回方向，例如 query 表示 Query Node。
+   * 
+   * @example
+   * {"query":"UPGRADE"}
+   */
+  resizeItems?: { [key: string]: string };
+  /**
+   * @remarks
+   * 仅在自动询价可提交时返回。提交相同变配方案时传给 UpdateInstance。
+   * 
+   * @example
+   * 68ae2188-35ca-44a5-8a08-1caecf789d31
+   */
+  resizePreviewId?: string;
+  rules?: PriceInfoRules[];
+  taxAmount?: string;
   tradeAmount?: string;
   static names(): { [key: string]: string } {
     return {
       currency: 'currency',
       discountAmount: 'discountAmount',
+      maxCu: 'maxCu',
+      maxDiscountAmount: 'maxDiscountAmount',
+      maxOriginalAmount: 'maxOriginalAmount',
+      maxPriceModules: 'maxPriceModules',
+      maxTaxAmount: 'maxTaxAmount',
+      maxTradeAmount: 'maxTradeAmount',
+      minCu: 'minCu',
       optionalPromotions: 'optionalPromotions',
       originalAmount: 'originalAmount',
       priceModules: 'priceModules',
+      resizeDirection: 'resizeDirection',
+      resizeItems: 'resizeItems',
+      resizePreviewId: 'resizePreviewId',
       rules: 'rules',
       taxAmount: 'taxAmount',
       tradeAmount: 'tradeAmount',
@@ -166,9 +183,19 @@ export class PriceInfo extends $dara.Model {
     return {
       currency: 'string',
       discountAmount: 'string',
+      maxCu: 'number',
+      maxDiscountAmount: 'string',
+      maxOriginalAmount: 'string',
+      maxPriceModules: { 'type': 'array', 'itemType': PriceInfoMaxPriceModules },
+      maxTaxAmount: 'string',
+      maxTradeAmount: 'string',
+      minCu: 'number',
       optionalPromotions: { 'type': 'array', 'itemType': PromotionInfo },
       originalAmount: 'string',
       priceModules: { 'type': 'array', 'itemType': PriceInfoPriceModules },
+      resizeDirection: 'string',
+      resizeItems: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      resizePreviewId: 'string',
       rules: { 'type': 'array', 'itemType': PriceInfoRules },
       taxAmount: 'string',
       tradeAmount: 'string',
@@ -176,11 +203,17 @@ export class PriceInfo extends $dara.Model {
   }
 
   validate() {
+    if(Array.isArray(this.maxPriceModules)) {
+      $dara.Model.validateArray(this.maxPriceModules);
+    }
     if(Array.isArray(this.optionalPromotions)) {
       $dara.Model.validateArray(this.optionalPromotions);
     }
     if(Array.isArray(this.priceModules)) {
       $dara.Model.validateArray(this.priceModules);
+    }
+    if(this.resizeItems) {
+      $dara.Model.validateMap(this.resizeItems);
     }
     if(Array.isArray(this.rules)) {
       $dara.Model.validateArray(this.rules);

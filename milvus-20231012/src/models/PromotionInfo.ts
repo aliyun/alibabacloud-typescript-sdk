@@ -3,55 +3,12 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class PromotionInfo extends $dara.Model {
-  /**
-   * @remarks
-   * The available discount amount.
-   * 
-   * @example
-   * 20.0000
-   */
   canPromFee?: string;
-  /**
-   * @remarks
-   * Specifies whether the promotion is selected.
-   */
   isSelected?: boolean;
-  /**
-   * @remarks
-   * The promotion description.
-   * 
-   * @example
-   * Sample coupon deduction of 20 CNY
-   */
   promotionDesc?: string;
-  /**
-   * @remarks
-   * The promotion name.
-   * 
-   * @example
-   * Sample coupon
-   */
   promotionName?: string;
-  /**
-   * @remarks
-   * The promotion option code.
-   * 
-   * @example
-   * youhui_quan
-   */
   promotionOptionCode?: string;
-  /**
-   * @remarks
-   * The promotion option number.
-   * 
-   * @example
-   * 83600000001
-   */
   promotionOptionNo?: string;
-  /**
-   * @remarks
-   * Indicates whether the promotion is selected.
-   */
   selected?: boolean;
   static names(): { [key: string]: string } {
     return {

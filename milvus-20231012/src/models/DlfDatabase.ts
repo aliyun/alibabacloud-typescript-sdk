@@ -4,25 +4,16 @@ import * as $dara from '@darabonba/typescript';
 
 export class DlfDatabase extends $dara.Model {
   /**
-   * @remarks
-   * The database name.
-   * 
    * @example
    * my_database
    */
   databaseName?: string;
   /**
-   * @remarks
-   * The database description.
-   * 
    * @example
    * Test database
    */
   description?: string;
   /**
-   * @remarks
-   * The number of tables.
-   * 
    * @example
    * 10
    */
