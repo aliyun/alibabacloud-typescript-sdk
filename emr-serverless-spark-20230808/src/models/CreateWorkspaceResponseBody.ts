@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateWorkspaceResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the operation flow.
+   * The ID of the operation.
    * 
    * @example
    * op-******

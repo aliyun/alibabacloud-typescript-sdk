@@ -104,9 +104,6 @@ export class CreateProcessDefinitionWithScheduleShrinkRequest extends $dara.Mode
   /**
    * @remarks
    * The tags.
-   * 
-   * @example
-   * {"tagkey":"tagvalue"}
    */
   tagsShrink?: string;
   /**

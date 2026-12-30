@@ -5,17 +5,17 @@ import * as $dara from '@darabonba/typescript';
 export class BatchEditWorkspaceQueuesReceipt extends $dara.Model {
   /**
    * @remarks
-   * The target states of these queues are progressively written during the workflow.
+   * 这些队列的目标形态会在工作流里被逐步写下去。
    */
   acceptedQueues?: string[];
   /**
    * @remarks
-   * The current values are already equal to the target values, so no write operations are required.
+   * 现值已经等于目标值，无需任何写入。
    */
   skippedQueues?: string[];
   /**
    * @remarks
-   * A null value indicates that all queues in this request are already in the target state and no workflow is started (idempotent no-op).
+   * 为 null 表示本次请求的全部队列都已经是目标形态，没有起工作流（幂等 no-op）。
    * 
    * @example
    * 9527
@@ -23,7 +23,7 @@ export class BatchEditWorkspaceQueuesReceipt extends $dara.Model {
   workflowInstanceId?: number;
   /**
    * @remarks
-   * The workspace ID.
+   * 工作空间id。
    * 
    * @example
    * w-1234abcd

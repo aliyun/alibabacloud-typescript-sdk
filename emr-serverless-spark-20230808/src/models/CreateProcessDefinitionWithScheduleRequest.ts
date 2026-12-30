@@ -469,9 +469,6 @@ export class CreateProcessDefinitionWithScheduleRequestTaskDefinitionJson extend
   /**
    * @remarks
    * The tags.
-   * 
-   * @example
-   * {"tagkey":"tagvalue"}
    */
   tags?: { [key: string]: string };
   /**
@@ -728,9 +725,6 @@ export class CreateProcessDefinitionWithScheduleRequest extends $dara.Model {
   /**
    * @remarks
    * The tags.
-   * 
-   * @example
-   * {"tagkey":"tagvalue"}
    */
   tags?: { [key: string]: string };
   /**

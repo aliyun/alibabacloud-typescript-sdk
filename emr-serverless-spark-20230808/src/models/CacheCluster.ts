@@ -345,6 +345,13 @@ export class CacheCluster extends $dara.Model {
    * 123456
    */
   creator?: string;
+  /**
+   * @remarks
+   * The additional metadata, represented as a JSON string.
+   * 
+   * @example
+   * {"extraInfoKey":"extraInfoValue"}
+   */
   extra?: string;
   /**
    * @remarks

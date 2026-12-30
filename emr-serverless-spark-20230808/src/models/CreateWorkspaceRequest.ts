@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateWorkspaceRequestResourceSpec extends $dara.Model {
   /**
    * @remarks
-   * The maximum resource limit for the workspace.
+   * The resource limit of the workspace.
    * 
    * @example
    * 1000
@@ -93,7 +93,7 @@ export class CreateWorkspaceRequest extends $dara.Model {
   autoRenew?: string;
   /**
    * @remarks
-   * The auto-renewal duration. This parameter is required when the paymentType parameter is set to Pre.
+   * The auto-renewal period. This parameter is required when the paymentType parameter is set to Pre.
    * 
    * @example
    * 100
@@ -101,7 +101,7 @@ export class CreateWorkspaceRequest extends $dara.Model {
   autoRenewPeriod?: string;
   /**
    * @remarks
-   * The auto-renewal cycle. This parameter is required when the paymentType parameter is set to Pre.
+   * The auto-renewal epoch. This parameter is required when the paymentType parameter is set to Pre.
    * 
    * @example
    * month
@@ -117,7 +117,7 @@ export class CreateWorkspaceRequest extends $dara.Model {
   autoStartSessionCluster?: boolean;
   /**
    * @remarks
-   * The client token used to ensure the idempotence of the request.
+   * The client token that is used to ensure idempotence.
    * 
    * @example
    * 8e6aae2810c8f67229ca70bb31cd****
@@ -162,7 +162,7 @@ export class CreateWorkspaceRequest extends $dara.Model {
   ossBucket?: string;
   /**
    * @remarks
-   * The unit of the subscription period.
+   * The subscription period.
    * 
    * @example
    * 1000
@@ -172,8 +172,8 @@ export class CreateWorkspaceRequest extends $dara.Model {
    * @remarks
    * The billing method of the instance. Valid values:
    * 
-   * - PayAsYouGo: pay-as-you-go
-   * - Pre: subscription
+   * - PayAsYouGo: pay-as-you-go.
+   * - Pre: subscription.
    * 
    * @example
    * PayAsYouGo
@@ -181,7 +181,7 @@ export class CreateWorkspaceRequest extends $dara.Model {
   paymentType?: string;
   /**
    * @remarks
-   * Supported only for subscription instances. Use the voucher option ID returned by the price inquiry API. To not use a voucher, pass youhuiquan_promotion_option_id_for_blank. If this parameter is omitted, the previous calling behavior is maintained.
+   * This parameter is supported only when you create a subscription instance. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If this parameter is omitted, the previous call behavior is maintained.
    * 
    * @example
    * youhuiquan_promotion_option_id_for_blank

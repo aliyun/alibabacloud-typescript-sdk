@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Configuration extends $dara.Model {
   /**
    * @remarks
-   * The name of the configuration file.
+   * The configuration file name.
    * 
    * @example
    * common.conf
@@ -13,7 +13,7 @@ export class Configuration extends $dara.Model {
   configFileName?: string;
   /**
    * @remarks
-   * The name of the configuration item.
+   * The configuration item name.
    * 
    * @example
    * hive.metastore.type
@@ -21,7 +21,7 @@ export class Configuration extends $dara.Model {
   configItemKey?: string;
   /**
    * @remarks
-   * The value of the configuration item.
+   * The configuration item value.
    * 
    * @example
    * USER_RDS

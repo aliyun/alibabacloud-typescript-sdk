@@ -4,19 +4,13 @@ import * as $dara from '@darabonba/typescript';
 
 export class PrincipalAction extends $dara.Model {
   /**
-   * @remarks
-   * The action ARN.
-   * 
    * @example
    * acs:emr::workspaceId:action/create_queue
    */
   actionArn?: string;
   /**
-   * @remarks
-   * The principal ARN.
-   * 
    * @example
-   * acs:emr::workspaceId:user/23759369154162****
+   * acs:emr::workspaceId:user/237593691541622267
    */
   principalArn?: string;
   static names(): { [key: string]: string } {

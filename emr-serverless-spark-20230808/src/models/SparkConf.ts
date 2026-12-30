@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SparkConf extends $dara.Model {
   /**
    * @remarks
-   * The key of the SparkConf object.
+   * The Spark Conf configuration key.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class SparkConf extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the SparkConf object.
+   * The Spark Conf configuration value.
    * 
    * This parameter is required.
    * 

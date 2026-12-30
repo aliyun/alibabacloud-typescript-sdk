@@ -6,14 +6,14 @@ import { BatchEditQueueSpec } from "./BatchEditQueueSpec";
 export class BatchEditWorkspaceQueuesBody extends $dara.Model {
   /**
    * @remarks
-   * The list of queues to update. Each entry independently specifies the absolute target state of a queue. Queue names must be unique within the same request.
+   * 待编辑的队列列表。每个条目独立表达一个队列的绝对目标形态；同一次请求内队列名不允许重复。
    * 
    * This parameter is required.
    */
   queues?: BatchEditQueueSpec[];
   /**
    * @remarks
-   * The workspace ID.
+   * 工作空间id。
    * 
    * This parameter is required.
    * 

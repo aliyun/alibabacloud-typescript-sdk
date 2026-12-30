@@ -34,7 +34,7 @@ export class UpdateWorkspaceRequestGpuSubscription extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The GPU instance type.
+   * The GPU model.
    * 
    * @example
    * ecs.gn7i-c8g1.2xlarge
@@ -58,7 +58,7 @@ export class UpdateWorkspaceRequestGpuSubscription extends $dara.Model {
   paymentDurationUnit?: string;
   /**
    * @remarks
-   * Supported only for new GPU subscription purchases (BUY). Not supported for upgrades (UPGRADE). Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
+   * Supported only for new GPU subscription purchases (BUY) and not supported for upgrades (UPGRADE). Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
    * 
    * @example
    * youhuiquan_promotion_option_id_for_blank
@@ -110,7 +110,7 @@ export class UpdateWorkspaceRequestSubscription extends $dara.Model {
   autoRenew?: string;
   /**
    * @remarks
-   * The auto-renewal period. This parameter is required for the subscription billing method.
+   * The auto-renewal duration. This parameter is required for the subscription billing method.
    * 
    * @example
    * 1
@@ -126,7 +126,7 @@ export class UpdateWorkspaceRequestSubscription extends $dara.Model {
   autoRenewPeriodUnit?: string;
   /**
    * @remarks
-   * The client token for idempotence verification.
+   * The client token for idempotency verification.
    * 
    * @example
    * my-token-asxkxxxxxxx
@@ -150,7 +150,7 @@ export class UpdateWorkspaceRequestSubscription extends $dara.Model {
   paymentDurationUnit?: string;
   /**
    * @remarks
-   * Supported only when you switch the billing method of CUs from pay-as-you-go to subscription. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
+   * Supported only when you switch the CU billing method from pay-as-you-go to subscription. Use the voucher option ID returned by the price inquiry API. To not use a voucher, set this parameter to youhuiquan_promotion_option_id_for_blank. If you omit this parameter, the previous call behavior is retained.
    * 
    * @example
    * youhuiquan_promotion_option_id_for_blank
@@ -158,7 +158,7 @@ export class UpdateWorkspaceRequestSubscription extends $dara.Model {
   promotionOptionNo?: string;
   /**
    * @remarks
-   * The list of running queues to be converted.
+   * The list of running queues to be switched.
    */
   queue?: string[];
   static names(): { [key: string]: string } {
@@ -202,7 +202,7 @@ export class UpdateWorkspaceRequestSubscription extends $dara.Model {
 export class UpdateWorkspaceRequest extends $dara.Model {
   /**
    * @remarks
-   * The resource limit for the workspace.
+   * The resource limit of the workspace.
    * 
    * @example
    * 5000
@@ -218,12 +218,12 @@ export class UpdateWorkspaceRequest extends $dara.Model {
   gpu?: number;
   /**
    * @remarks
-   * The GPU instance type.
+   * The GPU model.
    */
   gpuSpec?: string[];
   /**
    * @remarks
-   * The GPU subscription information.
+   * The subscription information for GPUs.
    */
   gpuSubscription?: UpdateWorkspaceRequestGpuSubscription;
   /**

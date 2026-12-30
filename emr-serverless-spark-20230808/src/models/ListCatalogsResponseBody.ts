@@ -43,9 +43,6 @@ export class ListCatalogsResponseBodyCatalogs extends $dara.Model {
   /**
    * @remarks
    * The extra information.
-   * 
-   * @example
-   * {"networkName":"hms","metastoreUrl":"thrift://metastore.example.com:9083"}
    */
   extras?: { [key: string]: string };
   /**

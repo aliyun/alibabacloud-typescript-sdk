@@ -5,39 +5,30 @@ import * as $dara from '@darabonba/typescript';
 export class ResourceSpec extends $dara.Model {
   /**
    * @remarks
-   * The number of CUs. Currently, 1 CU is equivalent to 1 vCPU and 4 GB of memory.
+   * cu 数，目前 1cu = 1c4g。
    * 
    * @example
    * 4
    */
   cu?: number;
   /**
-   * @remarks
-   * The number of GPUs.
-   * 
    * @example
    * 1
    */
   gpu?: number;
   /**
-   * @remarks
-   * The number of GPU machines.
-   * 
    * @example
    * 1
    */
   gpuMachineNum?: number;
   /**
-   * @remarks
-   * The instance type ID.
-   * 
    * @example
    * ecs.gn7i-c32g1.8xlarge
    */
   instanceTypeId?: string;
   /**
    * @remarks
-   * The upper limit of the absolute value for the queue quota. If not specified, the backend falls back to the number of CUs.
+   * 队列配额的绝对值上限；不传时后端回落到 cu。
    * 
    * @example
    * 4
