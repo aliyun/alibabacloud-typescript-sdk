@@ -21,7 +21,7 @@ export class ConfigureResultExportResponseBodyDataOssInfo extends $dara.Model {
   resourceGroup?: string;
   /**
    * @remarks
-   * The expiration time of the OSS file. Unit: days. The minimum value is 1 day and the maximum value is 30 days.
+   * The expiration time of the OSS file. Unit: days. Valid values: 1 to 30.
    * 
    * @example
    * 10
@@ -55,7 +55,7 @@ export class ConfigureResultExportResponseBodyDataOssInfo extends $dara.Model {
 export class ConfigureResultExportResponseBodyDataSlsInfo extends $dara.Model {
   /**
    * @remarks
-   * The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after expiration. The minimum value is 1 day and the maximum value is 30 days.
+   * The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after it expires. Valid values: 1 to 30.
    * 
    * @example
    * 10
@@ -106,9 +106,8 @@ export class ConfigureResultExportResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The export type. Valid values:
-   * 
-   * - SLS: Exports data to SLS.
-   * - OSS: Exports data to OSS.
+   * - SLS: The export destination is SLS.
+   * - OSS: The export destination is OSS.
    * 
    * @example
    * SLS
@@ -116,12 +115,12 @@ export class ConfigureResultExportResponseBodyData extends $dara.Model {
   exportType?: string;
   /**
    * @remarks
-   * The OSS export information configured when the export destination is OSS.
+   * The configured OSS export information when the export type is OSS.
    */
   ossInfo?: ConfigureResultExportResponseBodyDataOssInfo;
   /**
    * @remarks
-   * The SLS configuration information when the export destination is SLS.
+   * The SLS configuration information when the export type is SLS.
    */
   slsInfo?: ConfigureResultExportResponseBodyDataSlsInfo;
   static names(): { [key: string]: string } {
@@ -171,7 +170,7 @@ export class ConfigureResultExportResponseBody extends $dara.Model {
   data?: ConfigureResultExportResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code. A status code of 200 indicates that the request was successful.
+   * The HTTP status code returned. A status code of 200 indicates that the request was sent successfully.
    * 
    * @example
    * 200

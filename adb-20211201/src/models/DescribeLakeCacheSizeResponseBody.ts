@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeLakeCacheSizeResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The size of the lake storage acceleration cache space, in GB.
+   * The size of the lake storage acceleration cache space. Unit: GB.
    * 
    * @example
    * 100
@@ -21,7 +21,7 @@ export class DescribeLakeCacheSizeResponseBodyData extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The used capacity of the lake storage cache space, in GB.
+   * The used capacity of the lake storage cache space. Unit: GB.
    * 
    * @example
    * 100

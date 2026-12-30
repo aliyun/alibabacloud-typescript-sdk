@@ -29,8 +29,8 @@ export class DeleteAccountRequest extends $dara.Model {
    * @remarks
    * The database engine. Valid values:
    * 
-   * - **AnalyticDB** (default): AnalyticDB for MySQL.
-   * - **Clickhouse**: wide table engine.
+   * - **AnalyticDB** (default): the AnalyticDB for MySQL engine.
+   * - **Clickhouse**: the wide-table engine.
    * 
    * @example
    * Clickhouse

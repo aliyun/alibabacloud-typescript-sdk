@@ -23,8 +23,8 @@ export class CreatePerformanceViewResponseBody extends $dara.Model {
    * @remarks
    * The creation result. Valid values:
    * 
-   * - **SUCCESS**: succeeded.
-   * - **FAILED**: failed.
+   * - **SUCCESS**: success
+   * - **FAILED**: failed
    * 
    * @example
    * SUCCESS

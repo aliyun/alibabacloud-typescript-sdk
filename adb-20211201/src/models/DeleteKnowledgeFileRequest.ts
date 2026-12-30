@@ -23,7 +23,7 @@ export class DeleteKnowledgeFileRequest extends $dara.Model {
   fileId?: string;
   /**
    * @remarks
-   * The location of the knowledge base document.
+   * The path of the knowledge base document.
    * 
    * @example
    * oss://bucket/doc.pdf

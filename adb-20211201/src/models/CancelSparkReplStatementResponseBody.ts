@@ -48,7 +48,7 @@ export class CancelSparkReplStatementResponseBodyData extends $dara.Model {
   columns?: string[];
   /**
    * @remarks
-   * The end time of the execution, in milliseconds.
+   * The end time of the execution. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1730968056000
@@ -73,8 +73,8 @@ export class CancelSparkReplStatementResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The serialization format of the execution result. The structure is a JSON object. Valid values:
-   * - TEXT: The output is text content that complies with the Apache Livy standard.
-   * - TABLE: The output is table content that complies with the Apache Livy standard.
+   * - TEXT: The output is text content based on the Apache Livy standard.
+   * - TABLE: The output is table content based on the Apache Livy standard.
    * 
    * @example
    * TEXT
@@ -82,7 +82,7 @@ export class CancelSparkReplStatementResponseBodyData extends $dara.Model {
   outputType?: string;
   /**
    * @remarks
-   * The start time of the execution, in milliseconds.
+   * The start time of the execution. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1730968056000

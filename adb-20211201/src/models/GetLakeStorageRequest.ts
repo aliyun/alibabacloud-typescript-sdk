@@ -16,7 +16,7 @@ export class GetLakeStorageRequest extends $dara.Model {
    * The instance ID.
    * 
    * @example
-   * -
+   * adb-lake-cn-hangzhou-1a1aaaa11a
    */
   lakeStorageId?: string;
   /**

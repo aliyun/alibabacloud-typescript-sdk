@@ -84,7 +84,7 @@ export class DescribeBackupsResponseBodyItems extends $dara.Model {
 export class DescribeBackupsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The free quota for backup sets. Unit: bytes.
+   * The free storage size of the backup set. Unit: bytes.
    * 
    * @example
    * 0
@@ -117,7 +117,7 @@ export class DescribeBackupsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total size of backup sets. Unit: bytes.
+   * The total size of the backup sets. Unit: bytes.
    * 
    * @example
    * 64953700

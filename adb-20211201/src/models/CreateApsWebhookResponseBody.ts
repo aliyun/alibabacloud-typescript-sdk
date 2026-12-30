@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateApsWebhookResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The return code.
    * 
    * @example
    * 200

@@ -29,7 +29,7 @@ export class CreateApsSlsADBJobRequestColumns extends $dara.Model {
   name?: string;
   /**
    * @remarks
-   * The data type of the column.
+   * The column data type.
    * 
    * @example
    * bigint
@@ -81,7 +81,7 @@ export class CreateApsSlsADBJobRequestUnixTimestampConvert extends $dara.Model {
   format?: string;
   /**
    * @remarks
-   * Specifies whether to enable the conversion.
+   * Specifies whether the conversion is enabled.
    * 
    * @example
    * false
@@ -131,10 +131,10 @@ export class CreateApsSlsADBJobRequest extends $dara.Model {
   acrossUid?: string;
   /**
    * @remarks
-   * The advanced configuration.
+   * The advanced configurations.
    * 
    * @example
-   * -
+   * test.adv.config=value
    */
   advancedConfig?: string;
   /**
@@ -195,7 +195,7 @@ export class CreateApsSlsADBJobRequest extends $dara.Model {
   dirtyDataProcessPattern?: string;
   /**
    * @remarks
-   * Specifies whether exactly-once semantics is enabled.
+   * Specifies whether exactly-once consistency is enabled.
    * 
    * @example
    * false
@@ -211,10 +211,10 @@ export class CreateApsSlsADBJobRequest extends $dara.Model {
   fullComputeUnit?: string;
   /**
    * @remarks
-   * The Hudi advanced configuration.
+   * The Hudi advanced configurations.
    * 
    * @example
-   * -
+   * hoodie.keep.min.commits=20
    */
   hudiAdvancedConfig?: string;
   /**
@@ -243,7 +243,7 @@ export class CreateApsSlsADBJobRequest extends $dara.Model {
   maxOffsetsPerTrigger?: number;
   /**
    * @remarks
-   * The OSS location.
+   * The OSS endpoint.
    * 
    * @example
    * oss://test*
@@ -254,7 +254,7 @@ export class CreateApsSlsADBJobRequest extends $dara.Model {
    * The output format.
    * 
    * @example
-   * -
+   * HUDI
    */
   outputFormat?: string;
   /**
@@ -280,7 +280,7 @@ export class CreateApsSlsADBJobRequest extends $dara.Model {
    * The primary key definition.
    * 
    * @example
-   * -
+   * {"Strategy":"uuid"}
    */
   primaryKeyDefinition?: string;
   /**
@@ -329,7 +329,7 @@ export class CreateApsSlsADBJobRequest extends $dara.Model {
   startingOffsets?: string;
   /**
    * @remarks
-   * The SLS store.
+   * The SLS Logstore name.
    * 
    * @example
    * test
@@ -347,7 +347,7 @@ export class CreateApsSlsADBJobRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The destination generation rule.
+   * **[Deprecated]** The destination generation rule. The backend no longer uses this parameter. The system processes it based on default rules. You do not need to pass this parameter.
    * 
    * @example
    * -

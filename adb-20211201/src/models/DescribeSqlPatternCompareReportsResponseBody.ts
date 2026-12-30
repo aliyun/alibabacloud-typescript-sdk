@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeSqlPatternCompareReportsResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the report can be canceled. The value is true when the report is in the PENDING or RUNNING state.
+   * Indicates whether the report can be canceled. The value is true when the status is PENDING or RUNNING.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class DescribeSqlPatternCompareReportsResponseBodyItems extends $dara.Mod
   cancelAvailable?: boolean;
   /**
    * @remarks
-   * The end time of time range 2. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+   * The end time of Time 2. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
    * 
    * @example
    * 2026-09-08T01:00Z
@@ -21,7 +21,7 @@ export class DescribeSqlPatternCompareReportsResponseBodyItems extends $dara.Mod
   compareEndTime?: string;
   /**
    * @remarks
-   * The start time of time range 2. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+   * The start time of Time 2. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
    * 
    * @example
    * 2026-09-08T00:00Z
@@ -29,7 +29,7 @@ export class DescribeSqlPatternCompareReportsResponseBodyItems extends $dara.Mod
   compareStartTime?: string;
   /**
    * @remarks
-   * The time when the report was created. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+   * The time when the report was created. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
    * 
    * @example
    * 2026-09-08T01:05Z
@@ -37,7 +37,7 @@ export class DescribeSqlPatternCompareReportsResponseBodyItems extends $dara.Mod
   createdAt?: string;
   /**
    * @remarks
-   * Indicates whether report details can be queried. The value is true when the report is in the SUCCESS state.
+   * Indicates whether details can be queried. The value is true when the status is SUCCESS.
    * 
    * @example
    * true
@@ -45,7 +45,7 @@ export class DescribeSqlPatternCompareReportsResponseBodyItems extends $dara.Mod
   detailEnabled?: boolean;
   /**
    * @remarks
-   * The end time of time range 1. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+   * The end time of Time 1. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
    * 
    * @example
    * 2026-09-07T01:00Z
@@ -53,7 +53,7 @@ export class DescribeSqlPatternCompareReportsResponseBodyItems extends $dara.Mod
   endTime?: string;
   /**
    * @remarks
-   * The ID of the SQL Pattern comparison report.
+   * The ID of the SQL pattern comparison report.
    * 
    * @example
    * 1001
@@ -63,8 +63,8 @@ export class DescribeSqlPatternCompareReportsResponseBodyItems extends $dara.Mod
    * @remarks
    * The report type. Valid values:
    * 
-   * - `NEW`: new patterns.
-   * - `CHANGED`: patterns with increased metrics.
+   * - NEW: new pattern.
+   * - CHANGED: pattern with metric growth.
    * 
    * @example
    * CHANGED
@@ -75,12 +75,12 @@ export class DescribeSqlPatternCompareReportsResponseBodyItems extends $dara.Mod
    * The name of the report type.
    * 
    * @example
-   * Changed Pattern Comparison Report
+   * Changed pattern comparison report
    */
   reportTypeName?: string;
   /**
    * @remarks
-   * The sequence number in the current sorted result. The value starts from 1.
+   * The sequence number in the current sorted result. Sequence numbers start from 1.
    * 
    * @example
    * 1
@@ -88,7 +88,7 @@ export class DescribeSqlPatternCompareReportsResponseBodyItems extends $dara.Mod
   rowNumber?: number;
   /**
    * @remarks
-   * The start time of time range 1. The time is in the yyyy-MM-ddTHH:mmZ UTC format.
+   * The start time of Time 1. The time is in the yyyy-MM-ddTHH:mmZ format in UTC.
    * 
    * @example
    * 2026-09-07T00:00Z
@@ -98,14 +98,14 @@ export class DescribeSqlPatternCompareReportsResponseBodyItems extends $dara.Mod
    * @remarks
    * The report status. Valid values:
    * 
-   * - `PENDING`: waiting to be generated.
-   * - `RUNNING`: being generated.
-   * - `SUCCESS`: generated.
-   * - `FAILED`: failed to be generated.
-   * - `CANCELED`: canceled.
-   * - `EXPIRED`: expired.
+   * - PENDING: waiting to be generated.
+   * - RUNNING: being generated.
+   * - SUCCESS: generated.
+   * - FAILED: generation failed.
+   * - CANCELED: canceled.
+   * - EXPIRED: expired.
    * 
-   * > The current list returns only reports in the `PENDING`, `RUNNING`, or `SUCCESS` state.
+   * > The current list returns only reports in the PENDING, RUNNING, or SUCCESS state.
    * 
    * @example
    * SUCCESS
@@ -157,12 +157,12 @@ export class DescribeSqlPatternCompareReportsResponseBodyItems extends $dara.Mod
 export class DescribeSqlPatternCompareReportsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of reports on the current page. An empty array is returned if no reports match the conditions.
+   * The list of reports on the current page. If no reports meet the query conditions, an empty array is returned.
    */
   items?: DescribeSqlPatternCompareReportsResponseBodyItems[];
   /**
    * @remarks
-   * The number of rows per page used in this query.
+   * The number of entries per page used for the current query.
    * 
    * @example
    * 50
@@ -170,7 +170,7 @@ export class DescribeSqlPatternCompareReportsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next page. An empty value indicates that no more pages are available.
+   * The token for the next page. An empty value indicates that no more pages exist.
    * 
    * @example
    * djE6Mjo1MA
@@ -178,7 +178,7 @@ export class DescribeSqlPatternCompareReportsResponseBody extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The page number used in this query. Pages start from 1.
+   * The page number used for the current query. Pages start from 1.
    * 
    * @example
    * 2
@@ -186,7 +186,7 @@ export class DescribeSqlPatternCompareReportsResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of rows per page used in this query.
+   * The number of entries per page used for the current query.
    * 
    * @example
    * 50
@@ -202,7 +202,7 @@ export class DescribeSqlPatternCompareReportsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of reports that match the conditions.
+   * The total number of reports that meet the query conditions.
    * 
    * @example
    * 51

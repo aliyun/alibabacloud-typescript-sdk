@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AddKnowledgeFileResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the imported file.
+   * The ID of the ingested file.
    * 
    * @example
    * 2059412857631539200
@@ -13,7 +13,7 @@ export class AddKnowledgeFileResponseBody extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The location of the imported file.
+   * The location of the ingested file.
    * 
    * @example
    * oss://bucket_name/path/to/file

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateSqlBySemanticSqlRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ADB cluster.
+   * The ADB cluster ID.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class GenerateSqlBySemanticSqlRequest extends $dara.Model {
   schemaName?: string;
   /**
    * @remarks
-   * The SQL statement that queries the semantic view.
+   * The SQL statement for querying semantic views.
    * 
    * This parameter is required.
    * 

@@ -6,7 +6,7 @@ import { SparkBatchSQL } from "./SparkBatchSql";
 export class ExecuteSparkWarehouseBatchSQLResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    * 
    * @example
    * true

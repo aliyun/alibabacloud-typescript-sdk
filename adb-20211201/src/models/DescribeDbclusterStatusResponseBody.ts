@@ -13,7 +13,7 @@ export class DescribeDBClusterStatusResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The cluster status list.
+   * The list of cluster statuses.
    */
   status?: string[];
   static names(): { [key: string]: string } {

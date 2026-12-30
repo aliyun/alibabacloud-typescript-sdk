@@ -27,7 +27,7 @@ export class DeleteMaterializedViewRecommendRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The name of the recommendation task.
+   * The name of the materialized view recommendation task.
    * 
    * This parameter is required.
    * 

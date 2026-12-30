@@ -18,7 +18,7 @@ export class CreateApsDatasoureShrinkRequest extends $dara.Model {
    * The Databricks data source information.
    * 
    * @example
-   * -
+   * {"WorkspaceURL":"https://workspace.example.com"}
    */
   databricksInfoShrink?: string;
   /**
@@ -83,10 +83,7 @@ export class CreateApsDatasoureShrinkRequest extends $dara.Model {
   polarDBMysqlInfoShrink?: string;
   /**
    * @remarks
-   * The PolarDB-X data source information.
-   * 
-   * @example
-   * -
+   * **[Deprecated]** The PolarDB-X data source information. This parameter is not required.
    */
   polarDBXInfoShrink?: string;
   /**

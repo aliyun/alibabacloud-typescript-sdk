@@ -6,7 +6,7 @@ import { SemanticViewModel } from "./SemanticViewModel";
 export class GetSemanticViewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the semantic view.
+   * The returned data.
    * 
    * @example
    * 69
@@ -14,7 +14,7 @@ export class GetSemanticViewResponseBody extends $dara.Model {
   data?: SemanticViewModel;
   /**
    * @remarks
-   * The request ID.
+   * Id of the request
    * 
    * @example
    * 1AD222E9-E606-4A42-BF6D-8A4442913CEF

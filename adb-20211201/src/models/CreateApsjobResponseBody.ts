@@ -13,7 +13,7 @@ export class CreateAPSJobResponseBody extends $dara.Model {
   apsJobId?: string;
   /**
    * @remarks
-   * The API status code or POP error code.
+   * The status code of the operation or the POP error code.
    * 
    * @example
    * InvalidInput
@@ -21,7 +21,7 @@ export class CreateAPSJobResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code. A value of 200 indicates that the request was successful.
+   * The HTTP status code returned for the request. A value of 200 indicates that the request was sent successfully.
    * 
    * @example
    * 200
@@ -31,7 +31,7 @@ export class CreateAPSJobResponseBody extends $dara.Model {
    * @remarks
    * The additional information about the call result. Valid values:
    * - If the request is normal, **OK** is returned.                                
-   * - If the request is abnormal, a specific error code is returned.
+   * - If an exception occurs, a specific error code is returned.
    * 
    * @example
    * OK

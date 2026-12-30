@@ -18,7 +18,7 @@ export class SearchSemanticViewsRequest extends $dara.Model {
    * The text content to search.
    * 
    * @example
-   * Sales revenue
+   * Sales
    */
   queryText?: string;
   /**

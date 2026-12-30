@@ -31,7 +31,7 @@ export class CreateMaterializedViewRecommendRequest extends $dara.Model {
   minRewriteQueryCount?: number;
   /**
    * @remarks
-   * The minimum number of patterns that can be accelerated.
+   * The minimum number of accelerable patterns.
    * 
    * @example
    * 5
@@ -51,7 +51,7 @@ export class CreateMaterializedViewRecommendRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The scan time range. Unit: days. Default value: 3.
+   * The time range to scan, in days. Default value: 3.
    * 
    * @example
    * 3
@@ -59,7 +59,7 @@ export class CreateMaterializedViewRecommendRequest extends $dara.Model {
   scanQueriesRange?: number;
   /**
    * @remarks
-   * Valid only when SchedulingPolicy is set to weekly. Valid values:
+   * The days of the week when the task is scheduled. This parameter takes effect only when SchedulingPolicy is set to weekly. Valid values:
    * 
    * - Monday
    * - Tuesday
@@ -69,7 +69,7 @@ export class CreateMaterializedViewRecommendRequest extends $dara.Model {
    * - Saturday
    * - Sunday
    * 
-   * Separate multiple days with commas.
+   * Separate multiple days with commas (,).
    * 
    * @example
    * Monday;Wednesday
@@ -77,11 +77,10 @@ export class CreateMaterializedViewRecommendRequest extends $dara.Model {
   schedulingDay?: string;
   /**
    * @remarks
-   * The recommendation policy. Valid values:
+   * The scheduling policy. Valid values:
    * 
-   * daily: scheduled on a daily basis.
-   * 
-   * weekly: scheduled on a weekly basis.
+   * - daily: Scheduled daily.
+   * - weekly: Scheduled weekly.
    * 
    * This parameter is required.
    * 
@@ -99,7 +98,7 @@ export class CreateMaterializedViewRecommendRequest extends $dara.Model {
   slowQueryThreshold?: number;
   /**
    * @remarks
-   * The execution time of the task. Format: HH:MM:SS.
+   * The execution time of the task. Specify the time in the HH:MM:SS format.
    * 
    * This parameter is required.
    * 

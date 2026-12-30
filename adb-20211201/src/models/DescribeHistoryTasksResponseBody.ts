@@ -57,10 +57,10 @@ export class DescribeHistoryTasksResponseBodyAccessDeniedDetail extends $dara.Mo
    * @remarks
    * The type of the policy that causes the permission denial. Valid values:
    * - **ControlPolicy**: Control policy.
-   * - **SessionPolicy**: Session policy, which is an additional permission policy added to a temporary token.
-   * - **AssumeRolePolicy**: Assume role policy, which is the trust policy of a RAM role.
-   * - **AccountLevelIdentityBasedPolicy**: Account-level identity-access policy, which includes custom policies and system policies.
-   * - **ResourceGroupLevelIdentityBasedPolicy**: Resource group-level identity-access policy, which includes custom policies and system policies.
+   * - **SessionPolicy**: Session policy that is temporarily added to a token.
+   * - **AssumeRolePolicy**: Trust policy of a RAM role.
+   * - **AccountLevelIdentityBasedPolicy**: Identity-access policy at the account level, including custom policies and system policies.
+   * - **ResourceGroupLevelIdentityBasedPolicy**: Identity-access policy at the resource group level, including custom policies and system policies.
    * 
    * @example
    * ControlPolicy
@@ -102,7 +102,7 @@ export class DescribeHistoryTasksResponseBodyAccessDeniedDetail extends $dara.Mo
 export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The allowed operation information. When you use this parameter, the system matches the operation action based on the currentStepName and status in this information. If no action is matched, the current task status does not support the operation.
+   * The information about allowed operations. When you use this field, the operation action is matched based on currentStepName and status. If no action is matched, the operation is not supported in the current task status.
    * 
    * @example
    * {\"steps\":[{\"action_info\":{\"Waiting\":[\"modifySwitchTime\"]},\"step_name\":\"exec_task\"}]}
@@ -110,7 +110,7 @@ export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
   actionInfo?: string;
   /**
    * @remarks
-   * The ID of the requesting user. If callerSource is User, it represents the user UID.
+   * The ID of the requesting user. If callerSource is User, this field represents the user UID.
    * 
    * @example
    * 141345906006****
@@ -130,7 +130,7 @@ export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
   callerUid?: string;
   /**
    * @remarks
-   * The name of the current step. If this parameter is empty, the task has not started.
+   * The name of the current step. If this field is empty, the task has not started.
    * 
    * @example
    * exec_task
@@ -146,7 +146,7 @@ export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
   dbType?: string;
   /**
    * @remarks
-   * The end time of the task. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
+   * The end time of the task, in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
    * 
    * @example
    * 2022-02-03T12:06:17Z
@@ -218,7 +218,7 @@ export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
   remainTime?: number;
   /**
    * @remarks
-   * The start time of the task. The time is displayed in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
+   * The start time of the task, in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time is in UTC.
    * 
    * @example
    * 2022-02-03T11:31:03Z
@@ -226,7 +226,7 @@ export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The task status. Valid values:
+   * The task status.
    * 
    * - **Scheduled**: Pending execution.
    * 
@@ -236,11 +236,11 @@ export class DescribeHistoryTasksResponseBodyItems extends $dara.Model {
    * 
    * - **Failed**: Failed.
    * 
-   * - **Cancelling**: Being canceled.
+   * - **Cancelling**: Canceling.
    * 
    * - **Canceled**: Canceled.
    * 
-   * - **Waiting**: Waiting for the scheduled time.
+   * - **Waiting**: Waiting for the preset time.
    * 
    * @example
    * Running

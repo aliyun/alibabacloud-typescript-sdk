@@ -21,7 +21,7 @@ export class DescribeViewJobsRequest extends $dara.Model {
   filterOwner?: string;
   /**
    * @remarks
-   * The name of the view.
+   * The view name.
    * 
    * @example
    * test_mv
@@ -43,7 +43,7 @@ export class DescribeViewJobsRequest extends $dara.Model {
    * The sort field. Valid values for the sort order:
    * - Asc
    * - Desc
-   * Valid values for the field:
+   * Valid values for the sort field:
    * - StartTime
    * - EndTime
    * - ScheduledStartTime
@@ -78,7 +78,7 @@ export class DescribeViewJobsRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The name of the database.
+   * The database name.
    * 
    * @example
    * demo_db

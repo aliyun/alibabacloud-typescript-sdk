@@ -16,7 +16,7 @@ export class ListApsWebhookRequest extends $dara.Model {
   /**
    * @remarks
    * **JobType**  
-   * The task type. Set this parameter to ResultExport for SLS or OSS export tasks.
+   * The task type. Valid value for SLS or OSS export tasks: ResultExport.
    * 
    * @example
    * ResultExport

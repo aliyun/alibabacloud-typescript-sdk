@@ -8,7 +8,7 @@ export class GetLakeStorageResponseBodyDataPermissions extends $dara.Model {
    * The account ID.
    * 
    * @example
-   * test
+   * 1234567890123456
    */
   account?: string;
   /**
@@ -24,7 +24,7 @@ export class GetLakeStorageResponseBodyDataPermissions extends $dara.Model {
    * The account type.
    * 
    * @example
-   * -
+   * CUSTOMER
    */
   type?: string;
   /**
@@ -65,7 +65,7 @@ export class GetLakeStorageResponseBodyDataPermissions extends $dara.Model {
 export class GetLakeStorageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The creation time.
+   * The creation time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ (ISO 8601).
    * 
    * @example
    * 2023-05-15T07:24:58Z
@@ -108,7 +108,7 @@ export class GetLakeStorageResponseBodyData extends $dara.Model {
    * The unique identifier of the lake storage.
    * 
    * @example
-   * -
+   * adb-lake-cn-hangzhou-1a1aaaa11a
    */
   lakeStorageId?: string;
   /**
@@ -132,7 +132,7 @@ export class GetLakeStorageResponseBodyData extends $dara.Model {
    * The number of partitions.
    * 
    * @example
-   * -
+   * 1
    */
   partitionCount?: string;
   /**
@@ -140,7 +140,7 @@ export class GetLakeStorageResponseBodyData extends $dara.Model {
    * The permissions of the lake storage.
    * 
    * @example
-   * -
+   * [{"Account":"1234567890123456","Read":true,"Write":true}]
    */
   permissions?: GetLakeStorageResponseBodyDataPermissions[];
   /**
@@ -156,7 +156,7 @@ export class GetLakeStorageResponseBodyData extends $dara.Model {
    * The total number of data rows.
    * 
    * @example
-   * -
+   * 1000
    */
   rowCount?: number;
   /**
@@ -164,12 +164,12 @@ export class GetLakeStorageResponseBodyData extends $dara.Model {
    * The number of databases and tables.
    * 
    * @example
-   * -
+   * 1
    */
   tableCount?: number;
   /**
    * @remarks
-   * The update time.
+   * The update time in UTC. The format is yyyy-MM-ddTHH:mm:ssZ (ISO 8601).
    * 
    * @example
    * 2024-10-14T02:28:41Z
@@ -239,12 +239,12 @@ export class GetLakeStorageResponseBody extends $dara.Model {
    * The returned data.
    * 
    * @example
-   * -
+   * {"Description":"Sample lake storage","RowCount":1000,"TableCount":1,"PartitionCount":"1"}
    */
   data?: GetLakeStorageResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code returned for the request. A value of 200 indicates that the request was successful.
+   * The HTTP status code. A value of 200 indicates that the request was successful.
    * 
    * @example
    * 200
@@ -253,8 +253,8 @@ export class GetLakeStorageResponseBody extends $dara.Model {
   /**
    * @remarks
    * The additional information about the call result. Valid values:
-   * - If the request is normal, **Ok** is returned.                                
-   * - If the request is abnormal, a specific error code is returned.
+   * - **Ok**: The request was successful.                                
+   * - Specific error code: An exception occurred.
    * 
    * @example
    * SUCCESS
@@ -270,7 +270,7 @@ export class GetLakeStorageResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
+   * Specifies whether the call was successful. Valid values:
    * - **true**: The call was successful.
    * - **false**: The call failed.
    * 

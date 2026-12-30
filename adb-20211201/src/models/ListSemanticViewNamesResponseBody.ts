@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class ListSemanticViewNamesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The annotation of the semantic view.
+   * The comment of the semantic view.
    * 
    * @example
-   * 这是一个定义销售额相关指标的视图
+   * This is a view that defines metrics related to sales
    */
   comment?: string;
   /**
@@ -21,7 +21,7 @@ export class ListSemanticViewNamesResponseBodyData extends $dara.Model {
   viewName?: string;
   /**
    * @remarks
-   * The schema in which the semantic view resides.
+   * The schema where the semantic view is located.
    * 
    * @example
    * sales_db
@@ -55,7 +55,7 @@ export class ListSemanticViewNamesResponseBodyData extends $dara.Model {
 export class ListSemanticViewNamesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned result data.
+   * The returned data.
    */
   data?: ListSemanticViewNamesResponseBodyData[];
   /**

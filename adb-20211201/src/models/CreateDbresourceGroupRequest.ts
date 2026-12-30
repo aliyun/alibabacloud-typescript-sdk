@@ -37,7 +37,7 @@ export class CreateDBResourceGroupRequestAtmConfig extends $dara.Model {
   insertNodeSpec?: string;
   /**
    * @remarks
-   * The cache size of the query node, in GB.
+   * The cache size of the query node (GB).
    * 
    * @example
    * 10
@@ -69,7 +69,7 @@ export class CreateDBResourceGroupRequestAtmConfig extends $dara.Model {
   storageNodeDiskSize?: number;
   /**
    * @remarks
-   * The disk type of the storage node (essd_pl1 or essd_pl2).
+   * The disk type of the storage node (essd_pl1, essd_pl2).
    * 
    * @example
    * essd_pl1
@@ -85,7 +85,7 @@ export class CreateDBResourceGroupRequestAtmConfig extends $dara.Model {
   storageNodeNum?: number;
   /**
    * @remarks
-   * The storage node specifications ([0-9+] ACUs).
+   * The node specifications of the storage node ([0-9+] ACUs).
    * 
    * @example
    * 8ACU
@@ -135,7 +135,7 @@ export class CreateDBResourceGroupRequestAtmConfig extends $dara.Model {
 export class CreateDBResourceGroupRequestGpuElasticPlanRules extends $dara.Model {
   /**
    * @remarks
-   * The end time, specified as a cron expression. The interval must be no less than 1 hour.
+   * The end time, which is a cron expression. The interval must be no less than 1 hour.
    * 
    * @example
    * 0 0 3 * * ?
@@ -143,7 +143,7 @@ export class CreateDBResourceGroupRequestGpuElasticPlanRules extends $dara.Model
   endCronExpression?: string;
   /**
    * @remarks
-   * The start time, specified as a cron expression. The interval must be no less than 1 hour.
+   * The start time, which is a cron expression. The interval must be no less than 1 hour.
    * 
    * @example
    * 0 0 2 * * ?
@@ -217,7 +217,7 @@ export class CreateDBResourceGroupRequestGpuElasticPlan extends $dara.Model {
 export class CreateDBResourceGroupRequestRayConfigStorageMounts extends $dara.Model {
   /**
    * @remarks
-   * The storage mount path.
+   * The mount path of the storage.
    * 
    * @example
    * /mnt/data01
@@ -225,7 +225,7 @@ export class CreateDBResourceGroupRequestRayConfigStorageMounts extends $dara.Mo
   mountPath?: string;
   /**
    * @remarks
-   * The ID of the storage resource to mount.
+   * The ID of the storage to mount.
    * 
    * @example
    * 1
@@ -233,7 +233,7 @@ export class CreateDBResourceGroupRequestRayConfigStorageMounts extends $dara.Mo
   storageId?: number;
   /**
    * @remarks
-   * The name of the storage resource to mount. This parameter and StorageId are mutually exclusive.
+   * The name of the storage to mount. This parameter and StorageId are mutually exclusive.
    * 
    * @example
    * training-data
@@ -414,12 +414,12 @@ export class CreateDBResourceGroupRequestRayConfig extends $dara.Model {
   headSpecType?: string;
   /**
    * @remarks
-   * The list of storage resources to mount.
+   * The list of storage to mount.
    */
   storageMounts?: CreateDBResourceGroupRequestRayConfigStorageMounts[];
   /**
    * @remarks
-   * The custom Python dependencies for RayCluster. Specify the content in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are allowed, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported. Shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.
+   * The custom Python dependencies for RayCluster. The content must be in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are allowed, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported, but shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.
    * 
    * @example
    * numpy==1.24.0
@@ -497,7 +497,7 @@ export class CreateDBResourceGroupRequestRules extends $dara.Model {
   queryTime?: string;
   /**
    * @remarks
-   * The name of the target resource group.
+   * The name of the destination resource group.
    * 
    * @example
    * job
@@ -556,7 +556,7 @@ export class CreateDBResourceGroupRequest extends $dara.Model {
   classification?: string;
   /**
    * @remarks
-   * The reserved parameter. This parameter is not applicable.
+   * The reserved parameter.
    * 
    * @example
    * AutoScale
@@ -564,7 +564,7 @@ export class CreateDBResourceGroupRequest extends $dara.Model {
   clusterMode?: string;
   /**
    * @remarks
-   * The reserved parameter. This parameter is not applicable.
+   * The reserved parameter.
    * 
    * @example
    * 24ACU
@@ -642,7 +642,7 @@ export class CreateDBResourceGroupRequest extends $dara.Model {
   groupType?: string;
   /**
    * @remarks
-   * The reserved parameter. This parameter is not applicable.
+   * The reserved parameter.
    * 
    * @example
    * 1
@@ -668,7 +668,7 @@ export class CreateDBResourceGroupRequest extends $dara.Model {
   maxGpuQuantity?: number;
   /**
    * @remarks
-   * The reserved parameter. This parameter is not applicable.
+   * The reserved parameter.
    * 
    * @example
    * 1
@@ -710,15 +710,15 @@ export class CreateDBResourceGroupRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The job routing rules.
+   * The job delivery rules.
    */
   rules?: CreateDBResourceGroupRequestRules[];
   /**
    * @remarks
-   * The scale-out policy for the resource group. Valid values:
-   * - AutoScaling: enables the AutoScaling policy for auto scaling.
-   * - Disable: disables auto scaling.
-   * - MultiCluster: enables the MultiCluster policy for auto scaling.
+   * The scale-out policy of the resource group. Valid values:
+   * - AutoScaling: enables the AutoScaling auto-elastic policy.
+   * - Disable: disables auto-elasticity.
+   * - MultiCluster: enables the MultiCluster auto-elastic policy.
    * 
    * @example
    * AutoScaling
@@ -734,7 +734,7 @@ export class CreateDBResourceGroupRequest extends $dara.Model {
   specName?: string;
   /**
    * @remarks
-   * The name of the target resource group.
+   * The name of the destination resource group.
    * 
    * @example
    * test

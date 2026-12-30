@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GenerateSqlBySemanticSqlResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The error message returned when the task fails to be created.
+   * The error message returned when task creation fails.
    * 
    * @example
    * Failed to rewrite semantic SQL: Ambiguous path from \"lineitem\" to \"nation\". Multiple paths found
@@ -13,7 +13,7 @@ export class GenerateSqlBySemanticSqlResponseBodyData extends $dara.Model {
   errorMessage?: string;
   /**
    * @remarks
-   * The generated executable SQL statement.
+   * The generated executable SQL.
    * 
    * @example
    * select sum(amount) from orders
@@ -57,7 +57,7 @@ export class GenerateSqlBySemanticSqlResponseBodyData extends $dara.Model {
 export class GenerateSqlBySemanticSqlResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned data.
+   * The response data.
    */
   data?: GenerateSqlBySemanticSqlResponseBodyData;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateApsHiveJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The API status code or POP error code.
+   * The operation status code or POP error code.
    * 
    * @example
    * InvalidInput
@@ -16,12 +16,12 @@ export class CreateApsHiveJobResponseBody extends $dara.Model {
    * The data returned for the workload.
    * 
    * @example
-   * -
+   * 1
    */
   data?: string;
   /**
    * @remarks
-   * The HTTP status code. A value of 200 indicates that the request was successful.
+   * The HTTP status code returned for the request. A status code of 200 indicates that the request was successful.
    * 
    * @example
    * 200
@@ -29,9 +29,9 @@ export class CreateApsHiveJobResponseBody extends $dara.Model {
   httpStatusCode?: string;
   /**
    * @remarks
-   * The additional information about the result. Valid values:
-   * - If the request was successful, **Success** is returned.
-   * - If the request failed, the specific error code is returned.
+   * The additional information about the call result. Valid values:
+   * - If the request is successful, Success is returned.
+   * - If an exception occurs, a specific error code is returned.
    * 
    * @example
    * Success
@@ -39,7 +39,7 @@ export class CreateApsHiveJobResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 2895BB82-B2C1-408E-AA73-DB8D59******

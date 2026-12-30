@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSemanticViewRequest extends $dara.Model {
   /**
    * @remarks
-   * The ADB cluster ID.
+   * The ID of the ADB cluster.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class DeleteSemanticViewRequest extends $dara.Model {
   schemaName?: string;
   /**
    * @remarks
-   * The semantic view name.
+   * The name of the semantic view.
    * 
    * This parameter is required.
    * 

@@ -46,7 +46,7 @@ export class DescribeHistoryTasksStatResponseBodyAccessDeniedDetail extends $dar
   /**
    * @remarks
    * The type of the access policy denial. Valid values:
-   * - **ImplicitDeny**: The resource owner has not configured a relevant access policy for the current user, and unauthorized operations are denied by default.
+   * - **ImplicitDeny**: The resource owner has not configured a relevant access policy for the current user. Unauthorized operations are denied by default.
    * - **ExplicitDeny**: The RAM policy configured by the resource owner explicitly denies the current user access to the corresponding resource.
    * 
    * @example
@@ -57,7 +57,7 @@ export class DescribeHistoryTasksStatResponseBodyAccessDeniedDetail extends $dar
    * @remarks
    * The type of the policy that caused the permission denial. Valid values:
    * - **ControlPolicy**: Control policy.
-   * - **SessionPolicy**: An additional permission policy added to the temporary token.
+   * - **SessionPolicy**: An additional permission policy attached to the temporary token.
    * - **AssumeRolePolicy**: The trust policy of the RAM role.
    * - **AccountLevelIdentityBasedPolicy**: The identity-access policy at the account level, including custom policies and system policies.
    * - **ResourceGroupLevelIdentityBasedPolicy**: The identity-access policy at the resource group level, including custom policies and system policies.
@@ -112,7 +112,7 @@ export class DescribeHistoryTasksStatResponseBodyItems extends $dara.Model {
    * 
    * - **Failed**: Failed.
    * 
-   * - **Cancelling**: Cancelling.
+   * - **Cancelling**: Canceling.
    * 
    * - **Canceled**: Canceled.
    * 
@@ -177,7 +177,7 @@ export class DescribeHistoryTasksStatResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The list of tasks.
+   * The list of task information.
    */
   items?: DescribeHistoryTasksStatResponseBodyItems[];
   /**
@@ -202,8 +202,8 @@ export class DescribeHistoryTasksStatResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the call was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

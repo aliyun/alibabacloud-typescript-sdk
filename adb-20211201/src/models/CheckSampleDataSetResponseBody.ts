@@ -14,7 +14,7 @@ export class CheckSampleDataSetResponseBody extends $dara.Model {
   /**
    * @remarks
    * The status of the built-in dataset. Valid values:
-   * - **SUCCEED**: Loaded successfully.
+   * - **SUCCEED**: Loaded.
    * 
    * - **INIT**: Loading.
    * 

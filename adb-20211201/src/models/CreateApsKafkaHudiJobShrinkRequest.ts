@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * The RAM role whose trusted entity is an Alibaba Cloud account. For more information about how to create a RAM role, see Create a RAM role for a trusted Alibaba Cloud account. In the RAM role, the Alibaba Cloud account to which AnalyticDB for MySQL belongs is configured as a trusted account for the Alibaba Cloud account to which Kafka belongs.
+   * The RAM role whose trusted entity is an Alibaba Cloud account. For more information about how to create a RAM role, see Create a RAM role for a trusted Alibaba Cloud account.
+   * The Alibaba Cloud account to which AnalyticDB for MySQL belongs must be configured as a trusted account for the Alibaba Cloud account to which the Kafka instance belongs in the RAM role.
    * 
    * @example
    * aps
@@ -24,7 +25,7 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
    * The advanced configurations.
    * 
    * @example
-   * -
+   * test.adv.config=value
    */
   advancedConfig?: string;
   /**
@@ -37,7 +38,7 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The cluster ID.
-   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the IDs of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the target region.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL Data Lakehouse Edition (3.0) clusters in the specified region.
    * 
    * This parameter is required.
    * 
@@ -56,8 +57,8 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The data output format. Valid values:
-   * - Single: the source is a single-line JSON record.
-   * - Multi: the source is a JSON array. A single JSON record must be output.
+   * Single: The source data is a single-line JSON record.
+   * Multi: The source data is a JSON array. A single JSON record must be output.
    * 
    * @example
    * Single
@@ -83,7 +84,7 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
   dbName?: string;
   /**
    * @remarks
-   * The full data synchronization configurations.
+   * The full synchronization configurations.
    * 
    * @example
    * 2ACU
@@ -91,7 +92,7 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
   fullComputeUnit?: string;
   /**
    * @remarks
-   * The advanced HUDI configurations for the target.
+   * The advanced Hudi configurations for the destination.
    * 
    * @example
    * hoodie.keep.min.commits=20
@@ -99,7 +100,7 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
   hudiAdvancedConfig?: string;
   /**
    * @remarks
-   * The incremental data synchronization configurations.
+   * The incremental synchronization configurations.
    * 
    * This parameter is required.
    * 
@@ -109,13 +110,13 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
   incrementalComputeUnit?: string;
   /**
    * @remarks
-   * Specifies the JSON nesting parse level. Valid values:
-   * - 0: does not parse JSON.
-   * - 1: parses one level.
-   * - 2: parses two levels.
-   * - 3: parses three levels.
-   * - 4: parses four levels.
-   * Default value: 1. For more information about the JSON nesting parse strategy, see JSON parsing levels and schema field inference examples.
+   * The JSON nesting parse level. Valid values:
+   * 0: does not parse the JSON data.
+   * 1: parses one level.
+   * 2: parses two levels.
+   * 3: parses three levels.
+   * 4: parses four levels.
+   * Default value: 1. For more information about the JSON nesting parse strategy, see JSON parse levels and schema field inference examples.
    * 
    * @example
    * 0
@@ -147,7 +148,7 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
   lakehouseId?: number;
   /**
    * @remarks
-   * The maximum number of messages to consume per trigger.
+   * The maximum number of messages consumed per trigger.
    * 
    * @example
    * 50000
@@ -155,7 +156,7 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
   maxOffsetsPerTrigger?: number;
   /**
    * @remarks
-   * The destination data lakehouse address, which is the complete OSS path.
+   * The destination data lakehouse address, which is a complete OSS path.
    * 
    * @example
    * oss://test-xx-zzz/yyy/
@@ -179,7 +180,7 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
   partitionSpecsShrink?: string;
   /**
    * @remarks
-   * The primary key settings, including the UUID strategy and the mapping strategy. Details:
+   * The primary key settings, including the UUID strategy and the mapping strategy.
    * UUID strategy: "Strategy": "uuid".
    * Mapping strategy:
    * "Strategy": "mapping",
@@ -187,8 +188,8 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
    *  "f1",
    *  "f2"
    * ],
-   * "RecordVersionField":"xxx"
-   * RecordVersionField specifies the HUDI record version.
+   * "RecordVersionField": "xxx"
+   * RecordVersionField specifies the Hudi record version.
    * 
    * @example
    * "Strategy": "mapping"
@@ -225,9 +226,9 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The starting consumption offset for Kafka. Valid values:
-   * - begin_cursor: the earliest offset.
-   * - end_cursor: the latest offset.
-   * - timestamp: a specified timestamp.
+   * begin_cursor: the earliest offset.
+   * end_cursor: the latest offset.
+   * timestamp: a specified timestamp.
    * 
    * This parameter is required.
    * 
@@ -247,15 +248,15 @@ export class CreateApsKafkaHudiJobShrinkRequest extends $dara.Model {
   tableName?: string;
   /**
    * @remarks
-   * The target generation rule.
+   * The destination generation rule.
    * 
    * @example
-   * xxx
+   * NEW
    */
   targetGenerateRule?: string;
   /**
    * @remarks
-   * The target type.
+   * The destination type.
    * 
    * @example
    * OSS

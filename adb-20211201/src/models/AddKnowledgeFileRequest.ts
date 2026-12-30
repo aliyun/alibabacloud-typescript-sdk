@@ -15,7 +15,7 @@ export class AddKnowledgeFileRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The file location. Only OSS paths are supported.
+   * The file location. Currently, only OSS paths are supported.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class AddKnowledgeFileRequest extends $dara.Model {
   fileType?: string;
   /**
    * @remarks
-   * Specifies whether the object is a directory.
+   * Specifies whether it is a directory.
    * 
    * @example
    * false
@@ -57,7 +57,7 @@ export class AddKnowledgeFileRequest extends $dara.Model {
   tags?: string;
   /**
    * @remarks
-   * The user who uploads the file to the knowledge base.
+   * The user who uploaded the knowledge base.
    * 
    * @example
    * user1

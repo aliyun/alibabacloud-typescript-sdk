@@ -45,7 +45,7 @@ export class AddKnowledgeUploadUserResponseBodyDataSkipped extends $dara.Model {
 export class AddKnowledgeUploadUserResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The address of the knowledge base file.
+   * The path of the knowledge base file.
    * 
    * @example
    * oss://bucketName/path/to/file.pfg
@@ -53,7 +53,7 @@ export class AddKnowledgeUploadUserResponseBodyData extends $dara.Model {
   fileLocation?: string;
   /**
    * @remarks
-   * The prompt message.
+   * The message.
    * 
    * @example
    * Successful
@@ -67,8 +67,8 @@ export class AddKnowledgeUploadUserResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * - **true**: Successful.
-   * - **false**: Failed.
+   * - **true**: The request is successful.
+   * - **false**: The request fails.
    * 
    * @example
    * true
@@ -76,7 +76,7 @@ export class AddKnowledgeUploadUserResponseBodyData extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The number of successfully added users.
+   * The number of users that are successfully added.
    * 
    * @example
    * 1

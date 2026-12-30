@@ -21,8 +21,8 @@ export class ModifyDBClusterRequest extends $dara.Model {
   AINodeSpec?: string;
   /**
    * @remarks
-   * The reserved compute resources. Valid values: 0 ACU to 4096 ACU. Step: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.
-   * > Include the unit when you specify this parameter.
+   * The reserved computing resources. Valid values: 0 ACU to 4096 ACU. Step size: 16. 1 ACU is approximately equal to 1 core and 4 GB of memory.
+   * > Specify the unit when you set this parameter.
    * 
    * @example
    * 16ACU
@@ -41,7 +41,7 @@ export class ModifyDBClusterRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * Specifies whether to allocate all reserved compute resources to the default resource group (user_default). Valid values:
+   * Specifies whether to allocate all reserved computing resources to the default resource group (user_default). Valid values:
    * - true (default): Yes.
    * - false: No.
    * 
@@ -61,7 +61,7 @@ export class ModifyDBClusterRequest extends $dara.Model {
   productForm?: string;
   /**
    * @remarks
-   * The target product version. When you switch from LegacyForm to IntegrationForm Enterprise Edition in-place, set this parameter to enterprise_version and specify ProductForm, ReservedNodeSize, and ReservedNodeCount at the same time.
+   * The target product edition. When you switch from LegacyForm to IntegrationForm Enterprise Edition in-place, set this parameter to enterprise_version, and specify ProductForm, ReservedNodeSize, and ReservedNodeCount at the same time.
    * 
    * @example
    * enterprise_version
@@ -79,9 +79,9 @@ export class ModifyDBClusterRequest extends $dara.Model {
   /**
    * @remarks
    * The number of reserved nodes. 
-   * - For Enterprise Edition, the default value is 3 and the step is 3.
+   * - For Enterprise Edition, the default value is 3, and the step size is 3.
    * - For Basic Edition, the default value is 1.
-   * > Specify this parameter only when ProductForm is set to IntegrationForm.
+   * > This parameter is required only when ProductForm is set to IntegrationForm.
    * 
    * @example
    * 3
@@ -90,7 +90,7 @@ export class ModifyDBClusterRequest extends $dara.Model {
   /**
    * @remarks
    * The node specifications for reserved storage resources. Valid values: 8 ACU, 12 ACU, and 16 ACU.
-   * > Include the unit when you specify this parameter. Specify this parameter only when ProductForm is set to IntegrationForm.
+   * > Specify the unit when you set this parameter. This parameter is required only when ProductForm is set to IntegrationForm.
    * 
    * @example
    * 8ACU
@@ -98,8 +98,24 @@ export class ModifyDBClusterRequest extends $dara.Model {
   reservedNodeSize?: string;
   /**
    * @remarks
-   * The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory.
-   * > Include the unit when you specify this parameter.
+   * The total number of paid routing controller (RC) nodes after the specification change. Valid values: 0 to 128. The actual available quantity is subject to instance limits. You can set this parameter to 0 when applicable, and free nodes are calculated separately. You can omit this parameter if you do not want to change the quantity. When you migrate a Data Warehouse Edition cluster to Enterprise Edition, you must purchase at least one paid routing controller node and specify this parameter together with RoutingControllerNodeSize.
+   * 
+   * @example
+   * 2
+   */
+  routingControllerNodeCountPaid?: number;
+  /**
+   * @remarks
+   * The target specification of a single routing controller (RC) node after the specification change, in ACUs. Pass a pure numeric string. For example, `4` indicates 4 ACUs. The available specifications are subject to the sales configurations in the region where the instance resides. You can omit this parameter if you do not want to change the specification. When you migrate a Data Warehouse Edition cluster to Enterprise Edition, you must specify this parameter together with RoutingControllerNodeCountPaid.
+   * 
+   * @example
+   * 4
+   */
+  routingControllerNodeSize?: string;
+  /**
+   * @remarks
+   * The reserved storage resources. Valid values: 0 ACU to 2064 ACU. Step size: 24. 1 ACU is approximately equal to 1 core and 4 GB of memory.
+   * > Specify the unit when you set this parameter.
    * 
    * @example
    * 24ACU
@@ -117,6 +133,8 @@ export class ModifyDBClusterRequest extends $dara.Model {
       regionId: 'RegionId',
       reservedNodeCount: 'ReservedNodeCount',
       reservedNodeSize: 'ReservedNodeSize',
+      routingControllerNodeCountPaid: 'RoutingControllerNodeCountPaid',
+      routingControllerNodeSize: 'RoutingControllerNodeSize',
       storageResource: 'StorageResource',
     };
   }
@@ -133,6 +151,8 @@ export class ModifyDBClusterRequest extends $dara.Model {
       regionId: 'string',
       reservedNodeCount: 'number',
       reservedNodeSize: 'string',
+      routingControllerNodeCountPaid: 'number',
+      routingControllerNodeSize: 'string',
       storageResource: 'string',
     };
   }

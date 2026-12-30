@@ -16,7 +16,7 @@ export class CreateApsWebhookShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The node type. Valid values:
-   * - ResultExport: SLS or OSS export task.
+   * - ResultExport: SLS/OSS export task.
    * 
    * This parameter is required.
    * 

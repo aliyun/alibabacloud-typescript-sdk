@@ -48,12 +48,12 @@ export class DescribeAPSADBInstancesResponseBodyItems extends $dara.Model {
    * The specifications of reserved storage resources.
    * 
    * @example
-   * 24ACU
+   * 24
    */
   storageResource?: number;
   /**
    * @remarks
-   * The zone ID of the cluster.
+   * The ID of the zone where the cluster is deployed.
    * 
    * @example
    * cn-hangzhou-h
@@ -111,10 +111,10 @@ export class DescribeAPSADBInstancesResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The list of items.
+   * The list.
    * 
    * @example
-   * [{"DBClusterId":"amv-example","DBClusterDescription":"Example cluster"}]
+   * [{"DBClusterId":"amv-example","DBClusterDescription":"Sample cluster"}]
    */
   items?: DescribeAPSADBInstancesResponseBodyItems[];
   /**
@@ -163,7 +163,7 @@ export class DescribeAPSADBInstancesResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of returned entries.
+   * The total number of entries returned.
    * 
    * @example
    * 100

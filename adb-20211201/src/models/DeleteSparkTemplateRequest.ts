@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSparkTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL Data Lakehouse Edition cluster.
+   * <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
+   * <props="intl">The ID of the Data Lakehouse Edition cluster.
    * 
    * This parameter is required.
    * 
@@ -15,13 +16,9 @@ export class DeleteSparkTemplateRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The directory ID or application ID of the template files that you want to delete.
-   * 
-   * > 
-   * 
-   * *   You can call the [GetSparkTemplateFullTree](https://help.aliyun.com/document_detail/612467.html) operation to query the directory ID or application ID.
-   * 
-   * *   When you specify a directory ID, the directory and all template files that are included in the directory are deleted.
+   * The directory ID or application ID of the template file to delete.
+   * > - You can call the [GetSparkTemplateFullTree](https://help.aliyun.com/document_detail/612467.html) operation to query the directory ID or application ID.
+   * - If you specify a directory ID, the directory and all application template files in the directory are deleted.
    * 
    * This parameter is required.
    * 

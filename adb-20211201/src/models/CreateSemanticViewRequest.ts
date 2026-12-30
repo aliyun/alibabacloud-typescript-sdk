@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateSemanticViewRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ADB cluster.
+   * The AnalyticDB for MySQL cluster ID.
    * 
    * This parameter is required.
    * 
@@ -25,7 +25,7 @@ export class CreateSemanticViewRequest extends $dara.Model {
   definition?: string;
   /**
    * @remarks
-   * The name of the schema.
+   * The schema name.
    * 
    * This parameter is required.
    * 

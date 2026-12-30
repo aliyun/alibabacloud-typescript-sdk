@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeApsHiveWorkloadResponseBodyApsWorkload extends $dara.Model {
   /**
    * @remarks
-   * The advanced configuration.
+   * The advanced configurations.
    * 
    * @example
    * test.adv.config=value
@@ -13,7 +13,7 @@ export class DescribeApsHiveWorkloadResponseBodyApsWorkload extends $dara.Model 
   advancedConfig?: string;
   /**
    * @remarks
-   * The handling strategy for databases or tables with the same name in the destination.
+   * The handling strategy for databases or tables with the same name at the destination.
    * 
    * @example
    * Intercept
@@ -72,7 +72,7 @@ export class DescribeApsHiveWorkloadResponseBodyApsWorkload extends $dara.Model 
    * The Hive metastore URL.
    * 
    * @example
-   * -
+   * thrift://metastore.example.com:9083
    */
   metaStoreUri?: string;
   /**

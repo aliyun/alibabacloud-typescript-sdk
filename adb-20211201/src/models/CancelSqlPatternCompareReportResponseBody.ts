@@ -13,7 +13,7 @@ export class CancelSqlPatternCompareReportResponseBody extends $dara.Model {
   cancelTime?: string;
   /**
    * @remarks
-   * Indicates whether the report is canceled. true is returned if the cancellation is successful or if the report is repeatedly canceled.
+   * Indicates whether the report is canceled. Returns true upon successful or repeated cancellation.
    * 
    * @example
    * true

@@ -23,7 +23,7 @@ export class DescribeApsProgressRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the data link task.
+   * The data link task ID. Before calling this operation, create and start an ADB cluster by calling CreateDBCluster, and configure the RAM service-linked role required for APS. Then, create a data source by calling CreateApsDatasoure and create a workload by calling CreateApsHiveJob or CreateApsSlsADBJob. The ID returned in the Data field of the response is the value of this parameter, in the format of aps-aa11111aa1aa1a1a.
    * 
    * This parameter is required.
    * 

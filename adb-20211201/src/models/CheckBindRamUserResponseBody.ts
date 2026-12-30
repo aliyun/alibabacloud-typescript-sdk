@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CheckBindRamUserResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 2FB9DCA3-DA56-5B43-A9A0-68E3D0E6AA84
@@ -13,7 +13,7 @@ export class CheckBindRamUserResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The result returned by the node. Valid values:
+   * The node return result. Valid values:
    * - **true**: The current Resource Access Management (RAM) user is attached to a database account.
    * - **false**: The current Resource Access Management (RAM) user is not attached to a database account.
    * 

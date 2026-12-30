@@ -6,7 +6,7 @@ export class ConfigureResultExportShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The cluster ID.
-   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the cluster IDs of all AnalyticDB for MySQL clusters in the destination region.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters in the specified region.
    * 
    * This parameter is required.
    * 
@@ -18,8 +18,8 @@ export class ConfigureResultExportShrinkRequest extends $dara.Model {
    * @remarks
    * The export type. Valid values:
    * 
-   * - SLS: Exports data to SLS.
-   * - OSS: Exports data to OSS.
+   * - SLS: Exports data to Simple Log Service (SLS).
+   * - OSS: Exports data to Object Storage Service (OSS).
    * 
    * @example
    * SLS
@@ -27,7 +27,7 @@ export class ConfigureResultExportShrinkRequest extends $dara.Model {
   exportType?: string;
   /**
    * @remarks
-   * The OSS configuration information when the export destination is OSS.
+   * The OSS configuration information when the export type is OSS.
    */
   ossInfoShrink?: string;
   /**
@@ -42,7 +42,7 @@ export class ConfigureResultExportShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The SLS configuration information when the export destination is SLS.
+   * The SLS configuration information when the export type is SLS.
    */
   slsInfoShrink?: string;
   static names(): { [key: string]: string } {

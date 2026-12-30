@@ -5,12 +5,12 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeResourceGroupSpecResponseBodySpecs extends $dara.Model {
   /**
    * @remarks
-   * The allocation units supported by this specification.
+   * The list of allocation units supported by the specification.
    */
   allocateUnits?: string[];
   /**
    * @remarks
-   * The maximum number of resource groups that can be used with this specification.
+   * The maximum quantity that can be used for the specification.
    * 
    * @example
    * 8
@@ -65,7 +65,7 @@ export class DescribeResourceGroupSpecResponseBodySpecs extends $dara.Model {
 export class DescribeResourceGroupSpecResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The request ID.
+   * requestId
    * 
    * @example
    * 10226189-4391-5B10-97AF-5CA5XXXXXXX
@@ -73,7 +73,7 @@ export class DescribeResourceGroupSpecResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The queried specifications.
+   * The list of specifications.
    */
   specs?: DescribeResourceGroupSpecResponseBodySpecs[];
   static names(): { [key: string]: string } {

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeDownloadRecordsResponseBodyRecords extends $dara.Model {
   /**
    * @remarks
-   * The ID of the download task.
+   * The download task ID.
    * 
    * @example
    * 636890
@@ -13,7 +13,7 @@ export class DescribeDownloadRecordsResponseBodyRecords extends $dara.Model {
   downloadId?: number;
   /**
    * @remarks
-   * The exception message returned if the download task fails.
+   * The exception message returned when the download task fails.
    * 
    * @example
    * The query result is empty.
@@ -30,12 +30,9 @@ export class DescribeDownloadRecordsResponseBodyRecords extends $dara.Model {
   /**
    * @remarks
    * The task status. Valid values:
-   * 
-   * - **running**: The task is in progress.
-   * 
-   * - **finished**: The task is complete.
-   * 
-   * - **failed**: The task failed.
+   * - **running**: Downloading.
+   * - **finished**: Completed.
+   * - **failed**: Failed.
    * 
    * @example
    * finished
@@ -43,7 +40,7 @@ export class DescribeDownloadRecordsResponseBodyRecords extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The download URL of the result file.
+   * The file download URL.
    */
   url?: string;
   static names(): { [key: string]: string } {
@@ -78,7 +75,7 @@ export class DescribeDownloadRecordsResponseBodyRecords extends $dara.Model {
 export class DescribeDownloadRecordsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The authentication failure message.
+   * The authentication failure information.
    * 
    * @example
    * Authentication failed.
@@ -86,7 +83,7 @@ export class DescribeDownloadRecordsResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * A list of download tasks.
+   * The details.
    */
   records?: DescribeDownloadRecordsResponseBodyRecords[];
   /**

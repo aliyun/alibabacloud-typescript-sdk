@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListKnowledgeTagsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ADB instance ID.
+   * The ID of the ADB instance.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListKnowledgeTagsRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The file ID.
+   * The ID of the file.
    * 
    * @example
    * 2112314
@@ -23,7 +23,7 @@ export class ListKnowledgeTagsRequest extends $dara.Model {
   fileId?: string;
   /**
    * @remarks
-   * The location of the knowledge base document.
+   * The address of the knowledge base document.
    * 
    * @example
    * oss://bucket/doc.pdf

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteApsWebhookResponseBody extends $dara.Model {
   /**
    * @remarks
-   * API status or POP error code.
+   * The API status or POP error code.
    * 
    * @example
    * 200
@@ -13,7 +13,7 @@ export class DeleteApsWebhookResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The cluster ID.
+   * The instance ID.
    * 
    * @example
    * amv-uf63i4ij56b***
@@ -45,7 +45,7 @@ export class DeleteApsWebhookResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The unique ID of the request.
+   * The request ID.
    * 
    * @example
    * exampleRequestId
@@ -53,7 +53,7 @@ export class DeleteApsWebhookResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the operation is successful.
    * 
    * @example
    * true

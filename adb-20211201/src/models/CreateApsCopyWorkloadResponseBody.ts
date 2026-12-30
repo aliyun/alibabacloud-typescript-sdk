@@ -13,10 +13,10 @@ export class CreateApsCopyWorkloadResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The deleted application information.
+   * The information about the deleted application.
    * 
    * @example
-   * -
+   * {"test":"test","test2":1}
    */
   data?: { [key: string]: any };
   /**
@@ -30,8 +30,8 @@ export class CreateApsCopyWorkloadResponseBody extends $dara.Model {
   /**
    * @remarks
    * The additional information about the call result. Valid values:
-   * - If the request is normal, Success is returned.
-   * - If the request is abnormal, a specific error code is returned.
+   * - Success: The request is normal.
+   * - Specific error code: The request is abnormal.
    * 
    * @example
    * Success

@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class ListLakeStoragesResponseBodyItemsPermissions extends $dara.Model {
   /**
    * @remarks
-   * The database account ID.
+   * The account ID.
    * 
    * @example
-   * -
+   * 1234567890123456
    */
   account?: string;
   /**
    * @remarks
-   * The read permissions.
+   * The read permission.
    * 
    * @example
    * true
@@ -21,15 +21,15 @@ export class ListLakeStoragesResponseBodyItemsPermissions extends $dara.Model {
   read?: boolean;
   /**
    * @remarks
-   * The type of the database account.
+   * The account type.
    * 
    * @example
-   * -
+   * CUSTOMER
    */
   type?: string;
   /**
    * @remarks
-   * The write permissions.
+   * The write permission.
    * 
    * @example
    * false
@@ -65,7 +65,7 @@ export class ListLakeStoragesResponseBodyItemsPermissions extends $dara.Model {
 export class ListLakeStoragesResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The time when the lake storage was created.
+   * The creation time. The time is displayed in UTC in the ISO 8601 format (yyyy-MM-ddTHH:mm:ssZ).
    * 
    * @example
    * 2021-04-01T09:50:18Z
@@ -81,7 +81,7 @@ export class ListLakeStoragesResponseBodyItems extends $dara.Model {
   creatorUid?: string;
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL cluster.
+   * The ADB instance ID.
    * 
    * @example
    * amv-*******
@@ -89,7 +89,7 @@ export class ListLakeStoragesResponseBodyItems extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The description of the lake storage.
+   * The lake storage description.
    * 
    * @example
    * Create a role to run ROS StackGroups.
@@ -97,7 +97,7 @@ export class ListLakeStoragesResponseBodyItems extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The size of data files.
+   * The size of the data file.
    * 
    * @example
    * 651
@@ -108,7 +108,7 @@ export class ListLakeStoragesResponseBodyItems extends $dara.Model {
    * The unique identifier of the lake storage.
    * 
    * @example
-   * -
+   * adb-lake-cn-shanghai-11aa11a111
    */
   lakeStorageId?: string;
   /**
@@ -121,7 +121,7 @@ export class ListLakeStoragesResponseBodyItems extends $dara.Model {
   operatorUid?: string;
   /**
    * @remarks
-   * The queried lake storage.
+   * The owner UID.
    * 
    * @example
    * 123456
@@ -129,10 +129,10 @@ export class ListLakeStoragesResponseBodyItems extends $dara.Model {
   ownerUid?: string;
   /**
    * @remarks
-   * The permissions on the lake storage.
+   * The lake storage permissions.
    * 
    * @example
-   * -
+   * [{"Account":"1234567890123456","Read":true,"Write":true}]
    */
   permissions?: ListLakeStoragesResponseBodyItemsPermissions[];
   /**
@@ -145,7 +145,7 @@ export class ListLakeStoragesResponseBodyItems extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The number of tables.
+   * The number of databases and tables.
    * 
    * @example
    * 30
@@ -153,7 +153,7 @@ export class ListLakeStoragesResponseBodyItems extends $dara.Model {
   tableCount?: number;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of data rows.
    * 
    * @example
    * 30
@@ -161,7 +161,7 @@ export class ListLakeStoragesResponseBodyItems extends $dara.Model {
   totalRows?: number;
   /**
    * @remarks
-   * The total storage size.
+   * The total storage capacity.
    * 
    * @example
    * 111333
@@ -169,7 +169,7 @@ export class ListLakeStoragesResponseBodyItems extends $dara.Model {
   totalStorage?: string;
   /**
    * @remarks
-   * The time when the lake storage was last updated.
+   * The update time. The time is displayed in UTC in the ISO 8601 format (yyyy-MM-ddTHH:mm:ssZ).
    * 
    * @example
    * 2024-03-15T02:24:32
@@ -228,7 +228,7 @@ export class ListLakeStoragesResponseBodyItems extends $dara.Model {
 export class ListLakeStoragesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code or the error code.
+   * The API status code or POP error code.
    * 
    * @example
    * 200
@@ -236,7 +236,7 @@ export class ListLakeStoragesResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The response code. The status code 200 indicates that the request was successful.
+   * The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.
    * 
    * @example
    * 200
@@ -244,18 +244,17 @@ export class ListLakeStoragesResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The queried lake storages.
+   * The array of returned example directories.
    * 
    * @example
-   * -
+   * [{"Description":"Sample lake storage"}]
    */
   items?: ListLakeStoragesResponseBodyItems[];
   /**
    * @remarks
-   * The returned message. Valid values:
-   * 
-   * *   If the request was successful, a success message is returned.****
-   * *   If the request failed, an error message is returned.
+   * The additional information about the call result. Valid values:
+   * - **Ok**: The request was successful.                                
+   * - Specific error code: An exception occurred during the request.
    * 
    * @example
    * Success
@@ -263,7 +262,7 @@ export class ListLakeStoragesResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The token that is used for paging when the number of results is greater than the value of MaxResults.
+   * The pagination token used when the total number of results exceeds MaxResults.
    * 
    * @example
    * 1
@@ -287,10 +286,10 @@ export class ListLakeStoragesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the dry run succeeds. Valid values:
+   * The precheck result. Valid values:
    * 
-   * *   **true**
-   * *   **false**
+   * - **success**: The check passed.
+   * - **false**: The check failed.
    * 
    * @example
    * true
@@ -298,7 +297,7 @@ export class ListLakeStoragesResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of records.
    * 
    * @example
    * 30

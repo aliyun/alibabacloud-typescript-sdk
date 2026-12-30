@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class RemoveKnowledgeTagsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the database cluster.
+   * The database cluster ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class RemoveKnowledgeTagsRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The ID of the file.
+   * The file ID.
    * 
    * @example
    * 2131234

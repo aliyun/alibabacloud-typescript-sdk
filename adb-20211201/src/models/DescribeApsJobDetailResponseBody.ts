@@ -29,7 +29,7 @@ export class DescribeApsJobDetailResponseBodyAPSJobDetail extends $dara.Model {
   destinationEndpointRegion?: string;
   /**
    * @remarks
-   * The partition list.
+   * The list of partitions.
    * 
    * @example
    * {}

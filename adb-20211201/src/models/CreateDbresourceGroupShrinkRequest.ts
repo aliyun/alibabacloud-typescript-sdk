@@ -30,7 +30,7 @@ export class CreateDBResourceGroupShrinkRequest extends $dara.Model {
   classification?: string;
   /**
    * @remarks
-   * The reserved parameter. This parameter is not applicable.
+   * The reserved parameter.
    * 
    * @example
    * AutoScale
@@ -38,7 +38,7 @@ export class CreateDBResourceGroupShrinkRequest extends $dara.Model {
   clusterMode?: string;
   /**
    * @remarks
-   * The reserved parameter. This parameter is not applicable.
+   * The reserved parameter.
    * 
    * @example
    * 24ACU
@@ -116,7 +116,7 @@ export class CreateDBResourceGroupShrinkRequest extends $dara.Model {
   groupType?: string;
   /**
    * @remarks
-   * The reserved parameter. This parameter is not applicable.
+   * The reserved parameter.
    * 
    * @example
    * 1
@@ -142,7 +142,7 @@ export class CreateDBResourceGroupShrinkRequest extends $dara.Model {
   maxGpuQuantity?: number;
   /**
    * @remarks
-   * The reserved parameter. This parameter is not applicable.
+   * The reserved parameter.
    * 
    * @example
    * 1
@@ -184,15 +184,15 @@ export class CreateDBResourceGroupShrinkRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The job routing rules.
+   * The job delivery rules.
    */
   rulesShrink?: string;
   /**
    * @remarks
-   * The scale-out policy for the resource group. Valid values:
-   * - AutoScaling: enables the AutoScaling policy for auto scaling.
-   * - Disable: disables auto scaling.
-   * - MultiCluster: enables the MultiCluster policy for auto scaling.
+   * The scale-out policy of the resource group. Valid values:
+   * - AutoScaling: enables the AutoScaling auto-elastic policy.
+   * - Disable: disables auto-elasticity.
+   * - MultiCluster: enables the MultiCluster auto-elastic policy.
    * 
    * @example
    * AutoScaling
@@ -208,7 +208,7 @@ export class CreateDBResourceGroupShrinkRequest extends $dara.Model {
   specName?: string;
   /**
    * @remarks
-   * The name of the target resource group.
+   * The name of the destination resource group.
    * 
    * @example
    * test

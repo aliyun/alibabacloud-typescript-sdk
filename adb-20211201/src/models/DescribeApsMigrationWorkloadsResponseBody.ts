@@ -24,7 +24,7 @@ export class DescribeApsMigrationWorkloadsResponseBodyMigrationWorkloads extends
    * The error message.
    * 
    * @example
-   * The task execution failed
+   * Task execution failed
    */
   failedMsg?: string;
   /**
@@ -164,7 +164,7 @@ export class DescribeApsMigrationWorkloadsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of entries returned.
    * 
    * @example
    * 0

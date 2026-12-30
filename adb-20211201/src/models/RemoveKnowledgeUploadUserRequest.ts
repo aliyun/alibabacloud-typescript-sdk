@@ -31,7 +31,7 @@ export class RemoveKnowledgeUploadUserRequest extends $dara.Model {
   fileLocation?: string;
   /**
    * @remarks
-   * The JSON string of the array of authorized users to delete.
+   * The JSON string of the authorized users to remove.
    * 
    * This parameter is required.
    * 

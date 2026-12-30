@@ -21,7 +21,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoAtmConfig extends $dar
   authNodeSpec?: string;
   /**
    * @remarks
-   * The number of write nodes.
+   * The number of insert nodes.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoAtmConfig extends $dar
   insertNodeNum?: string;
   /**
    * @remarks
-   * The write node specifications.
+   * The insert node specifications.
    * 
    * @example
    * 8ACU
@@ -37,7 +37,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoAtmConfig extends $dar
   insertNodeSpec?: string;
   /**
    * @remarks
-   * The cache size of query nodes.
+   * The cache size of the select node.
    * 
    * @example
    * 10
@@ -45,7 +45,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoAtmConfig extends $dar
   selectNodeCacheSize?: string;
   /**
    * @remarks
-   * The number of query nodes.
+   * The number of select nodes.
    * 
    * @example
    * 1
@@ -53,7 +53,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoAtmConfig extends $dar
   selectNodeNum?: string;
   /**
    * @remarks
-   * The query node specifications.
+   * The select node specifications.
    * 
    * @example
    * 8ACU
@@ -61,7 +61,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoAtmConfig extends $dar
   selectNodeSpec?: string;
   /**
    * @remarks
-   * The disk size of storage nodes.
+   * The disk size of the storage node.
    * 
    * @example
    * 100
@@ -69,7 +69,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoAtmConfig extends $dar
   storageNodeDiskSize?: string;
   /**
    * @remarks
-   * The disk type of storage nodes.
+   * The disk type of the storage node.
    * 
    * @example
    * essd_pl1
@@ -135,7 +135,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoAtmConfig extends $dar
 export class DescribeDBResourceGroupResponseBodyGroupsInfoGpuElasticPlanRules extends $dara.Model {
   /**
    * @remarks
-   * The end time specified by a cron expression. The interval must be at least 1 hour.
+   * The end time in cron expression format. The interval must be no less than 1 hour.
    * 
    * @example
    * 0 0 3 * * ?
@@ -143,7 +143,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoGpuElasticPlanRules ex
   endCronExpression?: string;
   /**
    * @remarks
-   * The start time specified by a cron expression. The interval must be at least 1 hour.
+   * The start time in cron expression format. The interval must be no less than 1 hour.
    * 
    * @example
    * 0 0 2 * * ?
@@ -175,7 +175,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoGpuElasticPlanRules ex
 export class DescribeDBResourceGroupResponseBodyGroupsInfoGpuElasticPlan extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether the plan is enabled.
+   * Indicates whether the plan is enabled.
    * 
    * @example
    * false
@@ -231,7 +231,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoRayConfigAppConfigImag
   inferenceEngine?: string;
   /**
    * @remarks
-   * The LLM model.
+   * The LLM.
    * 
    * @example
    * Deepseek-R1
@@ -408,7 +408,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoRayConfigWorkerGroups 
   workerDiskCapacity?: string;
   /**
    * @remarks
-   * The resource specification of the worker.
+   * The specification name of the worker.
    * 
    * @example
    * large
@@ -466,14 +466,13 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoRayConfig extends $dar
   appConfig?: DescribeDBResourceGroupResponseBodyGroupsInfoRayConfigAppConfig;
   /**
    * @remarks
-   * The type of the Ray cluster. Valid values:
+   * The Ray cluster type. Valid values:
    * 
-   * - BASIC: The basic type. High availability is not supported.
-   * 
-   * - HIGH_AVAILABILITY: The high-availability type.
+   * - **Basic**: the basic type, which does not support high availability.
+   * - **HighAvailability**: the high-availability type.
    * 
    * @example
-   * BASIC
+   * Basic
    */
   category?: string;
   /**
@@ -555,7 +554,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfoRayConfig extends $dar
   storageMounts?: DescribeDBResourceGroupResponseBodyGroupsInfoRayConfigStorageMounts[];
   /**
    * @remarks
-   * The custom Python dependencies for RayCluster. Specify the content in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are supported, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported. Shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.
+   * The custom Python dependencies for RayCluster. Specify the content in the requirements.txt format, with one pip dependency per line. A maximum of 200 lines are supported, and each line cannot exceed 512 characters. Version constraints, extras, PEP 440 direct URLs, and # comments are supported, but shell metacharacters are not supported. This parameter applies only to AI resource groups of the RayCluster type.
    * 
    * @example
    * numpy==1.24.0
@@ -680,7 +679,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   atmConfig?: DescribeDBResourceGroupResponseBodyGroupsInfoAtmConfig;
   /**
    * @remarks
-   * The auto-stop interval. The value is in the format of a number followed by "m", which indicates minutes. Valid values range from 0m or 5m to 10080m. A value of 0m indicates that the resource group does not automatically stop.
+   * The automatic stop time. The value is in the format of a number followed by "m", which indicates minutes. Valid values range from 0m or 5m to 10080m. A value of 0m indicates that the resource group does not automatically stop.
    * 
    * @example
    * 0m
@@ -689,6 +688,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   /**
    * @remarks
    * The classification of the resource group. Valid values:
+   * 
    * - SQL
    * - SparkSQL
    * - MultiCluster
@@ -724,7 +724,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The minimum elastic computing resources, in ACUs.
+   * The minimum elastic compute resources, in ACUs.
    * 
    * @example
    * 16ACU
@@ -732,9 +732,9 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   elasticMinComputeResource?: string;
   /**
    * @remarks
-   * Specifies whether to enable the spot instance feature for the resource group. After you enable this feature, the unit price of resources decreases, but the instances may be released. Valid values:
-   * - **True**: Enables the spot instance feature.
-   * - **False**: Disables the spot instance feature.
+   * Specifies whether to enable the spot instance feature for the resource group. After you enable spot instances, the unit price of resources decreases, but the instances may be released. Valid values:
+   * - **True**: enables the spot instance feature.
+   * - **False**: disables the spot instance feature.
    * 
    * This parameter can be set to True only for Job resource groups.
    * 
@@ -760,7 +760,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   engineParams?: { [key: string]: any };
   /**
    * @remarks
-   * The GPU time-based elastic plan.
+   * The GPU time-based elastic scaling plan.
    */
   gpuElasticPlan?: DescribeDBResourceGroupResponseBodyGroupsInfoGpuElasticPlan;
   /**
@@ -776,7 +776,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
    * The resource group type. Valid values:
    * - **Interactive**
    * - **Job**
-   * > For more information about resource groups in Data Lakehouse Edition, see [Resource groups in Data Lakehouse Edition](https://help.aliyun.com/document_detail/428610.html).
+   * > For more information about Data Lakehouse Edition resource groups, see [Resource group overview (Data Lakehouse Edition)](https://help.aliyun.com/document_detail/428610.html).
    * 
    * @example
    * Job
@@ -800,7 +800,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   maxClusterCount?: number;
   /**
    * @remarks
-   * The maximum reserved computing resources, in ACUs.
+   * The maximum reserved compute resources, in ACUs.
    * 
    * @example
    * 512ACU
@@ -816,7 +816,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   maxGpuQuantity?: number;
   /**
    * @remarks
-   * The message of the job routing rule.
+   * The message of the job delivery rule.
    * 
    * This parameter is required.
    * 
@@ -834,7 +834,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   minClusterCount?: number;
   /**
    * @remarks
-   * The minimum reserved computing resources, in ACUs.
+   * The minimum reserved compute resources, in ACUs.
    * 
    * @example
    * 0ACU
@@ -855,7 +855,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   rayConfig?: DescribeDBResourceGroupResponseBodyGroupsInfoRayConfig;
   /**
    * @remarks
-   * The job routing rules.
+   * The job delivery rules.
    */
   rules?: DescribeDBResourceGroupResponseBodyGroupsInfoRules[];
   /**
@@ -869,9 +869,10 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   /**
    * @remarks
    * The scale-out policy of the resource group. Valid values:
-   * - AutoScaling: enables the AutoScaling policy.
-   * - Disable: disables auto scaling.
-   * - MultiCluster: enables the MultiCluster policy.
+   * 
+   * - AutoScaling: Enables the AutoScaling policy.
+   * - Disable: Disables auto scaling.
+   * - MultiCluster: Enables the MultiCluster policy.
    * 
    * @example
    * AutoScaling
@@ -908,7 +909,7 @@ export class DescribeDBResourceGroupResponseBodyGroupsInfo extends $dara.Model {
   targetResourceGroupName?: string;
   /**
    * @remarks
-   * The time when the resource group was updated. The time is displayed in UTC in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format.
+   * The update time. The time is displayed in UTC in the <i>yyyy-MM-ddTHH:mm:ssZ</i> format.
    * 
    * @example
    * 2022-08-31T03:34:30Z

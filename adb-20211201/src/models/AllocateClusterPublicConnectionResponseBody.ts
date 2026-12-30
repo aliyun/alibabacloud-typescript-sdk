@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class AllocateClusterPublicConnectionResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 868EF07F-D0B2-5043-B092-0C14CD00B65A

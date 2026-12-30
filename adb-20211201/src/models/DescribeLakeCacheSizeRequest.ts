@@ -16,7 +16,7 @@ export class DescribeLakeCacheSizeRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The region ID of the instance. The value must be the same as the region of the instance specified by DBClusterId.
+   * The ID of the region where the instance resides. The value must be the same as the region of the instance specified by DBClusterId.
    * 
    * @example
    * cn-beijing

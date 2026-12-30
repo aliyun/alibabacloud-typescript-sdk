@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class GetKnowledgeRecallRequest extends $dara.Model {
   /**
    * @remarks
+   * The query configuration for retrieval. Use the k1=v1;k2=v2 format and separate configuration items with semicolons.
+   * 
+   * @example
+   * max_chunks_per_file=2;max_bytes_per_file=4096
+   */
+  config?: string;
+  /**
+   * @remarks
    * The ID of the AnalyticDB for MySQL cluster.
    * 
    * This parameter is required.
@@ -15,7 +23,7 @@ export class GetKnowledgeRecallRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The array of images to search for image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image and the mime_type key to the image format. For more information, see the examples.
+   * The array of images to search for during image retrieval. Currently, only one image is supported. The image must be Base64-encoded and passed in JSON format. Set the base64 key to the encoded image result and the mime_type key to the image format. For more information, see the examples.
    * 
    * @example
    * [{"base64": "/9j/4AAQSkZJRgABAQ...", "mime_type": "image/jpeg"}]
@@ -73,6 +81,7 @@ export class GetKnowledgeRecallRequest extends $dara.Model {
   user?: string;
   static names(): { [key: string]: string } {
     return {
+      config: 'Config',
       DBClusterId: 'DBClusterId',
       images: 'Images',
       path: 'Path',
@@ -86,6 +95,7 @@ export class GetKnowledgeRecallRequest extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      config: 'string',
       DBClusterId: 'string',
       images: 'string',
       path: 'string',

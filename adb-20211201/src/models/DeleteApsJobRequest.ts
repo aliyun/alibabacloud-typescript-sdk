@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteApsJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The job ID.
+   * The task ID.
    * 
    * This parameter is required.
    * 
@@ -16,8 +16,7 @@ export class DeleteApsJobRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * 
-   * >  You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the most recent region list.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
    * 
    * This parameter is required.
    * 

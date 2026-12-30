@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateOssSubDirectoryResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The client CRC check value.
+   * The client CRC checksum.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class CreateOssSubDirectoryResponseBodyData extends $dara.Model {
   clientCRC?: number;
   /**
    * @remarks
-   * The ETag of the OSS path.
+   * The tag of the OSS path.
    * 
    * @example
    * 1
@@ -70,7 +70,7 @@ export class CreateOssSubDirectoryResponseBody extends $dara.Model {
   data?: CreateOssSubDirectoryResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code returned. A value of 200 indicates that the request was successful.
+   * The HTTP status code returned for the request. A status code of 200 indicates that the request was sent successfully.
    * 
    * @example
    * 200
@@ -79,8 +79,8 @@ export class CreateOssSubDirectoryResponseBody extends $dara.Model {
   /**
    * @remarks
    * The additional information about the call result. Valid values:
-   * - If the request was successful, **Success** is returned.                                
-   * - If the request failed, a specific error code is returned.
+   * - **Success**: The request is successful.                                
+   * - Specific error code: Returned when an exception occurs.
    * 
    * @example
    * Success
@@ -96,9 +96,9 @@ export class CreateOssSubDirectoryResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * Indicates whether the call is successful. Valid values:
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
    * 
    * @example
    * True

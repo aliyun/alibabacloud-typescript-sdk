@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList extends $dara.Model {
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter. This parameter is not applicable.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList exte
   clusterMode?: string;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter. This parameter is not applicable.
    * 
    * @example
    * 0
@@ -23,12 +23,11 @@ export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList exte
   clusterSizeResource?: string;
   /**
    * @remarks
-   * Indicates whether the preemptible instance feature is enabled for the resource group. After the preemptible instance feature is enabled, you are charged for resources at a lower unit price but the resources are probably released. Valid values:
+   * Specifies whether the spot instance feature is enabled for the resource group. After you enable spot instances, the unit price of resources decreases, but the instances may be released. Valid values:
+   * - **True**: The spot instance feature is enabled.
+   * - **False**: The spot instance feature is disabled.
    * 
-   * *   **true**
-   * *   **false**
-   * 
-   * The True value is returned only for job resource groups.
+   * This parameter can be set to True only for job resource groups.
    * 
    * @example
    * true
@@ -36,7 +35,7 @@ export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList exte
   enableSpot?: boolean;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter. This parameter is not applicable.
    * 
    * @example
    * 0
@@ -44,7 +43,7 @@ export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList exte
   maxClusterCount?: number;
   /**
    * @remarks
-   * The maximum amount of reserved computing resources.
+   * The maximum reserved compute resources, in ACUs.
    * 
    * @example
    * 128ACU
@@ -52,7 +51,7 @@ export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList exte
   maxComputeResource?: string;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter. This parameter is not applicable.
    * 
    * @example
    * 0
@@ -60,7 +59,7 @@ export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList exte
   minClusterCount?: number;
   /**
    * @remarks
-   * The minimum amount of reserved computing resources.
+   * The minimum reserved compute resources, in ACUs.
    * 
    * @example
    * 16ACU
@@ -76,7 +75,7 @@ export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList exte
   poolId?: number;
   /**
    * @remarks
-   * The name of the resource group.
+   * The resource group name.
    * 
    * @example
    * testadb
@@ -84,7 +83,7 @@ export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList exte
   poolName?: string;
   /**
    * @remarks
-   * The type of the resource group.
+   * The resource group type.
    * 
    * @example
    * interactive
@@ -92,7 +91,7 @@ export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList exte
   poolType?: string;
   /**
    * @remarks
-   * The user of the resource group.
+   * The users in the resource group.
    * 
    * @example
    * user1
@@ -100,7 +99,7 @@ export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList exte
   poolUsers?: string;
   /**
    * @remarks
-   * A reserved parameter.
+   * The reserved parameter. This parameter is not applicable.
    * 
    * @example
    * 0
@@ -108,11 +107,10 @@ export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList exte
   runningClusterCount?: number;
   /**
    * @remarks
-   * The status of the resource group. Valid values:
-   * 
-   * *   **running**
-   * *   **deleting**
-   * *   **scaling**
+   * The resource group status. Valid values:
+   * - **running**: The resource group is running.
+   * - **deleting**: The resource group is being deleted.
+   * - **scaling**: The resource group is undergoing a specification change.
    * 
    * @example
    * running
@@ -166,7 +164,7 @@ export class DescribeClusterResourceDetailResponseBodyDataResourceGroupList exte
 export class DescribeClusterResourceDetailResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The amount of reserved computing resources. Unit: AnalyticDB compute units (ACUs). Valid values: 0 to 4096. The value must be in increments of 16 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.
+   * The reserved compute resources. Valid values: 0 to 4096 ACUs, in steps of 16. One ACU is approximately equal to 1 core and 4 GB of memory.
    * 
    * @example
    * 16ACU
@@ -182,7 +180,7 @@ export class DescribeClusterResourceDetailResponseBodyData extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The amount of idle reserved computing resources. Unit: ACUs. Valid values: 0 to 4096. The value must be in increments of 16 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.
+   * The idle reserved compute resources. Valid values: 0 to 4096 ACUs, in steps of 16. One ACU is approximately equal to 1 core and 4 GB of memory.
    * 
    * @example
    * 0ACU
@@ -190,12 +188,12 @@ export class DescribeClusterResourceDetailResponseBodyData extends $dara.Model {
   freeComputeResource?: string;
   /**
    * @remarks
-   * The resource groups.
+   * The list of resource groups.
    */
   resourceGroupList?: DescribeClusterResourceDetailResponseBodyDataResourceGroupList[];
   /**
    * @remarks
-   * The amount of reserved storage resources. Unit: ACUs. Valid values: 0 to 2064. The value must be in increments of 24 ACUs. Each ACU is equivalent to 1 core and 4 GB memory.
+   * The reserved storage resources. Valid values: 0 to 2064 ACUs, in steps of 24. One ACU is approximately equal to 1 core and 4 GB of memory.
    * 
    * @example
    * 24ACU
@@ -236,7 +234,7 @@ export class DescribeClusterResourceDetailResponseBodyData extends $dara.Model {
 export class DescribeClusterResourceDetailResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The operation status or POP error code.
    * 
    * @example
    * 200
@@ -244,7 +242,7 @@ export class DescribeClusterResourceDetailResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The queried resource usage.
+   * The detailed usage of cluster resources.
    */
   data?: DescribeClusterResourceDetailResponseBodyData;
   /**

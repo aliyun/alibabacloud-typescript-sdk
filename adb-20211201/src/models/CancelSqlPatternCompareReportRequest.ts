@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CancelSqlPatternCompareReportRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL cluster.
+   * The ID of the AnalyticDB for MySQL instance.
    * 
    * This parameter is required.
    * 

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteBackupsRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the backup set that you want to delete. Separate multiple backup set IDs with commas (,).
+   * The IDs of the backup sets to delete. Separate multiple IDs with commas (,).
    * 
    * This parameter is required.
    * 
@@ -27,7 +27,7 @@ export class DeleteBackupsRequest extends $dara.Model {
   ownerId?: number;
   /**
    * @remarks
-   * The region ID of the cluster.
+   * The region ID.
    * 
    * @example
    * cn-hangzhou

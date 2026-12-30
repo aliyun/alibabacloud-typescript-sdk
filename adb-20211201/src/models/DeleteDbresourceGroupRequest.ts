@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDBResourceGroupRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL Data Lakehouse Edition cluster.
+   * <props="china">The cluster ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition.
+   * <props="intl">The cluster ID of the Data Lakehouse Edition.
    * 
    * This parameter is required.
    * 
@@ -16,8 +17,7 @@ export class DeleteDBResourceGroupRequest extends $dara.Model {
   /**
    * @remarks
    * The name of the resource group.
-   * 
-   * >  You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/612410.html) operation to query the information about resource groups of an AnalyticDB for MySQL cluster, including resource group names.
+   * > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/612410.html) operation to query the resource group information of a specified cluster, including the resource group name.
    * 
    * This parameter is required.
    * 

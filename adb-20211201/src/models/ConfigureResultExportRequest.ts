@@ -21,7 +21,7 @@ export class ConfigureResultExportRequestOssInfo extends $dara.Model {
   resourceGroup?: string;
   /**
    * @remarks
-   * The expiration time of the OSS file. Unit: days. The minimum value is 1 day and the maximum value is 30 days. An error is returned if the value is out of range.
+   * The expiration time of the OSS file. Unit: days. Valid values: 1 to 30. An error is returned if the value is out of range.
    * 
    * @example
    * 10
@@ -55,7 +55,7 @@ export class ConfigureResultExportRequestOssInfo extends $dara.Model {
 export class ConfigureResultExportRequestSlsInfo extends $dara.Model {
   /**
    * @remarks
-   * The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after expiration. The minimum value is 1 day and the maximum value is 30 days. An error is returned if the value is out of range.
+   * The expiration time of the temporary Logstore generated for result set export. Unit: days. The Logstore is automatically deleted after it expires. Valid values: 1 to 30. An error is returned if the value is out of range.
    * 
    * @example
    * 10
@@ -106,7 +106,7 @@ export class ConfigureResultExportRequest extends $dara.Model {
   /**
    * @remarks
    * The cluster ID.
-   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to view the cluster IDs of all AnalyticDB for MySQL clusters in the destination region.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/129857.html) operation to query the IDs of all AnalyticDB for MySQL clusters in the specified region.
    * 
    * This parameter is required.
    * 
@@ -118,8 +118,8 @@ export class ConfigureResultExportRequest extends $dara.Model {
    * @remarks
    * The export type. Valid values:
    * 
-   * - SLS: Exports data to SLS.
-   * - OSS: Exports data to OSS.
+   * - SLS: Exports data to Simple Log Service (SLS).
+   * - OSS: Exports data to Object Storage Service (OSS).
    * 
    * @example
    * SLS
@@ -127,7 +127,7 @@ export class ConfigureResultExportRequest extends $dara.Model {
   exportType?: string;
   /**
    * @remarks
-   * The OSS configuration information when the export destination is OSS.
+   * The OSS configuration information when the export type is OSS.
    */
   ossInfo?: ConfigureResultExportRequestOssInfo;
   /**
@@ -142,7 +142,7 @@ export class ConfigureResultExportRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The SLS configuration information when the export destination is SLS.
+   * The SLS configuration information when the export type is SLS.
    */
   slsInfo?: ConfigureResultExportRequestSlsInfo;
   static names(): { [key: string]: string } {

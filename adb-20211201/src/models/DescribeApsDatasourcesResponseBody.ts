@@ -88,7 +88,7 @@ export class DescribeApsDatasourcesResponseBody extends $dara.Model {
    * The array of data sources.
    * 
    * @example
-   * [{"CreateTime":"2024-01-10 14:44:33","DatasourceDescription":"Sample data source","DatasourceId":1,"DatasourceName":"example-source","DatasourceType":"SLS","HasJob":false}]
+   * [{"CreateTime":"2024-01-10 14:44:33","DatasourceDescription":"Example data source","DatasourceId":1,"DatasourceName":"example-source","DatasourceType":"SLS","HasJob":false}]
    */
   apsDatasources?: DescribeApsDatasourcesResponseBodyApsDatasources[];
   /**

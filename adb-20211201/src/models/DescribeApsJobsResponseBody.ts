@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeApsJobsResponseBodyAPSJobs extends $dara.Model {
   /**
    * @remarks
-   * The ID of the task.
+   * The ID of the APS task.
    * 
    * @example
    * aps-******
@@ -13,7 +13,7 @@ export class DescribeApsJobsResponseBodyAPSJobs extends $dara.Model {
   apsJobId?: string;
   /**
    * @remarks
-   * The name of the task.
+   * The name of the APS task.
    * 
    * @example
    * data-sync-******
@@ -21,7 +21,7 @@ export class DescribeApsJobsResponseBodyAPSJobs extends $dara.Model {
   apsJobName?: string;
   /**
    * @remarks
-   * The creation time. The time is in the yyyy-MM-dd HH:mm:ss format.
+   * The creation time. The format is yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2022-06-28 15:00:04
@@ -125,7 +125,7 @@ export class DescribeApsJobsResponseBodyAPSJobs extends $dara.Model {
 export class DescribeApsJobsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of tasks.
+   * The list of APS tasks.
    * 
    * @example
    * [{"ApsJobId":"aps-example","ApsJobName":"example-job","CreateTime":"2022-06-28 15:00:04"}]
@@ -144,14 +144,14 @@ export class DescribeApsJobsResponseBody extends $dara.Model {
    * The HTTP status code. A status code of 200 indicates that the request was successful.
    * 
    * @example
-   * ok
+   * 200
    */
   httpStatusCode?: number;
   /**
    * @remarks
    * The additional information about the call result. Valid values:
-   * - If the request is normal, **Success** is returned. 
-   * - If the request is abnormal, a specific error code is returned.
+   * - If the request is successful, **Success** is returned. 
+   * - If the request fails, a specific error code is returned.
    * 
    * @example
    * OK

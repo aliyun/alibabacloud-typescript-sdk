@@ -29,7 +29,7 @@ export class CreateApsDatasoureResponseBody extends $dara.Model {
   data?: string;
   /**
    * @remarks
-   * The HTTP status code returned by the request. A value of 200 indicates that the request was successful.
+   * The HTTP status code returned by the request. A status code of 200 indicates that the request was successful.
    * 
    * @example
    * 200

@@ -13,7 +13,7 @@ export class DescribeApsDatasourceResponseBodyApsDatasourceDatabricksInfo extend
   accessToken?: string;
   /**
    * @remarks
-   * The URL of the workspace.
+   * The workspace URL.
    * 
    * @example
    * https://workspace.example.com
@@ -45,7 +45,7 @@ export class DescribeApsDatasourceResponseBodyApsDatasourceDatabricksInfo extend
 export class DescribeApsDatasourceResponseBodyApsDatasourceHiveInfo extends $dara.Model {
   /**
    * @remarks
-   * The ID of the EMR cluster.
+   * The EMR cluster ID.
    * 
    * @example
    * c-b933c5aac8fe****
@@ -56,7 +56,7 @@ export class DescribeApsDatasourceResponseBodyApsDatasourceHiveInfo extends $dar
    * The Hive metastore URL.
    * 
    * @example
-   * -
+   * thrift://metastore.example.com:9083
    */
   metaStoreUri?: string;
   /**
@@ -145,31 +145,31 @@ export class DescribeApsDatasourceResponseBodyApsDatasourceKafkaInfo extends $da
 export class DescribeApsDatasourceResponseBodyApsDatasourcePolarDBMysqlInfo extends $dara.Model {
   /**
    * @remarks
-   * -
+   * Specifies whether the resource belongs to a different account.
    * 
    * @example
-   * -
+   * false
    */
   across?: boolean;
   /**
    * @remarks
-   * -
+   * The name of the cross-account role.
    * 
    * @example
-   * -
+   * example-role
    */
   acrossRole?: string;
   /**
    * @remarks
-   * -
+   * The cross-account UID.
    * 
    * @example
-   * -
+   * 1234567890123456
    */
   acrossUid?: string;
   /**
    * @remarks
-   * -
+   * The endpoint of the data source.
    * 
    * @example
    * -
@@ -177,7 +177,7 @@ export class DescribeApsDatasourceResponseBodyApsDatasourcePolarDBMysqlInfo exte
   connectUrl?: string;
   /**
    * @remarks
-   * -
+   * The ID of the data source instance.
    * 
    * @example
    * -
@@ -185,26 +185,26 @@ export class DescribeApsDatasourceResponseBodyApsDatasourcePolarDBMysqlInfo exte
   instanceId?: string;
   /**
    * @remarks
-   * -
+   * The ID of the region where the data source resides.
    * 
    * @example
-   * -
+   * cn-hangzhou
    */
   regionId?: string;
   /**
    * @remarks
-   * -
+   * The security group ID.
    * 
    * @example
-   * -
+   * sg-bp1234567890abcde
    */
   securityGroup?: string;
   /**
    * @remarks
-   * -
+   * The username used to connect to the data source.
    * 
    * @example
-   * -
+   * example_user
    */
   userName?: string;
   static names(): { [key: string]: string } {
@@ -245,7 +245,7 @@ export class DescribeApsDatasourceResponseBodyApsDatasourcePolarDBMysqlInfo exte
 export class DescribeApsDatasourceResponseBodyApsDatasourceRdsMysqlInfo extends $dara.Model {
   /**
    * @remarks
-   * -
+   * The endpoint of the data source.
    * 
    * @example
    * -
@@ -253,34 +253,34 @@ export class DescribeApsDatasourceResponseBodyApsDatasourceRdsMysqlInfo extends 
   connectUrl?: string;
   /**
    * @remarks
-   * -
+   * The ID of the data source instance.
    * 
    * @example
-   * -
+   * rm-example1234567890
    */
   instanceId?: string;
   /**
    * @remarks
-   * -
+   * The ID of the region where the data source resides.
    * 
    * @example
-   * -
+   * cn-hangzhou
    */
   regionId?: string;
   /**
    * @remarks
-   * -
+   * The security group ID.
    * 
    * @example
-   * -
+   * sg-bp1234567890abcde
    */
   securityGroup?: string;
   /**
    * @remarks
-   * -
+   * The username used to connect to the data source.
    * 
    * @example
-   * -
+   * example_user
    */
   userName?: string;
   static names(): { [key: string]: string } {
@@ -406,7 +406,7 @@ export class DescribeApsDatasourceResponseBodyApsDatasource extends $dara.Model 
   createTime?: string;
   /**
    * @remarks
-   * The ID of the cluster.
+   * The cluster ID.
    * 
    * @example
    * amv-******
@@ -462,7 +462,7 @@ export class DescribeApsDatasourceResponseBodyApsDatasource extends $dara.Model 
   kafkaInfo?: DescribeApsDatasourceResponseBodyApsDatasourceKafkaInfo;
   /**
    * @remarks
-   * This parameter is no longer supported.
+   * This field is no longer supported.
    * 
    * @example
    * -
@@ -470,7 +470,7 @@ export class DescribeApsDatasourceResponseBodyApsDatasource extends $dara.Model 
   polarDBMysqlInfo?: DescribeApsDatasourceResponseBodyApsDatasourcePolarDBMysqlInfo;
   /**
    * @remarks
-   * This parameter is no longer supported.
+   * This field is no longer supported.
    * 
    * @example
    * -
@@ -551,7 +551,7 @@ export class DescribeApsDatasourceResponseBody extends $dara.Model {
   apsDatasource?: DescribeApsDatasourceResponseBodyApsDatasource;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * ******-**D8-5***-A***-****587

@@ -25,7 +25,7 @@ export class DeleteApsWebhookRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the webhook to be deleted.
+   * The ID of the webhook to delete.
    * 
    * This parameter is required.
    * 

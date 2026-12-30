@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListResultExportJobHistoryResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The ID of the Resource Access Management (RAM) user.
+   * The ID of the Resource Access Management (RAM) users.
    * 
    * @example
    * 120010511678****
@@ -13,7 +13,7 @@ export class ListResultExportJobHistoryResponseBodyItems extends $dara.Model {
   aliUid?: string;
   /**
    * @remarks
-   * The time when the result set export task was created. Specify the time in the <i>yyyy-mm-ddThh:mm:ssZ</i> format. The time must be in UTC.
+   * The time when the result set export node was created. Specify the time in the <i>yyyy-mm-ddThh:mm:ssZ</i> format. The time must be in UTC.
    * 
    * @example
    * 2022-04-01T09:50:18Z
@@ -54,7 +54,7 @@ export class ListResultExportJobHistoryResponseBodyItems extends $dara.Model {
   engine?: string;
   /**
    * @remarks
-   * The unique identifier of the result set export task.
+   * The unique identifier of the result set export node.
    * 
    * @example
    * export_2024051319271219802100800401300****
@@ -62,12 +62,12 @@ export class ListResultExportJobHistoryResponseBodyItems extends $dara.Model {
   exportJobId?: string;
   /**
    * @remarks
-   * The complete address of the result set.
+   * The full path of the result set.
    */
   exportPath?: string;
   /**
    * @remarks
-   * The number of exported rows. This parameter is returned only when the operation call is successful.
+   * The number of exported rows. This parameter is returned only when the operation is successful.
    * 
    * @example
    * 10000
@@ -83,15 +83,15 @@ export class ListResultExportJobHistoryResponseBodyItems extends $dara.Model {
   exportType?: string;
   /**
    * @remarks
-   * Indicates whether the task has expired. Valid values:
+   * Indicates whether the job has expired. Valid values:
    * 
-   * - **false**: The task has not expired.
-   * - **true**: The task has expired.
+   * - **false**: The job has not expired.
+   * - **true**: The job has expired.
    */
   isExpired?: boolean;
   /**
    * @remarks
-   * The error message of the SQL execution for the result set export. This message is returned only when the task fails.
+   * The error message of the SQL execution for the result set export. This parameter is returned only when the task fails.
    * 
    * @example
    * Failed to execute SQL
@@ -99,7 +99,7 @@ export class ListResultExportJobHistoryResponseBodyItems extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The SQL query ID returned for diagnostics.
+   * The ID of the SQL query, which is returned for diagnostics.
    * > You can call the [DescribeDiagnosisSQLInfo](https://help.aliyun.com/document_detail/612495.html) operation to diagnose the query.
    * 
    * @example
@@ -108,7 +108,7 @@ export class ListResultExportJobHistoryResponseBodyItems extends $dara.Model {
   processId?: string;
   /**
    * @remarks
-   * The export progress. Unit: percentage (%). Valid values: 0 to 100.
+   * The export progress. Unit: %. Valid values: 0 to 100.
    * 
    * @example
    * 30
@@ -132,7 +132,7 @@ export class ListResultExportJobHistoryResponseBodyItems extends $dara.Model {
   schema?: string;
   /**
    * @remarks
-   * The details of the SQL statement used in the result set export task.
+   * The details of the SQL statement used in the result set export node.
    * 
    * @example
    * SELECT * FROM `ADB_SampleData_TPCH`.`supplier` LIMIT 20
@@ -148,11 +148,11 @@ export class ListResultExportJobHistoryResponseBodyItems extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * The execution status of the export task. Valid values:
-   * 1. **SUBMITTED**: The task is submitted.
-   * 2. **RUNNING**: The task is running.
-   * 3. **SUCCEEDED**: The task succeeded.
-   * 4. **FAILED**: The task failed.
+   * The execution status of the export job. Valid values:
+   * 1. **SUBMITTED**: Export task is submitted.
+   * 2. **RUNNING**: Export task is running.
+   * 3. **SUCCEEDED**: Export task succeeded.
+   * 4. **FAILED**: Export task failed.
    * 
    * @example
    * RUNNING
@@ -160,9 +160,9 @@ export class ListResultExportJobHistoryResponseBodyItems extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The time consumed for data export, in milliseconds.
+   * The duration of the data export, in milliseconds.
    * 
-   * > The time is calculated from the start of the data export task to the end of the export.
+   * > The duration is calculated from the start of the data export node to the end of the export.
    * 
    * @example
    * 560
@@ -238,7 +238,7 @@ export class ListResultExportJobHistoryResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The HTTP status code returned. A status code of 200 indicates that the request was successful.
+   * The HTTP status code. A status code of 200 indicates that the request was successful.
    * 
    * @example
    * 200
@@ -253,7 +253,7 @@ export class ListResultExportJobHistoryResponseBody extends $dara.Model {
    * @remarks
    * The additional information about the call result. Valid values:
    * - **Ok**: The request is normal.                                
-   * - Specific error code: An exception occurred.
+   * - Specific error code: The request is abnormal.
    * 
    * @example
    * OK
@@ -261,7 +261,7 @@ export class ListResultExportJobHistoryResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The page number, which is the same as the value passed in the request.
+   * The page number, which is the same as the value of the request parameter.
    * 
    * @example
    * 1

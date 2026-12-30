@@ -29,7 +29,7 @@ export class ListApsWebhookResponseBodyWebhook extends $dara.Model {
   url?: string;
   /**
    * @remarks
-   * The webhook ID.
+   * The ID of the webhook to be deleted.
    * 
    * @example
    * **35***
@@ -107,7 +107,7 @@ export class ListApsWebhookResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True
@@ -115,7 +115,7 @@ export class ListApsWebhookResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The webhook array.
+   * The array of webhooks.
    */
   webhook?: ListApsWebhookResponseBodyWebhook[];
   static names(): { [key: string]: string } {

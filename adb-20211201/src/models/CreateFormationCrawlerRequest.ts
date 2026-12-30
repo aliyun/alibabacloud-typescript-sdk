@@ -36,7 +36,7 @@ export class CreateFormationCrawlerRequest extends $dara.Model {
   crawlerInfo?: string;
   /**
    * @remarks
-   * The ID of the ADB instance. This parameter specifies the resource-level scope of the operation.
+   * The ID of the AnalyticDB for MySQL instance. This parameter specifies the resource-level scope of the operation.
    * 
    * This parameter is required.
    * 

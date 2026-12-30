@@ -3,6 +3,15 @@ import * as $dara from '@darabonba/typescript';
 
 
 export class DescribePerformanceViewAttributeResponseBodyViewDetailCategoriesKeys extends $dara.Model {
+  /**
+   * @remarks
+   * The multi-cluster automatic scaling (AutoMC) status of the resource groups to which the monitoring metrics apply.
+   * 
+   * - `true`: matches resource groups with AutoMC enabled.
+   * - `false`: matches resource groups with AutoMC disabled.
+   * 
+   * If this field is not returned, the metrics are not filtered by AutoMC status. The chart for this metric is displayed only when `Selected` is `true` and all configured filter conditions are met.
+   */
   enableAutoMc?: boolean;
   /**
    * @remarks
@@ -222,7 +231,7 @@ export class DescribePerformanceViewAttributeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The details of the monitoring view.
+   * The monitoring view details.
    */
   viewDetail?: DescribePerformanceViewAttributeResponseBodyViewDetail;
   /**

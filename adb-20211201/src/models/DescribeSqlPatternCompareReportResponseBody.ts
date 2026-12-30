@@ -6,7 +6,7 @@ import { ItemsMetricValuesValue } from "./ItemsMetricValuesValue";
 export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Model {
   /**
    * @remarks
-   * The display string of the average execution duration for Time 2, in seconds. This field is returned only for the CPU_COST dimension.
+   * The display string for the average execution duration in Time 2, in seconds. Returned only in the CPU_COST dimension.
    * 
    * @example
    * 0.4s
@@ -14,7 +14,7 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   avgExecutionTime?: string;
   /**
    * @remarks
-   * The display string of the average planning duration for Time 2, in seconds. This field is returned only for the CPU_COST dimension.
+   * The display string for the average planning duration in Time 2, in seconds. Returned only in the CPU_COST dimension.
    * 
    * @example
    * 0.1s
@@ -22,7 +22,7 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   avgPlanningTime?: string;
   /**
    * @remarks
-   * The display string of the average query response time for Time 2, in seconds. This field is returned for all analysis dimensions.
+   * The display string for the average query response time in Time 2, in seconds. Returned in all analysis dimensions.
    * 
    * @example
    * 0.5s
@@ -30,7 +30,7 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   avgRt?: string;
   /**
    * @remarks
-   * The display string of the maximum execution duration for Time 2, in seconds. This field is returned only for the CPU_COST dimension.
+   * The display string for the maximum execution duration in Time 2, in seconds. Returned only in the CPU_COST dimension.
    * 
    * @example
    * 1.8s
@@ -38,7 +38,7 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   maxExecutionTime?: string;
   /**
    * @remarks
-   * The display string of the maximum planning duration for Time 2, in seconds. This field is returned only for the CPU_COST dimension.
+   * The display string for the maximum planning duration in Time 2, in seconds. Returned only in the CPU_COST dimension.
    * 
    * @example
    * 0.2s
@@ -46,7 +46,7 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   maxPlanningTime?: string;
   /**
    * @remarks
-   * The display string of the maximum query response time for Time 2, in seconds. This field is returned for all analysis dimensions.
+   * The display string for the maximum query response time in Time 2, in seconds. Returned in all analysis dimensions.
    * 
    * @example
    * 2s
@@ -54,15 +54,15 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   maxRt?: string;
   /**
    * @remarks
-   * The primary metric mapping for the current analysis dimension. Valid keys:
+   * The primary metric mapping of the current analysis dimension. Valid values for the key:
    * 
-   * - `QUERY_COUNT`: the number of query executions.
-   * - `CPU_COST`: the CPU consumption.
-   * - `SHUFFLE_SIZE`: the shuffle data volume.
-   * - `PEAK_MEMORY`: the peak memory consumption.
-   * - `SCAN_SIZE`: the scan data volume.
+   * - QUERY_COUNT: The number of query executions.
+   * - CPU_COST: The CPU consumption.
+   * - SHUFFLE_SIZE: The shuffle data volume.
+   * - PEAK_MEMORY: The peak memory consumption.
+   * - SCAN_SIZE: The scan data volume.
    * 
-   * > Each result contains only one key that matches the `MetricType` request parameter.
+   * > Each result contains only one key that matches the MetricType request parameter.
    * 
    * @example
    * {"CPU_COST":{"MetricCode":"CPU_COST","MetricName":"OperatorCost","Primary":true,"Time2":{"AvgDisplayValue":"3s","AvgRatioPercent":10.0,"AvgValue":3.0,"MaxDisplayValue":"9s","MaxValue":9.0,"SumDisplayValue":"180s","SumRatioPercent":10.0,"SumValue":180.0}}}
@@ -70,7 +70,7 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   metricValues?: { [key: string]: ItemsMetricValuesValue };
   /**
    * @remarks
-   * The parameterized SQL Pattern text. This field is empty or not returned when IncludePattern is set to false. When the text is unavailable, a prompt containing a hash identifier may be returned.
+   * The parameterized SQL pattern text. If IncludePattern is false, this field is empty or not returned. If the text is unavailable, a prompt containing the hash identifier may be returned.
    * 
    * @example
    * SELECT * FROM orders WHERE order_id = ?
@@ -78,7 +78,7 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   pattern?: string;
   /**
    * @remarks
-   * The number of query executions for Time 2, in count. This field is returned for the CPU_COST, SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE dimensions.
+   * The number of query executions in Time 2, in times. Returned in the CPU_COST, SHUFFLE_SIZE, PEAK_MEMORY, and SCAN_SIZE dimensions.
    * 
    * @example
    * 120
@@ -86,7 +86,7 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   queryCount?: number;
   /**
    * @remarks
-   * The display string of the number of query executions for Time 2. The applicable scope is the same as QueryCount.
+   * The display string for the number of query executions in Time 2. The applicable scope is the same as that of QueryCount.
    * 
    * @example
    * 120 times
@@ -94,7 +94,7 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   queryCountDisplayValue?: string;
   /**
    * @remarks
-   * The global sequence number in the current filtered and sorted results, starting from 1 and numbered continuously across pages.
+   * The global serial number in the current filtered and sorted results. The number starts from 1 and is continuous across pages.
    * 
    * @example
    * 1
@@ -102,15 +102,15 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   rank?: number;
   /**
    * @remarks
-   * The change level for the current analysis dimension. Valid values:
+   * The change level of the current analysis dimension. Valid values:
    * 
-   * - `NEW`: A new Pattern. Returned only for NEW reports.
-   * - `SLIGHT`: A slight change. The average change rate is in the range of (0%, 20%].
-   * - `MODERATE`: A moderate change. The average change rate is in the range of (20%, 50%].
-   * - `HIGH`: A high change. The average change rate is in the range of (50%, 100%].
-   * - `SEVERE`: A severe change. The average change rate is greater than 100%, or the change represents zero-baseline growth.
+   * - NEW: New pattern. Returned only in NEW reports.
+   * - SLIGHT: Slight change. The average change rate is (0%, 20%].
+   * - MODERATE: Moderate change. The average change rate is (20%, 50%].
+   * - HIGH: High change. The average change rate is (50%, 100%].
+   * - SEVERE: Severe change. The average change rate is greater than 100%, or it belongs to zero-baseline growth.
    * 
-   * > The change level only indicates the magnitude of metric growth and cannot be used alone to determine the cause of a fault.
+   * > The change level only indicates the metric growth amplitude and cannot be used alone to determine the cause of a fault.
    * 
    * @example
    * SEVERE
@@ -118,7 +118,7 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   riskLevel?: string;
   /**
    * @remarks
-   * The hash identifier of the SQL Pattern, returned as a string. Store and pass this value as a string to avoid precision loss caused by numeric conversion.
+   * The hash identifier of the SQL pattern, returned as a string. Save and pass it as a string to avoid precision loss caused by converting it to a number.
    * 
    * @example
    * 1234567890123456789
@@ -126,7 +126,7 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   sqlPatternHash?: string;
   /**
    * @remarks
-   * The display string of the total query duration for Time 2, in seconds. This field is returned only for the QUERY_COUNT dimension.
+   * The display string for the total query duration in Time 2, in seconds. Returned only in the QUERY_COUNT dimension.
    * 
    * @example
    * 60s
@@ -134,7 +134,7 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
   totalQueryTime?: string;
   /**
    * @remarks
-   * The display string of the total scan duration for Time 2, in seconds. This field is returned only for the SCAN_SIZE dimension.
+   * The display string for the total scan duration in Time 2, in seconds. Returned only in the SCAN_SIZE dimension.
    * 
    * @example
    * 12s
@@ -195,18 +195,18 @@ export class DescribeSqlPatternCompareReportResponseBodyItems extends $dara.Mode
 export class DescribeSqlPatternCompareReportResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The Pattern details on the current page. An empty array is returned if no results match the conditions.
+   * The pattern details on the current page. An empty array is returned if no matching results are found.
    */
   items?: DescribeSqlPatternCompareReportResponseBodyItems[];
   /**
    * @remarks
-   * The analysis metric. Valid values:
+   * The analysis dimension. Valid values:
    * 
-   * - `QUERY_COUNT`: the number of query executions.
-   * - `CPU_COST`: the CPU consumption.
-   * - `SHUFFLE_SIZE`: the amount of shuffle data.
-   * - `PEAK_MEMORY`: the peak memory consumption.
-   * - `SCAN_SIZE`: the amount of scanned data.
+   * - `QUERY_COUNT`: The number of query executions.
+   * - `CPU_COST`: The CPU consumption.
+   * - `SHUFFLE_SIZE`: The shuffle data volume.
+   * - `PEAK_MEMORY`: The peak memory consumption.
+   * - `SCAN_SIZE`: The scanned data volume.
    * 
    * @example
    * CPU_COST
@@ -214,7 +214,7 @@ export class DescribeSqlPatternCompareReportResponseBody extends $dara.Model {
   metricType?: string;
   /**
    * @remarks
-   * The page number of the returned page, starting from 1.
+   * The current page number, starting from 1.
    * 
    * @example
    * 1
@@ -230,7 +230,7 @@ export class DescribeSqlPatternCompareReportResponseBody extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The ID of the SQL Pattern comparison report.
+   * The ID of the SQL pattern comparison report.
    * 
    * @example
    * 1001
@@ -246,7 +246,7 @@ export class DescribeSqlPatternCompareReportResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of Patterns that match the current report, analysis dimension, and change rate filter conditions. This is not the number of entries on the current page.
+   * The total number of patterns that match the current report, analysis dimension, and change rate filter conditions. This is not the number of entries on the current page.
    * 
    * @example
    * 1

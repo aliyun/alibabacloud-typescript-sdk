@@ -29,7 +29,7 @@ export class DeleteLakeStorageResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The job ID returned if the creation API is implemented asynchronously.
+   * The explicit job ID returned if the creation API is implemented asynchronously.
    * 
    * @example
    * Success
@@ -45,9 +45,9 @@ export class DeleteLakeStorageResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call is successful.
-   * - **true**: The call is successful.
-   * - **false**: The call failed.
+   * Indicates whether the call was successful. Valid values:
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

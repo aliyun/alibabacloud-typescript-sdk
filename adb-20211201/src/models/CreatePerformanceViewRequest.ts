@@ -14,8 +14,8 @@ export class CreatePerformanceViewRequestViewDetailCategoriesKeys extends $dara.
   /**
    * @remarks
    * Specifies whether the metric is selected. Valid values:
-   * - **true**
-   * - **false**
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -48,10 +48,10 @@ export class CreatePerformanceViewRequestViewDetailCategories extends $dara.Mode
   /**
    * @remarks
    * The name of the metric category. Valid values:
-   * * **Node**: node resource metrics.
-   * * **DiskData**: disk metrics.
-   * * **WorkLoad**: workload metrics.
-   * * **ResourceGroup**: resource group metrics.
+   * * **Node**: node resource metrics
+   * * **DiskData**: disk metrics
+   * * **WorkLoad**: workload metrics
+   * * **ResourceGroup**: resource group metrics
    * 
    * @example
    * Node
@@ -96,9 +96,9 @@ export class CreatePerformanceViewRequestViewDetail extends $dara.Model {
   categories?: CreatePerformanceViewRequestViewDetailCategories[];
   /**
    * @remarks
-   * Indicates whether the linkage chart is enabled. Valid values:
-   * - **true**
-   * - **false**
+   * Specifies whether to enable linkage charts. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -143,10 +143,10 @@ export class CreatePerformanceViewRequestViewDetail extends $dara.Model {
 export class CreatePerformanceViewRequest extends $dara.Model {
   /**
    * @remarks
-   * The type of the original monitoring dashboard from which the current monitoring dashboard is copied. Valid values:
+   * The type of the original monitoring view from which the current monitoring view is copied. Valid values:
    * 
-   * - **Basic**: basic dashboard.
-   * - **Advanced**: advanced dashboard.
+   * - **Basic**: basic view
+   * - **Advanced**: advanced view
    * 
    * @example
    * Basic
@@ -167,9 +167,9 @@ export class CreatePerformanceViewRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * Specifies whether to populate the keys from the original monitoring dashboard when viewing the monitoring dashboard. Valid values:
-   * - **true**
-   * - **false**
+   * Specifies whether to populate the keys completed in the original monitoring view when viewing the monitoring view. Valid values:
+   * - **true**: Yes.
+   * - **false**: No.
    * 
    * @example
    * true
@@ -180,7 +180,7 @@ export class CreatePerformanceViewRequest extends $dara.Model {
   /**
    * @remarks
    * The region ID.
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the supported regions and zones, including region IDs.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query information about supported regions and zones, including region IDs.
    * 
    * This parameter is required.
    * 
@@ -192,19 +192,19 @@ export class CreatePerformanceViewRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The details of the monitoring dashboard.
+   * The details of the monitoring view.
    * 
    * This parameter is required.
    */
   viewDetail?: CreatePerformanceViewRequestViewDetail;
   /**
    * @remarks
-   * The name of the monitoring dashboard.
+   * The name of the monitoring view.
    * 
    * This parameter is required.
    * 
    * @example
-   * 自定义-全部指标-2列-联动
+   * Custom-all metrics-2 columns-linked
    */
   viewName?: string;
   static names(): { [key: string]: string } {

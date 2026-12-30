@@ -7,7 +7,7 @@ export class DescribeClusterResourceUsageRequest extends $dara.Model {
    * @remarks
    * The cluster ID.
    * 
-   * >  You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612397.html) operation to query the IDs of all AnalyticDB for MySQL clusters within a region.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/612397.html) operation to query the cluster ID.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class DescribeClusterResourceUsageRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The end of the time range to query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+   * The end time of the query in UTC. Format: yyyy-MM-ddTHH:mmZ.
    * 
    * This parameter is required.
    * 
@@ -27,7 +27,7 @@ export class DescribeClusterResourceUsageRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The beginning of the time range to query. Specify the time in the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time must be in UTC.
+   * The start time of the query in UTC. Format: <i>yyyy-MM-ddTHH:mmZ</i>.
    * 
    * This parameter is required.
    * 

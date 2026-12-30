@@ -5,17 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeUserQuotaRequest extends $dara.Model {
   /**
    * @remarks
-   * The cluster ID.
-   * 
-   * This parameter is required.
-   * 
-   * @example
-   * amv-bp1qjt3o18d8****
-   */
-  DBClusterId?: string;
-  /**
-   * @remarks
-   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the region ID of the specified cluster.
+   * The region ID.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/454314.html) operation to query the region ID of the specified cluster.
    * 
    * @example
    * cn-hangzhou
@@ -23,14 +14,12 @@ export class DescribeUserQuotaRequest extends $dara.Model {
   regionId?: string;
   static names(): { [key: string]: string } {
     return {
-      DBClusterId: 'DBClusterId',
       regionId: 'RegionId',
     };
   }
 
   static types(): { [key: string]: any } {
     return {
-      DBClusterId: 'string',
       regionId: 'string',
     };
   }

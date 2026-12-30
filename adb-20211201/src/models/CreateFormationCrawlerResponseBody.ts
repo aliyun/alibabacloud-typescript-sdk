@@ -13,7 +13,7 @@ export class CreateFormationCrawlerResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * Indicates whether the request was processed successfully.
+   * Indicates whether the request is processed successfully.
    * 
    * @example
    * True
@@ -37,7 +37,7 @@ export class CreateFormationCrawlerResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request tracking ID.
+   * The request ID.
    * 
    * @example
    * 019F3BE7-E8FA-3DC5-8EE7-501A90B5A54D
@@ -45,9 +45,9 @@ export class CreateFormationCrawlerResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the call was successful. Valid values:
-   * - **true**: The call was successful.
-   * - **false**: The call failed.
+   * Indicates whether the call is successful. Valid values:
+   * - **true**: The call is successful.
+   * - **false**: The call fails.
    * 
    * @example
    * True

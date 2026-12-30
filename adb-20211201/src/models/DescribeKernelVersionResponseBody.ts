@@ -21,7 +21,7 @@ export class DescribeKernelVersionResponseBodyAvailableKernelVersions extends $d
   kernelVersion?: string;
   /**
    * @remarks
-   * The release time of the kernel version. The time format is yyyy-MM-DD HH:mm:ss.
+   * The release time of the kernel version. The time is in the yyyy-MM-DD HH:mm:ss format.
    * 
    * @example
    * 2024-07-17T16:00:00Z
@@ -76,7 +76,7 @@ export class DescribeKernelVersionResponseBody extends $dara.Model {
   kernelVersion?: string;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 1AD222E9-E606-4A42-BF6D-8A4442913CEF

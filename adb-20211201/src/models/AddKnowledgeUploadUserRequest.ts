@@ -15,7 +15,7 @@ export class AddKnowledgeUploadUserRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The file ID.
+   * The ID of the file.
    * 
    * @example
    * 3214123
@@ -23,7 +23,7 @@ export class AddKnowledgeUploadUserRequest extends $dara.Model {
   fileId?: string;
   /**
    * @remarks
-   * The address of the knowledge base document.
+   * The path of the knowledge base document.
    * 
    * @example
    * oss://bucketName/path/to/file.pdf

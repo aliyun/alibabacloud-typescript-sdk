@@ -24,7 +24,7 @@ export class UpdateApsWebhookResponseBody extends $dara.Model {
    * The returned data.
    * 
    * @example
-   * -
+   * []
    */
   data?: string;
   /**

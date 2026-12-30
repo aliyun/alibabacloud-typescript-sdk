@@ -45,7 +45,7 @@ export class ListKnowledgeTagsResponseBodyDataTags extends $dara.Model {
 export class ListKnowledgeTagsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The location of the knowledge base file.
+   * The address of the knowledge base file.
    * 
    * @example
    * oss://bucket/doc.pdf
@@ -61,9 +61,9 @@ export class ListKnowledgeTagsResponseBodyData extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
-   * - **true**: Successful.
-   * - **false**: Failed.
+   * Indicates whether the request was successful. Valid values:
+   * - **true**: The request was successful.
+   * - **false**: The request failed.
    * 
    * @example
    * true
@@ -71,7 +71,7 @@ export class ListKnowledgeTagsResponseBodyData extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The details of the list.
+   * The list details.
    */
   tags?: ListKnowledgeTagsResponseBodyDataTags[];
   static names(): { [key: string]: string } {

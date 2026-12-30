@@ -178,6 +178,11 @@ export class DescribeDBClusterAttributeResponseBodyItemsDBCluster extends $dara.
   lockMode?: string;
   lockReason?: string;
   maintainTime?: string;
+  /**
+   * @remarks
+   * 部署在 ASI 上的普通实例返回 MCP 访问开关。true 表示已开启，false 表示已关闭。
+   */
+  mcpAccessEnabled?: boolean;
   mode?: string;
   payType?: string;
   port?: number;
@@ -207,6 +212,10 @@ export class DescribeDBClusterAttributeResponseBodyItemsDBCluster extends $dara.
   secondaryZoneId?: string;
   storageResource?: string;
   storageResourceTotal?: string;
+  /**
+   * @remarks
+   * 实例支持的功能。McpAccess 与 AutoMC、ClickhouseEngine 取值格式相同。true 表示该普通实例部署在 ASI 上，支持 MCP；false 表示不支持。当前开关状态见 McpAccessEnabled。
+   */
   supportedFeatures?: { [key: string]: string };
   tags?: DescribeDBClusterAttributeResponseBodyItemsDBClusterTags;
   taskInfo?: DescribeDBClusterAttributeResponseBodyItemsDBClusterTaskInfo;
@@ -243,6 +252,7 @@ export class DescribeDBClusterAttributeResponseBodyItemsDBCluster extends $dara.
       lockMode: 'LockMode',
       lockReason: 'LockReason',
       maintainTime: 'MaintainTime',
+      mcpAccessEnabled: 'McpAccessEnabled',
       mode: 'Mode',
       payType: 'PayType',
       port: 'Port',
@@ -299,6 +309,7 @@ export class DescribeDBClusterAttributeResponseBodyItemsDBCluster extends $dara.
       lockMode: 'string',
       lockReason: 'string',
       maintainTime: 'string',
+      mcpAccessEnabled: 'boolean',
       mode: 'string',
       payType: 'string',
       port: 'number',

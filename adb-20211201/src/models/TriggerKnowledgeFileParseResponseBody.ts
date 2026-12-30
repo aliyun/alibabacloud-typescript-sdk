@@ -16,12 +16,12 @@ export class TriggerKnowledgeFileParseResponseBodyData extends $dara.Model {
    * The description of the operation result. If the operation fails, this parameter indicates the cause or the security error code.
    * 
    * @example
-   * Submitted for reparsing
+   * Reparse task submitted
    */
   message?: string;
   /**
    * @remarks
-   * The status before the submission. Valid values: PENDING, COMPLETED, FAILED, SKIPPED, and DUPLICATED. This parameter is returned only when the operation is successful.
+   * The status before submission. Valid values: PENDING, COMPLETED, FAILED, SKIPPED, or DUPLICATED. This parameter is returned only when the operation is successful.
    * 
    * @example
    * COMPLETED
@@ -29,7 +29,7 @@ export class TriggerKnowledgeFileParseResponseBodyData extends $dara.Model {
   previousStatus?: string;
   /**
    * @remarks
-   * The status after the submission. The value is fixed to PENDING. This parameter is returned only when the operation is successful.
+   * The status after submission. The value is fixed to PENDING. This parameter is returned only when the operation is successful.
    * 
    * @example
    * PENDING
@@ -37,7 +37,7 @@ export class TriggerKnowledgeFileParseResponseBodyData extends $dara.Model {
   processStatus?: string;
   /**
    * @remarks
-   * Indicates whether the operation is successful. If the operation fails, the Data parameter contains only the Success and Message parameters.
+   * Indicates whether the operation was successful. If the operation fails, Data contains only Success and Message.
    * 
    * @example
    * true

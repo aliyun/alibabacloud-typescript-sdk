@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteSparkTemplateResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **True**
-   * *   **False**
+   * Indicates whether the deletion is successful. Valid values:
+   * - **True**: The deletion is successful.
+   * - **False**: The deletion failed.
    * 
    * @example
    * True
@@ -38,7 +37,7 @@ export class DeleteSparkTemplateResponseBodyData extends $dara.Model {
 export class DeleteSparkTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The returned result.
+   * The deletion result.
    */
   data?: DeleteSparkTemplateResponseBodyData;
   /**

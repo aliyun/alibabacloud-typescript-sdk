@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class Adb4MysqlSparkDiagnosisInfo extends $dara.Model {
   /**
    * @remarks
-   * The diagnostic code.
+   * The diagnosis code.
    * 
    * @example
    * task_long_tail
@@ -13,23 +13,23 @@ export class Adb4MysqlSparkDiagnosisInfo extends $dara.Model {
   diagnosisCode?: string;
   /**
    * @remarks
-   * The diagnostic cause.
+   * The diagnosis cause.
    * 
    * @example
-   * The query execution duration is long.
+   * The query execution takes a long time
    */
   diagnosisCodeLabel?: string;
   /**
    * @remarks
-   * The diagnostic suggestion.
+   * The diagnosis suggestion.
    * 
    * @example
-   * Check the query execution plan and optimize the SQL.
+   * Check the query execution plan and optimize the SQL
    */
   diagnosisMsg?: string;
   /**
    * @remarks
-   * The diagnostic information type.
+   * The diagnosis information type.
    * 
    * @example
    * APPLICATION

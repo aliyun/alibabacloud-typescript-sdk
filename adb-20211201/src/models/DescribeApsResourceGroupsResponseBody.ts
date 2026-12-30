@@ -6,10 +6,8 @@ export class DescribeApsResourceGroupsResponseBodyDataResourceGroups extends $da
   /**
    * @remarks
    * Indicates whether the resource group is available. Valid values:
-   * 
-   * - **True**
-   * 
-   * - **False**
+   * - **True**: Available.
+   * - **False**: Unavailable.
    * 
    * @example
    * True
@@ -17,7 +15,7 @@ export class DescribeApsResourceGroupsResponseBodyDataResourceGroups extends $da
   available?: boolean;
   /**
    * @remarks
-   * The resource gradient values.
+   * The list of resource gradient values.
    */
   cuOptions?: number[];
   /**
@@ -31,12 +29,9 @@ export class DescribeApsResourceGroupsResponseBodyDataResourceGroups extends $da
   /**
    * @remarks
    * The type of the resource group. Valid values:
-   * 
    * - **Interactive**
-   * 
    * - **Job**
-   * 
-   * > For more information about resource groups in Data Lakehouse Edition, see [Resource groups](https://help.aliyun.com/document_detail/428610.html).
+   * > For more information about Data Lakehouse Edition resource groups, see [Resource group overview](https://help.aliyun.com/document_detail/428610.html).
    * 
    * @example
    * Job
@@ -44,7 +39,7 @@ export class DescribeApsResourceGroupsResponseBodyDataResourceGroups extends $da
   groupType?: string;
   /**
    * @remarks
-   * The remaining computing resources, in ACU.
+   * The remaining compute resource. Unit: ACU.
    * 
    * @example
    * 512
@@ -52,11 +47,9 @@ export class DescribeApsResourceGroupsResponseBodyDataResourceGroups extends $da
   leftComputeResource?: number;
   /**
    * @remarks
-   * The maximum reserved computing resources, in ACU.
-   * 
-   * - If GroupType is **Interactive**, the maximum reserved computing resources are the current unallocated resources of the cluster, and the step size is 16 ACU.
-   * 
-   * - If GroupType is **Job**, the maximum reserved computing resources are the current unallocated resources of the cluster, and the step size is 8 ACU.
+   * The maximum reserved compute resource. Unit: ACU.
+   * - When GroupType is **Interactive**, the maximum reserved compute resource is the current unallocated resource of the cluster, and the step size is 16 ACU.
+   * - When GroupType is **Job**, the maximum reserved compute resource is the current unallocated resource of the cluster, and the step size is 8 ACU.
    * 
    * @example
    * 512
@@ -64,11 +57,9 @@ export class DescribeApsResourceGroupsResponseBodyDataResourceGroups extends $da
   maxComputeResource?: number;
   /**
    * @remarks
-   * The minimum reserved computing resources, in ACU.
-   * 
-   * - If GroupType is **Interactive**, the minimum reserved computing resources are 16 ACU.
-   * 
-   * - If GroupType is **Job**, the minimum reserved computing resources are 0 ACU.
+   * The minimum reserved compute resource. Unit: ACU.
+   * - When GroupType is **Interactive**, the minimum reserved compute resource is 16 ACU.
+   * - When GroupType is **Job**, the minimum reserved compute resource is 0 ACU.
    * 
    * @example
    * 0
@@ -113,16 +104,14 @@ export class DescribeApsResourceGroupsResponseBodyDataResourceGroups extends $da
 export class DescribeApsResourceGroupsResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The resource groups.
+   * The list of resource groups.
    */
   resourceGroups?: DescribeApsResourceGroupsResponseBodyDataResourceGroups[];
   /**
    * @remarks
-   * The step size of the resource group, in ACU.
-   * 
-   * - If GroupType is **Interactive**, the step size is 16 ACU.
-   * 
-   * - If GroupType is **Job**, the step size is 8 ACU.
+   * The step size of the resource group. Unit: ACU.
+   * - When GroupType is **Interactive**, the step size is 16 ACU.
+   * - When GroupType is **Job**, the step size is 8 ACU.
    * 
    * @example
    * 8
@@ -157,7 +146,7 @@ export class DescribeApsResourceGroupsResponseBodyData extends $dara.Model {
 export class DescribeApsResourceGroupsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The information about the resource groups.
+   * The list of resource group information.
    */
   data?: DescribeApsResourceGroupsResponseBodyData;
   /**
@@ -170,11 +159,9 @@ export class DescribeApsResourceGroupsResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * Additional information about the call. Valid values:
-   * 
-   * - Success is returned if the request is successful.
-   * 
-   * - An error code is returned if the request fails.
+   * The additional information about the call result. Valid values:
+   * - Success: The request is successful.
+   * - Specific error code: An exception occurred during the request.
    * 
    * @example
    * Success
@@ -190,11 +177,9 @@ export class DescribeApsResourceGroupsResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * - **True**
-   * 
-   * - **False**
+   * Indicates whether the request is successful. Valid values:
+   * - **True**: Successful.
+   * - **False**: Failed.
    * 
    * @example
    * True

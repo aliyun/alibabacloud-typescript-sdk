@@ -41,7 +41,7 @@ export class CreateAccountRequest extends $dara.Model {
   /**
    * @remarks
    * The type of the account. Valid values:
-   * - **Normal**: standard account.
+   * - **Normal**: regular account.
    * - **Super**: privileged account.
    * 
    * This parameter is required.
@@ -92,7 +92,7 @@ export class CreateAccountRequest extends $dara.Model {
   promqlSelectPrivileges?: string[];
   /**
    * @remarks
-   * The IDs of the Alibaba Cloud Resource Access Management (RAM) users to bind. Currently, only one RAM user can be bound.
+   * The list of IDs of the Alibaba Cloud Resource Access Management (RAM) users to be bound. Currently, only one RAM user can be bound.
    */
   ramUserList?: string[];
   /**

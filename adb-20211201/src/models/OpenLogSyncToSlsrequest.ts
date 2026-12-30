@@ -38,7 +38,7 @@ export class OpenLogSyncToSLSRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The Simple Log Service LogStore.
+   * The Simple Log Service Logstore.
    * 
    * This parameter is required.
    * 

@@ -38,7 +38,7 @@ export class DeletePerformanceViewRequest extends $dara.Model {
    * This parameter is required.
    * 
    * @example
-   * 自定义-全部指标-2列-联动
+   * Custom-All metrics-2 columns-linked
    */
   viewName?: string;
   static names(): { [key: string]: string } {

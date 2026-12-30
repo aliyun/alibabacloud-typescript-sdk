@@ -6,7 +6,7 @@ import { SemanticViewModel } from "./SemanticViewModel";
 export class SearchSemanticViewsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data body.
+   * The response body.
    */
   data?: SemanticViewModel[];
   /**

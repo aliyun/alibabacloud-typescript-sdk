@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeletePerformanceViewResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details about the access denial.
+   * The access denial details.
    * > This field is returned only when RAM authentication fails.
    * 
    * @example
@@ -22,10 +22,10 @@ export class DeletePerformanceViewResponseBody extends $dara.Model {
   accessDeniedDetail?: string;
   /**
    * @remarks
-   * The deletion result. Valid values:
+   * Indicates whether the deletion was successful. Valid values:
    * 
-   * - **SUCCESS**: Succeeded.
-   * - **FAILED**: Failed.
+   * - true: Successful.
+   * - false: Failed.
    * 
    * @example
    * true

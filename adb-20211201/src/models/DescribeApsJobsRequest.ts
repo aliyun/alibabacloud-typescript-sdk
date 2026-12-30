@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeApsJobsRequest extends $dara.Model {
   /**
    * @remarks
-   * The name of the task.
+   * The name of the APS task.
    * 
    * @example
    * aps-xxxxx

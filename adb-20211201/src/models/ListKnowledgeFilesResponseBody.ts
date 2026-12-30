@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListKnowledgeFilesResponseBodyDataFiles extends $dara.Model {
   /**
    * @remarks
-   * The time when the file was added to the knowledge base. The time is in the yyyy-MM-dd HH:mm:ss format.
+   * The time when the file was added to the knowledge base. The format is yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2026-06-09 10:27:35
@@ -37,7 +37,7 @@ export class ListKnowledgeFilesResponseBodyDataFiles extends $dara.Model {
   fileUrl?: string;
   /**
    * @remarks
-   * The format of the file.
+   * The format.
    * 
    * @example
    * mp4
@@ -79,9 +79,9 @@ export class ListKnowledgeFilesResponseBodyDataFiles extends $dara.Model {
    * @remarks
    * The status of the file in the knowledge base. Valid values:
    * 
-   * - Processing: The file is being processed.
+   * - Processing: In progress.
    * 
-   * - Finished: The file has been processed.
+   * - Finished: Completed.
    * 
    * @example
    * Finished
@@ -89,7 +89,7 @@ export class ListKnowledgeFilesResponseBodyDataFiles extends $dara.Model {
   processStatus?: string;
   /**
    * @remarks
-   * The time when the file was updated. The time is in the yyyy-MM-dd HH:mm:ss format.
+   * The update time. The format is yyyy-MM-dd HH:mm:ss.
    * 
    * @example
    * 2026-06-10 10:23:46
@@ -160,7 +160,7 @@ export class ListKnowledgeFilesResponseBodyData extends $dara.Model {
   page?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The number of records per page.
    * 
    * @example
    * 20
@@ -169,8 +169,8 @@ export class ListKnowledgeFilesResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * - **true**: The request is successful.
-   * - **false**: The request fails.
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true
@@ -178,7 +178,7 @@ export class ListKnowledgeFilesResponseBodyData extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of records.
    * 
    * @example
    * 100

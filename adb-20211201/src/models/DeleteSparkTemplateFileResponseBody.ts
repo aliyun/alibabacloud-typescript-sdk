@@ -6,9 +6,8 @@ export class DeleteSparkTemplateFileResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the template file is deleted. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * - **true**: The deletion succeeded.
+   * - **false**: The deletion failed.
    * 
    * @example
    * true

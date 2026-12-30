@@ -78,7 +78,7 @@ export class DescribeAutoRenewalAttributeResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries returned per page.
+   * The number of records per page.
    * 
    * @example
    * 30
@@ -94,7 +94,7 @@ export class DescribeAutoRenewalAttributeResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries.
+   * The total number of records.
    * 
    * @example
    * 20

@@ -67,7 +67,7 @@ export class ListKnowledgeUploadUserResponseBodyData extends $dara.Model {
 export class ListKnowledgeUploadUserResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response data.
+   * The returned data.
    */
   data?: ListKnowledgeUploadUserResponseBodyData;
   /**

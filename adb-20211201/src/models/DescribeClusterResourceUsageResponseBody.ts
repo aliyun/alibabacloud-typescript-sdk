@@ -5,11 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClusterResourceUsageResponseBodyDataAcuInfo extends $dara.Model {
   /**
    * @remarks
-   * The resource usage metric. Valid values:
-   * 
-   * *   `TotalAcuNumber`: the total number of ACUs.
-   * *   `ReservedAcuNumber`: the number of ACUs for the reserved resources.
-   * *   `ReservedAcuUsageNumber`: the number of ACUs for the reserved resources that are used.
+   * The state of the corresponding metric value. Valid values:
+   * - `TotalAcuNumber`: The total number of ACUs.
+   * - `ReservedAcuNumber`: The number of reserved ACUs.
+   * - `ReservedAcuUsageNumber`: The number of used reserved ACUs.
    * 
    * @example
    * TotalAcuNumber
@@ -17,7 +16,7 @@ export class DescribeClusterResourceUsageResponseBodyDataAcuInfo extends $dara.M
   name?: string;
   /**
    * @remarks
-   * The values of the metric at specific points in time.
+   * The specific values of the corresponding metric at each time point.
    */
   values?: string[];
   static names(): { [key: string]: string } {
@@ -49,7 +48,7 @@ export class DescribeClusterResourceUsageResponseBodyDataAcuInfo extends $dara.M
 export class DescribeClusterResourceUsageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The AnalyticDB compute unit (ACU) usage of the cluster.
+   * The ACU resource usage of the cluster.
    */
   acuInfo?: DescribeClusterResourceUsageResponseBodyDataAcuInfo[];
   /**
@@ -62,7 +61,7 @@ export class DescribeClusterResourceUsageResponseBodyData extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The end time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time is displayed in UTC.
+   * The end time of the query in UTC. Format: <i>yyyy-MM-ddTHH:mmZ</i>.
    * 
    * @example
    * 2023-03-23T02:31Z
@@ -70,7 +69,7 @@ export class DescribeClusterResourceUsageResponseBodyData extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The start time of the query. The time follows the ISO 8601 standard in the *yyyy-MM-ddTHH:mm:ssZ* format. The time is displayed in UTC.
+   * The start time of the query in UTC. Format: <i>yyyy-MM-ddTHH:mmZ</i>.
    * 
    * @example
    * 2023-03-14T03:42:15Z
@@ -109,7 +108,7 @@ export class DescribeClusterResourceUsageResponseBodyData extends $dara.Model {
 export class DescribeClusterResourceUsageResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The HTTP status code.
+   * The status code of the API operation or the POP error code.
    * 
    * @example
    * 200
@@ -117,7 +116,7 @@ export class DescribeClusterResourceUsageResponseBody extends $dara.Model {
   code?: number;
   /**
    * @remarks
-   * The queried resource usage.
+   * The details of the cluster resource usage.
    */
   data?: DescribeClusterResourceUsageResponseBodyData;
   /**

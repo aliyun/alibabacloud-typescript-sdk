@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteKnowledgeFileResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The file location. Currently, only OSS paths are supported.
+   * The file path. Currently, only OSS paths are supported.
    * 
    * @example
    * oss://bucket/doc.pdf
@@ -21,7 +21,7 @@ export class DeleteKnowledgeFileResponseBodyData extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * Indicates whether the request is successful. Valid values:
+   * Specifies whether the request is successful. Valid values:
    * - **true**: Successful.
    * - **false**: Failed.
    * 

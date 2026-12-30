@@ -8,7 +8,7 @@ export class CreateApsDatasoureRequestDatabricksInfo extends $dara.Model {
    * The access token.
    * 
    * @example
-   * ******
+   * example****token
    */
   accessToken?: string;
   /**
@@ -16,7 +16,7 @@ export class CreateApsDatasoureRequestDatabricksInfo extends $dara.Model {
    * The workspace URL.
    * 
    * @example
-   * xxxxx
+   * https://workspace.example.com
    */
   workspaceURL?: string;
   static names(): { [key: string]: string } {
@@ -48,15 +48,15 @@ export class CreateApsDatasoureRequestHiveInfo extends $dara.Model {
    * The instance ID.
    * 
    * @example
-   * ******
+   * c-1234567890abcdef
    */
   clusterId?: string;
   /**
    * @remarks
-   * The host configuration.
+   * The IP address and hostname mapping for the Hive data source. Separate the IP address and hostname in each pair with a space, and separate multiple pairs with commas. Replace the IP address and hostname in the example with actual values.
    * 
    * @example
-   * ******
+   * 192.0.2.10 hive-master.example.com,192.0.2.11 hive-worker.example.com
    */
   hostConfig?: string;
   /**
@@ -64,7 +64,7 @@ export class CreateApsDatasoureRequestHiveInfo extends $dara.Model {
    * The metastore endpoint.
    * 
    * @example
-   * ******
+   * thrift://metastore.example.com:9083
    */
   metaStoreUri?: string;
   /**
@@ -182,10 +182,10 @@ export class CreateApsDatasoureRequestPolarDBMysqlInfo extends $dara.Model {
   acrossUid?: string;
   /**
    * @remarks
-   * The private custom RDS endpoint.
+   * The connection endpoint of the PolarDB for MySQL data source, in the format of jdbc:polar://<hostname>:<port>. Replace the hostname and port in the example with actual values.
    * 
    * @example
-   * ****
+   * jdbc:polar://polardb-mysql.example.com:3306
    */
   connectUrl?: string;
   /**
@@ -268,7 +268,7 @@ export class CreateApsDatasoureRequestPolarDBMysqlInfo extends $dara.Model {
 export class CreateApsDatasoureRequestPolarDBXInfo extends $dara.Model {
   /**
    * @remarks
-   * The OceanBase cluster ID.
+   * **[Deprecated]** The PolarDB-X instance ID. This parameter is not required.
    * 
    * @example
    * -
@@ -298,10 +298,10 @@ export class CreateApsDatasoureRequestPolarDBXInfo extends $dara.Model {
 export class CreateApsDatasoureRequestRdsMysqlInfo extends $dara.Model {
   /**
    * @remarks
-   * The endpoint of the read-only instance.
+   * The connection endpoint of the ApsaraDB RDS for MySQL read-only instance, in the format of jdbc:mysql://<hostname>:<port>. Replace the hostname and port in the example with actual values.
    * 
    * @example
-   * ******
+   * jdbc:mysql://rds-mysql.example.com:3306
    */
   connectUrl?: string;
   /**
@@ -397,7 +397,7 @@ export class CreateApsDatasoureRequestSlsInfo extends $dara.Model {
    * The cross-account UID.
    * 
    * @example
-   * xxxx
+   * 1234567890123456
    */
   acrossUid?: string;
   /**
@@ -418,7 +418,7 @@ export class CreateApsDatasoureRequestSlsInfo extends $dara.Model {
   sourceRegionId?: string;
   /**
    * @remarks
-   * The Simple Log Service (SLS) Logstore.
+   * The SLS Logstore name.
    * 
    * @example
    * test-store
@@ -471,7 +471,7 @@ export class CreateApsDatasoureRequest extends $dara.Model {
    * The Databricks data source information.
    * 
    * @example
-   * -
+   * {"WorkspaceURL":"https://workspace.example.com"}
    */
   databricksInfo?: CreateApsDatasoureRequestDatabricksInfo;
   /**
@@ -536,10 +536,7 @@ export class CreateApsDatasoureRequest extends $dara.Model {
   polarDBMysqlInfo?: CreateApsDatasoureRequestPolarDBMysqlInfo;
   /**
    * @remarks
-   * The PolarDB-X data source information.
-   * 
-   * @example
-   * -
+   * **[Deprecated]** The PolarDB-X data source information. This parameter is not required.
    */
   polarDBXInfo?: CreateApsDatasoureRequestPolarDBXInfo;
   /**

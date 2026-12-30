@@ -59,7 +59,8 @@ export class CreateAPSJobRequest extends $dara.Model {
   partitionList?: string;
   /**
    * @remarks
-   * The region ID. You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query region IDs.
+   * The region ID.
+   * >You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the region ID.
    * 
    * This parameter is required.
    * 
@@ -103,7 +104,7 @@ export class CreateAPSJobRequest extends $dara.Model {
   sourceEndpointUserName?: string;
   /**
    * @remarks
-   * The mode of the destination table.
+   * The destination table mode.
    * 
    * @example
    * 1

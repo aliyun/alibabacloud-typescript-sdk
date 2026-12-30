@@ -5,7 +5,8 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteDBClusterResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The ID of the AnalyticDB for MySQL Data Lakehouse Edition (V3.0) cluster.
+   * <props="china">The ID of the Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
+   * <props="intl">The ID of the Data Lakehouse Edition cluster.
    * 
    * @example
    * amv-bp1r053byu48p****

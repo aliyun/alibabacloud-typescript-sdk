@@ -71,7 +71,7 @@ export class AddKnowledgeTagsResponseBodyData extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The number of tags that are successfully modified.
+   * The number of tags that are successfully updated.
    * 
    * @example
    * 1
@@ -85,8 +85,8 @@ export class AddKnowledgeTagsResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * - **true**: The request is successful.
-   * - **false**: The request fails.
+   * - **true**: Successful.
+   * - **false**: Failed.
    * 
    * @example
    * true

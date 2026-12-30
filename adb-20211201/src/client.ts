@@ -254,10 +254,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Applies for a public endpoint for a cluster.
+   * Applies for a public network connection endpoint for a cluster.
    * 
    * @remarks
-   * For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - AllocateClusterPublicConnectionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -300,10 +300,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Applies for a public endpoint for a cluster.
+   * Applies for a public network connection endpoint for a cluster.
    * 
    * @remarks
-   * For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - AllocateClusterPublicConnectionRequest
    * @returns AllocateClusterPublicConnectionResponse
@@ -317,7 +317,7 @@ export default class Client extends OpenApi {
    * Applies one of the optimization suggestions.
    * 
    * @remarks
-   * For the endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - ApplyAdviceByIdRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -371,7 +371,7 @@ export default class Client extends OpenApi {
    * Applies one of the optimization suggestions.
    * 
    * @remarks
-   * For the endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - ApplyAdviceByIdRequest
    * @returns ApplyAdviceByIdResponse
@@ -382,7 +382,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a VPC and an elastic network interface controller (NIC) for a cluster.
+   * Creates a VPC elastic network interface (ENI) for a cluster.
    * 
    * @remarks
    * For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
@@ -416,7 +416,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a VPC and an elastic network interface controller (NIC) for a cluster.
+   * Creates a VPC elastic network interface (ENI) for a cluster.
    * 
    * @remarks
    * For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
@@ -501,7 +501,7 @@ export default class Client extends OpenApi {
    * Attaches a Resource Access Management (RAM) user to a standard database account of a cluster.
    * 
    * @remarks
-   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param tmpReq - BindAccountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -553,7 +553,7 @@ export default class Client extends OpenApi {
    * Attaches a Resource Access Management (RAM) user to a standard database account of a cluster.
    * 
    * @remarks
-   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - BindAccountRequest
    * @returns BindAccountResponse
@@ -564,10 +564,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Associates a resource group.
+   * Binds a resource group.
    * 
    * @remarks
-   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - BindDBResourceGroupWithUserRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -606,10 +606,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Associates a resource group.
+   * Binds a resource group.
    * 
    * @remarks
-   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - BindDBResourceGroupWithUserRequest
    * @returns BindDBResourceGroupWithUserResponse
@@ -617,6 +617,56 @@ export default class Client extends OpenApi {
   async bindDBResourceGroupWithUser(request: $_model.BindDBResourceGroupWithUserRequest): Promise<$_model.BindDBResourceGroupWithUserResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.bindDBResourceGroupWithUserWithOptions(request, runtime);
+  }
+
+  /**
+   * Cancels operator items that have not entered the publishing phase. Returns CANCELLED, TOO_LATE, or ALREADY_TERMINAL for each item. The CANCELLED status guarantees that no data is written to the customer\\"s OSS, and items that have already acquired publishing rights are not forcibly interrupted.
+   * 
+   * @param request - CancelOperatorTaskRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CancelOperatorTaskResponse
+   */
+  async cancelOperatorTaskWithOptions(request: $_model.CancelOperatorTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.CancelOperatorTaskResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBClusterId)) {
+      query["DBClusterId"] = request.DBClusterId;
+    }
+
+    if (!$dara.isNull(request.itemIds)) {
+      query["ItemIds"] = request.itemIds;
+    }
+
+    if (!$dara.isNull(request.taskId)) {
+      query["TaskId"] = request.taskId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CancelOperatorTask",
+      version: "2021-12-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CancelOperatorTaskResponse>(await this.callApi(params, req, runtime), new $_model.CancelOperatorTaskResponse({}));
+  }
+
+  /**
+   * Cancels operator items that have not entered the publishing phase. Returns CANCELLED, TOO_LATE, or ALREADY_TERMINAL for each item. The CANCELLED status guarantees that no data is written to the customer\\"s OSS, and items that have already acquired publishing rights are not forcibly interrupted.
+   * 
+   * @param request - CancelOperatorTaskRequest
+   * @returns CancelOperatorTaskResponse
+   */
+  async cancelOperatorTask(request: $_model.CancelOperatorTaskRequest): Promise<$_model.CancelOperatorTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.cancelOperatorTaskWithOptions(request, runtime);
   }
 
   /**
@@ -670,12 +720,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancels the execution of Spark SQL.
+   * Cancels the execution of a Spark SQL statement.
    * 
    * @remarks
    * - The public endpoint for the region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
    * - The VPC endpoint for the region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
-   * > If you encounter a 409 fault when initiating requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
+   * > If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
    * 
    * @param request - CancelSparkWarehouseBatchSQLRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -714,12 +764,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Cancels the execution of Spark SQL.
+   * Cancels the execution of a Spark SQL statement.
    * 
    * @remarks
    * - The public endpoint for the region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
    * - The VPC endpoint for the region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
-   * > If you encounter a 409 fault when initiating requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
+   * > If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
    * 
    * @param request - CancelSparkWarehouseBatchSQLRequest
    * @returns CancelSparkWarehouseBatchSQLResponse
@@ -738,7 +788,7 @@ export default class Client extends OpenApi {
    * - `RUNNING`: Generation in progress.
    * > - Only reports with `CancelAvailable` set to `true` can be canceled.
    * > - Completed, failed, or expired reports cannot be canceled.
-   * > - If you repeatedly cancel an already canceled report, `Canceled` still returns `true`, and `CancelTime` remains the time of the first cancellation.
+   * > - If you cancel an already canceled report again, `Canceled` still returns `true`, and `CancelTime` remains the time of the first cancellation.
    * > - Reports are isolated by instance and Alibaba Cloud account.
    * 
    * @param request - CancelSqlPatternCompareReportRequest
@@ -786,7 +836,7 @@ export default class Client extends OpenApi {
    * - `RUNNING`: Generation in progress.
    * > - Only reports with `CancelAvailable` set to `true` can be canceled.
    * > - Completed, failed, or expired reports cannot be canceled.
-   * > - If you repeatedly cancel an already canceled report, `Canceled` still returns `true`, and `CancelTime` remains the time of the first cancellation.
+   * > - If you cancel an already canceled report again, `Canceled` still returns `true`, and `CancelTime` remains the time of the first cancellation.
    * > - Reports are isolated by instance and Alibaba Cloud account.
    * 
    * @param request - CancelSqlPatternCompareReportRequest
@@ -907,7 +957,7 @@ export default class Client extends OpenApi {
    * Checks the status of the built-in dataset.
    * 
    * @remarks
-   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - CheckSampleDataSetRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -941,7 +991,7 @@ export default class Client extends OpenApi {
    * Checks the status of the built-in dataset.
    * 
    * @remarks
-   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - CheckSampleDataSetRequest
    * @returns CheckSampleDataSetResponse
@@ -952,12 +1002,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables log synchronization to Simple Log Service.
+   * Disables log synchronization to Simple Log Service (SLS).
    * 
    * @remarks
-   * - Central public endpoint: `adb.aliyuncs.com`.
-   * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
-   * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * - The public endpoint for the center: `adb.aliyuncs.com`.
+   * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
    * 
    * @param request - CloseLogSyncToSLSRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -996,12 +1046,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Disables log synchronization to Simple Log Service.
+   * Disables log synchronization to Simple Log Service (SLS).
    * 
    * @remarks
-   * - Central public endpoint: `adb.aliyuncs.com`.
-   * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
-   * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * - The public endpoint for the center: `adb.aliyuncs.com`.
+   * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
    * 
    * @param request - CloseLogSyncToSLSRequest
    * @returns CloseLogSyncToSLSResponse
@@ -1012,7 +1062,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be configured once and used multiple times.
+   * Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be reused across multiple operations.
    * 
    * @param tmpReq - ConfigureResultExportRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1069,7 +1119,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be configured once and used multiple times.
+   * Configures the Simple Log Service (SLS) or Object Storage Service (OSS) export information. The configuration is unique at the instance level and can be reused across multiple operations.
    * 
    * @param request - ConfigureResultExportRequest
    * @returns ConfigureResultExportResponse
@@ -1175,7 +1225,7 @@ export default class Client extends OpenApi {
    * Creates a database account for a cluster.
    * 
    * @remarks
-   * For the service registration endpoint of the current service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
+   * For the access address of the current service registration, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param tmpReq - CreateAccountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1263,7 +1313,7 @@ export default class Client extends OpenApi {
    * Creates a database account for a cluster.
    * 
    * @remarks
-   * For the service registration endpoint of the current service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
+   * For the access address of the current service registration, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - CreateAccountRequest
    * @returns CreateAccountResponse
@@ -1343,7 +1393,7 @@ export default class Client extends OpenApi {
    * Creates an APS data source.
    * 
    * @remarks
-   * For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param tmpReq - CreateApsDatasoureRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1455,7 +1505,7 @@ export default class Client extends OpenApi {
    * Creates an APS data source.
    * 
    * @remarks
-   * For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - CreateApsDatasoureRequest
    * @returns CreateApsDatasoureResponse
@@ -1469,7 +1519,7 @@ export default class Client extends OpenApi {
    * Creates an APS Hive task.
    * 
    * @remarks
-   * For information about the service registration of this service, see [Endpoint](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - CreateApsHiveJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1551,7 +1601,7 @@ export default class Client extends OpenApi {
    * Creates an APS Hive task.
    * 
    * @remarks
-   * For information about the service registration of this service, see [Endpoint](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - CreateApsHiveJobRequest
    * @returns CreateApsHiveJobResponse
@@ -1726,7 +1776,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an APS pipeline from SLS to an ADB data warehouse.
+   * Creates an APS link from SLS to an ADB data warehouse.
    * 
    * @param tmpReq - CreateApsSlsADBJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -1895,7 +1945,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an APS pipeline from SLS to an ADB data warehouse.
+   * Creates an APS link from SLS to an ADB data warehouse.
    * 
    * @param request - CreateApsSlsADBJobRequest
    * @returns CreateApsSlsADBJobResponse
@@ -1969,10 +2019,10 @@ export default class Client extends OpenApi {
    * Creates a backup set immediately.
    * 
    * @remarks
-   * *Before using this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/ads/detail/ads_pre
+   * *Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/ads/detail/ads_pre
    * )
    * <props="intl">[pricing](https://www.alibabacloud.com/zh/zh/pricing-calculator?_p_lc=1#/) of AnalyticDB for MySQL.** 
-   * Temporary backups and regular backups have the same pricing and backup set retention period.
+   * Temporary backups and regular backups have the same pricing and backup set retention periods.
    * 
    * @param request - CreateBackupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2026,10 +2076,10 @@ export default class Client extends OpenApi {
    * Creates a backup set immediately.
    * 
    * @remarks
-   * *Before using this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/ads/detail/ads_pre
+   * *Before you call this operation, make sure that you fully understand the billing methods and <props="china">[pricing](https://www.aliyun.com/price/product#/ads/detail/ads_pre
    * )
    * <props="intl">[pricing](https://www.alibabacloud.com/zh/zh/pricing-calculator?_p_lc=1#/) of AnalyticDB for MySQL.** 
-   * Temporary backups and regular backups have the same pricing and backup set retention period.
+   * Temporary backups and regular backups have the same pricing and backup set retention periods.
    * 
    * @param request - CreateBackupRequest
    * @returns CreateBackupResponse
@@ -2043,7 +2093,7 @@ export default class Client extends OpenApi {
    * Creates a Data Lakehouse Edition cluster.
    * 
    * @remarks
-   * For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration of the current service, see [Service registration](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - CreateDBClusterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2140,6 +2190,14 @@ export default class Client extends OpenApi {
       query["RestoreType"] = request.restoreType;
     }
 
+    if (!$dara.isNull(request.routingControllerNodeCountPaid)) {
+      query["RoutingControllerNodeCountPaid"] = request.routingControllerNodeCountPaid;
+    }
+
+    if (!$dara.isNull(request.routingControllerNodeSize)) {
+      query["RoutingControllerNodeSize"] = request.routingControllerNodeSize;
+    }
+
     if (!$dara.isNull(request.secondaryVSwitchId)) {
       query["SecondaryVSwitchId"] = request.secondaryVSwitchId;
     }
@@ -2197,7 +2255,7 @@ export default class Client extends OpenApi {
    * Creates a Data Lakehouse Edition cluster.
    * 
    * @remarks
-   * For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration of the current service, see [Service registration](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - CreateDBClusterRequest
    * @returns CreateDBClusterResponse
@@ -2211,7 +2269,7 @@ export default class Client extends OpenApi {
    * Creates a resource group for a specified Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
    * 
    * @remarks
-   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param tmpReq - CreateDBResourceGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2359,7 +2417,7 @@ export default class Client extends OpenApi {
    * Creates a resource group for a specified Enterprise Edition, Basic Edition, or Data Lakehouse Edition cluster.
    * 
    * @remarks
-   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - CreateDBResourceGroupRequest
    * @returns CreateDBResourceGroupResponse
@@ -2370,10 +2428,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a scaling plan for an AnalyticDB for MySQL cluster.
+   * Creates an elastic plan for a cluster.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - CreateElasticPlanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2440,10 +2498,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a scaling plan for an AnalyticDB for MySQL cluster.
+   * Creates an elastic plan for a cluster.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - CreateElasticPlanRequest
    * @returns CreateElasticPlanResponse
@@ -2454,19 +2512,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a Formation Crawler metadata discovery task in an ADB instance.
+   * Creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.
    * 
    * @remarks
-   * ## Request description
+   * ## Operation description
    * - This operation creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.
-   * - The created task configuration is not executed immediately. You must call `StartFormationCrawler` to start the task.
-   * - The `CrawlerInfo` field is a JSON string that contains the core configuration information of the task, such as the target database name and data source type.
-   * - Note that some parameters, such as `classifiers` and `frequency`, require double JSON encoding.
-   * - The database name `dbName` is automatically converted to lowercase by the server.
-   * - `schemaChangePolicy` is required. You must provide both `updateRule` and `deleteRule`.
-   * - Use the `RUN_ON_DEMAND` scheduling mode to avoid unnecessary repeated scans.
-   * - Make sure that the product name is `adb` and the domain name format is `adb.{regionId}.aliyuncs.com`.
-   * - After the task is created, you must manually call `StartFormationCrawler` to trigger the first metadata discovery.
+   * - The created task configuration is not executed immediately. You must call StartFormationCrawler to start the task.
+   * - The CrawlerInfo field is a JSON string that contains the core configuration information of the task, such as the destination database name and data source type.
+   * - Note that some parameters, such as classifiers and frequency, require double JSON encoding.
+   * - The database name specified by dbName is automatically converted to lowercase by the server.
+   * - schemaChangePolicy is required. You must specify both updateRule and deleteRule.
+   * - Use the RUN_ON_DEMAND scheduling mode to avoid unnecessary repeated scans.
+   * - Make sure that the product name is adb and the domain name format is adb.{regionId}.aliyuncs.com.
+   * - After the task is created, you must manually call StartFormationCrawler to trigger the first metadata discovery.
    * 
    * @param request - CreateFormationCrawlerRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2505,19 +2563,19 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a Formation Crawler metadata discovery task in an ADB instance.
+   * Creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.
    * 
    * @remarks
-   * ## Request description
+   * ## Operation description
    * - This operation creates a Formation Crawler metadata discovery task in an AnalyticDB for MySQL instance.
-   * - The created task configuration is not executed immediately. You must call `StartFormationCrawler` to start the task.
-   * - The `CrawlerInfo` field is a JSON string that contains the core configuration information of the task, such as the target database name and data source type.
-   * - Note that some parameters, such as `classifiers` and `frequency`, require double JSON encoding.
-   * - The database name `dbName` is automatically converted to lowercase by the server.
-   * - `schemaChangePolicy` is required. You must provide both `updateRule` and `deleteRule`.
-   * - Use the `RUN_ON_DEMAND` scheduling mode to avoid unnecessary repeated scans.
-   * - Make sure that the product name is `adb` and the domain name format is `adb.{regionId}.aliyuncs.com`.
-   * - After the task is created, you must manually call `StartFormationCrawler` to trigger the first metadata discovery.
+   * - The created task configuration is not executed immediately. You must call StartFormationCrawler to start the task.
+   * - The CrawlerInfo field is a JSON string that contains the core configuration information of the task, such as the destination database name and data source type.
+   * - Note that some parameters, such as classifiers and frequency, require double JSON encoding.
+   * - The database name specified by dbName is automatically converted to lowercase by the server.
+   * - schemaChangePolicy is required. You must specify both updateRule and deleteRule.
+   * - Use the RUN_ON_DEMAND scheduling mode to avoid unnecessary repeated scans.
+   * - Make sure that the product name is adb and the domain name format is adb.{regionId}.aliyuncs.com.
+   * - After the task is created, you must manually call StartFormationCrawler to trigger the first metadata discovery.
    * 
    * @param request - CreateFormationCrawlerRequest
    * @returns CreateFormationCrawlerResponse
@@ -2594,7 +2652,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an automatic materialized view recommendation task.
+   * Creates an automatic recommendation task for materialized views.
    * 
    * @param request - CreateMaterializedViewRecommendRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2681,7 +2739,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an automatic materialized view recommendation task.
+   * Creates an automatic recommendation task for materialized views.
    * 
    * @param request - CreateMaterializedViewRecommendRequest
    * @returns CreateMaterializedViewRecommendResponse
@@ -2692,12 +2750,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a subdirectory in Object Storage Service (OSS).
+   * Creates a subdirectory in OSS.
    * 
    * @remarks
-   * - Central public endpoint: `adb.aliyuncs.com`.
-   * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.ap-southeast-1.aliyuncs.com`.
-   * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.ap-southeast-1.aliyuncs.com`.
+   * - Public endpoint for the center: `adb.aliyuncs.com`.
+   * - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
    * 
    * @param request - CreateOssSubDirectoryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2732,12 +2790,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a subdirectory in Object Storage Service (OSS).
+   * Creates a subdirectory in OSS.
    * 
    * @remarks
-   * - Central public endpoint: `adb.aliyuncs.com`.
-   * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.ap-southeast-1.aliyuncs.com`.
-   * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.ap-southeast-1.aliyuncs.com`.
+   * - Public endpoint for the center: `adb.aliyuncs.com`.
+   * - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
    * 
    * @param request - CreateOssSubDirectoryRequest
    * @returns CreateOssSubDirectoryResponse
@@ -2748,7 +2806,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a custom monitoring dashboard.
+   * Creates a custom monitoring view.
    * 
    * @param tmpReq - CreatePerformanceViewRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2821,7 +2879,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a custom monitoring dashboard.
+   * Creates a custom monitoring view.
    * 
    * @param request - CreatePerformanceViewRequest
    * @returns CreatePerformanceViewResponse
@@ -2835,11 +2893,11 @@ export default class Client extends OpenApi {
    * Creates a semantic view.
    * 
    * @remarks
-   * Creates a semantic view. Before calling this operation, ensure that the following conditions are met:
-   * 1. An ADB cluster is created. You can call DescribeDBClusters to obtain the cluster ID (DBClusterId).
-   * 2. A Super database account exists in the cluster. You can call CreateAccount to create one.
-   * 3. The current RAM user is bound to the database account. BindAccount only supports binding regular database accounts. If the target account is a Super account, bind the RAM user by using the RamUserList parameter of CreateAccount.
-   * 4. The database specified by SchemaName already exists.
+   * Creates a semantic view. Before you call this operation, ensure that the following conditions are met:
+   * 1. An AnalyticDB for MySQL cluster is created. You can call the DescribeDBClusters operation to obtain the cluster ID (DBClusterId).
+   * 2. A Super database account exists in the cluster. You can call the CreateAccount operation to create one.
+   * 3. The current Resource Access Management (RAM) user is bound to the database account. The BindAccount operation only supports binding regular database accounts. If the target account is a Super account, use the RamUserList parameter of the CreateAccount operation to bind the RAM user.
+   * 4. The database specified by SchemaName exists.
    * 
    * @param request - CreateSemanticViewRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2885,11 +2943,11 @@ export default class Client extends OpenApi {
    * Creates a semantic view.
    * 
    * @remarks
-   * Creates a semantic view. Before calling this operation, ensure that the following conditions are met:
-   * 1. An ADB cluster is created. You can call DescribeDBClusters to obtain the cluster ID (DBClusterId).
-   * 2. A Super database account exists in the cluster. You can call CreateAccount to create one.
-   * 3. The current RAM user is bound to the database account. BindAccount only supports binding regular database accounts. If the target account is a Super account, bind the RAM user by using the RamUserList parameter of CreateAccount.
-   * 4. The database specified by SchemaName already exists.
+   * Creates a semantic view. Before you call this operation, ensure that the following conditions are met:
+   * 1. An AnalyticDB for MySQL cluster is created. You can call the DescribeDBClusters operation to obtain the cluster ID (DBClusterId).
+   * 2. A Super database account exists in the cluster. You can call the CreateAccount operation to create one.
+   * 3. The current Resource Access Management (RAM) user is bound to the database account. The BindAccount operation only supports binding regular database accounts. If the target account is a Super account, use the RamUserList parameter of the CreateAccount operation to bind the RAM user.
+   * 4. The database specified by SchemaName exists.
    * 
    * @param request - CreateSemanticViewRequest
    * @returns CreateSemanticViewResponse
@@ -2903,9 +2961,9 @@ export default class Client extends OpenApi {
    * Creates a Spark application template.
    * 
    * @remarks
-   * - Public endpoint of a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.ap-southeast-1.aliyuncs.com`.
-   * - VPC endpoint of a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.ap-southeast-1.aliyuncs.com`.
-   * > If you encounter a 409 fault when sending requests from Hong Kong (China), contact technical support.
+   * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * > If you encounter a 409 fault when initiating a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
    * 
    * @param request - CreateSparkTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -2955,9 +3013,9 @@ export default class Client extends OpenApi {
    * Creates a Spark application template.
    * 
    * @remarks
-   * - Public endpoint of a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.ap-southeast-1.aliyuncs.com`.
-   * - VPC endpoint of a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.ap-southeast-1.aliyuncs.com`.
-   * > If you encounter a 409 fault when sending requests from Hong Kong (China), contact technical support.
+   * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * > If you encounter a 409 fault when initiating a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
    * 
    * @param request - CreateSparkTemplateRequest
    * @returns CreateSparkTemplateResponse
@@ -2968,13 +3026,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an SQL pattern comparison report.
+   * Creates a SQL pattern comparison report.
    * 
    * @remarks
-   * Compares two time windows and asynchronously generates an SQL pattern comparison report.
+   * Compares two time windows and asynchronously generates a SQL pattern comparison report.
    * > - The start time of each window must be earlier than the end time, and the duration must not exceed 24 hours. Select windows with the same duration and similar business cycles.
    * > - The returned `ReportId` only indicates that the request is accepted. Call `DescribeSqlPatternCompareReports` to query the report status, and query the details when `DetailEnabled` is `true`.
-   * > - Only one report can be generated for the same instance at a time.
+   * > - Only one report can be generated for an instance at a time.
    * > - The report is valid for 7 days and is isolated by instance and Alibaba Cloud account.
    * 
    * @param request - CreateSqlPatternCompareReportRequest
@@ -3030,13 +3088,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an SQL pattern comparison report.
+   * Creates a SQL pattern comparison report.
    * 
    * @remarks
-   * Compares two time windows and asynchronously generates an SQL pattern comparison report.
+   * Compares two time windows and asynchronously generates a SQL pattern comparison report.
    * > - The start time of each window must be earlier than the end time, and the duration must not exceed 24 hours. Select windows with the same duration and similar business cycles.
    * > - The returned `ReportId` only indicates that the request is accepted. Call `DescribeSqlPatternCompareReports` to query the report status, and query the details when `DetailEnabled` is `true`.
-   * > - Only one report can be generated for the same instance at a time.
+   * > - Only one report can be generated for an instance at a time.
    * > - The report is valid for 7 days and is isolated by instance and Alibaba Cloud account.
    * 
    * @param request - CreateSqlPatternCompareReportRequest
@@ -3051,7 +3109,7 @@ export default class Client extends OpenApi {
    * Deletes a database account of a cluster.
    * 
    * @remarks
-   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DeleteAccountRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3097,7 +3155,7 @@ export default class Client extends OpenApi {
    * Deletes a database account of a cluster.
    * 
    * @remarks
-   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DeleteAccountRequest
    * @returns DeleteAccountResponse
@@ -3108,10 +3166,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an AnalyticDB Pipeline Service (APS) data source.
+   * Deletes an APS data source.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DeleteApsDatasoureRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3150,10 +3208,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an AnalyticDB Pipeline Service (APS) data source.
+   * Deletes an APS data source.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DeleteApsDatasoureRequest
    * @returns DeleteApsDatasoureResponse
@@ -3164,12 +3222,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an AnalyticDB Pipeline Service (APS) job.
+   * Deletes an APS task.
    * 
    * @remarks
-   *   Deleting backup sets is an asynchronous operation and may require 10 to 20 minutes to complete.
-   * *   You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.
-   * *   To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.
+   * - Deleting a backup set is an asynchronous operation. The frontend display may be delayed, and it takes about 10 to 20 minutes to take effect.
+   * - You can delete a maximum of 100 backup sets at a time. To delete more than 100 backup sets, make multiple calls.
+   * - To ensure data security, the system forcibly retains one valid backup set. If you attempt to delete the only remaining backup set, the API rejects the request.
    * 
    * @param request - DeleteApsJobRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3204,12 +3262,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an AnalyticDB Pipeline Service (APS) job.
+   * Deletes an APS task.
    * 
    * @remarks
-   *   Deleting backup sets is an asynchronous operation and may require 10 to 20 minutes to complete.
-   * *   You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.
-   * *   To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.
+   * - Deleting a backup set is an asynchronous operation. The frontend display may be delayed, and it takes about 10 to 20 minutes to take effect.
+   * - You can delete a maximum of 100 backup sets at a time. To delete more than 100 backup sets, make multiple calls.
+   * - To ensure data security, the system forcibly retains one valid backup set. If you attempt to delete the only remaining backup set, the API rejects the request.
    * 
    * @param request - DeleteApsJobRequest
    * @returns DeleteApsJobResponse
@@ -3220,10 +3278,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specific webhook in a specified cluster.
+   * Deletes a specific webhook in a specified database cluster.
    * 
    * @remarks
-   * This API allows users to delete an existing webhook configuration by providing `RegionId`, `DBClusterId`, and `WebhookId`. Make sure that the provided parameter values are accurate to avoid deleting important settings by mistake.
+   * This operation deletes an existing webhook configuration by specifying the region ID, cluster ID, and webhook ID. Ensure that the parameter values are accurate to prevent accidental deletion of important settings.
    * 
    * @param request - DeleteApsWebhookRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3262,10 +3320,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a specific webhook in a specified cluster.
+   * Deletes a specific webhook in a specified database cluster.
    * 
    * @remarks
-   * This API allows users to delete an existing webhook configuration by providing `RegionId`, `DBClusterId`, and `WebhookId`. Make sure that the provided parameter values are accurate to avoid deleting important settings by mistake.
+   * This operation deletes an existing webhook configuration by specifying the region ID, cluster ID, and webhook ID. Ensure that the parameter values are accurate to prevent accidental deletion of important settings.
    * 
    * @param request - DeleteApsWebhookRequest
    * @returns DeleteApsWebhookResponse
@@ -3276,11 +3334,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Manually deletes backup sets.
+   * Deletes backup sets manually.
    * 
    * @remarks
-   *   You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.
-   * *   To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.
+   * - You can delete up to 100 backup sets in a single call. To delete more than 100 backup sets, make multiple calls.
+   * - To ensure data security, the system forcibly retains one valid backup set. The API rejects requests to delete the only remaining backup set.
    * 
    * @param request - DeleteBackupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3335,11 +3393,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Manually deletes backup sets.
+   * Deletes backup sets manually.
    * 
    * @remarks
-   *   You can delete up to 100 backup sets at a time. If you want to delete more than 100 backup sets, call this operation twice.
-   * *   To ensure data security, the system forcibly retains one valid backup set. If you want to delete the last backup set, the system prohibits your operation.
+   * - You can delete up to 100 backup sets in a single call. To delete more than 100 backup sets, make multiple calls.
+   * - To ensure data security, the system forcibly retains one valid backup set. The API rejects requests to delete the only remaining backup set.
    * 
    * @param request - DeleteBackupsRequest
    * @returns DeleteBackupsResponse
@@ -3350,13 +3408,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an AnalyticDB for MySQL cluster.
+   * Deletes a cluster.
    * 
    * @remarks
-   * ### [](#)
-   * *   You can delete only pay-as-you-go clusters.
-   * *   The cluster that you want to delete must be in the Running state.
-   * *   For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * ### Precautions
+   * - Only pay-as-you-go clusters can be deleted.
+   * - The cluster must be in the Running state.
+   * - For the current service registration address, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DeleteDBClusterRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3387,13 +3445,13 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes an AnalyticDB for MySQL cluster.
+   * Deletes a cluster.
    * 
    * @remarks
-   * ### [](#)
-   * *   You can delete only pay-as-you-go clusters.
-   * *   The cluster that you want to delete must be in the Running state.
-   * *   For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * ### Precautions
+   * - Only pay-as-you-go clusters can be deleted.
+   * - The cluster must be in the Running state.
+   * - For the current service registration address, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DeleteDBClusterRequest
    * @returns DeleteDBClusterResponse
@@ -3404,10 +3462,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a resource group from an AnalyticDB for MySQL cluster.
+   * Deletes a resource group in a specified cluster.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DeleteDBResourceGroupRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3442,10 +3500,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a resource group from an AnalyticDB for MySQL cluster.
+   * Deletes a resource group in a specified cluster.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of this service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DeleteDBResourceGroupRequest
    * @returns DeleteDBResourceGroupResponse
@@ -3456,10 +3514,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a scaling plan from an AnalyticDB for MySQL cluster.
+   * Deletes the elastic plan of a cluster.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * - Before you delete an elastic plan, disable it.
+   * - For the service registration address, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DeleteElasticPlanRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3494,10 +3553,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a scaling plan from an AnalyticDB for MySQL cluster.
+   * Deletes the elastic plan of a cluster.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * - Before you delete an elastic plan, disable it.
+   * - For the service registration address, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DeleteElasticPlanRequest
    * @returns DeleteElasticPlanResponse
@@ -3615,7 +3675,7 @@ export default class Client extends OpenApi {
    * Deletes lake storage.
    * 
    * @remarks
-   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DeleteLakeStorageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3659,7 +3719,7 @@ export default class Client extends OpenApi {
    * Deletes lake storage.
    * 
    * @remarks
-   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DeleteLakeStorageRequest
    * @returns DeleteLakeStorageResponse
@@ -3670,7 +3730,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a materialized view recommendation task.
+   * Deletes an automatic recommendation task for materialized views.
    * 
    * @param request - DeleteMaterializedViewRecommendRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3725,7 +3785,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a materialized view recommendation task.
+   * Deletes an automatic recommendation task for materialized views.
    * 
    * @param request - DeleteMaterializedViewRecommendRequest
    * @returns DeleteMaterializedViewRecommendResponse
@@ -3852,12 +3912,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes Spark template files.
+   * Deletes a Spark template file.
    * 
    * @remarks
-   *   Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
-   * *   Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
-   * >  If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.
+   * - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * > If you encounter a 409 fault when sending a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
    * 
    * @param request - DeleteSparkTemplateRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3892,12 +3952,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes Spark template files.
+   * Deletes a Spark template file.
    * 
    * @remarks
-   *   Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
-   * *   Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
-   * >  If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.
+   * - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * > If you encounter a 409 fault when sending a request from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
    * 
    * @param request - DeleteSparkTemplateRequest
    * @returns DeleteSparkTemplateResponse
@@ -3908,12 +3968,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes Spark template files.
+   * Deletes a Spark template file.
    * 
    * @remarks
-   *   Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
-   * *   Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
-   * >  If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.
+   * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * > If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
    * 
    * @param request - DeleteSparkTemplateFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3948,12 +4008,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes Spark template files.
+   * Deletes a Spark template file.
    * 
    * @remarks
-   *   Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
-   * *   Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
-   * >  If HTTP status code 409 is returned when you call this operation in the China (Qingdao), China (Shenzhen), China (Guangzhou), or China (Hong Kong) region, contact technical support.
+   * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * > If you encounter a 409 fault when initiating requests in China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
    * 
    * @param request - DeleteSparkTemplateFileRequest
    * @returns DeleteSparkTemplateFileResponse
@@ -3964,10 +4024,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of AnalyticDB for MySQL instances for APS federated analytics.
+   * Retrieves the list of AnalyticDB instances for APS federated analytics.
    * 
    * @remarks
-   * Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring content such as SQL query duration, number of scanned rows, and scanned data volume.
+   * Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. You can query slow SQL statements and view monitoring metrics such as SQL query duration, number of scanned rows, and amount of scanned data.
    * 
    * @param request - DescribeAPSADBInstancesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -3994,10 +4054,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the list of AnalyticDB for MySQL instances for APS federated analytics.
+   * Retrieves the list of AnalyticDB instances for APS federated analytics.
    * 
    * @remarks
-   * Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. This operation supports querying slow SQL statements and provides monitoring content such as SQL query duration, number of scanned rows, and scanned data volume.
+   * Queries the performance monitoring data of a specific cluster within a specified time range based on performance parameters. The collection granularity is 30 seconds. You can query slow SQL statements and view monitoring metrics such as SQL query duration, number of scanned rows, and amount of scanned data.
    * 
    * @param request - DescribeAPSADBInstancesRequest
    * @returns DescribeAPSADBInstancesResponse
@@ -5176,7 +5236,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries APS tasks.
+   * Queries the list of APS tasks.
    * 
    * @param request - DescribeApsJobsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5227,7 +5287,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries APS tasks.
+   * Queries the list of APS tasks.
    * 
    * @param request - DescribeApsJobsRequest
    * @returns DescribeApsJobsResponse
@@ -5238,7 +5298,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of workloads for an APS migration task.
+   * Queries the list of workloads for APS migration tasks.
    * 
    * @param request - DescribeApsMigrationWorkloadsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5293,7 +5353,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of workloads for an APS migration task.
+   * Queries the list of workloads for APS migration tasks.
    * 
    * @param request - DescribeApsMigrationWorkloadsRequest
    * @returns DescribeApsMigrationWorkloadsResponse
@@ -5354,7 +5414,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves details about the resource groups used for data synchronization.
+   * Queries the details of the resource groups used for data synchronization.
    * 
    * @remarks
    * - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
@@ -5397,7 +5457,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves details about the resource groups used for data synchronization.
+   * Queries the details of the resource groups used for data synchronization.
    * 
    * @remarks
    * - Public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
@@ -5415,8 +5475,8 @@ export default class Client extends OpenApi {
    * Queries the SQL audit logs of a cluster.
    * 
    * @remarks
-   * - SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, or **UPSERT INTO VALUES** operations.
-   * - For the current service endpoint, see [Service endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * - You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you shutdown the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES** operations.
+   * - For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeAuditLogRecordsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5530,8 +5590,8 @@ export default class Client extends OpenApi {
    * Queries the SQL audit logs of a cluster.
    * 
    * @remarks
-   * - SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, or **UPSERT INTO VALUES** operations.
-   * - For the current service endpoint, see [Service endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * - You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you shutdown the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled. SQL audit logs do not record **INSERT INTO VALUES**, **REPLACE INTO VALUES**, and **UPSERT INTO VALUES** operations.
+   * - For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeAuditLogRecordsRequest
    * @returns DescribeAuditLogRecordsResponse
@@ -5703,7 +5763,7 @@ export default class Client extends OpenApi {
    * Queries the backup settings of a cluster.
    * 
    * @remarks
-   * For more information about endpoints, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the endpoint of the current service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeBackupPolicyRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5753,7 +5813,7 @@ export default class Client extends OpenApi {
    * Queries the backup settings of a cluster.
    * 
    * @remarks
-   * For more information about endpoints, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the endpoint of the current service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeBackupPolicyRequest
    * @returns DescribeBackupPolicyResponse
@@ -5767,7 +5827,7 @@ export default class Client extends OpenApi {
    * Queries the backup sets of an instance.
    * 
    * @remarks
-   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeBackupsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5841,7 +5901,7 @@ export default class Client extends OpenApi {
    * Queries the backup sets of an instance.
    * 
    * @remarks
-   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeBackupsRequest
    * @returns DescribeBackupsResponse
@@ -6038,10 +6098,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about resource usage of an AnalyticDB for MySQL cluster.
+   * Queries the detailed usage of cluster resources.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeClusterResourceDetailRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6072,10 +6132,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the information about resource usage of an AnalyticDB for MySQL cluster.
+   * Queries the detailed usage of cluster resources.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeClusterResourceDetailRequest
    * @returns DescribeClusterResourceDetailResponse
@@ -6086,10 +6146,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the resource usage of an AnalyticDB for MySQL cluster.
+   * Queries the resource usage of a cluster.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeClusterResourceUsageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6116,10 +6176,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the resource usage of an AnalyticDB for MySQL cluster.
+   * Queries the resource usage of a cluster.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeClusterResourceUsageRequest
    * @returns DescribeClusterResourceUsageResponse
@@ -6130,11 +6190,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of columns in a table.
+   * Queries the list of columns for a specified table.
    * 
    * @remarks
-   *   Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
-   * *   Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * - The public endpoint of the region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint of the region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
    * 
    * @param request - DescribeColumnsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6177,11 +6237,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of columns in a table.
+   * Queries the list of columns for a specified table.
    * 
    * @remarks
-   *   Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
-   * *   Regional Virtual Private Cloud (VPC) endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * - The public endpoint of the region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint of the region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
    * 
    * @param request - DescribeColumnsRequest
    * @returns DescribeColumnsResponse
@@ -6238,10 +6298,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the computing resource usage of a resource group in an AnalyticDB for MySQL cluster.
+   * Queries the compute resource usage of a cluster resource group.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeComputeResourceUsageRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6284,10 +6344,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the computing resource usage of a resource group in an AnalyticDB for MySQL cluster.
+   * Queries the compute resource usage of a cluster resource group.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeComputeResourceUsageRequest
    * @returns DescribeComputeResourceUsageResponse
@@ -6375,7 +6435,7 @@ export default class Client extends OpenApi {
    * Queries the details of a specified cluster.
    * 
    * @remarks
-   * For the service registration address of the current service, refer to [Service registration](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration addresses of this service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeDBClusterAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6409,7 +6469,7 @@ export default class Client extends OpenApi {
    * Queries the details of a specified cluster.
    * 
    * @remarks
-   * For the service registration address of the current service, refer to [Service registration](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration addresses of this service, see [service registration](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeDBClusterAttributeRequest
    * @returns DescribeDBClusterAttributeResponse
@@ -6540,10 +6600,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SSL configurations of a cluster.
+   * Queries the SSL configuration of a cluster.
    * 
    * @remarks
-   * >Warning: 目前该功能处于内测阶段，控制台界面展示及API调用接口尚未稳定，可能持续变化。
+   * >Warning: This feature is in the invitational preview stage. The console interface and API operations are not yet stable and may be subject to change.
    * 
    * @param request - DescribeDBClusterSSLRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6578,10 +6638,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the SSL configurations of a cluster.
+   * Queries the SSL configuration of a cluster.
    * 
    * @remarks
-   * >Warning: 目前该功能处于内测阶段，控制台界面展示及API调用接口尚未稳定，可能持续变化。
+   * >Warning: This feature is in the invitational preview stage. The console interface and API operations are not yet stable and may be subject to change.
    * 
    * @param request - DescribeDBClusterSSLRequest
    * @returns DescribeDBClusterSSLResponse
@@ -6663,7 +6723,7 @@ export default class Client extends OpenApi {
    * Queries the status list of a cluster.
    * 
    * @remarks
-   * For the service registration information of this service, see [Endpoint](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeDBClusterStatusRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -6697,7 +6757,7 @@ export default class Client extends OpenApi {
    * Queries the status list of a cluster.
    * 
    * @remarks
-   * For the service registration information of this service, see [Endpoint](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeDBClusterStatusRequest
    * @returns DescribeDBClusterStatusResponse
@@ -7116,10 +7176,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the five most recent download tasks for SQL query results in a specified AnalyticDB for MySQL Lakehouse Edition (3.0) cluster.
+   * Retrieves the list of the last five SQL query download tasks in the specified AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.
    * 
    * @remarks
-   * For a list of service endpoints, see [Service Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeDownloadRecordsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7158,10 +7218,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the five most recent download tasks for SQL query results in a specified AnalyticDB for MySQL Lakehouse Edition (3.0) cluster.
+   * Retrieves the list of the last five SQL query download tasks in the specified AnalyticDB for MySQL Data Lakehouse Edition (3.0) cluster.
    * 
    * @remarks
-   * For a list of service endpoints, see [Service Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeDownloadRecordsRequest
    * @returns DescribeDownloadRecordsResponse
@@ -7172,10 +7232,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the elastic plan for a cluster.
+   * Queries the details of an elastic plan for a cluster.
    * 
    * @remarks
-   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeElasticPlanAttributeRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7210,10 +7270,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of the elastic plan for a cluster.
+   * Queries the details of an elastic plan for a cluster.
    * 
    * @remarks
-   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeElasticPlanAttributeRequest
    * @returns DescribeElasticPlanAttributeResponse
@@ -7224,10 +7284,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of scaling plan jobs for an AnalyticDB for MySQL cluster.
+   * Queries the elastic plan jobs of a cluster.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see Endpoints.
+   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeElasticPlanJobsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7282,10 +7342,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of scaling plan jobs for an AnalyticDB for MySQL cluster.
+   * Queries the elastic plan jobs of a cluster.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see Endpoints.
+   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeElasticPlanJobsRequest
    * @returns DescribeElasticPlanJobsResponse
@@ -7299,7 +7359,7 @@ export default class Client extends OpenApi {
    * Queries the list of specifications supported by different types of elastic plans for a cluster.
    * 
    * @remarks
-   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeElasticPlanSpecificationsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7341,7 +7401,7 @@ export default class Client extends OpenApi {
    * Queries the list of specifications supported by different types of elastic plans for a cluster.
    * 
    * @remarks
-   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeElasticPlanSpecificationsRequest
    * @returns DescribeElasticPlanSpecificationsResponse
@@ -7352,10 +7412,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries scaling plans of an AnalyticDB for MySQL cluster.
+   * Queries the elastic plans of a cluster by using a conditional query.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeElasticPlansRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7410,10 +7470,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries scaling plans of an AnalyticDB for MySQL cluster.
+   * Queries the elastic plans of a cluster by using a conditional query.
    * 
    * @remarks
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeElasticPlansRequest
    * @returns DescribeElasticPlansResponse
@@ -7678,10 +7738,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves historical task records.
+   * Queries historical task records.
    * 
    * @remarks
-   * You can view only tasks from the last 30 days.
+   * Only tasks from the last 30 days can be viewed.
    * 
    * @param request - DescribeHistoryTasksRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -7760,10 +7820,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves historical task records.
+   * Queries historical task records.
    * 
    * @remarks
-   * You can view only tasks from the last 30 days.
+   * Only tasks from the last 30 days can be viewed.
    * 
    * @param request - DescribeHistoryTasksRequest
    * @returns DescribeHistoryTasksResponse
@@ -8062,7 +8122,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the kernel version information of a specified cluster.
+   * Calls the DescrbeKernelVersion operation to query the kernel version information of the target cluster.
    * 
    * @param request - DescribeKernelVersionRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8113,7 +8173,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the kernel version information of a specified cluster.
+   * Calls the DescrbeKernelVersion operation to query the kernel version information of the target cluster.
    * 
    * @param request - DescribeKernelVersionRequest
    * @returns DescribeKernelVersionResponse
@@ -8887,8 +8947,7 @@ export default class Client extends OpenApi {
    * Queries the information about resource group specifications.
    * 
    * @remarks
-   * ### [](#)
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeResourceGroupSpecRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8930,8 +8989,7 @@ export default class Client extends OpenApi {
    * Queries the information about resource group specifications.
    * 
    * @remarks
-   * ### [](#)
-   * For information about the endpoints of AnalyticDB for MySQL, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, refer to [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeResourceGroupSpecRequest
    * @returns DescribeResourceGroupSpecResponse
@@ -9800,22 +9858,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of an SQL Pattern comparison report.
+   * Queries the details of an SQL pattern comparison report.
    * 
    * @remarks
-   * Performs a paged query of SQL Pattern comparison report details based on `MetricType` by using paging. Report type descriptions:
-   * - NEW: Returns Patterns that are new in time window 2. `MetricValues` returns `Time2`.
-   * - CHANGED: Returns Patterns that exist in both time windows and have increased average values for the current metric. `MetricValues` returns `Avg`, `Sum`, and `Max`.
+   * Queries the details of an SQL pattern comparison report by using paging based on `MetricType`. Report types:
+   * - NEW: Returns patterns added at Time 2. `MetricValues` returns `Time2`.
+   * - CHANGED: Returns patterns that exist in both time windows and have an increased average value in the current dimension. `MetricValues` returns `Avg`, `Sum`, and `Max`.
    * Metric calculation methods:
-   * - `Sum`: The sum of metric values across valid query minute buckets.
-   * - `Avg`: The average of metric values across valid query minute buckets.
-   * - `Max`: The peak metric value within a single minute bucket.
+   * - `Sum`: The sum of metric values in valid query minute buckets.
+   * - `Avg`: The average of metric values in valid query minute buckets.
+   * - `Max`: The peak metric value in a single minute bucket.
    * Metric units:
-   * - `QUERY_COUNT`: count.
-   * - `CPU_COST`: seconds.
-   * - `SHUFFLE_SIZE`, `PEAK_MEMORY`, `SCAN_SIZE`: GB.
-   * > - Only reports with `DetailEnabled` set to `true` can be queried for details. Reports that are incomplete, canceled, or expired cannot be queried.
-   * > - Fields ending with `Percent` are already expressed as percentages. When the time window 1 metric value is 0, `ChangeRatePercent` may not be returned and should not be treated as 0%.
+   * - `QUERY_COUNT`: Count.
+   * - `CPU_COST`: Seconds.
+   * - `SHUFFLE_SIZE`, `PEAK_MEMORY`, and `SCAN_SIZE`: GB.
+   * > - You can query the details of only reports whose `DetailEnabled` is set to `true`. You cannot query reports that are incomplete, canceled, or expired.
+   * > - Fields ending with `Percent` are already percentages. If the metric value at Time 1 is 0, `ChangeRatePercent` may not be returned and should not be considered as 0%.
    * > - Reports are isolated by instance and Alibaba Cloud account.
    * 
    * @param request - DescribeSqlPatternCompareReportRequest
@@ -9879,22 +9937,22 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of an SQL Pattern comparison report.
+   * Queries the details of an SQL pattern comparison report.
    * 
    * @remarks
-   * Performs a paged query of SQL Pattern comparison report details based on `MetricType` by using paging. Report type descriptions:
-   * - NEW: Returns Patterns that are new in time window 2. `MetricValues` returns `Time2`.
-   * - CHANGED: Returns Patterns that exist in both time windows and have increased average values for the current metric. `MetricValues` returns `Avg`, `Sum`, and `Max`.
+   * Queries the details of an SQL pattern comparison report by using paging based on `MetricType`. Report types:
+   * - NEW: Returns patterns added at Time 2. `MetricValues` returns `Time2`.
+   * - CHANGED: Returns patterns that exist in both time windows and have an increased average value in the current dimension. `MetricValues` returns `Avg`, `Sum`, and `Max`.
    * Metric calculation methods:
-   * - `Sum`: The sum of metric values across valid query minute buckets.
-   * - `Avg`: The average of metric values across valid query minute buckets.
-   * - `Max`: The peak metric value within a single minute bucket.
+   * - `Sum`: The sum of metric values in valid query minute buckets.
+   * - `Avg`: The average of metric values in valid query minute buckets.
+   * - `Max`: The peak metric value in a single minute bucket.
    * Metric units:
-   * - `QUERY_COUNT`: count.
-   * - `CPU_COST`: seconds.
-   * - `SHUFFLE_SIZE`, `PEAK_MEMORY`, `SCAN_SIZE`: GB.
-   * > - Only reports with `DetailEnabled` set to `true` can be queried for details. Reports that are incomplete, canceled, or expired cannot be queried.
-   * > - Fields ending with `Percent` are already expressed as percentages. When the time window 1 metric value is 0, `ChangeRatePercent` may not be returned and should not be treated as 0%.
+   * - `QUERY_COUNT`: Count.
+   * - `CPU_COST`: Seconds.
+   * - `SHUFFLE_SIZE`, `PEAK_MEMORY`, and `SCAN_SIZE`: GB.
+   * > - You can query the details of only reports whose `DetailEnabled` is set to `true`. You cannot query reports that are incomplete, canceled, or expired.
+   * > - Fields ending with `Percent` are already percentages. If the metric value at Time 1 is 0, `ChangeRatePercent` may not be returned and should not be considered as 0%.
    * > - Reports are isolated by instance and Alibaba Cloud account.
    * 
    * @param request - DescribeSqlPatternCompareReportRequest
@@ -9906,16 +9964,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of SQL Pattern comparison reports.
+   * Queries SQL pattern comparison reports.
    * 
    * @remarks
-   * Queries the SQL Pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their parent Alibaba Cloud account.
+   * Queries SQL pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their Alibaba Cloud account.
    * The following pagination methods are supported:
-   * - Page number-based pagination (recommended): Use `PageNumber` and `PageSize`.
-   * - Token-based pagination: Use `MaxResults` and `NextToken`.
-   * > - The two pagination methods cannot be used together. When you use page number-based pagination, the `MaxResults` parameter that is automatically included by the platform does not take effect.
-   * > - The list returns only unexpired reports in the `PENDING`, `RUNNING`, or `SUCCESS` state.
-   * > - Use `DetailEnabled` to determine whether report details can be queried. Use `CancelAvailable` to determine whether a report can be canceled.
+   * - Page number pagination (recommended): Use PageNumber and PageSize.
+   * - Token pagination: Use MaxResults and NextToken.
+   * > - You cannot mix the two pagination methods. When you use page number pagination, the MaxResults parameter automatically added by the platform does not take effect.
+   * > - The list returns only unexpired reports in the PENDING, RUNNING, or SUCCESS state.
+   * > - You can use DetailEnabled to check whether details can be queried, and CancelAvailable to check whether the report can be canceled.
    * > - Reports are valid for 7 days and are isolated by instance and Alibaba Cloud account.
    * 
    * @param request - DescribeSqlPatternCompareReportsRequest
@@ -9971,16 +10029,16 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the list of SQL Pattern comparison reports.
+   * Queries SQL pattern comparison reports.
    * 
    * @remarks
-   * Queries the SQL Pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their parent Alibaba Cloud account.
+   * Queries SQL pattern comparison reports created by the current Alibaba Cloud account for a specified instance. RAM users can query reports that belong to their Alibaba Cloud account.
    * The following pagination methods are supported:
-   * - Page number-based pagination (recommended): Use `PageNumber` and `PageSize`.
-   * - Token-based pagination: Use `MaxResults` and `NextToken`.
-   * > - The two pagination methods cannot be used together. When you use page number-based pagination, the `MaxResults` parameter that is automatically included by the platform does not take effect.
-   * > - The list returns only unexpired reports in the `PENDING`, `RUNNING`, or `SUCCESS` state.
-   * > - Use `DetailEnabled` to determine whether report details can be queried. Use `CancelAvailable` to determine whether a report can be canceled.
+   * - Page number pagination (recommended): Use PageNumber and PageSize.
+   * - Token pagination: Use MaxResults and NextToken.
+   * > - You cannot mix the two pagination methods. When you use page number pagination, the MaxResults parameter automatically added by the platform does not take effect.
+   * > - The list returns only unexpired reports in the PENDING, RUNNING, or SUCCESS state.
+   * > - You can use DetailEnabled to check whether details can be queried, and CancelAvailable to check whether the report can be canceled.
    * > - Reports are valid for 7 days and are isolated by instance and Alibaba Cloud account.
    * 
    * @param request - DescribeSqlPatternCompareReportsRequest
@@ -10363,7 +10421,7 @@ export default class Client extends OpenApi {
    * Queries the available quotas.
    * 
    * @remarks
-   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeUserQuotaRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10393,7 +10451,7 @@ export default class Client extends OpenApi {
    * Queries the available quotas.
    * 
    * @remarks
-   * For the service registration endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - DescribeUserQuotaRequest
    * @returns DescribeUserQuotaResponse
@@ -10404,7 +10462,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves view tasks.
+   * Queries view tasks.
    * 
    * @param request - DescribeViewJobsRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -10467,7 +10525,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves view tasks.
+   * Queries view tasks.
    * 
    * @param request - DescribeViewJobsRequest
    * @returns DescribeViewJobsResponse
@@ -11011,9 +11069,9 @@ export default class Client extends OpenApi {
    * Executes Spark SQL statements in batches.
    * 
    * @remarks
-   * - 地域的公网接入地址：`adb.<region-id>.aliyuncs.com`。示例：`adb.cn-hangzhou.aliyuncs.com`。
-   * - 地域的VPC接入地址：`adb-vpc.<region-id>.aliyuncs.com`。示例：`adb-vpc.cn-hangzhou.aliyuncs.com`。
-   * > 如果华北1（青岛）、华南1（深圳）、华南3（广州）、中国香港发起请求时，遇到409错误，请联系技术支持。
+   * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * > If you encounter a 409 error when sending requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
    * 
    * @param request - ExecuteSparkWarehouseBatchSQLRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11075,9 +11133,9 @@ export default class Client extends OpenApi {
    * Executes Spark SQL statements in batches.
    * 
    * @remarks
-   * - 地域的公网接入地址：`adb.<region-id>.aliyuncs.com`。示例：`adb.cn-hangzhou.aliyuncs.com`。
-   * - 地域的VPC接入地址：`adb-vpc.<region-id>.aliyuncs.com`。示例：`adb-vpc.cn-hangzhou.aliyuncs.com`。
-   * > 如果华北1（青岛）、华南1（深圳）、华南3（广州）、中国香港发起请求时，遇到409错误，请联系技术支持。
+   * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * > If you encounter a 409 error when sending requests from China (Qingdao), China (Shenzhen), China (Guangzhou), or Hong Kong (China), contact technical support.
    * 
    * @param request - ExecuteSparkWarehouseBatchSQLRequest
    * @returns ExecuteSparkWarehouseBatchSQLResponse
@@ -11149,10 +11207,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a reference record for a knowledge base file.
+   * Creates a knowledge base file reference record.
    * 
    * @remarks
-   * 创建知识库文件引用记录。调用前需确保当前 RAM 用户已绑定到该 ADB 实例的数据库账号，可通过 CreateAccount 的 RamUserList 参数或 BindAccount 完成绑定；未绑定时接口返回错误码 119。
+   * Creates a knowledge base file reference record. Before calling this operation, make sure that the current RAM user is bound to a database account of the ADB instance. You can bind the RAM user by using the RamUserList parameter of CreateAccount or by calling BindAccount. If the RAM user is not bound, the operation returns error code 119.
    * 
    * @param request - ForkKnowledgeFileRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11199,10 +11257,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a reference record for a knowledge base file.
+   * Creates a knowledge base file reference record.
    * 
    * @remarks
-   * 创建知识库文件引用记录。调用前需确保当前 RAM 用户已绑定到该 ADB 实例的数据库账号，可通过 CreateAccount 的 RamUserList 参数或 BindAccount 完成绑定；未绑定时接口返回错误码 119。
+   * Creates a knowledge base file reference record. Before calling this operation, make sure that the current RAM user is bound to a database account of the ADB instance. You can bind the RAM user by using the RamUserList parameter of CreateAccount or by calling BindAccount. If the RAM user is not bound, the operation returns error code 119.
    * 
    * @param request - ForkKnowledgeFileRequest
    * @returns ForkKnowledgeFileResponse
@@ -11213,7 +11271,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates an executable SQL statement from a semantic SQL statement.
+   * Generates executable SQL from semantic SQL.
    * 
    * @param request - GenerateSqlBySemanticSqlRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11252,7 +11310,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Generates an executable SQL statement from a semantic SQL statement.
+   * Generates executable SQL from semantic SQL.
    * 
    * @param request - GenerateSqlBySemanticSqlRequest
    * @returns GenerateSqlBySemanticSqlResponse
@@ -11509,7 +11567,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a document to the knowledge base.
+   * Adds a document to a knowledge base.
    * 
    * @param request - GetKnowledgeRecallRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11518,6 +11576,10 @@ export default class Client extends OpenApi {
   async getKnowledgeRecallWithOptions(request: $_model.GetKnowledgeRecallRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetKnowledgeRecallResponse> {
     request.validate();
     let query = { };
+    if (!$dara.isNull(request.config)) {
+      query["Config"] = request.config;
+    }
+
     if (!$dara.isNull(request.DBClusterId)) {
       query["DBClusterId"] = request.DBClusterId;
     }
@@ -11570,7 +11632,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Adds a document to the knowledge base.
+   * Adds a document to a knowledge base.
    * 
    * @param request - GetKnowledgeRecallRequest
    * @returns GetKnowledgeRecallResponse
@@ -11633,12 +11695,232 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Queries the direct upstream and downstream relationships of a specified object. You can filter the results by direction and the time range of recent lineage events. This operation returns only one level of relationships.
+   * 
+   * @param request - GetLineageEdgesRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetLineageEdgesResponse
+   */
+  async getLineageEdgesWithOptions(request: $_model.GetLineageEdgesRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetLineageEdgesResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBClusterId)) {
+      query["DBClusterId"] = request.DBClusterId;
+    }
+
+    if (!$dara.isNull(request.direction)) {
+      query["Direction"] = request.direction;
+    }
+
+    if (!$dara.isNull(request.objectName)) {
+      query["ObjectName"] = request.objectName;
+    }
+
+    if (!$dara.isNull(request.recentSeconds)) {
+      query["RecentSeconds"] = request.recentSeconds;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetLineageEdges",
+      version: "2021-12-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetLineageEdgesResponse>(await this.callApi(params, req, runtime), new $_model.GetLineageEdgesResponse({}));
+  }
+
+  /**
+   * Queries the direct upstream and downstream relationships of a specified object. You can filter the results by direction and the time range of recent lineage events. This operation returns only one level of relationships.
+   * 
+   * @param request - GetLineageEdgesRequest
+   * @returns GetLineageEdgesResponse
+   */
+  async getLineageEdges(request: $_model.GetLineageEdgesRequest): Promise<$_model.GetLineageEdgesResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getLineageEdgesWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the raw SQL of specified lineage evidence based on the process ID. If the evidence originates from Spark, the returned RawSql is an empty string.
+   * 
+   * @param request - GetLineageEvidenceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetLineageEvidenceResponse
+   */
+  async getLineageEvidenceWithOptions(request: $_model.GetLineageEvidenceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetLineageEvidenceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBClusterId)) {
+      query["DBClusterId"] = request.DBClusterId;
+    }
+
+    if (!$dara.isNull(request.processId)) {
+      query["ProcessId"] = request.processId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetLineageEvidence",
+      version: "2021-12-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetLineageEvidenceResponse>(await this.callApi(params, req, runtime), new $_model.GetLineageEvidenceResponse({}));
+  }
+
+  /**
+   * Queries the raw SQL of specified lineage evidence based on the process ID. If the evidence originates from Spark, the returned RawSql is an empty string.
+   * 
+   * @param request - GetLineageEvidenceRequest
+   * @returns GetLineageEvidenceResponse
+   */
+  async getLineageEvidence(request: $_model.GetLineageEvidenceRequest): Promise<$_model.GetLineageEvidenceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getLineageEvidenceWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries the current catalog name, database name, table or view name, and column name of a lineage object based on its canonical physical identifier.
+   * 
+   * @param request - GetLineageLogicalObjectRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetLineageLogicalObjectResponse
+   */
+  async getLineageLogicalObjectWithOptions(request: $_model.GetLineageLogicalObjectRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetLineageLogicalObjectResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBClusterId)) {
+      query["DBClusterId"] = request.DBClusterId;
+    }
+
+    if (!$dara.isNull(request.objectName)) {
+      query["ObjectName"] = request.objectName;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetLineageLogicalObject",
+      version: "2021-12-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetLineageLogicalObjectResponse>(await this.callApi(params, req, runtime), new $_model.GetLineageLogicalObjectResponse({}));
+  }
+
+  /**
+   * Queries the current catalog name, database name, table or view name, and column name of a lineage object based on its canonical physical identifier.
+   * 
+   * @param request - GetLineageLogicalObjectRequest
+   * @returns GetLineageLogicalObjectResponse
+   */
+  async getLineageLogicalObject(request: $_model.GetLineageLogicalObjectRequest): Promise<$_model.GetLineageLogicalObjectResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getLineageLogicalObjectWithOptions(request, runtime);
+  }
+
+  /**
+   * Retrieves the canonical physical identifier of a lineage object based on the database name, table or view name, and an optional column name. You can use the returned ObjectName to query the upstream and downstream relationships of the object.
+   * 
+   * @param request - GetLineageObjectNameRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetLineageObjectNameResponse
+   */
+  async getLineageObjectNameWithOptions(request: $_model.GetLineageObjectNameRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetLineageObjectNameResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.catalog)) {
+      query["Catalog"] = request.catalog;
+    }
+
+    if (!$dara.isNull(request.column)) {
+      query["Column"] = request.column;
+    }
+
+    if (!$dara.isNull(request.DBClusterId)) {
+      query["DBClusterId"] = request.DBClusterId;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.schema)) {
+      query["Schema"] = request.schema;
+    }
+
+    if (!$dara.isNull(request.table)) {
+      query["Table"] = request.table;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetLineageObjectName",
+      version: "2021-12-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetLineageObjectNameResponse>(await this.callApi(params, req, runtime), new $_model.GetLineageObjectNameResponse({}));
+  }
+
+  /**
+   * Retrieves the canonical physical identifier of a lineage object based on the database name, table or view name, and an optional column name. You can use the returned ObjectName to query the upstream and downstream relationships of the object.
+   * 
+   * @param request - GetLineageObjectNameRequest
+   * @returns GetLineageObjectNameResponse
+   */
+  async getLineageObjectName(request: $_model.GetLineageObjectNameRequest): Promise<$_model.GetLineageObjectNameResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getLineageObjectNameWithOptions(request, runtime);
+  }
+
+  /**
    * Retrieves the log synchronization configuration.
    * 
    * @remarks
-   * - Central public endpoint: `adb.aliyuncs.com`.
-   * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
-   * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * - The central public endpoint: `adb.aliyuncs.com`.
+   * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
    * 
    * @param request - GetLogSyncToSLSRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11680,9 +11962,9 @@ export default class Client extends OpenApi {
    * Retrieves the log synchronization configuration.
    * 
    * @remarks
-   * - Central public endpoint: `adb.aliyuncs.com`.
-   * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
-   * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * - The central public endpoint: `adb.aliyuncs.com`.
+   * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
    * 
    * @param request - GetLogSyncToSLSRequest
    * @returns GetLogSyncToSLSResponse
@@ -11693,7 +11975,61 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a semantic view.
+   * 查询在线算子任务进度与逐条结果。按不透明任务 ID 索引查询，响应结构与 InvokeOperator 完全一致，终态为 SUCCEEDED、PARTIAL、FAILED、CANCELLED。
+   * 
+   * @param request - GetOperatorTaskRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns GetOperatorTaskResponse
+   */
+  async getOperatorTaskWithOptions(request: $_model.GetOperatorTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.GetOperatorTaskResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBClusterId)) {
+      query["DBClusterId"] = request.DBClusterId;
+    }
+
+    if (!$dara.isNull(request.includeData)) {
+      query["IncludeData"] = request.includeData;
+    }
+
+    if (!$dara.isNull(request.itemIds)) {
+      query["ItemIds"] = request.itemIds;
+    }
+
+    if (!$dara.isNull(request.taskId)) {
+      query["TaskId"] = request.taskId;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "GetOperatorTask",
+      version: "2021-12-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.GetOperatorTaskResponse>(await this.callApi(params, req, runtime), new $_model.GetOperatorTaskResponse({}));
+  }
+
+  /**
+   * 查询在线算子任务进度与逐条结果。按不透明任务 ID 索引查询，响应结构与 InvokeOperator 完全一致，终态为 SUCCEEDED、PARTIAL、FAILED、CANCELLED。
+   * 
+   * @param request - GetOperatorTaskRequest
+   * @returns GetOperatorTaskResponse
+   */
+  async getOperatorTask(request: $_model.GetOperatorTaskRequest): Promise<$_model.GetOperatorTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.getOperatorTaskWithOptions(request, runtime);
+  }
+
+  /**
+   * Queries a semantic view.
    * 
    * @param request - GetSemanticViewRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -11732,7 +12068,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Retrieves the details of a semantic view.
+   * Queries a semantic view.
    * 
    * @param request - GetSemanticViewRequest
    * @returns GetSemanticViewResponse
@@ -13301,11 +13637,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the webhook configurations for a specified database cluster.
+   * Queries the webhook configuration information for a specified database cluster.
    * 
    * @remarks
-   * Queries the list of configured webhooks for a specified database cluster based on RegionId, DBClusterId, and the optional JobType parameter. The JobType parameter specifies the task type, such as SLS or OSS export tasks. If JobType is specified, only webhooks associated with the specified task type are returned. If JobType is not specified, webhooks of all types are returned.
-   * Note: Ensure that the RegionId and DBClusterId values you provide are correct. Otherwise, the webhook information may not be retrieved.
+   * Retrieves a list of configured webhooks based on `RegionId`, `DBClusterId`, and the optional `JobType`. The `JobType` parameter specifies the task type, such as an SLS or OSS export task. If this parameter is provided, webhooks related to the specified task type are returned. If this parameter is not provided, webhooks of all types are returned.
+   * Note: Ensure that the `RegionId` and `DBClusterId` you provide are correct. Otherwise, the webhook information may not be retrieved correctly.
    * 
    * @param request - ListApsWebhookRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13344,11 +13680,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the webhook configurations for a specified database cluster.
+   * Queries the webhook configuration information for a specified database cluster.
    * 
    * @remarks
-   * Queries the list of configured webhooks for a specified database cluster based on RegionId, DBClusterId, and the optional JobType parameter. The JobType parameter specifies the task type, such as SLS or OSS export tasks. If JobType is specified, only webhooks associated with the specified task type are returned. If JobType is not specified, webhooks of all types are returned.
-   * Note: Ensure that the RegionId and DBClusterId values you provide are correct. Otherwise, the webhook information may not be retrieved.
+   * Retrieves a list of configured webhooks based on `RegionId`, `DBClusterId`, and the optional `JobType`. The `JobType` parameter specifies the task type, such as an SLS or OSS export task. If this parameter is provided, webhooks related to the specified task type are returned. If this parameter is not provided, webhooks of all types are returned.
+   * Note: Ensure that the `RegionId` and `DBClusterId` you provide are correct. Otherwise, the webhook information may not be retrieved correctly.
    * 
    * @param request - ListApsWebhookRequest
    * @returns ListApsWebhookResponse
@@ -13356,6 +13692,68 @@ export default class Client extends OpenApi {
   async listApsWebhook(request: $_model.ListApsWebhookRequest): Promise<$_model.ListApsWebhookResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.listApsWebhookWithOptions(request, runtime);
+  }
+
+  /**
+   * Performs a paging query for the lineage evidence between a source object and a target object based on their canonical physical identity. Use the returned ProcessId to call GetLineageEvidence to query the evidence details.
+   * 
+   * @param request - ListEdgeEvidenceRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListEdgeEvidenceResponse
+   */
+  async listEdgeEvidenceWithOptions(request: $_model.ListEdgeEvidenceRequest, runtime: $dara.RuntimeOptions): Promise<$_model.ListEdgeEvidenceResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.afterProcessId)) {
+      query["AfterProcessId"] = request.afterProcessId;
+    }
+
+    if (!$dara.isNull(request.DBClusterId)) {
+      query["DBClusterId"] = request.DBClusterId;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["PageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.regionId)) {
+      query["RegionId"] = request.regionId;
+    }
+
+    if (!$dara.isNull(request.sourceObjectName)) {
+      query["SourceObjectName"] = request.sourceObjectName;
+    }
+
+    if (!$dara.isNull(request.targetObjectName)) {
+      query["TargetObjectName"] = request.targetObjectName;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListEdgeEvidence",
+      version: "2021-12-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListEdgeEvidenceResponse>(await this.callApi(params, req, runtime), new $_model.ListEdgeEvidenceResponse({}));
+  }
+
+  /**
+   * Performs a paging query for the lineage evidence between a source object and a target object based on their canonical physical identity. Use the returned ProcessId to call GetLineageEvidence to query the evidence details.
+   * 
+   * @param request - ListEdgeEvidenceRequest
+   * @returns ListEdgeEvidenceResponse
+   */
+  async listEdgeEvidence(request: $_model.ListEdgeEvidenceRequest): Promise<$_model.ListEdgeEvidenceResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.listEdgeEvidenceWithOptions(request, runtime);
   }
 
   /**
@@ -13525,7 +13923,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of lake storages.
+   * Lists lake storage instances.
    * 
    * @param request - ListLakeStoragesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13552,7 +13950,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of lake storages.
+   * Lists lake storage instances.
    * 
    * @param request - ListLakeStoragesRequest
    * @returns ListLakeStoragesResponse
@@ -13563,7 +13961,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution history of result set export jobs for the current Resource Access Management (RAM) user.
+   * Invokes the ListResultExportJobHistory operation to query the list of history records of result set export tasks executed by the current Resource Access Management (RAM) user.
    * 
    * @param tmpReq - ListResultExportJobHistoryRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13640,7 +14038,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the execution history of result set export jobs for the current Resource Access Management (RAM) user.
+   * Invokes the ListResultExportJobHistory operation to query the list of history records of result set export tasks executed by the current Resource Access Management (RAM) user.
    * 
    * @param request - ListResultExportJobHistoryRequest
    * @returns ListResultExportJobHistoryResponse
@@ -13651,10 +14049,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query the list of semantic views
+   * Queries a list of semantic views.
    * 
    * @remarks
-   * For the endpoints of the service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - ListSemanticViewNamesRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13689,10 +14087,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Query the list of semantic views
+   * Queries a list of semantic views.
    * 
    * @remarks
-   * For the endpoints of the service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
+   * For the service registration address of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
    * @param request - ListSemanticViewNamesRequest
    * @returns ListSemanticViewNamesResponse
@@ -15023,14 +15421,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Upgrades or downgrades the specifications of a Data Lakehouse Edition cluster.
+   * Upgrades or downgrades a Data Lakehouse Edition cluster.
    * 
    * @remarks
    * ### Precautions
-   * - During scaling, the `submit job` command for submitting asynchronous tasks is disabled. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.
-   * - Scaling operations redistribute and migrate data. The migration duration is proportional to the data volume, and services are not interrupted during scaling. When you scale down a cluster from large specifications to small specifications, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with large data volumes.
-   * - If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources when you scale down the cluster. Otherwise, the built-in datasets become unavailable.
-   * - Transient connections may occur when the scaling operation is about to complete. Execute scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.
+   * - During scale-out or scale-in, the `submit job` operation for submitting asynchronous tasks is prohibited. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.
+   * - Scaling operations trigger data redistribution and migration. The migration duration is proportional to the data volume, and services are not interrupted during the scaling process. When you scale down a cluster from a large specification to a small specification, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with a large amount of data.
+   * - If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources during scale-in. Otherwise, the built-in datasets become unavailable.
+   * - Transient disconnections may occur when the scaling operation is about to complete. Perform scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.
    * - You cannot change a Data Lakehouse Edition cluster to a Data Warehouse Edition cluster. You can change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster. For more information, see Change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster.
    * - For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
@@ -15081,6 +15479,14 @@ export default class Client extends OpenApi {
       query["ReservedNodeSize"] = request.reservedNodeSize;
     }
 
+    if (!$dara.isNull(request.routingControllerNodeCountPaid)) {
+      query["RoutingControllerNodeCountPaid"] = request.routingControllerNodeCountPaid;
+    }
+
+    if (!$dara.isNull(request.routingControllerNodeSize)) {
+      query["RoutingControllerNodeSize"] = request.routingControllerNodeSize;
+    }
+
     if (!$dara.isNull(request.storageResource)) {
       query["StorageResource"] = request.storageResource;
     }
@@ -15103,14 +15509,14 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Upgrades or downgrades the specifications of a Data Lakehouse Edition cluster.
+   * Upgrades or downgrades a Data Lakehouse Edition cluster.
    * 
    * @remarks
    * ### Precautions
-   * - During scaling, the `submit job` command for submitting asynchronous tasks is disabled. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.
-   * - Scaling operations redistribute and migrate data. The migration duration is proportional to the data volume, and services are not interrupted during scaling. When you scale down a cluster from large specifications to small specifications, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with large data volumes.
-   * - If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources when you scale down the cluster. Otherwise, the built-in datasets become unavailable.
-   * - Transient connections may occur when the scaling operation is about to complete. Execute scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.
+   * - During scale-out or scale-in, the `submit job` operation for submitting asynchronous tasks is prohibited. If your business relies on this feature, execute the scaling operation during off-peak hours based on your business requirements.
+   * - Scaling operations trigger data redistribution and migration. The migration duration is proportional to the data volume, and services are not interrupted during the scaling process. When you scale down a cluster from a large specification to a small specification, data migration typically takes several hours or even dozens of hours. Exercise caution when scaling down clusters with a large amount of data.
+   * - If the cluster has built-in datasets loaded, ensure that the cluster has at least 24 ACUs of reserved storage resources during scale-in. Otherwise, the built-in datasets become unavailable.
+   * - Transient disconnections may occur when the scaling operation is about to complete. Perform scaling operations during off-peak hours or ensure that your applications have an automatic reconnection mechanism.
    * - You cannot change a Data Lakehouse Edition cluster to a Data Warehouse Edition cluster. You can change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster. For more information, see Change a Data Warehouse Edition cluster to a Data Lakehouse Edition cluster.
    * - For the endpoint of the current service, see [Endpoints](https://help.aliyun.com/document_detail/612373.html).
    * 
@@ -16115,12 +16521,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables log synchronization to Simple Log Service (SLS).
+   * Enables log synchronization to Simple Log Service.
    * 
    * @remarks
-   * - Central public endpoint: `adb.aliyuncs.com`.
-   * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
-   * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * - The central public endpoint: `adb.aliyuncs.com`.
+   * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
    * 
    * @param request - OpenLogSyncToSLSRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -16167,12 +16573,12 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Enables log synchronization to Simple Log Service (SLS).
+   * Enables log synchronization to Simple Log Service.
    * 
    * @remarks
-   * - Central public endpoint: `adb.aliyuncs.com`.
-   * - Regional public endpoint: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
-   * - Regional VPC endpoint: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
+   * - The central public endpoint: `adb.aliyuncs.com`.
+   * - The public endpoint for a region: `adb.<region-id>.aliyuncs.com`. Example: `adb.cn-hangzhou.aliyuncs.com`.
+   * - The VPC endpoint for a region: `adb-vpc.<region-id>.aliyuncs.com`. Example: `adb-vpc.cn-hangzhou.aliyuncs.com`.
    * 
    * @param request - OpenLogSyncToSLSRequest
    * @returns OpenLogSyncToSLSResponse
@@ -17272,6 +17678,72 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Performs an asynchronous commit of 1 to 50 online operator nodes and immediately returns the node ID. If a request with the same idempotency key is resubmitted, the latest snapshot of the existing node is returned directly without duplicate processing.
+   * 
+   * @param request - SubmitOperatorTaskRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns SubmitOperatorTaskResponse
+   */
+  async submitOperatorTaskWithOptions(request: $_model.SubmitOperatorTaskRequest, runtime: $dara.RuntimeOptions): Promise<$_model.SubmitOperatorTaskResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBClusterId)) {
+      query["DBClusterId"] = request.DBClusterId;
+    }
+
+    if (!$dara.isNull(request.idempotencyKey)) {
+      query["IdempotencyKey"] = request.idempotencyKey;
+    }
+
+    if (!$dara.isNull(request.inputs)) {
+      query["Inputs"] = request.inputs;
+    }
+
+    if (!$dara.isNull(request.operator)) {
+      query["Operator"] = request.operator;
+    }
+
+    if (!$dara.isNull(request.output)) {
+      query["Output"] = request.output;
+    }
+
+    if (!$dara.isNull(request.parameters)) {
+      query["Parameters"] = request.parameters;
+    }
+
+    if (!$dara.isNull(request.version)) {
+      query["Version"] = request.version;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "SubmitOperatorTask",
+      version: "2021-12-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.SubmitOperatorTaskResponse>(await this.callApi(params, req, runtime), new $_model.SubmitOperatorTaskResponse({}));
+  }
+
+  /**
+   * Performs an asynchronous commit of 1 to 50 online operator nodes and immediately returns the node ID. If a request with the same idempotency key is resubmitted, the latest snapshot of the existing node is returned directly without duplicate processing.
+   * 
+   * @param request - SubmitOperatorTaskRequest
+   * @returns SubmitOperatorTaskResponse
+   */
+  async submitOperatorTask(request: $_model.SubmitOperatorTaskRequest): Promise<$_model.SubmitOperatorTaskResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.submitOperatorTaskWithOptions(request, runtime);
+  }
+
+  /**
    * Submits an SQL query and exports a result set.
    * 
    * @remarks
@@ -17845,6 +18317,60 @@ export default class Client extends OpenApi {
   async updateFormationCrawlerScheduleState(request: $_model.UpdateFormationCrawlerScheduleStateRequest): Promise<$_model.UpdateFormationCrawlerScheduleStateResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateFormationCrawlerScheduleStateWithOptions(request, runtime);
+  }
+
+  /**
+   * Modifies or restores the title of a knowledge base document.
+   * 
+   * @param request - UpdateKnowledgeFileTitleRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateKnowledgeFileTitleResponse
+   */
+  async updateKnowledgeFileTitleWithOptions(request: $_model.UpdateKnowledgeFileTitleRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateKnowledgeFileTitleResponse> {
+    request.validate();
+    let query = { };
+    if (!$dara.isNull(request.DBClusterId)) {
+      query["DBClusterId"] = request.DBClusterId;
+    }
+
+    if (!$dara.isNull(request.fileId)) {
+      query["FileId"] = request.fileId;
+    }
+
+    if (!$dara.isNull(request.fileLocation)) {
+      query["FileLocation"] = request.fileLocation;
+    }
+
+    if (!$dara.isNull(request.title)) {
+      query["Title"] = request.title;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateKnowledgeFileTitle",
+      version: "2021-12-01",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateKnowledgeFileTitleResponse>(await this.callApi(params, req, runtime), new $_model.UpdateKnowledgeFileTitleResponse({}));
+  }
+
+  /**
+   * Modifies or restores the title of a knowledge base document.
+   * 
+   * @param request - UpdateKnowledgeFileTitleRequest
+   * @returns UpdateKnowledgeFileTitleResponse
+   */
+  async updateKnowledgeFileTitle(request: $_model.UpdateKnowledgeFileTitleRequest): Promise<$_model.UpdateKnowledgeFileTitleResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateKnowledgeFileTitleWithOptions(request, runtime);
   }
 
   /**

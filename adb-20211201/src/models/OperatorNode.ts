@@ -22,6 +22,9 @@ export class OperatorNodeStats extends $dara.Model {
   /**
    * @remarks
    * The operator parameters.
+   * 
+   * @example
+   * Filter isnotnull(id#570)
    */
   parameters?: string;
   /**
@@ -85,7 +88,7 @@ export class OperatorNode extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The total number of nodes at the tree level of the operator.
+   * The number of nodes at the tree level where the operator is located.
    * 
    * @example
    * 0
@@ -109,7 +112,7 @@ export class OperatorNode extends $dara.Model {
   nodeName?: string;
   /**
    * @remarks
-   * The left-to-right position of the node at the corresponding level.
+   * The position of the node from left to right at the corresponding level.
    * 
    * @example
    * 0

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHistoryTasksStatRequest extends $dara.Model {
   /**
    * @remarks
-   * The minimum execution duration of the task, in seconds. This parameter is used to filter tasks whose execution duration is greater than the specified value. Default value: 0, which indicates no limit.
+   * The minimum execution duration of the task, in seconds. This parameter is used to filter tasks whose execution duration is greater than this value. Default value: 0, which indicates no limit.
    * 
    * @example
    * 1
@@ -64,13 +64,13 @@ export class DescribeHistoryTasksStatRequest extends $dara.Model {
    * 
    * - **Failed**: Failed.
    * 
-   * - **Cancelling**: Cancelling.
+   * - **Cancelling**: Canceling.
    * 
    * - **Canceled**: Canceled.
    * 
    * - **Waiting**: Waiting for the scheduled time.
    * 
-   * Separate multiple values with commas (,). By default, this parameter is left empty, which indicates that all statuses are queried.
+   * Separate multiple values with commas (,). If this parameter is left empty, all statuses are queried.
    * 
    * @example
    * Scheduled
@@ -94,7 +94,7 @@ export class DescribeHistoryTasksStatRequest extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The maximum execution duration of the task, in seconds. This parameter is used to filter tasks whose execution duration is less than or equal to the specified value. Default value: 0, which indicates no limit.
+   * The maximum execution duration of the task, in seconds. This parameter is used to filter tasks whose execution duration is less than or equal to this value. Default value: 0, which indicates no limit.
    * 
    * @example
    * 10
@@ -102,7 +102,7 @@ export class DescribeHistoryTasksStatRequest extends $dara.Model {
   toExecTime?: number;
   /**
    * @remarks
-   * The end time of the query. Only tasks whose start time is earlier than the specified end time are returned. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+   * The end time of the query. Only tasks whose start time is earlier than this time are returned. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
    * 
    * This parameter is required.
    * 

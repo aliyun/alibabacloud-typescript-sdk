@@ -5,25 +5,25 @@ import * as $dara from '@darabonba/typescript';
 export class CreateApsHiveJobRequest extends $dara.Model {
   /**
    * @remarks
-   * The advanced configuration.
+   * The advanced configurations.
    * 
    * @example
-   * -
+   * test.adv.config=value
    */
   advancedConfig?: string;
   /**
    * @remarks
-   * The policy for handling databases and tables with the same name at the destination.
+   * The policy for handling databases or tables with the same name at the destination.
    * 
    * @example
-   * Intercept：报错拦截，暂停迁移
-   * Ignore：忽略并继续执行，仍然迁移相关库表
-   * Skip：跳过相关库表，只迁移其他库表
+   * Intercept: Reports an error and pauses the migration.
+   * Ignore: Ignores the conflict and continues to migrate the related databases and tables.
+   * Skip: Skips the related databases and tables and migrates only the others
    */
   conflictStrategy?: string;
   /**
    * @remarks
-   * The AnalyticDB for MySQL cluster ID.
+   * The ID of the AnalyticDB for MySQL cluster.
    * 
    * This parameter is required.
    * 
@@ -33,7 +33,7 @@ export class CreateApsHiveJobRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The data source ID.
+   * The ID of the data source.
    * 
    * @example
    * 40
@@ -41,7 +41,7 @@ export class CreateApsHiveJobRequest extends $dara.Model {
   datasourceId?: number;
   /**
    * @remarks
-   * The number of AnalyticDB compute units (ACUs) required for the migration.
+   * The number of ACUs required for the migration.
    * 
    * This parameter is required.
    * 
@@ -51,7 +51,7 @@ export class CreateApsHiveJobRequest extends $dara.Model {
   fullComputeUnit?: string;
   /**
    * @remarks
-   * The destination lakehouse address, which is a full OSS path.
+   * The full OSS path of the destination data lakehouse.
    * 
    * This parameter is required.
    */
@@ -66,8 +66,8 @@ export class CreateApsHiveJobRequest extends $dara.Model {
   parallelism?: number;
   /**
    * @remarks
-   * The region ID of the O&M event.
-   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to query the regions and zones supported by AnalyticDB for MySQL, including region IDs.
+   * The ID of the region where the O&M event is located.
+   * > You can call the [DescribeRegions](https://help.aliyun.com/document_detail/143074.html) operation to view the regions and zones supported by AnalyticDB for MySQL, including region IDs.
    * 
    * This parameter is required.
    * 
@@ -87,15 +87,15 @@ export class CreateApsHiveJobRequest extends $dara.Model {
   resourceGroup?: string;
   /**
    * @remarks
-   * The expression that specifies the objects allowed for synchronization.
+   * The expression for allowed synchronization objects.
    * 
    * @example
-   * *
+   * doctest_1234567_20261201_1200.*
    */
   syncAllowExpression?: string;
   /**
    * @remarks
-   * The expression that specifies the objects allowed for synchronization.
+   * The expression for allowed synchronization objects.
    * 
    * @example
    * abc
@@ -103,7 +103,7 @@ export class CreateApsHiveJobRequest extends $dara.Model {
   syncDenyExpression?: string;
   /**
    * @remarks
-   * The destination type.
+   * The type of the destination.
    * 
    * @example
    * OSS
@@ -111,7 +111,7 @@ export class CreateApsHiveJobRequest extends $dara.Model {
   targetType?: string;
   /**
    * @remarks
-   * The workload name.
+   * The name of the workload.
    * 
    * This parameter is required.
    * 

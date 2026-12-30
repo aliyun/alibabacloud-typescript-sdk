@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListKnowledgeFilesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the ADB instance.
+   * The ADB instance ID.
    * 
    * This parameter is required.
    * 
@@ -15,7 +15,7 @@ export class ListKnowledgeFilesRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The JSON string of the file ID array, which contains up to 200 positive integers.
+   * The JSON string of the file ID array. A maximum of 200 positive integers are supported.
    * 
    * @example
    * [1001,1002,1003]
@@ -31,7 +31,7 @@ export class ListKnowledgeFilesRequest extends $dara.Model {
   fileLocation?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1. If you do not specify this parameter, the default value is 1.
+   * The page number. Pages start from 1. If this parameter is not specified, the default value is 1.
    * 
    * @example
    * 1
@@ -39,7 +39,7 @@ export class ListKnowledgeFilesRequest extends $dara.Model {
   page?: string;
   /**
    * @remarks
-   * The number of entries per page. Valid values: 1 to 100. If you do not specify this parameter, the default value is 20.
+   * The number of entries per page. Valid values: 1 to 100. If this parameter is not specified, the default value is 20.
    * 
    * @example
    * 20
@@ -55,7 +55,7 @@ export class ListKnowledgeFilesRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The stable ID of the authorized user. If you do not specify this parameter, all files in the knowledge base can be queried.
+   * The stable ID of the authorized user. If this parameter is not specified, all files in the knowledge base can be queried.
    * 
    * @example
    * u123

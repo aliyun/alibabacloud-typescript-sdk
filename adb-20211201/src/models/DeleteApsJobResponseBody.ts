@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteApsJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The job ID.
+   * The task ID.
    * 
    * @example
    * aps-*****
@@ -13,7 +13,7 @@ export class DeleteApsJobResponseBody extends $dara.Model {
   apsJobId?: string;
   /**
    * @remarks
-   * The HTTP status code or the error code.
+   * The API status code or POP error code.
    * 
    * @example
    * 200
@@ -21,7 +21,7 @@ export class DeleteApsJobResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The error code returned when the request fails.
+   * The error code returned when an error occurs during the call.
    * 
    * @example
    * Success
@@ -29,7 +29,7 @@ export class DeleteApsJobResponseBody extends $dara.Model {
   errCode?: string;
   /**
    * @remarks
-   * The error code returned when the request fails.
+   * The error message returned when an error occurs during the call.
    * 
    * @example
    * OK
@@ -45,10 +45,9 @@ export class DeleteApsJobResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The returned message. Valid values:
-   * 
-   * *   If the request was successful, a success message is returned.****
-   * *   If the request failed, an error message is returned.
+   * The message about the call result. Valid values:
+   * - **Success**: The request is normal. 
+   * - Other values: The specific exception information returned when an exception occurs.
    * 
    * @example
    * OK
@@ -64,7 +63,7 @@ export class DeleteApsJobResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful.
+   * Indicates whether the request is successful.
    * 
    * @example
    * True

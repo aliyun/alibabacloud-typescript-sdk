@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateApsKafkaHudiJobResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The code, which is the same as the HTTP status code.
+   * The status code. The value is the same as the HTTP status code.
    * 
    * @example
    * 200
@@ -46,8 +46,8 @@ export class CreateApsKafkaHudiJobResponseBody extends $dara.Model {
   /**
    * @remarks
    * Indicates whether the request is successful. Valid values:
-   * - True: successful.
-   * - False: unsuccessful.
+   * true: The request is successful.
+   * false: The request fails.
    * 
    * @example
    * true

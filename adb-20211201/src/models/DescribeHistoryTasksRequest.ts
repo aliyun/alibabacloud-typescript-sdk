@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeHistoryTasksRequest extends $dara.Model {
   /**
    * @remarks
-   * The minimum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than this value. Unit: seconds. Default value: 0, which indicates no limit.
+   * The minimum execution duration of the task. This parameter is used to filter tasks whose execution duration is greater than the specified value. Unit: seconds. Default value: 0, which indicates that no limit is applied.
    * 
    * @example
    * 0
@@ -13,7 +13,7 @@ export class DescribeHistoryTasksRequest extends $dara.Model {
   fromExecTime?: number;
   /**
    * @remarks
-   * The start time of the time range to query task start times. Tasks that start after this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days before the current time, it is automatically changed to 30 days ago.
+   * The start time of the time range to query tasks based on their start time. Tasks that start after this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC. The earliest supported time is 30 days ago. If the specified time is more than 30 days ago, it is automatically changed to 30 days ago.
    * 
    * This parameter is required.
    * 
@@ -23,7 +23,7 @@ export class DescribeHistoryTasksRequest extends $dara.Model {
   fromStartTime?: string;
   /**
    * @remarks
-   * The cluster ID. You can specify multiple cluster IDs separated by commas (,). You can specify up to 30 cluster IDs. If this parameter is left empty, historical tasks of all clusters in the region are queried by default.
+   * The cluster ID. You can specify up to 30 cluster IDs and separate them with commas (,). If this parameter is left empty, the historical tasks of all clusters in the region are queried.
    * 
    * @example
    * amv-********
@@ -31,7 +31,7 @@ export class DescribeHistoryTasksRequest extends $dara.Model {
   instanceId?: string;
   /**
    * @remarks
-   * The instance type. Set the value to Instance.
+   * The instance type. The value is fixed to Instance.
    * 
    * @example
    * Instance
@@ -81,13 +81,13 @@ export class DescribeHistoryTasksRequest extends $dara.Model {
    * 
    * - **Failed**: Failed.
    * 
-   * - **Cancelling**: Being canceled.
+   * - **Cancelling**: Canceling.
    * 
    * - **Canceled**: Canceled.
    * 
-   * - **Waiting**: Waiting for the scheduled time.
+   * - **Waiting**: Waiting for the preset time.
    * 
-   * You can specify multiple values separated by commas (,). If this parameter is left empty, all statuses are queried by default.
+   * To query tasks in multiple statuses, separate the statuses with commas (,). By default, this parameter is left empty, which indicates that all statuses are queried.
    * 
    * @example
    * Scheduled
@@ -95,7 +95,7 @@ export class DescribeHistoryTasksRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The task ID. You can specify multiple task IDs separated by commas (,). You can specify up to 30 task IDs. If this parameter is left empty, historical tasks of all clusters are queried by default.
+   * The task ID. You can specify up to 30 task IDs and separate them with commas (,). If this parameter is left empty, the historical tasks of all clusters are queried.
    * 
    * @example
    * t-83br18hloy3faf****
@@ -103,7 +103,7 @@ export class DescribeHistoryTasksRequest extends $dara.Model {
   taskId?: string;
   /**
    * @remarks
-   * The task type. This parameter is used to query tasks of a specific type. You can specify multiple task types separated by commas (,). You can specify up to 30 task types. If this parameter is left empty, no limit is applied.
+   * The task type, which is used to query tasks of a specific type. You can specify up to 30 task types and separate them with commas (,). By default, this parameter is left empty, which indicates that no limit is applied.
    * 
    * @example
    * autotest_dispatch_cases
@@ -111,7 +111,7 @@ export class DescribeHistoryTasksRequest extends $dara.Model {
   taskType?: string;
   /**
    * @remarks
-   * The maximum execution duration of the task. This parameter is used to filter tasks whose execution duration does not exceed this value. Unit: seconds. Default value: 0, which indicates no limit.
+   * The maximum execution duration of the task. This parameter is used to filter tasks whose execution duration is not less than the specified value. Unit: seconds. Default value: 0, which indicates that no limit is applied.
    * 
    * @example
    * 0
@@ -119,7 +119,7 @@ export class DescribeHistoryTasksRequest extends $dara.Model {
   toExecTime?: number;
   /**
    * @remarks
-   * The end time of the time range to query task start times. Tasks that start before this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
+   * The end time of the time range to query tasks based on their start time. Tasks that start before this time are queried. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mm:ssZ format. The time must be in UTC.
    * 
    * This parameter is required.
    * 

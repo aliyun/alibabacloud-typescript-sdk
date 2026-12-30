@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeAuditLogRecordsRequest extends $dara.Model {
   /**
    * @remarks
-   * <props="china">The cluster ID of an Enterprise Edition, Basic Edition, or Lakehouse Edition cluster.
-   * <props="intl">The cluster ID of a Lakehouse Edition cluster.
-   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the IDs of all clusters in a specified region.
+   * <props="china">The ID of the cluster. The cluster is of Enterprise Edition, Basic Edition, or Data Lakehouse Edition.
+   * <props="intl">The ID of the Data Lakehouse Edition cluster.
+   * > You can call the [DescribeDBClusters](https://help.aliyun.com/document_detail/454250.html) operation to query the IDs of all clusters in a specific region.
    * 
    * This parameter is required.
    * 
@@ -17,7 +17,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   DBClusterId?: string;
   /**
    * @remarks
-   * The name of the database on which the target SQL statement is executed.
+   * The name of the database in which the target SQL statement is executed.
    * 
    * @example
    * adb_demo
@@ -25,9 +25,9 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   DBName?: string;
   /**
    * @remarks
-   * The end time of the query. The time is displayed in UTC and in the yyyy-MM-ddTHH:mmZ format.
+   * The end time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
    * > - The end time must be later than the start time.
-   * > - The interval between the start time and the end time cannot exceed 24 hours.
+   * > - The time span between the start time and the end time cannot exceed 24 hours.
    * 
    * @example
    * 2022-08-12T17:08Z
@@ -36,8 +36,8 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   /**
    * @remarks
    * The engine type. Valid values:
-   * - XIHE: audit logs of the default compute engine.
-   * - AGENT_SERVERLESS: audit logs of the Serverless analytics feature.
+   * - XIHE: the audit logs of the default compute engine.
+   * - AGENT_SERVERLESS: the audit logs of the serverless analytics feature.
    * 
    * If this parameter is not specified, the default value is XIHE.
    * 
@@ -55,21 +55,21 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   hostAddress?: string;
   /**
    * @remarks
-   * The sort configuration in JSON format. The value is an ordered JSON array that specifies composite sorting based on the input array order. Each element contains the `Field` and `Type` parameters. Example: `[{"Field":"ExecutionStartTime","Type":"Desc"},{"Field":"ScanRows","Type":"Asc"}]`. Details:
-   * * `Field` specifies the field name for sorting. Valid values:
-   *     * **HostAddress**: the client address used to connect to the database.
+   * The sort field. The value is a JSON array that specifies the fields by which to sort the results. The results are sorted based on the order of the fields in the array. The JSON array contains the Field and Type parameters. Example: `[{"Field":"ExecutionStartTime","Type":"Desc"},{"Field":"ScanRows","Type":"Asc"}]`.
+   * * Field: the name of the field by which to sort the results. Valid values:
+   *     * **HostAddress**: the address of the client that connects to the database.
    *     * **UserName**: the username.
-   *     * **ExecutionStartTime**: the start time of the target SQL statement execution.
+   *     * **ExecutionStartTime**: the start time when the target SQL statement is executed.
    *     * **QueryTime**: the execution duration of the target SQL statement.
-   *     * **PeakMemoryUsage**: the peak memory usage during the execution of the target SQL statement.
-   *     * **ScanRows**: the number of scanned rows for tasks with a data source.
-   *     * **ScanSize**: the volume of scanned data.
-   *     * **ScanTime**: the total time consumed by data scanning.
-   *     * **PlanningTime**: the time consumed by execution plan generation.
+   *     * **PeakMemoryUsage**: the peak memory usage when the target SQL statement is executed.
+   *     * **ScanRows**: the number of scanned data rows for tasks with data sources.
+   *     * **ScanSize**: the amount of scanned data.
+   *     * **ScanTime**: the total time consumed to scan data.
+   *     * **PlanningTime**: the time consumed to generate the execution plan.
    *     * **WallTime**: the cumulative CPU time of all operators in the query across all nodes.
    *     * **ProcessID**: the process ID.
    * 
-   * * `Type` specifies the sort order. Valid values:
+   * * Type: the sort order. Valid values:
    *     * **Desc**: descending order.
    *     * **Asc**: ascending order.
    * 
@@ -79,7 +79,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   order?: string;
   /**
    * @remarks
-   * The sort order of SQL statements by execution time. Valid values:
+   * The sort order of the SQL statements by execution time. Valid values:
    * * **asc**: ascending order.
    * * **desc**: descending order.
    * 
@@ -111,7 +111,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   pageSize?: number;
   /**
    * @remarks
-   * The process ID of the SQL query, used to filter audit logs of a specified process.
+   * The process ID of the SQL query, which is used to filter the audit logs of a specific process.
    * 
    * @example
    * 20210608175202172016166249034536****
@@ -127,7 +127,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   proxyUser?: string;
   /**
    * @remarks
-   * A string value that is used as a keyword to filter the returned results.
+   * The keyword used to search the returned results. You can specify a string value as the keyword.
    * 
    * @example
    * adb
@@ -148,7 +148,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   resourceOwnerId?: number;
   /**
    * @remarks
-   * The SQL statement type. Valid values:
+   * The type of the SQL statement. Valid values:
    * - **DELETE**
    * - **SELECT**
    * - **UPDATE**
@@ -157,7 +157,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
    * - **DROP**
    * - **CREATE**
    * 
-   * > Only one type can be specified at a time. If this parameter is left empty, all types are queried by default.
+   * > You can specify only one SQL statement type for each query. If this parameter is left empty, all types of SQL statements are queried by default.
    * 
    * @example
    * SELECT
@@ -165,8 +165,8 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   sqlType?: string;
   /**
    * @remarks
-   * The start time of the query. The time is displayed in UTC and in the yyyy-MM-ddTHH:mmZ format.
-   * > SQL audit logs can be queried only when SQL Audit is enabled. Only SQL audit logs within the last 30 days can be queried. If SQL Audit is disabled and then re-enabled, only SQL audit logs generated after the re-enablement can be queried.
+   * The start time of the query. Specify the time in the ISO 8601 standard in the yyyy-MM-ddTHH:mmZ format. The time must be in UTC.
+   * > You can query SQL audit logs only when the SQL audit feature is enabled. You can query only the SQL audit logs generated within the last 30 days. If you disable the SQL audit feature and then enable it again, you can query only the SQL audit logs generated after the feature is re-enabled.
    * 
    * @example
    * 2022-08-12T04:17Z
@@ -174,9 +174,9 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * Indicates whether the target SQL statement is executed successfully. Valid values:
-   * * **true**: The SQL statement is executed successfully.
-   * * **false**: The SQL statement fails to be executed.
+   * Specifies whether the target SQL statement is successfully executed. Valid values:
+   * * **true**: The execution is successful.
+   * * **false**: The execution fails.
    * 
    * @example
    * true
@@ -184,7 +184,7 @@ export class DescribeAuditLogRecordsRequest extends $dara.Model {
   succeed?: string;
   /**
    * @remarks
-   * The username that executes the target SQL statement.
+   * The username of the user who executes the target SQL statement.
    * 
    * @example
    * test

@@ -5,15 +5,15 @@ import * as $dara from '@darabonba/typescript';
 export class SemanticViewModel extends $dara.Model {
   /**
    * @remarks
-   * The annotation for the semantic view
+   * The comment for the semantic view.
    * 
    * @example
-   * 这是一个定义销售额相关指标的视图
+   * This is a view that defines sales-related metrics
    */
   comment?: string;
   /**
    * @remarks
-   * The YAML definition of the semantic view
+   * The YAML definition of the semantic view.
    * 
    * @example
    * name: revenue_analysis
@@ -84,7 +84,7 @@ export class SemanticViewModel extends $dara.Model {
   definition?: string;
   /**
    * @remarks
-   * The vector retrieval match score (defaults to 1; during retrieval queries, it is a decimal between 0 and 1 representing vector similarity)
+   * The AISearch match score. The default value is 1. When you retrieve, the value is a decimal between 0 and 1 indicating the vector match score.
    * 
    * @example
    * 0.81
@@ -92,7 +92,7 @@ export class SemanticViewModel extends $dara.Model {
   score?: number;
   /**
    * @remarks
-   * The name of the semantic view
+   * The name of the semantic view.
    * 
    * @example
    * revenue_analysis
@@ -100,7 +100,7 @@ export class SemanticViewModel extends $dara.Model {
   viewName?: string;
   /**
    * @remarks
-   * The schema where the semantic view resides
+   * The schema that contains the semantic view.
    * 
    * @example
    * sales_db

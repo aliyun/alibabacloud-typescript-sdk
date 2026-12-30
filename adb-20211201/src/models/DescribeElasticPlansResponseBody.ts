@@ -5,10 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeElasticPlansResponseBodyElasticPlans extends $dara.Model {
   /**
    * @remarks
-   * Indicates whether **Proportional Default Scaling for EIUs** is enabled. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * Specifies whether to **enable default proportional elastic scaling for the storage acceleration service (EIU)**. Valid values:
+   * - **true**: Enabled.
+   * - **false**: Not enabled.
    * 
    * @example
    * false
@@ -16,7 +15,7 @@ export class DescribeElasticPlansResponseBodyElasticPlans extends $dara.Model {
   autoScale?: boolean;
   /**
    * @remarks
-   * The name of the scaling plan.
+   * The name of the elastic plan.
    * 
    * @example
    * test
@@ -24,10 +23,9 @@ export class DescribeElasticPlansResponseBodyElasticPlans extends $dara.Model {
   elasticPlanName?: string;
   /**
    * @remarks
-   * Indicates whether the scaling plan is immediately enabled after the plan is created. Valid values:
-   * 
-   * *   **true**
-   * *   **false**
+   * Specifies whether to immediately enable the elastic plan after it is created. Valid values:
+   * - **true**: Immediately enabled.
+   * - **false**: Not enabled.
    * 
    * @example
    * true
@@ -35,9 +33,8 @@ export class DescribeElasticPlansResponseBodyElasticPlans extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The time when the next scheduling is performed.
-   * 
-   * > The time is in the yyyy-MM-ddTHH:mm:ssZ format.
+   * The next scheduling time.
+   * > The time follows the yyyy-MM-ddTHH:mm:ssZ format.
    * 
    * @example
    * 2022-01-01T12:01:00Z
@@ -46,8 +43,7 @@ export class DescribeElasticPlansResponseBodyElasticPlans extends $dara.Model {
   /**
    * @remarks
    * The name of the resource group.
-   * 
-   * > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to query the name of a resource group within a cluster.
+   * > You can call the [DescribeDBResourceGroup](https://help.aliyun.com/document_detail/459446.html) operation to view the resource group name of the cluster.
    * 
    * @example
    * test
@@ -55,7 +51,7 @@ export class DescribeElasticPlansResponseBodyElasticPlans extends $dara.Model {
   resourceGroupName?: string;
   /**
    * @remarks
-   * The amount of elastic resources after scaling.
+   * The target specifications.
    * 
    * @example
    * 32ACU
@@ -63,10 +59,9 @@ export class DescribeElasticPlansResponseBodyElasticPlans extends $dara.Model {
   targetSize?: string;
   /**
    * @remarks
-   * The type of the scaling plan. Valid values:
-   * 
-   * *   **EXECUTOR**: the interactive resource group type, which specifies the computing resource type.
-   * *   **WORKER**: the EIU type.
+   * The type of the elastic plan. Valid values:
+   * - **EXECUTORE**: Interactive resource group type, which is a compute resource type.
+   * - **WORKER**: Storage acceleration service (EIU).
    * 
    * @example
    * EXECUTOR
@@ -108,7 +103,7 @@ export class DescribeElasticPlansResponseBodyElasticPlans extends $dara.Model {
 export class DescribeElasticPlansResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The queried scaling plans.
+   * The list of elastic plans.
    */
   elasticPlans?: DescribeElasticPlansResponseBodyElasticPlans[];
   /**
@@ -137,7 +132,7 @@ export class DescribeElasticPlansResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of entries returned.
+   * The total number of elastic plans.
    * 
    * @example
    * 15

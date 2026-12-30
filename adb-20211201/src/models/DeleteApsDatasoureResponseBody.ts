@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DeleteApsDatasoureResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response code.
+   * The return code.
    * 
    * @example
    * 200
@@ -29,10 +29,9 @@ export class DeleteApsDatasoureResponseBody extends $dara.Model {
   httpStatusCode?: string;
   /**
    * @remarks
-   * The returned message. Valid values:
-   * 
-   * *   If the request was successful, a success message is returned.****
-   * *   If the request failed, an error message is returned.
+   * The message about the call result. Valid values:
+   * - If the request is normal, **Success** is returned. 
+   * - If the request is abnormal, specific error information is returned.
    * 
    * @example
    * OK
@@ -40,7 +39,7 @@ export class DeleteApsDatasoureResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * FAE98A4F-****-****-BF6D-67EEAC9C39DE
@@ -48,10 +47,9 @@ export class DeleteApsDatasoureResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * 
-   * *   **True**
-   * *   **False**
+   * Indicates whether the request is successful. Valid values:
+   * - **True**: Successful.
+   * - **False**: Failed.
    * 
    * @example
    * True

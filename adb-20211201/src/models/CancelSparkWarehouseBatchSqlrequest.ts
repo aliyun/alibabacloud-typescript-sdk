@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CancelSparkWarehouseBatchSQLRequest extends $dara.Model {
   /**
    * @remarks
-   * The client name used for logging purposes. The value is a meaningful string up to 16 characters in length.
+   * The client name used for logging purposes. The value is a meaningful string of up to 16 characters in length.
    * 
    * @example
    * DMS
