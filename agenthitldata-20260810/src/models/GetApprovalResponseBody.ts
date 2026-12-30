@@ -7,7 +7,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetApprovalResponseBodyAssignedApproverInfoApprovers extends $dara.Model {
   /**
    * @remarks
-   * The principal identifier of the assigned approver.
+   * The ID of the assigned approver.
    * 
    * @example
    * 20000001****
@@ -15,7 +15,7 @@ export class GetApprovalResponseBodyAssignedApproverInfoApprovers extends $dara.
   approverPrincipalId?: string;
   /**
    * @remarks
-   * The RAM username of the assigned approver. This field is returned only when the username can be queried.
+   * The name of the RAM user who is the assigned approver. This field is returned only when the username can be queried.
    * 
    * @example
    * demo-approver
@@ -23,7 +23,7 @@ export class GetApprovalResponseBodyAssignedApproverInfoApprovers extends $dara.
   approverPrincipalName?: string;
   /**
    * @remarks
-   * The principal type of the assigned approver.
+   * The type of the assigned approver.
    * 
    * @example
    * sub
@@ -57,7 +57,7 @@ export class GetApprovalResponseBodyAssignedApproverInfoApprovers extends $dara.
 export class GetApprovalResponseBodyAssignedApproverInfo extends $dara.Model {
   /**
    * @remarks
-   * The list of assigned approvers. Each item describes a principal assigned to process the approval ticket.
+   * The list of assigned approvers. Each item describes a principal assigned to process the request.
    */
   approvers?: GetApprovalResponseBodyAssignedApproverInfoApprovers[];
   static names(): { [key: string]: string } {
@@ -84,6 +84,60 @@ export class GetApprovalResponseBodyAssignedApproverInfo extends $dara.Model {
   }
 }
 
+export class GetApprovalResponseBodyPostApprovalExecution extends $dara.Model {
+  /**
+   * @remarks
+   * The default post-approval execution mode for the approval request. This default value is used when you call ProcessApproval to approve the request without specifying an execution mode. Valid values:
+   * - RequireConfirm: Secondary confirmation is required before execution after the request is approved.
+   * - AutoExecute: The request is automatically executed after approval without secondary confirmation.
+   * 
+   * @example
+   * RequireConfirm
+   */
+  defaultMode?: string;
+  /**
+   * @remarks
+   * The actual post-approval execution mode selected when the request is approved. This field is returned only when the status of the approval request is APPROVED and the execution mode is recorded. Valid values:
+   * - RequireConfirm: Secondary confirmation is required before execution after the request is approved.
+   * - AutoExecute: The request is automatically executed after approval without secondary confirmation.
+   * 
+   * @example
+   * AutoExecute
+   */
+  selectedMode?: string;
+  /**
+   * @remarks
+   * The list of post-approval execution modes supported by the approval request.
+   */
+  supportedModes?: string[];
+  static names(): { [key: string]: string } {
+    return {
+      defaultMode: 'DefaultMode',
+      selectedMode: 'SelectedMode',
+      supportedModes: 'SupportedModes',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      defaultMode: 'string',
+      selectedMode: 'string',
+      supportedModes: { 'type': 'array', 'itemType': 'string' },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.supportedModes)) {
+      $dara.Model.validateArray(this.supportedModes);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class GetApprovalResponseBody extends $dara.Model {
   /**
    * @remarks
@@ -98,8 +152,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   actionPlan?: string;
   /**
    * @remarks
-   * The execution scenario of the agent.
-   * 
+   * The execution scenario of the agent. Valid values:
    * - Chat
    * - ScheduledTask
    * 
@@ -109,7 +162,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   agentScene?: string;
   /**
    * @remarks
-   * The ID of the approval ticket. You can use this ID to query the details of the approval ticket or process the approval ticket.
+   * The ID of the approval request. You can use this ID to query the details of the approval request or process the approval request.
    * 
    * @example
    * APR-cn-hangzhou-00000000-0000-4000-8000-000000000001
@@ -117,7 +170,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   approvalReqId?: string;
   /**
    * @remarks
-   * The time when the approval ticket was actually processed. This field may have a value when the ticket is approved, rejected, or recalled. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
+   * The time when the approval request was actually processed. This field may have a value when the request is approved, rejected, or recalled. Approval requests created in a region use UTC time. The Z in the example indicates UTC.
    * 
    * @example
    * 2026-09-09T11:50:00Z
@@ -125,7 +178,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   approvedAt?: string;
   /**
    * @remarks
-   * The identifier of the principal that actually performed the approve, reject, or recall operation.
+   * The ID of the principal that actually approved, rejected, or recalled the request.
    * 
    * @example
    * 20000001****
@@ -133,7 +186,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   approverPrincipalId?: string;
   /**
    * @remarks
-   * The RAM username of the user who actually processed the approval ticket. This field is returned only when the username can be queried.
+   * The name of the RAM user who actually processed the approval request. This field is returned only when the username can be queried.
    * 
    * @example
    * demo-approver
@@ -141,7 +194,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   approverPrincipalName?: string;
   /**
    * @remarks
-   * The type of the principal that actually processed the approval ticket. This type and ApproverPrincipalId together identify the actual processor.
+   * The type of the principal that actually processed the approval request. This type is used together with ApproverPrincipalId to identify the actual processor.
    * 
    * @example
    * sub
@@ -149,7 +202,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   approverPrincipalType?: string;
   /**
    * @remarks
-   * The information about the assigned approvers configured for the approval ticket.
+   * The information about the assigned approvers configured for the approval request.
    */
   assignedApproverInfo?: GetApprovalResponseBodyAssignedApproverInfo;
   /**
@@ -162,7 +215,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   clientAgentName?: string;
   /**
    * @remarks
-   * The creation time of the approval ticket. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
+   * The time when the approval request was created. Approval requests created in a region use UTC time. The Z in the example indicates UTC.
    * 
    * @example
    * 2026-09-09T11:45:00Z
@@ -170,7 +223,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The description of the action plan provided by the initiator when submitting the approval ticket.
+   * The description of the action plan provided by the initiator when submitting the approval request.
    * 
    * @example
    * Clean up temporary ECS instances after testing is complete
@@ -178,7 +231,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * The expiration time of the approval ticket. Approval tickets created in a region use UTC time. The Z in the example indicates UTC.
+   * The expiration time of the approval request. Approval requests created in a region use UTC time. The Z in the example indicates UTC.
    * 
    * @example
    * 2026-09-09T12:00:00Z
@@ -186,7 +239,12 @@ export class GetApprovalResponseBody extends $dara.Model {
   expiredAt?: string;
   /**
    * @remarks
-   * The ID of the Alibaba Cloud region to which the approval ticket belongs.
+   * The information about the post-approval execution policy, including the supported execution modes, the default execution mode, and the selected execution mode after approval. This field is returned only when a post-approval execution policy is configured during the creation of the approval request.
+   */
+  postApprovalExecution?: GetApprovalResponseBodyPostApprovalExecution;
+  /**
+   * @remarks
+   * The ID of the Alibaba Cloud region to which the approval request belongs.
    * 
    * @example
    * cn-hangzhou
@@ -194,7 +252,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The ID of the request. You can use the ID to associate requests and troubleshoot issues.
+   * The ID of the request. You can use the ID to correlate requests and troubleshoot issues.
    * 
    * @example
    * 00000000-0000-4000-8000-000000000002
@@ -202,7 +260,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The identifier of the principal that initiated the approval ticket. This ID and RequesterPrincipalType together identify the initiator.
+   * The ID of the principal that initiated the approval request. This ID is used together with RequesterPrincipalType to identify the initiator.
    * 
    * @example
    * 20000000****
@@ -210,7 +268,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   requesterPrincipalId?: string;
   /**
    * @remarks
-   * The RAM username of the user who initiated the approval. This field is returned only when the username can be queried.
+   * The name of the RAM user who initiated the approval request. This field is returned only when the username can be queried.
    * 
    * @example
    * demo-requester
@@ -218,7 +276,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   requesterPrincipalName?: string;
   /**
    * @remarks
-   * The type of the principal that initiated the approval ticket. Valid values:
+   * The type of the principal that initiated the approval request. Valid values:
    * - sub: RAM user.
    * - customer: Alibaba Cloud account.
    * - AssumedRoleUser: session principal that assumes a RAM role.
@@ -245,12 +303,12 @@ export class GetApprovalResponseBody extends $dara.Model {
   serverAgentName?: string;
   /**
    * @remarks
-   * The current status of the approval ticket. Valid values:
-   * - PENDING: Pending.
-   * - APPROVED: Approved.
-   * - REJECTED: Rejected.
-   * - RECALLED: Recalled.
-   * - EXPIRED: Expired.
+   * The current status of the approval request. Valid values:
+   * - PENDING: The request is pending.
+   * - APPROVED: The request is approved.
+   * - REJECTED: The request is rejected.
+   * - RECALLED: The request is recalled.
+   * - EXPIRED: The request has expired.
    * 
    * @example
    * APPROVED
@@ -258,7 +316,7 @@ export class GetApprovalResponseBody extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The title of the approval ticket, which summarizes the action plan submitted for approval.
+   * The title of the approval request, which summarizes the action plan submitted for approval.
    * 
    * @example
    * Clean up ECS instances in the test environment
@@ -278,6 +336,7 @@ export class GetApprovalResponseBody extends $dara.Model {
       createdAt: 'CreatedAt',
       description: 'Description',
       expiredAt: 'ExpiredAt',
+      postApprovalExecution: 'PostApprovalExecution',
       regionId: 'RegionId',
       requestId: 'RequestId',
       requesterPrincipalId: 'RequesterPrincipalId',
@@ -304,6 +363,7 @@ export class GetApprovalResponseBody extends $dara.Model {
       createdAt: 'string',
       description: 'string',
       expiredAt: 'string',
+      postApprovalExecution: GetApprovalResponseBodyPostApprovalExecution,
       regionId: 'string',
       requestId: 'string',
       requesterPrincipalId: 'string',
@@ -319,6 +379,9 @@ export class GetApprovalResponseBody extends $dara.Model {
   validate() {
     if(this.assignedApproverInfo && typeof (this.assignedApproverInfo as any).validate === 'function') {
       (this.assignedApproverInfo as any).validate();
+    }
+    if(this.postApprovalExecution && typeof (this.postApprovalExecution as any).validate === 'function') {
+      (this.postApprovalExecution as any).validate();
     }
     super.validate();
   }

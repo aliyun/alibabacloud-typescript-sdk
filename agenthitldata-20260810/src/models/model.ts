@@ -1,5 +1,6 @@
 export { GetApprovalResponseBodyAssignedApproverInfoApprovers } from './GetApprovalResponseBody';
 export { GetApprovalResponseBodyAssignedApproverInfo } from './GetApprovalResponseBody';
+export { GetApprovalResponseBodyPostApprovalExecution } from './GetApprovalResponseBody';
 export { ListApprovalsResponseBodyApprovals } from './ListApprovalsResponseBody';
 export { GetApprovalRequest } from './GetApprovalRequest';
 export { GetApprovalResponseBody } from './GetApprovalResponseBody';

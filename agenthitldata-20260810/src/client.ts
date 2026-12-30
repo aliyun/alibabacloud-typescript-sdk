@@ -8,16 +8,46 @@ import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 import * as $_model from './models/model';
 export * from './models/model';
 
+function _readPackageVersion() {
+  return require('../package.json').version;
+}
+
 export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    const _endpointSource = this._endpoint;
     this._productId = "AgentHITLData";
     let gatewayClient = new GatewayClient();
     this._spi = gatewayClient;
     this._endpointRule = "";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("agenthitldata", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
+    if (!(this as any)._attributeMap) {
+      (this as any)._attributeMap = {};
+    }
+    if (!(this as any)._attributeMap.key) {
+      (this as any)._attributeMap.key = {};
+    }
+    {
+      let productVersion = 'u';
+      try {
+        const installedVersion = _readPackageVersion();
+        const versionMatch = new RegExp("^v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?$").exec(installedVersion);
+        if (versionMatch && versionMatch.slice(1, 4).every(part => Number.isSafeInteger(Number(part)))) {
+          productVersion = versionMatch[0].replace(/^v/, '');
+        }
+      } catch (_) {
+      }
+      (this as any)._attributeMap.key["productVersion"] = productVersion;
+    }
+    if (!this._endpoint) {
+      (this as any)._attributeMap.key["endpointSource"] = "u";
+    } else if (this._endpoint !== _endpointSource) {
+      (this as any)._attributeMap.key["endpointSource"] = "l";
+    } else {
+      (this as any)._attributeMap.key["endpointSource"] = "p";
+    }
   }
 
 
@@ -34,7 +64,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of an approval ticket by approval ticket ID, including the action plan, risk summary, approval status, assigned approvers, and actual processing records. You can obtain the approval ticket ID by calling ListApprovals.
+   * Queries the details of an approval request based on the approval request ID, including the action plan, risk summary, approval status, assigned approvers, and actual processing records. You can obtain the approval request ID by calling ListApprovals.
    * 
    * @param request - GetApprovalRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -65,7 +95,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of an approval ticket by approval ticket ID, including the action plan, risk summary, approval status, assigned approvers, and actual processing records. You can obtain the approval ticket ID by calling ListApprovals.
+   * Queries the details of an approval request based on the approval request ID, including the action plan, risk summary, approval status, assigned approvers, and actual processing records. You can obtain the approval request ID by calling ListApprovals.
    * 
    * @param request - GetApprovalRequest
    * @returns GetApprovalResponse
@@ -130,7 +160,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Approves, rejects, or recalls a pending approval request and returns the updated status. You can call GetApprovalDetail to view the operation plan, current status, and designated approvers.
+   * Approves, rejects, or recalls a pending approval ticket and returns the processed status. You can use GetApprovalDetail to view the operation plan, current status, and designated approvers.
    * 
    * @param request - ProcessApprovalRequest
    * @param runtime - runtime options for this request RuntimeOptions
@@ -145,6 +175,10 @@ export default class Client extends OpenApi {
 
     if (!$dara.isNull(request.decision)) {
       query["Decision"] = request.decision;
+    }
+
+    if (!$dara.isNull(request.postApprovalExecutionMode)) {
+      query["PostApprovalExecutionMode"] = request.postApprovalExecutionMode;
     }
 
     let req = new $OpenApiUtil.OpenApiRequest({
@@ -165,7 +199,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Approves, rejects, or recalls a pending approval request and returns the updated status. You can call GetApprovalDetail to view the operation plan, current status, and designated approvers.
+   * Approves, rejects, or recalls a pending approval ticket and returns the processed status. You can use GetApprovalDetail to view the operation plan, current status, and designated approvers.
    * 
    * @param request - ProcessApprovalRequest
    * @returns ProcessApprovalResponse

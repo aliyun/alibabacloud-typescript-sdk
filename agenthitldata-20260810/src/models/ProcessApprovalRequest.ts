@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ProcessApprovalRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the approval request. The value can be up to 128 characters in length.
+   * The ID of the approval ticket. The value can be up to 128 characters in length.
    * 
    * This parameter is required.
    * 
@@ -15,10 +15,10 @@ export class ProcessApprovalRequest extends $dara.Model {
   approvalReqId?: string;
   /**
    * @remarks
-   * The action to perform on the approval request. Valid values:
-   * - Approve: Approves the request. Only designated approvers can approve the request.
-   * - Reject: Rejects the request. Only designated approvers can reject the request.
-   * - Recall: Recalls the request. Only the initiator can recall the request.
+   * The action to perform on the approval ticket. Valid values:
+   * - Approve: Approves the ticket. Only designated approvers can approve the ticket.
+   * - Reject: Rejects the ticket. Only designated approvers can reject the ticket.
+   * - Recall: Recalls the ticket. Only the initiator can recall the ticket.
    * 
    * This parameter is required.
    * 
@@ -26,10 +26,19 @@ export class ProcessApprovalRequest extends $dara.Model {
    * Approve
    */
   decision?: string;
+  /**
+   * @remarks
+   * The execution mode after the approval ticket is approved.
+   * 
+   * @example
+   * AutoExecute
+   */
+  postApprovalExecutionMode?: string;
   static names(): { [key: string]: string } {
     return {
       approvalReqId: 'ApprovalReqId',
       decision: 'Decision',
+      postApprovalExecutionMode: 'PostApprovalExecutionMode',
     };
   }
 
@@ -37,6 +46,7 @@ export class ProcessApprovalRequest extends $dara.Model {
     return {
       approvalReqId: 'string',
       decision: 'string',
+      postApprovalExecutionMode: 'string',
     };
   }
 
