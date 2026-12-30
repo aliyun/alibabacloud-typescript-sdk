@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems extends $dara.Model {
   /**
    * @remarks
-   * The cached token consumption.
+   * The consumption of cached tokens.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems extends
   cachedAmount?: number;
   /**
    * @remarks
-   * The exact cached consumption. Decimals are supported in credit scenarios.
+   * The exact consumption of cached tokens. Decimals are supported in credit scenarios.
    * 
    * @example
    * 10.5
@@ -29,7 +29,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems extends
   consumer?: string;
   /**
    * @remarks
-   * The input token consumption.
+   * The consumption of input tokens.
    * 
    * @example
    * 120
@@ -37,7 +37,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems extends
   inputAmount?: number;
   /**
    * @remarks
-   * The exact input consumption. Decimals are supported in credit scenarios.
+   * The exact consumption of input tokens. Decimals are supported in credit scenarios.
    * 
    * @example
    * 120.5
@@ -53,7 +53,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems extends
   model?: string;
   /**
    * @remarks
-   * The ID of the model card that is actually executed.
+   * The ID of the executed model card.
    * 
    * @example
    * msc-d00000000000000000000
@@ -77,7 +77,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems extends
   modelSourceName?: string;
   /**
    * @remarks
-   * The output token consumption.
+   * The consumption of output tokens.
    * 
    * @example
    * 80
@@ -85,7 +85,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems extends
   outputAmount?: number;
   /**
    * @remarks
-   * The exact output consumption. Decimals are supported in credit scenarios.
+   * The exact consumption of output tokens. Decimals are supported in credit scenarios.
    * 
    * @example
    * 80.5
@@ -101,7 +101,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems extends
   requestId?: string;
   /**
    * @remarks
-   * The ID of the service that is actually executed.
+   * The ID of the executed service.
    * 
    * @example
    * svc-d00000000000000000000
@@ -109,7 +109,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetailsItems extends
   serviceId?: string;
   /**
    * @remarks
-   * The consumption or request time in the YYYY-MM-DD format.
+   * The consumption or request time in YYYY-MM-DD format.
    * 
    * @example
    * 2026-06-05
@@ -201,7 +201,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails extends $dar
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page.
+   * The current page size.
    * 
    * @example
    * 10
@@ -305,10 +305,10 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase ext
   }
 }
 
-export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage extends $dara.Model {
+export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance extends $dara.Model {
   /**
    * @remarks
-   * The cumulative configured quota accepted for the top-up package, which may include top-ups that are not yet confirmed and delivered.
+   * The cumulative configured quota of the top-up package that has been accepted, which may include top-ups that have not yet been confirmed and delivered.
    * 
    * @example
    * 70
@@ -324,7 +324,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage 
   overage?: string;
   /**
    * @remarks
-   * The confirmed and delivered quota of the top-up package, in credits. If a subsequent top-up is pending confirmation, the previously confirmed quota is displayed. This field may not be returned if the initial top-up or reset is not yet confirmed.
+   * The confirmed and delivered quota of the top-up package, in credits. When a renewal top-up is pending confirmation, the previously confirmed quota is still displayed. This field may not be returned if the initial top-up or reset has not been confirmed.
    * 
    * @example
    * 50
@@ -340,7 +340,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage 
   remaining?: string;
   /**
    * @remarks
-   * The start time of the top-up package. The value is a UNIX timestamp in seconds. It is recorded during the initial top-up, remains unchanged for subsequent top-ups, and is updated to the reset time when a reset and period switch occur.
+   * The start time of the top-up package. It is a UNIX timestamp in seconds. It is recorded during the initial top-up, remains unchanged during renewal top-ups, and is updated to the reset time when the period is reset and switched.
    * 
    * @example
    * 1797314400
@@ -348,7 +348,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage 
   startTime?: number;
   /**
    * @remarks
-   * The delivery status of the top-up package configuration. Valid values: Pending (to be delivered), Unknown (result to be verified), and Effective (confirmed and delivered).
+   * The delivery status of the top-up package configuration. Pending indicates to be delivered, Unknown indicates the result is to be verified, and Effective indicates confirmed and delivered.
    * 
    * @example
    * Pending
@@ -398,7 +398,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage 
 export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit extends $dara.Model {
   /**
    * @remarks
-   * The sum of the remaining base quota and the remaining top-up package quota for this rule, in credits. This field is not returned when the value cannot be confirmed. A missing field does not indicate 0.
+   * The sum of the remaining base quota and the remaining top-up package quota for this rule, in credits. This field is not returned when it cannot be confirmed. A missing value does not indicate 0.
    * 
    * @example
    * 11.6
@@ -419,12 +419,12 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit extends
   canRecharge?: boolean;
   /**
    * @remarks
-   * The configuration and usage of the top-up package for the current period. This field is not returned if there is no active package.
+   * The configuration and usage of the top-up package for the current period. This field is not returned when there is no active package.
    */
-  package?: GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage;
+  packageBalance?: GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance;
   /**
    * @remarks
-   * Indicates whether the current top-up package has an accepted top-up operation that is not yet confirmed and delivered.
+   * Indicates whether the current top-up package has an accepted but unconfirmed top-up operation.
    * 
    * @example
    * false
@@ -440,7 +440,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit extends
   periodType?: string;
   /**
    * @remarks
-   * The validation value that identifies the current binding and metering period. Pass this value as-is in the top-up request to lock the top-up target.
+   * The verification value that identifies the current binding and metering period. Pass this value as is in the top-up request to lock the top-up target.
    * 
    * @example
    * opaque-window-context
@@ -456,7 +456,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit extends
   timezone?: string;
   /**
    * @remarks
-   * The total amount of credits actually consumed in the current period, including the usage and overage covered by the base quota and the top-up package.
+   * The total amount of credits actually consumed in the current period, including the usage covered by the base quota and the top-up package, as well as the overage.
    * 
    * @example
    * 88.4
@@ -472,7 +472,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit extends
   usageStatus?: string;
   /**
    * @remarks
-   * The period alignment method. Valid values: calendar for natural periods and epoch for custom periods.
+   * The window alignment method. Valid values: calendar (natural period), epoch (custom period).
    * 
    * @example
    * calendar
@@ -480,7 +480,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit extends
   windowAlignment?: string;
   /**
    * @remarks
-   * The end time of the metering period. The value is a UNIX timestamp in seconds. The top-up package expires at this time.
+   * The end time of the metering period. It is a UNIX timestamp in seconds. The top-up package expires at this time.
    * 
    * @example
    * 1797350400
@@ -488,7 +488,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit extends
   windowEnd?: number;
   /**
    * @remarks
-   * The start time of the metering period. The value is a UNIX timestamp in seconds.
+   * The start time of the metering period. It is a UNIX timestamp in seconds.
    * 
    * @example
    * 1797264000
@@ -499,7 +499,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit extends
       available: 'available',
       base: 'base',
       canRecharge: 'canRecharge',
-      package: 'package',
+      packageBalance: 'packageBalance',
       pendingRecharge: 'pendingRecharge',
       periodType: 'periodType',
       rechargeContext: 'rechargeContext',
@@ -517,7 +517,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit extends
       available: 'string',
       base: GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditBase,
       canRecharge: 'boolean',
-      package: GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackage,
+      packageBalance: GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCreditPackageBalance,
       pendingRecharge: 'boolean',
       periodType: 'string',
       rechargeContext: 'string',
@@ -534,8 +534,8 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit extends
     if(this.base && typeof (this.base as any).validate === 'function') {
       (this.base as any).validate();
     }
-    if(this.package && typeof (this.package as any).validate === 'function') {
-      (this.package as any).validate();
+    if(this.packageBalance && typeof (this.packageBalance as any).validate === 'function') {
+      (this.packageBalance as any).validate();
     }
     super.validate();
   }
@@ -548,7 +548,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit extends
 export class GetGatewayQuotaRuleSubjectUsageResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The total cached token consumption.
+   * The total consumption of cached tokens.
    * 
    * @example
    * 20
@@ -556,7 +556,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyData extends $dara.Model
   cachedAmount?: number;
   /**
    * @remarks
-   * The exact total cached consumption. Decimals are supported in credit scenarios.
+   * The exact total consumption of cached tokens. Decimals are supported in credit scenarios.
    * 
    * @example
    * 20.5
@@ -564,7 +564,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyData extends $dara.Model
   cachedAmountDecimal?: number;
   /**
    * @remarks
-   * The pagination of consumption details.
+   * The pagination of usage details.
    * 
    * @example
    * {"totalSize":100}
@@ -572,7 +572,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyData extends $dara.Model
   details?: GetGatewayQuotaRuleSubjectUsageResponseBodyDataDetails;
   /**
    * @remarks
-   * The total input token consumption.
+   * The total consumption of input tokens.
    * 
    * @example
    * 300
@@ -580,7 +580,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyData extends $dara.Model
   inputAmount?: number;
   /**
    * @remarks
-   * The exact total input consumption. Decimals are supported in credit scenarios.
+   * The exact total consumption of input tokens. Decimals are supported in credit scenarios.
    * 
    * @example
    * 300.5
@@ -588,7 +588,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyData extends $dara.Model
   inputAmountDecimal?: number;
   /**
    * @remarks
-   * The total output token consumption.
+   * The total consumption of output tokens.
    * 
    * @example
    * 180
@@ -596,7 +596,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyData extends $dara.Model
   outputAmount?: number;
   /**
    * @remarks
-   * The exact total output consumption. Decimals are supported in credit scenarios.
+   * The exact total consumption of output tokens. Decimals are supported in credit scenarios.
    * 
    * @example
    * 180.5
@@ -604,7 +604,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyData extends $dara.Model
   outputAmountDecimal?: number;
   /**
    * @remarks
-   * Specifies whether the limit is exceeded.
+   * Indicates whether the limit is exceeded.
    * 
    * @example
    * false
@@ -617,7 +617,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyData extends $dara.Model
   periodCredit?: GetGatewayQuotaRuleSubjectUsageResponseBodyDataPeriodCredit;
   /**
    * @remarks
-   * The quota dimension. Valid values: token and credit.
+   * The quota dimension. Valid values: token, credit.
    * 
    * @example
    * token
@@ -625,7 +625,7 @@ export class GetGatewayQuotaRuleSubjectUsageResponseBodyData extends $dara.Model
   quotaDimension?: string;
   /**
    * @remarks
-   * The subject type. Valid values: consumer and consumer_group.
+   * The subject type. Valid values: consumer, consumer_group.
    * 
    * @example
    * consumer_group

@@ -8,16 +8,46 @@ import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 import * as $_model from './models/model';
 export * from './models/model';
 
+function _readPackageVersion() {
+  return require('../package.json').version;
+}
+
 export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    const _endpointSource = this._endpoint;
     this._productId = "APIG";
     let gatewayClient = new GatewayClient();
     this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("apig", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
+    if (!(this as any)._attributeMap) {
+      (this as any)._attributeMap = {};
+    }
+    if (!(this as any)._attributeMap.key) {
+      (this as any)._attributeMap.key = {};
+    }
+    {
+      let productVersion = 'u';
+      try {
+        const installedVersion = _readPackageVersion();
+        const versionMatch = new RegExp("^v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?$").exec(installedVersion);
+        if (versionMatch && versionMatch.slice(1, 4).every(part => Number.isSafeInteger(Number(part)))) {
+          productVersion = versionMatch[0].replace(/^v/, '');
+        }
+      } catch (_) {
+      }
+      (this as any)._attributeMap.key["productVersion"] = productVersion;
+    }
+    if (!this._endpoint) {
+      (this as any)._attributeMap.key["endpointSource"] = "u";
+    } else if (this._endpoint !== _endpointSource) {
+      (this as any)._attributeMap.key["endpointSource"] = "l";
+    } else {
+      (this as any)._attributeMap.key["endpointSource"] = "p";
+    }
   }
 
 
@@ -965,7 +995,8 @@ export default class Client extends OpenApi {
    * Creates an AI model card.
    * 
    * @remarks
-   * Performs model creation for a model card under an existing model provider of a specified AI gateway instance. The target gateway must exist, belong to the current account, and be of the AI gateway type. The modelProvider parameter must reference an existing model provider in the gateway. The modelName must be unique within the same AI gateway instance and the same model provider. You can create up to 1,000 model cards for a single gateway instance. The credit parameter currently supports only the fixed type, and the billing unit is Credits per million tokens. If this parameter is not specified, the type defaults to fixed and all costs default to 0. Each item in availablePaths must include both path and type.
+   * Creates a model card for model creation under an existing model provider of a specified AI gateway instance. The target gateway must exist, belong to the current account, and be of the AI gateway type. The modelProvider parameter must reference an existing model provider in the gateway.
+   * The modelName must be unique within the same AI gateway instance and model provider. A single gateway instance supports up to 1,000 model cards. The credit parameter currently supports only the fixed type, and the billing unit is Credits per million tokens. If this parameter is not specified, the type defaults to fixed and all costs default to 0. Each item in availablePaths must include both path and type.
    * 
    * @param request - CreateAiModelCardRequest
    * @param headers - map
@@ -1025,7 +1056,8 @@ export default class Client extends OpenApi {
    * Creates an AI model card.
    * 
    * @remarks
-   * Performs model creation for a model card under an existing model provider of a specified AI gateway instance. The target gateway must exist, belong to the current account, and be of the AI gateway type. The modelProvider parameter must reference an existing model provider in the gateway. The modelName must be unique within the same AI gateway instance and the same model provider. You can create up to 1,000 model cards for a single gateway instance. The credit parameter currently supports only the fixed type, and the billing unit is Credits per million tokens. If this parameter is not specified, the type defaults to fixed and all costs default to 0. Each item in availablePaths must include both path and type.
+   * Creates a model card for model creation under an existing model provider of a specified AI gateway instance. The target gateway must exist, belong to the current account, and be of the AI gateway type. The modelProvider parameter must reference an existing model provider in the gateway.
+   * The modelName must be unique within the same AI gateway instance and model provider. A single gateway instance supports up to 1,000 model cards. The credit parameter currently supports only the fixed type, and the billing unit is Credits per million tokens. If this parameter is not specified, the type defaults to fixed and all costs default to 0. Each item in availablePaths must include both path and type.
    * 
    * @param request - CreateAiModelCardRequest
    * @returns CreateAiModelCardResponse
@@ -1171,7 +1203,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an AI model in a model source.
+   * Creates an in-source AI model.
+   * 
+   * @remarks
+   * Confirm the pricing template from ListModelCards by using the provider and model name of the model source. When configuring multimodal unit prices for a dedicated Professional AI gateway, commit itemized unit prices in meta.usageWeights and explicitly set the three token unit prices for credit to 0 to avoid using the default catalog prices. The current DPI engine version must be 2.1.30 or later.
    * 
    * @param request - CreateAiModelSourceModelRequest
    * @param headers - map
@@ -1238,7 +1273,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates an AI model in a model source.
+   * Creates an in-source AI model.
+   * 
+   * @remarks
+   * Confirm the pricing template from ListModelCards by using the provider and model name of the model source. When configuring multimodal unit prices for a dedicated Professional AI gateway, commit itemized unit prices in meta.usageWeights and explicitly set the three token unit prices for credit to 0 to avoid using the default catalog prices. The current DPI engine version must be 2.1.30 or later.
    * 
    * @param request - CreateAiModelSourceModelRequest
    * @returns CreateAiModelSourceModelResponse
@@ -5283,6 +5321,9 @@ export default class Client extends OpenApi {
   /**
    * Queries the details of an AI model card.
    * 
+   * @remarks
+   * View the pricing template of the current model from mediaPricing and read the instance unit price from meta.usageWeights. Retain the required meta fields when updating. mediaPricing is for query purposes only.
+   * 
    * @param request - GetAiModelCardRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -5309,6 +5350,9 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the details of an AI model card.
+   * 
+   * @remarks
+   * View the pricing template of the current model from mediaPricing and read the instance unit price from meta.usageWeights. Retain the required meta fields when updating. mediaPricing is for query purposes only.
    * 
    * @param request - GetAiModelCardRequest
    * @returns GetAiModelCardResponse
@@ -5443,7 +5487,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries AI models in a model source.
+   * Queries the AI models within a source.
+   * 
+   * @remarks
+   * Reads the unit price from meta.usageWeights. Queries ListModelCards by using modelProvider and the model name to obtain the standard template. If meta.mediaTemplate is bound, this template name is used. A pricingStatus of Ready indicates that the price of the current version is synchronized.
    * 
    * @param request - GetAiModelSourceModelRequest
    * @param headers - map
@@ -5470,7 +5517,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries AI models in a model source.
+   * Queries the AI models within a source.
+   * 
+   * @remarks
+   * Reads the unit price from meta.usageWeights. Queries ListModelCards by using modelProvider and the model name to obtain the standard template. If meta.mediaTemplate is bound, this template name is used. A pricingStatus of Ready indicates that the price of the current version is synchronized.
    * 
    * @param request - GetAiModelSourceModelRequest
    * @returns GetAiModelSourceModelResponse
@@ -6312,7 +6362,7 @@ export default class Client extends OpenApi {
    * Queries the usage details of a subject under a gateway quota throttling rule, including the used quota, total quota, whether the limit is exceeded, usage details, and consumption records.
    * 
    * @remarks
-   * This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before calling this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
+   * This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before you call this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
    * 
    * @param request - GetGatewayQuotaRuleSubjectUsageRequest
    * @param headers - map
@@ -6364,7 +6414,7 @@ export default class Client extends OpenApi {
    * Queries the usage details of a subject under a gateway quota throttling rule, including the used quota, total quota, whether the limit is exceeded, usage details, and consumption records.
    * 
    * @remarks
-   * This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before calling this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
+   * This operation retrieves the usage details of a specific consumption subject under a quota rule. Note that this operation takes effect only for AI gateways of a version later than 2.1.19. Prerequisites: Before you call this operation, make sure that Simple Log Service (SLS) log delivery is enabled for the target gateway by calling UpdateGatewayFeature(name=log-config, value={"enable":true}). Otherwise, the CloudProductInactive.LogDeliveryNotEnabled error is returned.
    * 
    * @param request - GetGatewayQuotaRuleSubjectUsageRequest
    * @returns GetGatewayQuotaRuleSubjectUsageResponse
@@ -8120,6 +8170,9 @@ export default class Client extends OpenApi {
   /**
    * Queries the list of AI model cards.
    * 
+   * @remarks
+   * For each card in the list, mediaPricing provides metrics and optional tiers, while meta.usageWeights returns the configured itemized unit prices.
+   * 
    * @param request - ListAiModelCardsRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8164,6 +8217,9 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the list of AI model cards.
+   * 
+   * @remarks
+   * For each card in the list, mediaPricing provides metrics and optional tiers, while meta.usageWeights returns the configured itemized unit prices.
    * 
    * @param request - ListAiModelCardsRequest
    * @returns ListAiModelCardsResponse
@@ -8238,6 +8294,9 @@ export default class Client extends OpenApi {
   /**
    * Queries the AI models in a model source.
    * 
+   * @remarks
+   * Reads the configured itemized unit prices from the meta.usageWeights of each model card in the source. When pricingStatus is Pending, the prices are not yet synchronized. Use the version of the card when updating.
+   * 
    * @param request - ListAiModelSourceModelsRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -8286,6 +8345,9 @@ export default class Client extends OpenApi {
 
   /**
    * Queries the AI models in a model source.
+   * 
+   * @remarks
+   * Reads the configured itemized unit prices from the meta.usageWeights of each model card in the source. When pricingStatus is Pending, the prices are not yet synchronized. Use the version of the card when updating.
    * 
    * @param request - ListAiModelSourceModelsRequest
    * @returns ListAiModelSourceModelsResponse
@@ -10864,10 +10926,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier.
+   * Queries a list of model cards and returns the model name, provider identifier, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
    * 
    * @remarks
-   * Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each model card. Supports filtering by model provider and gateway.
+   * Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each card. Supports filtering by model provider and gateway.
    * 
    * @param request - ListModelCardsRequest
    * @param headers - map
@@ -10904,10 +10966,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries a list of model cards and returns the model name, provider, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the model provider identifier.
+   * Queries a list of model cards and returns the model name, provider identifier, and source identifier for each card, along with the features, pricing, meta, availablePaths, and snapshots structures. The only business request parameter is the provider identifier.
    * 
    * @remarks
-   * Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each model card. Supports filtering by model provider and gateway.
+   * Queries a list of model cards and returns the model name, provider identifier, source identifier, feature configuration, pricing information, available paths, and snapshots for each card. Supports filtering by model provider and gateway.
    * 
    * @param request - ListModelCardsRequest
    * @returns ListModelCardsResponse
@@ -13746,6 +13808,9 @@ export default class Client extends OpenApi {
   /**
    * Updates an AI model card.
    * 
+   * @remarks
+   * This operation completely replaces the model card configuration. Before updating, call GetAiModelCard to retain the meta, features, and availablePaths that are still in use. Omitting meta clears the original multimodal unit prices and custom rules. When using meta.usageWeights, set the three token unit prices in credit to 0.
+   * 
    * @param request - UpdateAiModelCardRequest
    * @param headers - map
    * @param runtime - runtime options for this request RuntimeOptions
@@ -13798,6 +13863,9 @@ export default class Client extends OpenApi {
 
   /**
    * Updates an AI model card.
+   * 
+   * @remarks
+   * This operation completely replaces the model card configuration. Before updating, call GetAiModelCard to retain the meta, features, and availablePaths that are still in use. Omitting meta clears the original multimodal unit prices and custom rules. When using meta.usageWeights, set the three token unit prices in credit to 0.
    * 
    * @param request - UpdateAiModelCardRequest
    * @returns UpdateAiModelCardResponse
@@ -13915,7 +13983,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates an AI model in a model source.
+   * Updates an AI model in a source.
+   * 
+   * @remarks
+   * Use the version returned by GetAiModelSourceModel as expectedVersion. If meta is omitted, the original value is retained. If meta is submitted, it is replaced entirely. When adjusting prices, retain other metadata and custom rules, and confirm the synchronization status through pricingStatus.
    * 
    * @param request - UpdateAiModelSourceModelRequest
    * @param headers - map
@@ -13976,7 +14047,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Updates an AI model in a model source.
+   * Updates an AI model in a source.
+   * 
+   * @remarks
+   * Use the version returned by GetAiModelSourceModel as expectedVersion. If meta is omitted, the original value is retained. If meta is submitted, it is replaced entirely. When adjusting prices, retain other metadata and custom rules, and confirm the synchronization status through pricingStatus.
    * 
    * @param request - UpdateAiModelSourceModelRequest
    * @returns UpdateAiModelSourceModelResponse

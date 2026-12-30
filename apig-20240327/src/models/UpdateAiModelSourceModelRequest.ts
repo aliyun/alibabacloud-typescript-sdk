@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
   /**
    * @remarks
-   * Set this parameter to /v1/chat/completions only when you use the new Messages conversion.
+   * Specify /v1/chat/completions only when converting to the new Messages format.
    * 
    * @example
    * /v1/chat/completions
@@ -13,7 +13,7 @@ export class UpdateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
   convertTo?: string;
   /**
    * @remarks
-   * The invocation path for the model.
+   * The invocation path of the model.
    * 
    * @example
    * /v1/chat/completions
@@ -21,7 +21,7 @@ export class UpdateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The protocol type used for the invocation path.
+   * The protocol type used by the invocation path.
    * 
    * @example
    * OpenAI/v1
@@ -55,7 +55,7 @@ export class UpdateAiModelSourceModelRequestAvailablePaths extends $dara.Model {
 export class UpdateAiModelSourceModelRequestCredit extends $dara.Model {
   /**
    * @remarks
-   * The number of credits per million cached input tokens. This must be a non-negative number. A value of 0 indicates that cached input is free.
+   * The number of credits per million cached input tokens. This must be a non-negative number. A value of 0 indicates that the cached input is free of charge.
    * 
    * @example
    * 0.1
@@ -63,7 +63,7 @@ export class UpdateAiModelSourceModelRequestCredit extends $dara.Model {
   cacheCost?: number;
   /**
    * @remarks
-   * The number of credits per million input tokens. This must be a non-negative number. A value of 0 indicates that the input is free.
+   * The number of credits per million input tokens. This must be a non-negative number. A value of 0 indicates that the input is free of charge.
    * 
    * @example
    * 1
@@ -71,7 +71,7 @@ export class UpdateAiModelSourceModelRequestCredit extends $dara.Model {
   inputCost?: number;
   /**
    * @remarks
-   * The number of credits per million output tokens. This must be a non-negative number. A value of 0 indicates that the output is free.
+   * The number of credits per million output tokens. This must be a non-negative number. A value of 0 indicates that the output is free of charge.
    * 
    * @example
    * 2
@@ -79,7 +79,7 @@ export class UpdateAiModelSourceModelRequestCredit extends $dara.Model {
   outputCost?: number;
   /**
    * @remarks
-   * The pricing method. Currently, only fixed (fixed credit pricing) is supported.
+   * The pricing method. Valid values: fixed (fixed credit pricing).
    * 
    * @example
    * fixed
@@ -104,6 +104,75 @@ export class UpdateAiModelSourceModelRequestCredit extends $dara.Model {
   }
 
   validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class UpdateAiModelSourceModelRequestMetaMediaMetering extends $dara.Model {
+  /**
+   * @remarks
+   * The display name for each metering metric. The key must match the metric name in dimensions.
+   * 
+   * @example
+   * {"pages":"页数"}
+   */
+  labels?: { [key: string]: string };
+  /**
+   * @remarks
+   * Submit a JSON object and retain the original field names and nested structure of the rules. strategy specifies the reservation method. dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. For fixed reservation, use fixed_micros, in millionths of a credit.
+   * 
+   * @example
+   * {"strategy":"fixed","fixed_micros":1000000,"dimensions":{"pages":{"actual":{"op":"count","path":"output.pages"}}}}
+   */
+  program?: { [key: string]: any };
+  /**
+   * @remarks
+   * The custom pricing tiers. Omit this if there are no tiers.
+   */
+  tiers?: string[];
+  /**
+   * @remarks
+   * The pricing unit for each metering metric. The key must match the metric name in dimensions.
+   * 
+   * @example
+   * {"pages":"页"}
+   */
+  units?: { [key: string]: string };
+  static names(): { [key: string]: string } {
+    return {
+      labels: 'labels',
+      program: 'program',
+      tiers: 'tiers',
+      units: 'units',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      labels: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      program: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      tiers: { 'type': 'array', 'itemType': 'string' },
+      units: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+    };
+  }
+
+  validate() {
+    if(this.labels) {
+      $dara.Model.validateMap(this.labels);
+    }
+    if(this.program) {
+      $dara.Model.validateMap(this.program);
+    }
+    if(Array.isArray(this.tiers)) {
+      $dara.Model.validateArray(this.tiers);
+    }
+    if(this.units) {
+      $dara.Model.validateMap(this.units);
+    }
     super.validate();
   }
 
@@ -139,6 +208,19 @@ export class UpdateAiModelSourceModelRequestMeta extends $dara.Model {
   maxTokens?: number;
   /**
    * @remarks
+   * The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.
+   */
+  mediaMetering?: UpdateAiModelSourceModelRequestMetaMediaMetering;
+  /**
+   * @remarks
+   * The standard model name from the same provider reused for out-of-catalog models. Use this together with usageWeights. Omit this for standard models.
+   * 
+   * @example
+   * wan2.7-image-pro
+   */
+  mediaTemplate?: string;
+  /**
+   * @remarks
    * The input modalities supported by the model.
    */
   supportedInputModalities?: string[];
@@ -147,13 +229,24 @@ export class UpdateAiModelSourceModelRequestMeta extends $dara.Model {
    * The output modalities supported by the model.
    */
   supportedOutputModalities?: string[];
+  /**
+   * @remarks
+   * The itemized unit prices. The key is the metric name or "metric name:tier", and the value is an integer from 0 to 1000000000000, in millionths of a credit.
+   * 
+   * @example
+   * {"output_images":500000}
+   */
+  usageWeights?: { [key: string]: number };
   static names(): { [key: string]: string } {
     return {
       maxInputTokens: 'maxInputTokens',
       maxOutputTokens: 'maxOutputTokens',
       maxTokens: 'maxTokens',
+      mediaMetering: 'mediaMetering',
+      mediaTemplate: 'mediaTemplate',
       supportedInputModalities: 'supportedInputModalities',
       supportedOutputModalities: 'supportedOutputModalities',
+      usageWeights: 'usageWeights',
     };
   }
 
@@ -162,17 +255,26 @@ export class UpdateAiModelSourceModelRequestMeta extends $dara.Model {
       maxInputTokens: 'number',
       maxOutputTokens: 'number',
       maxTokens: 'number',
+      mediaMetering: UpdateAiModelSourceModelRequestMetaMediaMetering,
+      mediaTemplate: 'string',
       supportedInputModalities: { 'type': 'array', 'itemType': 'string' },
       supportedOutputModalities: { 'type': 'array', 'itemType': 'string' },
+      usageWeights: { 'type': 'map', 'keyType': 'string', 'valueType': 'number' },
     };
   }
 
   validate() {
+    if(this.mediaMetering && typeof (this.mediaMetering as any).validate === 'function') {
+      (this.mediaMetering as any).validate();
+    }
     if(Array.isArray(this.supportedInputModalities)) {
       $dara.Model.validateArray(this.supportedInputModalities);
     }
     if(Array.isArray(this.supportedOutputModalities)) {
       $dara.Model.validateArray(this.supportedOutputModalities);
+    }
+    if(this.usageWeights) {
+      $dara.Model.validateMap(this.usageWeights);
     }
     super.validate();
   }
@@ -195,7 +297,7 @@ export class UpdateAiModelSourceModelRequest extends $dara.Model {
   credit?: UpdateAiModelSourceModelRequestCredit;
   /**
    * @remarks
-   * The endpoint declaration version. If this parameter is left empty or set to 1, the original rules are used. If this parameter is set to 2, the confirmed invocation method is used.
+   * The endpoint declaration version. If omitted or set to 1, the original rules are used. If set to 2, the confirmed invocation method is used.
    * 
    * @example
    * 2
@@ -203,7 +305,7 @@ export class UpdateAiModelSourceModelRequest extends $dara.Model {
   endpointSchemaVersion?: number;
   /**
    * @remarks
-   * The confirmation basis returned in the preview after you bind the model source. If you use the new version declaration, submit this parameter together with the complete endpoint list.
+   * The confirmation basis returned in the preview after binding the model source. Submit this together with the complete endpoint list when using the new declaration version.
    * 
    * @example
    * c3a9ef417bd28e6081f502db7a3649eaf2b804cd93a16f7e48d5b03cb7926ef1
@@ -229,7 +331,7 @@ export class UpdateAiModelSourceModelRequest extends $dara.Model {
   features?: { [key: string]: any };
   /**
    * @remarks
-   * The token limits and input and output modality information for the model.
+   * The token limits and input and output modality information of the model.
    */
   meta?: UpdateAiModelSourceModelRequestMeta;
   /**

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAiModelCardsResponseBodyDataItemsAvailablePaths extends $dara.Model {
   /**
    * @remarks
-   * The model call path, which cannot exceed 2,048 characters in length.
+   * The model call path, up to 2,048 characters in length.
    * 
    * @example
    * /v1/chat/completions
@@ -13,7 +13,7 @@ export class ListAiModelCardsResponseBodyDataItemsAvailablePaths extends $dara.M
   path?: string;
   /**
    * @remarks
-   * The protocol type corresponding to the path, which cannot exceed 64 characters in length.
+   * The protocol type for the path, up to 64 characters in length.
    * 
    * @example
    * OpenAICompatible
@@ -45,7 +45,7 @@ export class ListAiModelCardsResponseBodyDataItemsAvailablePaths extends $dara.M
 export class ListAiModelCardsResponseBodyDataItemsCredit extends $dara.Model {
   /**
    * @remarks
-   * The cache hit token cost, in credits per million tokens.
+   * The cache hit token cost. The unit is credits per million tokens.
    * 
    * @example
    * 0.5
@@ -53,7 +53,7 @@ export class ListAiModelCardsResponseBodyDataItemsCredit extends $dara.Model {
   cacheCost?: number;
   /**
    * @remarks
-   * The input token cost, in credits per million tokens.
+   * The input token cost. The unit is credits per million tokens.
    * 
    * @example
    * 1.5
@@ -61,7 +61,7 @@ export class ListAiModelCardsResponseBodyDataItemsCredit extends $dara.Model {
   inputCost?: number;
   /**
    * @remarks
-   * The output token cost, in credits per million tokens.
+   * The output token cost. The unit is credits per million tokens.
    * 
    * @example
    * 3
@@ -69,7 +69,7 @@ export class ListAiModelCardsResponseBodyDataItemsCredit extends $dara.Model {
   outputCost?: number;
   /**
    * @remarks
-   * The billing type. Currently, only fixed is supported.
+   * The billing type. Only the value fixed is supported.
    * 
    * @example
    * fixed
@@ -102,10 +102,195 @@ export class ListAiModelCardsResponseBodyDataItemsCredit extends $dara.Model {
   }
 }
 
+export class ListAiModelCardsResponseBodyDataItemsMediaPricing extends $dara.Model {
+  /**
+   * @remarks
+   * Divides the extracted usage by the corresponding divisor to obtain the billable quantity used to calculate credits. Default value: 1.
+   */
+  divisors?: { [key: string]: number };
+  /**
+   * @remarks
+   * The model type corresponding to the template. Valid values: image, video, audio, and text.
+   * 
+   * @example
+   * image
+   */
+  kind?: string;
+  /**
+   * @remarks
+   * The display names of the metrics.
+   */
+  labels?: { [key: string]: string };
+  /**
+   * @remarks
+   * The metering metrics. The key is the metric name used when configuring usageWeights, and the value is the usage field path or extraction method.
+   * 
+   * @example
+   * {"output_images":"image_count"}
+   */
+  metrics?: { [key: string]: string };
+  /**
+   * @remarks
+   * The invocation mode. sync indicates synchronous invocation, async indicates asynchronous invocation, and both indicates that the template supports both modes. The actual available modes depend on the published endpoints.
+   * 
+   * @example
+   * sync
+   */
+  mode?: string;
+  /**
+   * @remarks
+   * The template description.
+   * 
+   * @example
+   * Billed based on the number of generated images
+   */
+  note?: string;
+  /**
+   * @remarks
+   * The source descriptions of the usage or tiers.
+   * 
+   * @example
+   * {"output_images":"usage.image_count"}
+   */
+  sources?: { [key: string]: string };
+  /**
+   * @remarks
+   * The pricing tiers. If tiers exist, metric name:tier is used as the unit price key, and the original case is retained. If no tiers exist, only the metric name is used.
+   */
+  tiers?: string[];
+  /**
+   * @remarks
+   * The pricing units of the metrics.
+   */
+  units?: { [key: string]: string };
+  static names(): { [key: string]: string } {
+    return {
+      divisors: 'divisors',
+      kind: 'kind',
+      labels: 'labels',
+      metrics: 'metrics',
+      mode: 'mode',
+      note: 'note',
+      sources: 'sources',
+      tiers: 'tiers',
+      units: 'units',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      divisors: { 'type': 'map', 'keyType': 'string', 'valueType': 'number' },
+      kind: 'string',
+      labels: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      metrics: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      mode: 'string',
+      note: 'string',
+      sources: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      tiers: { 'type': 'array', 'itemType': 'string' },
+      units: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+    };
+  }
+
+  validate() {
+    if(this.divisors) {
+      $dara.Model.validateMap(this.divisors);
+    }
+    if(this.labels) {
+      $dara.Model.validateMap(this.labels);
+    }
+    if(this.metrics) {
+      $dara.Model.validateMap(this.metrics);
+    }
+    if(this.sources) {
+      $dara.Model.validateMap(this.sources);
+    }
+    if(Array.isArray(this.tiers)) {
+      $dara.Model.validateArray(this.tiers);
+    }
+    if(this.units) {
+      $dara.Model.validateMap(this.units);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class ListAiModelCardsResponseBodyDataItemsMetaMediaMetering extends $dara.Model {
+  /**
+   * @remarks
+   * The display name of each metering metric. The key is consistent with the metric name in dimensions.
+   * 
+   * @example
+   * {"pages":"页数"}
+   */
+  labels?: { [key: string]: string };
+  /**
+   * @remarks
+   * The JSON object that retains the original field names and nested structure of the rules. The strategy field specifies the reservation method. The dimensions field defines the actual usage actual and the on-demand estimated usage estimate by metric. For fixed reservation, fixed_micros is used. The unit is one millionth of a credit.
+   * 
+   * @example
+   * {"strategy":"fixed","fixed_micros":1000000,"dimensions":{"pages":{"actual":{"op":"count","path":"output.pages"}}}}
+   */
+  program?: { [key: string]: any };
+  /**
+   * @remarks
+   * The custom pricing tiers. This parameter is omitted if no tiers are configured.
+   */
+  tiers?: string[];
+  /**
+   * @remarks
+   * The pricing unit of each metering metric. The key is consistent with the metric name in dimensions.
+   * 
+   * @example
+   * {"pages":"页"}
+   */
+  units?: { [key: string]: string };
+  static names(): { [key: string]: string } {
+    return {
+      labels: 'labels',
+      program: 'program',
+      tiers: 'tiers',
+      units: 'units',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      labels: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      program: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      tiers: { 'type': 'array', 'itemType': 'string' },
+      units: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+    };
+  }
+
+  validate() {
+    if(this.labels) {
+      $dara.Model.validateMap(this.labels);
+    }
+    if(this.program) {
+      $dara.Model.validateMap(this.program);
+    }
+    if(Array.isArray(this.tiers)) {
+      $dara.Model.validateArray(this.tiers);
+    }
+    if(this.units) {
+      $dara.Model.validateMap(this.units);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListAiModelCardsResponseBodyDataItemsMeta extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of input tokens supported by the model. The value must be greater than or equal to 0.
+   * The maximum number of input tokens supported by the model. The value is greater than or equal to 0.
    * 
    * @example
    * 131072
@@ -113,7 +298,7 @@ export class ListAiModelCardsResponseBodyDataItemsMeta extends $dara.Model {
   maxInputTokens?: number;
   /**
    * @remarks
-   * The maximum number of output tokens supported by the model. The value must be greater than or equal to 0.
+   * The maximum number of output tokens supported by the model. The value is greater than or equal to 0.
    * 
    * @example
    * 8192
@@ -121,7 +306,7 @@ export class ListAiModelCardsResponseBodyDataItemsMeta extends $dara.Model {
   maxOutputTokens?: number;
   /**
    * @remarks
-   * The maximum total number of context tokens supported by the model. The value must be greater than or equal to 0.
+   * The maximum total number of context tokens supported by the model. The value is greater than or equal to 0.
    * 
    * @example
    * 131072
@@ -129,21 +314,45 @@ export class ListAiModelCardsResponseBodyDataItemsMeta extends $dara.Model {
   maxTokens?: number;
   /**
    * @remarks
-   * The list of input modalities supported by the model. It can contain up to 16 items, and each item cannot be empty.
+   * The custom metering rules for out-of-catalog models. You must configure both mediaTemplate and usageWeights.
+   */
+  mediaMetering?: ListAiModelCardsResponseBodyDataItemsMetaMediaMetering;
+  /**
+   * @remarks
+   * The standard model name of the same provider reused for out-of-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.
+   * 
+   * @example
+   * wan2.7-image-pro
+   */
+  mediaTemplate?: string;
+  /**
+   * @remarks
+   * The list of input modalities supported by the model. The list can contain up to 16 items, and each item cannot be empty.
    */
   supportedInputModalities?: string[];
   /**
    * @remarks
-   * The list of output modalities supported by the model. It can contain up to 16 items, and each item cannot be empty.
+   * The list of output modalities supported by the model. The list can contain up to 16 items, and each item cannot be empty.
    */
   supportedOutputModalities?: string[];
+  /**
+   * @remarks
+   * The itemized unit prices. The key is the metric name or metric name:tier, and the value is an integer from 0 to 1,000,000,000,000. The unit is one millionth of a credit.
+   * 
+   * @example
+   * {"output_images":500000}
+   */
+  usageWeights?: { [key: string]: number };
   static names(): { [key: string]: string } {
     return {
       maxInputTokens: 'maxInputTokens',
       maxOutputTokens: 'maxOutputTokens',
       maxTokens: 'maxTokens',
+      mediaMetering: 'mediaMetering',
+      mediaTemplate: 'mediaTemplate',
       supportedInputModalities: 'supportedInputModalities',
       supportedOutputModalities: 'supportedOutputModalities',
+      usageWeights: 'usageWeights',
     };
   }
 
@@ -152,17 +361,26 @@ export class ListAiModelCardsResponseBodyDataItemsMeta extends $dara.Model {
       maxInputTokens: 'number',
       maxOutputTokens: 'number',
       maxTokens: 'number',
+      mediaMetering: ListAiModelCardsResponseBodyDataItemsMetaMediaMetering,
+      mediaTemplate: 'string',
       supportedInputModalities: { 'type': 'array', 'itemType': 'string' },
       supportedOutputModalities: { 'type': 'array', 'itemType': 'string' },
+      usageWeights: { 'type': 'map', 'keyType': 'string', 'valueType': 'number' },
     };
   }
 
   validate() {
+    if(this.mediaMetering && typeof (this.mediaMetering as any).validate === 'function') {
+      (this.mediaMetering as any).validate();
+    }
     if(Array.isArray(this.supportedInputModalities)) {
       $dara.Model.validateArray(this.supportedInputModalities);
     }
     if(Array.isArray(this.supportedOutputModalities)) {
       $dara.Model.validateArray(this.supportedOutputModalities);
+    }
+    if(this.usageWeights) {
+      $dara.Model.validateMap(this.usageWeights);
     }
     super.validate();
   }
@@ -180,7 +398,7 @@ export class ListAiModelCardsResponseBodyDataItems extends $dara.Model {
   availablePaths?: ListAiModelCardsResponseBodyDataItemsAvailablePaths[];
   /**
    * @remarks
-   * The credit billing information of the model. The unit is credits per million tokens.
+   * The credit billing information of the model. The billing unit is credits per million tokens.
    */
   credit?: ListAiModelCardsResponseBodyDataItemsCredit;
   /**
@@ -201,12 +419,17 @@ export class ListAiModelCardsResponseBodyDataItems extends $dara.Model {
   gatewayId?: string;
   /**
    * @remarks
-   * The token limits and input and output modality information of the model.
+   * The read-only pricing template. This parameter is omitted if no matching metering template is found.
+   */
+  mediaPricing?: ListAiModelCardsResponseBodyDataItemsMediaPricing;
+  /**
+   * @remarks
+   * The token limits and the input and output modality information of the model.
    */
   meta?: ListAiModelCardsResponseBodyDataItemsMeta;
   /**
    * @remarks
-   * The model card ID. It is generated by the system and starts with mc-.
+   * The model card ID generated by the system. The ID starts with mc-.
    * 
    * @example
    * mc-8c13d2b4f8a1
@@ -222,7 +445,7 @@ export class ListAiModelCardsResponseBodyDataItems extends $dara.Model {
   modelName?: string;
   /**
    * @remarks
-   * The model provider identifier.
+   * The identifier of the model provider.
    * 
    * @example
    * qwen
@@ -230,7 +453,7 @@ export class ListAiModelCardsResponseBodyDataItems extends $dara.Model {
   modelProvider?: string;
   /**
    * @remarks
-   * The source of the model card. For instance-level model cards, the value is user.
+   * The source of the model card. The value user is returned for instance-level model cards.
    * 
    * @example
    * user
@@ -246,7 +469,7 @@ export class ListAiModelCardsResponseBodyDataItems extends $dara.Model {
   sourceURL?: string;
   /**
    * @remarks
-   * The last update time of the model card, in the yyyy-MM-dd HH:mm:ss format.
+   * The most recent update time of the model card, in the yyyy-MM-dd HH:mm:ss format.
    * 
    * @example
    * 2026-07-14 18:30:00
@@ -258,6 +481,7 @@ export class ListAiModelCardsResponseBodyDataItems extends $dara.Model {
       credit: 'credit',
       features: 'features',
       gatewayId: 'gatewayId',
+      mediaPricing: 'mediaPricing',
       meta: 'meta',
       modelCardId: 'modelCardId',
       modelName: 'modelName',
@@ -274,6 +498,7 @@ export class ListAiModelCardsResponseBodyDataItems extends $dara.Model {
       credit: ListAiModelCardsResponseBodyDataItemsCredit,
       features: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
       gatewayId: 'string',
+      mediaPricing: ListAiModelCardsResponseBodyDataItemsMediaPricing,
       meta: ListAiModelCardsResponseBodyDataItemsMeta,
       modelCardId: 'string',
       modelName: 'string',
@@ -293,6 +518,9 @@ export class ListAiModelCardsResponseBodyDataItems extends $dara.Model {
     }
     if(this.features) {
       $dara.Model.validateMap(this.features);
+    }
+    if(this.mediaPricing && typeof (this.mediaPricing as any).validate === 'function') {
+      (this.mediaPricing as any).validate();
     }
     if(this.meta && typeof (this.meta as any).validate === 'function') {
       (this.meta as any).validate();
@@ -368,7 +596,7 @@ export class ListAiModelCardsResponseBodyData extends $dara.Model {
 export class ListAiModelCardsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code. If the request is successful, Ok is returned.
+   * The response status code. The value Ok is returned if the request is successful.
    * 
    * @example
    * Ok
@@ -381,7 +609,7 @@ export class ListAiModelCardsResponseBody extends $dara.Model {
   data?: ListAiModelCardsResponseBodyData;
   /**
    * @remarks
-   * The response message. If the request is successful, success is returned.
+   * The response message. The value success is returned if the request is successful.
    * 
    * @example
    * success
@@ -389,7 +617,7 @@ export class ListAiModelCardsResponseBody extends $dara.Model {
   message?: string;
   /**
    * @remarks
-   * The request ID. It is generated by the system and used to trace the call.
+   * The request ID generated by the system to trace the call.
    * 
    * @example
    * 473469C7-AA6F-4DC5-B3DB-A3DC0DE3C83E

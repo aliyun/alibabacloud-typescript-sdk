@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DataPricingPerMillionTokensValue extends $dara.Model {
   /**
    * @remarks
-   * The input tokens with a cache miss.
+   * The input (cache miss).
    * 
    * @example
    * 10
@@ -21,7 +21,7 @@ export class DataPricingPerMillionTokensValue extends $dara.Model {
   output?: number;
   /**
    * @remarks
-   * The input tokens with a cache hit.
+   * The input (cache hit).
    * 
    * @example
    * 0.5

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAiModelCardRequestAvailablePaths extends $dara.Model {
   /**
    * @remarks
-   * The model invocation path, which is up to 2,048 characters in length.
+   * The model invocation path, up to 2,048 characters in length.
    * 
    * @example
    * /v1/chat/completions
@@ -13,7 +13,7 @@ export class UpdateAiModelCardRequestAvailablePaths extends $dara.Model {
   path?: string;
   /**
    * @remarks
-   * The protocol type corresponding to the path, which is up to 64 characters in length.
+   * The protocol type corresponding to the path, up to 64 characters in length.
    * 
    * @example
    * OpenAICompatible
@@ -45,7 +45,7 @@ export class UpdateAiModelCardRequestAvailablePaths extends $dara.Model {
 export class UpdateAiModelCardRequestCredit extends $dara.Model {
   /**
    * @remarks
-   * The cache hit token fee, in Credits per million tokens. The value must be greater than or equal to 0. If not specified, the default value is 0.
+   * The cache hit token fee, in credits per million tokens. The value must be greater than or equal to 0. If not specified, the default value is 0.
    * 
    * @example
    * 0.5
@@ -53,7 +53,7 @@ export class UpdateAiModelCardRequestCredit extends $dara.Model {
   cacheCost?: number;
   /**
    * @remarks
-   * The input token fee, in Credits per million tokens. The value must be greater than or equal to 0. If not specified, the default value is 0.
+   * The input token fee, in credits per million tokens. The value must be greater than or equal to 0. If not specified, the default value is 0.
    * 
    * @example
    * 1.5
@@ -61,7 +61,7 @@ export class UpdateAiModelCardRequestCredit extends $dara.Model {
   inputCost?: number;
   /**
    * @remarks
-   * The output token fee, in Credits per million tokens. The value must be greater than or equal to 0. If not specified, the default value is 0.
+   * The output token fee, in credits per million tokens. The value must be greater than or equal to 0. If not specified, the default value is 0.
    * 
    * @example
    * 3
@@ -102,6 +102,75 @@ export class UpdateAiModelCardRequestCredit extends $dara.Model {
   }
 }
 
+export class UpdateAiModelCardRequestMetaMediaMetering extends $dara.Model {
+  /**
+   * @remarks
+   * The display name of each metering metric. The keys must match the metric names in dimensions.
+   * 
+   * @example
+   * {"pages":"页数"}
+   */
+  labels?: { [key: string]: string };
+  /**
+   * @remarks
+   * The JSON object submitted to retain the original field names and nested structure of the rules. strategy specifies the reservation method, and dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. For fixed reservation, use fixed_micros, in millionths of a credit.
+   * 
+   * @example
+   * {"strategy":"fixed","fixed_micros":1000000,"dimensions":{"pages":{"actual":{"op":"count","path":"output.pages"}}}}
+   */
+  program?: { [key: string]: any };
+  /**
+   * @remarks
+   * The custom pricing tiers. Omit this field if no tiers are used.
+   */
+  tiers?: string[];
+  /**
+   * @remarks
+   * The billing unit of each metering metric. The keys must match the metric names in dimensions.
+   * 
+   * @example
+   * {"pages":"页"}
+   */
+  units?: { [key: string]: string };
+  static names(): { [key: string]: string } {
+    return {
+      labels: 'labels',
+      program: 'program',
+      tiers: 'tiers',
+      units: 'units',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      labels: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      program: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      tiers: { 'type': 'array', 'itemType': 'string' },
+      units: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+    };
+  }
+
+  validate() {
+    if(this.labels) {
+      $dara.Model.validateMap(this.labels);
+    }
+    if(this.program) {
+      $dara.Model.validateMap(this.program);
+    }
+    if(Array.isArray(this.tiers)) {
+      $dara.Model.validateArray(this.tiers);
+    }
+    if(this.units) {
+      $dara.Model.validateMap(this.units);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class UpdateAiModelCardRequestMeta extends $dara.Model {
   /**
    * @remarks
@@ -129,6 +198,19 @@ export class UpdateAiModelCardRequestMeta extends $dara.Model {
   maxTokens?: number;
   /**
    * @remarks
+   * The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.
+   */
+  mediaMetering?: UpdateAiModelCardRequestMetaMediaMetering;
+  /**
+   * @remarks
+   * The standard model name from the same provider reused for out-of-catalog models. Use it together with usageWeights. Omit this field for standard models.
+   * 
+   * @example
+   * wan2.7-image-pro
+   */
+  mediaTemplate?: string;
+  /**
+   * @remarks
    * The list of input modalities supported by the model. It can contain up to 16 items, and each item cannot be empty.
    */
   supportedInputModalities?: string[];
@@ -137,13 +219,24 @@ export class UpdateAiModelCardRequestMeta extends $dara.Model {
    * The list of output modalities supported by the model. It can contain up to 16 items, and each item cannot be empty.
    */
   supportedOutputModalities?: string[];
+  /**
+   * @remarks
+   * The itemized unit prices. The key is the metric name or metric name:tier, and the value is an integer from 0 to 1000000000000, in millionths of a credit.
+   * 
+   * @example
+   * {"output_images":500000}
+   */
+  usageWeights?: { [key: string]: number };
   static names(): { [key: string]: string } {
     return {
       maxInputTokens: 'maxInputTokens',
       maxOutputTokens: 'maxOutputTokens',
       maxTokens: 'maxTokens',
+      mediaMetering: 'mediaMetering',
+      mediaTemplate: 'mediaTemplate',
       supportedInputModalities: 'supportedInputModalities',
       supportedOutputModalities: 'supportedOutputModalities',
+      usageWeights: 'usageWeights',
     };
   }
 
@@ -152,17 +245,26 @@ export class UpdateAiModelCardRequestMeta extends $dara.Model {
       maxInputTokens: 'number',
       maxOutputTokens: 'number',
       maxTokens: 'number',
+      mediaMetering: UpdateAiModelCardRequestMetaMediaMetering,
+      mediaTemplate: 'string',
       supportedInputModalities: { 'type': 'array', 'itemType': 'string' },
       supportedOutputModalities: { 'type': 'array', 'itemType': 'string' },
+      usageWeights: { 'type': 'map', 'keyType': 'string', 'valueType': 'number' },
     };
   }
 
   validate() {
+    if(this.mediaMetering && typeof (this.mediaMetering as any).validate === 'function') {
+      (this.mediaMetering as any).validate();
+    }
     if(Array.isArray(this.supportedInputModalities)) {
       $dara.Model.validateArray(this.supportedInputModalities);
     }
     if(Array.isArray(this.supportedOutputModalities)) {
       $dara.Model.validateArray(this.supportedOutputModalities);
+    }
+    if(this.usageWeights) {
+      $dara.Model.validateMap(this.usageWeights);
     }
     super.validate();
   }
@@ -175,17 +277,17 @@ export class UpdateAiModelCardRequestMeta extends $dara.Model {
 export class UpdateAiModelCardRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of invocation paths supported by the model. Each item must contain both path and type. During an update, the entire list is overwritten.
+   * The list of invocation paths supported by the model. Each item must include both path and type. The entire list is overwritten during an update.
    */
   availablePaths?: UpdateAiModelCardRequestAvailablePaths[];
   /**
    * @remarks
-   * The credit billing information of the model. Currently, only the fixed type is supported, and the fee unit is Credits per million tokens. If not specified, all fees default to 0.
+   * The credit billing information of the model. Currently, only the fixed type is supported, and the billing unit is credits per million tokens. If not specified, all fees default to 0.
    */
   credit?: UpdateAiModelCardRequestCredit;
   /**
    * @remarks
-   * The model capability switches. The keys must be model capability names supported by the API gateway, and the values are Boolean values.
+   * The model capability switches. The keys must be the names of model capabilities supported by the API gateway, and the values are Boolean.
    * 
    * @example
    * {"functionCalling":true,"toolChoice":true,"promptCaching":false}

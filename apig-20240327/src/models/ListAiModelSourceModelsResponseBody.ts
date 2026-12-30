@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths extends $dara.Model {
   /**
    * @remarks
-   * The conversion path. Set this value to /v1/chat/completions only when converting new Messages.
+   * Specify /v1/chat/completions only when converting to the new Messages format.
    * 
    * @example
    * /v1/chat/completions
@@ -112,6 +112,75 @@ export class ListAiModelSourceModelsResponseBodyDataItemsCredit extends $dara.Mo
   }
 }
 
+export class ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering extends $dara.Model {
+  /**
+   * @remarks
+   * The display name of each metering metric. The key must be consistent with the metric name in dimensions.
+   * 
+   * @example
+   * {"pages":"页数"}
+   */
+  labels?: { [key: string]: string };
+  /**
+   * @remarks
+   * Submit a JSON object and retain the original field names and nested structure of the rule. strategy specifies the pre-occupation method. dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. Fixed pre-occupation uses fixed_micros, in microcredits.
+   * 
+   * @example
+   * {"strategy":"fixed","fixed_micros":1000000,"dimensions":{"pages":{"actual":{"op":"count","path":"output.pages"}}}}
+   */
+  program?: { [key: string]: any };
+  /**
+   * @remarks
+   * The custom pricing tiers. Omit this parameter if no tiers are defined.
+   */
+  tiers?: string[];
+  /**
+   * @remarks
+   * The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.
+   * 
+   * @example
+   * {"pages":"页"}
+   */
+  units?: { [key: string]: string };
+  static names(): { [key: string]: string } {
+    return {
+      labels: 'labels',
+      program: 'program',
+      tiers: 'tiers',
+      units: 'units',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      labels: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      program: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      tiers: { 'type': 'array', 'itemType': 'string' },
+      units: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+    };
+  }
+
+  validate() {
+    if(this.labels) {
+      $dara.Model.validateMap(this.labels);
+    }
+    if(this.program) {
+      $dara.Model.validateMap(this.program);
+    }
+    if(Array.isArray(this.tiers)) {
+      $dara.Model.validateArray(this.tiers);
+    }
+    if(this.units) {
+      $dara.Model.validateMap(this.units);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class ListAiModelSourceModelsResponseBodyDataItemsMeta extends $dara.Model {
   /**
    * @remarks
@@ -139,6 +208,19 @@ export class ListAiModelSourceModelsResponseBodyDataItemsMeta extends $dara.Mode
   maxTokens?: number;
   /**
    * @remarks
+   * The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.
+   */
+  mediaMetering?: ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering;
+  /**
+   * @remarks
+   * The standard model name of the same provider reused by out-of-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.
+   * 
+   * @example
+   * wan2.7-image-pro
+   */
+  mediaTemplate?: string;
+  /**
+   * @remarks
    * The input modalities supported by the model.
    */
   supportedInputModalities?: string[];
@@ -147,13 +229,24 @@ export class ListAiModelSourceModelsResponseBodyDataItemsMeta extends $dara.Mode
    * The output modalities supported by the model.
    */
   supportedOutputModalities?: string[];
+  /**
+   * @remarks
+   * The itemized unit prices. The key is the metric name or Metric name:Tier, and the value is an integer from 0 to 1000000000000, in microcredits.
+   * 
+   * @example
+   * {"output_images":500000}
+   */
+  usageWeights?: { [key: string]: number };
   static names(): { [key: string]: string } {
     return {
       maxInputTokens: 'maxInputTokens',
       maxOutputTokens: 'maxOutputTokens',
       maxTokens: 'maxTokens',
+      mediaMetering: 'mediaMetering',
+      mediaTemplate: 'mediaTemplate',
       supportedInputModalities: 'supportedInputModalities',
       supportedOutputModalities: 'supportedOutputModalities',
+      usageWeights: 'usageWeights',
     };
   }
 
@@ -162,17 +255,26 @@ export class ListAiModelSourceModelsResponseBodyDataItemsMeta extends $dara.Mode
       maxInputTokens: 'number',
       maxOutputTokens: 'number',
       maxTokens: 'number',
+      mediaMetering: ListAiModelSourceModelsResponseBodyDataItemsMetaMediaMetering,
+      mediaTemplate: 'string',
       supportedInputModalities: { 'type': 'array', 'itemType': 'string' },
       supportedOutputModalities: { 'type': 'array', 'itemType': 'string' },
+      usageWeights: { 'type': 'map', 'keyType': 'string', 'valueType': 'number' },
     };
   }
 
   validate() {
+    if(this.mediaMetering && typeof (this.mediaMetering as any).validate === 'function') {
+      (this.mediaMetering as any).validate();
+    }
     if(Array.isArray(this.supportedInputModalities)) {
       $dara.Model.validateArray(this.supportedInputModalities);
     }
     if(Array.isArray(this.supportedOutputModalities)) {
       $dara.Model.validateArray(this.supportedOutputModalities);
+    }
+    if(this.usageWeights) {
+      $dara.Model.validateMap(this.usageWeights);
     }
     super.validate();
   }
@@ -190,7 +292,7 @@ export class ListAiModelSourceModelsResponseBodyDataItems extends $dara.Model {
   availablePaths?: ListAiModelSourceModelsResponseBodyDataItemsAvailablePaths[];
   /**
    * @remarks
-   * The full name used to call the model, in the format of Valid call name prefix of the model source/Model name. If the model source uses the default prefix, the prefix is the provider identifier.
+   * The full name used when calling this model, in the format of Valid call name prefix of the model source/Model name. When the model source uses the default prefix, the prefix is the provider identifier.
    * 
    * @example
    * qwen-prod/qwen-plus
@@ -203,7 +305,7 @@ export class ListAiModelSourceModelsResponseBodyDataItems extends $dara.Model {
   credit?: ListAiModelSourceModelsResponseBodyDataItemsCredit;
   /**
    * @remarks
-   * The endpoint schema version. A default value or 1 indicates that the original rules are used. A value of 2 indicates that the confirmed call method is used.
+   * The endpoint declaration version. A default value or 1 follows the original rules, and 2 uses the confirmed call method.
    * 
    * @example
    * 2
@@ -232,7 +334,7 @@ export class ListAiModelSourceModelsResponseBodyDataItems extends $dara.Model {
   meta?: ListAiModelSourceModelsResponseBodyDataItemsMeta;
   /**
    * @remarks
-   * The model identifier. Common models use the source model card ID, and logical model entries use the vm- identifier.
+   * The model identifier. For standard models, the source model card ID is used. For logical model entries, the vm- prefix is used.
    * 
    * @example
    * msc-d00000000000000000000
@@ -272,7 +374,7 @@ export class ListAiModelSourceModelsResponseBodyDataItems extends $dara.Model {
   modelSourceName?: string;
   /**
    * @remarks
-   * The current version of the model source to which the model belongs.
+   * The current version of the associated model source.
    * 
    * @example
    * 1
@@ -280,7 +382,7 @@ export class ListAiModelSourceModelsResponseBodyDataItems extends $dara.Model {
   modelSourceVersion?: number;
   /**
    * @remarks
-   * The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized. A value of Ready indicates that the current version is synchronized.
+   * The synchronization status of the model pricing configuration. Pending indicates that the current version is not yet synchronized, and Ready indicates that it is synchronized.
    * 
    * @example
    * Ready
@@ -296,7 +398,7 @@ export class ListAiModelSourceModelsResponseBodyDataItems extends $dara.Model {
   serviceId?: string;
   /**
    * @remarks
-   * The source of the model asset. A value of user indicates a user model, and a value of builtin indicates a system built-in model.
+   * The source of the model asset. user indicates a user model, and builtin indicates a system built-in model.
    * 
    * @example
    * user
@@ -401,7 +503,7 @@ export class ListAiModelSourceModelsResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token returned from the previous page. Do not specify this parameter when you query the first page.
+   * The pagination token returned from the previous page. Do not specify this parameter when querying the first page.
    * 
    * @example
    * eyJvZmZzZXQiOjIwfQ==
@@ -448,7 +550,7 @@ export class ListAiModelSourceModelsResponseBodyData extends $dara.Model {
 export class ListAiModelSourceModelsResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code. The value is Ok for a successful request, or a specific business error code for a failed request.
+   * The response status code. A value of Ok indicates success, and a specific business error code indicates failure.
    * 
    * @example
    * Ok
@@ -456,7 +558,7 @@ export class ListAiModelSourceModelsResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business result returned by the operation on models in the source.
+   * The business result returned for operations on models in a source.
    */
   data?: ListAiModelSourceModelsResponseBodyData;
   /**

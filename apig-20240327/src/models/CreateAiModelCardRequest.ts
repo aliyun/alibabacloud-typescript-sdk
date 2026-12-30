@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class CreateAiModelCardRequestAvailablePaths extends $dara.Model {
   /**
    * @remarks
-   * The path. The model call path, which is up to 2,048 characters in length.
+   * The path. The model invocation path, which is up to 2,048 characters in length.
    * 
    * @example
    * /v1/chat/completions
@@ -102,6 +102,75 @@ export class CreateAiModelCardRequestCredit extends $dara.Model {
   }
 }
 
+export class CreateAiModelCardRequestMetaMediaMetering extends $dara.Model {
+  /**
+   * @remarks
+   * The display name of each metering metric. The key must be consistent with the metric name in dimensions.
+   * 
+   * @example
+   * {"pages":"页数"}
+   */
+  labels?: { [key: string]: string };
+  /**
+   * @remarks
+   * The custom usage extraction rules. Submit a JSON object and retain the original field names and nested structure of the rules. The strategy field specifies the reservation method. The dimensions field defines the actual usage as actual and the on-demand estimated usage as estimate based on metrics. For fixed reservation, use fixed_micros, in millionths of a Credit.
+   * 
+   * @example
+   * {"strategy":"fixed","fixed_micros":1000000,"dimensions":{"pages":{"actual":{"op":"count","path":"output.pages"}}}}
+   */
+  program?: { [key: string]: any };
+  /**
+   * @remarks
+   * The custom pricing tiers. Omit this parameter if no tiers are defined.
+   */
+  tiers?: string[];
+  /**
+   * @remarks
+   * The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.
+   * 
+   * @example
+   * {"pages":"页"}
+   */
+  units?: { [key: string]: string };
+  static names(): { [key: string]: string } {
+    return {
+      labels: 'labels',
+      program: 'program',
+      tiers: 'tiers',
+      units: 'units',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      labels: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      program: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      tiers: { 'type': 'array', 'itemType': 'string' },
+      units: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+    };
+  }
+
+  validate() {
+    if(this.labels) {
+      $dara.Model.validateMap(this.labels);
+    }
+    if(this.program) {
+      $dara.Model.validateMap(this.program);
+    }
+    if(Array.isArray(this.tiers)) {
+      $dara.Model.validateArray(this.tiers);
+    }
+    if(this.units) {
+      $dara.Model.validateMap(this.units);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
 export class CreateAiModelCardRequestMeta extends $dara.Model {
   /**
    * @remarks
@@ -129,6 +198,19 @@ export class CreateAiModelCardRequestMeta extends $dara.Model {
   maxTokens?: number;
   /**
    * @remarks
+   * The custom metering rules for out-of-catalog models. Both mediaTemplate and usageWeights must be configured.
+   */
+  mediaMetering?: CreateAiModelCardRequestMetaMediaMetering;
+  /**
+   * @remarks
+   * The standard model name of the same provider reused for out-of-catalog models. Use this parameter together with usageWeights. Omit this parameter for standard models.
+   * 
+   * @example
+   * wan2.7-image-pro
+   */
+  mediaTemplate?: string;
+  /**
+   * @remarks
    * The list of input modalities supported by the model. The list can contain up to 16 items, and each item cannot be empty.
    * 
    * @example
@@ -143,13 +225,24 @@ export class CreateAiModelCardRequestMeta extends $dara.Model {
    * ["text"]
    */
   supportedOutputModalities?: string[];
+  /**
+   * @remarks
+   * The itemized unit prices. The key is the metric name or "metric name:tier", and the value is an integer from 0 to 1,000,000,000,000, in millionths of a Credit.
+   * 
+   * @example
+   * {"output_images":500000}
+   */
+  usageWeights?: { [key: string]: number };
   static names(): { [key: string]: string } {
     return {
       maxInputTokens: 'maxInputTokens',
       maxOutputTokens: 'maxOutputTokens',
       maxTokens: 'maxTokens',
+      mediaMetering: 'mediaMetering',
+      mediaTemplate: 'mediaTemplate',
       supportedInputModalities: 'supportedInputModalities',
       supportedOutputModalities: 'supportedOutputModalities',
+      usageWeights: 'usageWeights',
     };
   }
 
@@ -158,17 +251,26 @@ export class CreateAiModelCardRequestMeta extends $dara.Model {
       maxInputTokens: 'number',
       maxOutputTokens: 'number',
       maxTokens: 'number',
+      mediaMetering: CreateAiModelCardRequestMetaMediaMetering,
+      mediaTemplate: 'string',
       supportedInputModalities: { 'type': 'array', 'itemType': 'string' },
       supportedOutputModalities: { 'type': 'array', 'itemType': 'string' },
+      usageWeights: { 'type': 'map', 'keyType': 'string', 'valueType': 'number' },
     };
   }
 
   validate() {
+    if(this.mediaMetering && typeof (this.mediaMetering as any).validate === 'function') {
+      (this.mediaMetering as any).validate();
+    }
     if(Array.isArray(this.supportedInputModalities)) {
       $dara.Model.validateArray(this.supportedInputModalities);
     }
     if(Array.isArray(this.supportedOutputModalities)) {
       $dara.Model.validateArray(this.supportedOutputModalities);
+    }
+    if(this.usageWeights) {
+      $dara.Model.validateMap(this.usageWeights);
     }
     super.validate();
   }
@@ -181,7 +283,7 @@ export class CreateAiModelCardRequestMeta extends $dara.Model {
 export class CreateAiModelCardRequest extends $dara.Model {
   /**
    * @remarks
-   * The list of API call paths supported by the model. Each item must include both path and type.
+   * The list of API paths supported by the model. Each item must include both path and type.
    * 
    * @example
    * [{"path":"/v1/chat/completions","type":"OpenAICompatible"}]
@@ -197,7 +299,7 @@ export class CreateAiModelCardRequest extends $dara.Model {
   credit?: CreateAiModelCardRequestCredit;
   /**
    * @remarks
-   * The model capability switches. The key must be the name of a model capability supported by API Gateway, and the value must be a Boolean value.
+   * The model capability switches. The key must be the name of a model capability supported by API Gateway, and the value is a Boolean value.
    * 
    * @example
    * {"functionCalling":true,"toolChoice":true,"promptCaching":false}
@@ -223,7 +325,7 @@ export class CreateAiModelCardRequest extends $dara.Model {
   meta?: CreateAiModelCardRequestMeta;
   /**
    * @remarks
-   * The name of the model. The model name must be unique within the same AI gateway instance and the same model provider, and be up to 256 characters in length.
+   * The model name. The model name must be unique within the same AI gateway instance and model provider, and be up to 256 characters in length.
    * 
    * This parameter is required.
    * 

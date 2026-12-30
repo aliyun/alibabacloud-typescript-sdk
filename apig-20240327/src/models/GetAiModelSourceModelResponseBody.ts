@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetAiModelSourceModelResponseBodyDataAvailablePaths extends $dara.Model {
   /**
    * @remarks
-   * Specify /v1/chat/completions only for new Messages conversion.
+   * Specify /v1/chat/completions only when converting to the new Messages format.
    * 
    * @example
    * /v1/chat/completions
@@ -13,7 +13,7 @@ export class GetAiModelSourceModelResponseBodyDataAvailablePaths extends $dara.M
   convertTo?: string;
   /**
    * @remarks
-   * The invocation path of the model.
+   * The call path of the model.
    * 
    * @example
    * /v1/chat/completions
@@ -21,7 +21,7 @@ export class GetAiModelSourceModelResponseBodyDataAvailablePaths extends $dara.M
   path?: string;
   /**
    * @remarks
-   * The protocol type used by the invocation path.
+   * The protocol type used by the call path.
    * 
    * @example
    * OpenAI/v1
@@ -55,7 +55,7 @@ export class GetAiModelSourceModelResponseBodyDataAvailablePaths extends $dara.M
 export class GetAiModelSourceModelResponseBodyDataCredit extends $dara.Model {
   /**
    * @remarks
-   * The number of credits per million cached input tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.
+   * The number of credits per million cached input tokens. The value must be a non-negative number. A value of 0 indicates that the cached input is free of charge.
    * 
    * @example
    * 0.1
@@ -63,7 +63,7 @@ export class GetAiModelSourceModelResponseBodyDataCredit extends $dara.Model {
   cacheCost?: number;
   /**
    * @remarks
-   * The number of credits per million input tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.
+   * The number of credits per million input tokens. The value must be a non-negative number. A value of 0 indicates that the input is free of charge.
    * 
    * @example
    * 1
@@ -71,7 +71,7 @@ export class GetAiModelSourceModelResponseBodyDataCredit extends $dara.Model {
   inputCost?: number;
   /**
    * @remarks
-   * The number of credits per million output tokens. This is a non-negative number. A value of 0 indicates that it is free of charge.
+   * The number of credits per million output tokens. The value must be a non-negative number. A value of 0 indicates that the output is free of charge.
    * 
    * @example
    * 2
@@ -79,7 +79,7 @@ export class GetAiModelSourceModelResponseBodyDataCredit extends $dara.Model {
   outputCost?: number;
   /**
    * @remarks
-   * The pricing method. Valid values: fixed (fixed credit pricing).
+   * The pricing method. Currently, only fixed (fixed credit pricing) is supported.
    * 
    * @example
    * fixed
@@ -104,6 +104,75 @@ export class GetAiModelSourceModelResponseBodyDataCredit extends $dara.Model {
   }
 
   validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class GetAiModelSourceModelResponseBodyDataMetaMediaMetering extends $dara.Model {
+  /**
+   * @remarks
+   * The display name of each metering metric. The key must be consistent with the metric name in dimensions.
+   * 
+   * @example
+   * {"pages":"页数"}
+   */
+  labels?: { [key: string]: string };
+  /**
+   * @remarks
+   * The JSON object submitted, which retains the original field names and nested structure of the rules. strategy specifies the reservation method. dimensions defines the actual usage actual and the on-demand estimated usage estimate by metric. Fixed reservation uses fixed_micros, in microcredits.
+   * 
+   * @example
+   * {"strategy":"fixed","fixed_micros":1000000,"dimensions":{"pages":{"actual":{"op":"count","path":"output.pages"}}}}
+   */
+  program?: { [key: string]: any };
+  /**
+   * @remarks
+   * The custom pricing tiers. Omit this field if no tiers are defined.
+   */
+  tiers?: string[];
+  /**
+   * @remarks
+   * The pricing unit of each metering metric. The key must be consistent with the metric name in dimensions.
+   * 
+   * @example
+   * {"pages":"页"}
+   */
+  units?: { [key: string]: string };
+  static names(): { [key: string]: string } {
+    return {
+      labels: 'labels',
+      program: 'program',
+      tiers: 'tiers',
+      units: 'units',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      labels: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+      program: { 'type': 'map', 'keyType': 'string', 'valueType': 'any' },
+      tiers: { 'type': 'array', 'itemType': 'string' },
+      units: { 'type': 'map', 'keyType': 'string', 'valueType': 'string' },
+    };
+  }
+
+  validate() {
+    if(this.labels) {
+      $dara.Model.validateMap(this.labels);
+    }
+    if(this.program) {
+      $dara.Model.validateMap(this.program);
+    }
+    if(Array.isArray(this.tiers)) {
+      $dara.Model.validateArray(this.tiers);
+    }
+    if(this.units) {
+      $dara.Model.validateMap(this.units);
+    }
     super.validate();
   }
 
@@ -139,6 +208,19 @@ export class GetAiModelSourceModelResponseBodyDataMeta extends $dara.Model {
   maxTokens?: number;
   /**
    * @remarks
+   * The custom metering rules for non-catalog models. Both mediaTemplate and usageWeights must be configured.
+   */
+  mediaMetering?: GetAiModelSourceModelResponseBodyDataMetaMediaMetering;
+  /**
+   * @remarks
+   * The standard model name of the same provider reused by non-catalog models. Use it together with usageWeights. Omit this field for standard models.
+   * 
+   * @example
+   * wan2.7-image-pro
+   */
+  mediaTemplate?: string;
+  /**
+   * @remarks
    * The input modalities supported by the model.
    */
   supportedInputModalities?: string[];
@@ -147,13 +229,24 @@ export class GetAiModelSourceModelResponseBodyDataMeta extends $dara.Model {
    * The output modalities supported by the model.
    */
   supportedOutputModalities?: string[];
+  /**
+   * @remarks
+   * The itemized unit prices. The key is the metric name or metric name:tier. The value is an integer ranging from 0 to 1,000,000,000,000, in microcredits.
+   * 
+   * @example
+   * {"output_images":500000}
+   */
+  usageWeights?: { [key: string]: number };
   static names(): { [key: string]: string } {
     return {
       maxInputTokens: 'maxInputTokens',
       maxOutputTokens: 'maxOutputTokens',
       maxTokens: 'maxTokens',
+      mediaMetering: 'mediaMetering',
+      mediaTemplate: 'mediaTemplate',
       supportedInputModalities: 'supportedInputModalities',
       supportedOutputModalities: 'supportedOutputModalities',
+      usageWeights: 'usageWeights',
     };
   }
 
@@ -162,17 +255,26 @@ export class GetAiModelSourceModelResponseBodyDataMeta extends $dara.Model {
       maxInputTokens: 'number',
       maxOutputTokens: 'number',
       maxTokens: 'number',
+      mediaMetering: GetAiModelSourceModelResponseBodyDataMetaMediaMetering,
+      mediaTemplate: 'string',
       supportedInputModalities: { 'type': 'array', 'itemType': 'string' },
       supportedOutputModalities: { 'type': 'array', 'itemType': 'string' },
+      usageWeights: { 'type': 'map', 'keyType': 'string', 'valueType': 'number' },
     };
   }
 
   validate() {
+    if(this.mediaMetering && typeof (this.mediaMetering as any).validate === 'function') {
+      (this.mediaMetering as any).validate();
+    }
     if(Array.isArray(this.supportedInputModalities)) {
       $dara.Model.validateArray(this.supportedInputModalities);
     }
     if(Array.isArray(this.supportedOutputModalities)) {
       $dara.Model.validateArray(this.supportedOutputModalities);
+    }
+    if(this.usageWeights) {
+      $dara.Model.validateMap(this.usageWeights);
     }
     super.validate();
   }
@@ -185,12 +287,12 @@ export class GetAiModelSourceModelResponseBodyDataMeta extends $dara.Model {
 export class GetAiModelSourceModelResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The protocols and invocation paths supported by the model.
+   * The protocols and call paths supported by the model.
    */
   availablePaths?: GetAiModelSourceModelResponseBodyDataAvailablePaths[];
   /**
    * @remarks
-   * The full name used to call this model, in the format of model source valid invocation name prefix/model name. If the model source uses the default prefix, the prefix is the provider identifier.
+   * The full name used to call this model, in the format of valid call name prefix of the model source/model name. If the model source uses the default prefix, the prefix is the provider identifier.
    * 
    * @example
    * qwen-prod/qwen-plus
@@ -203,7 +305,7 @@ export class GetAiModelSourceModelResponseBodyData extends $dara.Model {
   credit?: GetAiModelSourceModelResponseBodyDataCredit;
   /**
    * @remarks
-   * The endpoint declaration version. A default value or 1 follows the original rules, while 2 uses the confirmed invocation method.
+   * The endpoint declaration version. A default value or 1 indicates that the original rules are used. A value of 2 indicates that the confirmed call method is used.
    * 
    * @example
    * 2
@@ -232,7 +334,7 @@ export class GetAiModelSourceModelResponseBodyData extends $dara.Model {
   meta?: GetAiModelSourceModelResponseBodyDataMeta;
   /**
    * @remarks
-   * The model identifier. For standard models, use the source model card ID. For logical model entries, use the vm- prefix.
+   * The model identifier. For regular models, use the source model card ID. For logical model entries, use the vm- prefix.
    * 
    * @example
    * msc-d00000000000000000000
@@ -280,7 +382,7 @@ export class GetAiModelSourceModelResponseBodyData extends $dara.Model {
   modelSourceVersion?: number;
   /**
    * @remarks
-   * The synchronization status of the model pricing configuration. A value of Pending indicates that the current version is not synchronized, and Ready indicates that it is synchronized.
+   * The synchronization status of the model pricing configuration. Pending indicates that the current version is not synchronized. Ready indicates that the current version is synchronized.
    * 
    * @example
    * Ready
@@ -296,7 +398,7 @@ export class GetAiModelSourceModelResponseBodyData extends $dara.Model {
   serviceId?: string;
   /**
    * @remarks
-   * The source of the model asset. A value of user indicates a user model, and builtin indicates a system built-in model.
+   * The source of the model asset. A value of user indicates a user-defined model, and builtin indicates a system built-in model.
    * 
    * @example
    * user
@@ -304,7 +406,7 @@ export class GetAiModelSourceModelResponseBodyData extends $dara.Model {
   source?: string;
   /**
    * @remarks
-   * The last business update time in RFC 3339 format and UTC time zone.
+   * The time of the last business update, in RFC 3339 format and the UTC time zone.
    * 
    * @example
    * 2026-11-12T00:00:00Z
@@ -388,7 +490,7 @@ export class GetAiModelSourceModelResponseBodyData extends $dara.Model {
 export class GetAiModelSourceModelResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The response status code. Returns Ok upon success or a specific business error code upon failure.
+   * The response status code. Ok is returned for a successful request, and a specific business error code is returned for a failed request.
    * 
    * @example
    * Ok
@@ -396,12 +498,12 @@ export class GetAiModelSourceModelResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The business result returned by the model source operation.
+   * The business result returned by the operation on the model within the source.
    */
   data?: GetAiModelSourceModelResponseBodyData;
   /**
    * @remarks
-   * The response message that describes the request processing result.
+   * The response message that describes the result of the request.
    * 
    * @example
    * success
