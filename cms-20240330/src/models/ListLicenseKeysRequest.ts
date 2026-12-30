@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListLicenseKeysRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of results per page.
+   * The maximum number of results to return per page.
    * 
    * @example
    * 10
@@ -13,7 +13,7 @@ export class ListLicenseKeysRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The next page token.
+   * The token for the next page.
    * 
    * @example
    * fe39a2c1b00f4a0eb7ba4f81d983165d27809294417b4b488f4f099220d31f60

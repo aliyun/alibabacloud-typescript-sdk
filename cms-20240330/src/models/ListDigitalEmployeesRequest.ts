@@ -6,7 +6,7 @@ import { Tag } from "./Tag";
 export class ListDigitalEmployeesRequest extends $dara.Model {
   /**
    * @remarks
-   * 按数字员工渠道类型过滤。不填时使用默认渠道。
+   * The channel type.
    * 
    * @example
    * default
@@ -30,7 +30,7 @@ export class ListDigitalEmployeesRequest extends $dara.Model {
   employeeType?: string;
   /**
    * @remarks
-   * The page size.
+   * The maximum number of results to return per page.
    * Default value:
    * 	20
    * Maximum value:
@@ -53,7 +53,7 @@ export class ListDigitalEmployeesRequest extends $dara.Model {
    * The token for the next query.
    * 
    * @example
-   * xxxxxx
+   * Zm9ybWF0LW9ubHktZXhhbXBsZS1vZi1hLXBhZ2luYXRpb24tY3Vyc29yLXZhbHVl
    */
   nextToken?: string;
   /**

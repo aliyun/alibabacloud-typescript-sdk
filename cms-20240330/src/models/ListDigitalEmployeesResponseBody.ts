@@ -104,10 +104,17 @@ export class ListDigitalEmployeesResponseBodyDigitalEmployeesKnowledges extends 
 }
 
 export class ListDigitalEmployeesResponseBodyDigitalEmployees extends $dara.Model {
+  /**
+   * @remarks
+   * The attributes.
+   * 
+   * @example
+   * {"department":"support"}
+   */
   attributes?: { [key: string]: string };
   /**
    * @remarks
-   * 数字员工渠道类型。
+   * The channel type.
    * 
    * @example
    * default
@@ -186,7 +193,7 @@ export class ListDigitalEmployeesResponseBodyDigitalEmployees extends $dara.Mode
   roleArn?: string;
   /**
    * @remarks
-   * 数字员工状态：0 表示正常，1 表示禁用。
+   * The status of the digital employee.
    * 
    * @example
    * 0
@@ -282,7 +289,7 @@ export class ListDigitalEmployeesResponseBody extends $dara.Model {
    * The token for the next query.
    * 
    * @example
-   * xxxxx
+   * Zm9ybWF0LW9ubHktZXhhbXBsZS1vZi1hLXBhZ2luYXRpb24tY3Vyc29yLXZhbHVl
    */
   nextToken?: string;
   /**

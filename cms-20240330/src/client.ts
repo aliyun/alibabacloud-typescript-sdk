@@ -9,10 +9,15 @@ import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 import * as $_model from './models/model';
 export * from './models/model';
 
+function _readPackageVersion() {
+  return require('../package.json').version;
+}
+
 export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    const _endpointSource = this._endpoint;
     this._productId = "Cms";
     let gatewayClient = new GatewayClient();
     this._spi = gatewayClient;
@@ -66,6 +71,31 @@ export default class Client extends OpenApi {
     };
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("cms", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
+    if (!(this as any)._attributeMap) {
+      (this as any)._attributeMap = {};
+    }
+    if (!(this as any)._attributeMap.key) {
+      (this as any)._attributeMap.key = {};
+    }
+    {
+      let productVersion = 'u';
+      try {
+        const installedVersion = _readPackageVersion();
+        const versionMatch = new RegExp("^v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?$").exec(installedVersion);
+        if (versionMatch && versionMatch.slice(1, 4).every(part => Number.isSafeInteger(Number(part)))) {
+          productVersion = versionMatch[0].replace(/^v/, '');
+        }
+      } catch (_) {
+      }
+      (this as any)._attributeMap.key["productVersion"] = productVersion;
+    }
+    if (!this._endpoint) {
+      (this as any)._attributeMap.key["endpointSource"] = "u";
+    } else if (this._endpoint !== _endpointSource) {
+      (this as any)._attributeMap.key["endpointSource"] = "l";
+    } else {
+      (this as any)._attributeMap.key["endpointSource"] = "p";
+    }
   }
 
 
@@ -265,7 +295,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
+   * Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
    * 
    * @param request - ApplyAlertRuleTemplateRequest
    * @param headers - map
@@ -324,7 +354,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Applies a Runbook alert rule template to a specified workspace, and creates or updates alert rules based on the matching results.
+   * Applies a Runbook alert rule template to a specified workspace and creates or updates alert rules based on the matching results.
    * 
    * @param request - ApplyAlertRuleTemplateRequest
    * @returns ApplyAlertRuleTemplateResponse
@@ -1356,6 +1386,56 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.createAlertRuleWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Creates a custom alert rule template and returns the template information upon success.
+   * 
+   * @param request - CreateAlertRuleTemplateRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns CreateAlertRuleTemplateResponse
+   */
+  async createAlertRuleTemplateWithOptions(request: $_model.CreateAlertRuleTemplateRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.CreateAlertRuleTemplateResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.body)) {
+      query["body"] = request.body;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["lang"] = request.lang;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(request.templateBody),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "CreateAlertRuleTemplate",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertRuleTemplate/create`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.CreateAlertRuleTemplateResponse>(await this.callApi(params, req, runtime), new $_model.CreateAlertRuleTemplateResponse({}));
+  }
+
+  /**
+   * Creates a custom alert rule template and returns the template information upon success.
+   * 
+   * @param request - CreateAlertRuleTemplateRequest
+   * @returns CreateAlertRuleTemplateResponse
+   */
+  async createAlertRuleTemplate(request: $_model.CreateAlertRuleTemplateRequest): Promise<$_model.CreateAlertRuleTemplateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.createAlertRuleTemplateWithOptions(request, headers, runtime);
   }
 
   /**
@@ -2527,11 +2607,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a collection credential in a specified workspace.
+   * Creates a collection credential in the specified workspace.
    * 
    * @remarks
-   * A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
-   * Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+   * A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+   * Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.
    * 
    * @param request - CreateLicenseKeyRequest
    * @param headers - map
@@ -2568,11 +2648,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Creates a collection credential in a specified workspace.
+   * Creates a collection credential in the specified workspace.
    * 
    * @remarks
-   * A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credential has ever been registered in the workspace, create `system_initial` first. If the initial credential has been deleted, you can still create credentials with other names.
-   * Only the request ID is returned after a successful creation. Call `GetLicenseKey` to obtain the credential value. If the request times out, call `ListLicenseKeys` to verify the creation result first to avoid duplicate creation.
+   * A workspace can retain up to 10 valid collection credentials at the same time. When you use this feature for the first time, if no credentials have been registered in the workspace, create system_initial first. If the initial credential has been deleted, you can still create credentials with other names.
+   * Only the request ID is returned after the credential is created. Call GetLicenseKey to obtain the credential value. If the request times out, call ListLicenseKeys to verify the creation result and avoid duplicate creation.
    * 
    * @param request - CreateLicenseKeyRequest
    * @returns CreateLicenseKeyResponse
@@ -4353,6 +4433,63 @@ export default class Client extends OpenApi {
   }
 
   /**
+   * Deletes a specified custom alert rule template by its primary key ID.
+   * 
+   * @param request - DeleteAlertRuleTemplateRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns DeleteAlertRuleTemplateResponse
+   */
+  async deleteAlertRuleTemplateWithOptions(request: $_model.DeleteAlertRuleTemplateRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.DeleteAlertRuleTemplateResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.forceDelete)) {
+      query["forceDelete"] = request.forceDelete;
+    }
+
+    if (!$dara.isNull(request.id)) {
+      query["id"] = request.id;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.uuid)) {
+      query["uuid"] = request.uuid;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "DeleteAlertRuleTemplate",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertRuleTemplate/delete`,
+      method: "DELETE",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.DeleteAlertRuleTemplateResponse>(await this.callApi(params, req, runtime), new $_model.DeleteAlertRuleTemplateResponse({}));
+  }
+
+  /**
+   * Deletes a specified custom alert rule template by its primary key ID.
+   * 
+   * @param request - DeleteAlertRuleTemplateRequest
+   * @returns DeleteAlertRuleTemplateResponse
+   */
+  async deleteAlertRuleTemplate(request: $_model.DeleteAlertRuleTemplateRequest): Promise<$_model.DeleteAlertRuleTemplateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.deleteAlertRuleTemplateWithOptions(request, headers, runtime);
+  }
+
+  /**
    * Deletes CloudMonitor 2.0 alert rules.
    * 
    * @param tmpReq - DeleteAlertRulesRequest
@@ -5227,11 +5364,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+   * Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.
    * 
    * @remarks
-   * *Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential fail authentication.
-   * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+   * *Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential will fail authentication.
+   * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call `ListLicenseKeys` to check the `isDefault` field.
    * 
    * @param request - DeleteLicenseKeyRequest
    * @param headers - map
@@ -5258,11 +5395,11 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Deletes a collection credential in a specified workspace. After the credential is deleted, its name cannot be reused during the lifecycle of the workspace.
+   * Deletes a collection credential in a specified workspace. After the deletion, the credential name cannot be reused during the lifecycle of the workspace.
    * 
    * @remarks
-   * *Before deleting the credential, switch all collection agents that use this credential to another valid credential and verify that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential fail authentication.
-   * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created valid credential among the remaining ones as the default credential. You can call `ListLicenseKeys` to check `isDefault`.
+   * *Before deleting the credential, switch all collection agents that use this credential to another valid credential and confirm that data reporting is normal.** After the deletion takes effect, collection agents that use the original credential will fail authentication.
+   * A workspace must retain at least one valid credential. If the default credential is deleted, the system sets the earliest created credential among the remaining valid credentials as the default credential. You can call `ListLicenseKeys` to check the `isDefault` field.
    * 
    * @param request - DeleteLicenseKeyRequest
    * @returns DeleteLicenseKeyResponse
@@ -6968,7 +7105,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取内网拨测可以使用的VPC列表
+   * Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.
    * 
    * @param request - DescribeVpcForIntranetSyntheticRequest
    * @param headers - map
@@ -7025,7 +7162,7 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 获取内网拨测可以使用的VPC列表
+   * Queries the virtual private clouds (VPCs) available for internal network probing in a specified region. The results can be filtered by VPC ID and include VPC IDs, names, and pagination information.
    * 
    * @param request - DescribeVpcForIntranetSyntheticRequest
    * @returns DescribeVpcForIntranetSyntheticResponse
@@ -8361,10 +8498,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 插件metrics详情(Addon)
+   * Queries the details of add-on metrics.
    * 
    * @remarks
-   * 获取Addon的指标信息。
+   * Retrieves the metric information of an add-on.
    * 
    * @param request - GetAddonMetricsRequest
    * @param headers - map
@@ -8405,10 +8542,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * 插件metrics详情(Addon)
+   * Queries the details of add-on metrics.
    * 
    * @remarks
-   * 获取Addon的指标信息。
+   * Retrieves the metric information of an add-on.
    * 
    * @param request - GetAddonMetricsRequest
    * @returns GetAddonMetricsResponse
@@ -9819,10 +9956,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of an access credential in a specified workspace, including the plaintext credential.
+   * Queries the details of a collection credential in a specified workspace, including the plaintext credential.
    * 
    * @remarks
-   * The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+   * The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns `NotFound.LicenseKey`.
    * **The `licenseKey` in the response is the plaintext credential.** Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
    * 
    * @param request - GetLicenseKeyRequest
@@ -9850,10 +9987,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Queries the details of an access credential in a specified workspace, including the plaintext credential.
+   * Queries the details of a collection credential in a specified workspace, including the plaintext credential.
    * 
    * @remarks
-   * The credential name is case-sensitive. If the credential does not exist or has been deleted, the API operation returns `NotFound.LicenseKey`.
+   * The credential name is case-sensitive. If the credential does not exist or has been deleted, the API returns `NotFound.LicenseKey`.
    * **The `licenseKey` in the response is the plaintext credential.** Keep it secure and avoid exposing it in logs, screenshots, and tickets. To view only the credential name and default status, call `ListLicenseKeys`.
    * 
    * @param request - GetLicenseKeyRequest
@@ -12404,6 +12541,133 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.listAlertRobotsWithOptions(request, headers, runtime);
+  }
+
+  /**
+   * Queries alert rule templates.
+   * 
+   * @param tmpReq - ListAlertRuleTemplateRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns ListAlertRuleTemplateResponse
+   */
+  async listAlertRuleTemplateWithOptions(tmpReq: $_model.ListAlertRuleTemplateRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.ListAlertRuleTemplateResponse> {
+    tmpReq.validate();
+    let request = new $_model.ListAlertRuleTemplateShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.tags)) {
+      request.tagsShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.tags, "tags", "json");
+    }
+
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.alertType)) {
+      query["alertType"] = request.alertType;
+    }
+
+    if (!$dara.isNull(request.datasource)) {
+      query["datasource"] = request.datasource;
+    }
+
+    if (!$dara.isNull(request.filterBody)) {
+      query["filterBody"] = request.filterBody;
+    }
+
+    if (!$dara.isNull(request.isSystem)) {
+      query["isSystem"] = request.isSystem;
+    }
+
+    if (!$dara.isNull(request.label)) {
+      query["label"] = request.label;
+    }
+
+    if (!$dara.isNull(request.labels)) {
+      query["labels"] = request.labels;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.maxResults)) {
+      query["maxResults"] = request.maxResults;
+    }
+
+    if (!$dara.isNull(request.namespace)) {
+      query["namespace"] = request.namespace;
+    }
+
+    if (!$dara.isNull(request.nextToken)) {
+      query["nextToken"] = request.nextToken;
+    }
+
+    if (!$dara.isNull(request.pageNumber)) {
+      query["pageNumber"] = request.pageNumber;
+    }
+
+    if (!$dara.isNull(request.pageSize)) {
+      query["pageSize"] = request.pageSize;
+    }
+
+    if (!$dara.isNull(request.productCategory)) {
+      query["productCategory"] = request.productCategory;
+    }
+
+    if (!$dara.isNull(request.resourceGroupId)) {
+      query["resourceGroupId"] = request.resourceGroupId;
+    }
+
+    if (!$dara.isNull(request.scenes)) {
+      query["scenes"] = request.scenes;
+    }
+
+    if (!$dara.isNull(request.schemaVersion)) {
+      query["schemaVersion"] = request.schemaVersion;
+    }
+
+    if (!$dara.isNull(request.subType)) {
+      query["subType"] = request.subType;
+    }
+
+    if (!$dara.isNull(request.tagsShrink)) {
+      query["tags"] = request.tagsShrink;
+    }
+
+    if (!$dara.isNull(request.templateName)) {
+      query["templateName"] = request.templateName;
+    }
+
+    if (!$dara.isNull(request.uuid)) {
+      query["uuid"] = request.uuid;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "ListAlertRuleTemplate",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertruleTemplate/list`,
+      method: "GET",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.ListAlertRuleTemplateResponse>(await this.callApi(params, req, runtime), new $_model.ListAlertRuleTemplateResponse({}));
+  }
+
+  /**
+   * Queries alert rule templates.
+   * 
+   * @param request - ListAlertRuleTemplateRequest
+   * @returns ListAlertRuleTemplateResponse
+   */
+  async listAlertRuleTemplate(request: $_model.ListAlertRuleTemplateRequest): Promise<$_model.ListAlertRuleTemplateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.listAlertRuleTemplateWithOptions(request, headers, runtime);
   }
 
   /**
@@ -15025,11 +15289,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the collection credentials in a specified workspace without returning the credential plaintext.
+   * Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.
    * 
    * @remarks
-   * Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
-   * Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+   * Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential. Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request, and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
    * 
    * @param request - ListLicenseKeysRequest
    * @param headers - map
@@ -15066,11 +15329,10 @@ export default class Client extends OpenApi {
   }
 
   /**
-   * Lists the collection credentials in a specified workspace without returning the credential plaintext.
+   * Lists the collection credentials in a specified workspace without returning the plaintext of the credentials.
    * 
    * @remarks
-   * Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential.
-   * Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
+   * Returns valid credentials in ascending order of creation time. A credential with `isDefault` set to `true` is the current default credential. Omit `nextToken` for the first query. If the response contains a non-empty `nextToken`, pass the value as is in the next request, and keep the workspace and region unchanged. An empty `nextToken` indicates that the last page has been returned.
    * 
    * @param request - ListLicenseKeysRequest
    * @returns ListLicenseKeysResponse
@@ -19391,6 +19653,60 @@ export default class Client extends OpenApi {
     let runtime = new $dara.RuntimeOptions({ });
     let headers : {[key: string ]: string} = { };
     return await this.updateAlertRuleWithOptions(alertRuleId, request, headers, runtime);
+  }
+
+  /**
+   * Updates a custom alert rule template. You can modify the template name or description by specifying the fields.
+   * 
+   * @param request - UpdateAlertRuleTemplateRequest
+   * @param headers - map
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateAlertRuleTemplateResponse
+   */
+  async updateAlertRuleTemplateWithOptions(request: $_model.UpdateAlertRuleTemplateRequest, headers: {[key: string ]: string}, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateAlertRuleTemplateResponse> {
+    request.validate();
+    let query : {[key: string ]: any} = { };
+    if (!$dara.isNull(request.body)) {
+      query["body"] = request.body;
+    }
+
+    if (!$dara.isNull(request.lang)) {
+      query["lang"] = request.lang;
+    }
+
+    if (!$dara.isNull(request.uuid)) {
+      query["uuid"] = request.uuid;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      headers: headers,
+      query: OpenApiUtil.query(query),
+      body: OpenApiUtil.parseToMap(request.templateBody),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateAlertRuleTemplate",
+      version: "2024-03-30",
+      protocol: "HTTPS",
+      pathname: `/alertRuleTemplate/update`,
+      method: "POST",
+      authType: "AK",
+      style: "ROA",
+      reqBodyType: "json",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateAlertRuleTemplateResponse>(await this.callApi(params, req, runtime), new $_model.UpdateAlertRuleTemplateResponse({}));
+  }
+
+  /**
+   * Updates a custom alert rule template. You can modify the template name or description by specifying the fields.
+   * 
+   * @param request - UpdateAlertRuleTemplateRequest
+   * @returns UpdateAlertRuleTemplateResponse
+   */
+  async updateAlertRuleTemplate(request: $_model.UpdateAlertRuleTemplateRequest): Promise<$_model.UpdateAlertRuleTemplateResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    let headers : {[key: string ]: string} = { };
+    return await this.updateAlertRuleTemplateWithOptions(request, headers, runtime);
   }
 
   /**

@@ -13,7 +13,7 @@ export class GetLicenseKeyResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The description of the purpose of the access credential. If not specified, null is returned.
+   * The description of the access credential. If not specified, null is returned.
    * 
    * @example
    * Application access credential
@@ -24,7 +24,7 @@ export class GetLicenseKeyResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Indicates whether the access credential is the default credential.
+   * Indicates whether the access credential is the default one.
    */
   isDefault?: boolean;
   /**
@@ -45,7 +45,7 @@ export class GetLicenseKeyResponseBodyData extends $dara.Model {
   licenseKey?: string;
   /**
    * @remarks
-   * The last modified time.
+   * The last update time.
    * 
    * @example
    * 2026-12-01T08:00:00.000Z

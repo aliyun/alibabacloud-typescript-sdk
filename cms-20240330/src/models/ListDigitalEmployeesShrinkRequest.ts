@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListDigitalEmployeesShrinkRequest extends $dara.Model {
   /**
    * @remarks
-   * 按数字员工渠道类型过滤。不填时使用默认渠道。
+   * The channel type.
    * 
    * @example
    * default
@@ -29,7 +29,7 @@ export class ListDigitalEmployeesShrinkRequest extends $dara.Model {
   employeeType?: string;
   /**
    * @remarks
-   * The page size.
+   * The maximum number of results to return per page.
    * Default value:
    * 	20
    * Maximum value:
@@ -52,7 +52,7 @@ export class ListDigitalEmployeesShrinkRequest extends $dara.Model {
    * The token for the next query.
    * 
    * @example
-   * xxxxxx
+   * Zm9ybWF0LW9ubHktZXhhbXBsZS1vZi1hLXBhZ2luYXRpb24tY3Vyc29yLXZhbHVl
    */
   nextToken?: string;
   /**

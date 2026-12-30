@@ -4,16 +4,25 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetAddonMetricsResponseBodyGroupsLabels extends $dara.Model {
   /**
+   * @remarks
+   * The description of the group label.
+   * 
    * @example
-   * 应用ID
+   * Application ID
    */
   description?: string;
   /**
+   * @remarks
+   * The key of the group label.
+   * 
    * @example
    * appId
    */
   key?: string;
   /**
+   * @remarks
+   * The source identifier of the group label. This field is returned when the source value is not empty and is omitted when the value is empty.
+   * 
    * @example
    * console
    */
@@ -45,16 +54,25 @@ export class GetAddonMetricsResponseBodyGroupsLabels extends $dara.Model {
 
 export class GetAddonMetricsResponseBodyGroupsMetricsLabels extends $dara.Model {
   /**
+   * @remarks
+   * The description.
+   * 
    * @example
-   * 应用ID
+   * Application ID
    */
   description?: string;
   /**
+   * @remarks
+   * The key of the metric label.
+   * 
    * @example
    * appId
    */
   key?: string;
   /**
+   * @remarks
+   * The business source.
+   * 
    * @example
    * user
    */
@@ -86,22 +104,38 @@ export class GetAddonMetricsResponseBodyGroupsMetricsLabels extends $dara.Model 
 
 export class GetAddonMetricsResponseBodyGroupsMetrics extends $dara.Model {
   /**
+   * @remarks
+   * The description.
+   * 
    * @example
-   * 任务执行耗时
+   * Task execution duration
    */
   description?: string;
+  /**
+   * @remarks
+   * The list of label definitions for the metric.
+   */
   labels?: GetAddonMetricsResponseBodyGroupsMetricsLabels[];
   /**
+   * @remarks
+   * The name of the metric.
+   * 
    * @example
    * job_cost_time
    */
   metric?: string;
   /**
+   * @remarks
+   * The metric type, such as `Counter` or `Gauge`.
+   * 
    * @example
    * Gauge
    */
   type?: string;
   /**
+   * @remarks
+   * The unit.
+   * 
    * @example
    * s
    */
@@ -140,11 +174,22 @@ export class GetAddonMetricsResponseBodyGroupsMetrics extends $dara.Model {
 
 export class GetAddonMetricsResponseBodyGroups extends $dara.Model {
   /**
+   * @remarks
+   * The name of the metric group.
+   * 
    * @example
    * app_overview
    */
   group?: string;
+  /**
+   * @remarks
+   * The list of label definitions for the metric group.
+   */
   labels?: GetAddonMetricsResponseBodyGroupsLabels[];
+  /**
+   * @remarks
+   * The list of metrics in the group.
+   */
   metrics?: GetAddonMetricsResponseBodyGroupsMetrics[];
   static names(): { [key: string]: string } {
     return {
@@ -178,8 +223,15 @@ export class GetAddonMetricsResponseBodyGroups extends $dara.Model {
 }
 
 export class GetAddonMetricsResponseBody extends $dara.Model {
+  /**
+   * @remarks
+   * The list of metric groups for the add-on.
+   */
   groups?: GetAddonMetricsResponseBodyGroups[];
   /**
+   * @remarks
+   * Id of the request
+   * 
    * @example
    * 264C3E89-XXXX-XXXX-XXXX-CE9C2196C7DC
    */

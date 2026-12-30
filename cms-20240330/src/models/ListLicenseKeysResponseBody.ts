@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListLicenseKeysResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The creation time.
+   * The time when the credential was created.
    * 
    * @example
    * 2026-12-01T08:00:00.000Z
@@ -13,10 +13,10 @@ export class ListLicenseKeysResponseBodyData extends $dara.Model {
   createdAt?: string;
   /**
    * @remarks
-   * The description of the purpose of the access credential. If not specified, null is returned.
+   * The description of the collection credential. If no description is provided, null is returned.
    * 
    * @example
-   * Application access credential
+   * Application collection credential
    * 
    * **if can be null:**
    * true
@@ -24,12 +24,12 @@ export class ListLicenseKeysResponseBodyData extends $dara.Model {
   description?: string;
   /**
    * @remarks
-   * Indicates whether the access credential is the default credential.
+   * Indicates whether the credential is the default collection credential.
    */
   isDefault?: boolean;
   /**
    * @remarks
-   * The name of the access credential. The name is case-sensitive and must be 1 to 32 characters in length.
+   * The name of the collection credential. The name is case-sensitive and must be 1 to 32 characters in length.
    * 
    * @example
    * prod01
@@ -37,7 +37,7 @@ export class ListLicenseKeysResponseBodyData extends $dara.Model {
   keyName?: string;
   /**
    * @remarks
-   * The last modified time.
+   * The time when the credential was last modified.
    * 
    * @example
    * 2026-12-01T08:00:00.000Z
@@ -75,12 +75,12 @@ export class ListLicenseKeysResponseBodyData extends $dara.Model {
 export class ListLicenseKeysResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of access credential metadata in the workspace, excluding the credential plaintext.
+   * The list of collection credential metadata in the workspace. The plaintext of the credentials is not included.
    */
   data?: ListLicenseKeysResponseBodyData[];
   /**
    * @remarks
-   * The maximum number of results per page.
+   * The maximum number of results to return per page.
    * 
    * @example
    * 10
@@ -88,7 +88,7 @@ export class ListLicenseKeysResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The next page token.
+   * The token for the next page.
    * 
    * @example
    * fe39a2c1b00f4a0eb7ba4f81d983165d27809294417b4b488f4f099220d31f60

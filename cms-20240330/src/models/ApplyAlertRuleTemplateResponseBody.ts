@@ -14,12 +14,12 @@ export class ApplyAlertRuleTemplateResponseBodyData extends $dara.Model {
   convertFailed?: string;
   /**
    * @remarks
-   * The list of template information corresponding to the successfully created or updated alert rules. This list is empty if no rules are successfully created or updated.
+   * The list of template information corresponding to the alert rules that are successfully created or updated. This list is empty when no rules are successfully created or updated.
    */
   data?: AlertRuleTemplate[];
   /**
    * @remarks
-   * The number of alert rules that failed to be applied.
+   * The number of alert rules that fail to be applied.
    * 
    * @example
    * 1
@@ -32,7 +32,7 @@ export class ApplyAlertRuleTemplateResponseBodyData extends $dara.Model {
   messages?: string[];
   /**
    * @remarks
-   * The number of alert rules skipped during the current processing.
+   * The number of alert rules that are skipped during the current processing.
    * 
    * @example
    * 0
@@ -40,7 +40,7 @@ export class ApplyAlertRuleTemplateResponseBodyData extends $dara.Model {
   skipped?: string;
   /**
    * @remarks
-   * The number of successfully created alert rules.
+   * The number of alert rules that are successfully created.
    * 
    * @example
    * 1
@@ -106,12 +106,12 @@ export class ApplyAlertRuleTemplateResponseBodyData extends $dara.Model {
 export class ApplyAlertRuleTemplateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The application result of the alert rule template. For synchronous execution, this includes rule processing statistics, processing details, and information about successfully applied templates.
+   * The application result of the alert rule template. When executed synchronously, this includes the rule processing statistics, processing details, and information about the successfully applied templates.
    */
   data?: ApplyAlertRuleTemplateResponseBodyData;
   /**
    * @remarks
-   * Id of the request
+   * The unique identifier of the request.
    * 
    * @example
    * 18A2B3C4-123A-4B56-8C90-00ABCDEF0123

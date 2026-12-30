@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ApplyAlertRuleTemplateRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to execute the task in the background. A value of `true` indicates that the task is submitted for background execution and the initial processing result is returned immediately. A value of `false` indicates synchronous execution and returns the current processing result. Default value: `false`.
+   * Specifies whether to execute the task in the background. Valid values: `true`: Submits the task for background execution and immediately returns the initial processing result. `false`: Executes the task synchronously and returns the current processing result. Default value: `false`.
    * 
    * @example
    * false
@@ -13,7 +13,7 @@ export class ApplyAlertRuleTemplateRequest extends $dara.Model {
   async?: string;
   /**
    * @remarks
-   * The call source for delivering the alert rule. For example, `health` indicates the health business.
+   * The call source for delivering the alert rule. For example, `health` indicates the health service.
    * 
    * @example
    * health
@@ -21,7 +21,7 @@ export class ApplyAlertRuleTemplateRequest extends $dara.Model {
   bizType?: string;
   /**
    * @remarks
-   * The location and filtering conditions for the Runbook template, provided as a JSON string. `runbookSetName` is the required rule set name, and `runbookDomain` is the domain of the rule set. You can use `runbookTemplateName` and `runbookRuleName` to filter templates or rules. To specify multiple rules, use `runbookRuleNameList`. A single rule name takes precedence over the list.
+   * The location and filter conditions of the Runbook template, specified as a JSON string. `runbookSetName` is the required name of the rule set, and `runbookDomain` is the domain of the rule set. You can use `runbookTemplateName` and `runbookRuleName` to filter templates or rules. To specify multiple rules, use `runbookRuleNameList`. A single rule name takes precedence.
    * 
    * @example
    * {"runbookDomain":"acs","runbookSetName":"acs.cms.demo.health"}
@@ -29,7 +29,7 @@ export class ApplyAlertRuleTemplateRequest extends $dara.Model {
   body?: string;
   /**
    * @remarks
-   * The language used for the display name, summary, and description of the alert rule. Valid values: `zh` for Chinese and `en` for English. Default value: `zh`.
+   * Specifies the language for the display name, summary, and description of the alert rule. Valid values: `zh` for Chinese and `en` for English. Default value: `zh`.
    * 
    * @example
    * zh
@@ -46,6 +46,9 @@ export class ApplyAlertRuleTemplateRequest extends $dara.Model {
   /**
    * @remarks
    * The UUID of the alert rule template. Omit this parameter when applying a template through Runbook.
+   * 
+   * @example
+   * template-6f3a2d10-9c48-4b7e-8a63-5d2c0e71f924
    */
   uuid?: string;
   /**

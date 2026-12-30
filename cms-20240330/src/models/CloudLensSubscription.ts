@@ -45,11 +45,6 @@ export class CloudLensSubscription extends $dara.Model {
   regionId?: string;
   /**
    * @example
-   * INSTANCE
-   */
-  scope?: string;
-  /**
-   * @example
    * MANUAL
    */
   source?: string;
@@ -78,7 +73,6 @@ export class CloudLensSubscription extends $dara.Model {
       ownerInstanceId: 'ownerInstanceId',
       product: 'product',
       regionId: 'regionId',
-      scope: 'scope',
       source: 'source',
       status: 'status',
       subscriptionId: 'subscriptionId',
@@ -96,7 +90,6 @@ export class CloudLensSubscription extends $dara.Model {
       ownerInstanceId: 'string',
       product: 'string',
       regionId: 'string',
-      scope: 'string',
       source: 'string',
       status: 'string',
       subscriptionId: 'string',

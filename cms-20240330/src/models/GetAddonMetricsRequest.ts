@@ -4,16 +4,25 @@ import * as $dara from '@darabonba/typescript';
 
 export class GetAddonMetricsRequest extends $dara.Model {
   /**
+   * @remarks
+   * The locale. Default value: zh. Valid values: zh, en.
+   * 
    * @example
    * zh
    */
   aliyunLang?: string;
   /**
+   * @remarks
+   * The environment.
+   * 
    * @example
    * CS
    */
   environmentType?: string;
   /**
+   * @remarks
+   * The component version.
+   * 
    * @example
    * 0.1.1
    */
