@@ -7,9 +7,9 @@ export class DescribeCACertificateListRequest extends $dara.Model {
    * @remarks
    * The current status of the CA. Valid values:
    * 
-   * - issue: enabled.
-   * - forbidden: disabled.
-   * - revoke: revoked.
+   * - issue: enabled
+   * - forbidden: disabled
+   * - revoke: revoked
    * 
    * @example
    * issue
@@ -19,9 +19,9 @@ export class DescribeCACertificateListRequest extends $dara.Model {
    * @remarks
    * The type of the CA. Valid values:
    * 
-   * - root: root CA.
-   * - subRoot: subordinate CA.
-   * - externalCa: externally imported CA.
+   * - root: root CA
+   * - subRoot: subordinate CA
+   * - externalCa: externally imported CA
    * 
    * @example
    * subRoot
@@ -29,7 +29,7 @@ export class DescribeCACertificateListRequest extends $dara.Model {
   certType?: string;
   /**
    * @remarks
-   * The page number of the current page in a paging query. Settings: specify the desired page number. Default value: **1**.
+   * The page number of the current page. Default value: **1**.
    * 
    * @example
    * 1
@@ -39,7 +39,7 @@ export class DescribeCACertificateListRequest extends $dara.Model {
    * @remarks
    * The unique identifier of the CA certificate.
    * 
-   * > You can call [DescribeCACertificateList](https://help.aliyun.com/document_detail/328095.html) to query the unique identifiers of all CA certificates.
+   * > You can call the [DescribeCACertificateList](https://help.aliyun.com/document_detail/328095.html) operation to query the unique identifiers of all CA certificates.
    * 
    * @example
    * 1ee47e24-c51b-67cc-aa6b-1f7561cf9d9a
@@ -47,11 +47,11 @@ export class DescribeCACertificateListRequest extends $dara.Model {
   identifier?: string;
   /**
    * @remarks
-   * The issuing authority of the CA. Valid values:
+   * The issuer of the CA. Valid values:
    * 
-   * - local: private certificate.
-   * - iTrusChina: compliance CA.
-   * - external: externally imported.
+   * - local: private certificate
+   * - iTrusChina: compliant CA
+   * - external: externally imported
    * 
    * @example
    * local
@@ -59,7 +59,7 @@ export class DescribeCACertificateListRequest extends $dara.Model {
   issuerType?: string;
   /**
    * @remarks
-   * The resource group ID. You can obtain this ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
+   * The ID of the resource group. You can obtain the ID by calling the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation.
    * 
    * @example
    * rg-ae******4wia
@@ -67,7 +67,7 @@ export class DescribeCACertificateListRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The number of CA certificates per page in a paging query. Settings: specify the desired number of entries per page. Default value: **20**.
+   * The number of CA certificates to return on each page. Default value: **20**.
    * 
    * @example
    * 20
@@ -75,9 +75,9 @@ export class DescribeCACertificateListRequest extends $dara.Model {
   showSize?: number;
   /**
    * @remarks
-   * The time-based validity status of the CA. Valid values:
+   * The validity status of the CA. Valid values:
    * 
-   * - valid: The CA is within its validity period.
+   * - valid: The CA is within the validity period.
    * - notValid: The CA has expired.
    * 
    * @example

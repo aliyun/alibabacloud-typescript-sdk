@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClientCertificateRequest extends $dara.Model {
   /**
    * @remarks
-   * The unique identifier of the client certificate or server-side certificate to query.
+   * The unique identifier of the client certificate or server certificate that you want to query.
    * 
-   * > Call [ListClientCertificate](https://help.aliyun.com/document_detail/465990.html) to query the unique identifiers of all client certificates and server-side certificates.
+   * > You can call the [ListClientCertificate](https://help.aliyun.com/document_detail/465990.html) operation to query the unique identifiers of all client certificates and server certificates.
    * 
    * This parameter is required.
    * 

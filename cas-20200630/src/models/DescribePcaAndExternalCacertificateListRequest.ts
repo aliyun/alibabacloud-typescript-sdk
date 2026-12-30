@@ -21,7 +21,7 @@ export class DescribePcaAndExternalCACertificateListRequest extends $dara.Model 
   identifiers?: string;
   /**
    * @remarks
-   * The search keyword. Fuzzy search by name, domain name, or SANs is supported.
+   * The query keyword. Fuzzy search is supported by name, domain name, and SANs.
    * 
    * @example
    * test_name
@@ -29,7 +29,7 @@ export class DescribePcaAndExternalCACertificateListRequest extends $dara.Model 
   keyWord?: string;
   /**
    * @remarks
-   * The number of records to display per page. Default value: 50.
+   * Specifies the number of records to display on each page. Default value: 50.
    * 
    * @example
    * 50

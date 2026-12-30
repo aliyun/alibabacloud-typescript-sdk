@@ -42,7 +42,7 @@ export class CreateExternalCACertificateResponseBody extends $dara.Model {
   identifier?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 12345678-1234-1234-1234-123456789ABC

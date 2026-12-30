@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class TagResourcesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag.
+   * The tag key. Valid values of N: 1 to 20. You can specify up to 20 tag keys. Examples: tag.1.key, tag.2.key, ..., tag.20.key.
    * 
    * @example
    * testKey1
@@ -13,7 +13,7 @@ export class TagResourcesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The value of the tag.
+   * The tag value. Valid values of N: 1 to 20.
    * 
    * @example
    * testValue1
@@ -45,7 +45,7 @@ export class TagResourcesRequestTag extends $dara.Model {
 export class TagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The ID of the region.
+   * The region of the organization to which the certificate owner belongs.
    * 
    * This parameter is required.
    * 
@@ -55,14 +55,14 @@ export class TagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The IDs of the resources.
+   * The resource ID.
    * 
    * This parameter is required.
    */
   resourceId?: string[];
   /**
    * @remarks
-   * The type of the resource. Set the value to **instance**.
+   * The resource type. Default value: **instance**.
    * 
    * This parameter is required.
    * 
@@ -72,7 +72,7 @@ export class TagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The tags to add to the resources. You can specify up to 20 tags.
+   * The tags of the resource.
    */
   tag?: TagResourcesRequestTag[];
   static names(): { [key: string]: string } {

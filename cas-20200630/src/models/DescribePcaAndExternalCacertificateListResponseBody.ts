@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList extends $dara.Model {
   /**
    * @remarks
-   * The certificate expiration time. The value is a timestamp in milliseconds.
+   * The expiration time of the certificate. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1787539908871
@@ -13,7 +13,7 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
   afterDate?: number;
   /**
    * @remarks
-   * The certificate ID.
+   * The ID of the certificate.
    * 
    * @example
    * RSA
@@ -21,7 +21,7 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
   algorithm?: string;
   /**
    * @remarks
-   * The certificate issuance time. The value is a timestamp in milliseconds.
+   * The issuance time of the certificate. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1787539908871
@@ -29,7 +29,7 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
   beforeDate?: number;
   /**
    * @remarks
-   * The certificate type.
+   * The type of the certificate.
    * 
    * @example
    * SUB_ROOT
@@ -53,7 +53,7 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
   countryCode?: string;
   /**
    * @remarks
-   * The certificate ID.
+   * The ID of the certificate.
    * 
    * @example
    * 05e148d8d3ecc9976d9ecd2b2f25****
@@ -61,7 +61,7 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
   identifier?: string;
   /**
    * @remarks
-   * The size of the certificate key. Unit: GB.
+   * The size of the certificate key, in GB.
    * 
    * @example
    * 2048
@@ -85,15 +85,15 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
   md5?: string;
   /**
    * @remarks
-   * The certificate organization.
+   * The organization of the certificate.
    * 
    * @example
-   * Alibaba Cloud Computing Co., Ltd
+   * Alibaba Cloud Computing Ltd
    */
   organization?: string;
   /**
    * @remarks
-   * The certification authority that issued the certificate.
+   * The certificate issuer.
    * 
    * @example
    * Security
@@ -101,7 +101,15 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
   organizationUnit?: string;
   /**
    * @remarks
-   * The parent certificate ID.
+   * The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  ownerUserId?: number;
+  /**
+   * @remarks
+   * The ID of the parent certificate.
    * 
    * @example
    * 1a83bcbb89e562885e40aa0108f5****
@@ -133,7 +141,7 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
   sha2?: string;
   /**
    * @remarks
-   * The certificate signature algorithm. Valid values:
+   * The signature algorithm of the certificate. Valid values:
    * - **prefix**: Prefix match.
    * - **match**: Exact match.
    * - **any**: Match all.
@@ -146,8 +154,8 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
    * @remarks
    * The certificate state. Valid values:
    * - **success**: Effective.
-   * - **checking**: Checking whether the domain name is on Alibaba Cloud Dynamic Route for CDN.
-   * - **cname_error**: The domain name is not pointed to an Alibaba Cloud Global Accelerator (GA) instance.
+   * - **checking**: Checking whether the domain name is added to Alibaba Cloud DCDN.
+   * - **cname_error**: The domain name is not switched to a Global Accelerator instance.
    * - **domain_invalid**: The domain name contains invalid characters.
    * - **unsupport_wildcard**: Wildcard domain names are not supported.
    * 
@@ -159,7 +167,7 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
    * @remarks
    * The certificate status. Valid values:
    * - **payed**: Paid.
-   * - **checking**: Being reviewed.
+   * - **checking**: Under review.
    * - **issued**: Issued.
    * - **revoked**: Revoked.
    * - **checked_fail**: Review failed.
@@ -170,10 +178,10 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
   status?: string;
   /**
    * @remarks
-   * The certificate subject (owner), represented in DN format.
+   * The subject (owner) of the certificate, represented by a distinguished name (DN).
    * 
    * @example
-   * C=CN,O=Alibaba Cloud Computing Co. Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
+   * C=CN,O=Alibaba Cloud Computing Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
    */
   subjectDN?: string;
   /**
@@ -186,7 +194,7 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
   x509Certificate?: string;
   /**
    * @remarks
-   * The number of years for which the certificate was purchased.
+   * The purchase duration of the certificate in years.
    * 
    * @example
    * 3
@@ -206,6 +214,7 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
       md5: 'Md5',
       organization: 'Organization',
       organizationUnit: 'OrganizationUnit',
+      ownerUserId: 'OwnerUserId',
       parentIdentifier: 'ParentIdentifier',
       sans: 'Sans',
       serialNumber: 'SerialNumber',
@@ -233,6 +242,7 @@ export class DescribePcaAndExternalCACertificateListResponseBodyCertificateList 
       md5: 'string',
       organization: 'string',
       organizationUnit: 'string',
+      ownerUserId: 'number',
       parentIdentifier: 'string',
       sans: 'string',
       serialNumber: 'string',
@@ -287,7 +297,7 @@ export class DescribePcaAndExternalCACertificateListResponseBody extends $dara.M
   requestId?: string;
   /**
    * @remarks
-   * The number of records to display per page. Default value: 50.
+   * Specifies the number of records to display on each page. Default value: 50.
    * 
    * @example
    * 10

@@ -5,7 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class UntagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * Specifies whether to remove all tags. This parameter takes effect only when TagKey.N is empty. Valid values: true and false. Default value: false.
+   * Specifies whether to remove all tags. This parameter takes effect only when TagKey.N is empty. Valid values:
+   * - true
+   * - false
+   * Default value: false.
    * 
    * @example
    * false
@@ -30,7 +33,7 @@ export class UntagResourcesRequest extends $dara.Model {
   resourceId?: string[];
   /**
    * @remarks
-   * The type of the resource. Set the value to **instance**.
+   * The resource type. Set the value to **instance**.
    * 
    * This parameter is required.
    * 

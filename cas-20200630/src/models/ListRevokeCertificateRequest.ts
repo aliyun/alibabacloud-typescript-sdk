@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListRevokeCertificateRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number. Default value: 1.
+   * The page number of the current page. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,7 +13,7 @@ export class ListRevokeCertificateRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The number of entries to return on each page. Default value: 20.
+   * The number of revoked certificates to return on each page. Default value: **20**.
    * 
    * @example
    * 20

@@ -63,7 +63,7 @@ export class ListTagResourcesResponseBodyDataTagResources extends $dara.Model {
 export class ListTagResourcesResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries returned for this call.
+   * The maximum number of entries to return for the current request.
    * 
    * @example
    * 20
@@ -71,16 +71,12 @@ export class ListTagResourcesResponseBodyData extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to start the next query. If this parameter is empty, no more results exist.
+   * The token for the next query. An empty value indicates that no more results are available.
    * 
    * @example
    * 24262
    */
   nextToken?: string;
-  /**
-   * @remarks
-   * The tag resources.
-   */
   tagResources?: ListTagResourcesResponseBodyDataTagResources;
   static names(): { [key: string]: string } {
     return {
@@ -113,12 +109,12 @@ export class ListTagResourcesResponseBodyData extends $dara.Model {
 export class ListTagResourcesResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The data returned.
+   * The data returned by the API operation.
    */
   data?: ListTagResourcesResponseBodyData;
   /**
    * @remarks
-   * The ID of the request.
+   * The request ID.
    * 
    * @example
    * 2D69A58F-345C-4FDE-88E4-BF5189484043

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListClientCertificateResponseBodyCertificateList extends $dara.Model {
   /**
    * @remarks
-   * The expiration date of the certificate. This value is a UNIX timestamp. Unit: milliseconds.
+   * The expiration date of the certificate. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1665819958000
@@ -13,13 +13,11 @@ export class ListClientCertificateResponseBodyCertificateList extends $dara.Mode
   afterDate?: number;
   /**
    * @remarks
-   * The type of the encryption algorithm of the certificate. Valid values:
+   * The type of the encryption algorithm used for the certificate. Valid values:
    * 
-   * - **RSA**: RSA algorithm.
-   * 
-   * - **ECC**: ECC algorithm.
-   * 
-   * - **SM2**: SM2 algorithm.
+   * - **RSA**: RSA algorithm
+   * - **ECC**: ECC algorithm
+   * - **SM2**: SM2 algorithm
    * 
    * @example
    * RSA
@@ -27,15 +25,15 @@ export class ListClientCertificateResponseBodyCertificateList extends $dara.Mode
   algorithm?: string;
   /**
    * @remarks
-   * The name of the issued certificate.
+   * The name set for the issued certificate.
    * 
    * @example
-   * 生产培训10.153.13.177
+   * Production training 10.153.13.177
    */
   aliasName?: string;
   /**
    * @remarks
-   * The issuance date of the certificate. This value is a UNIX timestamp. Unit: milliseconds.
+   * The issuance date of the certificate. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1634283958000
@@ -45,9 +43,8 @@ export class ListClientCertificateResponseBodyCertificateList extends $dara.Mode
    * @remarks
    * The type of the certificate. Valid values:
    * 
-   * - **CLIENT**: a client certificate.
-   * 
-   * - **SERVER**: a server-side certificate.
+   * - **CLIENT**: client certificate
+   * - **SERVER**: server certificate
    * 
    * @example
    * SERVER
@@ -63,9 +60,9 @@ export class ListClientCertificateResponseBodyCertificateList extends $dara.Mode
   commonName?: string;
   /**
    * @remarks
-   * The country code of the country where the organization associated with the issuing subordinate CA certificate is located.
+   * The country code of the organization associated with the intermediate CA certificate that issued the certificate.
    * 
-   * For more information about country codes, see the **Country codes** section of [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+   * For more information about country codes, see the **Country code** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
    * 
    * @example
    * CN
@@ -113,7 +110,7 @@ export class ListClientCertificateResponseBodyCertificateList extends $dara.Mode
   keySize?: number;
   /**
    * @remarks
-   * The city where the organization associated with the issuing subordinate CA certificate is located.
+   * The name of the city where the organization associated with the intermediate CA certificate that issued the certificate is located.
    * 
    * @example
    * Hangzhou
@@ -129,15 +126,15 @@ export class ListClientCertificateResponseBodyCertificateList extends $dara.Mode
   md5?: string;
   /**
    * @remarks
-   * The name of the organization that is associated with the issuing subordinate CA certificate.
+   * The name of the organization associated with the intermediate CA certificate that issued the certificate.
    * 
    * @example
-   * 阿里云计算有限公司
+   * Alibaba Cloud Computing Co., Ltd
    */
   organization?: string;
   /**
    * @remarks
-   * The name of the department of the organization that is associated with the issuing subordinate certificate authority (CA) certificate.
+   * The name of the department under the organization associated with the intermediate CA certificate that issued the certificate.
    * 
    * @example
    * Security
@@ -145,7 +142,7 @@ export class ListClientCertificateResponseBodyCertificateList extends $dara.Mode
   organizationUnit?: string;
   /**
    * @remarks
-   * The unique identifier of the subordinate CA certificate that issued this certificate.
+   * The unique identifier of the intermediate CA certificate that issued the certificate.
    * 
    * @example
    * 160ae6bb538d538c70c01f81dcf2****
@@ -161,21 +158,17 @@ export class ListClientCertificateResponseBodyCertificateList extends $dara.Mode
   resourceGroupId?: string;
   /**
    * @remarks
-   * The Subject Alternative Name (SAN) extension of the certificate. This extension indicates other domain names, IP addresses, and so on that are associated with the certificate.
+   * The Subject Alternative Name (SAN) extension attribute of the certificate, which indicates other domain names and IP addresses associated with the certificate.
    * 
-   * This parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct contains the following parameters:
+   * This parameter is represented as a string converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension.
+   * Each SAN extension struct includes the following parameters:
    * 
-   * - **Type**: The type of the extension. This parameter is of the Integer type. Valid values:
-   * 
-   *   - **1**: an email address.
-   * 
-   *   - **2**: a domain name.
-   * 
-   *   - **6**: a Uniform Resource Identifier (URI).
-   * 
-   *   - **7**: an IP address.
-   * 
-   * - **Value**: The content of the extension. This parameter is of the String type.
+   * - **Type**: the type of the extension. This parameter is of the INTEGER type. Valid values:
+   * 	- **1**: email address
+   * 	- **2**: domain name
+   * 	- **6**: Uniform Resource Identifier (URI)
+   * 	- **7**: IP address
+   * - **Value**: the content of the extension. This parameter is of the STRING type.
    * 
    * @example
    * [ {"Type": 7, "Value": "192.0.XX.XX"}, {"Type": 2, "Value": "www.aliyundoc.com"}, ]
@@ -207,8 +200,8 @@ export class ListClientCertificateResponseBodyCertificateList extends $dara.Mode
   signAlgorithm?: string;
   /**
    * @remarks
-   * <props="china">The name of the province, municipality, or autonomous region where the organization associated with the issuing subordinate CA certificate is located.
-   * <props="intl">The name of the province or state where the organization associated with the issuing subordinate CA certificate is located.
+   * <props="china">The name of the province, municipality, or autonomous region where the organization associated with the intermediate CA certificate that issued the certificate is located.
+   * <props="intl">The name of the province or state where the organization associated with the intermediate CA certificate that issued the certificate is located.
    * 
    * @example
    * Zhejiang
@@ -219,7 +212,6 @@ export class ListClientCertificateResponseBodyCertificateList extends $dara.Mode
    * The status of the certificate. Valid values:
    * 
    * - **ISSUE**: The certificate is issued.
-   * 
    * - **REVOKE**: The certificate is revoked.
    * 
    * @example
@@ -228,34 +220,18 @@ export class ListClientCertificateResponseBodyCertificateList extends $dara.Mode
   status?: string;
   /**
    * @remarks
-   * The Distinguished Name (DN) of the certificate. The DN indicates the user of the certificate and contains the following information:
+   * The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:
    * 
-   * - **C**: The country.
-   * 
-   * - **O**: The organization.
-   * 
-   * - **OU**: The department.
-   * 
-   * - **L**: The city.
-   * 
-   * <props="china">
-   * 
-   * - **ST**: The province, municipality, or autonomous region.
-   * 
-   * 
-   * 
-   * 
-   * <props="intl">
-   * 
-   * - **ST**: The province or state.
-   * 
-   * 
-   * 
-   * 
-   * - **CN**: The common name.
+   * - **C**: the country.
+   * - **O**: the organization.
+   * - **OU**: the organizational unit.
+   * - **L**: the locality.
+   * <props="china">- **ST**: the province, municipality, or autonomous region.
+   * <props="intl">- **ST**: the province or state.
+   * - **CN**: the common name.
    * 
    * @example
-   * C=CN,O=阿里云计算有限公司,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
+   * C=CN,O=Alibaba Cloud Computing Co., Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
    */
   subjectDN?: string;
   /**
@@ -340,12 +316,12 @@ export class ListClientCertificateResponseBodyCertificateList extends $dara.Mode
 export class ListClientCertificateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A list of details about the client or server-side certificates.
+   * The list of details about client certificates or server certificates.
    */
   certificateList?: ListClientCertificateResponseBodyCertificateList[];
   /**
    * @remarks
-   * The page number of the returned page.
+   * The page number of the current page.
    * 
    * @example
    * 1
@@ -353,7 +329,7 @@ export class ListClientCertificateResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * Paging parameter: the maximum number of entries in the result set.
+   * The maximum number of results returned for a paginated query.
    * 
    * @example
    * 20
@@ -385,7 +361,7 @@ export class ListClientCertificateResponseBody extends $dara.Model {
   showSize?: number;
   /**
    * @remarks
-   * The total number of client and server-side certificates that are queried.
+   * The total number of client certificates and server certificates queried.
    * 
    * @example
    * 1

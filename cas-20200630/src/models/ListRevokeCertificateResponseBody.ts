@@ -13,13 +13,11 @@ export class ListRevokeCertificateResponseBodyCertificateList extends $dara.Mode
   afterDate?: string;
   /**
    * @remarks
-   * The type of the encryption algorithm of the certificate. Valid values:
+   * The encryption algorithm type of the certificate. Valid values:
    * 
-   * - **RSA**: the RSA algorithm.
-   * 
-   * - **ECC**: the ECC algorithm.
-   * 
-   * - **SM2**: the SM2 algorithm.
+   * - **RSA**: RSA algorithm.
+   * - **ECC**: ECC algorithm.
+   * - **SM2**: SM2 algorithm.
    * 
    * @example
    * RSA
@@ -27,7 +25,7 @@ export class ListRevokeCertificateResponseBodyCertificateList extends $dara.Mode
   algorithm?: string;
   /**
    * @remarks
-   * The date when the certificate was issued. The format is `yyyy-MM-ddT00:00Z`. For example, `2021-01-01T00:00Z` indicates January 1, 2021.
+   * The issuance date of the certificate. The format is `yyyy-MM-ddT00:00Z`. For example, `2021-01-01T00:00Z` indicates January 1, 2021.
    * 
    * @example
    * 2021-01-01T00:00Z
@@ -51,9 +49,9 @@ export class ListRevokeCertificateResponseBodyCertificateList extends $dara.Mode
   commonName?: string;
   /**
    * @remarks
-   * The country code of the organization that is associated with the subordinate CA certificate that issued the certificate.
+   * The code of the country where the organization associated with the subordinate CA certificate that issued the certificate is located.
    * 
-   * For more information about country codes, see the "Country codes" section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+   * For more information about country codes, see the **Country code** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
    * 
    * @example
    * CN
@@ -61,7 +59,7 @@ export class ListRevokeCertificateResponseBodyCertificateList extends $dara.Mode
   countryCode?: string;
   /**
    * @remarks
-   * The custom identifier. This is a unique key.
+   * The custom user identifier, which is a unique key.
    * 
    * @example
    * ****48d8d3ecc9976d9ecd2b2f25****
@@ -85,7 +83,7 @@ export class ListRevokeCertificateResponseBodyCertificateList extends $dara.Mode
   keySize?: number;
   /**
    * @remarks
-   * The name of the city where the organization of the subordinate CA certificate that issued the certificate is located.
+   * The name of the city where the organization associated with the subordinate CA certificate that issued the certificate is located.
    * 
    * @example
    * Hangzhou
@@ -101,15 +99,15 @@ export class ListRevokeCertificateResponseBodyCertificateList extends $dara.Mode
   md5?: string;
   /**
    * @remarks
-   * The name of the organization that is associated with the subordinate CA certificate that issued the certificate.
+   * The name of the organization associated with the subordinate CA certificate that issued the certificate.
    * 
    * @example
-   * 阿里云计算有限公司
+   * Alibaba Cloud Computing Co., Ltd
    */
   organization?: string;
   /**
    * @remarks
-   * The name of the department of the organization that is associated with the subordinate CA certificate that issued the certificate.
+   * The name of the department in the organization associated with the subordinate CA certificate that issued the certificate.
    * 
    * @example
    * Security
@@ -133,21 +131,16 @@ export class ListRevokeCertificateResponseBodyCertificateList extends $dara.Mode
   revokeDate?: string;
   /**
    * @remarks
-   * The Subject Alternative Name (SAN) extension of the certificate.
+   * The Subject Alternative Name (SAN) extension attribute of the certificate.
    * 
-   * This parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct contains the following parameters:
+   * This parameter is represented by a string converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension. Each SAN extension struct includes the following parameters:
    * 
-   * - **Type**: The type of the extension. This parameter is of the integer type. Valid values:
-   * 
-   *   - **1**: an email address.
-   * 
-   *   - **2**: a domain name.
-   * 
-   *   - **6**: a Uniform Resource Identifier (URI).
-   * 
-   *   - **7**: an IP address.
-   * 
-   * - **Value**: The content of the extension. This parameter is of the string type.
+   * - **Type**: The type of the extension. This parameter is of the Integer type. Valid values:
+   * 	- **1**: Email address.
+   * 	- **2**: Domain name.
+   * 	- **6**: Uniform Resource Identifier (URI).
+   * 	- **7**: IP address.
+   * - **Value**: The content of the extension. This parameter is of the String type.
    * 
    * @example
    * [ {"Type": 7, "Value": "192.0.XX.XX"}, {"Type": 2, "Value": "www.aliyundoc.com"}, ]
@@ -179,7 +172,8 @@ export class ListRevokeCertificateResponseBodyCertificateList extends $dara.Mode
   signAlgorithm?: string;
   /**
    * @remarks
-   * The name of the province or state of the organization that is associated with the subordinate CA certificate that issued the certificate.
+   * <props="china">The name of the province, municipality, or autonomous region where the organization associated with the subordinate CA certificate that issued the certificate is located.
+   * <props="intl">The name of the province or state where the organization associated with the subordinate CA certificate that issued the certificate is located.
    * 
    * @example
    * Zhejiang
@@ -187,7 +181,7 @@ export class ListRevokeCertificateResponseBodyCertificateList extends $dara.Mode
   state?: string;
   /**
    * @remarks
-   * The status of the certificate.
+   * The status.
    * 
    * @example
    * ISSUE
@@ -195,34 +189,18 @@ export class ListRevokeCertificateResponseBodyCertificateList extends $dara.Mode
   status?: string;
   /**
    * @remarks
-   * The Distinguished Name (DN) of the certificate. The DN indicates the user of the certificate and contains the following information:
+   * The Distinguished Name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:
    * 
-   * - **C**: The country.
-   * 
-   * - **O**: The organization.
-   * 
-   * - **OU**: The department.
-   * 
-   * - **CN**: The common name.
-   * 
-   * <props="china">
-   * 
-   * - **ST**: The province, municipality, or autonomous region.
-   * 
-   * 
-   * 
-   * 
-   * <props="intl">
-   * 
-   * - **ST**: The province or state.
-   * 
-   * 
-   * 
-   * 
-   * - **CN**: The common name.
+   * - **C**: Country.
+   * - **O**: Organization.
+   * - **OU**: Organizational unit.
+   * - **L**: Locality.
+   * <props="china">- **ST**: Province, municipality, or autonomous region.
+   * <props="intl">- **ST**: Province or state.
+   * - **CN**: Common name.
    * 
    * @example
-   * C=CN,O=阿里云计算有限公司,OU=Security,L=ZheJiang,ST=HangZhou,CN=aliyundoc.com
+   * C=CN,O=Alibaba Cloud Computing Co., Ltd.,OU=Security,L=ZheJiang,ST=HangZhou,CN=aliyundoc.com
    */
   subjectDN?: string;
   static names(): { [key: string]: string } {
@@ -291,7 +269,7 @@ export class ListRevokeCertificateResponseBodyCertificateList extends $dara.Mode
 export class ListRevokeCertificateResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The details of the revoked client or server-side certificates.
+   * The details of the revoked client certificates or server certificates.
    */
   certificateList?: ListRevokeCertificateResponseBodyCertificateList[];
   /**
@@ -304,7 +282,7 @@ export class ListRevokeCertificateResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The total number of pages returned.
+   * The total number of pages.
    * 
    * @example
    * 1
@@ -320,7 +298,7 @@ export class ListRevokeCertificateResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of revoked certificates on each page.
+   * The number of revoked certificates returned on each page.
    * 
    * @example
    * 20
@@ -328,7 +306,7 @@ export class ListRevokeCertificateResponseBody extends $dara.Model {
   showSize?: number;
   /**
    * @remarks
-   * The total number of revoked client and server-side certificates.
+   * The total number of revoked client certificates and server certificates.
    * 
    * @example
    * 1

@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCertRequest extends $dara.Model {
   /**
    * @remarks
-   * The host record bound to the certificate, in the YYYY-MM-DD format.
+   * The host record bound to the certificate (YYYY-MM-DD).
    * 
    * @example
    * 2024-05-13
@@ -13,7 +13,7 @@ export class ListCertRequest extends $dara.Model {
   afterDate?: string;
   /**
    * @remarks
-   * The modification time of the certificate, in the YYYY-MM-DD format.
+   * The modification time of the certificate (YYYY-MM-DD).
    * 
    * @example
    * 2025-09-04
@@ -37,7 +37,7 @@ export class ListCertRequest extends $dara.Model {
   instanceUuid?: string;
   /**
    * @remarks
-   * The maximum number of entries to return.
+   * The maximum number of entries to return in this request.
    * 
    * @example
    * 20
@@ -45,7 +45,7 @@ export class ListCertRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. If this parameter is empty, no more results exist.
+   * The token used to start the next query. If NextToken is empty, no more results are available.
    * 
    * @example
    * 1d2db86sca4384811e0b5e8707e68181f
@@ -53,7 +53,11 @@ export class ListCertRequest extends $dara.Model {
   nextToken?: string;
   /**
    * @remarks
-   * The identifier of the intermediate CA that issued the certificate. You can call [DescribeCACertificateList](https://help.aliyun.com/document_detail/465957.html) to query the unique identifier of a CA certificate.
+   * The identifier of the intermediate CA that issued the certificate. You can call [DescribeCACertificateList](https://help.aliyun.com/document_detail/465957.html) to query the unique identifier of the CA certificate.
+   * 
+   * This parameter is actually required. If it is not provided, the API returns MissingParameter.CaIdentifier (400), where CaIdentifier corresponds to ParentIdentifier.
+   * 
+   * You must first call DescribeCACertificateList to obtain the CA identifier and pass it as ParentIdentifier.
    * 
    * @example
    * 273ae6bb538d538c70c01f81jh2****
@@ -69,7 +73,7 @@ export class ListCertRequest extends $dara.Model {
   showSize?: number;
   /**
    * @remarks
-   * The certificate status. Valid values:
+   * The status of the certificate. Valid values:
    * 
    * - ISSUE: Normal.
    * - REVOKE: Revoked.
@@ -80,11 +84,11 @@ export class ListCertRequest extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The certificate type. Valid values:
+   * The type of the certificate. Valid values:
    * 
-   * - SERVER: server certificate.
-   * - CLIENT: client certificate.
-   * - END_ENTITY: end-entity certificate.
+   * - SERVER: Server certificate.
+   * - CLIENT: Client certificate.
+   * - END_ENTITY: End-entity certificate.
    * 
    * @example
    * CLIENT

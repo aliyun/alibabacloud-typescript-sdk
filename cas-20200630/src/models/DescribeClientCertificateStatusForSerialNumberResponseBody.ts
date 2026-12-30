@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClientCertificateStatusForSerialNumberResponseBodyCertificateStatus extends $dara.Model {
   /**
    * @remarks
-   * The date when the certificate was revoked. This value is a UNIX timestamp in milliseconds.
+   * The date when the certificate was revoked. The value is a timestamp in milliseconds.
    * 
-   * > This parameter is returned only when **Status** is **revoked** (indicating that the certificate has been revoked).
+   * > This parameter is returned only when **Status** is set to **revoked**, which indicates that the certificate is revoked.
    * 
    * @example
    * 1787539908871
@@ -25,8 +25,8 @@ export class DescribeClientCertificateStatusForSerialNumberResponseBodyCertifica
    * @remarks
    * The current status of the certificate. Valid values:
    * 
-   * - **good**: The certificate has not been revoked.
-   * - **revoked**: The certificate has been revoked.
+   * - **good**: The certificate is not revoked.
+   * - **revoked**: The certificate is revoked.
    * - **unknown**: The server cannot determine the status of the certificate.
    * 
    * @example
@@ -61,12 +61,12 @@ export class DescribeClientCertificateStatusForSerialNumberResponseBodyCertifica
 export class DescribeClientCertificateStatusForSerialNumberResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The certificate status details.
+   * The detailed information about the certificate status.
    */
   certificateStatus?: DescribeClientCertificateStatusForSerialNumberResponseBodyCertificateStatus[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 15C66C7B-671A-4297-9187-2C4477247A74

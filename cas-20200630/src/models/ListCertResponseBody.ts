@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListCertResponseBodyList extends $dara.Model {
   /**
    * @remarks
-   * The expiration time of the certificate in UTC/GMT.
+   * The expiration time of the certificate (UTC/GMT).
    * 
    * @example
    * Mon Nov 05 16:33:52 CST 2035
@@ -13,8 +13,8 @@ export class ListCertResponseBodyList extends $dara.Model {
   afterDate?: string;
   /**
    * @remarks
-   * The service expiration time of the client certificate, in timestamp format. Unit: milliseconds.
-   * >The **BeforeTime** and **AfterTime** parameters must both be empty or both be specified.
+   * The service expiration time of the client certificate. The value is a timestamp. Unit: milliseconds.
+   * >**BeforeTime** and **AfterTime** must be both empty or both specified.
    * 
    * @example
    * 1728921600000
@@ -30,7 +30,7 @@ export class ListCertResponseBodyList extends $dara.Model {
   algorithm?: string;
   /**
    * @remarks
-   * The name of the issued certificate.
+   * The name set for the issued certificate.
    * 
    * @example
    * test
@@ -38,7 +38,7 @@ export class ListCertResponseBodyList extends $dara.Model {
   aliasName?: string;
   /**
    * @remarks
-   * The issuance time of the certificate in UTC/GMT.
+   * The issuance time of the certificate (UTC/GMT).
    * 
    * @example
    * Wed Nov 05 16:33:52 CST 2025
@@ -46,9 +46,9 @@ export class ListCertResponseBodyList extends $dara.Model {
   beforeDate?: string;
   /**
    * @remarks
-   * The issuance time of the client certificate, in timestamp format. The default value is the time when you call this operation. Unit: milliseconds.
+   * The issuance time of the client certificate. The value is a timestamp. Default value: the time when you call this operation. Unit: milliseconds.
    * 
-   * >The **BeforeTime** and **AfterTime** parameters must both be empty or both be specified.
+   * >**BeforeTime** and **AfterTime** must be both empty or both specified.
    * 
    * @example
    * 1728921600000
@@ -56,11 +56,11 @@ export class ListCertResponseBodyList extends $dara.Model {
   beforeTime?: number;
   /**
    * @remarks
-   * The certificate type. Valid values:
+   * The type of the certificate. Valid values:
    * 
-   * - free: free certificate.
-   * - cas: China Security certificate.
-   * - upload: custom upload.
+   * - free: Free certificate.
+   * - cas: Cloud Shield certificate.
+   * - upload: Custom upload.
    * 
    * @example
    * Server
@@ -76,7 +76,7 @@ export class ListCertResponseBodyList extends $dara.Model {
   commonName?: string;
   /**
    * @remarks
-   * The user-defined identifier, which serves as a unique key.
+   * The custom identifier of the user, which is a unique key.
    * 
    * @example
    * ***b86sca4384811e0b5e8707e68***
@@ -92,7 +92,7 @@ export class ListCertResponseBodyList extends $dara.Model {
   extra?: string;
   /**
    * @remarks
-   * The data source ID of the certificate order.
+   * The ID of the data source to which the certificate order belongs.
    * 
    * @example
    * 1806958
@@ -108,7 +108,7 @@ export class ListCertResponseBodyList extends $dara.Model {
   identifier?: string;
   /**
    * @remarks
-   * Indicates whether the certificate can be used. Valid values:
+   * Specifies whether the certificate can be used. Valid values:
    * 
    * - true: The certificate can be used.
    * - false: The certificate cannot be used.
@@ -127,7 +127,7 @@ export class ListCertResponseBodyList extends $dara.Model {
   organization?: string;
   /**
    * @remarks
-   * The name of the company or organization to which the certificate purchaser belongs.
+   * The name of the company or organization to which the user who purchased the certificate belongs.
    * 
    * @example
    * IT
@@ -143,7 +143,7 @@ export class ListCertResponseBodyList extends $dara.Model {
   serialNumber?: string;
   /**
    * @remarks
-   * The certificate status. Valid values:
+   * The status of the certificate. Valid values:
    * 
    * - ISSUE: Normal.
    * - REVOKE: Revoked.
@@ -154,7 +154,7 @@ export class ListCertResponseBodyList extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The subscription relationship ID.
+   * The ID of the subscription relationship.
    * 
    * @example
    * SubjectDn
@@ -236,12 +236,12 @@ export class ListCertResponseBody extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The data source ID to which the certificates belong.
+   * The ID of the data source to which the certificate belongs.
    */
   list?: ListCertResponseBodyList[];
   /**
    * @remarks
-   * The maximum number of entries to return.
+   * The maximum number of entries to return in this request.
    * 
    * @example
    * 20
@@ -249,7 +249,7 @@ export class ListCertResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token for the next query. If this parameter is empty, no more results exist.
+   * The token used to start the next query. If NextToken is empty, no more results are available.
    * 
    * @example
    * 1d2db86sca4384811e0b5e8707e68181f

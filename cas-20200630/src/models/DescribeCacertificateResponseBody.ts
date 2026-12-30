@@ -13,7 +13,7 @@ export class DescribeCACertificateResponseBodyCertificateTags extends $dara.Mode
   tagKey?: string;
   /**
    * @remarks
-   * The tag value.
+   * The tag.
    * 
    * @example
    * BMS
@@ -57,7 +57,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
    * 
    * - **RSA**: RSA algorithm.
    * - **ECC**: ECC algorithm.
-   * - **SM2**: SM2 (Chinese national cryptographic) algorithm.
+   * - **SM2**: SM2 algorithm.
    * 
    * @example
    * RSA
@@ -88,7 +88,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   caCertChain?: string;
   /**
    * @remarks
-   * The number of certificates issued by the private CA instance.
+   * The number of certificates that have been issued by the private CA instance.
    * 
    * @example
    * 10
@@ -96,7 +96,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   certIssuedCount?: number;
   /**
    * @remarks
-   * The maximum validity period for certificates issued by the CA, specified by certMaxTime. Unit: days.
+   * The maximum validity period of an issued certificate, which is specified by the certMaxTime parameter of the CA. Unit: days.
    * 
    * @example
    * 30
@@ -104,7 +104,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   certMaxTime?: number;
   /**
    * @remarks
-   * The number of remaining certificate quotas available for allocation.
+   * The number of remaining certificate quotas that can be allocated.
    * 
    * @example
    * 30
@@ -123,7 +123,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
    * The type of the CA certificate. Valid values:
    * 
    * - **ROOT**: root CA certificate.
-   * - **SUB_ROOT**: sub-CA certificate.
+   * - **SUB_ROOT**: subordinate CA certificate.
    * 
    * @example
    * SUB_ROOT
@@ -131,7 +131,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   certificateType?: string;
   /**
    * @remarks
-   * The identifier of the hardware security module (HSM) cluster. (The CA is enabled by using an HSM.)
+   * The identifier of the hardware security module (HSM) cluster. This parameter is returned when the CA is enabled by using an HSM.
    * 
    * @example
    * XXX-id
@@ -149,7 +149,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
    * @remarks
    * The country code of the organization associated with the CA certificate.
    * 
-   * For more information about country codes, see the **International codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+   * For more information about country codes, see the **Country codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
    * 
    * @example
    * CN
@@ -157,7 +157,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   countryCode?: string;
   /**
    * @remarks
-   * The CRL validity period, ranging from 1 to 365 days.
+   * The validity period of the CRL. Valid values: 1 to 365. Unit: days.
    * 
    * @example
    * 90
@@ -165,7 +165,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   crlDay?: number;
   /**
    * @remarks
-   * The certificate revocation list (CRL) status (enabling status).
+   * The status of the certificate revocation list (CRL).
    * 
    * @example
    * ACTIVE
@@ -173,7 +173,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   crlStatus?: string;
   /**
    * @remarks
-   * The CRL URL.
+   * The URL of the CRL.
    * 
    * @example
    * https://crl-cn-publish.oss-cn-hangzhou.aliyuncs.com/pca/crl/1925647866611395/1ed40789-483f-6023-b6b8-29ddd3bb0a9a.crl
@@ -181,7 +181,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   crlUrl?: string;
   /**
    * @remarks
-   * The algorithm with key length.
+   * The algorithm that includes the key length.
    * 
    * @example
    * RSA_2048
@@ -197,7 +197,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   identifier?: string;
   /**
    * @remarks
-   * The issuing CA authority. Valid values:
+   * The authority that issued the CA. Valid values:
    * 
    * - local: private certificate.
    * - iTrusChina: compliant CA.
@@ -209,7 +209,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   issuerType?: string;
   /**
    * @remarks
-   * The key index position in the HSM. (The CA is enabled by using an HSM.)
+   * The index of the HSM key. This parameter is returned when the CA is enabled by using an HSM.
    * 
    * @example
    * 8
@@ -225,7 +225,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   keySize?: number;
   /**
    * @remarks
-   * The city where the organization associated with the CA certificate is located.
+   * The name of the city where the organization associated with the CA certificate is located.
    * 
    * @example
    * Hangzhou
@@ -257,9 +257,17 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   organizationUnit?: string;
   /**
    * @remarks
-   * The unique identifier of the root CA certificate that issued this CA certificate.
+   * The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
    * 
-   * > This parameter is returned only when **CertificateType** is **SUB_ROOT** (sub-CA certificate).
+   * @example
+   * 1234567890123456
+   */
+  ownerUserId?: number;
+  /**
+   * @remarks
+   * The unique identifier of the root CA certificate that issued the CA certificate.
+   * 
+   * > This parameter is returned only when **CertificateType** is set to **SUB_ROOT**, which indicates a subordinate CA certificate.
    * 
    * @example
    * 1a83bcbb89e562885e40aa0108f5****
@@ -275,10 +283,10 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * **[Deprecated]** This parameter is deprecated.
+   * The subject alternative names (SANs) of the certificate.
    * 
    * @example
-   * 1
+   * test.com
    */
   sans?: string;
   /**
@@ -307,8 +315,8 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   signAlgorithm?: string;
   /**
    * @remarks
-   * <props="china">The province, municipality, or autonomous region where the organization associated with the CA certificate is located.
-   * <props="intl">The province or state where the organization associated with the CA certificate is located.
+   * <props="china">The name of the province, municipality, or autonomous region where the organization associated with the CA certificate is located.
+   * <props="intl">The name of the province or state where the organization associated with the CA certificate is located.
    * 
    * @example
    * Zhejiang
@@ -318,8 +326,8 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
    * @remarks
    * The status of the CA certificate. Valid values:
    * 
-   * - **ISSUE**: issued.
-   * - **REVOKE**: revoked.
+   * - **ISSUE**: The certificate is issued.
+   * - **REVOKE**: The certificate is revoked.
    * 
    * @example
    * ISSUE
@@ -327,15 +335,15 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The subject attributes of the CA certificate, which include the following information:
+   * The subject attributes of the CA certificate. The attributes include the following information:
    * 
-   * - **C**: The country code of the organization.
-   * - **O**: The name of the organization.
-   * - **OU**: The department of the organization.
-   * - **L**: The city where the organization is located.
-   * <props="china">- **ST**: The province, municipality, or autonomous region where the organization is located.
-   * <props="intl">- **ST**: The province or state where the organization is located.
-   * - **CN**: The common name or abbreviation of the organization.
+   * - **C**: the country code of the organization.
+   * - **O**: the name of the organization.
+   * - **OU**: the department in the organization.
+   * - **L**: the city where the organization is located.
+   * <props="china">- **ST**: the province, municipality, or autonomous region where the organization is located.
+   * <props="intl">- **ST**: the province or state where the organization is located.
+   * - **CN**: the common name or abbreviation of the organization.
    * 
    * @example
    * C=CN,O=aliyun,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
@@ -388,6 +396,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
       md5: 'Md5',
       organization: 'Organization',
       organizationUnit: 'OrganizationUnit',
+      ownerUserId: 'OwnerUserId',
       parentIdentifier: 'ParentIdentifier',
       resourceGroupId: 'ResourceGroupId',
       sans: 'Sans',
@@ -429,6 +438,7 @@ export class DescribeCACertificateResponseBodyCertificate extends $dara.Model {
       md5: 'string',
       organization: 'string',
       organizationUnit: 'string',
+      ownerUserId: 'number',
       parentIdentifier: 'string',
       resourceGroupId: 'string',
       sans: 'string',
@@ -464,7 +474,7 @@ export class DescribeCACertificateResponseBody extends $dara.Model {
   certificate?: DescribeCACertificateResponseBodyCertificate;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 15C66C7B-671A-4297-9187-2C4477247A74

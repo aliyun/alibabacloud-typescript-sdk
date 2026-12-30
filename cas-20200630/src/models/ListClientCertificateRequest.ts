@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListClientCertificateRequest extends $dara.Model {
   /**
    * @remarks
-   * The page number. Default value: 1.
+   * The page number of the current page. Default value: **1**.
    * 
    * @example
    * 1
@@ -13,9 +13,9 @@ export class ListClientCertificateRequest extends $dara.Model {
   currentPage?: number;
   /**
    * @remarks
-   * The unique identifier of the client or server-side certificate that you want to query.
+   * The unique identifier of the client certificate or server certificate that you want to query.
    * 
-   * > You can call [ListClientCertificate](https://help.aliyun.com/document_detail/330884.html) to query the unique identifiers of all client and server-side certificates.
+   * > You can call the [ListClientCertificate](https://help.aliyun.com/document_detail/330884.html) operation to query the unique identifiers of all client certificates and server certificates.
    * 
    * @example
    * 160ae6bb538d538c70c01f81dcf2****
@@ -23,7 +23,7 @@ export class ListClientCertificateRequest extends $dara.Model {
   identifier?: string;
   /**
    * @remarks
-   * The ID of the resource group. Call the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation to obtain this ID.
+   * The ID of the resource group. You can call the [ListResources](https://help.aliyun.com/document_detail/2716559.html) operation to obtain the ID.
    * 
    * @example
    * rg-ae******4wia
@@ -31,7 +31,7 @@ export class ListClientCertificateRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * The number of entries to return on each page. Default value: 20.
+   * The number of certificates to display on each page. Default value: **20**.
    * 
    * @example
    * 20

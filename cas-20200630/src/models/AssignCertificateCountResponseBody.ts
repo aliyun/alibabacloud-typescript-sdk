@@ -13,7 +13,7 @@ export class AssignCertificateCountResponseBody extends $dara.Model {
   certCount?: number;
   /**
    * @remarks
-   * The number of free certificates in the current year.
+   * The number of free certificates for the current year. **[Deprecated]**
    * 
    * @example
    * 0

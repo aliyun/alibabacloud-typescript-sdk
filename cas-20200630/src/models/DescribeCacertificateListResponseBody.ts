@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeCACertificateListResponseBodyCertificateList extends $dara.Model {
   /**
    * @remarks
-   * The expiration date of the CA certificate. The value is a UNIX timestamp. Unit: milliseconds.
+   * The expiration date of the CA certificate. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1665819958000
@@ -15,9 +15,9 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
    * @remarks
    * The encryption algorithm type of the CA certificate. Valid values:
    * 
-   * - **RSA**: RSA algorithm.
-   * - **ECC**: ECC algorithm.
-   * - **SM2**: SM2 (Chinese national cryptographic) algorithm.
+   * - **RSA**: RSA algorithm
+   * - **ECC**: ECC algorithm
+   * - **SM2**: SM2 algorithm
    * 
    * @example
    * RSA
@@ -25,7 +25,7 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
   algorithm?: string;
   /**
    * @remarks
-   * The instance alias.
+   * The alias of the instance.
    * 
    * @example
    * Aliyun_CA
@@ -33,7 +33,7 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
   alias?: string;
   /**
    * @remarks
-   * The issuance date of the CA certificate. The value is a UNIX timestamp. Unit: milliseconds.
+   * The issuance date of the CA certificate. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1634283958000
@@ -43,8 +43,8 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
    * @remarks
    * The type of the CA certificate. Valid values:
    * 
-   * - **ROOT**: root CA certificate.
-   * - **SUB_ROOT**: subordinate CA certificate.
+   * - **ROOT**: root CA certificate
+   * - **SUB_ROOT**: subordinate CA certificate
    * 
    * @example
    * SUB_ROOT
@@ -62,7 +62,7 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
    * @remarks
    * The country code of the organization associated with the CA certificate.
    * 
-   * For more information about country codes, see the **International codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+   * For more information about country codes, see the **Country codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
    * 
    * @example
    * CN
@@ -70,10 +70,10 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
   countryCode?: string;
   /**
    * @remarks
-   * Indicates whether the instance is a complimentary instance. Valid values:
+   * Specifies whether the instance is a free instance. Valid values:
    * 
-   * - 0: No.
-   * - 1: Yes.
+   * - 0: no
+   * - 1: yes
    * 
    * @example
    * 1
@@ -116,12 +116,12 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
    * The name of the organization associated with the CA certificate.
    * 
    * @example
-   * 阿里云计算有限公司
+   * Alibaba Cloud Computing Ltd
    */
   organization?: string;
   /**
    * @remarks
-   * The name of the department within the organization associated with the CA certificate.
+   * The name of the department under the organization associated with the CA certificate.
    * 
    * @example
    * Security
@@ -129,9 +129,17 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
   organizationUnit?: string;
   /**
    * @remarks
-   * The unique identifier of the root CA certificate that issued this CA certificate.
+   * The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
    * 
-   * > This parameter is returned only when **CertificateType** is **SUB_ROOT** (subordinate CA certificate).
+   * @example
+   * 1234567890123456
+   */
+  ownerUserId?: number;
+  /**
+   * @remarks
+   * The unique identifier of the root CA certificate that issued the CA certificate.
+   * 
+   * > This parameter is returned only when **CertificateType** is set to **SUB_ROOT**, which indicates a subordinate CA certificate.
    * 
    * @example
    * 1a83bcbb89e562885e40aa0108f5****
@@ -147,7 +155,7 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
   resourceGroupId?: string;
   /**
    * @remarks
-   * The Subject Alternative Names (SANs) of the certificate.
+   * The subject alternative names (SANs) of the certificate.
    * 
    * @example
    * 1
@@ -190,8 +198,8 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
    * @remarks
    * The status of the CA certificate. Valid values:
    * 
-   * - **ISSUE**: The certificate is issued normally.
-   * - **REVOKE**: The certificate has been revoked.
+   * - **ISSUE**: The certificate is normally issued.
+   * - **REVOKE**: The certificate is revoked.
    * 
    * @example
    * ISSUE
@@ -199,24 +207,24 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
   status?: string;
   /**
    * @remarks
-   * The Distinguished Name (DN) attribute of the CA certificate, which represents the subject of the certificate. It contains the following information:
+   * The distinguished name (DN) attribute of the CA certificate, which indicates the subject of the certificate. The attribute includes the following information:
    * 
-   * - **C**: The country code of the organization.
-   * - **O**: The name of the organization.
-   * - **OU**: The department within the organization.
-   * - **L**: The city where the organization is located.
-   * - **CN**: The common name or abbreviation of the organization.
+   * - **C**: the country code of the organization.
+   * - **O**: the name of the organization.
+   * - **OU**: the department under the organization.
+   * - **L**: the city where the organization is located.
+   * - **CN**: the common name or abbreviation of the organization.
    * 
    * @example
-   * C=CN,O=阿里云计算有限公司,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
+   * C=CN,O=Alibaba Cloud Computing Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
    */
   subjectDN?: string;
   /**
    * @remarks
-   * Indicates whether the instance is a trial instance. Valid values:
+   * Specifies whether the instance is a trial instance. Valid values:
    * 
-   * - 0: No.
-   * - 1: Yes.
+   * - 0: no
+   * - 1: yes
    * 
    * @example
    * 0
@@ -254,6 +262,7 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
       md5: 'Md5',
       organization: 'Organization',
       organizationUnit: 'OrganizationUnit',
+      ownerUserId: 'OwnerUserId',
       parentIdentifier: 'ParentIdentifier',
       resourceGroupId: 'ResourceGroupId',
       sans: 'Sans',
@@ -285,6 +294,7 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
       md5: 'string',
       organization: 'string',
       organizationUnit: 'string',
+      ownerUserId: 'number',
       parentIdentifier: 'string',
       resourceGroupId: 'string',
       sans: 'string',
@@ -312,12 +322,12 @@ export class DescribeCACertificateListResponseBodyCertificateList extends $dara.
 export class DescribeCACertificateListResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The list of CA certificate details.
+   * The details of the CA certificates.
    */
   certificateList?: DescribeCACertificateListResponseBodyCertificateList[];
   /**
    * @remarks
-   * The page number of the current page.
+   * The page number of the returned page.
    * 
    * @example
    * 1
@@ -341,7 +351,7 @@ export class DescribeCACertificateListResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The number of CA certificates per page.
+   * The number of CA certificates returned per page.
    * 
    * @example
    * 20
@@ -349,7 +359,7 @@ export class DescribeCACertificateListResponseBody extends $dara.Model {
   showSize?: number;
   /**
    * @remarks
-   * The total number of root CA certificates and subordinate CA certificates.
+   * The total number of root and subordinate CA certificates returned.
    * 
    * @example
    * 2

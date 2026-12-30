@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class GetCaInstanceCrlAddressRequest extends $dara.Model {
   /**
    * @remarks
-   * The CA certificate identifier.
+   * The identifier of the CA certificate.
    * 
    * @example
    * 1f0167b4-ee84-XXX-49bc4d39fa68
@@ -13,7 +13,7 @@ export class GetCaInstanceCrlAddressRequest extends $dara.Model {
   caIdentifier?: string;
   /**
    * @remarks
-   * The zone ID of the China Application Security (CAS) instance.
+   * The ID of the zone where the CAS instance resides.
    * 
    * @example
    * 1f047318-0815-XXX-f7ceb76b5c0a

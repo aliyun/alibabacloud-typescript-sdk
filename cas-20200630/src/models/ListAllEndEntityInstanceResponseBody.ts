@@ -18,7 +18,7 @@ export class ListAllEndEntityInstanceResponseBody extends $dara.Model {
   list?: { [key: string]: any }[];
   /**
    * @remarks
-   * The maximum number of entries returned in this call.
+   * The maximum number of entries to return in this request.
    * 
    * @example
    * 20
@@ -26,7 +26,7 @@ export class ListAllEndEntityInstanceResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that you can use to retrieve the next page of results. If this parameter is empty, all results have been returned.
+   * The token used to start the next query. If NextToken is empty, no more results are available.
    * 
    * @example
    * 1d2db86sca4384811e0b5e8707e68181f
@@ -42,7 +42,7 @@ export class ListAllEndEntityInstanceResponseBody extends $dara.Model {
   pageCount?: number;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 443C05A8-6C16-52B5-BB97-5D8798F7A49A
@@ -50,7 +50,7 @@ export class ListAllEndEntityInstanceResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The maximum number of entries displayed on each page of a paged query.
+   * The maximum number of entries to return on each page during a paged query.
    * 
    * @example
    * 10

@@ -28,7 +28,7 @@ export class CreateClientCertificateWithCsrResponseBody extends $dara.Model {
    * The CA certificate chain.
    * 
    * @example
-   * -----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n-----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----\\n
+   * -----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n-----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----\n
    */
   certificateChain?: string;
   /**
@@ -60,7 +60,7 @@ export class CreateClientCertificateWithCsrResponseBody extends $dara.Model {
    * The content of the client certificate.
    * 
    * @example
-   * -----BEGIN CERTIFICATE-----\\n......\\n-----END CERTIFICATE-----
+   * -----BEGIN CERTIFICATE-----\n......\n-----END CERTIFICATE-----
    */
   x509Certificate?: string;
   static names(): { [key: string]: string } {

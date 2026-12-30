@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class ListTagResourcesRequestTag extends $dara.Model {
   /**
    * @remarks
-   * The key of the tag to query. You can specify multiple tag keys. n is a positive integer.
+   * The key of the tag to query. You can specify multiple tag keys. N is a positive integer.
    * 
    * @example
    * testKey1
@@ -13,7 +13,7 @@ export class ListTagResourcesRequestTag extends $dara.Model {
   key?: string;
   /**
    * @remarks
-   * The tag value. The value of n can be from 1 to 20.
+   * The tag value. Valid values of N: 1 to 20.
    * 
    * @example
    * testValue1
@@ -45,7 +45,7 @@ export class ListTagResourcesRequestTag extends $dara.Model {
 export class ListTagResourcesRequest extends $dara.Model {
   /**
    * @remarks
-   * The maximum number of entries to return for this call.
+   * The maximum number of entries to return for the current request.
    * 
    * @example
    * 1000
@@ -53,7 +53,7 @@ export class ListTagResourcesRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The token that is used to start the next query. If this parameter is empty, no more results exist.
+   * The token for the next query. An empty value indicates that no more results are available.
    * 
    * @example
    * 1d2db86sca4384811e0b5e8707e68181f
@@ -76,7 +76,7 @@ export class ListTagResourcesRequest extends $dara.Model {
   resourceId?: string[];
   /**
    * @remarks
-   * The resource type. Set the value to **instance**.
+   * The resource type. Default value: **instance**.
    * 
    * This parameter is required.
    * 
@@ -86,7 +86,7 @@ export class ListTagResourcesRequest extends $dara.Model {
   resourceType?: string;
   /**
    * @remarks
-   * The information about the instances and tags that are queried.
+   * The information about the queried instances and tags.
    */
   tag?: ListTagResourcesRequestTag[];
   static names(): { [key: string]: string } {

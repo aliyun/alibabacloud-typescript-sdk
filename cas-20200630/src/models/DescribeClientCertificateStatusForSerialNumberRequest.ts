@@ -5,10 +5,10 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClientCertificateStatusForSerialNumberRequest extends $dara.Model {
   /**
    * @remarks
-   * Certificate serial number of the client certificate or server certificate to query. Separate multiple serial numbers with commas (,).
+   * The serial numbers of the client certificates or server certificates to query. Separate multiple certificate serial numbers with commas (,).
    * 
    * 
-   * > You can call [ListClientCertificate](https://help.aliyun.com/document_detail/330884.html) to query certificate serial numbers of all client certificates and server certificates.
+   * > You can call [ListClientCertificate](https://help.aliyun.com/document_detail/330884.html) to query the serial numbers of all client and server certificates.
    * 
    * This parameter is required.
    * 

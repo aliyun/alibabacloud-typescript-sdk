@@ -13,7 +13,7 @@ export class DescribeCACertificateCountResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * The total number of your CA certificates, including root and subordinate CA certificates.
+   * The number of CA certificates that have been created, including root CA certificates and subordinate CA certificates.
    * 
    * @example
    * 2

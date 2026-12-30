@@ -13,7 +13,7 @@ export class ListCACertificateLogResponseBodyLogList extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The time of the operation. This is a UNIX timestamp. Unit: milliseconds.
+   * The time when the operation was performed. The value is a timestamp in milliseconds.
    * 
    * @example
    * 1634539509000
@@ -29,11 +29,10 @@ export class ListCACertificateLogResponseBodyLogList extends $dara.Model {
   identifier?: string;
   /**
    * @remarks
-   * The type of the operation. Valid values:
+   * The operation type. Valid values:
    * 
-   * - **ADD**: A CA certificate is created.
-   * 
-   * - **UPDATE**: The status of the CA certificate is updated.
+   * - **ADD**: Creates a CA certificate.
+   * - **UPDATE**: Modifies the status of a CA certificate.
    * 
    * @example
    * ADD
@@ -69,7 +68,7 @@ export class ListCACertificateLogResponseBodyLogList extends $dara.Model {
 export class ListCACertificateLogResponseBody extends $dara.Model {
   /**
    * @remarks
-   * A list of operation logs for the CA certificate.
+   * The operation logs of the CA certificate.
    */
   logList?: ListCACertificateLogResponseBodyLogList[];
   /**

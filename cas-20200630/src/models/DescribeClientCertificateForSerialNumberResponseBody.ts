@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class DescribeClientCertificateForSerialNumberResponseBodyCertificateList extends $dara.Model {
   /**
    * @remarks
-   * The expiration date of the certificate. The format is YYYY-MM-DD.
+   * The time when the certificate expires. Format: YYYY-MM-DD.
    * 
    * @example
    * 2022-08-23T16:15Z
@@ -13,7 +13,7 @@ export class DescribeClientCertificateForSerialNumberResponseBodyCertificateList
   afterDate?: string;
   /**
    * @remarks
-   * The encryption algorithm type of the certificate. Valid values:
+   * The type of the encryption algorithm used for the certificate. Valid values:
    * 
    * - **RSA**: RSA algorithm.
    * - **ECC**: ECC algorithm.
@@ -25,7 +25,7 @@ export class DescribeClientCertificateForSerialNumberResponseBodyCertificateList
   algorithm?: string;
   /**
    * @remarks
-   * The issuance date of the certificate. The format is YYYY-MM-DD.
+   * The time when the certificate was issued. Format: YYYY-MM-DD.
    * 
    * @example
    * 2021-10-28T16:15Z
@@ -49,9 +49,9 @@ export class DescribeClientCertificateForSerialNumberResponseBodyCertificateList
   commonName?: string;
   /**
    * @remarks
-   * The code of the country where the organization associated with the subordinate CA certificate that issued this certificate is located.
+   * The code of the country where the organization that is associated with the subordinate CA certificate that issued the certificate is located.
    * 
-   * For more information about country codes, see the **International codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
+   * For more information about country codes, see the **Country codes** section in [Manage company information](https://help.aliyun.com/document_detail/198289.html).
    * 
    * @example
    * CN
@@ -75,7 +75,7 @@ export class DescribeClientCertificateForSerialNumberResponseBodyCertificateList
   keySize?: number;
   /**
    * @remarks
-   * The name of the city where the organization associated with the subordinate CA certificate that issued this certificate is located.
+   * The name of the city where the organization that is associated with the subordinate CA certificate that issued the certificate is located.
    * 
    * @example
    * Hangzhou
@@ -91,15 +91,15 @@ export class DescribeClientCertificateForSerialNumberResponseBodyCertificateList
   md5?: string;
   /**
    * @remarks
-   * The name of the organization associated with the subordinate CA certificate that issued this certificate.
+   * The name of the organization that is associated with the subordinate CA certificate that issued the certificate.
    * 
    * @example
-   * Alibaba Cloud Computing Co., Ltd
+   * Alibaba Cloud Computing Ltd
    */
   organization?: string;
   /**
    * @remarks
-   * The name of the department in the organization associated with the subordinate CA certificate that issued this certificate.
+   * The name of the department under the organization that is associated with the subordinate CA certificate that issued the certificate.
    * 
    * @example
    * Security
@@ -107,7 +107,7 @@ export class DescribeClientCertificateForSerialNumberResponseBodyCertificateList
   organizationUnit?: string;
   /**
    * @remarks
-   * If this parameter is not empty, the client certificate is issued by Alibaba Cloud.
+   * If this parameter is not empty, it indicates that the client certificate is issued by Alibaba Cloud.
    * 
    * @example
    * 1a83bcbb89e562885e40aa0108f5****
@@ -115,16 +115,17 @@ export class DescribeClientCertificateForSerialNumberResponseBodyCertificateList
   parentIdentifier?: string;
   /**
    * @remarks
-   * The Subject Alternative Name (SAN) extension of the certificate, which indicates other domain names or IP addresses associated with the certificate.
+   * The Subject Alternative Name (SAN) extension attribute of the certificate, which indicates other domain names and IP addresses that are associated with the certificate.
    * 
-   * This parameter is represented as a string converted from a JSON array. Each element in the JSON array is a structure that corresponds to a SAN extension. Each SAN extension structure contains the following parameters:
+   * The value of this parameter is a string that is converted from a JSON array. Each element in the JSON array is a struct that corresponds to a SAN extension.
+   * Each SAN extension struct includes the following parameters:
    * 
-   * - **Type**: An Integer value that indicates the type of the extension. Valid values:
-   * 	- **1**: an email address.
-   * 	- **2**: a domain name.
-   * 	- **6**: a Uniform Resource Identifier (URI).
-   * 	- **7**: an IP address.
-   * - **Value**: A String value that indicates the content of the extension.
+   * - **Type**: the type of the extension. This parameter is of the INTEGER type. Valid values:
+   * 	- **1**: email address.
+   * 	- **2**: domain name.
+   * 	- **6**: Uniform Resource Identifier (URI).
+   * 	- **7**: IP address.
+   * - **Value**: the content of the extension. This parameter is of the STRING type.
    * 
    * @example
    * [ {"Type": 7, "Value": "192.0.XX.XX"}, {"Type": 2, "Value": "www.aliyundoc.com"}, ]
@@ -156,8 +157,8 @@ export class DescribeClientCertificateForSerialNumberResponseBodyCertificateList
   signAlgorithm?: string;
   /**
    * @remarks
-   * <props="china">The name of the province, municipality, or autonomous region where the organization associated with the subordinate CA certificate that issued this certificate is located.
-   * <props="intl">The name of the province or state where the organization associated with the subordinate CA certificate that issued this certificate is located.
+   * <props="china">The name of the province, municipality, or autonomous region where the organization that is associated with the subordinate CA certificate that issued the certificate is located.
+   * <props="intl">The name of the province or state where the organization that is associated with the subordinate CA certificate that issued the certificate is located.
    * 
    * @example
    * Zhejiang
@@ -167,8 +168,8 @@ export class DescribeClientCertificateForSerialNumberResponseBodyCertificateList
    * @remarks
    * The status of the certificate. Valid values:
    * 
-   * - **ISSUE**: issued.
-   * - **REVOKE**: revoked.
+   * - **ISSUE**: The certificate is issued.
+   * - **REVOKE**: The certificate is revoked.
    * 
    * @example
    * ISSUE
@@ -176,18 +177,18 @@ export class DescribeClientCertificateForSerialNumberResponseBodyCertificateList
   status?: string;
   /**
    * @remarks
-   * The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The DN contains the following information:
+   * The distinguished name (DN) attribute of the certificate, which indicates the subject of the certificate. The attribute includes the following information:
    * 
-   * - **C**: The country.
-   * - **O**: The organization.
-   * - **OU**: The department.
-   * - **L**: The city.
-   * <props="china">- **ST**: The province, municipality, or autonomous region.
-   * <props="intl">- **ST**: The province or state.
-   * - **CN**: The common name.
+   * - **C**: the country.
+   * - **O**: the organization.
+   * - **OU**: the organizational unit.
+   * - **L**: the locality.
+   * <props="china">- **ST**: the province, municipality, or autonomous region.
+   * <props="intl">- **ST**: the province or state.
+   * - **CN**: the common name.
    * 
    * @example
-   * C=CN,O=Alibaba Cloud Computing Co., Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
+   * C=CN,O=Alibaba Cloud Computing Ltd.,OU=Security,L=Hangzhou,ST=Zhejiang,CN=Aliyun
    */
   subjectDN?: string;
   /**
@@ -277,7 +278,7 @@ export class DescribeClientCertificateForSerialNumberResponseBody extends $dara.
   certificateList?: DescribeClientCertificateForSerialNumberResponseBodyCertificateList[];
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 15C66C7B-671A-4297-9187-2C4477247A74

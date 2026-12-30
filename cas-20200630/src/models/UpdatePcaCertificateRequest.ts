@@ -45,7 +45,7 @@ export class UpdatePcaCertificateRequestTags extends $dara.Model {
 export class UpdatePcaCertificateRequest extends $dara.Model {
   /**
    * @remarks
-   * The alias of the certificate.
+   * The name of the issued certificate.
    * 
    * @example
    * cert-name
@@ -53,17 +53,17 @@ export class UpdatePcaCertificateRequest extends $dara.Model {
   aliasName?: string;
   /**
    * @remarks
-   * A client token used to ensure the idempotence of the request. The client generates this value to make sure that it is unique among different requests. The token can be a maximum of 64 ASCII characters and cannot contain non-ASCII characters.
+   * Ensures the idempotence of the request. The client generates the value of this parameter. The value must be unique across different requests and can be up to 64 ASCII characters in length. The value cannot contain non-ASCII characters.
    * 
    * @example
-   * XXX
+   * update-pca-cert-20261110-4c7e1b9d
    */
   clientToken?: string;
   /**
    * @remarks
-   * The unique identifier of the CA certificate.
+   * The unique identifier of the CA certificate to be queried.
    * 
-   * > Call [DescribeCACertificateList](https://help.aliyun.com/document_detail/328095.html) to query the unique identifiers of all CA certificates.
+   * > You can call [DescribeCACertificateList](https://help.aliyun.com/document_detail/328095.html) to query the unique identifiers of all CA certificates.
    * 
    * @example
    * 160ae6bb538d538c70c01f81dcf2****
@@ -79,7 +79,7 @@ export class UpdatePcaCertificateRequest extends $dara.Model {
   resourceGroupId?: string;
   /**
    * @remarks
-   * A list of tags.
+   * The list of tags.
    */
   tags?: UpdatePcaCertificateRequestTags[];
   static names(): { [key: string]: string } {

@@ -5,9 +5,9 @@ import * as $dara from '@darabonba/typescript';
 export class GetCAInstanceStatusResponseBodyInstanceStatusList extends $dara.Model {
   /**
    * @remarks
-   * The expiration date of the private CA certificate. This value is a UNIX timestamp. Unit: milliseconds.
+   * The expiration date of the private CA certificate. The value is a UNIX timestamp in milliseconds.
    * 
-   * > This parameter is returned only if **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
+   * > This parameter is returned only when the **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
    * 
    * @example
    * 1792944000000
@@ -15,9 +15,9 @@ export class GetCAInstanceStatusResponseBodyInstanceStatusList extends $dara.Mod
   afterTime?: number;
   /**
    * @remarks
-   * The issuance date of the private CA certificate. This value is a UNIX timestamp. Unit: milliseconds.
+   * The issuance date of the private CA certificate. The value is a UNIX timestamp in milliseconds.
    * 
-   * > This parameter is returned only if **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
+   * > This parameter is returned only when the **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
    * 
    * @example
    * 1635177600000
@@ -25,7 +25,7 @@ export class GetCAInstanceStatusResponseBodyInstanceStatusList extends $dara.Mod
   beforeTime?: number;
   /**
    * @remarks
-   * The number of certificates that the private CA instance has issued.
+   * The number of certificates that have been issued by the private CA instance.
    * 
    * @example
    * 1
@@ -33,9 +33,10 @@ export class GetCAInstanceStatusResponseBodyInstanceStatusList extends $dara.Mod
   certIssuedCount?: number;
   /**
    * @remarks
-   * The number of certificates that the private CA instance can issue.
+   * The total number of certificates that the private CA instance can issue.
    * 
-   * If the private CA is a root CA (**Type** is **ROOT**), this parameter indicates the number of intermediate CA certificates that can be issued. If the private CA is an intermediate CA (**Type** is **SUB_ROOT**), this parameter indicates the total number of client certificates and server-side certificates that can be issued.
+   * For a private root CA instance whose **Type** is **ROOT**, this parameter indicates the number of subordinate CA certificates that can be issued.
+   * For a private subordinate CA instance whose **Type** is **SUB_ROOT**, this parameter indicates the total number of client certificates and server certificates that can be issued.
    * 
    * @example
    * 10
@@ -45,7 +46,7 @@ export class GetCAInstanceStatusResponseBodyInstanceStatusList extends $dara.Mod
    * @remarks
    * The unique identifier of the private CA certificate.
    * 
-   * > This parameter is returned only if **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
+   * > This parameter is returned only when the **Status** is **USED** (the private CA instance is enabled) or **REVOKE** (the private CA instance is revoked).
    * 
    * @example
    * a7bb2dd212a2112128cd5cc9b753****
@@ -61,15 +62,20 @@ export class GetCAInstanceStatusResponseBodyInstanceStatusList extends $dara.Mod
   instanceId?: string;
   /**
    * @remarks
+   * The Alibaba Cloud account ID of the CA owner. This parameter is returned only when the CA is shared by another account to the current account.
+   * 
+   * @example
+   * 1234567890123456
+   */
+  ownerUserId?: number;
+  /**
+   * @remarks
    * The status of the private CA instance. Valid values:
    * 
-   * - **BUY**: The instance is purchased but not enabled.
-   * 
-   * - **USED**: The instance is enabled.
-   * 
-   * - **REFUND**: A refund has been issued for the instance.
-   * 
-   * - **REVOKE**: The instance is revoked.
+   * - **BUY**: Purchased but not enabled.
+   * - **USED**: Enabled.
+   * - **REFUND**: Refunded.
+   * - **REVOKE**: Revoked.
    * 
    * @example
    * USED
@@ -80,8 +86,7 @@ export class GetCAInstanceStatusResponseBodyInstanceStatusList extends $dara.Mod
    * The type of the private CA instance. Valid values:
    * 
    * - **ROOT**: Root CA instance.
-   * 
-   * - **SUB_ROOT**: Intermediate CA instance.
+   * - **SUB_ROOT**: Subordinate CA instance.
    * 
    * @example
    * ROOT
@@ -89,9 +94,9 @@ export class GetCAInstanceStatusResponseBodyInstanceStatusList extends $dara.Mod
   type?: string;
   /**
    * @remarks
-   * The expiration date of the private CA instance. This value is a UNIX timestamp. Unit: milliseconds.
+   * The expiration date of the private CA instance. The value is a UNIX timestamp in milliseconds.
    * 
-   * > This parameter corresponds to the subscription duration that you selected for the Private Certificate Authority (PCA) service when you purchased the instance.
+   * > This parameter corresponds to the subscription duration that you selected when you purchased the private CA instance, which is the validity period of the Private Certificate Authority.
    * 
    * @example
    * 1637251200000
@@ -105,6 +110,7 @@ export class GetCAInstanceStatusResponseBodyInstanceStatusList extends $dara.Mod
       certTotalCount: 'CertTotalCount',
       identifier: 'Identifier',
       instanceId: 'InstanceId',
+      ownerUserId: 'OwnerUserId',
       status: 'Status',
       type: 'Type',
       useExpireTime: 'UseExpireTime',
@@ -119,6 +125,7 @@ export class GetCAInstanceStatusResponseBodyInstanceStatusList extends $dara.Mod
       certTotalCount: 'number',
       identifier: 'string',
       instanceId: 'string',
+      ownerUserId: 'number',
       status: 'string',
       type: 'string',
       useExpireTime: 'number',
