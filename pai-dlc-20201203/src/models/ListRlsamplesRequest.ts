@@ -13,7 +13,15 @@ export class ListRLSamplesRequest extends $dara.Model {
   endTime?: string;
   /**
    * @remarks
-   * The page number. Pages start from 1. This parameter must be specified together with PageSize. If neither is specified, the default values PageNumber=1 and PageSize=10 are used.
+   * Filters evaluation reward events by global step. The value must be a non-negative integer. 0 is a valid value. This parameter can be specified together with Task. If this parameter is specified and TrajectoryKind is set to train, an empty list is returned.
+   * 
+   * @example
+   * 12
+   */
+  globalStep?: number;
+  /**
+   * @remarks
+   * The page number. Pages start from 1. This parameter must be provided together with PageSize. If neither is provided, the default values PageNumber=1 and PageSize=10 are used.
    * 
    * @example
    * 1
@@ -21,7 +29,7 @@ export class ListRLSamplesRequest extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The number of entries per page. Maximum value: 1000. This parameter must be specified together with PageNumber. If neither is specified, the default value 10 is used.
+   * The number of entries per page. Maximum value: 1000. This parameter must be provided together with PageNumber. If neither is provided, the default value 10 is used.
    * 
    * @example
    * 50
@@ -37,7 +45,15 @@ export class ListRLSamplesRequest extends $dara.Model {
   startTime?: string;
   /**
    * @remarks
-   * 取值区分大小写。train 选择训练采样轨迹，eval 选择评估轨迹。省略或留空时返回两类轨迹。
+   * Filters evaluation reward events by exact match of the full task path. The value can be up to 512 characters in length and cannot contain vertical lines or control characters. This parameter can be specified together with GlobalStep. If this parameter is specified and TrajectoryKind is set to train, an empty list is returned.
+   * 
+   * @example
+   * math_opensource/train/cot/aime25
+   */
+  task?: string;
+  /**
+   * @remarks
+   * The trajectory type. The value is case-sensitive. Set the value to train to select training sampling trajectories, or eval to select evaluation trajectories. If this parameter is omitted or left empty, both types of trajectories are returned.
    * 
    * @example
    * train
@@ -46,9 +62,11 @@ export class ListRLSamplesRequest extends $dara.Model {
   static names(): { [key: string]: string } {
     return {
       endTime: 'EndTime',
+      globalStep: 'GlobalStep',
       pageNumber: 'PageNumber',
       pageSize: 'PageSize',
       startTime: 'StartTime',
+      task: 'Task',
       trajectoryKind: 'TrajectoryKind',
     };
   }
@@ -56,9 +74,11 @@ export class ListRLSamplesRequest extends $dara.Model {
   static types(): { [key: string]: any } {
     return {
       endTime: 'string',
+      globalStep: 'number',
       pageNumber: 'number',
       pageSize: 'number',
       startTime: 'string',
+      task: 'string',
       trajectoryKind: 'string',
     };
   }

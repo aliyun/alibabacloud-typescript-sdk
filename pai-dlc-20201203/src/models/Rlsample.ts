@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class RLSample extends $dara.Model {
   /**
    * @remarks
+   * The global step to which the latest matched evaluation reward event belongs when GlobalStep or Task is specified. The value is returned as a decimal string. This field is omitted if the global step is not recorded for the event.
+   * 
+   * @example
+   * 12
+   */
+  globalStep?: string;
+  /**
+   * @remarks
    * The detail of the latest event.
    * 
    * @example
@@ -45,7 +53,7 @@ export class RLSample extends $dara.Model {
   promptUid?: string;
   /**
    * @remarks
-   * The trajectory index (numeric string).
+   * The trajectory index represented as a numeric string.
    * 
    * @example
    * 2
@@ -53,7 +61,12 @@ export class RLSample extends $dara.Model {
   sampleIndex?: string;
   /**
    * @remarks
-   * A value of trained indicates that training is complete, eval indicates an evaluation trajectory, discarded indicates that the trajectory is discarded, and cancelled indicates that the trajectory is canceled. An empty string indicates that the terminal state has not been recorded.
+   * Valid values:
+   * - trained: Training is completed.
+   * - eval: Evaluation trajectory.
+   * - discarded: Discarded.
+   * - cancelled: Cancelled.
+   * An empty string indicates that the terminal state is not yet recorded.
    * 
    * @example
    * trained
@@ -61,7 +74,7 @@ export class RLSample extends $dara.Model {
   terminalState?: string;
   /**
    * @remarks
-   * The number of event records associated with the trajectory.
+   * The number of event records for the trajectory within the query window. When GlobalStep or Task is specified, only matched evaluation reward events are counted.
    * 
    * @example
    * 10
@@ -69,6 +82,7 @@ export class RLSample extends $dara.Model {
   traceCount?: number;
   static names(): { [key: string]: string } {
     return {
+      globalStep: 'GlobalStep',
       latestDetail: 'LatestDetail',
       latestStage: 'LatestStage',
       latestStatus: 'LatestStatus',
@@ -82,6 +96,7 @@ export class RLSample extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      globalStep: 'string',
       latestDetail: 'string',
       latestStage: 'string',
       latestStatus: 'string',

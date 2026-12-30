@@ -14,7 +14,7 @@ export class ListRLSamplesResponseBody extends $dara.Model {
   jobId?: string;
   /**
    * @remarks
-   * The actual page number returned. If pagination parameters are not specified, the default value 1 is used.
+   * The actual page number. If pagination parameters are not provided, the default value 1 is used.
    * 
    * @example
    * 1
@@ -22,7 +22,7 @@ export class ListRLSamplesResponseBody extends $dara.Model {
   pageNumber?: number;
   /**
    * @remarks
-   * The actual number of entries per page returned. If pagination parameters are not specified, the default value 10 is used.
+   * The actual number of entries per page. If pagination parameters are not provided, the default value 10 is used.
    * 
    * @example
    * 50
@@ -43,7 +43,7 @@ export class ListRLSamplesResponseBody extends $dara.Model {
   samples?: RLSample[];
   /**
    * @remarks
-   * The total number of trajectories within the query window before pagination. If Truncated is true, this value represents a lower bound rather than the exact total.
+   * The total number of trajectories in the window before pagination. If Truncated is true, this value is a lower bound rather than the exact total count.
    * 
    * @example
    * 21596
