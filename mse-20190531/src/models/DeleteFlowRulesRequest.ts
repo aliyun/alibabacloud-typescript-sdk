@@ -27,9 +27,6 @@ export class DeleteFlowRulesRequest extends $dara.Model {
   /**
    * @remarks
    * The IDs of the rules to be deleted.
-   * 
-   * @example
-   * [1,2]
    */
   ids?: number[];
   /**

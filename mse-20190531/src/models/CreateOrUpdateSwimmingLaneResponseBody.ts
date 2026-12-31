@@ -354,9 +354,6 @@ export class CreateOrUpdateSwimmingLaneResponseBody extends $dara.Model {
   /**
    * @remarks
    * The data overview.
-   * 
-   * @example
-   * {}
    */
   data?: CreateOrUpdateSwimmingLaneResponseBodyData;
   /**

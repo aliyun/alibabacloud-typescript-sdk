@@ -7,8 +7,8 @@ export class UntagResourcesRequest extends $dara.Model {
    * @remarks
    * The language of the response. Valid values:
    * 
-   * - zh: Chinese
-   * - en: English
+   * - zh: Chinese.
+   * - en: English.
    * 
    * @example
    * zh
@@ -16,7 +16,8 @@ export class UntagResourcesRequest extends $dara.Model {
   acceptLanguage?: string;
   /**
    * @remarks
-   * Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is left empty. Valid values:
+   * Specifies whether to delete all tags. This parameter takes effect only when TagKey.N is empty. Valid values: 
+   * 
    * - true
    * - false
    * 
@@ -38,7 +39,7 @@ export class UntagResourcesRequest extends $dara.Model {
   regionId?: string;
   /**
    * @remarks
-   * The resource IDs. You can specify up to 50 resource IDs.
+   * The IDs of the resources. You can specify up to 50 resource IDs.
    * 
    * This parameter is required.
    */
@@ -47,9 +48,9 @@ export class UntagResourcesRequest extends $dara.Model {
    * @remarks
    * The resource type. Valid values:
    * 
-   * - CLUSTER: Registration configuration center.
+   * - CLUSTER: registry and configuration center.
    * 
-   * - GATEWAY: Cloud-native gateway.
+   * - GATEWAY: cloud-native gateway.
    * 
    * This parameter is required.
    * 

@@ -27,9 +27,6 @@ export class DeleteFlowRulesShrinkRequest extends $dara.Model {
   /**
    * @remarks
    * The IDs of the rules to be deleted.
-   * 
-   * @example
-   * [1,2]
    */
   idsShrink?: string;
   /**

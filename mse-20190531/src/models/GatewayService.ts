@@ -6,12 +6,12 @@ import { TrafficPolicy } from "./TrafficPolicy";
 export class GatewayService extends $dara.Model {
   /**
    * @remarks
-   * The traffic policy of the service.
+   * The service policy.
    */
   gatewayTrafficPolicy?: TrafficPolicy;
   /**
    * @remarks
-   * The unique ID of the gateway.
+   * The gateway instance ID.
    * 
    * @example
    * gw-913a49bab6c5461187a3305fb8da****
@@ -19,7 +19,7 @@ export class GatewayService extends $dara.Model {
   gatewayUniqueId?: string;
   /**
    * @remarks
-   * The name of the group to which the service belongs.
+   * The group to which the service belongs.
    * 
    * @example
    * DEFAULT_GROUP
@@ -27,7 +27,7 @@ export class GatewayService extends $dara.Model {
   groupName?: string;
   /**
    * @remarks
-   * The ID of the service.
+   * The service ID.
    * 
    * @example
    * 1
@@ -35,7 +35,7 @@ export class GatewayService extends $dara.Model {
   id?: number;
   /**
    * @remarks
-   * The metadata of the service.
+   * The service address information when the service source is DNS or a static address.
    * 
    * @example
    * [\"192.168.0.xxx:80\"]
@@ -43,7 +43,7 @@ export class GatewayService extends $dara.Model {
   metaInfo?: string;
   /**
    * @remarks
-   * The name of the service.
+   * The service name.
    * 
    * @example
    * test
@@ -59,7 +59,7 @@ export class GatewayService extends $dara.Model {
   namespace?: string;
   /**
    * @remarks
-   * The source type of the service.
+   * The service source.
    * 
    * @example
    * MSE

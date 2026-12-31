@@ -330,9 +330,6 @@ export class GetGatewayServiceDetailResponseBodyData extends $dara.Model {
   /**
    * @remarks
    * The service traffic policy.
-   * 
-   * @example
-   * {}
    */
   gatewayTrafficPolicy?: TrafficPolicy;
   /**

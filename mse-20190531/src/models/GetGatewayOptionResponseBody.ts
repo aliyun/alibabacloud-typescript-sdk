@@ -25,9 +25,6 @@ export class GetGatewayOptionResponseBody extends $dara.Model {
    * - **DisableHttp2Alpn**: Indicates whether HTTP/2 is disabled.
    * 
    * - **EnableWaf**: Indicates whether Web Application Firewall (WAF) is enabled.
-   * 
-   * @example
-   * {\"LogConfigDetails\": {\"LogEnabled\": False}, \"TraceDetails\": {\"TraceEnabled\": False}}
    */
   data?: GatewayOption;
   /**

@@ -16,12 +16,12 @@ export class UntagResourcesResponseBody extends $dara.Model {
    * The returned message.
    * 
    * @example
-   * Request processed successfully
+   * The request is processed successfully
    */
   message?: string;
   /**
    * @remarks
-   * The request ID.
+   * The ID of the request.
    * 
    * @example
    * 58E06A0A-BD2C-47A0-99C2-B100F353****
@@ -29,9 +29,9 @@ export class UntagResourcesResponseBody extends $dara.Model {
   requestId?: string;
   /**
    * @remarks
-   * Indicates whether the request was successful. Valid values:
-   * - `true`: The request was successful.
-   * - `false`: The request failed.
+   * Indicates whether the request is successful. Valid values:
+   * - `true`: The request is successful.
+   * - `false`: The request fails.
    * 
    * @example
    * true

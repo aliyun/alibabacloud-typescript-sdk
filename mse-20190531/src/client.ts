@@ -8,16 +8,46 @@ import { OpenApiUtil, $OpenApiUtil }from '@alicloud/openapi-core';
 import * as $_model from './models/model';
 export * from './models/model';
 
+function _readPackageVersion() {
+  return require('../package.json').version;
+}
+
 export default class Client extends OpenApi {
 
   constructor(config: $OpenApiUtil.Config) {
     super(config);
+    const _endpointSource = this._endpoint;
     this._productId = "mse";
     let gatewayClient = new GatewayClient();
     this._spi = gatewayClient;
     this._endpointRule = "regional";
     this.checkConfig(config);
     this._endpoint = this.getEndpoint("mse", this._regionId, this._endpointRule, this._network, this._suffix, this._endpointMap, this._endpoint);
+    if (!(this as any)._attributeMap) {
+      (this as any)._attributeMap = {};
+    }
+    if (!(this as any)._attributeMap.key) {
+      (this as any)._attributeMap.key = {};
+    }
+    {
+      let productVersion = 'u';
+      try {
+        const installedVersion = _readPackageVersion();
+        const versionMatch = new RegExp("^v?(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*)(?:\\.(?:0|[1-9]\\d*|\\d*[a-zA-Z-][0-9a-zA-Z-]*))*)?(?:\\+[0-9a-zA-Z-]+(?:\\.[0-9a-zA-Z-]+)*)?$").exec(installedVersion);
+        if (versionMatch && versionMatch.slice(1, 4).every(part => Number.isSafeInteger(Number(part)))) {
+          productVersion = versionMatch[0].replace(/^v/, '');
+        }
+      } catch (_) {
+      }
+      (this as any)._attributeMap.key["productVersion"] = productVersion;
+    }
+    if (!this._endpoint) {
+      (this as any)._attributeMap.key["endpointSource"] = "u";
+    } else if (this._endpoint !== _endpointSource) {
+      (this as any)._attributeMap.key["endpointSource"] = "l";
+    } else {
+      (this as any)._attributeMap.key["endpointSource"] = "p";
+    }
   }
 
 
@@ -15206,6 +15236,98 @@ export default class Client extends OpenApi {
   async updateGatewayDomain(request: $_model.UpdateGatewayDomainRequest): Promise<$_model.UpdateGatewayDomainResponse> {
     let runtime = new $dara.RuntimeOptions({ });
     return await this.updateGatewayDomainWithOptions(request, runtime);
+  }
+
+  /**
+   * Updates the elastic policy of a cloud-native gateway.
+   * 
+   * @remarks
+   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-2/) of cloud-native gateways.**
+   * You can set the target number of nodes for each time period based on time, or configure the scaling policy based on load watermarks. Elastic nodes are billed separately based on the number of nodes and usage duration. Disabling auto scaling does not release existing elastic nodes, and these nodes continue to incur charges.
+   * Before you modify the policy, confirm that the gateway is active and has been scaled in to the fixed number of nodes. You can invoke [GetGateway](https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-getgateway) to query the current elastic policy and the number of nodes.
+   * When you update a scheduled policy, submit all time periods that you want to retain at a time. The target number of nodes for each time period is calculated separately and includes the fixed nodes. For more information, see [Configure auto scaling for a cloud-native gateway](https://www.alibabacloud.com/help/en/mse/user-guide/enable-automatic-gateway-elasticity).
+   * 
+   * @param tmpReq - UpdateGatewayElasticPolicyRequest
+   * @param runtime - runtime options for this request RuntimeOptions
+   * @returns UpdateGatewayElasticPolicyResponse
+   */
+  async updateGatewayElasticPolicyWithOptions(tmpReq: $_model.UpdateGatewayElasticPolicyRequest, runtime: $dara.RuntimeOptions): Promise<$_model.UpdateGatewayElasticPolicyResponse> {
+    tmpReq.validate();
+    let request = new $_model.UpdateGatewayElasticPolicyShrinkRequest({ });
+    OpenApiUtil.convert(tmpReq, request);
+    if (!$dara.isNull(tmpReq.enableScaleTimePolicyList)) {
+      request.enableScaleTimePolicyListShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.enableScaleTimePolicyList, "EnableScaleTimePolicyList", "json");
+    }
+
+    if (!$dara.isNull(tmpReq.timePolicyList)) {
+      request.timePolicyListShrink = OpenApiUtil.arrayToStringWithSpecifiedStyle(tmpReq.timePolicyList, "TimePolicyList", "json");
+    }
+
+    let query = { };
+    if (!$dara.isNull(request.acceptLanguage)) {
+      query["AcceptLanguage"] = request.acceptLanguage;
+    }
+
+    if (!$dara.isNull(request.elastic)) {
+      query["Elastic"] = request.elastic;
+    }
+
+    if (!$dara.isNull(request.elasticType)) {
+      query["ElasticType"] = request.elasticType;
+    }
+
+    if (!$dara.isNull(request.enableScaleTimePolicyListShrink)) {
+      query["EnableScaleTimePolicyList"] = request.enableScaleTimePolicyListShrink;
+    }
+
+    if (!$dara.isNull(request.gatewayUniqueId)) {
+      query["GatewayUniqueId"] = request.gatewayUniqueId;
+    }
+
+    if (!$dara.isNull(request.loadWarningThreshold)) {
+      query["LoadWarningThreshold"] = request.loadWarningThreshold;
+    }
+
+    if (!$dara.isNull(request.maxReplica)) {
+      query["MaxReplica"] = request.maxReplica;
+    }
+
+    if (!$dara.isNull(request.timePolicyListShrink)) {
+      query["TimePolicyList"] = request.timePolicyListShrink;
+    }
+
+    let req = new $OpenApiUtil.OpenApiRequest({
+      query: OpenApiUtil.query(query),
+    });
+    let params = new $OpenApiUtil.Params({
+      action: "UpdateGatewayElasticPolicy",
+      version: "2019-05-31",
+      protocol: "HTTPS",
+      pathname: "/",
+      method: "POST",
+      authType: "AK",
+      style: "RPC",
+      reqBodyType: "formData",
+      bodyType: "json",
+    });
+    return $dara.cast<$_model.UpdateGatewayElasticPolicyResponse>(await this.callApi(params, req, runtime), new $_model.UpdateGatewayElasticPolicyResponse({}));
+  }
+
+  /**
+   * Updates the elastic policy of a cloud-native gateway.
+   * 
+   * @remarks
+   * *Before you call this operation, make sure that you fully understand the billing methods and [pricing](https://www.alibabacloud.com/help/en/mse/product-overview/billing-overview-2/) of cloud-native gateways.**
+   * You can set the target number of nodes for each time period based on time, or configure the scaling policy based on load watermarks. Elastic nodes are billed separately based on the number of nodes and usage duration. Disabling auto scaling does not release existing elastic nodes, and these nodes continue to incur charges.
+   * Before you modify the policy, confirm that the gateway is active and has been scaled in to the fixed number of nodes. You can invoke [GetGateway](https://www.alibabacloud.com/help/en/mse/developer-reference/api-mse-2019-05-31-getgateway) to query the current elastic policy and the number of nodes.
+   * When you update a scheduled policy, submit all time periods that you want to retain at a time. The target number of nodes for each time period is calculated separately and includes the fixed nodes. For more information, see [Configure auto scaling for a cloud-native gateway](https://www.alibabacloud.com/help/en/mse/user-guide/enable-automatic-gateway-elasticity).
+   * 
+   * @param request - UpdateGatewayElasticPolicyRequest
+   * @returns UpdateGatewayElasticPolicyResponse
+   */
+  async updateGatewayElasticPolicy(request: $_model.UpdateGatewayElasticPolicyRequest): Promise<$_model.UpdateGatewayElasticPolicyResponse> {
+    let runtime = new $dara.RuntimeOptions({ });
+    return await this.updateGatewayElasticPolicyWithOptions(request, runtime);
   }
 
   /**

@@ -6,9 +6,6 @@ export class GetTagsBySwimmingLaneGroupIdResponseBody extends $dara.Model {
   /**
    * @remarks
    * The tag data.
-   * 
-   * @example
-   * ["gray"]
    */
   data?: string[];
   /**
