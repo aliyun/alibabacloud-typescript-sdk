@@ -5,7 +5,7 @@ import * as $dara from '@darabonba/typescript';
 export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Model {
   /**
    * @remarks
-   * The left, top, right, and bottom boundaries relative to the upper-left corner of the page. This field is omitted if the image cannot be located.
+   * The left, top, right, and bottom boundaries relative to the upper-left corner of the page, in that order. It is omitted if the image cannot be located.
    * 
    * @example
    * [50,80,850,620]
@@ -13,7 +13,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Mod
   boxPx?: number[];
   /**
    * @remarks
-   * The start time of the segment in milliseconds relative to the beginning of the original media.
+   * The number of milliseconds relative to the start of the original media.
    * 
    * @example
    * 768000
@@ -21,7 +21,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Mod
   endMs?: number;
   /**
    * @remarks
-   * The sequence number of the image at the corresponding location, starting from 1.
+   * The 1-based sequence number of the image at the corresponding location.
    * 
    * @example
    * 1
@@ -29,7 +29,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Mod
   figure?: number;
   /**
    * @remarks
-   * The type of location. page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
+   * page indicates a page, slide indicates a slide, paragraph indicates a paragraph, image indicates a full image, and time indicates a time interval.
    * 
    * @example
    * page
@@ -37,7 +37,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Mod
   kind?: string;
   /**
    * @remarks
-   * The timestamp in milliseconds of the video frame matched by visual retrieval.
+   * The millisecond position of the video frame matched by visual retrieval.
    * 
    * @example
    * 754000
@@ -45,7 +45,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Mod
   matchedFrameMs?: number;
   /**
    * @remarks
-   * The page number starting from 1. This field is returned only when kind is page.
+   * The 1-based page number. It is returned only when kind is page.
    * 
    * @example
    * 3
@@ -53,7 +53,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Mod
   page?: number;
   /**
    * @remarks
-   * The width and height of the page in pixels. This field is omitted if the page cannot be located.
+   * The width and height in that order. It is omitted if the page cannot be located.
    * 
    * @example
    * [1200,1600]
@@ -61,7 +61,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Mod
   pageSizePx?: number[];
   /**
    * @remarks
-   * The paragraph number starting from 1. This field is returned only when kind is paragraph.
+   * The 1-based paragraph number. It is returned only when kind is paragraph.
    * 
    * @example
    * 5
@@ -69,7 +69,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Mod
   paragraph?: number;
   /**
    * @remarks
-   * The slide number starting from 1. This field is returned only when kind is slide.
+   * The 1-based slide number. It is returned only when kind is slide.
    * 
    * @example
    * 2
@@ -77,7 +77,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksLocation extends $dara.Mod
   slide?: number;
   /**
    * @remarks
-   * The start time of the segment in milliseconds relative to the beginning of the original media.
+   * The number of milliseconds relative to the start of the original media.
    * 
    * @example
    * 750000
@@ -155,7 +155,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunksScores extends $dara.Model
   rerank?: number;
   /**
    * @remarks
-   * The normalized score for the vector channel. This field is not returned if the vector channel is not involved.
+   * The normalized score for the vector channel. It is not returned if this stage is not involved.
    * 
    * @example
    * 0.9
@@ -217,7 +217,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   assetName?: string;
   /**
    * @remarks
-   * The logical sequence number starting from 1 within the published asset.
+   * The 1-based logical sequence number within the published asset.
    * 
    * @example
    * 1
@@ -225,7 +225,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   chunkSeq?: number;
   /**
    * @remarks
-   * The opaque token passed back as-is during updates. It is verified against the current published results at the beginning of the request, and an error is reported if it has expired. After a simple start/stop operation, it does not follow newly published concurrent results, and must not be parsed or generated manually.
+   * The opaque token passed back as-is during updates. It is validated against the current published results at the start of the request, and an error is returned if it has expired. It does not track concurrently published new results after a basic start or stop operation, and must not be parsed or generated manually.
    * 
    * @example
    * ct-0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef
@@ -233,7 +233,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   chunkToken?: string;
   /**
    * @remarks
-   * The type of the chunk. TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video segments. If omitted, it is processed as TEXT.
+   * TEXT indicates body text, IMAGE indicates a standalone image or an image in a document, and AUDIO and VIDEO indicate audio and video segments. If omitted, it is processed as TEXT.
    * 
    * @example
    * IMAGE
@@ -241,7 +241,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   chunkType?: string;
   /**
    * @remarks
-   * The chunk content that has passed the permission, enablement status, and published version verification.
+   * The chunk content that has passed permission, enablement status, and published version validations.
    * 
    * @example
    * Welcome to the product
@@ -249,7 +249,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   content?: string;
   /**
    * @remarks
-   * The source of the text. OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.
+   * OCR indicates recognized text, CAPTION indicates image captions, OCR_AND_CAPTION indicates a combination of both, ASR indicates transcription, SUBTITLE indicates subtitles, MIXED indicates multiple sources, and NONE indicates no text.
    * 
    * @example
    * OCR
@@ -273,7 +273,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   expiresAt?: string;
   /**
    * @remarks
-   * The file name consistent with the published original file, which is not affected by changes to the asset display name.
+   * The file name that matches the published original file. It is not affected by changes to the asset display name.
    * 
    * @example
    * guide.pdf
@@ -281,12 +281,12 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   fileName?: string;
   /**
    * @remarks
-   * The location of the chunk, such as the document page number, paragraph, full image, or the start and end time of an audio or video segment.
+   * The document page number, paragraph, full image, or audio and video start and end times.
    */
   location?: SearchKnowledgeBaseResponseBodyDataChunksLocation;
   /**
    * @remarks
-   * The token is valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after the token expires.
+   * Valid for 15 minutes. Users with the agentcore:GetChunkMediaUrl permission for the target knowledge base can pass this token as-is to GetChunkMediaUrl to obtain the signed media URL for the chunk. Query again after it expires.
    * 
    * @example
    * mt-example
@@ -302,7 +302,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   mediaUrl?: string;
   /**
    * @remarks
-   * The ranking score interpreted by scoreType. Normalization is not guaranteed, and scores cannot be directly compared across different modes or queries.
+   * The ranking score interpreted by scoreType. It is not guaranteed to be normalized and cannot be directly compared across different modes or queries.
    * 
    * @example
    * 0.0325
@@ -310,12 +310,12 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   score?: number;
   /**
    * @remarks
-   * The detailed normalized scores for the vector, keyword, fusion, and reranking stages. Stages that are not involved are not returned.
+   * The normalized score details for the vector, keyword, fusion, and reranking stages. Stages that are not involved are not returned.
    */
   scores?: SearchKnowledgeBaseResponseBodyDataChunksScores;
   /**
    * @remarks
-   * The source location, such as p.3 for a PDF page, s.2 for a PPT slide, or a worksheet name. This field is not returned if the location cannot be mapped.
+   * The source location, such as a PDF page (for example, p.3), a PPT slide (for example, s.2), or a worksheet name. It is not returned if it cannot be mapped.
    * 
    * @example
    * p.3
@@ -323,7 +323,7 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
   sourceLocation?: string;
   /**
    * @remarks
-   * The title hierarchy to which the matched chunk belongs. This field is not returned if the hierarchy cannot be located.
+   * The title hierarchy to which the matched chunk belongs. It is not returned if it cannot be located.
    * 
    * @example
    * Product Guide > Configuration
@@ -391,12 +391,12 @@ export class SearchKnowledgeBaseResponseBodyDataChunks extends $dara.Model {
 export class SearchKnowledgeBaseResponseBodyData extends $dara.Model {
   /**
    * @remarks
-   * The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of a fake success with empty results.
+   * The final authorized and published candidates. The number of candidates may be less than topK. If a backend failure occurs, an error is returned instead of faking success with empty results.
    */
   chunks?: SearchKnowledgeBaseResponseBodyDataChunks[];
   /**
    * @remarks
-   * The actual final ranking stage, such as keyword, vector, rrf, weighted, or rerank. This does not replace the detailed scores.
+   * The actual final ranking stage, such as keyword, vector, rrf, weighted, or rerank. This does not replace the score details.
    * 
    * @example
    * rrf
@@ -449,7 +449,7 @@ export class SearchKnowledgeBaseResponseBody extends $dara.Model {
   code?: string;
   /**
    * @remarks
-   * The published results that the caller has permission to access.
+   * Includes only published results that the caller has permission to access.
    */
   data?: SearchKnowledgeBaseResponseBodyData;
   /**

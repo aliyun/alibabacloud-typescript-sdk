@@ -2,7 +2,7 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateIdentityProviderResponseBodyDataConfiguration extends $dara.Model {
     /**
      * @remarks
-     * The SAML binding type, which can be HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.
+     * HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.
      *
      * @example
      * HTTP-Redirect
@@ -10,7 +10,7 @@ export declare class CreateIdentityProviderResponseBodyDataConfiguration extends
     bindingType?: string;
     /**
      * @remarks
-     * Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the SP.
+     * Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the service provider (SP).
      *
      * @example
      * https://idp.example.com/entity
@@ -18,7 +18,7 @@ export declare class CreateIdentityProviderResponseBodyDataConfiguration extends
     entityId?: string;
     /**
      * @remarks
-     * 上游实际状态，取值为 Enabled 或 Disabled。
+     * The actual upstream status. Valid values: Enabled, Disabled.
      *
      * @example
      * Enabled
@@ -34,7 +34,7 @@ export declare class CreateIdentityProviderResponseBodyDataConfiguration extends
     loginUrl?: string;
     /**
      * @remarks
-     * The actual switch value, which can be Enabled or Disabled. It is not equivalent to the expected loginEnabled value saved in the AC.
+     * The actual switch value. Valid values: Enabled, Disabled. This is not equivalent to the expected loginEnabled value saved in the access configuration (AC).
      *
      * @example
      * Enabled
@@ -54,7 +54,7 @@ export declare class CreateIdentityProviderResponseBodyDataConfiguration extends
 export declare class CreateIdentityProviderResponseBodyDataOidc extends $dara.Model {
     /**
      * @remarks
-     * The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+     * The absolute HTTPS URL required in manual mode. Leave this parameter empty in discovery mode.
      *
      * @example
      * https://idp.example.com/authorize
@@ -62,7 +62,7 @@ export declare class CreateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     authorizationEndpoint?: string;
     /**
      * @remarks
-     * The client authentication method. The default value is client_secret_post. If you set this parameter to none, PKCE must be enabled.
+     * Default value: client_secret_post. If set to none, PKCE must be enabled.
      *
      * @example
      * client_secret_post
@@ -70,7 +70,7 @@ export declare class CreateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     clientAuthMethod?: string;
     /**
      * @remarks
-     * The client identifier registered in the external IdP, which is different from the Matrix client. It cannot be changed in place after configuration.
+     * The client ID registered in the external IdP, which is different from the Matrix client. It cannot be changed in place after configuration.
      *
      * @example
      * example-client
@@ -78,7 +78,7 @@ export declare class CreateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     clientId?: string;
     /**
      * @remarks
-     * The absolute HTTPS discovery endpoint. It is mutually exclusive with manually entered endpoints.
+     * The absolute HTTPS discovery endpoint. This parameter is mutually exclusive with manually specified endpoints.
      *
      * @example
      * https://idp.example.com/.well-known/openid-configuration
@@ -94,12 +94,12 @@ export declare class CreateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     issuer?: string;
     /**
      * @remarks
-     * 首次配置默认关闭，更新省略时保留已保存的值。
+     * Disabled by default during initial configuration. The saved value is retained if omitted during an update.
      */
     jitProvisionEnabled?: boolean;
     /**
      * @remarks
-     * The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+     * The absolute HTTPS URL required in manual mode. Leave this parameter empty in discovery mode.
      *
      * @example
      * https://idp.example.com/jwks
@@ -107,7 +107,7 @@ export declare class CreateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     jwksUri?: string;
     /**
      * @remarks
-     * Specifies whether PKCE is enabled. Default value: true. This parameter must be set to true when client authentication is not used.
+     * Default value: true. This parameter must be set to true if no client authentication method is used.
      *
      * @example
      * true
@@ -115,7 +115,7 @@ export declare class CreateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     pkceRequired?: boolean;
     /**
      * @remarks
-     * The array of strings. The array must contain openid. Default values: openid, profile, and email.
+     * The array of strings. It must contain openid. Default values: openid, profile, and email.
      *
      * @example
      * ["openid","profile","email"]
@@ -123,7 +123,7 @@ export declare class CreateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     scopes?: string[];
     /**
      * @remarks
-     * The name of the claim in the ID token that is used to match the SCIM externalId. If omitted during creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can set this parameter to oid. The value must be non-empty and must not contain whitespace characters. When you query the oidc field, the saved value is returned. When you query the oidcConfiguration field, the actual upstream value is returned, which may be empty.
+     * The name of the claim in the ID token that is used to match the SCIM externalId. If omitted during creation, the default value sub is used. If omitted during an update, the saved value is retained. For Azure, you can set this parameter to oid. The value must be non-empty and cannot contain whitespace characters. When you query the oidc field, the saved value is returned. When you query the oidcConfiguration field, the actual upstream value is returned, which may be empty.
      *
      * @example
      * oid
@@ -131,7 +131,7 @@ export declare class CreateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     ssoMappingClaim?: string;
     /**
      * @remarks
-     * The absolute HTTPS URL required for manual mode. Do not specify this parameter in discovery mode.
+     * The absolute HTTPS URL required in manual mode. Leave this parameter empty in discovery mode.
      *
      * @example
      * https://idp.example.com/token
@@ -139,7 +139,7 @@ export declare class CreateIdentityProviderResponseBodyDataOidc extends $dara.Mo
     tokenEndpoint?: string;
     /**
      * @remarks
-     * The absolute HTTPS URL. This parameter is optional in manual mode and must be left empty in discovery mode.
+     * The optional absolute HTTPS URL in manual mode. Leave this parameter empty in discovery mode.
      *
      * @example
      * https://idp.example.com/userinfo
@@ -159,7 +159,7 @@ export declare class CreateIdentityProviderResponseBodyDataOidc extends $dara.Mo
 export declare class CreateIdentityProviderResponseBodyDataSaml extends $dara.Model {
     /**
      * @remarks
-     * The SAML binding type, which can be HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.
+     * HTTP-Redirect or HTTP-POST. Required for manual entry. Queries return the short name.
      *
      * @example
      * HTTP-Redirect
@@ -167,7 +167,7 @@ export declare class CreateIdentityProviderResponseBodyDataSaml extends $dara.Mo
     bindingType?: string;
     /**
      * @remarks
-     * Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the SP.
+     * Required for manual entry. It must be non-empty and contain a maximum of 2,048 characters. It cannot be changed after configuration. It is different from the local entity ID queried by the service provider (SP).
      *
      * @example
      * https://idp.example.com/entity
@@ -175,7 +175,7 @@ export declare class CreateIdentityProviderResponseBodyDataSaml extends $dara.Mo
     entityId?: string;
     /**
      * @remarks
-     * 首次配置默认关闭，更新省略时保留已保存的值。
+     * Disabled by default during initial configuration. The saved value is retained if omitted during an update.
      */
     jitProvisionEnabled?: boolean;
     /**
@@ -188,7 +188,7 @@ export declare class CreateIdentityProviderResponseBodyDataSaml extends $dara.Mo
     loginUrl?: string;
     /**
      * @remarks
-     * Required for manual entry. It must be a non-empty array that uses PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
+     * Required for manual entry as a non-empty array. Use PEM X.509 certificate text. The current validity period is verified. A maximum of two certificates are allowed after deduplication.
      *
      * @example
      * ["-----BEGIN CERTIFICATE-----\\nMIICwDCCAaigAwIBAgIULlsHLfcADyBax5ZtFlj+YGzZVo0wDQYJKoZIhvcNAQEL\\nBQAwGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMB4XDTI2MDEwMTAwMDAwMFoX\\nDTM2MDEwMTAwMDAwMFowGjEYMBYGA1UEAwwPaWRwLmV4YW1wbGUuY29tMIIBIjAN\\nBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAto0DN0W1CrPRzK9QZ9A1aApb4Lg8\\noGlp2c0PbN3LokXe/HzwxCMXx65IDnrenttxzTwp9BgUnUN/3LRzWaOL2UQ/vNYN\\nW9LFLkI1T64UPyI7eyi28YlALhb41xkYhEp7rz+MjqifBzVZeTDUxBYtbK2hAhbY\\nEL1+udwsXEx0KB7xuQ/rbI2OKeqAEAD1tfYg7T/SM2wrXNYhx+o1HtchM4/0I8Ok\\nkk27JQ4y3ofzC5sTySmFF1Y7XcpSd+5WSyazedhkAieo8AB01DkJV6nnKfH8sH0E\\nBsnH3FP8FhqCLrIeEkjX9B9OcIRLGjiZqx4u/ryW1QhMldnv+pFfNjWy/wIDAQAB\\nMA0GCSqGSIb3DQEBCwUAA4IBAQC1hSQG8AwtGOoX2gKBK4Hi5XBrBreij8WlLTUW\\nld0FINQ0Rg84f/27CjDthywj6wgxCesCuOVFhpxQa1UacsP/Gcai1aKABtLWImca\\nWECRYK5gDkwhTMFKM9mXA26hH1l4v/UR2iTpEK9H78egC4W7bs2LDTpPryuaNKTq\\nP2O0tMbNkAHB8yecz5LxHXnxadL9Egow25g2RClvpifWqDnuS9TSbKkIWLcPLjoc\\nJj2K9ILpBwhXiXi/BiSgyYTLiYvVvih9vX4s+hKGZNJc0j92YLiOHDF0XH1oxgdV\\njfTmRiedeb2VZJZElptD92z0AqFR7z2d5B+OqpPA2gjuMLV5\\n-----END CERTIFICATE-----"]
@@ -208,7 +208,7 @@ export declare class CreateIdentityProviderResponseBodyDataSaml extends $dara.Mo
 export declare class CreateIdentityProviderResponseBodyDataSyncScope extends $dara.Model {
     /**
      * @remarks
-     * When the mode is SelectedDepartments, the list must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
+     * When the mode is SelectedDepartments, this parameter must contain at least one non-empty department ID, which should be obtained from ListIdentityProviderDepartments. When the mode is AllAuthorized, pass an empty array or omit this parameter.
      *
      * @example
      * ["10001"]
@@ -216,7 +216,7 @@ export declare class CreateIdentityProviderResponseBodyDataSyncScope extends $da
     departmentIds?: string[];
     /**
      * @remarks
-     * AllAuthorized: the full authorized scope, which is limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
+     * AllAuthorized: the entire authorized scope, limited by the application address book authorization. SelectedDepartments: the selected departments and all their sub-departments. When explicitly submitting syncScope, you must provide a valid mode, which is verified by the backend.
      *
      * @example
      * SelectedDepartments
@@ -267,21 +267,12 @@ export declare class CreateIdentityProviderResponseBodyData extends $dara.Model 
     protocol?: string;
     /**
      * @remarks
-     * The input supports either XML or full manual entry. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if it is not configured.
+     * The input supports either XML or complete manual entry. Queries return the standardized configuration and do not echo the original XML. This field can be omitted if not configured.
      */
     saml?: CreateIdentityProviderResponseBodyDataSaml;
     /**
      * @remarks
-     * The binding status. Valid values:
-     * - CONFIGURED: The configuration is accepted and waiting for the user pool to be activated.
-     * - SYNCING: Organization members are being synchronized.
-     * - SYNCED: The synchronization of organization members is complete.
-     * - READY: The binding is in effect.
-     * - SYNC_FAILED: The synchronization of organization members failed.
-     * - UPDATING: The configuration is being updated.
-     * - UPDATE_FAILED: The configuration update failed.
-     * - DISCONNECTING: The binding is being disconnected.
-     * - DISCONNECT_FAILED: The disconnection failed.
+     * The binding status. Valid values: CONFIGURED (the configuration is accepted and waiting for the user pool to be activated), SYNCING (synchronizing organization members), SYNCED (organization member synchronization is complete), READY (the binding is effective), SYNC_FAILED (organization member synchronization failed), UPDATING (updating the configuration), UPDATE_FAILED (configuration update failed), DISCONNECTING (disconnecting the binding), and DISCONNECT_FAILED (disconnection failed).
      *
      * @example
      * READY
@@ -294,7 +285,7 @@ export declare class CreateIdentityProviderResponseBodyData extends $dara.Model 
     syncEnabled?: boolean;
     /**
      * @remarks
-     * Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized. The initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.
+     * Follows the department-based synchronization scope definition. If omitted during creation, the default value is AllAuthorized, and the initial vendor synchronization is determined by syncOnBind. If omitted or set to null during an update, the original value is retained. Updating and saving the scope does not automatically trigger a full synchronization.
      */
     syncScope?: CreateIdentityProviderResponseBodyDataSyncScope;
     /**
@@ -340,7 +331,7 @@ export declare class CreateIdentityProviderResponseBody extends $dara.Model {
     httpStatusCode?: number;
     /**
      * @remarks
-     * The response message. Returns an error description if the request fails.
+     * The response message. Returns an error description when the request fails.
      *
      * @example
      * success

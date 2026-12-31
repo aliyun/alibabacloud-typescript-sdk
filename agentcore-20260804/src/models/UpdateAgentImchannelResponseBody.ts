@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAgentIMChannelResponseBodyDataChannelConfig extends $dara.Model {
   /**
    * @remarks
+   * Specifies whether members in the same group chat share the session context. Default value: false.
+   * 
+   * @example
+   * false
+   */
+  groupSession?: boolean;
+  /**
+   * @remarks
    * Specifies whether to display the thinking process in IM messages. Default value: false.
    */
   showThinking?: boolean;
@@ -15,6 +23,7 @@ export class UpdateAgentIMChannelResponseBodyDataChannelConfig extends $dara.Mod
   showToolCalls?: boolean;
   static names(): { [key: string]: string } {
     return {
+      groupSession: 'groupSession',
       showThinking: 'showThinking',
       showToolCalls: 'showToolCalls',
     };
@@ -22,6 +31,7 @@ export class UpdateAgentIMChannelResponseBodyDataChannelConfig extends $dara.Mod
 
   static types(): { [key: string]: any } {
     return {
+      groupSession: 'boolean',
       showThinking: 'boolean',
       showToolCalls: 'boolean',
     };
@@ -39,7 +49,7 @@ export class UpdateAgentIMChannelResponseBodyDataChannelConfig extends $dara.Mod
 export class UpdateAgentIMChannelResponseBodyDataCredentialSummary extends $dara.Model {
   /**
    * @remarks
-   * The list of configured secret field names, excluding secret values.
+   * The list of configured secret field names. Secret values are not included.
    */
   configuredSecretFields?: string[];
   /**
@@ -124,7 +134,7 @@ export class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
   credentialSummary?: UpdateAgentIMChannelResponseBodyDataCredentialSummary;
   /**
    * @remarks
-   * Specifies whether to enable the IM channel. Default value: true.
+   * Specifies whether the IM channel is enabled. Default value: true.
    */
   enabled?: boolean;
   /**
@@ -153,7 +163,7 @@ export class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
   serviceEndpointId?: string;
   /**
    * @remarks
-   * The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).
+   * The IM channel status. Valid values: CREATING, READY, UPDATING, FAILED, DELETING, and DELETE_FAILED.
    * 
    * @example
    * READY
@@ -177,6 +187,14 @@ export class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
+   * Returned only when a ready TEAMS channel is successfully queried by using GetAgentIMChannel. Configure this address as the message endpoint for the Teams bot.
+   * 
+   * @example
+   * https://hooks.example.com/teams
+   */
+  webhookUrl?: string;
+  /**
+   * @remarks
    * The workspace ID.
    * 
    * @example
@@ -198,6 +216,7 @@ export class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
       status: 'status',
       statusReason: 'statusReason',
       updateTime: 'updateTime',
+      webhookUrl: 'webhookUrl',
       workspaceId: 'workspaceId',
     };
   }
@@ -217,6 +236,7 @@ export class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
       status: 'string',
       statusReason: 'string',
       updateTime: 'string',
+      webhookUrl: 'string',
       workspaceId: 'string',
     };
   }

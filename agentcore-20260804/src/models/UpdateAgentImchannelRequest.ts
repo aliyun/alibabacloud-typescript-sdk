@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class UpdateAgentIMChannelRequestBodyChannelConfig extends $dara.Model {
   /**
    * @remarks
+   * Specifies whether members in the same group chat share the session context. Default value: false.
+   * 
+   * @example
+   * false
+   */
+  groupSession?: boolean;
+  /**
+   * @remarks
    * Specifies whether to display the thinking process in IM messages. Default value: false.
    */
   showThinking?: boolean;
@@ -15,6 +23,7 @@ export class UpdateAgentIMChannelRequestBodyChannelConfig extends $dara.Model {
   showToolCalls?: boolean;
   static names(): { [key: string]: string } {
     return {
+      groupSession: 'groupSession',
       showThinking: 'showThinking',
       showToolCalls: 'showToolCalls',
     };
@@ -22,6 +31,7 @@ export class UpdateAgentIMChannelRequestBodyChannelConfig extends $dara.Model {
 
   static types(): { [key: string]: any } {
     return {
+      groupSession: 'boolean',
       showThinking: 'boolean',
       showToolCalls: 'boolean',
     };
@@ -44,12 +54,12 @@ export class UpdateAgentIMChannelRequestBody extends $dara.Model {
   channelConfig?: UpdateAgentIMChannelRequestBodyChannelConfig;
   /**
    * @remarks
-   * Specifies whether to enable the IM channel. Default value: true.
+   * Specifies whether the IM channel is enabled. Default value: true.
    */
   enabled?: boolean;
   /**
    * @remarks
-   * Optional. If omitted, the original protocol is retained. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after saving.
+   * Optional. If omitted, the original protocol is used. If provided, the service verifies whether the current active version of the bound endpoint supports the protocol after the configuration is saved.
    * 
    * @example
    * OPENAI_CHAT_COMPLETIONS

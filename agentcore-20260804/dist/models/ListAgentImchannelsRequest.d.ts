@@ -18,7 +18,7 @@ export declare class ListAgentIMChannelsRequest extends $dara.Model {
     maxResults?: number;
     /**
      * @remarks
-     * The pagination token. Leave this parameter empty for the first call. For subsequent calls, use the nextToken value returned in the previous response.
+     * The pagination token. You do not need to specify this parameter for the first call. For subsequent calls, use the nextToken value returned in the previous response.
      *
      * @example
      * next-token-1
@@ -26,7 +26,15 @@ export declare class ListAgentIMChannelsRequest extends $dara.Model {
     nextToken?: string;
     /**
      * @remarks
-     * The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
+     * Filters the results by the destination endpoint currently configured for the channel, excluding original endpoints retained only by rebind snapshots. If this parameter is not specified, all channels of the agent are queried.
+     *
+     * @example
+     * se-123456
+     */
+    serviceEndpointId?: string;
+    /**
+     * @remarks
+     * The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
      *
      * @example
      * READY

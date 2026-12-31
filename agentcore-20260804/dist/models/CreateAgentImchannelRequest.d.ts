@@ -2,6 +2,14 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateAgentIMChannelRequestBodyChannelConfig extends $dara.Model {
     /**
      * @remarks
+     * Specifies whether members in the same group chat share the session context. This feature is disabled by default.
+     *
+     * @example
+     * false
+     */
+    groupSession?: boolean;
+    /**
+     * @remarks
      * Specifies whether to display the thinking process in IM messages. Default value: false.
      */
     showThinking?: boolean;
@@ -24,7 +32,7 @@ export declare class CreateAgentIMChannelRequestBodyChannelConfig extends $dara.
 export declare class CreateAgentIMChannelRequestBody extends $dara.Model {
     /**
      * @remarks
-     * The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.
+     * The channel behavior configuration.
      */
     channelConfig?: CreateAgentIMChannelRequestBodyChannelConfig;
     /**
@@ -39,7 +47,7 @@ export declare class CreateAgentIMChannelRequestBody extends $dara.Model {
     channelType?: string;
     /**
      * @remarks
-     * The channel credentials. All fields must be provided and their values must be non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
+     * The channel credentials. You must specify all required fields and ensure that the field values are non-empty strings. For DingTalk, use clientID and clientSecret. For Lark, use appId and appSecret. For WeCom, use botId and secret.
      *
      * This parameter is required.
      */
@@ -53,7 +61,7 @@ export declare class CreateAgentIMChannelRequestBody extends $dara.Model {
     enabled?: boolean;
     /**
      * @remarks
-     * Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If not specified, the protocol is automatically selected. If both protocols are supported, AG-UI is preferred.
+     * Optional. For high-code agents, you can specify the protocol supported by the selected service endpoint. If you do not specify this parameter, the system automatically selects a protocol. If both protocols are supported, AG-UI is preferred.
      *
      * @example
      * OPENAI_CHAT_COMPLETIONS
@@ -61,7 +69,7 @@ export declare class CreateAgentIMChannelRequestBody extends $dara.Model {
     protocolType?: string;
     /**
      * @remarks
-     * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
+     * The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
      *
      * This parameter is required.
      *

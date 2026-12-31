@@ -29,12 +29,14 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class CreateAgentIMChannelResponseBodyDataChannelConfig extends $dara.Model {
     static names() {
         return {
+            groupSession: 'groupSession',
             showThinking: 'showThinking',
             showToolCalls: 'showToolCalls',
         };
     }
     static types() {
         return {
+            groupSession: 'boolean',
             showThinking: 'boolean',
             showToolCalls: 'boolean',
         };
@@ -90,6 +92,7 @@ class CreateAgentIMChannelResponseBodyData extends $dara.Model {
             status: 'status',
             statusReason: 'statusReason',
             updateTime: 'updateTime',
+            webhookUrl: 'webhookUrl',
             workspaceId: 'workspaceId',
         };
     }
@@ -108,6 +111,7 @@ class CreateAgentIMChannelResponseBodyData extends $dara.Model {
             status: 'string',
             statusReason: 'string',
             updateTime: 'string',
+            webhookUrl: 'string',
             workspaceId: 'string',
         };
     }

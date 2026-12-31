@@ -29,12 +29,14 @@ const $dara = __importStar(require("@darabonba/typescript"));
 class CreateAgentIMChannelRequestBodyChannelConfig extends $dara.Model {
     static names() {
         return {
+            groupSession: 'groupSession',
             showThinking: 'showThinking',
             showToolCalls: 'showToolCalls',
         };
     }
     static types() {
         return {
+            groupSession: 'boolean',
             showThinking: 'boolean',
             showToolCalls: 'boolean',
         };

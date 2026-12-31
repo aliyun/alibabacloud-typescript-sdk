@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class ListAgentIMChannelsResponseBodyItemsChannelConfig extends $dara.Model {
   /**
    * @remarks
+   * If enabled, members in the same group chat share the session context. Disabled by default.
+   * 
+   * @example
+   * false
+   */
+  groupSession?: boolean;
+  /**
+   * @remarks
    * Indicates whether to display the thinking process in IM messages. Default value: false.
    */
   showThinking?: boolean;
@@ -15,6 +23,7 @@ export class ListAgentIMChannelsResponseBodyItemsChannelConfig extends $dara.Mod
   showToolCalls?: boolean;
   static names(): { [key: string]: string } {
     return {
+      groupSession: 'groupSession',
       showThinking: 'showThinking',
       showToolCalls: 'showToolCalls',
     };
@@ -22,6 +31,7 @@ export class ListAgentIMChannelsResponseBodyItemsChannelConfig extends $dara.Mod
 
   static types(): { [key: string]: any } {
     return {
+      groupSession: 'boolean',
       showThinking: 'boolean',
       showToolCalls: 'boolean',
     };
@@ -119,7 +129,7 @@ export class ListAgentIMChannelsResponseBodyItems extends $dara.Model {
   createTime?: string;
   /**
    * @remarks
-   * The credential summary of the channel. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
+   * The summary of the channel credentials. Only non-sensitive fields and configured secret field names are returned. Secret values are not returned.
    */
   credentialSummary?: ListAgentIMChannelsResponseBodyItemsCredentialSummary;
   /**
@@ -129,7 +139,7 @@ export class ListAgentIMChannelsResponseBodyItems extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The public network access URL of the attached ServiceEndpoint.
+   * The public network access address of the attached service endpoint.
    * 
    * @example
    * https://agent.example.com
@@ -145,7 +155,7 @@ export class ListAgentIMChannelsResponseBodyItems extends $dara.Model {
   imChannelId?: string;
   /**
    * @remarks
-   * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public network address.
+   * The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
    * 
    * @example
    * se-1
@@ -153,7 +163,7 @@ export class ListAgentIMChannelsResponseBodyItems extends $dara.Model {
   serviceEndpointId?: string;
   /**
    * @remarks
-   * The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (delete failed).
+   * The IM channel status. Valid values: CREATING (Creating), READY (Ready), UPDATING (Updating), FAILED (Failed), DELETING (Deleting), and DELETE_FAILED (Delete failed).
    * 
    * @example
    * READY
@@ -260,7 +270,7 @@ export class ListAgentIMChannelsResponseBody extends $dara.Model {
   items?: ListAgentIMChannelsResponseBodyItems[];
   /**
    * @remarks
-   * The maximum number of entries returned on a single page for this request.
+   * The maximum number of entries returned on a single page for the current request.
    * 
    * @example
    * 20
@@ -297,7 +307,7 @@ export class ListAgentIMChannelsResponseBody extends $dara.Model {
   success?: boolean;
   /**
    * @remarks
-   * The total number of records that match the query conditions.
+   * The total number of records that meet the specified conditions.
    * 
    * @example
    * 100

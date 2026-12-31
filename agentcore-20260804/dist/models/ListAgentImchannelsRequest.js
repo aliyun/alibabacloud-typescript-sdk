@@ -32,6 +32,7 @@ class ListAgentIMChannelsRequest extends $dara.Model {
             channelType: 'channelType',
             maxResults: 'maxResults',
             nextToken: 'nextToken',
+            serviceEndpointId: 'serviceEndpointId',
             status: 'status',
         };
     }
@@ -40,6 +41,7 @@ class ListAgentIMChannelsRequest extends $dara.Model {
             channelType: 'string',
             maxResults: 'number',
             nextToken: 'string',
+            serviceEndpointId: 'string',
             status: 'string',
         };
     }

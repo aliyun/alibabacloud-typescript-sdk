@@ -2,6 +2,14 @@ import * as $dara from '@darabonba/typescript';
 export declare class UpdateAgentIMChannelResponseBodyDataChannelConfig extends $dara.Model {
     /**
      * @remarks
+     * Specifies whether members in the same group chat share the session context. Default value: false.
+     *
+     * @example
+     * false
+     */
+    groupSession?: boolean;
+    /**
+     * @remarks
      * Specifies whether to display the thinking process in IM messages. Default value: false.
      */
     showThinking?: boolean;
@@ -24,7 +32,7 @@ export declare class UpdateAgentIMChannelResponseBodyDataChannelConfig extends $
 export declare class UpdateAgentIMChannelResponseBodyDataCredentialSummary extends $dara.Model {
     /**
      * @remarks
-     * The list of configured secret field names, excluding secret values.
+     * The list of configured secret field names. Secret values are not included.
      */
     configuredSecretFields?: string[];
     /**
@@ -93,7 +101,7 @@ export declare class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
     credentialSummary?: UpdateAgentIMChannelResponseBodyDataCredentialSummary;
     /**
      * @remarks
-     * Specifies whether to enable the IM channel. Default value: true.
+     * Specifies whether the IM channel is enabled. Default value: true.
      */
     enabled?: boolean;
     /**
@@ -122,7 +130,7 @@ export declare class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
     serviceEndpointId?: string;
     /**
      * @remarks
-     * The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).
+     * The IM channel status. Valid values: CREATING, READY, UPDATING, FAILED, DELETING, and DELETE_FAILED.
      *
      * @example
      * READY
@@ -144,6 +152,14 @@ export declare class UpdateAgentIMChannelResponseBodyData extends $dara.Model {
      * 2026-01-01T00:00:00Z
      */
     updateTime?: string;
+    /**
+     * @remarks
+     * Returned only when a ready TEAMS channel is successfully queried by using GetAgentIMChannel. Configure this address as the message endpoint for the Teams bot.
+     *
+     * @example
+     * https://hooks.example.com/teams
+     */
+    webhookUrl?: string;
     /**
      * @remarks
      * The workspace ID.

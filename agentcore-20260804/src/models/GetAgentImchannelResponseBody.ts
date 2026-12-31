@@ -5,6 +5,14 @@ import * as $dara from '@darabonba/typescript';
 export class GetAgentIMChannelResponseBodyDataChannelConfig extends $dara.Model {
   /**
    * @remarks
+   * Specifies whether members in the same group chat share the session context. Disabled by default.
+   * 
+   * @example
+   * false
+   */
+  groupSession?: boolean;
+  /**
+   * @remarks
    * Specifies whether to display the thinking process in IM messages. Default value: false.
    */
   showThinking?: boolean;
@@ -15,6 +23,7 @@ export class GetAgentIMChannelResponseBodyDataChannelConfig extends $dara.Model 
   showToolCalls?: boolean;
   static names(): { [key: string]: string } {
     return {
+      groupSession: 'groupSession',
       showThinking: 'showThinking',
       showToolCalls: 'showToolCalls',
     };
@@ -22,6 +31,7 @@ export class GetAgentIMChannelResponseBodyDataChannelConfig extends $dara.Model 
 
   static types(): { [key: string]: any } {
     return {
+      groupSession: 'boolean',
       showThinking: 'boolean',
       showToolCalls: 'boolean',
     };
@@ -39,7 +49,7 @@ export class GetAgentIMChannelResponseBodyDataChannelConfig extends $dara.Model 
 export class GetAgentIMChannelResponseBodyDataCredentialSummary extends $dara.Model {
   /**
    * @remarks
-   * The list of configured secret field names. Secret values are not included.
+   * The list of configured secret field names, excluding secret values.
    */
   configuredSecretFields?: string[];
   /**
@@ -129,7 +139,7 @@ export class GetAgentIMChannelResponseBodyData extends $dara.Model {
   enabled?: boolean;
   /**
    * @remarks
-   * The public network access URL of the attached service endpoint.
+   * The public network access URL of the attached ServiceEndpoint.
    * 
    * @example
    * https://agent.example.com
@@ -145,7 +155,7 @@ export class GetAgentIMChannelResponseBodyData extends $dara.Model {
   imChannelId?: string;
   /**
    * @remarks
-   * The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
+   * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the Ready state, and have a public IP address.
    * 
    * @example
    * se-1
@@ -177,6 +187,14 @@ export class GetAgentIMChannelResponseBodyData extends $dara.Model {
   updateTime?: string;
   /**
    * @remarks
+   * Returned only when GetAgentIMChannel successfully queries a ready TEAMS channel. Configure this URL as the message endpoint for the Teams bot.
+   * 
+   * @example
+   * https://hooks.example.com/teams
+   */
+  webhookUrl?: string;
+  /**
+   * @remarks
    * The workspace ID.
    * 
    * @example
@@ -198,6 +216,7 @@ export class GetAgentIMChannelResponseBodyData extends $dara.Model {
       status: 'status',
       statusReason: 'statusReason',
       updateTime: 'updateTime',
+      webhookUrl: 'webhookUrl',
       workspaceId: 'workspaceId',
     };
   }
@@ -217,6 +236,7 @@ export class GetAgentIMChannelResponseBodyData extends $dara.Model {
       status: 'string',
       statusReason: 'string',
       updateTime: 'string',
+      webhookUrl: 'string',
       workspaceId: 'string',
     };
   }
@@ -239,7 +259,7 @@ export class GetAgentIMChannelResponseBodyData extends $dara.Model {
 export class GetAgentIMChannelResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The business status code. The value is SUCCESS for a successful request.
+   * The business status code. The value is SUCCESS if the request is successful.
    * 
    * @example
    * SUCCESS
@@ -252,7 +272,7 @@ export class GetAgentIMChannelResponseBody extends $dara.Model {
   data?: GetAgentIMChannelResponseBodyData;
   /**
    * @remarks
-   * The HTTP status code. The value is 200 for a successful request.
+   * The HTTP status code. The value is 200 if the request is successful.
    * 
    * @example
    * 200
@@ -260,7 +280,7 @@ export class GetAgentIMChannelResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The request processing result message.
+   * The message about the request processing result.
    * 
    * @example
    * success

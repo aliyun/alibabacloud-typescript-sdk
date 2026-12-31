@@ -2,6 +2,14 @@ import * as $dara from '@darabonba/typescript';
 export declare class GetAgentIMChannelResponseBodyDataChannelConfig extends $dara.Model {
     /**
      * @remarks
+     * Specifies whether members in the same group chat share the session context. Disabled by default.
+     *
+     * @example
+     * false
+     */
+    groupSession?: boolean;
+    /**
+     * @remarks
      * Specifies whether to display the thinking process in IM messages. Default value: false.
      */
     showThinking?: boolean;
@@ -24,7 +32,7 @@ export declare class GetAgentIMChannelResponseBodyDataChannelConfig extends $dar
 export declare class GetAgentIMChannelResponseBodyDataCredentialSummary extends $dara.Model {
     /**
      * @remarks
-     * The list of configured secret field names. Secret values are not included.
+     * The list of configured secret field names, excluding secret values.
      */
     configuredSecretFields?: string[];
     /**
@@ -98,7 +106,7 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
     enabled?: boolean;
     /**
      * @remarks
-     * The public network access URL of the attached service endpoint.
+     * The public network access URL of the attached ServiceEndpoint.
      *
      * @example
      * https://agent.example.com
@@ -114,7 +122,7 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
     imChannelId?: string;
     /**
      * @remarks
-     * The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
+     * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the Ready state, and have a public IP address.
      *
      * @example
      * se-1
@@ -146,6 +154,14 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
     updateTime?: string;
     /**
      * @remarks
+     * Returned only when GetAgentIMChannel successfully queries a ready TEAMS channel. Configure this URL as the message endpoint for the Teams bot.
+     *
+     * @example
+     * https://hooks.example.com/teams
+     */
+    webhookUrl?: string;
+    /**
+     * @remarks
      * The workspace ID.
      *
      * @example
@@ -166,7 +182,7 @@ export declare class GetAgentIMChannelResponseBodyData extends $dara.Model {
 export declare class GetAgentIMChannelResponseBody extends $dara.Model {
     /**
      * @remarks
-     * The business status code. The value is SUCCESS for a successful request.
+     * The business status code. The value is SUCCESS if the request is successful.
      *
      * @example
      * SUCCESS
@@ -179,7 +195,7 @@ export declare class GetAgentIMChannelResponseBody extends $dara.Model {
     data?: GetAgentIMChannelResponseBodyData;
     /**
      * @remarks
-     * The HTTP status code. The value is 200 for a successful request.
+     * The HTTP status code. The value is 200 if the request is successful.
      *
      * @example
      * 200
@@ -187,7 +203,7 @@ export declare class GetAgentIMChannelResponseBody extends $dara.Model {
     httpStatusCode?: number;
     /**
      * @remarks
-     * The request processing result message.
+     * The message about the request processing result.
      *
      * @example
      * success

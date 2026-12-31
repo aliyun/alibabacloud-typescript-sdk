@@ -2,6 +2,14 @@ import * as $dara from '@darabonba/typescript';
 export declare class CreateAgentIMChannelResponseBodyDataChannelConfig extends $dara.Model {
     /**
      * @remarks
+     * Specifies whether members in the same group chat share the session context. This feature is disabled by default.
+     *
+     * @example
+     * false
+     */
+    groupSession?: boolean;
+    /**
+     * @remarks
      * Specifies whether to display the thinking process in IM messages. Default value: false.
      */
     showThinking?: boolean;
@@ -56,7 +64,7 @@ export declare class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     agentId?: string;
     /**
      * @remarks
-     * The protocol configured for the channel in AppFlow. The value is null if no connection flow is configured.
+     * The protocol that is configured for the channel in AppFlow. The value is null if no connection flow is configured.
      *
      * @example
      * OPENAI_CHAT_COMPLETIONS
@@ -67,7 +75,7 @@ export declare class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     appliedProtocolType?: string;
     /**
      * @remarks
-     * The channel behavior configuration. The first phase supports controlling the display of the thinking process and tool calling.
+     * The channel behavior configuration.
      */
     channelConfig?: CreateAgentIMChannelResponseBodyDataChannelConfig;
     /**
@@ -88,7 +96,7 @@ export declare class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     createTime?: string;
     /**
      * @remarks
-     * The channel credential summary. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
+     * The summary of the channel credentials. Only non-sensitive fields and the names of configured secret fields are returned. Secret values are not returned.
      */
     credentialSummary?: CreateAgentIMChannelResponseBodyDataCredentialSummary;
     /**
@@ -98,7 +106,7 @@ export declare class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     enabled?: boolean;
     /**
      * @remarks
-     * The public network access address of the attached ServiceEndpoint.
+     * The public network access address of the attached service endpoint.
      *
      * @example
      * https://agent.example.com
@@ -114,7 +122,7 @@ export declare class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     imChannelId?: string;
     /**
      * @remarks
-     * The ID of the bound ServiceEndpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public access address.
+     * The ID of the bound service endpoint. The endpoint must belong to the specified agent and its current version, be in the ready state, and have a public address.
      *
      * @example
      * se-1
@@ -122,7 +130,13 @@ export declare class CreateAgentIMChannelResponseBodyData extends $dara.Model {
     serviceEndpointId?: string;
     /**
      * @remarks
-     * The IM channel status. Valid values: CREATING (creating), READY (ready), UPDATING (updating), FAILED (failed), DELETING (deleting), and DELETE_FAILED (deletion failed).
+     * The IM channel status. Valid values:
+     * - CREATING: creating
+     * - READY: ready
+     * - UPDATING: updating
+     * - FAILED: failed
+     * - DELETING: deleting
+     * - DELETE_FAILED: deletion failed
      *
      * @example
      * READY
@@ -144,6 +158,14 @@ export declare class CreateAgentIMChannelResponseBodyData extends $dara.Model {
      * 2026-01-01T00:00:00Z
      */
     updateTime?: string;
+    /**
+     * @remarks
+     * This parameter is returned only when you call GetAgentIMChannel to query a ready TEAMS channel and the query is successful. Configure this address as the message endpoint for the Teams bot.
+     *
+     * @example
+     * https://hooks.example.com/teams
+     */
+    webhookUrl?: string;
     /**
      * @remarks
      * The workspace ID.
@@ -174,7 +196,7 @@ export declare class CreateAgentIMChannelResponseBody extends $dara.Model {
     code?: string;
     /**
      * @remarks
-     * The IM channel information after creation.
+     * The information about the created IM channel.
      */
     data?: CreateAgentIMChannelResponseBodyData;
     /**
@@ -187,7 +209,7 @@ export declare class CreateAgentIMChannelResponseBody extends $dara.Model {
     httpStatusCode?: number;
     /**
      * @remarks
-     * The request processing result message.
+     * The message about the request processing result.
      *
      * @example
      * success
