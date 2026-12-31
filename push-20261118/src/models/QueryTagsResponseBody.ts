@@ -1,0 +1,86 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class QueryTagsResponseBodyTagInfosTagInfo extends $dara.Model {
+  tagName?: string;
+  static names(): { [key: string]: string } {
+    return {
+      tagName: 'TagName',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      tagName: 'string',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryTagsResponseBodyTagInfos extends $dara.Model {
+  tagInfo?: QueryTagsResponseBodyTagInfosTagInfo[];
+  static names(): { [key: string]: string } {
+    return {
+      tagInfo: 'TagInfo',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      tagInfo: { 'type': 'array', 'itemType': QueryTagsResponseBodyTagInfosTagInfo },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.tagInfo)) {
+      $dara.Model.validateArray(this.tagInfo);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryTagsResponseBody extends $dara.Model {
+  /**
+   * @example
+   * 9998B3CC-ED9E-4CB3-A8FB-DCC61296BFBC
+   */
+  requestId?: string;
+  tagInfos?: QueryTagsResponseBodyTagInfos;
+  static names(): { [key: string]: string } {
+    return {
+      requestId: 'RequestId',
+      tagInfos: 'TagInfos',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      requestId: 'string',
+      tagInfos: QueryTagsResponseBodyTagInfos,
+    };
+  }
+
+  validate() {
+    if(this.tagInfos && typeof (this.tagInfos as any).validate === 'function') {
+      (this.tagInfos as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+

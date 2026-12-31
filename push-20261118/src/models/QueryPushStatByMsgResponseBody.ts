@@ -1,0 +1,116 @@
+// This file is auto-generated, don't edit it
+import * as $dara from '@darabonba/typescript';
+
+
+export class QueryPushStatByMsgResponseBodyPushStatsPushStat extends $dara.Model {
+  acceptCount?: number;
+  deletedCount?: number;
+  messageId?: string;
+  openedCount?: number;
+  receivedCount?: number;
+  sentCount?: number;
+  smsFailedCount?: number;
+  smsReceiveFailedCount?: number;
+  smsReceiveSuccessCount?: number;
+  smsSentCount?: number;
+  smsSkipCount?: number;
+  static names(): { [key: string]: string } {
+    return {
+      acceptCount: 'AcceptCount',
+      deletedCount: 'DeletedCount',
+      messageId: 'MessageId',
+      openedCount: 'OpenedCount',
+      receivedCount: 'ReceivedCount',
+      sentCount: 'SentCount',
+      smsFailedCount: 'SmsFailedCount',
+      smsReceiveFailedCount: 'SmsReceiveFailedCount',
+      smsReceiveSuccessCount: 'SmsReceiveSuccessCount',
+      smsSentCount: 'SmsSentCount',
+      smsSkipCount: 'SmsSkipCount',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      acceptCount: 'number',
+      deletedCount: 'number',
+      messageId: 'string',
+      openedCount: 'number',
+      receivedCount: 'number',
+      sentCount: 'number',
+      smsFailedCount: 'number',
+      smsReceiveFailedCount: 'number',
+      smsReceiveSuccessCount: 'number',
+      smsSentCount: 'number',
+      smsSkipCount: 'number',
+    };
+  }
+
+  validate() {
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryPushStatByMsgResponseBodyPushStats extends $dara.Model {
+  pushStat?: QueryPushStatByMsgResponseBodyPushStatsPushStat[];
+  static names(): { [key: string]: string } {
+    return {
+      pushStat: 'PushStat',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      pushStat: { 'type': 'array', 'itemType': QueryPushStatByMsgResponseBodyPushStatsPushStat },
+    };
+  }
+
+  validate() {
+    if(Array.isArray(this.pushStat)) {
+      $dara.Model.validateArray(this.pushStat);
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
+export class QueryPushStatByMsgResponseBody extends $dara.Model {
+  pushStats?: QueryPushStatByMsgResponseBodyPushStats;
+  /**
+   * @example
+   * 9998B3CC-ED9E-4CB3-A8FB-DCC61296BFBC
+   */
+  requestId?: string;
+  static names(): { [key: string]: string } {
+    return {
+      pushStats: 'PushStats',
+      requestId: 'RequestId',
+    };
+  }
+
+  static types(): { [key: string]: any } {
+    return {
+      pushStats: QueryPushStatByMsgResponseBodyPushStats,
+      requestId: 'string',
+    };
+  }
+
+  validate() {
+    if(this.pushStats && typeof (this.pushStats as any).validate === 'function') {
+      (this.pushStats as any).validate();
+    }
+    super.validate();
+  }
+
+  constructor(map?: { [key: string]: any }) {
+    super(map);
+  }
+}
+
