@@ -45,7 +45,7 @@ export class ListIpamPoolsResponseBodyIpamPoolsTags extends $dara.Model {
 export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   /**
    * @remarks
-   * The default network mask to allocate from the IPAM pool.
+   * The default network mask allocated from the IPAM pool.
    * 
    * @example
    * 28
@@ -53,7 +53,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   allocationDefaultCidrMask?: number;
   /**
    * @remarks
-   * The maximum network mask to allocate from the IPAM pool.
+   * The maximum network mask allocated from the IPAM pool.
    * 
    * @example
    * 32
@@ -61,7 +61,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   allocationMaxCidrMask?: number;
   /**
    * @remarks
-   * The minimum network mask to allocate from the IPAM pool.
+   * The minimum network mask allocated from the IPAM pool.
    * 
    * @example
    * 8
@@ -69,7 +69,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   allocationMinCidrMask?: number;
   /**
    * @remarks
-   * Indicates whether the automatic import feature is enabled for the IPAM pool.
+   * Indicates whether the automatic import feature is enabled for the pool.
    * 
    * @example
    * true
@@ -77,12 +77,12 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   autoImport?: boolean;
   /**
    * @remarks
-   * The preset CIDR blocks of the IPAM pool.
+   * The preset CIDR blocks of the pool.
    */
   cidrs?: string[];
   /**
    * @remarks
-   * The time when the IPAM pool was created. The time is in ISO 8601 format and in the UTC time zone.
+   * The time when the IPAM pool was created. The time follows the ISO 8601 standard in the UTC time zone.
    * 
    * @example
    * 2023-04-19T16:49:01Z
@@ -175,6 +175,14 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   ipv6Isp?: string;
   /**
    * @remarks
+   * The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.
+   * 
+   * @example
+   * cn-hangzhou
+   */
+  ipv6NetworkBorderGroup?: string;
+  /**
+   * @remarks
    * Specifies whether the IPAM pool is shared.
    * 
    * @example
@@ -207,7 +215,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   poolRegionId?: string;
   /**
    * @remarks
-   * The ID of the current region for the query request.
+   * The region ID of the request.
    * 
    * @example
    * cn-hangzhou
@@ -233,11 +241,11 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
    * @remarks
    * The status of the IPAM pool. Valid values:
    * 
-   * - **Creating**: The IPAM pool is being created.
-   * - **Created**: The IPAM pool is created.
-   * - **Modifying**: The IPAM pool is being modified.
-   * - **Deleting**: The IPAM pool is being deleted.
-   * - **Deleted**: The IPAM pool is deleted.
+   * - **Creating**: The pool is being created.
+   * - **Created**: The pool is created.
+   * - **Modifying**: The pool is being modified.
+   * - **Deleting**: The pool is being deleted.
+   * - **Deleted**: The pool is deleted.
    * 
    * @example
    * Created
@@ -245,7 +253,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
   status?: string;
   /**
    * @remarks
-   * The tags.
+   * The tag list.
    */
   tags?: ListIpamPoolsResponseBodyIpamPoolsTags[];
   static names(): { [key: string]: string } {
@@ -266,6 +274,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
       ipamScopeId: 'IpamScopeId',
       ipamScopeType: 'IpamScopeType',
       ipv6Isp: 'Ipv6Isp',
+      ipv6NetworkBorderGroup: 'Ipv6NetworkBorderGroup',
       isShared: 'IsShared',
       ownerId: 'OwnerId',
       poolDepth: 'PoolDepth',
@@ -296,6 +305,7 @@ export class ListIpamPoolsResponseBodyIpamPools extends $dara.Model {
       ipamScopeId: 'string',
       ipamScopeType: 'string',
       ipv6Isp: 'string',
+      ipv6NetworkBorderGroup: 'string',
       isShared: 'boolean',
       ownerId: 'number',
       poolDepth: 'number',
@@ -347,9 +357,9 @@ export class ListIpamPoolsResponseBody extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next query. Valid values:
+   * The token for the next query. Valid values:
    * - If **NextToken** is empty, no next query is required.
-   * - If **NextToken** returns a value, the value is the token for the next query.
+   * - If **NextToken** returns a value, the value indicates the token for the next query.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****

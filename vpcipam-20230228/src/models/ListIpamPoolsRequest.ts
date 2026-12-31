@@ -7,7 +7,7 @@ export class ListIpamPoolsRequestTags extends $dara.Model {
    * @remarks
    * The tag key. You can specify up to 20 tag keys. The tag key cannot be an empty string.
    * 
-   * A tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
+   * A tag key can be up to 64 characters in length. It must start with a letter or a Chinese character and can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:` and cannot contain `http://` or `https://`.
    * 
    * @example
    * FinanceDept
@@ -87,16 +87,24 @@ export class ListIpamPoolsRequest extends $dara.Model {
    * The ISP type of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools. Valid values:
    * 
    * - **BGP** (default): Alibaba Cloud BGP IPv6.
-   * - **ChinaMobile**: China Mobile (single ISP).
-   * - **ChinaUnicom**: China Unicom (single ISP).
-   * - **ChinaTelecom**: China Telecom (single ISP).
+   * - **ChinaMobile**: China Mobile (single line).
+   * - **ChinaUnicom**: China Unicom (single line).
+   * - **ChinaTelecom**: China Telecom (single line).
    * 
-   * > If you are added to the whitelist for single-ISP bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
+   * > If you are added to the whitelist for single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
    * 
    * @example
    * BGP
    */
   ipv6Isp?: string;
+  /**
+   * @remarks
+   * The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.
+   * 
+   * @example
+   * cn-hangzhou
+   */
+  ipv6NetworkBorderGroup?: string;
   /**
    * @remarks
    * Specifies whether the IPAM pool is shared.
@@ -115,9 +123,9 @@ export class ListIpamPoolsRequest extends $dara.Model {
   maxResults?: number;
   /**
    * @remarks
-   * The pagination token for the next query. Valid values:
-   * - If this is the first query or no next query is required, leave this parameter empty.
-   * - If a next query is required, set this parameter to the NextToken value returned from the previous API call.
+   * The token for the next query. Valid values:
+   * - If this is the first query or no next query is required, you do not need to specify this parameter.
+   * - If a next query is required, set the value to the NextToken value returned from the previous API call.
    * 
    * @example
    * FFmyTO70tTpLG6I3FmYAXGKPd****
@@ -163,7 +171,7 @@ export class ListIpamPoolsRequest extends $dara.Model {
   sourceIpamPoolId?: string;
   /**
    * @remarks
-   * The tags.
+   * The tag list.
    */
   tags?: ListIpamPoolsRequestTags[];
   static names(): { [key: string]: string } {
@@ -173,6 +181,7 @@ export class ListIpamPoolsRequest extends $dara.Model {
       ipamPoolName: 'IpamPoolName',
       ipamScopeId: 'IpamScopeId',
       ipv6Isp: 'Ipv6Isp',
+      ipv6NetworkBorderGroup: 'Ipv6NetworkBorderGroup',
       isShared: 'IsShared',
       maxResults: 'MaxResults',
       nextToken: 'NextToken',
@@ -195,6 +204,7 @@ export class ListIpamPoolsRequest extends $dara.Model {
       ipamPoolName: 'string',
       ipamScopeId: 'string',
       ipv6Isp: 'string',
+      ipv6NetworkBorderGroup: 'string',
       isShared: 'boolean',
       maxResults: 'number',
       nextToken: 'string',

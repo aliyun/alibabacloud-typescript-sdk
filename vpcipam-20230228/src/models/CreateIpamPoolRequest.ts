@@ -7,7 +7,7 @@ export class CreateIpamPoolRequestTag extends $dara.Model {
    * @remarks
    * The tag key of the resource. You can specify up to 20 tag keys. The tag key cannot be an empty string.
    * 
-   * The tag key can be up to 64 characters in length and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
+   * The tag key can be up to 64 characters in length, and must start with a letter or a Chinese character. It can contain digits, periods (.), underscores (_), and hyphens (-). It cannot start with `aliyun` or `acs:`, and cannot contain `http://` or `https://`.
    * 
    * > You must specify at least one of the **ResourceId.N** and **Tag.N** (**Tag.N.Key** and **Tag.N.Value**) parameters.
    * 
@@ -53,7 +53,7 @@ export class CreateIpamPoolRequestTag extends $dara.Model {
 export class CreateIpamPoolRequest extends $dara.Model {
   /**
    * @remarks
-   * The default network mask to allocate from the IPAM pool.
+   * The default network mask for allocations from the IPAM pool.
    * 
    * > Valid values for an IPv4 network mask: **0** to **32**. Valid values for an IPv6 network mask: **0** to **128**.
    * 
@@ -63,7 +63,7 @@ export class CreateIpamPoolRequest extends $dara.Model {
   allocationDefaultCidrMask?: number;
   /**
    * @remarks
-   * The maximum network mask to allocate from the IPAM pool.
+   * The maximum network mask for allocations from the IPAM pool.
    * 
    * > Valid values for an IPv4 network mask: **0** to **32**. Valid values for an IPv6 network mask: **0** to **128**.
    * 
@@ -73,7 +73,7 @@ export class CreateIpamPoolRequest extends $dara.Model {
   allocationMaxCidrMask?: number;
   /**
    * @remarks
-   * The minimum network mask to allocate from the IPAM pool.
+   * The minimum network mask for allocations from the IPAM pool.
    * 
    * > Valid values for an IPv4 network mask: **0** to **32**. Valid values for an IPv6 network mask: **0** to **128**.
    * 
@@ -93,7 +93,7 @@ export class CreateIpamPoolRequest extends $dara.Model {
    * @remarks
    * The client token that is used to ensure the idempotence of the request. You can use the client to generate the value, but you must make sure that the value is unique among different requests. The client token can contain only ASCII characters.
    * 
-   * > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is unique.
+   * > If you do not specify this parameter, the system automatically uses the RequestId of the API request as the client token. The RequestId of each API request is different.
    * 
    * @example
    * 123e4567-e89b-12d3-a456-426655440000
@@ -103,8 +103,8 @@ export class CreateIpamPoolRequest extends $dara.Model {
    * @remarks
    * Specifies whether to only precheck the request. Valid values:
    * 
-   * - **true**: prechecks the request without creating the IPAM pool. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the precheck, an error message is returned. If the request passes the precheck, the DryRunOperation error code is returned.
-   * - **false** (default): sends the request. If the request passes the precheck, an HTTP 2xx status code is returned and the operation is performed.
+   * - **true**: The system prechecks the request without creating the IPAM pool. The system checks whether required parameters are specified, the request format, and the instance status. If the request fails the precheck, the corresponding error is returned. If the request passes the precheck, the DryRunOperation error code is returned.
+   * - **false** (default): The system sends a normal request. If the request passes the precheck, the system returns an HTTP 2xx status code and performs the operation.
    * 
    * @example
    * false
@@ -126,7 +126,7 @@ export class CreateIpamPoolRequest extends $dara.Model {
    * @remarks
    * The description of the IPAM pool.
    * 
-   * The description must be 1 to 256 characters in length and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty. The default value is empty.
+   * The description must be 1 to 256 characters in length, and must start with a letter or a Chinese character. It cannot start with `http://` or `https://`. If you do not specify this parameter, the description is empty.
    * 
    * @example
    * test description
@@ -161,12 +161,20 @@ export class CreateIpamPoolRequest extends $dara.Model {
    * - **ChinaUnicom**: China Unicom (single line).
    * - **ChinaTelecom**: China Telecom (single line).
    * 
-   * > If you are added to the whitelist for single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
+   * > If you are granted permissions to use single-line bandwidth, you can set this parameter to **ChinaTelecom**, **ChinaUnicom**, or **ChinaMobile**.
    * 
    * @example
    * BGP
    */
   ipv6Isp?: string;
+  /**
+   * @remarks
+   * The network border group of the IPv6 CIDR block. This parameter takes effect only for public IPv6 pools.
+   * 
+   * @example
+   * cn-hangzhou
+   */
+  ipv6NetworkBorderGroup?: string;
   ownerAccount?: string;
   ownerId?: number;
   /**
@@ -225,6 +233,7 @@ export class CreateIpamPoolRequest extends $dara.Model {
       ipamPoolName: 'IpamPoolName',
       ipamScopeId: 'IpamScopeId',
       ipv6Isp: 'Ipv6Isp',
+      ipv6NetworkBorderGroup: 'Ipv6NetworkBorderGroup',
       ownerAccount: 'OwnerAccount',
       ownerId: 'OwnerId',
       poolRegionId: 'PoolRegionId',
@@ -250,6 +259,7 @@ export class CreateIpamPoolRequest extends $dara.Model {
       ipamPoolName: 'string',
       ipamScopeId: 'string',
       ipv6Isp: 'string',
+      ipv6NetworkBorderGroup: 'string',
       ownerAccount: 'string',
       ownerId: 'number',
       poolRegionId: 'string',
