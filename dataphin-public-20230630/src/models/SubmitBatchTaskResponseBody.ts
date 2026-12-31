@@ -45,7 +45,7 @@ export class SubmitBatchTaskResponseBodySubmitResult extends $dara.Model {
 export class SubmitBatchTaskResponseBody extends $dara.Model {
   /**
    * @remarks
-   * The error code returned. A value of OK indicates that the request is normal.
+   * The error code. A value of OK indicates that the request is successful.
    * 
    * @example
    * OK
@@ -61,7 +61,7 @@ export class SubmitBatchTaskResponseBody extends $dara.Model {
   httpStatusCode?: number;
   /**
    * @remarks
-   * The error message returned.
+   * The error message.
    * 
    * @example
    * successful
